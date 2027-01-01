@@ -94,14 +94,20 @@ export function blocksOnTheWay(steps, blocks) {
   }).filter(entry => entry.passed).sort((left, right) => left.first - right.first)
 }
 
-/** What keeps the run from being evidence: a target that stayed open without a reason, a tool error or a missing block. */
-export function findings({ targets, passed, open, errors, blocks, way }) {
+/**
+ * What keeps the run from being evidence: a target that stayed open without a reason, a tool error, a missing block, or a
+ * place where nothing was on offer although goals were open, so that the learner had to choose a learning area by hand. The
+ * last one was overlooked until 1 January 2027: the Abitur tasks of Politics and Economics stood in a catalog group with
+ * `release.kind: offer`, which the backend opens only on an explicit choice.
+ */
+export function findings({ targets, passed, open, errors, blocks, way, areas = [] }) {
   const missing = targets.filter(id => !passed.has(id) && !open.has(id))
   const unfinished = blocks.filter(block => ![...block.goalIds, block.taskId].every(id => passed.has(id)))
   return [
     ...missing.map(id => `The goal ${id} was never reached.`),
     ...unfinished.map(block => `The building block ${block.title} is not complete.`),
     ...way.filter(block => !block.closedByTask).map(block => `The building block ${block.title} did not end with its closing task.`),
+    ...areas.map(area => `After ${area.after} goals nothing was on offer, and the learner had to choose the area ${area.title}.`),
     ...errors.map(error => `A tool answered with an error: ${error}`),
   ]
 }
@@ -264,7 +270,7 @@ export function nextArea(navigation, { goalsOf, isOpen, tried = [], current }) {
 export function routeDocument({ course, mode, connector, backendCommit, run }) {
   const way = blocksOnTheWay(run.steps, course.blocks)
   const own = new Set(course.targets)
-  const problems = findings({ targets: course.targets, passed: run.passed, open: course.open, errors: [], blocks: course.blocks, way })
+  const problems = findings({ targets: course.targets, passed: run.passed, open: course.open, errors: [], blocks: course.blocks, way, areas: run.areas })
   const titleOf = id => course.goals.get(id)?.title ?? id
   const terms = unique(course.blocks.map(block => block.term))
   return {

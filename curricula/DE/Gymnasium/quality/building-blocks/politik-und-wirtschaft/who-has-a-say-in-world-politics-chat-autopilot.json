@@ -1,0 +1,788 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "48ec98f9-3c56-5a1e-a18a-c8cfd116ed6c",
+ "label": "who-has-a-say-in-world-politics",
+ "title": "Wer in der Weltpolitik mitredet",
+ "taskId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+ "contentSha256": "sha256:7b9b39be867715da84b3eb19e22b2d0960e5d9009096c2a9e60b54d1372ae35c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:01880af8cc06ff1a67006f61c1e285b74b84a1b5cd77b0adeff61affb49d928d",
+   "sha256": "sha256:f207329b8042e3cc91a9638eab4848ad47b2d7c904d8f61c8dd2c017741dd484",
+   "bytes": 472666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 97,
+   "firstGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+   "chosenBy": "backend",
+   "startedInTurn": 96
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+     "completed": true,
+     "turn": 104,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 100,
+   "conversation": 19,
+   "stoppedAtGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 101,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e23e9b0fbb674a037a36d7768259418dac40bcf6558d980290bce9e2118df0a3",
+    "rubricRevision": "sha256:6296651e440fd15bd90093cbcdd3c70b8f487c436852a7be064d40bc3a1f2990",
+    "fingerprint": "sha256:7e1d7c4d22816d3ac5b94814fa029e60928da5c3cde6d276d0ec1d8a00b35347",
+    "passedAt": "2027-01-01T11:44:12.888995Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 105,
+   "taskCoverage": 1,
+   "handedInTurn": 106,
+   "evaluatedInTurn": 106,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 106,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 106,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e23e9b0fbb674a037a36d7768259418dac40bcf6558d980290bce9e2118df0a3",
+    "rubricRevision": "sha256:6296651e440fd15bd90093cbcdd3c70b8f487c436852a7be064d40bc3a1f2990",
+    "fingerprint": "sha256:7e1d7c4d22816d3ac5b94814fa029e60928da5c3cde6d276d0ec1d8a00b35347",
+    "passedAt": "2027-01-01T11:44:12.888995Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+   "toTitle": "Folgen der Entgrenzung für die Demokratie erklären",
+   "to": {
+    "block": "democracy-across-borders",
+    "unitId": "991163bb-8e4e-5686-a522-36405d481c5e"
+   },
+   "turn": 106,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 96,
+   "goalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 104,
+   "goalId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:41:54.131Z",
+   "endedAt": "2027-01-01T11:42:30.375Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:42:31.442Z",
+   "endedAt": "2027-01-01T11:44:20.285Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd": "Akteure der Weltpolitik vergleichen",
+  "33e1cc40-adf3-5aae-815b-6e57c68daa17": "Wohin mit den alten Fischernetzen?",
+  "c3977c8c-4076-5629-9799-4dfd31ff20e6": "Folgen der Entgrenzung für die Demokratie erklären",
+  "c9f00b77-fcc0-5303-ac92-74e1394b038f": "Sauberer Strom an Land und weniger Abgase auf See",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.5492,
+  "learnerUsd": 0.1402,
+  "totalUsd": 0.6894
+ },
+ "startedAt": "2027-01-01T11:41:54.131Z",
+ "finishedAt": "2027-01-01T11:44:20.285Z",
+ "transcript": [
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Jahresausstoß an Land**\n\nRechnung: Bevölkerung × BIP je Kopf × CO₂ je Tausend Euro (Ergebnis in Mio. t)\n\n| Land | früher | heute | Veränderung | Ursache |\n|---|---|---|---|---|\n| Ranu | 12 · 4 · 1 = 48 | 18 · 4 · 0,75 = 54 | +6 | mehr Menschen, teils durch bessere Technik ausgeglichen |\n| Selo | 12 · 8 · 0,5 = 48 | 12 · 10 · 0,5 = 60 | +12 | höheres BIP je Kopf |\n| Tavin | 12 · 15 · 0,5 = 90 | 12 · 15 · 0,4 = 72 | −18 | bessere Technik |\n\nRanu ohne bessere Technik: 18 · 4 · 1 = 72. Das Bevölkerungswachstum allein hätte also +24 gebracht, die Technik spart 72 − 54 = 18, übrig bleiben +6.\n\nZusammen: früher 48 + 48 + 90 = 186, heute 54 + 60 + 72 = 186. Der gemeinsame Ausstoß ist **unverändert**.\n\n**B. Strom in Ranu**\n\nFrüher: ¾ von 12 Mio. = 9 Mio. (75 %). Heute: 12 von 18 Mio. = 66,7 %. Die Meldung stimmt also: 3 Mio. mehr Menschen haben Strom, aber der Anteil ist gesunken.\n\nFür 75 % bräuchte man 0,75 · 18 = 13,5 Mio., also **1,5 Mio. zusätzlich**.\n\nRanu ist von 12 auf 18 Mio. gewachsen. Um den Anteil zu halten, müssen daher 13,5 statt 9 Mio. versorgt werden, also 4,5 Mio. mehr. Selo hat weiter 12 Mio. Einwohner, dort reicht dieselbe Zahl Versorgter für denselben Anteil.\n\nMit Diesel erreicht Ranu 13,5 Mio. (75 %), stößt aber mehr CO₂ aus. Mit Solar sind es nur 12,9 Mio. (ca. 71,7 %), ohne zusätzlichen Ausstoß, aber 0,6 Mio. fehlen zum früheren Anteil. Weil das Geld begrenzt ist und immer mehr Menschen Strom brauchen, geht mehr Entwicklung hier auf Kosten der Umwelt und umgekehrt.\n\n**C. Hafenau und Küstenfeld**\n\n- Hafenau: hohe Abgabe → Treibstoff wird teurer → Reedereien wollen Verbrauch sparen → mehr Nachfrage nach sparsamen Antrieben → mehr Aufträge für die Werften → Arbeitsplätze werden gesichert oder entstehen.\n- Küstenfeld: hohe Abgabe → Treibstoff wird teurer → Reedereien verbrauchen weniger oder steigen um → weniger Nachfrage nach herkömmlichem Treibstoff → weniger Produktion → Arbeitsplätze sind gefährdet.\n\nBeide können das Klimaziel wollen, aber Nutzen und Kosten sind ungleich verteilt. Deshalb streiten sie über die Höhe der Abgabe, und eine gemeinsame Position wird schwierig.\n\nHilfe für Küstenfeld: EU-Geld für die Umschulung der Beschäftigten und für die Umstellung der Betriebe auf klimaverträglichere Treibstoffe.\n\n**D. Beitrag der EU**\n\nDie 5 aus den geförderten Umbauten stecken schon in den 23. Richtig ist also: 7 + 23 = **30**. Das Ziel wird genau erreicht, nicht mehr als vollständig. 7 + 5 + 23 = 35 wäre doppelt gezählt. Außerdem ist die Abgabe weltweit und keine eigene Maßnahme der EU. Eigene Regel und Zuschüsse bringen nur 7 + 5 = 12, das sind 12 : 30 = **40 %**. Die Aussage ist falsch.\n\nFür einen erheblichen Beitrag: Die EU bewirkt mit Regel und Zuschüssen 40 % des Ziels. Mit ihrer gemeinsamen Position und den zugesagten Zuschüssen kann sie außerdem mehrere Staaten für die hohe Abgabe gewinnen.\n\nFür die Begrenzung: Die übrigen 18 (60 %) hängen an der Abgabe, die die EU nicht allein beschließen kann. Auch ihre gemeinsame Position ist wegen des Streits noch nicht sicher.\n\nUrteil: Der Beitrag ist erheblich, aber allein nicht ausreichend. Für das Erreichen des Ziels wiegt die Begrenzung schwerer, weil der größere Teil von der Zustimmung anderer abhängt. Die 18 darf man aber auch nicht ganz ohne die EU sehen, weil ihre Unterstützung für manche Staaten Bedingung ist.\n\nOffene Bedingung: Genug der noch unentschiedenen Staaten müssen der hohen Abgabe zustimmen, damit sie weltweit zustande kommt. Die Zahlen sind außerdem nur Schätzungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung ist die Prüfung damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Ausstoß | 3 / 3 | Alle Werte stimmen. Du hast die drei Ursachen getrennt, mit 72 Mio. t den Technikeffekt gezeigt und die gleichbleibende Summe von 186 Mio. t genannt. |\n| **B** Strom | 3 / 3 | Anzahl und Anteil sind sauber unterschieden, der Vergleich mit Selo passt, und Diesel und Solar hast du an beiden Zielen gemessen. |\n| **C** Abgabe | 3 / 3 | Zwei vollständige Wirkungsketten, der Verteilungskonflikt und eine konkrete Hilfe. |\n| **D** EU-Beitrag | 3 / 3 | Du hast die Doppelzählung aufgedeckt, abgewogen und eine offene Bedingung genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **D:** Die Musterlösung gewichtet als Beispiel den Einfluss der EU stärker, du die Begrenzung. Beides zählt, wenn es begründet ist.\n- **C:** Ein zusätzlicher Gedanke: Neue Stellen in Hafenau helfen den Beschäftigten in Küstenfeld nur, wenn sie diese auch übernehmen können. Das spricht etwa für Umschulungen zur Wartung sparsamer Antriebe.\n- **A:** Tavin senkt seinen Ausstoß am stärksten, hat aber trotzdem weiterhin den höchsten der drei Länder.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema **„Akteure der Weltpolitik vergleichen“**.\n\nIst es okay, so weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 18.2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "b3ada962-330b-5eb1-8b6b-f5b0b8b85e4c",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 50,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Akteure der Weltpolitik vergleichen\n\nDazu ein erfundener Fall:\n\n> Nach starkem Regen steigt ein Fluss. Die Bürgermeisterin einer Stadt am Unterlauf erfährt erst vom Hochwasser, als das Wasser schon die ersten Straßen erreicht. Flussaufwärts, im Nachbarstaat, wusste man seit Stunden davon.\n\n**Wer kann dafür sorgen, dass die Warnung künftig früher ankommt?**\n\nDabei können fünf Arten von Akteuren mitreden:\n\n- der **Staat**\n- eine **internationale Organisation**, etwa eine durch Vertrag gegründete Flussgemeinschaft\n- ein **informeller Zusammenschluss**, also eine Runde ohne Gründungsvertrag wie G7 oder G20\n- eine **Nichtregierungsorganisation (NGO)**\n- ein **Unternehmen**\n\nWas ist deine erste Idee? Such dir zwei davon aus und überleg: Was könnte jeder tun, warum hätte er ein Interesse daran, und kann er andere dazu verpflichten?\n\nDu musst noch nichts sicher wissen. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir den Fall gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Nachbarstaat könnte seine Pegeldaten sofort an die Stadt weitergeben. Er hat daran Interesse, weil er selbst auch Warnungen von anderen brauchen kann, aber zwingen kann ihn wohl niemand, solange er sich nicht selbst dazu verpflichtet hat. Eine Flussgemeinschaft könnte genau so eine Meldepflicht per Vertrag festlegen, weil ihr Zweck die gemeinsame Arbeit am Fluss ist, und die gilt dann für die Staaten, die den Vertrag unterschrieben haben.",
+   "coach": [
+    "Das ist ein guter Start. Du unterscheidest schon zwischen **Interesse** (auf Gegenseitigkeit hoffen) und **Verbindlichkeit** (erst durch eine Selbstverpflichtung, etwa einen Vertrag).\n\nZwei Ergänzungen:\n\n- **Staat:** Innerhalb seiner Grenzen kann der Nachbarstaat durchaus zwingen, zum Beispiel seine Messstationen per Gesetz zur Warnung verpflichten. Über die Behörden eines anderen Staates bestimmt er dagegen nicht.\n- **Internationale Organisation:** Der Vertrag bindet die Staaten, die ihm beigetreten sind. Beschließt später der Rat der Flussgemeinschaft etwas, bindet das nur, wenn der Vertrag ihm für diese Frage verbindliche Entscheidungen erlaubt und er auch so entscheidet. Sonst ist es bloß ein Rat an die Mitglieder.\n\nJetzt zu den anderen drei, am selben Fluss:\n\n1. Die Regierungen der Region sagen sich in einer **lockeren Runde** ohne Gründungsvertrag zu, bei Hochwasser gemeinsam Umleitungen zu planen.\n2. Ein **unabhängiger Verein** will Menschen auf abgelegenen Campingplätzen schützen. Im Stadtrat hat er keine Stimme.\n3. Ein **privater Wetterdienst** überlegt, Warnungen kostenlos aufs Handy zu schicken.\n\n**Wie kann jeder der drei etwas bewirken, welches Interesse steckt jeweils dahinter, und wo endet sein Einfluss?** Ein bis zwei Sätze pro Akteur reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Akteure der Weltpolitik vergleichen\n\nEs geht darum, wer in der Weltpolitik mitredet, was diese Akteure tun können und wie viel Einfluss sie haben: Staaten, internationale Organisationen, Runden wie G7 und G20, NGOs und Unternehmen.\n\n**Ein erfundener Fall zum Einstieg:** Nach starkem Regen steigt ein Fluss. Im Nachbarstaat flussaufwärts weiß man seit Stunden Bescheid. Die Bürgermeisterin einer Stadt flussabwärts erfährt aber erst vom Hochwasser, als das Wasser schon die ersten Straßen erreicht.\n\n**Wer könnte dafür sorgen, dass die Warnung künftig früher ankommt?** Nenne ein oder zwei Akteure und sag, mit welchem Mittel sie das erreichen könnten. Eine erste Vermutung reicht.\n\nWenn dir das Thema noch neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Die beiden Nachbarstaaten könnten einen Vertrag schließen, der den Staat flussaufwärts verpflichtet, Pegeldaten und Warnungen sofort weiterzugeben. Eine internationale Organisation, zum Beispiel eine gemeinsame Flusskommission, könnte dafür ein Meldesystem einrichten und überwachen, ob es funktioniert, sie kann die Staaten aber wahrscheinlich nicht dazu zwingen.",
+   "coach": [
+    "Das ist eine gute Vermutung. Du nennst mit dem Vertrag ein passendes Mittel und trennst zwischen Einrichten, Überwachen und Erzwingen.\n\n**Eine Ergänzung:** Ob eine internationale Organisation Staaten verpflichten kann, hängt davon ab, was ihr Gründungsvertrag erlaubt. Manche dürfen nur empfehlen, andere in bestimmten Fragen verbindlich entscheiden. Das heißt aber noch nicht, dass sie die Einhaltung auch erzwingen können.\n\nProbier das jetzt an einem neuen Fall mit weiteren Akteuren aus.\n\n### Eine Ausbildung, die auch jenseits der Grenze zählt\n\nIn mehreren Modellländern finden ausgebildete Fachkräfte jenseits der Grenze schwer Arbeit. Betriebe können den Zeugnissen oft nicht entnehmen, welche Arbeiten jemand gelernt hat. Der Fall ist erfunden.\n\n- Die Bildungsministerinnen und Bildungsminister treffen sich ohne Gründungsvertrag in der **Bildungsrunde**. Um den Wechsel in einen anderen Staat zu erleichtern, versprechen sie in einer gemeinsamen Erklärung, die Zeugnisse verständlicher zu machen.\n- Die Staaten haben durch Vertrag das **Amt für Berufsbildung** gegründet. Es darf für die Mitgliedstaaten verbindlich festlegen, welche Angaben ein Zusatzblatt zum Zeugnis enthalten muss. Ob ein ausländischer Abschluss für die Arbeit als Elektriker ausreicht, entscheidet in jedem Staat die zuständige Behörde nach den dortigen Gesetzen.\n- Im **Verein Berufsbrücke** arbeiten Fachkräfte aus mehreren Ländern unabhängig von staatlichen Stellen und ohne Gewinnabsicht zusammen. Sie wollen faire Chancen bei Bewerbungen. Sie zeigen dem Amt an abgelehnten Bewerbungen, dass Angaben zur praktischen Ausbildung fehlen. Das Amt nennt diesen Bericht als Grund dafür, dass es solche Angaben auf dem Zusatzblatt verlangt.\n- Eine private **Werkstattkette** sucht dringend Personal für ihre Aufträge. Sie lädt jetzt alle Bewerberinnen und Bewerber zum Gespräch ein, deren Zusatzblatt Erfahrung mit bestimmten Reparaturen belegt.\n\n**a)** Vergleiche Bildungsrunde und Amt. Wer gehört jeweils zusammen? Was sollen sie erreichen, und mit welchen Mitteln können sie das tun? Erkläre, was die Staaten rechtlich bindet.\n\n**b)** Vergleiche Verein und Werkstattkette nach den Menschen, die hinter ihnen stehen, ihrem Interesse und ihrem Einfluss auf den Weg zu einer Stelle.\n\n**c)** Ein Bewerber erhält eine Einladung zum Gespräch. Er meint, damit sei sein Abschluss im anderen Staat auch behördlich anerkannt. Erkläre den Denkfehler. Welche Entscheidung welcher Stelle müsste er dafür nachweisen?\n\n**d)** Ein Bericht nennt das neue Zusatzblatt ein Beispiel für **Global Governance**, also dafür, dass Beteiligte über Grenzen hinweg gemeinsame Regeln entwickeln oder ihr Handeln bei einem gemeinsamen Problem abstimmen. Begründe diese Einordnung. Nenne eine Frage zum Erfolg des Zusatzblatts, die sich mit den Angaben noch nicht beantworten lässt.\n\nAntworte gern in Stichpunkten und in deinem Tempo. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bildungsrunde und Amt**\n\n*Bildungsrunde*\n- Wer: die Bildungsministerinnen und Bildungsminister der Staaten, ohne Gründungsvertrag (so ähnlich wie G7 oder G20)\n- Ziel: den Wechsel in einen anderen Staat erleichtern, indem Zeugnisse verständlicher werden\n- Mittel: sich treffen, absprechen, gemeinsam etwas erklären und politischen Druck erzeugen. Die Ministerinnen und Minister können das dann zu Hause anstoßen.\n- Bindung: Die Erklärung ist ein politisches Versprechen und rechtlich nicht bindend. Wer es nicht einhält, riskiert höchstens Kritik und Ansehensverlust.\n\n*Amt für Berufsbildung*\n- Wer: die Mitgliedstaaten, die es durch Vertrag gegründet haben (internationale Organisation)\n- Ziel laut Aufgabe: Das steht nicht ausdrücklich da. Aus seiner Befugnis schließe ich, dass es Zeugnisse über Grenzen hinweg verständlich und vergleichbar machen soll.\n- Mittel: verbindlich festlegen, welche Angaben das Zusatzblatt enthalten muss\n- Bindung: Durch den Vertrag sind die Mitgliedstaaten an diese Festlegungen rechtlich gebunden. Das Amt entscheidet aber nicht, ob ein Abschluss anerkannt wird. Von Zwangsmitteln bei Verstößen steht nichts da.\n\n**b) Verein und Werkstattkette**\n\n*Verein Berufsbrücke (NGO)*\n- Menschen: Fachkräfte aus mehreren Ländern, unabhängig vom Staat, ohne Gewinnabsicht\n- Interesse: faire Chancen bei Bewerbungen\n- Einfluss: indirekt. Er kann nichts selbst beschließen, liefert dem Amt aber Belege aus abgelehnten Bewerbungen. Das hat die Regel beeinflusst, weil das Amt den Bericht als Grund nennt. Damit wirkt er auf den Weg zur Stelle für viele Bewerber.\n\n*Werkstattkette (Unternehmen)*\n- Menschen: Dazu sagt der Fall nur, dass sie privat ist. Dahinter stehen vermutlich Eigentümer und Leitung.\n- Interesse: dringend Personal finden, um Aufträge zu erfüllen und damit Geld zu verdienen\n- Einfluss: direkt, aber nur bei ihren eigenen Stellen. Sie entscheidet, wen sie zum Gespräch einlädt und vermutlich auch einstellt. Die Regeln für das Zusatzblatt legt sie nicht fest.\n\n**c) Denkfehler**\n- Die Einladung ist eine Entscheidung eines privaten Betriebs. Sie zeigt nur, dass die Kette seine Erfahrung interessant findet.\n- Auch das Zusatzblatt ist keine Anerkennung, es beschreibt nur, was er gelernt hat.\n- Nachweisen müsste er eine Entscheidung der zuständigen Behörde des anderen Staates, dass sein Abschluss nach den dortigen Gesetzen für die Arbeit als Elektriker ausreicht.\n\n**d) Global Governance**\n- Es gibt ein gemeinsames Problem über Grenzen hinweg: Betriebe verstehen ausländische Zeugnisse nicht.\n- Mehrere Arten von Akteuren wirken mit: Die Staaten haben das Amt gegründet, das Amt legt die Regel fest, der Verein bringt Erfahrungen ein und die Kette nutzt das Blatt.\n- So entsteht eine gemeinsame Regel, ohne dass es eine Weltregierung gibt. Die Anerkennung bleibt trotzdem bei den einzelnen Staaten.\n- Offene Frage: Finden Fachkräfte aus anderen Staaten durch das Zusatzblatt wirklich häufiger eine passende Stelle als vorher? Dafür bräuchte man Zahlen zu Einladungen und Einstellungen vor und nach der Einführung. Eine Einladung zum Gespräch ist ja noch keine Stelle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine starke Abgabe. Besonders gut gelungen:\n\n- Bei **a)** trennst du klar zwischen politischem Versprechen und rechtlicher Bindung. Du sagst auch offen, was der Fall nicht hergibt.\n- Bei **b)** unterscheidest du den indirekten Einfluss des Vereins auf die Regel vom direkten, aber begrenzten Einfluss der Kette.\n- Bei **c)** hältst du Einladung, Zusatzblatt und behördliche Anerkennung sauber auseinander.\n- Bei **d)** ist deine offene Frage gut prüfbar, mit dem richtigen Hinweis, dass eine Einladung noch keine Stelle ist.\n\nEin Akteur kam bisher nur am Rand vor: **der Staat** selbst. Dazu noch eine kurze Aufgabe.\n\n**Ölreste vor Ilmar (erfunden):** An den Stränden des Küstenstaats Ilmar landen immer wieder Ölreste. Sie stammen von Schiffen, die im Nachbarstaat registriert sind und ihr Öl dort im Hafen laden. Hotels und Fischer in Ilmar verlieren Einnahmen. Eine Umweltorganisation fordert rasches Handeln.\n\n1. Was macht Ilmar zu einem Staat, anders als die Umweltorganisation?\n2. Welche Aufgabe und welche Interessen hat Ilmars Regierung in diesem Fall?\n3. Was kann Ilmar selbst verbindlich tun, und wo endet seine Macht gegenüber dem Nachbarstaat?\n4. Wie groß ist sein Einfluss auf eine Lösung, verglichen mit dem der Umweltorganisation?\n\nEin paar Stichpunkte pro Frage reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Was macht Ilmar zum Staat?**\n- Ilmar hat ein Staatsgebiet, ein Staatsvolk und eine Staatsgewalt. Die Regierung kann also für alle im Gebiet verbindliche Regeln setzen und sie mit Behörden, Polizei und Gerichten durchsetzen.\n- Die Umweltorganisation ist ein privater Zusammenschluss. Sie kann informieren, Druck machen und Vorschläge liefern, aber keine Gesetze erlassen.\n\n**2. Aufgabe und Interessen der Regierung**\n- Aufgabe: Strände, Umwelt und die Menschen im Land schützen.\n- Interessen: Hotels und Fischer sollen keine Einnahmen mehr verlieren, damit auch Arbeitsplätze und Steuern erhalten bleiben. Außerdem will sie vermutlich wiedergewählt werden (falls es dort Wahlen gibt) und den Streit mit dem Nachbarstaat nicht eskalieren lassen, etwa wegen des Handels.\n\n**3. Was kann Ilmar verbindlich tun, und wo ist Schluss?**\n- Im eigenen Gebiet, also an Land, in den Häfen und im Küstenmeer, kann es Regeln erlassen und kontrollieren, zum Beispiel das Ablassen von Öl verbieten und bestrafen. Auf See gibt es dafür wahrscheinlich auch Grenzen durch das Seerecht, die genauen kenne ich aber nicht.\n- Dafür muss man nachweisen, von welchem Schiff das Öl stammt. Dass die Schiffe im Nachbarstaat laden, beweist noch nicht, welches Schiff die Reste verursacht hat.\n- Dem Nachbarstaat kann Ilmar nichts vorschreiben, weder für dessen Häfen noch für die Kontrolle seiner registrierten Schiffe. Es kann nur verhandeln, einen Vertrag vorschlagen oder das Thema in eine internationale Organisation bringen. Vor ein internationales Gericht kann es nur, wenn dieses dafür zuständig ist.\n\n**4. Einfluss im Vergleich**\n- Ilmar hat mehr Einfluss: Es kann selbst Gesetze erlassen und kontrollieren und als Staat Verträge schließen.\n- Die Organisation wirkt indirekt, indem sie Ölfunde dokumentiert, die Öffentlichkeit informiert und beide Regierungen unter Druck setzt. Das kann trotzdem wichtig sein, wenn die Regierung sonst nichts tut.\n- Allein kann aber auch Ilmar das Problem wohl nicht ganz lösen, weil es dafür die Mitarbeit des Nachbarstaats braucht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du beherrschst „Akteure der Weltpolitik vergleichen“, und das ist gespeichert.**\n\n- **Staat und Organisation:** Du erklärst Gebiet, Volk und Staatsgewalt und grenzt davon ab, was ein privater Zusammenschluss kann.\n- **Interessen:** Du trennst die Schutzaufgabe von wirtschaftlichen und politischen Interessen und kennzeichnest Vermutungen als solche.\n- **Grenzen der Macht:** Ilmar kann im eigenen Bereich Regeln setzen, dem Nachbarstaat aber nichts vorschreiben. Auch dein Hinweis, dass der Ladehafen noch nicht das verursachende Schiff beweist, ist sehr gut.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wohin mit den alten Fischernetzen?“** mit 12 Punkten. Du bearbeitest sie wie eine Klausur selbstständig und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wohin mit den alten Fischernetzen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und schick sie mir zusammen als eine vollständige Abgabe.\n\n---\n\n### Material zum erfundenen Fall\n\nAlte Fischernetze aus Kunststoff treiben zwischen den Küsten mehrerer Modellländer. Die Regierungen wollen die Kosten der Strandreinigung senken.\n\nDie Küstenstaaten haben durch Vertrag den **Meeresrat** gegründet. Damit die Mengen vergleichbar sind, schreibt er den Mitgliedstaaten verbindlich vor, wie sie die Rückgabe alter Netze melden müssen. Zur Rückgabe selbst darf er laut Vertrag nur Empfehlungen aussprechen. Er empfiehlt eine allgemeine Rückgabepflicht.\n\nIn der **Küstenrunde** treffen sich die Regierungen derselben Staaten ohne Gründungsvertrag. Damit keine Flotte höhere Kosten tragen muss als die anderen, versprechen sie im Konsens, überall eine Rückgabepflicht einzuführen.\n\nIm **Modellland** darf die Regierung Gesetze vorschlagen. Nur das Parlament kann alle heimischen Fischereibetriebe zur Rückgabe verpflichten. Es hat noch nicht entschieden.\n\nIm unabhängigen Verein **Netzspur** arbeiten Taucherinnen und Taucher ohne Gewinnabsicht zum Schutz von Meerestieren. Sie veröffentlichen eine Karte mit Fundorten alter Netze. Die Regierung nennt diese Karte als Grund, warum ihr Gesetzentwurf nun auch Sammelstellen in kleinen Häfen vorsieht.\n\nDer private **Fischgroßhändler** will einen einträglichen Auftrag von Geschäften behalten, die Rückgabebelege verlangen. Er kündigt an, künftig nur noch Fisch von Betrieben mit Beleg zu kaufen. Danach geben mehr seiner Lieferbetriebe Netze zurück. Gleichzeitig beginnt der Haupthafen, alte Netze kostenlos anzunehmen.\n\nBisher nimmt nur der Haupthafen Netze zurück. Für manche kleine Boote kostet die Fahrt dorthin einen Arbeitstag. Andere Händler verlangen keinen Beleg.\n\n### Aufgaben\n\n**A.** Ordne Netzspur und den Fischgroßhändler je einem Akteurstyp zu. Vergleiche ihre Aufgaben, ihre Interessen und die Mittel, mit denen sie andere beeinflussen wollen. Nimm nur für diesen Teil an, die Geschäfte verlangen künftig keine Rückgabebelege mehr. Erkläre, wie sich das auf den Anreiz des Händlers auswirkt, selbst Belege zu verlangen, und was es für die Arbeit von Netzspur bedeutet. Gib außerdem an, wer hinter dem Verein und dem Unternehmen steht.\n\n**B.** Die Regierung eines anderen Mitgliedstaats meldet die Rückgaben nach den Vorgaben des Meeresrats, lehnt aber eine Rückgabepflicht ab. Sie erklärt, damit erfülle sie alle rechtlich bindenden internationalen Vorgaben aus dem Material. Prüfe die Aussage für beide Handlungen der Regierung. Welche Vorgaben gelten jeweils, und für wen sind sie rechtlich bindend? Vergleiche dazu Modellland, Meeresrat und Küstenrunde. Wer handelt jeweils, mit welcher Aufgabe und mit welchen Mitteln? Nenne auch den Nachteil, den die Küstenrunde vermeiden will.\n\n**C.** Ein Abgeordneter sagt: „Über das Gesetz stimmen nur wir ab. Also kann weder der Verein noch der Großhändler bisher etwas bewirkt haben.“ Beurteile die Behauptung. Untersuche für beide Beteiligten, was sich verändert hat und wie sicher sich die Veränderung auf ihr Handeln zurückführen lässt. Nenne zusätzlich eine konkrete Information, die helfen würde, den Einfluss des Händlers genauer zu prüfen.\n\n**D.** Soll das Parlament des Modelllands die Rückgabepflicht mit den geplanten Sammelstellen beschließen oder vorerst auf eine gesetzliche Pflicht verzichten? Erkläre zunächst, warum die Zusammenarbeit der Küstenstaaten ein Beispiel für Global Governance ist. Wäge für deine Entscheidung zwei Gründe aus dem Material gegeneinander ab, einen für jede Möglichkeit. Unterscheide dabei die erwarteten Folgen von dem Wert, der für dein Urteil ausschlaggebend ist. Nenne zum Schluss eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Netzspur und Fischgroßhändler** (nur hier: Geschäfte verlangen keine Belege mehr)\n\n| | Netzspur | Fischgroßhändler |\n|---|---|---|\n| Typ | NGO (unabhängig, ohne Gewinnabsicht) | privates Unternehmen |\n| Wer steht dahinter | Taucherinnen und Taucher | private Eigentümer und Leitung (im Material nicht genauer genannt) |\n| Aufgabe | Meerestiere schützen | mit Fisch handeln |\n| Interesse | weniger alte Netze im Meer | Gewinn, vor allem den einträglichen Auftrag behalten |\n| Mittel | Karte mit Fundorten veröffentlichen, also informieren und öffentlich Druck machen | nur noch bei Betrieben mit Beleg kaufen, also wirtschaftlicher Druck |\n\n- **Händler ohne Belegforderung der Geschäfte:** Sein Hauptgrund fällt weg, weil er den Auftrag auch ohne Beleg behält. Die Forderung könnte ihn sogar Lieferanten kosten, die dann an andere Händler verkaufen. Der Anreiz sinkt also deutlich. Er könnte trotzdem dabei bleiben, etwa für seinen Ruf, das ist aber nur eine Vermutung.\n- **Netzspur:** Ihr Ziel und ihre Arbeit hängen nicht am Auftrag, sie kann weiter kartieren. Wenn der wirtschaftliche Druck wegfällt, wird ihre Arbeit eher wichtiger, etwa um auf eine gesetzliche Pflicht zu drängen.\n\n**B. Aussage der anderen Regierung**\n\n- **Melden:** Der Meeresrat schreibt die Art der Meldung verbindlich vor. Das bindet alle Mitgliedstaaten rechtlich, weil sie ihn per Vertrag gegründet und ihm das erlaubt haben. Die Regierung erfüllt diese Vorgabe.\n- **Rückgabepflicht ablehnen:** Der Meeresrat darf dazu nur empfehlen, das bindet nicht. Die Küstenrunde hat die Pflicht zwar im Konsens versprochen, aber ohne Gründungsvertrag ist das nur eine politische Zusage. Die Ablehnung bricht also kein Recht aus dem Material, wohl aber das Versprechen. Das kann Vertrauen und Ansehen kosten.\n- **Ergebnis:** Rechtlich hat die Regierung recht. Politisch ist die Sache damit nicht erledigt.\n\nVergleich:\n- **Modellland:** Ein Staat. Die Regierung schlägt Gesetze vor, das Parlament beschließt sie. Aufgabe hier: über die Rückgabe im eigenen Land entscheiden (und Kosten der Strandreinigung senken). Mittel: ein Gesetz, das alle heimischen Fischereibetriebe verpflichtet.\n- **Meeresrat:** Internationale Organisation der Küstenstaaten. Aufgabe: Mengen vergleichbar machen und sich mit der Rückgabe befassen. Mittel: verbindliche Meldevorgaben, bei der Rückgabe nur Empfehlungen.\n- **Küstenrunde:** Regierungen derselben Staaten ohne Vertrag. Aufgabe: sich politisch abstimmen. Mittel: Versprechen im Konsens. Sie will vermeiden, dass eine Flotte höhere Kosten trägt als die anderen, also einen Wettbewerbsnachteil.\n\n**C. „Weder Verein noch Großhändler haben etwas bewirkt“**\n\nDie Behauptung ist falsch. Richtig ist nur, dass allein das Parlament das Gesetz beschließt. Einfluss gibt es aber auch vor der Abstimmung und außerhalb des Gesetzes.\n- **Netzspur:** Verändert hat sich der Gesetzentwurf, er sieht jetzt Sammelstellen in kleinen Häfen vor. Die Zurechnung ist ziemlich sicher, weil die Regierung selbst die Karte als Grund nennt. Ob es der einzige Grund war, weiß man nicht. Ob das Gesetz kommt, ist offen.\n- **Händler:** Verändert hat sich, dass mehr seiner Lieferbetriebe Netze zurückgeben. Die Zurechnung ist unsicher, weil gleichzeitig der Haupthafen begonnen hat, Netze kostenlos anzunehmen. Beides kann gewirkt haben.\n- **Zusätzliche Information:** Wie haben sich im selben Zeitraum die Rückgaben von Betrieben entwickelt, die an Händler ohne Belegpflicht liefern und den Haupthafen genauso gut erreichen? Steigen sie dort viel weniger, spricht das für einen Einfluss des Händlers.\n\n**D. Entscheidung**\n\n- **Global Governance:** Alte Netze treiben über Grenzen hinweg, ein Staat allein kann das nicht lösen. Die Staaten stimmen sich über den Meeresrat (verbindliche Meldungen, Empfehlung) und die Küstenrunde (Versprechen) ab, und auch NGO und Unternehmen wirken mit. Eine Weltregierung gibt es dabei nicht.\n- **Grund für die Pflicht:** Sie gilt für alle heimischen Betriebe, auch für die, deren Händler keinen Beleg verlangen. Erwartete Folge: mehr zurückgegebene Netze, weniger Gefahr für Meerestiere und vermutlich geringere Kosten der Strandreinigung.\n- **Grund gegen die Pflicht:** Für manche kleine Boote kostet die Fahrt zum Haupthafen einen Arbeitstag. Erwartete Folge: Verdienstausfall für die, die sich das am wenigsten leisten können. Die Sammelstellen sind erst geplant.\n- **Urteil:** Ich würde die Pflicht mit den Sammelstellen beschließen. Ausschlaggebend ist für mich der Wert Umweltschutz, auch mit Blick auf spätere Generationen. Die faire Belastung der kleinen Boote ist auch wichtig, aber die Sammelstellen entschärfen das Problem. Dass die Pflicht wirklich mehr Netze zurückbringt, ist eine Erwartung und noch nicht belegt.\n- **Bedingung für ein anderes Urteil:** Wenn die Sammelstellen nicht finanziert werden oder beim Start der Pflicht nicht offen sind, würde ich vorerst auf die Pflicht verzichten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung „Wohin mit den alten Fischernetzen?“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Du vergleichst beide Akteure mit Interessen und Mitteln. Du erkennst, dass nur der Anreiz des Händlers sinkt, der Verein aber weiter Grund zur Arbeit hat. |\n| **B** | 3/3 | Du trennst die verbindliche Meldevorgabe von Empfehlung und politischer Zusage und nennst den befürchteten Kostennachteil. |\n| **C** | 3/3 | Du trennst Stimmrecht und Einfluss. Beim Händler nennst du die zweite mögliche Ursache und schlägst einen guten Vergleich vor. |\n| **D** | 3/3 | Du wägst beide Gründe ab, benennst deinen Wert, kennzeichnest Erwartungen als unbelegt und gibst eine konkrete Bedingung an. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Sie vergleicht Lieferbetriebe des Händlers mit ähnlichen Betrieben **am selben Hafen**, deren Händler keinen Beleg verlangen. Das entspricht deinem Vorschlag. Eine andere hilfreiche Information wäre, wie stark die Betriebe vom Händler als Käufer abhängen.\n- **D:** Auch das Gegenurteil wäre möglich: zunächst abwarten, bis kleine Boote eine Sammelstelle gut erreichen, weil faire Lastenverteilung Vorrang hat. Dagegen spricht, dass bei Betrieben, deren Händler keinen Beleg verlangen, dieser Anreiz zur Rückgabe fehlt.\n\nAls Nächstes käme **„Folgen der Entgrenzung für die Demokratie erklären“**: was mit der Macht und Kontrolle von Parlament, Regierung und Gerichten passiert, wenn Probleme über Grenzen reichen. Möchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "33e1cc40-adf3-5aae-815b-6e57c68daa17",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 15.5
+   }
+  }
+ ]
+}

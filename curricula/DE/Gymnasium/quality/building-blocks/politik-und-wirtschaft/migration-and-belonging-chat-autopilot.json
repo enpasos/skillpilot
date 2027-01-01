@@ -1,0 +1,892 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "fa4c092d-eba5-509d-ac16-63b8fa45ebce",
+ "label": "migration-and-belonging",
+ "title": "Kommen und bleiben",
+ "taskId": "468be962-32ac-5c6d-b930-f2635427e915",
+ "contentSha256": "sha256:b388c04c7d0550dd9931ce02a079bc1e52462d9cfeeb1f92db5e3ea70d2b0fac",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:d06b11abfa422b19f7442770cecbd3555f04b7a4e3db0e10a5b5c191afdbda0b",
+   "sha256": "sha256:c9b1be592fc93822f3d5bc60e8a4fd1b85d5e75d2f1ad744e711e20ff8c9d745",
+   "bytes": 518319,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 88,
+   "firstGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+   "chosenBy": "backend",
+   "startedInTurn": 87
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+     "completed": true,
+     "turn": 90,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+     "completed": true,
+     "turn": 94,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+     "completed": true,
+     "turn": 97,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 91,
+   "conversation": 15,
+   "stoppedAtGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 92,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "468be962-32ac-5c6d-b930-f2635427e915",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ef32c0a81f97a3da7e3b7d9a05dbabfb0a7110b859f06c7693cd110acad2aac4",
+    "rubricRevision": "sha256:b1f6d7150ebc5744f5e9bcf7d1b50989a968ea988b96b84d9cfd01516c48e3ab",
+    "fingerprint": "sha256:dcc93cb46a9ad093cbe0445813326ab741d5c410c263bb47f106f541c3210a8f",
+    "passedAt": "2027-01-01T11:41:25.229371Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 98,
+   "taskCoverage": 1,
+   "handedInTurn": 99,
+   "evaluatedInTurn": 99,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 99,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 99,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ef32c0a81f97a3da7e3b7d9a05dbabfb0a7110b859f06c7693cd110acad2aac4",
+    "rubricRevision": "sha256:b1f6d7150ebc5744f5e9bcf7d1b50989a968ea988b96b84d9cfd01516c48e3ab",
+    "fingerprint": "sha256:dcc93cb46a9ad093cbe0445813326ab741d5c410c263bb47f106f541c3210a8f",
+    "passedAt": "2027-01-01T11:41:25.229371Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+   "toTitle": "Einen soziologischen oder politischen Text erschließen",
+   "to": {
+    "block": "how-sociologists-describe-society",
+    "unitId": "6edc815f-6ca4-5f30-993c-51f6affa27a3"
+   },
+   "turn": 99,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 87,
+   "goalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 94,
+   "goalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 97,
+   "goalId": "468be962-32ac-5c6d-b930-f2635427e915",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 99,
+   "goalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:38:42.841Z",
+   "endedAt": "2027-01-01T11:39:27.614Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:39:29.825Z",
+   "endedAt": "2027-01-01T11:41:32.298Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9a273d03-a033-5f26-a4bb-50c1de568634": "Ursachen von Migration als Wirkungskette erklären",
+  "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd": "Migrationspolitik nach Kriterien beurteilen",
+  "8f909716-df89-54a0-bee6-e6bca319ad43": "Kulturen im Austausch untersuchen",
+  "468be962-32ac-5c6d-b930-f2635427e915": "Neue Pflegekräfte in Brückhafen",
+  "b8944e5d-c67f-51d0e-6165-470a4655f78d": "Einen soziologischen oder politischen Text erschließen",
+  "61e93d3e-0c07-5ae5-b050-916abb449e35": "Wer soll in das alte Verwaltungsgebäude von Hangwald einziehen?"
+ },
+ "cost": {
+  "coachUsd": 0.6326,
+  "learnerUsd": 0.145,
+  "totalUsd": 0.7776
+ },
+ "startedAt": "2027-01-01T11:38:42.841Z",
+ "finishedAt": "2027-01-01T11:41:32.298Z",
+ "transcript": [
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Altersaufbau Ende 2026**\n\n| Landkreis | Gesamt | unter 20 | ab 67 |\n|---|---|---|---|\n| Hangwald | 1 200 + 4 200 + 2 100 = **7 500** | 1 200 / 7 500 = **16 %** | 2 100 / 7 500 = **28 %** |\n| Seegrund | 2 420 + 6 380 + 2 200 = **11 000** | 2 420 / 11 000 = **22 %** | 2 200 / 11 000 = **20 %** |\n\nSeegrund hat zwar 100 Ältere mehr, aber Hangwald den um 8 Prozentpunkte höheren Anteil. Das liegt daran, dass Seegrund insgesamt viel größer ist. Im Alter von 20 bis 66 leben in Seegrund 6 380 − 4 200 = **2 180 Menschen mehr**.\n\n**B. Hangwald Ende 2032**\n\nÄltere in beiden Rechnungen: 2 100 + 240 = **2 340**\n\n| Annahme | Gesamt | Anteil ab 67 | Vergleich mit 2026 |\n|---|---|---|---|\n| ohne Wanderungen | **7 200** | 2 340 / 7 200 = **32,5 %** | 300 weniger Einwohner, Anteil +4,5 Punkte |\n| starker Zuzug | 7 200 + 1 800 = **9 000** | 2 340 / 9 000 = **26 %** | **1 500 mehr** Einwohner, Anteil −2 Punkte |\n\nDie Zahl der Älteren ist in beiden Fällen gleich, nur die Gesamtzahl ist verschieden. Ohne Wanderungen wächst die Gruppe der Älteren, während die Bevölkerung schrumpft. Bei starkem Zuzug kommen nur Menschen unter 67 dazu, deshalb sinkt der Anteil der Älteren, obwohl es nicht weniger Ältere sind.\n\n**C. Aussage der Sprecherin**\n- Natürliche Entwicklung: 66 − 156 = −90\n- Wanderungssaldo: 60 − (−90) = **+150**\n- Zuzüge: 150 + 210 = **360**\n- Probe: 66 − 156 + 360 − 210 = +60\n\n*„Der Zuschuss allein hat das Wachstum bewirkt“:* Das ist nicht belegt. Richtig ist nur, dass das Wachstum aus der Wanderung kommt. Der Zuschuss *könnte* wirken, weil er den Umzug für eine Ausbildung billiger macht und so manche eher nach Hangwald ziehen. Wir wissen aber nicht, wie viele ihn bekommen haben, wie alt die Zugezogenen sind und wie viele auch ohne Geld gekommen wären. Es fehlen auch Vergleichszahlen aus den Jahren davor. Zusätzliche Zuzüge durch den Zuschuss belegen die Daten also nicht.\n\n*„Damit verhindern wir die Alterung auf Dauer“:* Das ist so nicht haltbar. Junger Zuzug kann den Anteil der Älteren senken oder den Anstieg bremsen. Auf längere Sicht hängt das davon ab, ob wirklich zusätzliche Junge kommen, ob sie nach der Ausbildung bleiben, ob immer wieder neue nachkommen und wie sich Geburten und Sterbefälle entwickeln. Auch die Zugezogenen werden älter.\n\n**D. Empfehlung: Plan Wohnen**\n\nBedarf: 2 340 / 15 = 156 stufenlose Wohnungen. Vorhanden sind 140, also **fehlen 16** (in beiden Entwicklungen, weil die Zahl der Älteren gleich ist).\n\n| Noch fehlend | ohne Wanderungen | starker Zuzug |\n|---|---|---|\n| Plan Wohnen: Wohnungen / Zimmer | 16 − 16 = **0** / **18** | 16 − 16 = **0** / **54** |\n| Plan Ausbildung: Wohnungen / Zimmer | **16** / 0 (18 Zimmer über Bedarf) | **16** / 54 − 36 = **18** |\n\n**Abwägung:** Mit Plan Wohnen wird der Mangel für 16 ältere Menschen in beiden Fällen ganz behoben. Dafür müssen 18 oder sogar 54 Auszubildende weiter einen langen Arbeitsweg bewältigen. Das ist eine deutliche Last, und es sind mehr Personen als auf der anderen Seite. Außerdem könnte es den Zuzug Junger bremsen (Vermutung).\n\n**Schwerer wiegt für mich** trotzdem die Selbstständigkeit. Wer ohne passende Wohnung schon zum Verlassen der Wohnung Hilfe braucht, kann nicht selbst entscheiden, wann er einkauft, Freunde trifft oder an Veranstaltungen teilnimmt. Ein langer Arbeitsweg kostet viel Zeit und Kraft, die Teilnahme bleibt aber aus eigener Kraft möglich. Für den Zusammenhalt ist mir wichtig, dass niemand vom gemeinsamen Leben abgeschnitten wird, auch wenn es die kleinere Gruppe ist.\n\n**Anders entscheiden** würde ich, wenn für die 16 älteren Personen bis Ende 2032 eine verlässliche andere Lösung sicher wäre, zum Beispiel ein nachgerüsteter Lift in ihren jetzigen Häusern. Dann wäre Plan Ausbildung besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist dieses Ziel erreicht, und das ist gespeichert. Nötig waren 10 Punkte.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Altersaufbau | 3 / 3 | Alle Summen und Anteile stimmen. Du erklärst, warum Seegrund mehr Ältere, aber den kleineren Anteil hat, und nennst die Differenz von 2 180. |\n| **B** Entwicklungen bis 2032 | 3 / 3 | Beide Rechnungen und Vergleiche sind richtig. Du zeigst, dass dieselben 2 340 Älteren auf verschieden große Bevölkerungen bezogen werden. |\n| **C** Sprecherin | 3 / 3 | Saldo +150 und 360 Zuzüge sind korrekt. Du trennst sauber zwischen Wachstum durch Wanderung und der unbelegten Wirkung des Zuschusses und nennst Bedingungen für eine dauerhafte Wirkung. |\n| **D** Empfehlung | 3 / 3 | Die Lücke von 16 Wohnungen und beide Pläne sind für beide Entwicklungen geprüft. Du wägst klar ab und nennst eine konkrete Bedingung für einen Wechsel. |\n\n**Ein Tipp zu A:** Sprich auch aus, dass Hangwald den *kleineren Anteil junger Menschen* hat (16 % gegenüber 22 %). Bei dir steht das in der Tabelle, in einer Klausur gehört es auch in den Vergleichstext.\n\n**Zur Musterlösung:** Sie kommt bei den Rechnungen auf dieselben Werte und hält Plan Wohnen für gut begründbar. Plan Ausbildung wäre aber ebenso möglich: Er hilft je nach Entwicklung 18 oder 36 Auszubildenden und kann das Zusammenleben der Generationen fördern. Dagegen spräche, dass 16 ältere Menschen weiter auf Hilfe angewiesen wären. Entscheidend ist also die Begründung, nicht die Wahl.\n\nAls Nächstes käme **„Ursachen von Migration als Wirkungskette erklären“**. Dabei geht es darum, wie Entwicklungen in mehreren Ländern zusammenwirken, bis Menschen auswandern.\n\nWollen wir damit weitermachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+      "expectedStateVersion": 54,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 17.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Ursachen von Migration als Wirkungskette erklären**\n\nDazu ein erfundener Fall:\n\n> Mira webt Stoffe in einer Fabrik im Modellland **Selan**. Sie möchte dort bleiben. Ein Jahr später lebt und arbeitet sie im Modellland **Norin**. Die Fabrik in Selan verkauft fast alle ihre Stoffe an Kaufhäuser in einem dritten Land, **Miral**.\n\n**Was könnte die Regierung von Miral damit zu tun haben, dass Mira am Ende in Norin lebt?**\n\nVersuch, die Schritte dazwischen als Kette zu vermuten: Was passiert zuerst, was folgt daraus, und warum? Überleg auch, warum sie gerade in Norin landen könnte. Raten ist ausdrücklich erlaubt.\n\nWenn dir das Thema neu ist, sag einfach „Erklär mal“, dann gehe ich die Kette mit dir am Fall durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Miral führt vielleicht Zölle oder ein Gesetz ein, wodurch die Kaufhäuser weniger Stoffe aus Selan kaufen. Dann verliert die Fabrik Aufträge, Mira wird entlassen, findet in Selan keine andere Arbeit und geht nach Norin, weil es dort Jobs gibt, es nah ist oder schon Bekannte von ihr dort leben.",
+   "coach": [
+    "Deine Kette passt gut: **Maßnahme in Miral → weniger Bestellungen → Entlassung → keine neue Stelle → Wegzug**. Du hast auch bedacht, dass die Entlassung allein noch nicht erklärt, warum Mira ins Ausland geht.\n\nEin Glied kannst du noch ergänzen: Durch den Zoll werden die Stoffe aus Selan für die Kaufhäuser in Miral **teurer**. Deshalb bestellen sie lieber bei Webereien im eigenen Land.\n\nBeim Ziel hast du mehrere mögliche Gründe genannt. Welcher davon zählt, muss man am Fall belegen. In unserer Geschichte zahlen Norin und Miral denselben Lohn, und Mira darf in beiden Ländern arbeiten. Aber eine frühere Kollegin in Norin weist sie auf eine freie Stelle hin und bietet ihr ein Zimmer an. Solche **sozialen Netzwerke** können Hindernisse aus dem Weg räumen.\n\nJetzt probier es selbst an einem neuen Fall:\n\n### Eine Zeitung zieht um\n\n*Der Fall und die drei Länder sind erfunden.*\n\nIn **Rovin** verbietet die Regierung Zeitungen, über Proteste gegen ihre Entscheidungen zu berichten. Die Redaktion der Zeitung „Morgenfenster“ berichtet trotzdem. Die Regierung lässt die Zeitung schließen. Der Redakteur Levin verliert seine Stelle. Andere Zeitungen in Rovin dürfen seine Berichte über die Proteste ebenfalls nicht drucken. Er will weiter darüber schreiben.\n\nViele Menschen aus Rovin leben inzwischen in den Nachbarländern **Daran** und **Elva**. Sie möchten erfahren, was in Rovin geschieht. In beiden Ländern bestellen so viele von ihnen eine neue Zeitung aus Levins Redaktion, dass die Einnahmen für die Löhne reichen. In beiden Ländern darf die Zeitung über die Proteste berichten.\n\nDaran erteilt den Mitgliedern der Redaktion sofort die Erlaubnis, dort zu arbeiten. Elva verlangt dafür den Nachweis, dass die Zeitung bereits ein Jahr lang erscheint. Die neue Zeitung gibt es erst seit Kurzem. Levin zieht mit der Redaktion nach Daran.\n\n**a)** Erkläre in einer Wirkungskette, wie eine politische Entscheidung in Rovin Levin dazu bringt, im Ausland Arbeit zu suchen.\n\n**b)** Erkläre, wie die frühere Auswanderung anderer Menschen der Redaktion heute einen Neuanfang ermöglicht. Unterscheide dabei das Interesse der Leserinnen und Leser von der wirtschaftlichen Bedingung für die Arbeit der Redaktion.\n\n**c)** Ein Leser sagt: „Levin ist nach Daran gezogen, weil nur dort genug Menschen seine Zeitung lesen wollen.“ Prüfe die Erklärung. Nenne eine Änderung in Elva, nach der sich Levins Wahl aus den Angaben nicht mehr eindeutig erklären ließe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Regierung in Rovin verbietet Berichte über die Proteste → „Morgenfenster“ berichtet trotzdem → die Regierung lässt die Zeitung schließen → Levin verliert seine Stelle → andere Zeitungen in Rovin dürfen seine Berichte auch nicht drucken, er will aber weiter darüber schreiben → er sucht Arbeit im Ausland.\nEs ist also nicht nur der Jobverlust. Dazu kommt, dass er in Rovin seinen Beruf nicht mehr so ausüben kann, weil die Pressefreiheit fehlt.\n\n**b)** Früher sind schon viele Menschen aus Rovin nach Daran und Elva ausgewandert → sie wollen wissen, was in ihrem Herkunftsland passiert → sie bestellen die neue Zeitung → die Einnahmen reichen für die Löhne → die Redaktion kann dort neu anfangen.\nDas Interesse allein ist der Wunsch nach Nachrichten. Davon kann die Redaktion aber noch nicht leben. Die wirtschaftliche Bedingung ist, dass genug Leute die Zeitung auch bestellen und bezahlen, sodass es für die Löhne reicht.\n\n**c)** Die Erklärung stimmt nicht, weil auch in Elva genug Menschen die Zeitung bestellen. Außerdem darf man in beiden Ländern über die Proteste berichten. Der Unterschied ist die Arbeitserlaubnis: Daran gibt sie sofort, Elva erst, wenn die Zeitung ein Jahr erschienen ist, und das ist bei der neuen Zeitung noch nicht so.\nÄnderung: Wenn Elva den Nachweis streicht und die Erlaubnis auch sofort gibt, sind beide Länder nach den Angaben gleich gut geeignet. Dann bräuchte man noch eine weitere Information, um zu erklären, warum er Daran wählt, zum Beispiel ob er dort Bekannte hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Ursachen von Migration als Wirkungskette erklären“ ist damit geschafft und gespeichert.** ✅\n\n- **a)** Deine Kette ist vollständig. Du trennst gut zwischen dem Verlust der Stelle und dem Verbot, das Levin auch anderswo in Rovin an seiner Arbeit hindert. Damit erklärst du, warum er im **Ausland** sucht.\n- **b)** Du unterscheidest sauber zwischen Interesse und Einkommen: Erst bezahlte Bestellungen in ausreichender Zahl tragen die Löhne.\n- **c)** Du hast die Erklärung an beiden Ländern geprüft und die Arbeitserlaubnis als entscheidenden Unterschied gefunden. Auch deine Änderung passt, ebenso dein Hinweis, dass man dann eine weitere Information bräuchte.\n\nAls Nächstes käme **„Migrationspolitik nach Kriterien beurteilen“**. Dort erklärst du nicht mehr nur, warum Menschen kommen, sondern beurteilst, was die Politik tun sollte.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald und einen schönen Neujahrstag! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Migrationspolitik nach Kriterien beurteilen\n\nAm Ende sollst du eine migrationspolitische Maßnahme selbst beurteilen können: Welche Chancen und Belastungen bringt sie für die Gesellschaft, was bedeutet sie für die Rechte der Betroffenen und was für das Zusammenleben?\n\n**Ein Fall zum Einstieg**\n\nDaria ist mit ihrer Familie geflohen. Im erfundenen Ort Seebach wohnt sie in einer Unterkunft außerhalb des Ortes. Im Unterricht baut sie mit ihrer Klasse ein Bühnenbild. Für die Theatergruppe darf sie sich anmelden, aber der letzte Bus fährt vor der ersten Probe.\n\n**Wie weit ist Daria angekommen?** Wo siehst du Teilhabe, wo Ausschluss, und woran machst du das jeweils fest?\n\nAntworte mit deiner ersten Idee, Stichworte reichen. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir zuerst. Falls du an diesem Ziel schon gearbeitet hast: Was davon hast du bereits gelöst? Frühere Gespräche kann ich hier nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8f909716-df89-54a0-bee6-e6bca319ad43"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Teilhabe sehe ich beim Bühnenbild, weil Daria in der Schule mit den anderen zusammen etwas macht. Ausschluss sehe ich bei der Theatergruppe: Anmelden darf sie sich zwar, aber wegen der abgelegenen Unterkunft und der Busverbindung kann sie nicht wirklich teilnehmen, das Recht auf dem Papier reicht also nicht.",
+   "coach": [
+    "Das trifft den Kern. Du belegst beides mit dem, was Daria tatsächlich tun kann und was nicht. Und du trennst die Erlaubnis zur Anmeldung von der Möglichkeit mitzumachen. Beides erlebt dieselbe Person gleichzeitig.\n\nJetzt wendest du das auf einen neuen Fall an und beurteilst selbst eine Maßnahme.\n\n## Wer kommt wieder in den erlernten Beruf?\n\n**Ein Befund aus Deutschland**\n\nEine 2021 veröffentlichte Studie untersuchte die Anerkennung ausländischer Berufsabschlüsse. Bei der Anerkennung prüft eine zuständige Stelle, ob ein Abschluss aus dem Ausland einem inländischen Abschluss entspricht. Für manche Berufe ist eine bestimmte Qualifikation vorgeschrieben.\n\nDas Forschungsteam verglich Zugewanderte nach voller Anerkennung mit Menschen, die ihre volle Anerkennung erst später erhielten oder im untersuchten Zeitraum keinen Antrag stellten. Drei Jahre nach der vollen Anerkennung lag die geschätzte Wahrscheinlichkeit, eine Beschäftigung zu haben, um 24,5 Prozentpunkte höher als in der Vergleichsgruppe. Prozentpunkte geben den Abstand zwischen zwei Prozentangaben an. Fälle mit abgelehntem oder nur teilweise anerkanntem Abschluss waren ausgeschlossen. Stand ist Dezember 2026.\n\n**Ein erfundener Fall im Modellland Telin**\n\nFür die Arbeit als Elektriker ist in Telin ein anerkannter Abschluss nötig. Nach der Anerkennung repariert Jan in einem Betrieb elektrische Anlagen. Die Elektrikerin Esra arbeitet im Lager desselben Betriebs. Ihr fehlt für den Antrag eine Übersetzung ihres Zeugnisses. Sie kann die Übersetzung nicht bezahlen.\n\nAlle haben das Recht, ihren Abschluss prüfen zu lassen, sobald die Unterlagen vollständig sind. Die Stadt erwägt, Übersetzungen für Menschen zu bezahlen, die das Geld dafür nicht aufbringen können. Dafür müsste sie die Öffnungszeiten der Beratungsstelle für alle Arbeitssuchenden kürzen. Mehrere Betriebe suchen Elektriker und bieten neuen Fachkräften die Mitarbeit in gemischten Teams aus erfahrenen und neu eingestellten Beschäftigten an.\n\n**Aufgaben**\n\n**a)** Erkläre am deutschen Befund, welche Chance eine Anerkennung eröffnet. Prüfe die Aussage: „Von hundert Menschen, die einen Antrag stellen, finden dadurch rund fünfundzwanzig eine Stelle.“\n\n**b)** Zeige an Jan und Esra, wo Teilhabe belegt ist und wo Ausschluss besteht. Erkläre, welche Hürde die Stadt beseitigen könnte und worüber die zuständige Stelle noch entscheiden müsste.\n\n**c)** Beurteile den Vorschlag der Stadt. Wäge eine Chance und eine Belastung für die Gesellschaft gegeneinander ab. Beziehe das Recht auf Prüfung und eine mögliche Folge für das Zusammenleben ein. Nenne einen Befund, der dein Urteil ändern könnte.\n\nDu kannst alles auf einmal beantworten oder mit a) anfangen. Wenn ein Begriff unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Anerkennung eröffnet die Chance, eher Arbeit zu finden, vor allem im erlernten Beruf, wenn dafür ein anerkannter Abschluss vorgeschrieben ist. Laut Studie lag drei Jahre nach der vollen Anerkennung die Beschäftigungswahrscheinlichkeit um 24,5 Prozentpunkte höher als in der Vergleichsgruppe. Ob die Stelle im erlernten Beruf ist, sagt diese Zahl aber nicht.\n\nDie Aussage stimmt so nicht:\n- Die 24,5 sind ein **Abstand** zwischen zwei Gruppen. Hätten zum Beispiel in der Vergleichsgruppe 50 von 100 Arbeit, wären es bei den Anerkannten etwa 74,5 von 100 (50 + 24,5). Die 50 habe ich nur angenommen.\n- Verglichen wurden Menschen mit **voller Anerkennung**, nicht alle Antragstellenden. Abgelehnte und teilweise Anerkannte fehlen.\n- Es ist eine Schätzung. Die Vergleichsgruppe kann sich auch sonst unterscheiden, etwa bei den Deutschkenntnissen (das ist meine Vermutung).\n\n**b)** Jan hat Teilhabe: Sein Abschluss ist anerkannt und er arbeitet als Elektriker. Esra hat auch teilweise Teilhabe, weil sie im Betrieb beschäftigt ist und Arbeit hat. Ausgeschlossen ist sie aber vom erlernten Beruf: Sie darf ihren Abschluss zwar prüfen lassen, kann aber die Übersetzung nicht bezahlen und deshalb den Antrag nicht vollständig stellen.\n\nDie Stadt könnte die Geldhürde bei der Übersetzung beseitigen. Die zuständige Stelle müsste danach noch entscheiden, ob Esras Abschluss dem inländischen entspricht: voll, teilweise oder gar nicht. Die Bezahlung garantiert also weder die Anerkennung noch eine Stelle.\n\n**c)** Ich bin für den Vorschlag, aber mit einer Bedingung.\n\n- **Chance:** Mehr Menschen können in ihrem Beruf arbeiten, Betriebe bekommen gesuchte Elektriker, und die Personen verdienen wahrscheinlich mehr und zahlen mehr Steuern.\n- **Belastung:** Die Beratungsstelle hätte für alle Arbeitssuchenden kürzer offen. Das trifft auch Menschen, die nichts mit Anerkennung zu tun haben und vielleicht dringend Hilfe brauchen.\n- **Recht auf Prüfung:** Das Recht haben alle, aber ohne Geld für die Übersetzung kann Esra es nicht nutzen. Die Förderung macht aus dem Recht auf dem Papier eine echte Möglichkeit.\n- **Zusammenleben:** In gemischten Teams arbeiten erfahrene und neue Beschäftigte zusammen, dabei können Kontakte und Vertrauen entstehen. Es kann aber auch Unmut geben, wenn andere das Gefühl haben, dass für Zugewanderte bei ihnen gekürzt wird.\n\nAbwägung: Die Chance wiegt für mich schwerer, weil es um den Zugang zum Beruf geht und der Nutzen länger anhält. Die Bedingung ist, dass die Kürzung klein bleibt und es zum Beispiel weiter Termine für dringende Fälle gibt.\n\n**Befund, der mein Urteil ändern könnte:** Wenn sich zeigt, dass durch die kürzeren Öffnungszeiten deutlich weniger Arbeitssuchende beraten werden und eine Stelle finden, während nur sehr wenige die Übersetzungsförderung brauchen oder danach anerkannt werden, wäre ich dagegen bzw. würde eine andere Finanzierung verlangen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Geschafft: „Migrationspolitik nach Kriterien beurteilen“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n- **a)** Du liest die 24,5 richtig als Abstand zwischen zwei Gruppen und überträgst sie nicht auf alle Antragstellenden. Dass dein Wert von 50 nur angenommen ist, hast du klar gekennzeichnet.\n- **b)** Besonders genau ist, dass Esra bei der Arbeit teilhat und trotzdem vom erlernten Beruf ausgeschlossen ist. Auch die Übersetzung und die Entscheidung über die Anerkennung hältst du sauber auseinander.\n- **c)** Dein Urteil wägt Chance und Belastung ab, bezieht das Recht auf Prüfung und das Zusammenleben ein und sagt, wann du anders entscheiden würdest.\n\n**Ein Feinschliff für später:** Bei „Der Nutzen hält länger an“ könntest du noch begründen, warum: Eine Anerkennung wirkt für die Person über Jahre. Die Kürzung trifft Arbeitssuchende aber auch so lange, wie sie gilt. Wie schwer sie wiegt, hängt also davon ab, was in dieser Zeit wegfällt.\n\nAls Nächstes käme **„Kulturen im Austausch untersuchen“**: wie Migration und weltweiter Austausch Kulturen ähnlicher machen oder neue Unterschiede entstehen lassen. Wollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kulturen im Austausch untersuchen\n\nHier geht es darum, wie Migration und weltweiter Austausch Kulturen einander angleichen oder neue Unterschiede entstehen lassen.\n\n**Ein Fall zum Einstieg (erfunden)**\n\nIm Hafenort Laro ruft das Publikum am Ende eines Auftritts „Melo!“, das heißt „Noch einmal!“. Im weit entfernten Hafenort Sira klatschte das Publikum früher nur.\n\nDann zog eine Musikerin aus Laro nach Sira und brachte ihrem neuen Chor den Ruf bei. Beim Hafenfest riefen Freunde „Melo!“, und andere stimmten ein.\n\nSpäter sah der Chor im Internet Aufnahmen von Festen aus verschiedenen Teilen der Welt. Bei einem davon sang eine Gruppe eine Frage, und das Publikum sang die Antwort. Seitdem singt der Chor in Sira am Ende „Schon genug?“, und das Publikum singt „Melo!“ zurück. In Laro ruft das Publikum weiter von sich aus.\n\n**Worin sind sich die beiden Feste ähnlicher geworden, und worin unterscheiden sie sich jetzt? Wodurch ist das jeweils passiert?**\n\nStichworte reichen. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ähnlicher geworden sind sich die beiden Feste darin, dass jetzt in Laro und in Sira am Ende „Melo!“ zu hören ist. Das kam durch Migration: Die Musikerin ist von Laro nach Sira gezogen und hat den Ruf ihrem Chor beigebracht.\n\nUnterschiedlich ist jetzt die Form: In Laro ruft das Publikum von sich aus, in Sira singt der Chor erst „Schon genug?“ und das Publikum singt „Melo!“ zurück. Das kam durch den Austausch übers Internet. Der Chor hat die Idee mit Frage und Antwort aus Aufnahmen übernommen und mit dem Ruf aus Laro verbunden, dadurch ist in Sira etwas Neues entstanden.",
+   "coach": [
+    "Das stimmt, und du ordnest beides sauber zu. Die Fachbegriffe dazu: Das gemeinsame „Melo!“ ist ein Beispiel für **kulturelle Angleichung**. Dass in Sira eine neue Form hinzukommt, vergrößert die **kulturelle Vielfalt**. Auch die Migration allein hätte übrigens nicht gereicht: Der Ruf verbreitete sich, weil andere ihn aufgriffen.\n\nJetzt probierst du das an einem neuen Fall aus, in dem die Wege etwas verschlungener sind.\n\n## Was steckt in den Teigtaschen?\n\nDer Fall ist erfunden.\n\nAuf den Wochenmärkten von Eichenau und Quellort verkauften die Stände früher nur offene Fladen aus Brotteig. Ein Belag aus gebratenen Birnen war in Quellort beliebt. In Eichenau belegte man die Fladen mit Bohnen.\n\nEin Koch brachte bei seinem Umzug aus einem anderen Land eine Falttechnik nach Eichenau mit. Er zeigte den Standbetreibern, wie man den Teig um eine Füllung faltet und die Ränder verschließt. Sie verkauften bald auch geschlossene Teigtaschen mit Bohnen. Eine Besucherin filmte die Handgriffe für einen Kochkanal, den Menschen in vielen Ländern verfolgen.\n\nIn Quellort lernte eine Bäckerin die Technik aus diesem Film. Sie füllte die Taschen mit den gebratenen Birnen, die sie bisher auf den Fladen verteilt hatte. In beiden Orten blieben die offenen Fladen im Angebot.\n\n**a)** Erkläre, wie die Technik von einem Land auf beide Märkte gelangte. Unterscheide zwei Wege der Verbreitung.\n\n**b)** Wann unterschieden sich die Märkte in der Gebäckform, und wann glichen sich ihre Angebote wieder an? Welcher Unterschied bei den Zutaten bestand schon vorher? Welche Kombination ist in Quellort neu?\n\n**c)** In einem Bericht steht: „Auf beiden Märkten gibt es heute geschlossene Teigtaschen. Das beweist, dass die Bäckerin in Quellort die Handgriffe bei einem persönlichen Treffen mit dem Koch in Eichenau gelernt hat.“ Erkläre, welche Angabe im Fall den tatsächlichen Weg belegt. Was könntest du allein aus den heutigen Angeboten schließen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Technik kam auf zwei Wegen zu den Märkten:\n1. **Durch Migration und persönlichen Kontakt:** Der Koch zog aus einem anderen Land nach Eichenau und zeigte den Standbetreibern das Falten direkt.\n2. **Durch Medien (Internet):** Eine Besucherin filmte die Handgriffe für einen Kochkanal, und die Bäckerin in Quellort lernte die Technik aus dem Film, ohne dass jemand dorthin umziehen musste.\n\n**b)**\n- **Form:** Vorher gab es auf beiden Märkten nur offene Fladen. Unterschiedlich wurden die Märkte, als Eichenau zusätzlich Teigtaschen verkaufte und Quellort noch nicht. Wieder angeglichen haben sie sich, als die Bäckerin in Quellort auch Taschen machte.\n- **Zutaten vorher:** gebratene Birnen in Quellort, Bohnen in Eichenau. Dieser Unterschied bleibt, soweit der Fall das beschreibt.\n- **Neu in Quellort:** die geschlossene Teigtasche mit gebratenen Birnen, also eine neue Technik mit einem dort schon bekannten Belag.\n\nEs ist also beides passiert: Die Form wurde ähnlicher, und durch die verschiedenen Füllungen gibt es trotzdem Vielfalt. Die offenen Fladen gibt es weiter.\n\n**c)** Der Bericht stimmt nicht. Im Fall steht, dass die Bäckerin die Technik **aus dem Film** gelernt hat. Von einem Treffen mit dem Koch steht dort nichts.\n\nAllein aus den heutigen Angeboten könnte ich nur schließen, dass es auf beiden Märkten geschlossene Teigtaschen gibt, sie sich in der Form also ähneln. Wie die Technik dorthin kam, ob durch Treffen, Film oder sogar unabhängig voneinander erfunden, kann man daraus nicht ablesen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Auch „Kulturen im Austausch untersuchen“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n- **Zwei Wege:** Du unterscheidest klar zwischen der Weitergabe durch den Umzug des Kochs und dem Lernen aus dem Film.\n- **Angleichung und Unterschied:** Du zeigst, wann die Gebäckformen auseinandergingen und sich wieder anglichen. Den alten Unterschied beim Belag trennst du von der neuen Kombination in Quellort.\n- **Grenze der Belege:** Aus ähnlichen Angeboten allein lässt sich der Weg nicht ablesen. Dass du sogar eine unabhängige Erfindung mitdenkst, ist stark.\n\nAls Nächstes käme eine **Prüfung: „Neue Pflegekräfte in Brückhafen“** (höchstens 12 Punkte). Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfe und gibst einmal vollständig ab. Danach bewerte ich.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder hast du noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f909716-df89-54a0-bee6-e6bca319ad43",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "468be962-32ac-5c6d-b930-f2635427e915",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "468be962-32ac-5c6d-b930-f2635427e915",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neue Pflegekräfte in Brückhafen\n\n**Prüfung, höchstens 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Vorher prüfe und bespreche ich keinen Teil.\n\n---\n\n## Material zur Anwerbung\n\nAlle Orte, Länder und Ereignisse sind erfunden.\n\nIm Modellland Tavien erhält der Staat einen festen Anteil am Erlös aus dem Verkauf von Kakao ins Ausland. Der Preis auf dem Weltmarkt sank. Die verkaufte Menge blieb gleich. Die Regierung strich deshalb geplante Pflegestellen in öffentlichen Krankenhäusern.\n\nDer frisch ausgebildete Pfleger Nuri fand auch anderswo in Tavien keine Stelle. Er wollte möglichst bald in seinem Beruf arbeiten. Pflegeheime in den Nachbarländern Belan und Orsa boten ihm Arbeit zum gleichen Lohn an. Belan hatte mit Tavien die gegenseitige Anerkennung der Pflegeabschlüsse vereinbart. In Orsa hätte Nuri vor Arbeitsbeginn noch ein Jahr Unterricht besuchen müssen. Er zog nach Brückhafen in Belan.\n\n## Material aus Brückhafen\n\nIm Pflegeheim dürfen alle Beschäftigten über die Dienstpläne mitberaten. Auf Vorschlag der neu zugewanderten Pflegerin Alva änderte das Team die Wochenenddienste. Nuri betreut während jeder Besprechung allein seine Station. Schriftliche Vorschläge nimmt das Team bisher nicht an.\n\nDie Theater in Brückhafen und im Nachbarort zeigten früher nur Handpuppenspiele mit einem Erzähler. Das Theater in Brückhafen nahm Schattenspiele ins Programm auf, nachdem es die Technik aus weltweit verbreiteten Lehrfilmen gelernt hatte. Das Nachbartheater lernte die Technik aus denselben Filmen und nahm Schattenspiele erst später ins Programm auf. Nuri brachte aus Tavien den Wechselgesang mit, bei dem zwei Gruppen einander singend antworten. Das Theater in Brückhafen übernahm ihn für seine Schattenspiele. Im Nachbarort erzählt weiterhin eine Person allein.\n\n## Material zu den Sprachkursen\n\nDie Stadt bezahlt einen Kurs. Alle neu angeworbenen Kräfte können während der bezahlten Arbeitszeit teilnehmen. Die Bewohner des Heims haben Anspruch auf verständliche Erklärungen ihrer Pflege. Bei Bedarf übersetzt in beiden Varianten eine Fachkraft.\n\n- **Fachkurs:** Täglich üben die Pflegekräfte Gespräche über die Pflege. Die Stadt muss Vertretungen bezahlen.\n- **Stadtteilkurs:** Wöchentlich üben die Pflegekräfte mit Menschen aus dem Viertel Alltagsgespräche. Das Heim kann die Dienste ohne zusätzliche Kosten verlegen.\n\n---\n\n## Aufgaben\n\n**A.** Geh von Nuris Entscheidung für Brückhafen rückwärts bis zum Preis auf dem Weltmarkt. Erkläre, was für Belan ausschlaggebend war und wie die Entwicklung in Tavien zur Suche im Ausland führte. Unterscheide dabei politische Entscheidungen und wirtschaftliche Veränderungen. Zwang der niedrigere Kakaopreis allein die Regierung dazu, die geplanten Pflegestellen zu streichen? Begründe kurz.\n\n**B.** Die Heimleitung sagt: „Alle dürfen mitberaten. Also haben alle dieselbe Möglichkeit, ihren Dienstplan zu beeinflussen.“ Beurteile die Behauptung anhand von Alva und Nuri. Erkläre für beide, was die Befunde über Teilhabe oder Ausschluss zeigen. Schlage eine konkrete Änderung vor, mit der Nuri einen Vorschlag einbringen könnte.\n\n**C.** Untersuche, wie sich die beiden Theater durch weltweiten Austausch und Migration verändert haben. Erkläre für beide Wege, was übernommen wurde. Zeige im zeitlichen Vergleich, wann sich die Spieltechniken anglichen und wie ein neuer Unterschied beim Erzählen entstand. Nenne eine Aussage über die Verbreitung des Wechselgesangs, die das Material nicht belegt.\n\n**D.** Welchen Sprachkurs soll die Stadt bezahlen? Vergleiche die erwarteten Wirkungen beider Kurse. Wäge mindestens einen Grund für jeden Kurs ab. Berücksichtige dabei eine Chance und eine Belastung für die Gesellschaft, den Anspruch der Bewohner und das Zusammenleben im Viertel. Begründe, welcher Gesichtspunkt für deine Entscheidung am schwersten wiegt. Nenne zum Schluss einen überprüfbaren Befund, der dein Urteil ändern könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "468be962-32ac-5c6d-b930-f2635427e915",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Von Nuris Entscheidung zurück zum Weltmarkt**\n\n- **Entscheidung für Brückhafen:** Belan und Orsa boten Arbeit zum gleichen Lohn, der Lohn war also nicht ausschlaggebend. In Belan wurde sein Pflegeabschluss durch die Vereinbarung anerkannt (politische Entscheidung). In Orsa hätte er erst noch ein Jahr Unterricht gebraucht, er wollte aber möglichst bald arbeiten.\n- **Suche im Ausland:** Nuri fand in Tavien keine Stelle, auch nicht außerhalb der öffentlichen Krankenhäuser.\n- **Stellenstreichung:** Die Regierung strich die geplanten Pflegestellen (politische Entscheidung).\n- **Einnahmen:** Der Staat bekommt einen festen Anteil am Kakaoerlös. Bei gleicher Menge und niedrigerem Preis sinkt der Erlös und damit die Staatseinnahme (wirtschaftliche Veränderung).\n- **Ausgangspunkt:** Der Weltmarktpreis sank (wirtschaftliche Veränderung).\n\nDer Preis allein zwang die Regierung **nicht** zur Streichung. Sie hatte weniger Geld, hätte aber vielleicht an anderer Stelle sparen, Steuern erhöhen oder Kredite aufnehmen können. Ob das realistisch war, sagt das Material nicht.\n\n**B. „Alle haben dieselbe Möglichkeit“**\n\nDie Behauptung stimmt so nicht. Alle haben dasselbe Recht, aber nicht dieselbe Möglichkeit, es zu nutzen.\n\n- **Alva:** Teilhabe ist belegt, denn auf ihren Vorschlag hat das Team die Wochenenddienste geändert.\n- **Nuri:** Er darf mitberaten, betreut aber während jeder Besprechung allein seine Station, und schriftliche Vorschläge werden nicht angenommen. Bei der Dienstplanung ist er also praktisch ausgeschlossen. Dass er insgesamt im Heim ausgeschlossen ist, folgt daraus nicht.\n- **Änderung:** Nuri kann vor der Besprechung einen schriftlichen Vorschlag abgeben, der dort beraten werden muss, und er bekommt eine Rückmeldung. Noch besser wäre zusätzlich, den Stationsdienst während der Besprechung abzuwechseln, damit er auch mitdiskutieren kann.\n\n**C. Die beiden Theater**\n\n- **Weltweiter Austausch:** Beide Theater haben die Technik des Schattenspiels aus denselben weltweit verbreiteten Lehrfilmen übernommen.\n- **Migration:** Nuri brachte den Wechselgesang aus Tavien mit, und das Theater in Brückhafen übernahm ihn für seine Schattenspiele.\n\nZeitlicher Vergleich:\n1. Früher zeigten beide nur Handpuppenspiele mit einem Erzähler, sie waren sich also ähnlich.\n2. Dann nahm Brückhafen Schattenspiele auf. Bei den Spieltechniken gab es nun einen Unterschied.\n3. Später nahm auch das Nachbartheater Schattenspiele auf. Die Spieltechniken glichen sich wieder an.\n4. Durch den Wechselgesang entstand ein neuer Unterschied beim Erzählen: In Brückhafen antworten bei den Schattenspielen zwei Gruppen einander singend, im Nachbarort erzählt weiter eine Person allein.\n\n**Nicht belegt** ist zum Beispiel die Aussage „Der Wechselgesang hat sich durch die Lehrfilme weltweit verbreitet“. Das Material zeigt nur, dass Nuri ihn mitbrachte und das Theater in Brückhafen ihn übernahm.\n\n**D. Welcher Sprachkurs?**\n\nIch würde den **Fachkurs** bezahlen. Die Wirkungen sind erwartet, nicht bewiesen.\n\n| | Fachkurs | Stadtteilkurs |\n|---|---|---|\n| Erwartete Wirkung | täglich Pflegegespräche, also schneller sicher im Beruf | wöchentlich Alltagsgespräche, also Kontakte im Viertel |\n| Grund dafür | passt direkt zur Arbeit | Zusammenleben, keine Zusatzkosten |\n| Nachteil | Stadt muss Vertretungen bezahlen | weniger Übung und weniger auf die Pflege bezogen |\n\n- **Chance für die Gesellschaft:** Die Pflege kann besser werden, wenn neue Kräfte sich mit den Bewohnern gut verständigen. Vielleicht bleiben sie dann auch eher im Beruf.\n- **Belastung:** Die Vertretungen kosten öffentliches Geld, das an anderer Stelle fehlen kann.\n- **Anspruch der Bewohner:** Er wird in beiden Varianten durch die übersetzende Fachkraft bei Bedarf gesichert. Der Fachkurs kann aber dazu führen, dass die Pflegekräfte häufiger selbst verständlich erklären können.\n- **Zusammenleben:** Hier ist der Stadtteilkurs klar stärker, weil sich Pflegekräfte und Menschen aus dem Viertel kennenlernen. Beim Fachkurs entsteht das nicht von selbst.\n\n**Am schwersten wiegt** für mich die verständliche Pflege der Bewohner, weil sie jeden Tag darauf angewiesen sind und sich schlecht selbst helfen können. Das ist mir wichtiger als die gesparten Kosten und die Kontakte im Viertel, die auch auf anderen Wegen entstehen können, etwa durch Vereine.\n\n**Befund, der mein Urteil ändern könnte:** Wenn ein Vergleich nach einem halben Jahr zeigt, dass Teilnehmende des Stadtteilkurses Pflegegespräche genauso verständlich führen wie die aus dem Fachkurs (gemessen an Rückmeldungen der Bewohner und daran, wie oft übersetzt werden muss), würde ich den Stadtteilkurs wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfung **„Neue Pflegekräfte in Brückhafen“** ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Anwerbung | 3 / 3 | Die Kette vom Weltmarktpreis über die Einnahmen und die Stellenstreichung bis zum Umzug ist vollständig. Du erklärst die Wahl Belans mit der Anerkennung statt mit dem Lohn, trennst Wirtschaft und Politik und begründest, warum der Preis allein nicht zur Streichung zwang. |\n| **B** Mitberatung | 3 / 3 | Du trennst das Recht von der tatsächlichen Möglichkeit, belegst das an Alva und Nuri und machst einen konkreten Änderungsvorschlag. Du folgerst auch nicht, dass Nuri insgesamt ausgeschlossen ist. |\n| **C** Theater | 3 / 3 | Beide Wege der Übernahme stimmen, der zeitliche Ablauf zeigt Angleichung und neuen Unterschied, und die nicht belegte Aussage passt. |\n| **D** Sprachkurse | 3 / 3 | Du vergleichst beide Kurse, wägst Chance, Belastung, Anspruch und Zusammenleben ab, gewichtest begründet und nennst einen überprüfbaren Befund. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie verbindet die Schritte noch ausdrücklicher: Die Regierung strich die Stellen, **weil ihr Einnahmen fehlten**. Welche Ausgaben sie dann kürzt, bleibt ihre Entscheidung.\n- **D:** Sie kommt beispielhaft auch zum Fachkurs, lässt aber das Gegenurteil gelten: Solange die Übersetzung den Anspruch der Bewohner sichert, könnten die Kontakte im Viertel schwerer wiegen. Darauf könntest du bei deiner Gewichtung noch eingehen, denn dieser Anspruch ist in beiden Varianten schon gesichert.\n\nAls Nächstes käme **„Einen soziologischen oder politischen Text erschließen“**: These, Begriffe und Belege finden und erkennen, wo ein Text beschreibt, erklärt, wertet oder rechtfertigt. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "468be962-32ac-5c6d-b930-f2635427e915",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "468be962-32ac-5c6d-b930-f2635427e915",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "468be962-32ac-5c6d-b930-f2635427e915",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 18
+   }
+  }
+ ]
+}

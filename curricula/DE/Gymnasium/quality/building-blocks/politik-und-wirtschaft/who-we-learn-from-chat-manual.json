@@ -1,0 +1,884 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "b62f73f2-ffa8-58a9-8f5d-e70f0d3ab4d3",
+ "label": "who-we-learn-from",
+ "title": "Von wem wir lernen",
+ "taskId": "129a5252-36f4-5c4f-917d-663d4a332300",
+ "contentSha256": "sha256:16feea7b83a70ef4f2903841a8e50986abdcd829364a7606a9a2c18db326a009",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "129a5252-36f4-5c4f-917d-663d4a332300",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e09c2c719e4526ea64b9cfa169ce98f275581399f6e912a51493b87772e48b2",
+    "rubricRevision": "sha256:82d4db58466de99a85d8e90b7afb8b9ec2bb9807349c2bbf0d073c492f85987d",
+    "fingerprint": "sha256:9a3b675a16ef6170125ce5111cab66a6995afb7528b3348df7896a56b93b227f",
+    "passedAt": "2027-01-01T11:16:10.561708Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e09c2c719e4526ea64b9cfa169ce98f275581399f6e912a51493b87772e48b2",
+    "rubricRevision": "sha256:82d4db58466de99a85d8e90b7afb8b9ec2bb9807349c2bbf0d073c492f85987d",
+    "fingerprint": "sha256:9a3b675a16ef6170125ce5111cab66a6995afb7528b3348df7896a56b93b227f",
+    "passedAt": "2027-01-01T11:16:10.561708Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+   "toTitle": "Formen des Zusammenlebens vergleichen",
+   "to": {
+    "block": "family-life",
+    "unitId": "6660c50e-6701-5647-8571-153a432c8447"
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "129a5252-36f4-5c4f-917d-663d4a332300",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:14:04.663Z",
+   "endedAt": "2027-01-01T11:14:39.195Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:14:39.934Z",
+   "endedAt": "2027-01-01T11:16:31.911Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "35f68662-3527-54c9-9d10-2fea0e4214bd": "Einflüsse auf das Aufwachsen erklären",
+  "129a5252-36f4-5c4f-917d-663d4a332300": "Linas erste Wochen in der neuen Klasse und im Chor",
+  "61e864a9-de2a-58b4-8952-32547495a76c": "Formen des Zusammenlebens vergleichen",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "1f78d816-ca1a-549a-a4f2-63503f4ad7e3": "Die Arbeit zu Hause fair aufteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6055,
+  "learnerUsd": 0.0583,
+  "totalUsd": 0.6638
+ },
+ "startedAt": "2027-01-01T11:14:04.663Z",
+ "finishedAt": "2027-01-01T11:16:31.911Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein Lernziel geöffnet, jetzt steigen wir ein.\n\n**Dein aktives Lernziel: Einflüsse auf das Aufwachsen erklären**\n\nEs geht darum, wer dich beim Aufwachsen prägt und **wie** du dabei Regeln und Einstellungen lernst.\n\n**Der Fall:** Beim Schulfest singt Ben mit seiner Freundin Nele ein Lied. Mittendrin vergisst Nele den Text und erfindet einen lustigen Reim. Alle lachen, auch Nele. Ben hat den Auftritt gefilmt.\n\n- Seine Freunde drängen ihn, den Film sofort in den Klassenchat zu stellen.\n- In kurzen Videos im Internet sieht er oft, wie lustige Pannen gleich geteilt werden.\n- Sein Vater dagegen zeigt ihm Fotos, bevor er sie an Verwandte schickt. Als Ben einmal eines von sich nicht gefiel, hat der Vater es nicht abgeschickt.\n\nBen zögert und fragt erst Nele.\n\n**Deine erste Idee:** Wer beeinflusst Ben hier, und wie? Nimm dir einen oder zwei Einflüsse und beschreib in eigenen Worten, was Ben dadurch lernt oder wozu er gedrängt wird.\n\nDu musst noch nichts perfekt formulieren. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "35f68662-3527-54c9-9d10-2fea0e4214bd"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61e864a9-de2a-58b4-8952-32547495a76c"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei Ben sehe ich zwei Einflüsse: Seine Freunde drängen ihn durch Gruppendruck, den Film sofort in den Klassenchat zu stellen, damit er dazugehört. Von seinem Vater lernt er durch das Vorbild, erst zu fragen, ob die gefilmte Person einverstanden ist, und deshalb fragt er wohl zuerst Nele.",
+   "coach": [
+    "Das passt gut. Du hast zwei Einflüsse bestimmt und erklärt, **wie** sie wirken:\n\n- **Freunde:** Sie drängen ihn. Dass Ben dazugehören möchte, ist eine gut mögliche Erklärung, auch wenn es so nicht im Fall steht.\n- **Vater:** Er ist ein **Vorbild**. Ben übernimmt von ihm die Regel, erst zu fragen.\n\nJetzt probier das an einem neuen Fall aus:\n\n**Ein blauer Blitz auf der Jacke**\n\nAylins Jacke hat ein Loch am Ärmel. Ihr erster Gedanke ist, die Jacke auszusortieren.\n\nZu Hause sieht Aylin, wie ihre Tante einen Riss in ihrem Rucksack mit einem Stück bunten Stoff ausbessert. Die Tante sagt: „Ich finde es schade, etwas wegzuwerfen, das ich noch lange benutzen kann.“\n\nAm Wochenende näht Aylin einen blauen Blitz über das Loch im Ärmel. Am Montag fragt ein Freund in der Schule, wo sie die tolle Jacke gekauft hat. Als er erfährt, dass sie den Blitz selbst aufgenäht hat, bittet er sie, ihm zu zeigen, wie das geht.\n\nEine Freundin findet, dass man eine Reparatur möglichst nicht sehen sollte. Sie bietet Aylin ein Stück Stoff in der Farbe der Jacke an. Aylin antwortet: „Bei meiner schwarzen Hose würde ich das gern ausprobieren. Auf der Jacke gefällt mir der Blitz.“\n\n**a)** Nenne das Vorbild für Aylins Reparatur. Formuliere eine **Regel** (wie man sich verhalten soll), die Aylin daraus ableiten könnte, und die **Einstellung** der Tante (was sie wichtig findet), die dahintersteht.\n\n**b)** Jemand behauptet: „Aylin hat den Blitz aufgenäht, weil ihr Freund die Jacke so toll fand.“ Prüfe die Reihenfolge der Ereignisse. Erkläre, welchen Einfluss die Reaktion des Freundes trotzdem haben könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse auf das Aufwachsen erklären\n\nEs geht um zwei Fragen: **Wer prägt einen Menschen beim Aufwachsen, und wie lernt er dabei Regeln und Einstellungen?**\n\n**Ein Beispiel:** Ben hat beim Schulfest gefilmt, wie seine Freundin Nele mitten im Lied den Text vergisst und einen lustigen Reim erfindet. Seine Freunde drängen ihn, den Film sofort in den Klassenchat zu stellen. Er fragt aber zuerst Nele.\n\nDahinter können verschiedene Einflüsse stecken:\n\n- **Familie:** Bens Vater fragt ihn, bevor er Fotos von ihm verschickt. Ben schaut sich das ab. Sein Vater ist ein **Vorbild**.\n- **Schule:** Ben hat einmal einen Film ungefragt gezeigt, und eine Mitschülerin hat sich beschwert. Durch diese **Reaktion** hat er gemerkt, was passieren kann. Als er beim nächsten Mal vorher fragt, **lobt** ihn die Lehrerin.\n- **Freunde:** Sie üben **Druck** oder Erwartungen aus. Auch wenn Ben nicht sofort nachgibt, beeinflussen sie, was er tut.\n- **Medien:** Videos, in denen lustige Pannen sofort geteilt werden, können das Teilen ganz normal erscheinen lassen.\n\nDabei hilft eine Unterscheidung:\n\n- Eine **Regel** sagt, wie man sich verhalten soll: „Frag, bevor du Bilder von anderen verschickst.“\n- Eine **Einstellung** ist das, was jemand darüber denkt und wie wichtig es ihm ist: „Jeder soll mitbestimmen dürfen, wer Bilder von ihm sieht.“\n\nDiesen Lernprozess nennt man **Sozialisation**.\n\n**Jetzt du, mit einem neuen Fall:**\nMira wirft ihre leere Flasche in der Pause einfach ins Gebüsch, weil ihre Clique das auch so macht. Zu Hause trennt sie dagegen sorgfältig den Müll, seit ihre große Schwester ihr erklärt hat, warum ihr das wichtig ist.\n\nWer prägt Mira hier, und auf welchem Weg lernt sie jeweils etwas? Schreib einfach deine erste Idee. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61e864a9-de2a-58b4-8952-32547495a76c"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Clique prägt Mira durch Vorbild und Gruppendruck bzw. Erwartungen, denn sie macht nach, was die anderen mit ihrem Müll tun. Ihre große Schwester prägt sie durch Erklären, und dadurch hat Mira auch eine Einstellung übernommen (Mülltrennen ist wichtig) und nicht nur eine Regel befolgt.",
+   "coach": [
+    "Das ist eine gute erste Idee. Du hast beide Einflüsse gefunden und erklärt, **wie** sie wirken: bei der Clique durch Nachmachen und Erwartungen, bei der Schwester durch Erklären. Auch Regel und Einstellung hältst du auseinander.\n\nNur an einer Stelle wäre ich vorsichtiger: Dass Mira die Einstellung übernommen hat, ist **gut möglich, aber nicht sicher**. Wir sehen, was sie zu Hause tut. Ihre eigenen Gründe kennen wir nicht, und in der Pause handelt sie anders.\n\nProbier das an einem neuen Fall aus, diesmal mit ein paar Schritten mehr:\n\n**Ein blauer Blitz auf der Jacke**\n\nAylins Jacke hat ein Loch am Ärmel. Ihr erster Gedanke ist, die Jacke auszusortieren.\n\nZu Hause sieht Aylin, wie ihre Tante einen Riss in ihrem Rucksack mit einem Stück bunten Stoff ausbessert. Die Tante sagt: „Ich finde es schade, etwas wegzuwerfen, das ich noch lange benutzen kann.“\n\nAm Wochenende näht Aylin einen blauen Blitz über das Loch im Ärmel. Am Montag fragt ein Freund in der Schule, wo sie die tolle Jacke gekauft hat. Als er erfährt, dass sie den Blitz selbst aufgenäht hat, bittet er sie, ihm zu zeigen, wie das geht.\n\nEine Freundin findet, dass man eine Reparatur möglichst nicht sehen sollte. Sie bietet Aylin ein Stück Stoff in der Farbe der Jacke an. Aylin antwortet: „Bei meiner schwarzen Hose würde ich das gern ausprobieren. Auf der Jacke gefällt mir der Blitz.“\n\n**a)** Nenne das Vorbild für Aylins Reparatur. Formuliere eine Regel, die Aylin daraus ableiten könnte, und die Einstellung der Tante, die dahintersteht.\n\n**b)** Jemand behauptet: „Aylin hat den Blitz aufgenäht, weil ihr Freund die Jacke so toll fand.“ Prüfe die Reihenfolge der Ereignisse. Erkläre, welchen Einfluss die Reaktion des Freundes trotzdem haben könnte.\n\n**c)** Untersuche Aylins Antwort an ihre Freundin. Was übernimmt sie von deren Vorschlag, was lehnt sie ab? Erkläre, warum beides zusammenpasst.\n\n**d)** Hat Aylin die Einstellung ihrer Tante übernommen? Nenne einen Hinweis dafür und eine andere mögliche Erklärung für die Reparatur. Formuliere eine Frage an Aylin, mit der man mehr über ihren Grund erfahren könnte. Du brauchst niemanden zu befragen.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Vorbild ist die Tante, weil Aylin sieht, wie sie ihren Rucksack flickt, und danach selbst etwas ausbessert.\nRegel: „Wenn etwas kaputt ist, prüfe erst, ob du es reparieren kannst, bevor du es wegwirfst.“\nEinstellung der Tante: Dinge, die man noch lange benutzen kann, sind es wert, erhalten zu werden. Sie findet es schade, sie wegzuwerfen.\n\n**b)** Reihenfolge: Loch → Aylin sieht die Tante flicken → Aylin näht am Wochenende den Blitz auf → am Montag reagiert der Freund.\nDie Behauptung kann nicht stimmen, weil er die Jacke erst nach dem Nähen gelobt hat. Sein Lob und seine Bitte könnten aber beeinflussen, ob Aylin das wieder macht: Sie merkt, dass so etwas gut ankommt und sie etwas kann, was andere lernen wollen. Vielleicht trägt sie die Jacke dann auch lieber. Außerdem könnte sie selbst für ihn zum Vorbild werden.\n\n**c)** Sie übernimmt die Idee, unauffällig in der gleichen Farbe zu flicken, aber nur für die schwarze Hose. Für die Jacke lehnt sie das ab, weil ihr der Blitz gefällt.\nDas passt zusammen, weil sich beides nur darauf bezieht, wie die Reparatur aussehen soll, und das kann je nach Kleidungsstück verschieden sein. Repariert wird in beiden Fällen. Aylin übernimmt also nicht einfach alles von anderen, sondern entscheidet selbst.\n\n**d)** Das ist nicht sicher.\nHinweis dafür: Kurz nachdem sie die Tante gesehen und gehört hat, repariert sie die Jacke, obwohl sie sie zuerst aussortieren wollte. Dass sie auch bei der Hose etwas ausprobieren würde, spricht auch ein bisschen dafür.\nAndere Erklärung: Ihr macht vielleicht einfach das Gestalten Spaß und sie wollte eine besondere Jacke haben. Oder sie hatte kein Geld für eine neue.\nFrage: „Warum hast du die Jacke repariert, statt sie auszusortieren?“",
+   "coach": [
+    "**Das war richtig stark. Das Lernziel „Einflüsse auf das Aufwachsen erklären“ ist geschafft und gespeichert.**\n\n- **a)** Du hast Vorbild, Regel und Einstellung sauber getrennt und erklärt, wie Aylin von der Tante lernt.\n- **b)** Dein Argument mit der Reihenfolge trifft: Das Lob kam erst danach, kann also nicht der Auslöser gewesen sein. Es kann Aylin aber beim nächsten Mal bestärken. Dass sie selbst zum Vorbild werden könnte, war ein guter zusätzlicher Gedanke.\n- **c)** Du hast genau erkannt, dass es nur um das Aussehen der Reparatur geht und Aylin selbst entscheidet, was sie übernimmt.\n- **d)** Du hast Hinweis und andere Erklärungen klar unterschieden, und deine Frage ist offen und lenkt die Antwort nicht.\n\nAls Nächstes ist **1 Lernkarte dieser Einheit fällig**. Ich schlage vor, mit ihr anzufangen. Danach käme die Abschlussaufgabe „Linas erste Wochen in der neuen Klasse und im Chor“.\n\nIst es okay, so weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "35f68662-3527-54c9-9d10-2fea0e4214bd",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "129a5252-36f4-5c4f-917d-663d4a332300"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Bearbeite sie bitte im Lernkarten-Fenster, nicht hier im Chat. Wenn du fertig bist, schreib einfach **„weiter“**.\n\nFalls bei dir kein Fenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "b62f73f2-ffa8-58a9-8f5d-e70f0d3ab4d3",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Linas erste Wochen in der neuen Klasse und im Chor\n\nDas ist die Abschlussaufgabe der Einheit. Sie funktioniert wie eine schriftliche Arbeit:\n\n- Du bearbeitest **A bis D** allein und gibst alles **auf einmal** ab.\n- Vor der Abgabe gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n- Du kannst **12 Punkte** erreichen.\n- Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder ohne Bewertung aussteigen.\n\n---\n\nLina zieht um. Sie kommt in eine neue Klasse und tritt dem Jugendchor eines Vereins bei. Die Geschichte ist erfunden.\n\n**Zu Hause und in der Schule**\n\nBeim Abendessen legt Linas Mutter ihr Handy in eine Schublade. Sie erklärt: „Wenn mir jemand von seinem Tag erzählt, verdient er meine ganze Aufmerksamkeit.“ Als eine neue Mitschülerin Lina in der Pause von ihrer alten Schule erzählt, steckt Lina ihr Handy weg.\n\nBei einem Rätsel in der Klasse ruft Lina sofort die Lösung in den Raum. Ein Mitschüler sagt enttäuscht: „Jetzt kann ich gar nicht mehr selbst draufkommen.“ Beim nächsten Rätsel kennt Lina die Lösung wieder. Diesmal fragt sie leise: „Möchtest du einen Tipp oder lieber noch überlegen?“\n\n**Im Jugendchor**\n\nBeim Aufbau vor der ersten Probe trägt eine Helferin mit Lina einen Tisch. Lina sagt: „Danke für deine Hilfe!“\n\nDanach sieht Lina auf ihrem Handy ein Video über einen anderen Chor. Eine Sängerin sagt zu dem Mann, der den Chor am Klavier begleitet: „Vielen Dank von uns allen!“\n\nNach ihrer eigenen Probe sagt Lina zur Pianistin ihres Chors: „Vielen Dank von uns allen!“\n\nFür das Konzert können zwei Mädchen die schwierigen Stellen eines Liedes sicher singen. Eine Freundin rät Lina: „Schlag vor, dass die erfahrene Sängerin beide Strophen allein singt. Sie bleibt auch vor Publikum ruhig.“ Der Chorleiter möchte jeder eine Strophe geben, damit auch die andere Erfahrung vor Publikum sammelt.\n\nLina schlägt vor, die erfahrene Sängerin anfangen zu lassen und der anderen die zweite Strophe zu geben: „Wenn der Anfang gut klappt, traut sich die zweite Sängerin vielleicht mehr zu.“\n\n---\n\n**A.** Wer könnte für Lina beim Umgang mit dem Handy ein Vorbild sein? Formuliere eine Regel für Gespräche und die Einstellung, die hinter dieser Regel steht. Erkläre an den beiden Situationen, wie Lina die Regel lernen und in der Schulpause anwenden kann. Nenne außerdem einen Unterschied zwischen den beiden Situationen.\n\n**B.** Erkläre in zwei Schritten, wie die Reaktion des Mitschülers Linas Verhalten beim nächsten Rätsel verändert haben könnte. Was könnte Lina durch seine Worte verstanden haben? Welche neue Regel für den Umgang mit Lösungen zeigt sich in ihrem Verhalten? Formuliere außerdem eine mögliche Antwort des Mitschülers, die Lina darin bestärken könnte, sich wieder so zu verhalten.\n\n**C.** Geh von Linas Worten nach der Probe aus. Vergleiche sie mit ihrem Dank beim Aufbau und den Worten der Sängerin im Video. Erkläre, was Lina schon vor dem Video konnte und was sie sich bei der Sängerin abgeschaut haben könnte. Begründe, warum der Einfluss des Videos unsicher bleibt. Nenne außerdem die Aufgabe, die der Mann im Video und die Pianistin in Linas Chor gemeinsam haben.\n\n**D.** Die Freundin sagt zu Lina: „Du hast meinen Rat abgelehnt. Also hat meine Meinung bei deinem Vorschlag überhaupt keine Rolle gespielt.“ Beurteile diese Behauptung. Erkläre dazu, was der Freundin wichtig ist und was dem Chorleiter wichtig ist. Zeige an Linas Vorschlag und ihrer Begründung, welchen Einfluss beide gehabt haben könnten. Entscheide, wie überzeugend die Behauptung ist, und begründe dein Urteil. Nenne außerdem einen Punkt, in dem Lina vom Rat der Freundin abweicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "129a5252-36f4-5c4f-917d-663d4a332300"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "129a5252-36f4-5c4f-917d-663d4a332300",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "129a5252-36f4-5c4f-917d-663d4a332300",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61e864a9-de2a-58b4-8952-32547495a76c"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "129a5252-36f4-5c4f-917d-663d4a332300",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Vorbild:** Linas Mutter.\n- **Regel:** „Wenn dir jemand etwas erzählt, leg das Handy weg.“\n- **Einstellung:** Wer von sich erzählt, verdient meine ganze Aufmerksamkeit.\n- **Lernweg:** Lina sieht beim Abendessen, wie die Mutter das Handy in die Schublade legt, und hört die Begründung dazu. In der Pause macht sie es ähnlich und steckt ihr Handy weg, als die Mitschülerin erzählt.\n- **Unterschied:** Zu Hause ist es die Mutter beim Abendessen, die das Handy in eine Schublade legt. In der Schule ist es Lina selbst, bei einer neuen Mitschülerin in der Pause, und sie steckt das Handy nur ein.\n\n**B.**\n1. Der Mitschüler sagt enttäuscht, dass er jetzt nicht mehr selbst draufkommen kann. Lina könnte dadurch verstanden haben, dass sie ihm mit dem Reinrufen das eigene Knobeln und das Erfolgserlebnis nimmt.\n2. Beim nächsten Rätsel erinnert sie sich daran und fragt deshalb erst leise, statt die Lösung zu rufen.\n\n- **Neue Regel:** „Verrate eine Lösung nicht ungefragt. Frag erst, ob der andere einen Tipp will oder noch überlegen möchte.“\n- **Mögliche Bestärkung:** „Danke, dass du gefragt hast! Ich will noch kurz selbst überlegen, das finde ich echt nett von dir.“\n\n**C.**\n- **Schon vorher konnte Lina:** sich bedanken. Beim Aufbau sagt sie „Danke für deine Hilfe!“, noch bevor sie das Video sieht.\n- **Vielleicht abgeschaut:** die Formulierung „Vielen Dank von uns allen!“, also im Namen der Gruppe zu danken, und auch, dass man der Person am Klavier dankt. Ihre Worte sind genau dieselben wie im Video.\n- **Warum unsicher:** Lina sagt nicht, woher sie den Satz hat. Es ist ein üblicher Satz, den sie auch aus der Schule oder von zu Hause kennen könnte, oder andere in ihrem Chor bedanken sich auch so. Die gleiche Wortwahl und die Reihenfolge sind nur ein Hinweis, kein Beweis.\n- **Gemeinsame Aufgabe:** Beide begleiten den Chor am Klavier.\n\n**D.**\n- **Der Freundin wichtig:** dass die schwierigen Stellen beim Konzert sicher klingen und jemand singt, der vor Publikum ruhig bleibt.\n- **Dem Chorleiter wichtig:** dass beide eine Strophe bekommen und die andere Erfahrung vor Publikum sammelt.\n- **Einfluss der Freundin:** Lina lässt die erfahrene Sängerin anfangen. Auch in ihrer Begründung („Wenn der Anfang gut klappt“) geht es um einen sicheren Start.\n- **Einfluss des Chorleiters:** Die zweite Sängerin bekommt die zweite Strophe, und Lina hofft, dass sie sich dann mehr zutraut.\n- **Urteil:** Die Behauptung ist nicht überzeugend. Lina hat den Rat nur teilweise abgelehnt und einen Teil davon in ihren Vorschlag eingebaut. Ganz sicher kann man nicht wissen, was in ihr vorging, vielleicht wäre sie auch selbst darauf gekommen. Aber „überhaupt keine Rolle“ lässt sich aus der Ablehnung allein nicht schließen, und ihr Vorschlag spricht eher dagegen.\n- **Abweichung:** Die erfahrene Sängerin soll nicht beide Strophen allein singen, sondern nur die erste.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden!** Zum Bestehen waren 10 nötig. Die Abschlussaufgabe „Linas erste Wochen in der neuen Klasse und im Chor“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du nennst die Mutter als Vorbild, trennst Regel und Einstellung und erklärst den Weg vom Zusehen und Zuhören zum eigenen Handeln. Auch der Unterschied stimmt. |\n| **B** | 3 / 3 | Du zeigst, was Lina dem Mitschüler genommen hat, leitest die neue Regel ab und formulierst eine passende Bestärkung. |\n| **C** | 3 / 3 | Du erkennst, dass Lina sich schon vorher bedanken konnte, und begründest, warum gleiche Worte allein kein Beweis sind. Die gemeinsame Aufgabe ist richtig. |\n| **D** | 3 / 3 | Du verbindest beide Anliegen mit Linas Vorschlag, urteilst vorsichtig und begründet und nennst die Abweichung. |\n\n**Im Vergleich zur Musterlösung:**\n- Bei **C** hebt sie besonders „von uns allen“ hervor: Lina dankt damit im Namen des ganzen Chors. Genau das hast du auch erkannt. Dass sie der Person am Klavier dankt, ist ein schwächerer Hinweis auf das Video, denn darauf hätte sie auch ohne Video kommen können.\n- Bei **D** hält sie wie du zwei Urteile für möglich: Der Rat könnte Lina beeinflusst haben, oder sie hat selbst schon an einen sicheren Anfang gedacht.\n\nAls Nächstes schlage ich **„Formen des Zusammenlebens vergleichen“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Abschlussaufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "129a5252-36f4-5c4f-917d-663d4a332300",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "129a5252-36f4-5c4f-917d-663d4a332300",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "129a5252-36f4-5c4f-917d-663d4a332300",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "61e864a9-de2a-58b4-8952-32547495a76c"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Formen des Zusammenlebens vergleichen\n\nHier geht es darum, **wer mit wem zusammenlebt** und **was Menschen dabei füreinander leisten**.\n\n**Ein erfundenes Haus:** Oben wohnen drei befreundete Erwachsene, die sich Miete und Kochen teilen. Unten wohnt Jona mit seiner Mutter. Sein Vater wohnt am anderen Ende der Stadt, holt ihn regelmäßig ab, lernt mit ihm und tröstet ihn.\n\n**Formen des Zusammenlebens**\n- Oben ist eine **Wohngemeinschaft (WG)**. Die drei bilden einen **Haushalt**, weil sie zusammen wohnen und den Alltag organisieren.\n- Jonas Mutter lebt ohne Partner mit ihrem Sohn. Sie ist **alleinerziehend**.\n- **Haushalt und Familie sind nicht dasselbe.** Jonas Vater wohnt woanders und gehört trotzdem zu Jonas Familie.\n\n**Aufgaben der Familie**\n- **Versorgen** (wirtschaftliche Aufgabe): Die Mutter bezahlt die Miete, Jona hat ein Zuhause.\n- **Rückhalt geben:** Der Vater hört zu und tröstet.\n- **Erziehen:** Jona lernt zum Beispiel, wie man sich nach einem Streit entschuldigt.\n\nWie die Aufgaben verteilt sind, ist nicht festgelegt. Früher hieß es oft: Der Vater verdient das Geld, die Mutter betreut die Kinder. Solche Vorstellungen nennt man **Rollenbilder**, und sie können sich ändern. Bei Jona verdienen beide Eltern Geld und kümmern sich beide.\n\n**Jetzt du:**\nEmil lebt bei seinen Großeltern. Sein Opa bringt ihm bei, sein Taschengeld einzuteilen. Nebenan wohnen zwei Studentinnen, die sich den Kühlschrank und die Stromkosten teilen.\n\nWorin unterscheiden sich die beiden Haushalte, und welche Aufgabe übernimmt der Opa für Emil? Schreib einfach deine erste Idee. Fragen sind jederzeit willkommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1f78d816-ca1a-549a-a4f2-63503f4ad7e3"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.6
+   }
+  }
+ ]
+}

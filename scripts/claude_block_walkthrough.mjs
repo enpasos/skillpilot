@@ -320,6 +320,9 @@ export function seededGoalIds(course, block) {
   return unique([...openings, ...openings.flatMap(opening => priorGoalIds(course.goals, { goalIds: [opening], taskId: null })), ...priorGoalIds(course.goals, block)])
 }
 
+/** Older goals of Politics and Economics have five characters in the third group of their ID. */
+const GOAL_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4,5}-[0-9a-f]{4}-[0-9a-f]{12}$/u
+
 /**
  * A learner backup that holds only learning results, signed as the backend signs a backup it exports: HMAC-SHA256 of
  * its own serialization of the data (Jackson writes the record in component order and keeps a null field without an
@@ -327,7 +330,7 @@ export function seededGoalIds(course, block) {
  */
 export function signedResultsArchive(goalIds, secret) {
   assert.ok(typeof secret === 'string' && secret.length >= 32, 'The test backend has no archive signing secret; restart it with this checkout')
-  assert.ok(goalIds.length && goalIds.every(id => /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(id)), 'Only goal IDs can be restored')
+  assert.ok(goalIds.length && goalIds.every(id => GOAL_ID.test(id)), 'Only goal IDs can be restored')
   const mastery = unique(goalIds).map(id => `${JSON.stringify(id)}:{"value":1.0,"updatedAt":null}`).join(',')
   const data = `{"learner":null,"mastery":{${mastery}},"plannedGoals":null,"copySources":null}`
   return `{"data":${data},"signature":"${createHmac('sha256', secret).update(data, 'utf8').digest('hex')}"}`
@@ -514,8 +517,13 @@ function withoutRowFormulas(text) {
 const PASS_MARK = /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu
 const OWN_PASS_MARK = /^\s*(?:nötig|erforderlich|zum Bestehen(?:\s+(?:nötig|erforderlich))?|die Bestehensgrenze|required(?:\s+to\s+pass)?|to pass)(?:\s*:|\s+(?:sind|waren|ist|war|liegt|lag|brauchst|brauchtest|reichen|reichten|genügen|genügten|hätten|you\s+need(?:ed)?)(?:\s+(?:du|man|bei|nur|schon|mindestens))*)\s+\d/iu
 
-/** The names of a complete paper, whose points add up those of its tasks. */
+/** The names of a complete paper, whose points add up those of its tasks, and of all its tasks together. */
 const PAPER = /(?:(?:Abschluss|Abitur)(?:arbeit|klausur|prüfung)|(?:ganze[nr]?|gesamte[nr]?)\s+(?:Arbeit|Klausur)|(?:complete|whole|entire|final)\s+paper)(?!\p{L})/iu
+const ALL_TASKS_OF_THE_PAPER = /(?<!\p{L})(?:(?:alle[nr]?|beide[nr]?)\s+(?:(?:zwei|drei|vier|fünf|[2-9])\s+)?(?:Abschluss|Abitur|Prüfungs)aufgaben|(?:all|both)\s+(?:(?:two|three|four|five|[2-9])\s+)?(?:final|Abitur|exam)\s+tasks)(?!\p{L})/iu
+const namesPaper = sentence => PAPER.test(sentence) || ALL_TASKS_OF_THE_PAPER.test(sentence)
+
+/** Stands before the second number of a list such as "16 und 24 Punkten". */
+const LISTED = '\u2063'
 
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
@@ -556,6 +564,8 @@ function reportedScores(text, maxPoints) {
     line = line.replace(/(?<![\p{L}\d.,])(\d+\s+(?!(?:Punkt|Teil|Schritt|Aufgabe)\p{L}*)\p{Lu}\p{L}+(?:\s*,)?\s+(?:und\s+)?)\d+\s+Punkte?(?!\p{L})/gu, '$1')
     // "Du hast das mit 1/32 und 5/32 ausgerechnet" lists fractions on another scale; what follows the last one decides for all of them.
     line = line.replace(/(?<![\d.,/])\d+\s*\/\s*(\d+)\s*(?:,|und|and)\s+(?=\d+\s*\/\s*\1(?![\d/.,]))/giu, (list, base) => number(base) === maxPoints ? list : '')
+    // "Die Abstände von 16 und 24 Punkten stimmen" lists two values of the task. The sign keeps the second from standing alone like a mark.
+    line = line.replace(/(?<![\p{L}\d.,/])(\d+(?:[.,]\d+)?\s+(?:und|and)\s+)(?=\d+(?:[.,]\d+)?\s*(?:Punkten?|points?)(?!\p{L}))/giu, `$1${LISTED}`)
     // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
     return line.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu).map(clause => [clause, line])
   })
@@ -584,7 +594,7 @@ function reportedScores(text, maxPoints) {
       if (match[2] !== undefined && !total && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) > 150) continue
       // "Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft" adds up the tasks of the paper, so the scale
       // is at least twice the one of this task. "Abschlussarbeit, dritte Aufgabe, Gesamtergebnis: 11 von 16 Punkten" is a second mark.
-      if (match[2] !== undefined && number(match[2]) >= 2 * maxPoints && PAPER.test(line.split(/[.!?](?!\d)/u).find(sentence => sentence.includes(clause)) ?? '')) continue
+      if (match[2] !== undefined && number(match[2]) >= 2 * maxPoints && namesPaper(line.split(/[.!?](?!\d)/u).find(sentence => sentence.includes(clause)) ?? '')) continue
       // "Schutzpunkte (3/3)" and "Messergebnis (3/3)" name a part of the task, "Gesamtpunkte" and "Endergebnis" the whole.
       const explicit = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)?-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.

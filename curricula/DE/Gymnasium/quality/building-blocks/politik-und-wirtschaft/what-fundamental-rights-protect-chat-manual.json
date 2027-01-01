@@ -1,0 +1,1006 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "bc32947e-862e-547e-943c-bf325f4be88f",
+ "label": "what-fundamental-rights-protect",
+ "title": "Was Grundrechte schützen",
+ "taskId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+ "contentSha256": "sha256:fa92901bddc4db5194b623302194ebff8d6da9e42d0af17ac7c593d97d1895df",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 149,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/manual/walk-manual-transcript-149.json",
+   "finalSha256": "sha256:952fa9d52d72d4e72752f66a2bb01fa9a55a65cd4a4b7ce912f52ccc6a59ae8a",
+   "sha256": "sha256:7718c13a13c6e271e06f3cae5da9c0f6390118e2feb44f29eb6f1dec8ac9b5ca",
+   "bytes": 563219,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+     "completed": true,
+     "turn": 19,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 16,
+   "conversation": 3,
+   "stoppedAtGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 17,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c44a521aa3b58edafc3fac967322d4bda4eb56b56e8a9b186dab1d25ff570270",
+    "rubricRevision": "sha256:3376c7b4706b4b118f540a7870a98faf39200a3bde373a4c5a566a8440eea987",
+    "fingerprint": "sha256:27aed2b60fcf9bf05db5676be909f37097e9e3307ed5587b98f300da7e0c4487",
+    "passedAt": "2027-01-01T11:21:39.539512Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c44a521aa3b58edafc3fac967322d4bda4eb56b56e8a9b186dab1d25ff570270",
+    "rubricRevision": "sha256:3376c7b4706b4b118f540a7870a98faf39200a3bde373a4c5a566a8440eea987",
+    "fingerprint": "sha256:27aed2b60fcf9bf05db5676be909f37097e9e3307ed5587b98f300da7e0c4487",
+    "passedAt": "2027-01-01T11:21:39.539512Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+   "toTitle": "Gleichheit vor dem Gesetz prüfen",
+   "to": {
+    "block": "the-rule-of-law",
+    "unitId": "d3a06243-91f4-5800-aaf8-b081fe857ddf"
+   },
+   "turn": 22,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 20,
+   "goalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 22,
+   "goalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:16:47.109Z",
+   "endedAt": "2027-01-01T11:18:04.814Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:20:05.875Z",
+   "endedAt": "2027-01-01T11:22:02.259Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4b26d891-28cf-5ef8-bd84-35a125829ce1": "Den Sinn eines Grundrechts erklären",
+  "fd939b75-4122-543a-900f-e1f3b057eb29": "Ein Grundrecht auf einen Fall anwenden",
+  "60a1e9ca-6d3d-508d-841f-d7540a11cba0": "Flugblatt, Brief und Wohnungstür: drei Fälle in Modellstadt",
+  "17890f31-69e8-597e-a76a-bfaeda5456f6": "Gleichheit vor dem Gesetz prüfen",
+  "f544a940-4316-5a1e-8bf3-0479a425e876": "Geteilte Macht und unabhängige Gerichte begründen"
+ },
+ "cost": {
+  "coachUsd": 0.6981,
+  "learnerUsd": 0.1021,
+  "totalUsd": 0.8002
+ },
+ "startedAt": "2027-01-01T11:16:47.109Z",
+ "finishedAt": "2027-01-01T11:22:02.259Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Sinn eines Grundrechts erklären\n\nHier ein erfundener Fall: Lucía (16) lebt in Deutschland und hat die spanische Staatsangehörigkeit. In ihrem Blog schreibt sie: „Der Bürgermeister spart falsch. Das Freibad muss bleiben!“ Das Rathaus verlangt: „Lösch das. Du bist nicht einmal Deutsche.“\n\n**Artikel 5 Absatz 1 Grundgesetz** beginnt so: „Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten […]“\n\nBei jedem Grundrecht helfen drei Fragen:\n1. **Was** schützt es?\n2. **Wen** schützt es?\n3. **Auf welche Erfahrung** in der Geschichte antwortet es?\n\n**Was meinst du: Muss Lucía ihren Beitrag löschen?** Begründe am Wortlaut. Wenn du schon eine Idee hast, welche geschichtliche Erfahrung dahintersteckt, nenn sie gern dazu.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f544a940-4316-5a1e-8bf3-0479a425e876"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Sinn eines Grundrechts erklären\n\nBei jedem Grundrecht helfen drei Fragen: **Was schützt es? Wen schützt es? Auf welche Erfahrung antwortet dieser Schutz?** Probier das an einem erfundenen Fall aus.\n\n**Der Fall:** Lucía (16) lebt in Deutschland und hat die spanische Staatsangehörigkeit. In ihrem Blog schreibt sie: „Der Bürgermeister spart falsch. Das Freibad muss bleiben!“ Das Rathaus verlangt: „Lösch das. Du bist nicht einmal Deutsche.“\n\n**Artikel 5 Grundgesetz:** „Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten […]“\n\n**Muss Lucía den Beitrag löschen?** Begründe deine erste Idee am Wortlaut: Was ist hier geschützt, und gilt das auch für sie?\n\nWenn dir das Thema noch neu ist, erkläre ich es dir zuerst. Und falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f544a940-4316-5a1e-8bf3-0479a425e876"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nein, Lucía muss den Beitrag nicht löschen. In Artikel 5 steht „Jeder hat das Recht“ und nicht „Jeder Deutsche“, deshalb gilt das auch für sie als Spanierin, und ihr Blogbeitrag ist eine Meinung in Schrift, die sie verbreitet, auch wenn sie den Bürgermeister kritisiert.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast am Wortlaut gezeigt, *wen* Artikel 5 schützt: „Jeder“ heißt nicht nur Deutsche. Du hast auch gezeigt, *was* er schützt: Lucía darf ihre Meinung schriftlich äußern und verbreiten, selbst wenn sie damit den Bürgermeister kritisiert.\n\nOffen ist noch die dritte Frage, die nach der geschichtlichen Erfahrung. Die kannst du gleich an einem neuen Fall zeigen. Du kannst die Teile auch nacheinander beantworten.\n\n### Kein Saal für das Fest\n\n*Erfundener Fall:* Die Stadt Birkenau am See verleiht ihren Bürgersaal an alle Gruppen im Ort. Auch der Chor einer großen Religionsgemeinschaft probt dort. Nun möchte die kleine Religionsgemeinschaft Morgenlicht im Saal ein Fest mit Gebet feiern. Der Saal ist frei. Die Stadt lehnt ab: „Euren Glauben mögen die meisten hier nicht.“\n\n**Auszüge aus dem Grundgesetz**\n- **Artikel 3 Absatz 3:** „Niemand darf wegen […] seines Glaubens, seiner religiösen oder politischen Anschauungen benachteiligt oder bevorzugt werden.“\n- **Artikel 4:** „(1) Die Freiheit des Glaubens, des Gewissens und die Freiheit des religiösen und weltanschaulichen Bekenntnisses sind unverletzlich. (2) Die ungestörte Religionsausübung wird gewährleistet.“\n- **Artikel 8 Absatz 1:** „Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln.“\n\n**Geschichtlicher Hintergrund:** Ab 1933 verfolgte die nationalsozialistische Diktatur Menschen wegen ihrer politischen Überzeugungen.\n\n**a)** Erkläre, welche Freiheit Artikel 4 schützt und welche Gleichheit Artikel 3 schützt. Zeige beides am Fall.\n\n**b)** Ilja gehört zu Morgenlicht und hat nicht die deutsche Staatsangehörigkeit. Ein Nachbar meint: „Dann kann er sich auf Artikel 4 nicht berufen.“ Prüfe das am Wortlaut. Vergleiche dazu Artikel 4 mit Artikel 8.\n\n**c)** Welche Wörter in Artikel 3 antworten auf die geschichtliche Erfahrung? Erschließe aus Artikel 4, vor welchem ähnlichen Unrecht er die Gruppe heute schützt. Erkläre dann, warum das Argument „die meisten mögen euch nicht“ hier nicht zählt.\n\n**d)** Frau Brandt wohnt nebenan. Sie lädt zu ihrem privaten Gartenfest alle Nachbarn ein, nur Ilja nicht. Vergleiche ihr Verhalten mit dem der Stadt. Wer ist unmittelbar an die Grundrechte gebunden? Was sagen die Grundrechte trotzdem über das Zusammenleben?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Freiheit und Gleichheit**\n- **Artikel 4** schützt die Freiheit, etwas zu glauben, sich dazu zu bekennen und die Religion ungestört auszuüben. Am Fall: Morgenlicht darf seinen Glauben haben und ein Fest mit Gebet feiern.\n- **Artikel 3 Absatz 3** schützt die Gleichheit: Niemand darf wegen seines Glaubens benachteiligt oder bevorzugt werden. Am Fall: Die Stadt gibt den Saal an alle Gruppen, auch an den Chor der großen Religionsgemeinschaft, lehnt Morgenlicht aber ausdrücklich wegen des Glaubens ab. Das ist eine Benachteiligung, obwohl der Saal frei ist.\n\n**b) Ilja**\nDer Nachbar liegt falsch. In Artikel 4 steht keine Einschränkung auf Deutsche. Die Freiheit des Glaubens ist „unverletzlich“ und die Religionsausübung „wird gewährleistet“, also auch für Ilja. Artikel 8 sagt dagegen ausdrücklich „Alle Deutschen“. Wenn nur Deutsche gemeint sind, schreibt das Grundgesetz das also hin. Auf Artikel 8 kann sich Ilja deshalb nicht berufen, auf Artikel 4 schon.\n\n**c) Geschichtliche Erfahrung**\n- Auf die Verfolgung wegen politischer Überzeugungen antworten in Artikel 3 vor allem die Wörter „Niemand darf wegen […] seiner […] politischen Anschauungen benachteiligt […] werden“.\n- Artikel 4 schützt die Gruppe vor ähnlichem Unrecht wegen ihres Glaubens: dass der Staat ihren Glauben oder ihr Bekenntnis unterdrückt oder ihre Gebete und Feiern stört.\n- „Die meisten mögen euch nicht“ zählt nicht, weil Grundrechte gerade auch Minderheiten schützen. Wenn die Mehrheit entscheiden dürfte, wer seine Religion ausüben darf, wäre der Schutz für kleine Gruppen wertlos. Und „niemand“ in Artikel 3 heißt: auch nicht die Unbeliebten.\n\n**d) Frau Brandt und die Stadt**\nDie Stadt ist Teil des Staates und unmittelbar an die Grundrechte gebunden (Artikel 1 Absatz 3, das weiß ich aus der Schule). Deshalb muss sie alle Gruppen gleich behandeln. Frau Brandt handelt privat. Sie darf selbst aussuchen, wen sie zu ihrem Gartenfest einlädt, auch wenn es unfreundlich ist, Ilja als Einzigen auszuschließen.\nTrotzdem sagen die Grundrechte etwas über das Zusammenleben: Sie zeigen Werte, die in der ganzen Gesellschaft wichtig sind, nämlich die Würde jedes Menschen, Respekt vor anderem Glauben und keine Ausgrenzung. Gerichte berücksichtigen diese Werte auch bei Streit zwischen Privatpersonen, aber nur mittelbar über die normalen Gesetze.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Ziel „Den Sinn eines Grundrechts erklären“ beherrschst du, und es ist gespeichert.**\n\n- **a)** Du hast Freiheit (Artikel 4) und Gleichheit (Artikel 3) klar getrennt und beide am Saalfall gezeigt.\n- **b)** Dein Wortlautvergleich mit „Alle Deutschen“ trägt die Begründung. Eine Ergänzung: Ilja darf sich trotzdem friedlich versammeln, denn das schützt für ihn die allgemeine Freiheit aus Artikel 2 Absatz 1.\n- **c)** Du hast die Verfolgung ab 1933 mit dem Wortlaut verbunden, auf den Glauben übertragen und den Minderheitenschutz gut begründet.\n- **d)** Du hast richtig zwischen der gebundenen Stadt und der privaten Frau Brandt unterschieden. Auch die mittelbare Wirkung unter Privaten stimmt.\n\nZu dieser Einheit ist **1 Karteikarte fällig**. Danach käme als nächstes Thema **„Ein Grundrecht auf einen Fall anwenden“**.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt zum neuen Thema gehen oder noch Fragen zum bisherigen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fd939b75-4122-543a-900f-e1f3b057eb29"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Grundrecht auf einen Fall anwenden\n\n### Kurz erklärt\n\n*Erfundener Fall:* Eine Zeugin sah, wie Herr Vogt 12 gestohlene Schullaptops in seine Wohnung trug. Er lässt die Polizei nicht hinein und gibt die Geräte nicht heraus.\n\n**Welches Grundrecht?** Frag: Was tut der Staat, und welcher Artikel schützt genau davor? Die Polizei will eine Wohnung durchsuchen. Artikel 13 sagt: „Die Wohnung ist unverletzlich.“ Die Durchsuchung wäre also ein **Eingriff**.\n\n**Darf der Staat das?** Dafür helfen fünf Fragen:\n\n| Frage | Im Fall Vogt |\n|---|---|\n| 1. Gibt es eine gesetzliche Grundlage? | Ja, § 102 Strafprozessordnung. Tatverdacht und erwartete Beweise liegen durch die Zeugin vor. |\n| 2. Ist der Zweck zulässig? | Ja, ein Diebstahl soll aufgeklärt werden. |\n| 3. Dient die Maßnahme dem Zweck? | Ja, gefundene Laptops würden den Verdacht stützen. |\n| 4. Gibt es ein milderes, gleich wirksames Mittel? | Nein, die freiwillige Herausgabe hat er abgelehnt. |\n| 5. Wiegt der Eingriff schwerer als der Zweck? | Nein. Bei 12 Laptops wiegt die Beweissicherung schwerer. Bei einem Kugelschreiber wäre es anders. |\n\nManche Artikel stellen **zusätzliche Bedingungen**. Bei Artikel 13 muss grundsätzlich vorher ein Gericht die Durchsuchung anordnen, außer bei Gefahr im Verzug. Die Menschenwürde darf der Staat nie einschränken.\n\n### Jetzt du: Protest ohne Lautsprecher\n\n*Erfundener Fall:* Hanna (17) und ihre Freunde sind Deutsche. Am Samstag wollen sie auf dem Rathausplatz friedlich und ohne Waffen gegen die Schließung des Jugendtreffs protestieren. Neben dem Platz liegt eine Klinik. Die Gruppe testet ihren Lautsprecher. Wo auch immer sie ihn auf dem Platz aufstellt: Selbst auf niedrigster Stufe weckt er in den angrenzenden Zimmern Kranke, die aus medizinischen Gründen Ruhe brauchen. Rufe ohne Lautsprecher hört man dort nicht. Die Behörde lässt den Protest stattfinden. Sie ordnet aber an: „Der getestete Lautsprecher darf bei diesem Protest nicht benutzt werden.“\n\n**Modellgesetz (erfunden):** „Die Behörde darf Versammlungen unter freiem Himmel beschränken, um die Gesundheit anderer zu schützen. Dieses Gesetz schränkt das Grundrecht der Versammlungsfreiheit aus Artikel 8 des Grundgesetzes ein.“\n\n**Auszüge aus dem Grundgesetz**\n- **Artikel 4 Absatz 2:** „Die ungestörte Religionsausübung wird gewährleistet.“\n- **Artikel 8:** „(1) Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln. (2) Für Versammlungen unter freiem Himmel kann dieses Recht durch Gesetz oder auf Grund eines Gesetzes beschränkt werden.“\n- **Artikel 10 Absatz 1:** „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“\n\n**Info: Schutz über den Staat hinaus.** Die Europäische Menschenrechtskonvention ist ein Vertrag des Europarats. Deutschland hat ihn ratifiziert. Damit hat es sich rechtlich verpflichtet, die darin geschützten Menschenrechte zu achten. Der Europäische Gerichtshof für Menschenrechte prüft, ob ein Staat den Vertrag verletzt hat. Wer sich dort als Einzelperson beschwert, muss erklären, welches eigene Recht aus dem Vertrag der Staat verletzt haben soll. Das muss die Person grundsätzlich zuerst in dem Staat vorbringen, gegen den sich die Beschwerde richtet. Dort muss sie alle verfügbaren wirksamen Rechtsbehelfe ausschöpfen, also alle rechtlichen Wege nutzen, die den Fehler beheben können. Ein endgültiges Urteil bindet den Staat. Das Ministerkomitee des Europarats überwacht, ob er es umsetzt.\n\n**a)** Bestimme das Grundrecht, das betroffen ist. Belege es mit Wörtern aus dem Grundgesetz und Angaben aus dem Fall.\n\n**b)** Hanna sagt: „Das ist unser Grundrecht. Also ist jede Beschränkung verboten.“ Prüfe die Anordnung mit den fünf Fragen und beurteile dann Hannas Satz.\n\n**c)** Jetzt rückwärts: Bei einem anderen Protest auf demselben Platz hebt ein Gericht die Anordnung der Behörde auf. Gesetz und Zweck waren dieselben. Erfinde eine Anordnung, zu der das passt, und nenne die Frage, an der sie scheitert.\n\n**d)** Can sagt: „Wir beschweren uns sofort beim Europäischen Gerichtshof für Menschenrechte. Aber ein Urteil hat für den Staat ja keine Folgen.“ Finde beide Fehler und verbessere sie.\n\nDu kannst die Teile auch einzeln beantworten. Wenn an den fünf Fragen noch etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17890f31-69e8-597e-a76a-bfaeda5456f6"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Grundrecht auf einen Fall anwenden\n\n**Zuerst zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Möchtest du sie jetzt üben?\n\nOder wir starten direkt mit diesem erfundenen Fall:\n\n> Eine Zeugin hat gesehen, wie Herr Vogt 12 gestohlene Schullaptops in seine Wohnung getragen hat. Er lässt die Polizei nicht herein und gibt die Laptops nicht heraus. Darf sie trotzdem hinein?\n\nWas ist deine erste Idee: Welches Grundrecht ist betroffen, und wovon hängt es ab, ob die Polizei hineindarf? Raten ist erlaubt. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Und falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17890f31-69e8-597e-a76a-bfaeda5456f6"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, betroffen ist die Unverletzlichkeit der Wohnung (Art. 13 GG). Die Polizei darf wahrscheinlich nur hinein, wenn ein Richter die Durchsuchung angeordnet hat, außer es ist Gefahr im Verzug, also wenn die Laptops sonst verschwinden würden, bevor man den Richter erreicht.",
+   "coach": [
+    "Das ist ein sehr guter Start. **Artikel 13** passt: Die Polizei will gegen Herrn Vogts Willen in seine Wohnung. Auch der Richtervorbehalt und die Ausnahme bei Gefahr im Verzug stimmen. Genauer gesagt muss es konkrete Anzeichen geben, dass Warten den Fund der Beweise gefährdet. Dass er sich weigert, reicht allein nicht.\n\nEin Schritt fehlt noch: Auch ein Richter darf eine Durchsuchung nicht beliebig anordnen. Ob der Staat ein Grundrecht so einschränken darf, prüfst du mit **fünf Fragen**:\n\n1. Gibt es eine gesetzliche Grundlage?\n2. Ist der Zweck zulässig?\n3. Dient die Maßnahme dem Zweck?\n4. Gibt es ein milderes Mittel, das genauso gut wirkt?\n5. Wiegt der Eingriff schwerer als der Zweck?\n\nProbier das jetzt selbst an einem neuen, erfundenen Fall:\n\n> Hanna (17) und ihre Freunde sind Deutsche. Am Samstag wollen sie auf dem Rathausplatz friedlich und ohne Waffen gegen die Schließung des Jugendtreffs protestieren. Neben dem Platz liegt eine Klinik. Die Gruppe testet ihren Lautsprecher. Wo auch immer sie ihn auf dem Platz aufstellt: Selbst auf niedrigster Stufe weckt er in den angrenzenden Zimmern Kranke, die aus medizinischen Gründen Ruhe brauchen. Rufe ohne Lautsprecher hört man dort nicht. Die Behörde lässt den Protest stattfinden. Sie ordnet aber an: „Der getestete Lautsprecher darf bei diesem Protest nicht benutzt werden.“\n\n**Modellgesetz (erfunden):** „Die Behörde darf Versammlungen unter freiem Himmel beschränken, um die Gesundheit anderer zu schützen. Dieses Gesetz schränkt das Grundrecht der Versammlungsfreiheit aus Artikel 8 des Grundgesetzes ein.“\n\n**Auszüge aus dem Grundgesetz**\n- **Artikel 4 Absatz 2:** „Die ungestörte Religionsausübung wird gewährleistet.“\n- **Artikel 8:** „(1) Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln. (2) Für Versammlungen unter freiem Himmel kann dieses Recht durch Gesetz oder auf Grund eines Gesetzes beschränkt werden.“\n- **Artikel 10 Absatz 1:** „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“\n\n**a)** Welches Grundrecht ist betroffen? Belege es mit Wörtern aus dem Grundgesetz und Angaben aus dem Fall.\n\n**b)** Hanna sagt: „Das ist unser Grundrecht. Also ist jede Beschränkung verboten.“ Prüfe die Anordnung mit den fünf Fragen und beurteile dann Hannas Satz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Betroffen ist die **Versammlungsfreiheit aus Art. 8 GG**.\n\n- „Alle Deutschen“: Hanna und ihre Freunde sind Deutsche. Dass Hanna erst 17 ist, ändert nichts, weil im Text keine Altersgrenze steht.\n- „sich versammeln“: Die Gruppe will gemeinsam auf dem Rathausplatz gegen die Schließung des Jugendtreffs protestieren.\n- „friedlich und ohne Waffen“: Das steht so im Fall.\n- Art. 4 (Religion) und Art. 10 (Briefe, Telefon) passen nicht, weil es weder um Glauben noch um private Nachrichten geht.\n\nDer Lautsprecher gehört für mich dazu, weil die Gruppe selbst entscheiden darf, wie sie protestiert. Das Verbot ist also ein Eingriff.\n\n**b)** Prüfung in fünf Schritten:\n\n1. **Gesetzliche Grundlage:** Ja. Art. 8 Abs. 2 erlaubt Beschränkungen bei Versammlungen unter freiem Himmel durch Gesetz oder auf Grund eines Gesetzes. Das Modellgesetz erlaubt der Behörde das und nennt auch Art. 8.\n2. **Zulässiger Zweck:** Ja, die Gesundheit der Kranken soll geschützt werden. Genau das steht im Gesetz.\n3. **Dient dem Zweck:** Ja. Ohne den Lautsprecher werden die Kranken nicht geweckt, weil man die Rufe dort nicht hört.\n4. **Milderes, gleich wirksames Mittel:** Nein. Leiser stellen reicht nicht, denn auch die niedrigste Stufe weckt die Kranken. Anders aufstellen hilft auch nicht, weil es an jeder Stelle auf dem Platz so ist. Den ganzen Protest zu verbieten wäre strenger, nicht milder.\n5. **Wiegt der Eingriff schwerer als der Zweck?** Nein. Die Gruppe darf weiter protestieren und rufen, nur dieser Lautsprecher ist bei diesem Protest verboten. Sie wird dadurch vielleicht weniger gehört, aber auf der anderen Seite steht die Gesundheit von Kranken, die Ruhe brauchen. Das ist wichtiger.\n\n**Ergebnis:** Die Anordnung ist erlaubt. Hannas Satz ist **falsch**: Ein Grundrecht zu haben heißt nicht, dass jede Beschränkung verboten ist. Art. 8 Abs. 2 lässt Beschränkungen ausdrücklich zu. Der Staat darf aber auch nicht beliebig beschränken, sondern alle fünf Punkte müssen erfüllt sein.",
+   "coach": [
+    "**Richtig gelöst: Du hast die Anordnung sauber geprüft.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als erreicht gespeichert.\n\n- **a)** Du hast Art. 8 mit den Wörtern des Grundgesetzes und passenden Angaben aus dem Fall belegt und die anderen Artikel begründet ausgeschlossen. Auch dein Gedanke stimmt, dass die Wahl des Lautsprechers zum Protest gehört und das Verbot deshalb ein Eingriff ist.\n- **b)** Du hast alle fünf Fragen am Fall beantwortet. Besonders gut war, dass du beim milderen Mittel „leiser stellen“ und „anders aufstellen“ geprüft und verworfen hast. Dein Urteil zu Hannas Satz trifft genau: Beschränkungen sind möglich, aber nicht beliebig.\n\nIn dieser Einheit ist **1 Lernkarte fällig**, die ich dir zuerst anbiete. Danach käme als nächster Schritt die Prüfungsaufgabe **„Flugblatt, Brief und Wohnungstür: drei Fälle in Modellstadt“**.\n\nIst es für dich in Ordnung, so weiterzumachen (erst die Karte oder gleich die Prüfung), oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd939b75-4122-543a-900f-e1f3b057eb29",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "60a1e9ca-6d3d-508d-841f-d7540a11cba0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Flugblatt, Brief und Wohnungstür: drei Fälle in Modellstadt\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile A–D allein und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise und bewerte nichts.\n\n---\n\nAlle drei Fälle sind erfunden. Modellstadt liegt in Deutschland.\n\n**Fall Flugblatt.** Ruben verteilt in der Stadt Flugblätter. Darauf steht: „Der Stadtrat will unseren Bolzplatz opfern. Das ist ein schlechter Plan!“ In 4 Wochen stimmt der Stadtrat darüber ab. In der engen Marktgasse bleiben viele Leute bei Ruben stehen. Ein Rettungswagen kommt deshalb nicht durch. An allen anderen Stellen der Stadt gab es beim Verteilen keine Probleme. Das Ordnungsamt der Stadt verbietet nun bis zur Abstimmung im ganzen Stadtgebiet das Verteilen von Flugblättern. Es will Rettungswege frei halten. Es stützt sich auf ein erfundenes Modellgesetz: „Die Stadt darf das Verteilen von Flugblättern beschränken, um Rettungswege frei zu halten.“ Das Gesetz gilt für alle Flugblätter, egal was darauf steht.\n\n**Fall Brief.** Die Stadt betreibt ein Wohnheim für Auszubildende. Tereza wohnt dort. Sie hat die tschechische Staatsangehörigkeit. Die Heimleiterin arbeitet für die Stadt. Sie öffnet alle verschlossenen Briefe, bevor sie sie verteilt. So will sie verbotene Gegenstände finden. Ein Gesetz, das ihr das erlaubt, gibt es nicht. Zu Tereza sagt sie: „Du bist keine Deutsche. Das Grundgesetz schützt deine Post nicht.“\n\n**Fall Wohnung.** Die Polizei durchsucht die Wohnung von Frau Seidel und die Wohnung von Herrn Pohl. Beide wollten das nicht. Gegen beide gibt es einen begründeten Verdacht. Es geht jeweils um einen gleich schweren Diebstahl. § 102 der Strafprozessordnung erlaubt in beiden Fällen die Suche nach Beweisen. Vor keiner der beiden Durchsuchungen hat ein Gericht entschieden. Angeordnet hat sie jeweils eine Polizistin, die das Gesetz für Ausnahmen dazu befugt. In beiden Wohnungen findet die Polizei Beweise. Später prüft ein Gericht, ob die Polizei jeweils auf eine richterliche Entscheidung warten konnte. Alle anderen Voraussetzungen für die Durchsuchungen waren erfüllt. Sein Ergebnis: Die Durchsuchung bei Frau Seidel war zulässig. Die Durchsuchung bei Herrn Pohl war nicht zulässig.\n\n**Geschichtlicher Hintergrund.** Am 28. Februar 1933 setzte der Reichspräsident wichtige Grundrechte außer Kraft. Behörden durften nun weit über die bisherigen gesetzlichen Grenzen hinaus Häuser durchsuchen, in den Briefverkehr eingreifen und die Presse beschränken. Das NS-Regime nutzte das, um politische Gegner zu verfolgen. Das Grundgesetz wurde am 23. Mai 1949 verkündet.\n\n**Auszüge aus dem Grundgesetz**\n- **Artikel 3 Absatz 1:** „Alle Menschen sind vor dem Gesetz gleich.“\n- **Artikel 5:** „(1) Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten […]. (2) Diese Rechte finden ihre Schranken in den Vorschriften der allgemeinen Gesetze […].“\n- **Artikel 8 Absatz 1:** „Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln.“\n- **Artikel 10:** „(1) Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich. (2) Beschränkungen dürfen nur auf Grund eines Gesetzes angeordnet werden. […]“\n- **Artikel 13:** „(1) Die Wohnung ist unverletzlich. (2) Durchsuchungen dürfen nur durch den Richter, bei Gefahr im Verzuge auch durch die in den Gesetzen vorgesehenen anderen Organe angeordnet und nur in der dort vorgeschriebenen Form durchgeführt werden.“\n\nSchranken sind Grenzen eines Rechts. Ein allgemeines Gesetz schützt ein Rechtsgut, also etwas rechtlich Geschütztes wie Leben oder Gesundheit, unabhängig davon, welche Meinung jemand vertritt. Hier geht es um freie Wege für Rettungswagen.\n\n---\n\n**A.** Bestimme für jeden der drei Fälle das Grundrecht, um das es vor allem geht. Nenne jeweils den Artikel, die passenden Wörter daraus und die Angabe aus dem Fall, die dazu passt. Gib außerdem für jeden Fall an, welche staatliche Stelle in das Grundrecht eingreift.\n\n**B.** Erkläre den Sinn des Grundrechts, das im Fall Brief betroffen ist. Welche Freiheit schützt es? Warum zeigt die Erfahrung ab 1933, dass Menschen diesen Schutz brauchen? Prüfe die Aussage der Heimleiterin zu Tereza am Wortlaut von Artikel 10. Vergleiche dazu den Wortlaut mit dem Anfang von Artikel 8.\n\n**C.** Das Ordnungsamt schreibt an Ruben: „Wir haben ein Gesetz und einen guten Zweck. Also ist unser Verbot zulässig.“ Beurteile diesen Schluss. Zeige mit Angaben aus dem Fall einen entscheidenden Grund, warum das Verbot zu weit geht. Nenne außerdem die Bedingung, an der das Öffnen der Post im Fall Brief als Erstes scheitert.\n\n**D.** Erschließe aus den beiden Ergebnissen des Gerichts, was bei Frau Seidel vorgelegen haben muss und bei Herrn Pohl fehlte. Erfinde für jede Wohnung eine Tatsache, die zeigt, was das Warten auf das Gericht für die gesuchten Beweise bedeutet hätte. Erkläre außerdem, warum normalerweise vorher ein Gericht entscheiden soll und nicht die Polizei selbst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17890f31-69e8-597e-a76a-bfaeda5456f6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Grundrechte und Eingriff**\n\n| Fall | Grundrecht und Wörter | Angabe aus dem Fall | Wer greift ein? |\n|---|---|---|---|\n| Flugblatt | Meinungsfreiheit, Art. 5 Abs. 1: „seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten“ | Ruben verteilt Flugblätter mit seiner Meinung („Das ist ein schlechter Plan!“). | das Ordnungsamt der Stadt |\n| Brief | Briefgeheimnis, Art. 10 Abs. 1: „Das Briefgeheimnis … [ist] unverletzlich“ | Verschlossene Briefe werden geöffnet. | die Heimleiterin, weil sie für die Stadt arbeitet |\n| Wohnung | Unverletzlichkeit der Wohnung, Art. 13 Abs. 1: „Die Wohnung ist unverletzlich“ | Die Wohnungen werden gegen den Willen der beiden durchsucht. | die Polizei |\n\n**B. Sinn des Briefgeheimnisses**\n\nArt. 10 schützt die Freiheit, sich vertraulich mit anderen auszutauschen, ohne dass der Staat mitliest. Ab dem 28. Februar 1933 waren wichtige Grundrechte außer Kraft. Der Staat durfte in den Briefverkehr eingreifen, und das NS-Regime nutzte das, um Gegner zu verfolgen. Wer damit rechnen muss, dass seine Post gelesen wird, traut sich nicht mehr, offen zu schreiben, weil Kritik ihn und vielleicht auch die Empfänger in Gefahr bringen kann. Deshalb braucht man diesen Schutz.\n\nDie Aussage der Heimleiterin ist **falsch**. Art. 8 beginnt mit „Alle Deutschen haben das Recht“, gilt also als Grundrecht nur für Deutsche. In Art. 10 steht nichts von „Deutschen“, sondern nur, dass das Briefgeheimnis unverletzlich ist. Es gilt damit für alle, auch für Tereza als Tschechin.\n\n**C. Das Verbot und die Post**\n\nDer Schluss des Ordnungsamts ist **falsch**. Gesetz und guter Zweck sind nur die ersten Prüffragen. Das Verbot muss auch dem Zweck dienen, es darf kein milderes, gleich wirksames Mittel geben, und der Eingriff darf nicht schwerer wiegen als der Zweck.\n\nEntscheidend ist hier das **mildere Mittel**: Probleme gab es nur in der engen Marktgasse, an allen anderen Stellen der Stadt nicht. Es würde also reichen, das Verteilen in der Marktgasse (oder an ähnlich engen Stellen) zu verbieten. Dort wären die Rettungswege genauso frei, und Ruben könnte anderswo weiter verteilen. Das stadtweite Verbot geht deshalb zu weit. Dazu kommt, dass es bis zur Abstimmung gilt, also genau in den 4 Wochen, in denen Rubens Meinung noch etwas bewirken kann.\n\nIm Fall Brief scheitert das Öffnen schon an der ersten Frage, der **gesetzlichen Grundlage**. Art. 10 Abs. 2 erlaubt Beschränkungen nur auf Grund eines Gesetzes, und ein solches gibt es nicht. Der Wunsch, verbotene Gegenstände zu finden, reicht allein nicht.\n\n**D. Die zwei Durchsuchungen**\n\nNach Art. 13 Abs. 2 ordnet normalerweise ein Richter die Durchsuchung an. Die Polizei darf das nur bei **Gefahr im Verzug**. Da alle anderen Voraussetzungen erfüllt waren, muss bei Frau Seidel Gefahr im Verzug vorgelegen haben: Das Warten auf das Gericht hätte den Fund der Beweise gefährdet. Bei Herrn Pohl fehlte das, die Polizei hätte warten können.\n\nErfundene Tatsachen:\n- **Frau Seidel:** Die Polizei hört an der Tür, wie sie am Telefon sagt: „Hol die Sachen in zehn Minuten ab.“ Bis zu einer richterlichen Entscheidung wäre die Beute wahrscheinlich weg gewesen.\n- **Herr Pohl:** Er sitzt bereits auf der Polizeiwache, er wohnt allein, niemand sonst hat einen Schlüssel, und seine Wohnungstür wird bewacht. Ein Richter war erreichbar. Die Beweise wären beim Warten also nicht verschwunden.\n\nDass man bei Herrn Pohl tatsächlich Beweise gefunden hat, macht die Durchsuchung nicht nachträglich zulässig.\n\n**Warum vorher ein Gericht?** Die Polizei ermittelt selbst und will Beweise finden, sie ist also nicht unbeteiligt. Ein Richter ist unabhängig und prüft von außen, ob der Eingriff wirklich berechtigt ist. Das muss vorher passieren, weil man eine Durchsuchung nicht mehr rückgängig machen kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Starke Arbeit!** Nach meiner Einschätzung ist die Prüfungsaufgabe damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Grundrechte | 3/3 | Alle drei Artikel stimmen, jeweils mit passendem Wortlaut, Angabe aus dem Fall und staatlicher Stelle. |\n| **B** Briefgeheimnis | 3/3 | Du hast den Schutz mit der Erfahrung ab 1933 verbunden und Terezas Recht sauber am Vergleich von Art. 10 mit Art. 8 begründet. |\n| **C** Verbot und Post | 3/3 | Du hast den Schluss zurückgewiesen, das mildere Mittel (nur die Marktgasse) am Fall gezeigt und die fehlende gesetzliche Grundlage genannt. |\n| **D** Durchsuchungen | 3/3 | Gefahr im Verzug ist richtig erschlossen, beide Beispiele machen den Unterschied deutlich, und die Rolle des unabhängigen Gerichts ist erklärt. |\n\n**Vergleich mit der Musterlösung**\n- **Zu A:** Sie begründet zusätzlich, warum beim Flugblatt nicht vor allem Art. 8 gemeint ist: Verboten wird das Verteilen, keine Versammlung.\n- **Zu C:** Dein Hinweis auf die 4 Wochen vor der Abstimmung trägt auch ein zweites Argument: Der Eingriff wiegt zu schwer, weil er Ruben genau dann trifft, wenn er noch Einfluss nehmen kann.\n- **Zu D:** Als Beispiel für Frau Seidel nennt sie, dass sie gerade Belege verbrennt. Dein Telefonanruf funktioniert genauso. Gut war auch dein Satz, dass ein späterer Fund die Durchsuchung nicht nachträglich zulässig macht.\n\nIn dieser Einheit ist **1 Lernkarte fällig**, die ich dir zuerst anbiete. Danach käme als nächstes Thema **„Gleichheit vor dem Gesetz prüfen“**.\n\nIst es für dich in Ordnung, so weiterzumachen (erst die Karte oder gleich das neue Thema), oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "17890f31-69e8-597e-a76a-bfaeda5456f6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 13.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gleichheit vor dem Gesetz prüfen\n\nStarten wir mit einem erfundenen Fall:\n\n> Im Jugendzentrum einer Stadt ist nur noch ein Laptop zum Ausleihen da. Mira und Ben brauchen ihn beide für eine Bewerbung um einen Ausbildungsplatz und haben sonst keinen Computer. Mira bekommt den Laptop, Ben muss eine Woche warten.\n\nArtikel 3 Absatz 1 des Grundgesetzes sagt: **„Alle Menschen sind vor dem Gesetz gleich.“** Daran muss sich auch die Stadt halten, wenn sie Laptops verleiht.\n\nWas ist deine erste Idee: **Ist das gerecht, oder wovon hängt das ab?** Du musst noch nicht alles wissen. Wenn du möchtest, erkläre ich dir auch erst, wie man so einen Fall prüft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f544a940-4316-5a1e-8bf3-0479a425e876"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2
+   }
+  }
+ ]
+}

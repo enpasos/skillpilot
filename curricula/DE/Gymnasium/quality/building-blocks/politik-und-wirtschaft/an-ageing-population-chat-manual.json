@@ -1,0 +1,1396 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "9eb676b4-73e7-5b57-a4d8-8931c228a1f6",
+ "label": "an-ageing-population",
+ "title": "Eine Bevölkerung altert",
+ "taskId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+ "contentSha256": "sha256:3a848f307bacb3445ff67d894704446dfa7123f75e2fec10940fa4425a138de9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/manual/walk-manual-transcript-159.json",
+   "finalSha256": "sha256:b8fb9d801a1ec7de0a04f2647f86894436dee26d4d121dee91b1f1cda22e4fd6",
+   "sha256": "sha256:47e187a6eb5164ff65ec0722bbb433e6bf41c29854708cabf382023e58c6d388",
+   "bytes": 618413,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 87,
+   "firstGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 86
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+     "completed": true,
+     "turn": 90,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+     "completed": true,
+     "turn": 98,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+     "completed": true,
+     "turn": 102,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 92,
+   "conversation": 13,
+   "stoppedAtGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 93,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dde031ba84085cff7feeb853d88dabbd12de9e2f35ca4af179601a9040407b7c",
+    "rubricRevision": "sha256:907230caaace08ab53b89828c19409cad761b3c14b5a8364f7dc951cfee25c8a",
+    "fingerprint": "sha256:4c8769b14f12cf633e400f0badafa62811b2d20da054c289918d63d00457e12d",
+    "passedAt": "2027-01-01T11:42:52.746224Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 103,
+   "taskCoverage": 1,
+   "handedInTurn": 104,
+   "evaluatedInTurn": 104,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 104,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 104,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dde031ba84085cff7feeb853d88dabbd12de9e2f35ca4af179601a9040407b7c",
+    "rubricRevision": "sha256:907230caaace08ab53b89828c19409cad761b3c14b5a8364f7dc951cfee25c8a",
+    "fingerprint": "sha256:4c8769b14f12cf633e400f0badafa62811b2d20da054c289918d63d00457e12d",
+    "passedAt": "2027-01-01T11:42:52.746224Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+   "toTitle": "Ursachen von Migration als Wirkungskette erklären",
+   "to": {
+    "block": "migration-and-belonging",
+    "unitId": "fa4c092d-eba5-509d-ac16-63b8fa45ebce"
+   },
+   "turn": 105,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 86,
+   "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 100,
+   "goalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 105,
+   "goalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:38:58.387Z",
+   "endedAt": "2027-01-01T11:40:04.348Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:40:05.429Z",
+   "endedAt": "2027-01-01T11:43:12.588Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "237feda9-e701-56ae0-c47d-e814a35ac70e": "Bevölkerungsdaten auswerten und mögliche Entwicklungen ableiten",
+  "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f": "Den demografischen Wandel und den Einfluss der Politik erklären",
+  "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e": "Planung vor Ort im demografischen Wandel beurteilen",
+  "61e93d3e-0c07-5ae5-b050-916abb449e35": "Wer soll in das alte Verwaltungsgebäude von Hangwald einziehen?",
+  "9a273d03-a033-5f26-a4bb-50c1de568634": "Ursachen von Migration als Wirkungskette erklären",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd": "Migrationspolitik nach Kriterien beurteilen"
+ },
+ "cost": {
+  "coachUsd": 1.0196,
+  "learnerUsd": 0.1522,
+  "totalUsd": 1.1718
+ },
+ "startedAt": "2027-01-01T11:38:58.387Z",
+ "finishedAt": "2027-01-01T11:43:12.588Z",
+ "transcript": [
+  {
+   "index": 86,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bevölkerungsdaten auswerten und mögliche Entwicklungen ableiten\n\nVorher sind in dieser Einheit noch **3 Lernkarten fällig**. Möchtest du zuerst die Karten machen oder direkt mit dem neuen Thema anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a273d03-a033-5f26-a4bb-50c1de568634"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bevölkerungsdaten auswerten und mögliche Entwicklungen ableiten\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** In dieser Einheit sind 3 Lernkarten fällig.\n2. **Direkt zum Lernziel:** Am Beispiel der erfundenen Gemeinde Mühlenau überlegen wir, wie viele Kinder dort in sechs Jahren zwischen 6 und 11 Jahre alt sein könnten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a273d03-a033-5f26-a4bb-50c1de568634"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir mit dem Lernziel. Es geht darum, was eine Bevölkerungstabelle über die nächsten Jahre verrät und was nicht.\n\n**Mühlenau, Ende 2026** (erfundene Gemeinde, Modelldaten)\n\n| Alter | Personen |\n|---|---|\n| unter 6 Jahren | 270 |\n| 6 bis 11 Jahre | 324 |\n| ab 12 Jahren | 2 106 |\n| **zusammen** | **2 700** |\n\nDie Tabelle zeigt den **Altersaufbau**, also wie sich die Bevölkerung auf die Altersgruppen verteilt.\n\n**Deine erste Idee:** Wie viele Kinder zwischen 6 und 11 Jahren werden Ende 2032 in Mühlenau wohnen? Überlege, welche Kinder dann zu dieser Gruppe gehören und was du dafür annehmen musst.\n\nDu darfst gern einfach vermuten. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ende 2032 sind die 6- bis 11-Jährigen die Kinder, die Ende 2026 unter 6 waren, also etwa 270. Dafür muss ich annehmen, dass keine Familien mit Kindern zu- oder wegziehen und kein Kind stirbt.",
+   "coach": [
+    "Das stimmt: Es sind genau die heute unter 6-Jährigen, also **270 Kinder**. Du hast auch klar benannt, unter welchen Annahmen das gilt. Damit ist die 270 keine sichere Vorhersage, sondern ein **Szenario**, also eine mögliche Entwicklung unter bestimmten Annahmen.\n\nProbier das jetzt an einem neuen Ort, in deinen eigenen Worten.\n\n**Birkfeld, Ende 2026** (erfunden, Modelldaten)\n\n| Alter | Ortskern | Neubaugebiet |\n|---|---|---|\n| unter 6 Jahren | 60 | 180 |\n| 6 bis 11 Jahre | 90 | 150 |\n| ab 12 Jahren | 1 350 | 670 |\n\n1. **Beschreiben:** Wie unterscheiden sich Ortskern und Neubaugebiet in ihrem Altersaufbau? Vergleiche dabei auch Anteile, nicht nur Personenzahlen.\n2. **Weiterdenken:** Wie viele 6- bis 11-Jährige könnten Ende 2032 in **ganz Birkfeld** leben? Rechne mit zwei verschiedenen Annahmen, die du selbst wählst. Vergleiche beide Ergebnisse mit heute."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beschreiben**\n\nOrtskern: zusammen 60 + 90 + 1 350 = 1 500 Personen\n- unter 6: 60 / 1 500 = 4 %\n- 6 bis 11: 90 / 1 500 = 6 %\n- ab 12: 1 350 / 1 500 = 90 %\n\nNeubaugebiet: zusammen 180 + 150 + 670 = 1 000 Personen\n- unter 6: 180 / 1 000 = 18 %\n- 6 bis 11: 150 / 1 000 = 15 %\n- ab 12: 670 / 1 000 = 67 %\n\nDas Neubaugebiet ist deutlich jünger: Dort ist ein Drittel unter 12, im Ortskern nur ein Zehntel. Es hat auch mehr Kinder, obwohl dort weniger Menschen wohnen. Im Neubaugebiet gibt es mehr unter 6-Jährige als 6- bis 11-Jährige, im Ortskern ist es umgekehrt.\n\n**2. Weiterdenken**\n\nHeute sind in ganz Birkfeld 90 + 150 = 240 Kinder zwischen 6 und 11.\n\n- **Annahme A** (kein Zuzug, kein Wegzug, keine Todesfälle): 60 + 180 = **240 Kinder**. Insgesamt bleibt es also gleich wie heute. Es verschiebt sich aber: im Ortskern von 90 auf 60 (−30), im Neubaugebiet von 150 auf 180 (+30).\n- **Annahme B** (ins Neubaugebiet ziehen weiter Familien, sodass es dort unterm Strich 20 % mehr Kinder dieses Jahrgangsblocks werden, im Ortskern ändert sich nichts): 180 · 1,2 = 216, dazu 60, also **276 Kinder**. Das sind 36 mehr als heute, 36 / 240 = 15 % mehr.\n\nDie 20 % habe ich mir selbst ausgedacht, die stehen nicht in den Daten. Für die Schulplanung reicht es wahrscheinlich auch nicht, nur auf ganz Birkfeld zu schauen, weil die gleiche Gesamtzahl die Verschiebung zwischen den beiden Gebieten verdeckt.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel hast du aus meiner Sicht erreicht, und es ist gespeichert.** ✅\n\n- **Beschreiben:** Alle Anteile stimmen. Du vergleichst mit der jeweils richtigen Gesamtzahl und erkennst, dass das kleinere Neubaugebiet deutlich jünger ist und trotzdem mehr Kinder hat.\n- **Zwei Annahmen:** Beide Rechnungen sind richtig (240 und 276), und du hast offengelegt, dass die 20 % deine eigene Setzung sind.\n- **Weitergedacht:** Besonders stark ist, dass die gleichbleibende Gesamtzahl von 240 eine Verschiebung von 30 Kindern zwischen den Gebieten verdeckt. Für die Schulplanung ist genau das wichtig.\n\nIn dieser Einheit sind 3 Lernkarten fällig. Die würde ich als Nächstes vorschlagen, danach käme „Den demografischen Wandel und den Einfluss der Politik erklären“.\n\nIst es okay, so weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den demografischen Wandel und den Einfluss der Politik erklären\n\nDeine Lernkarten laufen nicht weg: Wenn du mit „weiter“ eigentlich sie gemeint hast, sag einfach „Karten“.\n\nSonst starten wir mit einem Rätsel. Im erfundenen Ort **Birkenried** wohnen am Jahresende genauso viele Menschen wie am Anfang, nämlich 6 000. Trotzdem ist die Bevölkerung **gealtert**, der Anteil der Älteren ist also gestiegen.\n\n| Ereignis im Jahr (Modelldaten) | Personen |\n|---|---|\n| Geburten | 54 |\n| Sterbefälle | 90 |\n| Zuzüge | 132 |\n| Fortzüge | 96 |\n\n**Deine erste Idee:** Wie kann es sein, dass die Einwohnerzahl gleich bleibt und der Ort trotzdem altert? Erkläre zuerst, was die vier Zahlen für die Größe des Ortes bedeuten, und vermute dann, was beim Alter passiert sein könnte.\n\nWenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) einfach wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den demografischen Wandel und den Einfluss der Politik erklären\n\nBevor wir damit weitermachen: In dieser Einheit sind **3 Lernkarten fällig**.\n\n1. **Erst die Lernkarten** wiederholen.\n2. **Direkt zum Lernziel:** Wir klären an einem Beispiel, wie ein Ort gleich viele Einwohner behalten und trotzdem altern kann, und was die Politik daran ändern kann.\n\nWas möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erst die Lernkarten, bitte.",
+   "coach": [
+    "Die Lernkarten sind gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir kurz „fertig“, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "17feb87c-7aa7-51e2-85bb-352f2981b58e",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 70,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Willkommen zurück! In dieser Einheit sind noch **2 Lernkarten fällig**.\n\n1. **Noch die Lernkarten** wiederholen.\n2. **Weiter zum Lernziel** über den demografischen Wandel und den Einfluss der Politik.\n\nWas möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht's mit einem erfundenen Ort, Birkenried (Modelldaten). Am Jahresanfang wohnen dort **6.000 Menschen**. Im Laufe des Jahres gibt es:\n\n| Ereignis | Personen |\n|---|---|\n| Geburten | 54 |\n| Sterbefälle | 90 |\n| Zuzüge | 132 |\n| Fortzüge | 96 |\n\nAm Jahresende hat der Ort wieder genau 6.000 Einwohner. Trotzdem sagt jemand aus dem Gemeinderat: **„Unsere Bevölkerung ist gealtert.“**\n\n**Was meinst du:** Wie kommt die gleiche Einwohnerzahl zustande, und wie kann der Ort dabei trotzdem älter werden?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Zahl bleibt gleich, weil sich alles ausgleicht. Es sterben 36 Menschen mehr, als geboren werden (54 − 90 = −36), und es ziehen 36 mehr zu als weg (132 − 96 = +36), zusammen also 0. Älter werden kann der Ort, wenn eher Junge wegziehen und eher Ältere zuziehen, und außerdem werden alle, die bleiben, ja jedes Jahr ein Jahr älter, während nur wenige Kinder nachkommen.",
+   "coach": [
+    "Das ist richtig, und du hast es selbst gerechnet: Natürliche Entwicklung (−36) und Wanderungssaldo (+36) heben sich auf. Auch deine beiden Gründe fürs Älterwerden passen.\n\nEine Präzisierung: Von **Alterung** spricht man, wenn der *Anteil* der Älteren steigt. Dass alle ein Jahr älter werden, reicht dafür allein nicht. Es kommt darauf an, wie viele in die ältere Gruppe hineinwachsen, sterben, zu- oder wegziehen und wie viele Jüngere hinzukommen.\n\nJetzt probier das an einem neuen Fall aus, auch mit der Frage, was Politik bewirken kann.\n\n### Neue Wohnungen am See\n\nDie erfundene Gemeinde Seebogen hat zu Jahresbeginn 5.000 Einwohner. Davon sind 1.000 mindestens 67 Jahre alt. Am See sind Wohnungen entstanden, die sich besonders gut für Menschen eignen, die keine Treppen steigen können. Alle Angaben sind Modelldaten.\n\nIm Laufe des Jahres werden 90 Kinder geboren. Es sterben 60 Menschen, alle aus der älteren Gruppe. Während sie in Seebogen wohnen, werden 60 Menschen 67 Jahre alt. Von den 90 Zugezogenen sind beim Zuzug 78 mindestens 67 Jahre alt. Alle 220 Fortgezogenen sind beim Fortzug jünger als 67 Jahre.\n\n**a)** Berechne die natürliche Bevölkerungsentwicklung, den Wanderungssaldo und die Einwohnerzahl am Jahresende. Erkläre, warum die Gemeinde trotz der vielen Geburten schrumpft.\n\n**b)** Berechne die Zahl und den Anteil der Älteren am Jahresende. Vergleiche den Anteil mit dem zu Jahresbeginn.\n\n**c)** Verändere nur das Alter der Menschen, die umziehen. Nun sind alle beim Zuzug jünger als 67 Jahre. Beim Fortzug sind 78 Menschen mindestens 67 Jahre alt. Berechne die neue Zahl der Älteren und vergleiche ihren Anteil mit dem zu Jahresbeginn. Erkläre, was sich an der Gesamtrechnung aus a) ändert.\n\n**d)** Der Bürgermeister sagt: „Wenn wir noch mehr solche Wohnungen bauen, wächst unsere Gemeinde nächstes Jahr wieder.“ Beurteile die Aussage. Erkläre einen möglichen Nutzen des Baus und eine Grenze seiner Wirkung. Berechne, wie viele Menschen im nächsten Jahr mindestens zuziehen müssten, damit die Gemeinde wächst, falls Geburten, Sterbefälle und Fortzüge gleich bleiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bevölkerungsentwicklung**\n\n- Natürliche Entwicklung: 90 Geburten − 60 Sterbefälle = **+30**\n- Wanderungssaldo: 90 Zuzüge − 220 Fortzüge = **−130**\n- Jahresende: 5.000 + 30 − 130 = **4.900 Einwohner**\n\nDie Gemeinde schrumpft trotz der vielen Geburten, weil der Wanderungsverlust (130) viel größer ist als der Geburtenüberschuss (30).\n\n**b) Ältere am Jahresende**\n\n- 1.000 − 60 Sterbefälle + 60, die 67 werden, + 78 Zugezogene − 0 Fortgezogene = **1.078**\n- Anteil: 1.078 : 4.900 = **22,0 %**\n- Zu Beginn: 1.000 : 5.000 = 20 %\n\nDer Anteil ist um 2 Prozentpunkte gestiegen, die Gemeinde ist also gealtert.\n\n**c) Anderes Alter bei den Umzügen**\n\n- 1.000 − 60 + 60 + 0 − 78 = **922**\n- Anteil: 922 : 4.900 ≈ **18,8 %**, also rund 1,2 Prozentpunkte weniger als zu Beginn\n\nAn der Rechnung aus a) ändert sich nichts: Es sind weiterhin +30, −130 und 4.900 Einwohner, weil sich nur das Alter der Umziehenden ändert und nicht ihre Zahl. Die Altersstruktur entwickelt sich aber in die andere Richtung, der Ort wird im Anteil jünger.\n\n**d) Aussage des Bürgermeisters**\n\nDamit die Gemeinde wächst, muss gelten: 90 − 60 + Zuzüge − 220 > 0, also Zuzüge > 190. Es müssten **mindestens 191 Menschen** zuziehen (Probe: 30 + 191 − 220 = +1). Das sind 101 mehr als in diesem Jahr.\n\nDie Aussage ist so zu sicher. Ein möglicher Nutzen des Baus: Menschen, die keine Treppen steigen können, finden passenden Wohnraum. Dadurch können mehr Leute zuziehen, und vielleicht bleiben auch Ältere aus dem Ort dort, statt wegzuziehen.\n\nDie Grenze: Wohnungen allein garantieren nicht, dass 191 Menschen kommen. Ein Teil der neuen Wohnungen könnte auch an Leute gehen, die schon in Seebogen wohnen, dann steigt die Einwohnerzahl dadurch nicht. Außerdem waren alle Fortgezogenen in diesem Jahr unter 67, und an ihren Gründen (z. B. Ausbildung oder Arbeit, das vermute ich) ändern barrierearme Wohnungen wahrscheinlich wenig. Ziehen vor allem Ältere zu, könnte der Ort zwar wachsen, aber weiter altern. Die Politik müsste also auch schauen, warum die Jüngeren gehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark, alle vier Teile stimmen. Du hast das Lernziel **gemeistert, und es ist gespeichert**. 🎉\n\n- **a) und b):** Du hast sauber gezeigt, dass Seebogen zugleich schrumpft (4.900 Einwohner) und altert (Anteil der Älteren von 20 % auf 22 %).\n- **c):** Du hast erkannt, dass sich bei gleicher Zahl der Umzüge die Wirkung auf den Altersaufbau umkehren kann.\n- **d):** Die 191 sind richtig. Dein Urteil nennt Nutzen und Grenze und zeigt, dass Wachstum nicht dasselbe ist wie Verjüngung.\n\nEin kleiner Feinschliff zu d): Dass Ältere eher bleiben, würde in diesem Jahr kaum Fortzüge verhindern, denn alle Fortgezogenen waren unter 67. Der Nutzen läge also vor allem beim Zuzug oder darin, künftige Fortzüge Älterer zu vermeiden.\n\nIn dieser Einheit sind noch **2 Lernkarten fällig**. Danach käme als nächstes Thema **„Planung vor Ort im demografischen Wandel beurteilen“**.\n\nIst es für dich okay, so weiterzumachen (erst die Karten), oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6e39f0e5-204e-5f6d7-ae12-bcc882bd946f",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 2 fälligen Lernkarten sind gestartet. Bearbeite sie direkt in der Kartenansicht.\n\nSchreib mir danach „fertig“, dann geht es mit **„Planung vor Ort im demografischen Wandel beurteilen“** weiter. Möchtest du die Karten lieber überspringen, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "17feb87c-7aa7-51e2-85bb-352f2981b58e",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 72,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Planung vor Ort im demografischen Wandel beurteilen\n\n**Soll das Dorf Tannbach seine Grundschule behalten?** Im erfundenen Landkreis Eichenhöhe entscheidet das der Kreistag, weil das Schulgebäude ein neues Dach braucht. Alle Zahlen sind Modelldaten.\n\n| Schulkinder im Jahr der geplanten Bauarbeiten | ohne weiteren Zuzug | bei starkem Zuzug |\n|---|---|---|\n| aus Tannbach | 96 | 120 |\n| an der Schule im Nachbardorf | 180 | 180 |\n\nHeute besuchen 144 Kinder die Schule in Tannbach. Die Schule im Nachbardorf hat 288 Plätze.\n\n- **Schule behalten:** Das Geld reicht für das Dach, und die Kinder aus Tannbach behalten ihren kurzen Schulweg.\n- **Schule schließen:** Der Kreis kann für beide Dörfer eine Nachmittagsbetreuung bezahlen. Die Kinder aus Tannbach sind aber täglich insgesamt 50 Minuten länger unterwegs. Bei starkem Zuzug müsste der Kreis zusätzlich einen Raum mieten und dafür bei der Betreuung sparen.\n\n**Dein erster Versuch:**\n1. Reichen die Plätze im Nachbardorf in beiden Fällen?\n2. Wem nützt die Schließung, wen belastet sie, und wie würdest du vorläufig entscheiden?\n\nEine erste Einschätzung reicht. Wenn du lieber erst eine Erklärung möchtest, wie man so einen Fall prüft, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a273d03-a033-5f26-a4bb-50c1de568634"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ohne Zuzug reichen die Plätze (180 + 96 = 276 von 288, also 12 frei), bei starkem Zuzug aber nicht (180 + 120 = 300, also 12 zu wenig). Ich würde die Schule vorläufig behalten, weil die Schließung zwar dem Kreis Dachkosten spart und beiden Dörfern Nachmittagsbetreuung bringen kann, aber die Tannbacher Kinder und Familien mit 50 Minuten mehr Weg am Tag belastet und bei Zuzug der Platz nicht reicht.",
+   "coach": [
+    "Deine Platzrechnung stimmt, und du hast richtig unterschieden: Ob es eng wird, hängt vom Zuzug ab.\n\nBei deinem Urteil kannst du noch schärfer abwägen. Familien mit langen Arbeitstagen würde die Nachmittagsbetreuung besonders helfen. Gute Urteile sagen, warum dieser Vorteil die Belastung *nicht* aufwiegt und wann man anders entscheiden würde.\n\nGenau das kannst du an einem neuen Fall zeigen:\n\n### Der letzte Bus ins Tal\n\nIm erfundenen Tal Rosenbach fährt der letzte Bus aus der Kreisstadt am Nachmittag. Der Kreis kann entweder eine zusätzliche Fahrt am Abend bezahlen oder die Haltestellen am Hang so umbauen, dass sich der Bus ohne Stufen erreichen lässt.\n\nEine Befragung des Kreises ergibt folgende Modelldaten. Bei den Angaben für die Zukunft nimmt der Kreis an, dass der Anteil der Menschen mit den genannten Schwierigkeiten in jeder Gruppe gleich bleibt.\n\n| Gruppe | heute | in einigen Jahren | Ergebnis der Befragung |\n|---|---|---|---|\n| Menschen ab 67 Jahren am Hang | 360 | 450 | 1 von 6 Personen erreicht die Haltestelle wegen der Stufen nicht. |\n| Menschen aus dem Tal mit Unterricht oder Arbeit in der Kreisstadt | 330 | 270 | 1 von 3 Personen ist erst nach der letzten Fahrt fertig. |\n\nDie beiden Gruppen überschneiden sich in diesem Fall nicht. Für das Modell gilt die Annahme, dass alle Betroffenen die jeweils passende Verbesserung nutzen würden. Wer abends den Bus verpasst, muss heute eine Mitfahrt organisieren. Wer die Stufen nicht schafft, kann die Haltestelle auch morgens nicht nutzen.\n\n**a)** Berechne für beide Gruppen, wie viele Menschen heute und in einigen Jahren von der jeweiligen Verbesserung profitieren würden.\n\n**b)** Ein Mitglied des Kreistags sagt: „Wenn wir nur die untersuchten Fälle zählen, hilft der Abendbus auch künftig mehr Menschen als der Umbau. Damit ist entschieden, was für den Zusammenhalt besser ist.“ Prüfe den ersten Satz und erkläre, welche Überlegung im zweiten fehlt.\n\n**c)** Empfiehl dem Kreis eine der Verbesserungen. Wäge je einen Vorteil für die eine Gruppe und eine verbleibende Belastung für die andere ab. Nenne deinen Maßstab und eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wer profitiert?**\n\n| Verbesserung | heute | in einigen Jahren |\n|---|---|---|\n| Umbau der Haltestellen (1/6 der Älteren am Hang) | 360 : 6 = **60** | 450 : 6 = **75** |\n| Abendbus (1/3 der Gruppe Unterricht/Arbeit) | 330 : 3 = **110** | 270 : 3 = **90** |\n\n**b) Aussage aus dem Kreistag**\n\nDer erste Satz stimmt: Künftig sind es 90 gegenüber 75, also 15 Menschen mehr beim Abendbus. Der Vorsprung schrumpft aber von 50 (110 − 60) auf 15.\n\nDer zweite Satz folgt daraus nicht. Es fehlt, wie schwer die Einschränkung jeweils wiegt. Für Zusammenhalt zählt nicht nur die Zahl der Personen, sondern auch, ob alle am gemeinsamen Leben teilnehmen können. Wer die Stufen nicht schafft, kann den Bus gar nicht nutzen, auch nicht morgens. Wer den letzten Bus verpasst, kommt mit einer Mitfahrt noch heim, auch wenn das mühsam ist. Außerdem wurden nur die untersuchten Gruppen gezählt. Vom stufenlosen Einstieg hätten vielleicht auch Leute mit Kinderwagen oder Rollstuhl etwas, dazu gibt es aber keine Daten.\n\n**c) Empfehlung: Umbau der Haltestellen**\n\n- **Maßstab:** Zuerst soll geholfen werden, wo Menschen ganz von der Teilhabe ausgeschlossen sind.\n- **Vorteil für die Älteren am Hang:** 60, künftig etwa 75 Menschen, können den Bus überhaupt erst nutzen und so selbstständig in die Kreisstadt fahren, zum Beispiel zum Arzt oder zum Einkaufen.\n- **Verbleibende Belastung für die andere Gruppe:** 110, künftig etwa 90 Menschen, müssen abends weiter eine Mitfahrt organisieren. Sie sind von anderen abhängig, und das trifft mehr Personen als der Vorteil auf der anderen Seite.\n- **Bedingung für eine andere Entscheidung:** Wenn viele keine Mitfahrt finden und deshalb Unterricht oder Arbeit abbrechen oder aus dem Tal wegziehen müssten, würde ich den Abendbus wählen. Dann wären auch sie ausgeschlossen, und es wären mehr Menschen. Das gilt besonders, wenn es für die Leute am Hang eine andere Lösung gäbe, etwa einen Rufbus bis vor die Haustür.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. Du hast auch dieses Lernziel **gemeistert, und es ist gespeichert**. 🎉\n\n- **a)** Alle vier Werte stimmen.\n- **b)** Du hast die Zahlen richtig geprüft und erkannt, was im zweiten Satz fehlt: wie schwer die Einschränkung wiegt.\n- **c)** Dein Urteil hat einen klaren Maßstab, benennt Vorteil und verbleibende Belastung und eine konkrete Bedingung für eine andere Entscheidung.\n\nAls Nächstes käme die **Abschlussaufgabe dieser Einheit**: „Wer soll in das alte Verwaltungsgebäude von Hangwald einziehen?“. Das ist eine Prüfungsaufgabe, die du ganz allein bearbeitest und einmal vollständig abgibst. Rückmeldung gibt es erst danach.\n\nIst es für dich okay, jetzt damit weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f5f1b3d5-c37a-5371f-3d9f-4fa5e1bfc63e",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "61e93d3e-0c07-5ae5-b050-916abb449e35"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer soll in das alte Verwaltungsgebäude von Hangwald einziehen?\n\nDas ist eine Prüfungsaufgabe mit **höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder kommentiere ich nichts. Rückmeldung bekommst du nach der Abgabe.\n\n---\n\n**Material zum Modellland**\n\nDie Einwohnerämter zweier Landkreise melden für Ende 2026 folgende Einwohnerzahlen. Alle Angaben sind Modelldaten.\n\n| Landkreis | unter 20 Jahren | 20 bis 66 Jahre | ab 67 Jahren |\n|---|---|---|---|\n| Hangwald | 1.200 | 4.200 | 2.100 |\n| Seegrund | 2.420 | 6.380 | 2.200 |\n\n**Hangwald im Jahr 2026**\n\nDie Bevölkerung wuchs um 60 Menschen. Es gab 66 Geburten, 156 Sterbefälle und 210 Fortzüge. Seit Jahresbeginn erstattet der Kreis Menschen unter 25 Jahren einen Teil der Umzugskosten, wenn sie für eine Ausbildung zuziehen. Angaben über die Empfänger und das Alter der Umgezogenen fehlen.\n\n**Hangwald Ende 2032**\n\nOhne Wanderungen erwartet der Kreis 7.200 Einwohner. Die Zahl der Menschen ab 67 Jahren wäre gegenüber Ende 2026 um 240 gestiegen. Bei starkem Zuzug kämen gegenüber dieser Rechnung insgesamt 1.800 Einwohner hinzu, alle Ende 2032 unter 67 Jahren. Sonst bliebe die Rechnung unverändert.\n\n**Das alte Verwaltungsgebäude**\n\nDer Kreistag kann bis Ende 2032 einen von zwei gleich teuren Umbauten finanzieren.\n\n- **Plan Wohnen** schafft 16 stufenlose Wohnungen für je eine ältere Person. Von den Menschen ab 67 Jahren braucht nach der Planungsannahme 1 von 15 eine solche Wohnung. Für Ende 2032 rechnet der Kreis vor dem Umbau mit 140 solchen Wohnungen. Wer keine findet, ist beim Verlassen der Wohnung auf Hilfe angewiesen.\n- **Plan Ausbildung** schafft 36 günstige Einzelzimmer für Auszubildende. Ohne Wanderungen fehlen Ende 2032 voraussichtlich 18 solche Zimmer, bei starkem Zuzug 54. Wer keines findet, muss täglich einen langen Arbeitsweg bewältigen.\n\nDie Angaben zum fehlenden Wohnraum gelten vor dem Umbau. Die beiden Bevölkerungsrechnungen gelten für beide Pläne.\n\n---\n\n**A.** Vergleiche den Altersaufbau der beiden Landkreise Ende 2026. Berechne für jeden Kreis die Gesamtzahl sowie die Anteile der Menschen unter 20 und ab 67 Jahren. Erkläre, warum ein Vergleich allein nach der Zahl der Älteren einen falschen Eindruck davon vermitteln kann, welcher Kreis den höheren Anteil Älterer hat. Gib außerdem an, in welchem Kreis wie viele Menschen von 20 bis 66 Jahren mehr leben.\n\n**B.** Leite für Hangwald ausgehend von Ende 2026 zwei mögliche Entwicklungen bis Ende 2032 ab. Berechne für jede Annahme die Gesamtzahl, die Zahl der Menschen ab 67 Jahren und deren Anteil. Vergleiche jeweils die Gesamtzahl und den Anteil der Älteren mit Ende 2026. Erkläre, warum sich der Anteil in den beiden Rechnungen unterschiedlich entwickelt. Gib auch an, um wie viele Menschen sich die Gesamtzahl bei starkem Zuzug gegenüber Ende 2026 verändert.\n\n**C.** Eine Sprecherin des Kreises sagt über 2026: „Unser Umzugszuschuss allein hat das Wachstum bewirkt. Damit können wir auch die Alterung auf Dauer verhindern.“ Ermittle rückwärts aus dem Wachstum, wie groß der Wanderungssaldo gewesen sein muss. Gib auch die Zahl der Zuzüge an. Beurteile beide Aussagen der Sprecherin. Erkläre dazu, wie der Zuschuss wirken könnte, ob die Jahresdaten zusätzliche Zuzüge durch den Zuschuss belegen und wovon sein Einfluss auf die Alterung auf längere Sicht abhängt.\n\n**D.** Empfiehl dem Kreistag einen der beiden Umbauten. Leite aus den Bevölkerungsangaben ab, wie viele stufenlose Wohnungen Ende 2032 vor dem Umbau fehlen würden. Prüfe für beide Entwicklungen, wie weit die Pläne den jeweiligen Mangel beheben würden. Wäge den Vorteil für eine Gruppe gegen die verbleibende Belastung der anderen ab. Begründe mit Blick auf den gesellschaftlichen Zusammenhalt, welcher Grund für deine Entscheidung schwerer wiegt. Nenne eine konkrete Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a273d03-a033-5f26-a4bb-50c1de568634"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Altersaufbau Ende 2026**\n\n| Landkreis | Gesamtzahl | unter 20 Jahren | ab 67 Jahren |\n|---|---|---|---|\n| Hangwald | 1.200 + 4.200 + 2.100 = **7.500** | 1.200 : 7.500 = **16 %** | 2.100 : 7.500 = **28 %** |\n| Seegrund | 2.420 + 6.380 + 2.200 = **11.000** | 2.420 : 11.000 = **22 %** | 2.200 : 11.000 = **20 %** |\n\nHangwald ist im Aufbau deutlich älter: weniger Junge und mehr Ältere im Verhältnis. Nach der reinen Zahl hat Seegrund mehr Ältere (2.200 gegenüber 2.100). Das täuscht, weil Seegrund insgesamt viel größer ist und der Anteil dort um 8 Prozentpunkte niedriger liegt.\n\nVon 20 bis 66 Jahren leben in Seegrund 6.380 − 4.200 = **2.180 Menschen mehr**.\n\n**B. Hangwald Ende 2032**\n\nÄltere in beiden Rechnungen: 2.100 + 240 = 2.340\n\n| Annahme | Gesamtzahl | ab 67 | Anteil | Vergleich mit 2026 |\n|---|---|---|---|---|\n| ohne Wanderungen | 7.200 | 2.340 | **32,5 %** | 300 Einwohner weniger, Anteil +4,5 Prozentpunkte |\n| starker Zuzug | 7.200 + 1.800 = **9.000** | 2.340 | **26 %** | **1.500 Einwohner mehr**, Anteil −2 Prozentpunkte |\n\nDie Zahl der Älteren ist in beiden Fällen gleich, nur die Gesamtzahl unterscheidet sich. Ohne Wanderungen steigt die Zahl der Älteren, während die Bevölkerung sinkt. Bei starkem Zuzug kommen nur Menschen unter 67 dazu. Dadurch wächst die Gesamtzahl stärker als die Zahl der Älteren, und ihr Anteil sinkt.\n\n**C. Aussage der Sprecherin**\n\n- Natürliche Entwicklung: 66 − 156 = −90\n- Wanderungssaldo: −90 + Saldo = +60, also Saldo = **+150**\n- Zuzüge: 150 + 210 = **360** (Probe: 66 − 156 + 360 − 210 = 60)\n\n*„Der Zuschuss allein hat das Wachstum bewirkt“:* Das ist nicht belegt. Richtig ist nur, dass das Wachstum aus den Wanderungen kommt, denn ohne sie wäre der Kreis um 90 geschrumpft. Der Zuschuss könnte die Umzugskosten senken, sodass sich mehr Menschen unter 25 für eine Ausbildung mit Umzug nach Hangwald entscheiden. Wir wissen aber nicht, wer ihn bekommen hat und wie alt die Zugezogenen waren. Es fehlt auch ein Vergleich, wie viele ohne Zuschuss gekommen wären. Manche hätten ihn vielleicht nur mitgenommen und wären sowieso gezogen.\n\n*„Damit können wir die Alterung auf Dauer verhindern“:* Das ist zu weit gegriffen. Der Einfluss hängt davon ab, ob wirklich zusätzliche junge Leute kommen, ob sie nach der Ausbildung bleiben, ob sie hier Kinder bekommen und wie viele andere wegziehen. Auch die Zugezogenen werden älter. Ein Zuschuss kann die Alterung höchstens bremsen oder den Anteil eine Zeit lang senken, und das nur, wenn dauerhaft genug Jüngere kommen und bleiben.\n\n**D. Empfehlung**\n\nBedarf an stufenlosen Wohnungen: 2.340 : 15 = 156. Davon sind 140 eingeplant, es fehlen also **16**.\n\n| Plan | ohne Wanderungen | starker Zuzug |\n|---|---|---|\n| Wohnen: Wohnungen | 16 von 16 gedeckt, 0 fehlen | 16 von 16 gedeckt, 0 fehlen |\n| Wohnen: Ausbildungszimmer | 18 fehlen weiter | 54 fehlen weiter |\n| Ausbildung: Zimmer | 18 von 18 gedeckt, 18 Zimmer über dem Bedarf | 36 von 54 gedeckt, 18 fehlen |\n| Ausbildung: Wohnungen | 16 fehlen weiter | 16 fehlen weiter |\n\n**Ich empfehle den Plan Wohnen.**\n\n- **Vorteil:** 16 ältere Menschen können ihre Wohnung ohne fremde Hilfe verlassen. Der Mangel ist damit in beiden Entwicklungen vollständig behoben.\n- **Verbleibende Belastung:** 18, bei starkem Zuzug sogar 54 Auszubildende haben täglich einen langen Arbeitsweg. Der Plan Ausbildung würde mehr Menschen helfen (18 bzw. 36 statt 16).\n- **Was schwerer wiegt:** Für den Zusammenhalt ist mir wichtiger, dass niemand vom gemeinsamen Leben ausgeschlossen wird. Wer auf Hilfe angewiesen ist, um aus der Wohnung zu kommen, kann nicht selbst entscheiden, wann er Nachbarn, Verein oder Geschäfte besucht. Ein langer Arbeitsweg kostet viel Zeit und Kraft, die Auszubildenden kommen aber noch selbstständig aus dem Haus. Deshalb zählt für mich die Schwere mehr als die größere Zahl.\n- **Bedingung für eine andere Entscheidung:** Ich würde den Plan Ausbildung wählen, wenn sich der starke Zuzug abzeichnet, viele wegen des Weges ihre Ausbildung abbrechen oder nicht beginnen würden und die 16 Älteren anders verlässlich versorgt werden könnten, zum Beispiel durch Treppenlifte in ihren jetzigen Wohnungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\nDie Prüfung ist **gemeistert und gespeichert**. Zum Bestehen brauchte es 10 Punkte.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Altersaufbau | 3 / 3 | Alle Summen und Anteile stimmen. Du hast erklärt, warum Seegrund mehr Ältere hat, aber einen kleineren Anteil, und die 2.180 genannt. |\n| **B** Zwei Entwicklungen | 3 / 3 | 32,5 % und 26 % sind richtig. Dieselben 2.340 Älteren treffen auf eine unterschiedlich große Bevölkerung. Der Zuwachs von 1.500 ist genannt. |\n| **C** Zuschuss | 3 / 3 | Saldo +150 und 360 Zuzüge stimmen. Du trennst klar: Die Wanderungen erklären das Wachstum, eine Wirkung des Zuschusses ist damit nicht belegt. |\n| **D** Empfehlung | 3 / 3 | Lücke von 16 Wohnungen, beide Pläne in beiden Entwicklungen geprüft, Abwägung mit klarem Maßstab und Bedingung. |\n\n**Zum Vergleich mit der Musterlösung**\n- Sie kommt in D ebenfalls zum **Plan Wohnen**, mit ähnlicher Begründung. Plan Ausbildung wäre aber genauso gut vertretbar, etwa weil er mehr Menschen hilft und junge Leute vor Ort halten kann.\n- Als Bedingung für einen Wechsel nennt sie, dass genügend andere stufenlose Wohnungen fest zugesagt sind. Deine Bedingung zählt ebenso.\n- Eine mögliche Ergänzung in C: Ob längerfristig genug Jüngere nachrücken, hängt auch von Geburten und weiteren Wanderungen ab. Die Geburten hattest du schon angesprochen.\n\nAls Nächstes käme das Thema **„Ursachen von Migration als Wirkungskette erklären“**.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du vorher noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+      "expectedStateVersion": 77,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61e93d3e-0c07-5ae5-b050-916abb449e35",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9a273d03-a033-5f26-a4bb-50c1de568634"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ursachen von Migration als Wirkungskette erklären\n\n**Was hat die Regierung eines dritten Landes damit zu tun, dass Mira auswandert?** Alle Länder sind erfunden.\n\n- Mira webt Stoffe in einer Fabrik in **Selan** und möchte dort bleiben. Die Fabrik verkauft fast alles an Kaufhäuser in **Miral**.\n- Die Regierung von Miral führt einen **Zoll** ein, also eine Abgabe auf eingeführte Stoffe, um die eigenen Webereien zu schützen.\n- Miras Fabrik findet keine anderen Käufer, und Mira wird entlassen. Sie sucht monatelang vergeblich eine neue Stelle, und ihre Ersparnisse werden knapp.\n- Webereien in **Norin** und in Miral bieten ihr denselben Lohn, und in beiden Ländern darf sie arbeiten. Für die Mietsicherheit reicht ihr Geld an keinem der beiden Orte.\n- In Norin lebt eine frühere Kollegin, die ihr die Stelle gezeigt hat und ihr für die ersten Monate ein Zimmer anbietet. Mira geht nach Norin.\n\nBei einer **Wirkungskette** erklärst du für jeden Schritt, *warum* er zum nächsten führt.\n\n**Dein Versuch:** Wie führt der Weg vom Zoll bis zu Miras Umzug nach Norin? Und was daran ist politisch, was wirtschaftlich und was persönlich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 79
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0563dcb1-da5b-57dd-b1d3-d1ffee50bfdd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a273d03-a033-5f26-a4bb-50c1de568634",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,1071 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "dcbe42c2-4ead-50db-bbc7-8babfc791828",
+ "label": "recognising-social-change",
+ "title": "Woran man sozialen Wandel erkennt",
+ "taskId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+ "contentSha256": "sha256:5f6b00ce6e171c41b6f0e652a78b9b0665130448aa184584c467af49c033201d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/manual/walk-manual-transcript-159.json",
+   "finalSha256": "sha256:b8fb9d801a1ec7de0a04f2647f86894436dee26d4d121dee91b1f1cda22e4fd6",
+   "sha256": "sha256:47e187a6eb5164ff65ec0722bbb433e6bf41c29854708cabf382023e58c6d388",
+   "bytes": 618413,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 49,
+   "firstGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 48
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+     "completed": true,
+     "turn": 51,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+     "completed": true,
+     "turn": 57,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 7,
+   "stoppedAtGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5377bcad0ee41aa32f1a00d9bf3d2fa6e66c10b1b78b4cebb55a33696d4dcc87",
+    "rubricRevision": "sha256:98cc68a56f4493992fe1558c17914c6d7c8f30a0c4d0a5257d5d88a499823e26",
+    "fingerprint": "sha256:60f63bfb3115cfd63a83c68c6bb88386a10693a8b58ae7eab971f723f5428b41",
+    "passedAt": "2027-01-01T11:30:52.607675Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 58,
+   "taskCoverage": 1,
+   "handedInTurn": 59,
+   "evaluatedInTurn": 59,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 59,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 59,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5377bcad0ee41aa32f1a00d9bf3d2fa6e66c10b1b78b4cebb55a33696d4dcc87",
+    "rubricRevision": "sha256:98cc68a56f4493992fe1558c17914c6d7c8f30a0c4d0a5257d5d88a499823e26",
+    "fingerprint": "sha256:60f63bfb3115cfd63a83c68c6bb88386a10693a8b58ae7eab971f723f5428b41",
+    "passedAt": "2027-01-01T11:30:52.607675Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+   "toTitle": "Mit einer Theorie des Wertewandels erklären",
+   "to": {
+    "block": "changing-values",
+    "unitId": "8947ebc6-5db5-50d3-b1e1-b44c967d2aa5"
+   },
+   "turn": 60,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 48,
+   "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 53,
+   "goalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 58,
+   "goalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 60,
+   "goalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:28:13.429Z",
+   "endedAt": "2027-01-01T11:29:23.165Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:29:24.085Z",
+   "endedAt": "2027-01-01T11:31:13.187Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "af5870d3-ceb7-59cb-a038-ee9f273f9847": "Aufgaben gesellschaftlicher Institutionen erklären",
+  "f3d1a56a-c9e6-56510-5ba0-11e1f4790841": "Gesellschaftliche Modernisierung erklären",
+  "e9ea4c91-4024-5c78-a8d8-7511c5425d9c": "Wer bekommt das Wasser im Riedtal?",
+  "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21": "Mit einer Theorie des Wertewandels erklären",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3": "Lebensläufe im Wandel vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.7703,
+  "learnerUsd": 0.1003,
+  "totalUsd": 0.8706
+ },
+ "startedAt": "2027-01-01T11:28:13.429Z",
+ "finishedAt": "2027-01-01T11:31:13.187Z",
+ "transcript": [
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben gesellschaftlicher Institutionen erklären\n\nDamit beginnt eine neue Einheit: **„Woran man sozialen Wandel erkennt“**. Zuerst schauen wir uns an, was im Zusammenleben dauerhaft geregelt ist.\n\nEin erfundener Fall:\n\n> In einem Ort hat die Schule einen Wasserschaden. Die Klassen ziehen für einige Monate ins Rathaus. Die Lehrerin für Werken geht in den Ruhestand, ein neuer Lehrer übernimmt. Jeden Montag bringen die Jugendlichen ihre Werkstücke mit, er zeigt ihnen, wie man sie prüft, und sie dürfen Fehler verbessern. Am Monatsende zeigt jede Person, was sie inzwischen allein kann.\n>\n> Tischlereien im Ort geben der Schule regelmäßig Holzreste und Zeichnungen von Fensterrahmen. Später bilden sie Jugendliche aus dieser Schule aus.\n\n**Deine erste Idee:** Die Schule hat ihr Gebäude und eine Lehrkraft gewechselt. Was ist trotzdem „die Schule“ geblieben, und welche Aufgabe erfüllt sie?\n\nWenn dir der Begriff **Institution** noch neu ist, erkläre ich ihn dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben gesellschaftlicher Institutionen erklären\n\nEs geht darum, wozu Einrichtungen wie Familie, Schule oder Recht im Zusammenleben da sind und wie sie auf andere Bereiche der Gesellschaft angewiesen sind.\n\nDazu ein erfundener Fall:\n\n> In einem Ort hat die Schule einen Wasserschaden. Die Klassen ziehen für einige Monate ins Rathaus. Die Werklehrerin geht in den Ruhestand, ein neuer Lehrer übernimmt. Jeden Montag bringen die Jugendlichen ihre Werkstücke mit. Der Lehrer zeigt ihnen, wie sie prüfen, ob die Teile zusammenpassen, und gibt ihnen Zeit, Fehler zu verbessern. Am Monatsende zeigt jede Person, was sie inzwischen allein kann.\n\n**Anderes Gebäude, andere Lehrkraft: Was ist trotzdem von der Schule geblieben, und welche Aufgabe erfüllt sie damit für das Zusammenleben?**\n\nSchreib einfach deine erste Idee auf, auch in Stichworten. Wenn dir der Begriff „Institution“ noch neu ist, erkläre ich ihn dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Geblieben ist, dass regelmäßig nach bestimmten Abläufen und mit festen Rollen gelernt wird (montags mitbringen, prüfen, verbessern, am Monatsende zeigen), auch wenn Gebäude und Lehrer wechseln. Damit sorgt die Schule dafür, dass Jugendliche verlässlich Können und Wissen erwerben, das sie später für sich und für die Gesellschaft brauchen.",
+   "coach": [
+    "Das trifft den Kern. Du hast erkannt, dass die Institution nicht am Gebäude oder an einer Person hängt, sondern an **dauerhaften Regeln und Rollen**. Du hast auch die Aufgabe benannt: verlässlicher Erwerb von Wissen und Können, für die Einzelnen und für die Gesellschaft.\n\nEine Institution erfüllt ihre Aufgabe aber nicht allein, sondern ist mit anderen Bereichen der Gesellschaft verbunden. Das kannst du jetzt an einem neuen Fall zeigen:\n\n**Wer kann am frühen Morgen die Backstube öffnen?**\n\n> In einer erfundenen Kleinstadt beginnt die Arbeit in einer Bäckerei an manchen Tagen früh am Morgen. Wer Frühdienst hat, öffnet die Backstube und bereitet den Teig für die erste Lieferung vor.\n>\n> In der Familie von Daria und Luis gilt seit Jahren eine Absprache. Wer später zur Arbeit geht, weckt die Kinder, macht Frühstück und begleitet sie zur Schule. Beide arbeiten in der Bäckerei. Die Leiterin gibt den Dienstplan für den nächsten Monat jeweils zur Mitte des laufenden Monats bekannt. Bevor die Leiterin den Plan erstellt, teilen Daria und Luis ihr mit, wer von ihnen an welchem Tag früh anfangen kann. Die Leiterin verteilt die Frühdienste auf mehrere Beschäftigte.\n\n**a)** Erkläre an der Absprache, welche Aufgabe die Familie als Institution erfüllt. Nenne die Regel und die Erwartungen an die Person, die morgens zu Hause bleibt.\n\n**b)** Die Leiterin sagt: „Die Familie braucht unseren Dienstplan. Was wir von der Familie haben, sehe ich nicht.“ Erkläre ihr beide Richtungen der Abhängigkeit.\n\n**c)** Daria und Luis sind beide für denselben Frühdienst eingeteilt. Beide erfahren das erst am Vorabend. Niemand sonst kann morgens bei den Kindern sein. Erschließe aus dem Fall zwei Stellen, an denen die bisherige Abstimmung misslungen ist. Schlage für eine davon eine konkrete Änderung vor.\n\nStichworte oder kurze Sätze reichen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Familie sorgt hier dafür, dass die Kinder verlässlich versorgt und betreut werden und gut in den Tag und zur Schule kommen.\n- Regel: Wer später zur Arbeit geht, übernimmt den Morgen.\n- Erwartungen an diese Person: Kinder wecken, Frühstück machen, zur Schule begleiten.\n\nDie Regel hängt an der Rolle „wer später geht“ und nicht fest an Daria oder Luis.\n\n**b)** Die Abhängigkeit geht in beide Richtungen:\n- Familie → Betrieb: Die Familie braucht den Dienstplan rechtzeitig, um festzulegen, wer morgens zu Hause bleibt. Außerdem braucht sie die Arbeit dort für ihr Einkommen (das steht nicht direkt im Fall, nehme ich aber an).\n- Betrieb → Familie: Weil eine Person die Kinder übernimmt, kann die andere früh die Backstube öffnen und den Teig vorbereiten. Ohne die Absprache könnte die Leiterin sich nicht darauf verlassen, dass der Frühdienst besetzt ist und die erste Lieferung klappt. Auf längere Sicht zieht die Familie auch Kinder groß, die später vielleicht selbst arbeiten.\n\n**c)** Zwei Stellen:\n1. Beim Erstellen des Plans wurden beide für denselben Frühdienst eingeteilt. Entweder haben Daria und Luis ihre Zeiten nicht passend gemeldet oder die Leiterin hat sie nicht beachtet. Welches von beiden, sagt der Fall nicht.\n2. Die Überschneidung ist erst am Vorabend aufgefallen, obwohl der Plan seit Mitte des Vormonats bekannt ist. Niemand hat ihn rechtzeitig geprüft.\n\nÄnderung zu 2: Am Tag, an dem der Plan kommt, gehen Daria und Luis ihn zusammen durch und tragen für jeden Morgen ein, wer bei den Kindern bleibt. Bei einer Doppelbelegung melden sie sich innerhalb von drei Tagen bei der Leiterin, damit sie den Frühdienst mit jemand anderem tauschen kann.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Aufgaben gesellschaftlicher Institutionen erklären“ ist damit gemeistert und gespeichert.**\n\n- **Aufgabe der Institution:** Du hast sie für Schule und Familie an festen Regeln und Rollen erklärt. Besonders gut ist, dass die Regel an „wer später geht“ hängt und nicht an einer bestimmten Person.\n- **Gegenseitige Abhängigkeit:** Du hast beide Richtungen gezeigt: Dienstplan und Einkommen auf der einen Seite, besetzter Frühdienst auf der anderen. Deine Annahme zum Einkommen hast du offen als solche gekennzeichnet.\n- **Fehlersuche:** Du hast zwei Stellen erschlossen, ohne eine Ursache zu erfinden, und dein Vorschlag setzt genau an der zu späten Prüfung an.\n\nEine kleine Schärfung für den Vorschlag: Die Frist von drei Tagen hilft nur, wenn auch klar ist, bis wann die Leiterin über den Tausch entscheidet.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Lerneinheit fällig. Danach geht es mit **„Gesellschaftliche Modernisierung erklären“** weiter.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f3d1a56a-c9e6-56510-5ba0-11e1f4790841"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karte ist in der Lernkartenansicht bereit. Beantworte sie dort und bewerte, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib einfach „weiter“, dann machen wir mit **„Gesellschaftliche Modernisierung erklären“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "dcbe42c2-4ead-50db-bbc7-8babfc791828",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 47,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesellschaftliche Modernisierung erklären\n\nHier geht es darum, einen sozialen Wandel erst **mit Daten zu belegen** und dann **zu erklären**.\n\n**Der Fall (Modelldaten):** Im erfundenen Dorf Wiesenrode verarbeiteten um 1800 noch 95 % der Milchhöfe ihre Milch überwiegend selbst, heute sind es 11 %. Das ist ein Rückgang um 84 **Prozentpunkte**, also um den Abstand zwischen zwei Prozentangaben. Wie viele Höfe es jeweils gab, verrät der Anteil nicht.\n\n**Vier Blickwinkel zur Erklärung:**\n\n| Begriff | Bedeutung | In Wiesenrode |\n|---|---|---|\n| **Differenzierung** | Aufgaben verteilen sich auf spezialisierte Rollen und Einrichtungen. | Der Hof hält die Kühe, die Molkerei macht die Butter. |\n| **Rationalisierung** | Handeln wird durch überprüfbares Wissen planbarer. | Die Route des Milchwagens wird nach gemessenen Fahrzeiten gewählt. |\n| **Domestizierung** | Menschen kontrollieren Naturvorgänge stärker, auch eigene körperliche Bedürfnisse und Impulse. | Kühlung lässt die Milch langsamer verderben. |\n| **Individualisierung** | Überlieferte Bindungen verlieren an Kraft. | Junge Paare entscheiden selbst, ob sie im Dorf bleiben. |\n\nDiese Veränderungen können zusammenhängen, müssen aber nicht gemeinsam auftreten und nützen nicht automatisch allen.\n\n**Dein erster Versuch:** Wähle einen anderen Bereich, etwa Einkaufen, Reisen oder Schule. Welche Veränderung von früher zu heute passt zu einem der vier Begriffe, und warum? Mit welcher Zahl könntest du belegen, dass sie wirklich stattgefunden hat?\n\nWenn dir ein Begriff noch unklar ist, frag gern zuerst nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f3d1a56a-c9e6-56510-5ba0-11e1f4790841"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Aufgaben gesellschaftlicher Institutionen erklären“ hast du gemeistert, das ist gespeichert. „Gesellschaftliche Modernisierung erklären“ hast du begonnen, aber noch nicht abgeschlossen.\n\nWenn du weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/), falls deine jetzige Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gesellschaftliche Modernisierung erklären\n\nDie Leitfrage lautet: **Wer macht aus der Milch vom Hof Butter?**\n\nIm erfundenen Dorf Wiesenrode schlägt um 1800 eine Familie den Rahm selbst zu Butter, und die Kinder lernen es beim Mithelfen. Heute holt ein Tankwagen die Milch ab, und die Tochter des Hofes lernt die Butterherstellung in einer Molkerei.\n\n| Wiesenrode, Modelldaten | um 1800 | heute |\n|---|---|---|\n| Anteil der Milchhöfe, die ihre Milch überwiegend selbst verarbeiten | 95 % | 11 % |\n\nAm Ende kannst du so einen **sozialen Wandel** mit Daten belegen und erklären. Sozialer Wandel heißt, dass sich dauerhaft verändert, wie Menschen zusammenleben, arbeiten oder ihr Leben gestalten.\n\n**Starte mit einer ersten Idee, sie muss noch nicht perfekt sein:**\n1. Was belegen die Zahlen, und was verraten sie *nicht*?\n2. Wie würdest du erklären, was sich verändert hat?\n\nWenn dir das noch neu ist, sag einfach Bescheid. Dann erkläre ich dir zuerst an Wiesenrode die vier Bausteine: Differenzierung, Rationalisierung, Domestizierung und Individualisierung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Zahlen zeigen, dass der Anteil der Höfe, die ihre Milch überwiegend selbst verarbeiten, von 95 % auf 11 % gesunken ist (84 Prozentpunkte weniger). Sie verraten aber nicht, warum das so ist, wann es passiert ist oder ob die Menschen dadurch besser leben.\n\nErklären würde ich es so: Die Arbeit hat sich aufgeteilt, der Hof liefert nur noch die Milch, und die Molkerei macht mit Maschinen die Butter, wofür man eine eigene Ausbildung braucht.",
+   "coach": [
+    "**Das ist ein starker Anfang.** Du hast den Rückgang richtig berechnet und erkannt, dass die Zahlen allein keine Ursache belegen. Offen bleibt auch, wie viele Höfe es jeweils gab und wer die Arbeit übernommen hat.\n\nDeine Erklärung hat einen Fachbegriff: **Differenzierung**. Aufgaben, die früher zusammengehörten, verteilen sich auf spezialisierte Rollen und Einrichtungen. Dabei bleiben beide aufeinander angewiesen: Die Molkerei braucht Milch, der Hof braucht einen Abnehmer.\n\nDavon zu unterscheiden ist die **Rationalisierung**: Menschen nutzen überprüfbares Wissen, um ihr Handeln planbarer zu machen, etwa indem sie Fahrzeiten messen statt schätzen. Daneben gibt es noch die Domestizierung (mehr Kontrolle über die Natur) und die Individualisierung (überlieferte Bindungen verlieren an Kraft).\n\nProbier das jetzt an einem neuen Fall aus:\n\n### Wann kommt die Zeitung an?\n\nIn einer erfundenen Hafenstadt brachten die Beschäftigten einer Druckerei früher die Zeitung nach dem Druck selbst zu den Haushalten. Jede Person suchte sich einen Weg durch die Straßen. Heute übernimmt ein eigener Zustelldienst die fertigen Zeitungen am Tor der Druckerei. Seine Leiterin lässt für jede Straße die Gehzeit messen. Sie verteilt die Straßen so auf die Touren, dass alle zur vereinbarten Zeit fertig sein können. Jede Woche vergleicht sie die geplanten mit den tatsächlichen Zeiten und ändert bei Bedarf die Touren.\n\nDie Zeitung hat in beiden Jahren im selben Stadtgebiet gezählt, welcher Anteil der bestellten Exemplare vor dem Frühstück der jeweiligen Haushalte ankam. Alle Zahlen sind Modelldaten.\n\n| Jahr | Bestellte Exemplare pro Tag | Davon vor dem Frühstück zugestellt |\n|---|---|---|\n| 1995 | 1 500 | 48 % |\n| 2025 | 750 | 88 % |\n\n**a)** Berechne die Veränderung des Anteils in Prozentpunkten und die Zahl der vor dem Frühstück zugestellten Exemplare für beide Jahre. Erkläre, warum die Ergebnisse in verschiedene Richtungen weisen.\n\n**b)** Erkläre am Zeitungsversand den Unterschied zwischen Differenzierung und Rationalisierung. Zeige für jede Veränderung, wie sie zur pünktlichen Zustellung beitragen könnte.\n\n**c)** Ein Leser sagt: „Die Messung der Gehzeiten hat den gesamten Anstieg des Anteils bewirkt.“ Prüfe das mit einer anderen möglichen Erklärung aus der Tabelle. Nenne eine zusätzliche Angabe, mit der man die Erklärung des Lesers besser prüfen könnte.\n\n**d)** Die Leiterin findet in einem alten Bericht nur den Satz: „Schon damals plante die Druckerei die Wege nach überprüfbaren Erkenntnissen, obwohl sie noch alles selbst erledigte.“ Erfinde eine Beobachtung, die diesen Satz stützen würde. Erkläre, welche der beiden Veränderungen dafür nicht nötig war.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Anteil: 88 % − 48 % = 40, also **40 Prozentpunkte mehr**.\n1995: 0,48 · 1 500 = **720 Exemplare**\n2025: 0,88 · 750 = **660 Exemplare**\nProbe: 720 / 1 500 = 48 % und 660 / 750 = 88 %.\n\nDer Anteil steigt, aber die Zahl der pünktlichen Exemplare sinkt um 60. Das liegt daran, dass sich die Bestellungen halbiert haben. Der Anteil bezieht sich 2025 also auf eine viel kleinere Gesamtmenge.\n\n**b)** **Differenzierung:** Das Zustellen ist von der Druckerei an einen eigenen Zustelldienst übergegangen. Das könnte zur Pünktlichkeit beitragen, weil sich die Leute dort nur um die Zustellung kümmern und vielleicht früher anfangen können, statt erst noch zu drucken.\n\n**Rationalisierung:** Die Gehzeiten werden gemessen statt geschätzt, die Touren danach geplant und jede Woche überprüft. So fallen zu lange Touren auf und können geändert werden.\n\nDer Unterschied ist: Bei der Differenzierung geht es darum, *wer* die Aufgabe macht, bei der Rationalisierung darum, *wie* sie geplant wird.\n\n**c)** Das kann man aus den Zahlen nicht schließen. Eine andere Erklärung wäre, dass 2025 nur noch halb so viele Exemplare ausgetragen werden müssen. Wenn noch ähnlich viele Leute zustellen, hat jede Person weniger zu tun und ist früher fertig. Dafür müsste man aber wissen, **wie viele Zusteller bzw. Touren es 1995 und 2025 gab**. Noch besser wäre zusätzlich der Anteil direkt vor und nach Beginn der Messungen.\n\n**d)** Erfundene Beobachtung: In alten Unterlagen der Druckerei steht eine Liste, in der für jede Straße die mit der Uhr gemessene Gehzeit notiert ist. Daneben ist vermerkt, dass ein Beschäftigter deshalb eine Straße an einen Kollegen abgegeben hat.\n\nDas wäre Rationalisierung. Eine Differenzierung zwischen Druckerei und Zustelldienst war dafür nicht nötig, weil die Druckerei selbst messen und planen konnte.",
+   "coach": [
+    "**Alle vier Teile sitzen. Aus meiner Sicht beherrschst du das Lernziel „Gesellschaftliche Modernisierung erklären“, und es ist als gemeistert gespeichert.**\n\n- **a)** Rechnung und Begründung stimmen: Der Anteil steigt um 40 Prozentpunkte, die Zahl sinkt von 720 auf 660, weil sich die Grundmenge halbiert hat.\n- **b)** Dein Merksatz trifft den Kern: Differenzierung betrifft, *wer* etwas macht, Rationalisierung, *wie* es geplant wird.\n- **c)** Du hast die Behauptung sauber geprüft und sinnvolle Zusatzangaben genannt. Ein kleiner Zusatz: Halb so viele Exemplare heißt nicht unbedingt halb so viel Weg. Die Häuser können jetzt weiter auseinanderliegen. Gut, dass du „wenn“ und „bzw. Touren“ vorsichtig mitgedacht hast.\n- **d)** Deine Beobachtung passt, weil sie Messen *und* eine daraus folgende Änderung zeigt, alles innerhalb der Druckerei.\n\nAls Nächstes ist **„Wer bekommt das Wasser im Riedtal?“** vorgeschlagen. Das ist eine Prüfungsaufgabe zum Abschluss dieser Einheit, die du allein und ohne Hilfen bearbeitest.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Modernisierung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f3d1a56a-c9e6-56510-5ba0-11e1f4790841",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9ea4c91-4024-5c78-a8d8-7511c5425d9c"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer bekommt das Wasser im Riedtal?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\n### Material aus der erfundenen Dorfchronik von Riedtal\n\n**Um 1800.** Die Familien auf den Höfen bauen gemeinsam Gräben, leiten Bachwasser auf ihre Felder und bessern die Gräben aus. Wie lange das Wasser auf ein Feld fließen soll, entscheiden sie nach Augenmaß. In trockenen Wochen führt der Bach wenig Wasser. Speichern können sie es nicht. In den Hoffamilien bestimmt der Brauch, welches Kind den Hof übernimmt und damit auch welchen Beruf dieses Kind ergreift.\n\n**Heute.** Die Höfe haben einen Wasserverband gegründet. Seine Fachkräfte warten die Leitungen und verteilen das Wasser. Jeder Hof meldet wöchentlich, was auf seinen Feldern wächst und wie feucht der Boden ist. Ohne diese Angaben kann der Verband den Bedarf der einzelnen Höfe nicht ermitteln. Die Fachkräfte berechnen daraus die Wasserzeiten und prüfen anschließend die Bodenfeuchte erneut. Sie passen den nächsten Plan an die Ergebnisse an.\n\nDer Verband muss jedem Hof seine Wasserzeit vorab mitteilen. Jeder Hof muss sein Ventil am Ende seiner Zeit schließen. Die Leitung liefert nur für einen Hof zugleich genug Wasser. Sie erhält Wasser direkt aus dem Bach. In trockenen Wochen kommt aus dem Speicher Wasser hinzu, das dort in regenreichen Wochen gesammelt wurde.\n\nÜber die heutige Berufswahl der Kinder aus Hoffamilien fehlt ein Eintrag.\n\n### Modelldaten der Dorfchronik\n\nGezählt wurden alle Menschen mit Arbeit im selben Tal, jeweils nach ihrer Haupttätigkeit. Die Anteile beziehen sich auf alle Erwerbstätigen des jeweiligen Zeitraums.\n\n| Wirtschaftsbereich | Um 1800 | Heute |\n|---|---|---|\n| Landwirtschaft | 66 % | 14 % |\n| Handwerk und Industrie | 16 % | 32 % |\n| Dienstleistungen | 18 % | 54 % |\n\n### Aufgaben\n\n**A.** Erkläre an je einer dauerhaften Regel für den Wasserverband und für die Höfe, welche gemeinsame Aufgabe die Wasserversorgung als Institution erfüllt. Zeige in beiden Richtungen, was eine Seite von der anderen braucht und was ihr das ermöglicht. Nenne eine konkrete Folge für den nächsten Hof, falls ein Ventil zu spät geschlossen wird.\n\n**B.** Ein Mitglied der Redaktion schreibt: „Schon die Beschäftigungsanteile allein beweisen, dass spezialisierte Einrichtungen Aufgaben der Höfe übernommen haben.“ Belege die Veränderung bei den Dienstleistungen mit beiden Anteilen und dem Unterschied in Prozentpunkten. Prüfe die Behauptung, indem du eine andere mögliche Erklärung für den Anstieg entwickelst. Zeige dann an den beiden Einträgen zur Wasserversorgung, woran sich Differenzierung tatsächlich erkennen lässt. Gib auch an, um wie viele Prozentpunkte der Anteil der Landwirtschaft gesunken ist.\n\n**C.** Angenommen, der Speicher ist nach einem Schaden leer und kann vorerst kein Wasser aufnehmen. Die Fachkräfte arbeiten wie bisher weiter. Erkläre im Vergleich zu früher, worin bei der Wasserverteilung die Rationalisierung und worin die Domestizierung besteht. Leite daraus ab, was der Verband in einer trockenen Woche weiterhin leisten kann und welche Möglichkeit ihm jetzt fehlt. Nenne die Messgröße, mit der die Fachkräfte nach der Bewässerung ihren Plan prüfen.\n\n**D.** Ein Redakteur meint: „Heute müssen die Höfe feste Wasserzeiten einhalten. Deshalb können die Kinder aus Hoffamilien auch ihren Beruf nicht freier wählen als um 1800.“ Beurteile seinen Schluss. Ergänze dann den fehlenden Eintrag der Chronik auf zwei verschiedene Arten. In beiden Fassungen soll die älteste Tochter einer Familie heute den Hof übernehmen. In einer soll ihre Entscheidung für Individualisierung sprechen, in der anderen soll der alte Brauch unverändert gelten. Begründe den Unterschied und formuliere eine Frage, mit der die Redaktion beide Fälle auseinanderhalten könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wasserversorgung als Institution**\n\nDie gemeinsame Aufgabe ist, das knappe Wasser so zu verteilen, dass alle Höfe ihre Felder bewässern können. Dafür gibt es dauerhafte Regeln:\n\n- **Regel für den Verband:** Er muss jedem Hof seine Wasserzeit vorab mitteilen.\n- **Regel für die Höfe:** Jeder Hof muss sein Ventil am Ende seiner Zeit schließen.\n\nDie beiden Seiten sind aufeinander angewiesen:\n\n- **Der Verband braucht die Höfe:** Er braucht die wöchentlichen Angaben zu Anbau und Bodenfeuchte und dass die Ventile pünktlich geschlossen werden. Das ermöglicht ihm, den Bedarf zu ermitteln und seinen Plan einzuhalten.\n- **Die Höfe brauchen den Verband:** Sie brauchen gewartete Leitungen und eine mitgeteilte Wasserzeit. Das ermöglicht ihnen, ihre Felder zu bewässern und ihre Arbeit zu planen.\n\n**Folge bei Verspätung:** Die Leitung reicht nur für einen Hof zugleich. Schließt ein Hof zu spät, bekommt der nächste in dieser Zeit zu wenig Wasser, und seine Felder bleiben trockener als geplant.\n\n**B. Beschäftigungsanteile**\n\n- Dienstleistungen: 54 % − 18 % = **36 Prozentpunkte mehr**\n- Landwirtschaft: 66 % − 14 % = **52 Prozentpunkte weniger**\n- Probe: 14 + 32 + 54 = 100 und 66 + 16 + 18 = 100\n\nDie Anteile allein beweisen die Behauptung nicht. Der Anstieg könnte auch daher kommen, dass neue oder stärker nachgefragte Dienstleistungen entstanden sind, etwa in Schulen, Pflege oder Handel. Das müssen keine Aufgaben sein, die vorher die Höfe erledigt haben. Außerdem sind es nur Anteile, und sie sagen nichts darüber, wer welche Aufgabe übernommen hat.\n\nDie Differenzierung erkennt man an den beiden Einträgen: Um 1800 bauen und reparieren die Familien die Gräben selbst und entscheiden auch über die Wasserzeit. Heute warten Fachkräfte eines eigenen Verbands die Leitungen und verteilen das Wasser. Die Aufgabe ist also von den Höfen auf eine spezialisierte Einrichtung übergegangen. Die Höfe wirken aber weiter mit (Meldungen, Ventile).\n\n**C. Leerer Speicher**\n\n- **Rationalisierung:** Früher wurde die Wasserzeit nach Augenmaß bestimmt. Heute wird sie aus gemeldeten Daten berechnet, geprüft und angepasst.\n- **Domestizierung:** Das ist die Kontrolle über die Natur. Schon früher wurde Bachwasser durch Gräben geleitet. Heute geschieht das durch Leitungen, und der Speicher macht zusätzlich unabhängiger vom Wetter, weil Regenwasser für trockene Wochen aufgehoben wird.\n\nIn einer trockenen Woche kann der Verband weiterhin das wenige Bachwasser durch die Leitungen zu den Höfen bringen und nach Bedarf planvoll aufteilen. Es fehlt ihm aber die Möglichkeit, gespeichertes Wasser dazuzugeben. Die Rationalisierung bleibt also, die Domestizierung ist eingeschränkt. Mehr Wasser entsteht durch die Berechnung nicht.\n\nDie Messgröße zur Prüfung ist die **Bodenfeuchte**.\n\n**D. Berufswahl**\n\nDer Schluss stimmt nicht. Die Wasserzeit regelt, wann ein Hof bewässert. Sie sagt nichts darüber, wer den Hof übernimmt oder welchen Beruf ein Kind wählt. Man kann daraus weder folgern, dass die Wahl heute freier ist, noch dass sie es nicht ist.\n\n- **Fassung 1 (Individualisierung):** „Die älteste Tochter der Familie übernimmt den Hof. Sie hatte auch eine Ausbildung zur Krankenpflegerin in Aussicht, und ihre Eltern hätten das akzeptiert. Sie hat sich nach eigenem Abwägen für den Hof entschieden.“\n- **Fassung 2 (alter Brauch):** „Die älteste Tochter der Familie übernimmt den Hof, weil nach dem Brauch das älteste Kind Hof und Beruf übernehmen muss. Einen anderen Beruf durfte sie nicht wählen.“\n\n**Unterschied:** Das Ergebnis ist in beiden Fällen gleich. Entscheidend ist, ob sie wirklich eine Wahl hatte oder ob die überlieferte Bindung für sie festlegt, was sie wird. Individualisierung heißt also nicht, dass man etwas anderes macht als die Eltern.\n\n**Frage der Redaktion:** „Hättest du ohne Weiteres auch einen anderen Beruf wählen können, und wer hätte dann den Hof übernehmen sollen oder dürfen?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung „Wer bekommt das Wasser im Riedtal?“ ist aus meiner Sicht gemeistert und gespeichert.** Glückwunsch!\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Institution | 3 / 3 | Je eine dauerhafte Regel, die Abhängigkeit in beide Richtungen und die Folge für den nächsten Hof |\n| **B** Daten und Differenzierung | 3 / 3 | 36 und 52 Prozentpunkte richtig, eine andere Ursache entwickelt, Differenzierung an den Einträgen statt an der Tabelle gezeigt |\n| **C** Leerer Speicher | 3 / 3 | Beide Begriffe im Vergleich zu früher, Möglichkeiten und Grenzen nach dem Schaden, Bodenfeuchte genannt |\n| **D** Berufswahl | 3 / 3 | Schluss begründet zurückgewiesen, zwei klar getrennte Fassungen und eine passende Frage |\n\n**Zwei Gedanken aus der Musterlösung, mit denen du noch schärfer formulieren kannst:**\n- **Domestizierung in C:** Die Gräben lenkten schon früher, *wohin* das Wasser floss. Der Speicher erlaubt zusätzlich zu steuern, *wann* man es nutzt. Genau diese Möglichkeit geht durch den Schaden verloren.\n- **Bindung und Freiheit in D:** Eine stärkere Bindung bei der Arbeit, etwa an feste Wasserzeiten, kann durchaus mit größerer Freiheit bei der Berufswahl zusammengehen.\n\nBesonders gelungen ist dein Satz, dass Individualisierung nicht heißt, etwas anderes zu machen als die Eltern.\n\nAls Nächstes ist **„Mit einer Theorie des Wertewandels erklären“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mit einer Theorie des Wertewandels erklären\n\nBevor wir einsteigen: In dieser Einheit ist **1 Lernkarte fällig**.\n\nMöchtest du zuerst die Karte wiederholen, oder sollen wir direkt mit dem neuen Lernziel beginnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  }
+ ]
+}

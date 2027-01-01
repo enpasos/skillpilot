@@ -1,0 +1,895 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "8947ebc6-5db5-50d3-b1e1-b44c967d2aa5",
+ "label": "changing-values",
+ "title": "Wenn sich Werte verschieben",
+ "taskId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+ "contentSha256": "sha256:63dad472cd4297562baa619ca39c1f60f65ddf7a7d4190102e8f788f93fe9061",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:d06b11abfa422b19f7442770cecbd3555f04b7a4e3db0e10a5b5c191afdbda0b",
+   "sha256": "sha256:c9b1be592fc93822f3d5bc60e8a4fd1b85d5e75d2f1ad744e711e20ff8c9d745",
+   "bytes": 518319,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+   "chosenBy": "backend",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+     "completed": true,
+     "turn": 57,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+     "completed": true,
+     "turn": 61,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 9,
+   "stoppedAtGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b90e26283d1a064e0c8682e0f848ba5da64127f4d4c2ace7610f0e233c0396db",
+    "rubricRevision": "sha256:edee9f1e75b8eef55814d5f184cd3b423bb92d982f258e3e8b4e27ecfb7fdfd7",
+    "fingerprint": "sha256:77833c6efdda19d8527a57c10b5a4aa20141bfe4f6bc0af1c43b1852139bfaab",
+    "passedAt": "2027-01-01T11:32:10.004989Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 63,
+   "evaluatedInTurn": 63,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 63,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 63,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b90e26283d1a064e0c8682e0f848ba5da64127f4d4c2ace7610f0e233c0396db",
+    "rubricRevision": "sha256:edee9f1e75b8eef55814d5f184cd3b423bb92d982f258e3e8b4e27ecfb7fdfd7",
+    "fingerprint": "sha256:77833c6efdda19d8527a57c10b5a4aa20141bfe4f6bc0af1c43b1852139bfaab",
+    "passedAt": "2027-01-01T11:32:10.004989Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+   "toTitle": "Lebensläufe im Wandel vergleichen",
+   "to": {
+    "block": "more-freedom-more-risk",
+    "unitId": "0db34b0d-ddaa-53a7-ae61-4a17e9011cb6"
+   },
+   "turn": 63,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:29:45.905Z",
+   "endedAt": "2027-01-01T11:30:43.539Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:30:44.364Z",
+   "endedAt": "2027-01-01T11:32:16.896Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21": "Mit einer Theorie des Wertewandels erklären",
+  "f052de7d-3053-5b0f8-57eb-699b9cfb61a4": "Deutungen des Wertewandels beurteilen",
+  "50525c17-8ffd-5ac8-a01e-930928aad8c4": "Wer übernimmt die Fahrten mit dem Bücherbus?",
+  "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3": "Lebensläufe im Wandel vergleichen",
+  "e9ea4c91-4024-5c78-a8d8-7511c5425d9c": "Wer bekommt das Wasser im Riedtal?",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6335,
+  "learnerUsd": 0.1154,
+  "totalUsd": 0.7489
+ },
+ "startedAt": "2027-01-01T11:29:45.905Z",
+ "finishedAt": "2027-01-01T11:32:16.896Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Institution Wasserversorgung**\nDie gemeinsame Aufgabe ist, das knappe Wasser verlässlich auf die Felder der Höfe zu verteilen. Dafür gibt es dauerhafte Regeln, die unabhängig von einzelnen Personen gelten.\n\n- **Regel für den Verband:** Er muss jedem Hof seine Wasserzeit vorab mitteilen.\n- **Regel für die Höfe:** Jeder Hof muss sein Ventil am Ende seiner Zeit schließen.\n- **Höfe brauchen den Verband:** Sie brauchen die Mitteilung ihrer Zeit und gewartete Leitungen. So können sie ihre Feldarbeit planen und bekommen Wasser.\n- **Verband braucht die Höfe:** Er braucht, dass sie ihre Ventile rechtzeitig schließen (und auch ihre wöchentlichen Angaben). So kann er seinen Plan einhalten und den Bedarf berechnen.\n- **Folge bei zu spätem Schließen:** Die Leitung reicht nur für einen Hof zugleich. Der nächste Hof bekommt zu Beginn seiner Zeit also nicht genug Wasser, und seine Felder werden eventuell zu wenig bewässert.\n\n**B. Beschäftigungsanteile**\n- Dienstleistungen: von 18 % auf 54 %, also **+36 Prozentpunkte** (54 − 18 = 36).\n- Landwirtschaft: von 66 % auf 14 %, also **−52 Prozentpunkte** (66 − 14 = 52).\n- Probe: 66 + 16 + 18 = 100 und 14 + 32 + 54 = 100.\n\nDie Behauptung ist so nicht bewiesen. Der Anstieg könnte auch daher kommen, dass **neue Bedürfnisse** entstanden sind, z. B. mehr Schulen, Pflege oder Tourismus. Das wären Aufgaben, die die Höfe vorher gar nicht oder kaum erledigt haben. Die Tabelle zählt nur Haupttätigkeiten und sagt nicht, wer welche Aufgabe von wem übernommen hat. Meine Erklärung ist auch nur eine Möglichkeit.\n\nDifferenzierung erkennt man an den beiden Einträgen: Um 1800 bauen und reparieren die Familien die Gräben selbst und entscheiden über die Wasserzeit. Heute macht das ein eigener Verband mit Fachkräften. Eine Aufgabe ist also von den Höfen auf eine spezialisierte Einrichtung übergegangen. Die Höfe wirken aber noch mit, weil sie Daten melden und ihre Ventile schließen.\n\n**C. Leerer Speicher**\n- **Rationalisierung:** Früher wurde die Wasserzeit nach Augenmaß bestimmt. Heute berechnen die Fachkräfte sie aus Angaben zu Bewuchs und Bodenfeuchte, prüfen das Ergebnis und passen den Plan an.\n- **Domestizierung:** Früher konnte man Bachwasser nur durch Gräben leiten, aber nicht speichern. Heute wird es durch Leitungen verteilt und im Speicher aus regenreichen Wochen für trockene aufgehoben. Man ist dadurch weniger vom Wetter abhängig.\n- **Was weiterhin geht:** Der Verband kann das wenige Wasser, das der Bach direkt liefert, nach dem berechneten Bedarf auf die Höfe verteilen und den Plan prüfen.\n- **Was fehlt:** Er kann den Wassermangel nicht mehr mit gespeichertem Wasser ausgleichen. Die Rationalisierung bleibt also, die Domestizierung ist eingeschränkt. Mit gutem Rechnen entsteht kein zusätzliches Wasser.\n- **Messgröße:** die Bodenfeuchte.\n\n**D. Berufswahl**\nDer Schluss ist falsch. Die Wasserzeit ist eine Regel dafür, wann bewässert wird. Sie sagt nichts darüber, wer einen Hof übernimmt oder welchen Beruf jemand wählt. Auch in einer modernen Gesellschaft gibt es feste Regeln. Da der Eintrag fehlt, weiß man über die Berufswahl heute nichts.\n\n- **Fassung 1 (Individualisierung):** „Die älteste Tochter konnte zwischen einer Ausbildung in der Stadt und dem Hof wählen. Ihre Eltern hätten beides akzeptiert. Sie hat sich selbst für den Hof entschieden.“\n- **Fassung 2 (alter Brauch):** „Die älteste Tochter übernimmt den Hof, weil nach dem Brauch das älteste Kind ihn übernehmen muss. Ein anderer Beruf stand für sie nicht zur Wahl.“\n\nDas Ergebnis ist in beiden Fällen gleich. Der Unterschied liegt darin, ob sie selbst entscheiden konnte oder ob die überlieferte Bindung die Wahl festlegt. Individualisierung heißt also nicht, dass man den Hof ablehnen muss.\n\n**Frage der Redaktion:** „Hättest du auch einen anderen Beruf wählen können, ohne dass deine Familie das als Bruch mit einer Pflicht angesehen hätte?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung ist **„Wer bekommt das Wasser im Riedtal?“** damit geschafft und gespeichert.\n\n| Aufgabe | Punkte | Was gezählt hat |\n|---|---|---|\n| **A. Institution** | 3 / 3 | Je eine Regel für Verband und Höfe, die Abhängigkeit in beide Richtungen und die Folge für den nächsten Hof |\n| **B. Daten und Differenzierung** | 3 / 3 | +36 Prozentpunkte, eine plausible Gegenerklärung, Differenzierung an den beiden Einträgen und −52 Prozentpunkte |\n| **C. Leerer Speicher** | 3 / 3 | Rationalisierung und Domestizierung getrennt, richtige Folgen des Schadens und die Bodenfeuchte als Messgröße |\n| **D. Berufswahl** | 3 / 3 | Fehlschluss erklärt, zwei Fassungen mit gleicher Hofübernahme und eine trennende Frage |\n\n**Besonders stark** war dein Satz, dass mit gutem Rechnen kein zusätzliches Wasser entsteht. Gut war auch, dass du deine Gegenerklärung in B nur als Möglichkeit bezeichnet hast.\n\n**Eine Ergänzung aus der Musterlösung zu C:** Domestizierung gab es in Ansätzen schon um 1800, denn mit den Gräben steuerte man, *wohin* das Wasser floss. Der Speicher erlaubt zusätzlich zu steuern, *wann* man es nutzt. Für die Punkte musstest du das nicht so ausführen.\n\nAls Nächstes ist **1 Lernkarte** fällig, danach käme das Thema **„Mit einer Theorie des Wertewandels erklären“**. Ist es okay, wenn wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9ea4c91-4024-5c78-a8d8-7511c5425d9c",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 15.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Einheit ist **1 Lernkarte** fällig. Wiederhole sie bitte in der Kartenansicht und gib mir danach kurz Bescheid, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "8947ebc6-5db5-50d3-b1e1-b44c967d2aa5",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte wiederholt und bewertet. Wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Mit einer Theorie des Wertewandels erklären\n\nStell dir eine erfundene Stadt vor. Ihr Stadtbüro fragt seit fünfzig Jahren, was die Stadt zuerst erreichen soll: **mehr Sicherheit** auf dem Heimweg oder **mehr Mitsprache** bei der Gestaltung des Viertels. Jedes Mal werden die Befragten neu unter allen Erwachsenen ausgelost, und alle wählen genau eines der beiden Ziele.\n\n| Modelldaten | 1976 | 2001 | 2026 |\n|---|---|---|---|\n| Sicherheit zuerst | 74 % | 59 % | 46 % |\n| Mitsprache zuerst | 26 % | 41 % | 54 % |\n\n**Was denkst du: Was hat sich hier verschoben, und woran könnte das liegen?**\n\nEine erste Vermutung reicht, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“. Dann zeige ich dir an diesem Beispiel, wie der Politikwissenschaftler Ronald Inglehart solche Veränderungen erklärt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Prioritäten haben sich von Sicherheit zu Mitsprache verschoben, Sicherheit zuerst ging von 74 % auf 46 % zurück (minus 28 Prozentpunkte), Mitsprache stieg genauso stark. Vielleicht liegt das daran, dass die Jüngeren in mehr Wohlstand und Sicherheit aufgewachsen sind und ihnen deshalb Mitbestimmung wichtiger ist, während sie die älteren Jahrgänge nach und nach ersetzen.",
+   "coach": [
+    "Das ist sehr gut erklärt. Du hast die Verschiebung richtig beziffert (28 Prozentpunkte) und einen wichtigen Punkt selbst gesehen: Die Gesamtwerte können sich ändern, weil **ältere Jahrgänge nach und nach durch jüngere ersetzt werden**.\n\nZu deiner Vermutung gehören bei Inglehart zwei Annahmen (Hypothesen):\n\n- **Mangelhypothese:** Wichtig ist einem vor allem das, woran es fehlt. Wer sicher und versorgt aufwächst, kann mehr Gewicht auf Mitbestimmung und Selbstentfaltung legen.\n- **Sozialisationshypothese:** Die Rangfolge aus den prägenden jungen Jahren bleibt später häufig bestehen. Deshalb wirkt sich der Wechsel der Jahrgänge dauerhaft aus.\n\nDas heißt aber nicht, dass Sicherheit den Menschen unwichtig geworden ist. Wir wissen nur, was sie *zuerst* wählen.\n\nJetzt kannst du das an einem neuen Fall ausprobieren:\n\n### Wenn die Preise steigen\n\nIn einem Modellland fragt ein Forschungsinstitut jeweils am Jahresende schriftlich: „Was soll die Regierung zuerst tun? Soll sie steigende Preise bekämpfen oder den Menschen mehr Mitsprache bei politischen Entscheidungen ermöglichen?“ Alle Befragten wählen genau ein Ziel. Das Institut lost für jeden Geburtsjahrgang jedes Mal neu aus.\n\nDie Tabelle zeigt, welcher Anteil der Befragten die **Bekämpfung steigender Preise** an die erste Stelle setzt (Modelldaten):\n\n| Geburtsjahrgang | 2005 | 2025 |\n|---|---|---|\n| 1960 | 67 % | 81 % |\n| 1980 | 43 % | 57 % |\n\nDer Jahrgang 1980 wuchs häufiger als der Jahrgang 1960 mit genug Geld für das Nötigste und in körperlicher Sicherheit auf. Im Jahr 2005 blieben die Preise fast unverändert. Im Jahr 2025 wurden Lebensmittel und Heizung innerhalb weniger Monate deutlich teurer.\n\n**a)** Vergleiche die beiden Jahrgänge im Jahr 2005. Berechne den Abstand in Prozentpunkten. Erkläre ihn mit beiden Hypothesen Ingleharts.\n\n**b)** Berechne für jeden Jahrgang den Anstieg bis 2025 in Prozentpunkten. Erkläre, wie die Preisentwicklung dazu beigetragen haben könnte.\n\n**c)** Ein Journalist schreibt: „Jetzt ist bewiesen, dass Menschen mit zunehmendem Alter mehr Wert auf stabile Preise legen.“ Prüfe seinen Schluss. Vergleiche dazu auch die beiden Gruppen, die bei ihrer jeweiligen Befragung gleich alt waren.\n\n**d)** Angenommen, die Preise bleiben nach 2025 lange stabil. Welches Ergebnis einer weiteren Befragung beider Jahrgänge würde dafür sprechen, dass die besonderen Umstände von 2025 ihre Antworten vorübergehend verschoben haben?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich 2005**\n\nRechnung: 67 % − 43 % = **24 Prozentpunkte**. Der Jahrgang 1960 setzt also deutlich häufiger die Preisbekämpfung zuerst.\n\n- **Mangelhypothese:** Der Jahrgang 1960 wuchs seltener mit genug Geld und in Sicherheit auf. Was damals knapp war, ist ihm wichtiger, also eher stabile Preise. Der Jahrgang 1980 war häufiger versorgt und kann mehr Gewicht auf Mitsprache legen.\n- **Sozialisationshypothese:** Diese Rangfolge aus der Jugend bleibt häufig bestehen. Deshalb sieht man den Unterschied noch 2005, als die einen etwa 45 und die anderen etwa 25 waren.\n\n**b) Anstieg bis 2025**\n\n- Jahrgang 1960: 81 % − 67 % = **14 Prozentpunkte**\n- Jahrgang 1980: 57 % − 43 % = **14 Prozentpunkte**\n\n2025 wurden Lebensmittel und Heizung schnell teurer. Das ist ein aktueller Mangel bzw. eine Bedrohung, die alle trifft, deshalb setzen in beiden Jahrgängen mehr Menschen die Preise an die erste Stelle. Der Abstand bleibt dabei bei 24 Punkten (81 − 57).\n\n**c) Schluss des Journalisten**\n\nBewiesen ist das nicht. Zwischen 2005 und 2025 sind die Befragten 20 Jahre älter geworden, gleichzeitig hat sich aber auch die Preislage geändert. Der Anstieg kann also am Alter oder an der Teuerung liegen (oder an beidem), und die zwei Befragungen können das nicht trennen.\n\nGleich alt (etwa 45 Jahre) waren der Jahrgang 1960 im Jahr 2005 mit 67 % und der Jahrgang 1980 im Jahr 2025 mit 57 %. Das sind 10 Punkte Unterschied. Bei gleichem Alter gibt es also nicht den gleichen Wert, obwohl 2025 sogar die Preise stark stiegen. Das spricht dafür, dass der Jahrgang bzw. die Prägung eine Rolle spielt und das Alter allein die Werte nicht erklärt. Einen Alterseffekt schließt es aber nicht aus.\n\n**d) Weitere Befragung**\n\nWenn die Preise lange stabil bleiben, z. B. bis 2030, und die Anteile dann wieder deutlich sinken, ungefähr in Richtung 67 % (Jahrgang 1960) und 43 % (Jahrgang 1980), spricht das für eine vorübergehende Verschiebung durch die Umstände von 2025. Der Abstand zwischen den Jahrgängen dürfte dabei ungefähr bestehen bleiben. Bleiben die Werte bei 81 % und 57 % oder steigen sie weiter, passt das eher zu einem dauerhaften Wandel oder zum Alter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark gelöst. Das Lernziel „Mit einer Theorie des Wertewandels erklären“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n- **a)** Die 24 Prozentpunkte stimmen, und du hast beide Hypothesen richtig angewendet: Der Mangel erklärt, *warum* die Prioritäten verschieden sind, die Sozialisation, *warum* der Unterschied bleibt.\n- **b)** Beide Anstiege von 14 Punkten sind richtig. Gut erkannt: Die Teuerung verschiebt beide Jahrgänge, der Abstand bleibt aber gleich.\n- **c)** Das ist der anspruchsvollste Teil, und du hast sauber getrennt: Alter und Preislage haben sich gleichzeitig geändert. Auch dein Vergleich der etwa 45-Jährigen (67 % gegenüber 57 %) ist richtig gedeutet, ohne einen Alterseffekt vorschnell auszuschließen.\n- **d)** Dein Prüfkriterium passt: Sinken die Anteile bei stabilen Preisen wieder etwa auf die alten Werte, spricht das für eine vorübergehende Verschiebung.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme das Thema **„Deutungen des Wertewandels beurteilen“**.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein Lernziel zur Theorie des Wertewandels ist gespeichert, das hast du heute richtig gut gemacht.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) am besten wieder über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zum Start ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "8947ebc6-5db5-50d3-b1e1-b44c967d2aa5",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt und bewertet, wir können mit meinem Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Deutungen des Wertewandels beurteilen\n\nAusgangsfrage: Wenn eigene Wünsche wichtiger werden, geht dann der Sinn für Pflichten verloren? Am Ende sollst du anhand von Daten beurteilen können, welche Deutung mehr erklärt:\n\n- **Werteverfall:** Pflicht- und Akzeptanzwerte gehen zurück, und das wird als Verlust gesehen.\n- **Wertesynthese:** Dieselbe Person kann Pflicht *und* Selbstentfaltung hoch schätzen.\n\n### Wie viel Freiheit braucht ein Werkstattteam?\n\nIn einem erfundenen Betrieb befragt die Leiterin alle Beschäftigten. Sie fragt getrennt, wie wichtig ihnen zwei Ziele bei der Arbeit sind. Alle antworten. Die Angaben sind Modelldaten.\n\n| Ziel | Anteil mit der Antwort „sehr wichtig“ |\n|---|---|\n| Vereinbarte Aufgaben zuverlässig abschließen | 62 % |\n| Eigene Ideen bei der Arbeit verwirklichen | 53 % |\n\nZunächst fehlt die Auswertung, wie oft dieselbe Person beides sehr wichtig findet. Der Werkstattleiter vermutet 17 %, die Leiterin des Betriebs 48 %.\n\n**a)** Berechne für beide Vermutungen die Anteile für „nur zuverlässiger Abschluss“, „nur eigene Ideen“ und „keines von beiden sehr wichtig“. Prüfe, ob beide Vermutungen zu den Angaben passen.\n\n**b)** Die vollständige Auswertung bestätigt die Vermutung der Leiterin. Bei einer gleich aufgebauten Befragung vor zwanzig Jahren fanden 79 % den zuverlässigen Abschluss, 35 % eigene Ideen und 27 % beides sehr wichtig. Beurteile, ob Werteverfall oder Wertesynthese die Entwicklung besser erklärt. Nenne für jede Deutung einen Beleg und wäge beide ab.\n\n**c)** Künftig dürfen Teams selbst entscheiden, wie sie einen Auftrag erledigen. Der Abgabetermin bleibt fest. Was lässt jede Deutung für die Arbeit im Team erwarten? Nenne zusätzlich einen Grund außerhalb der Werte, aus dem ein Team den Termin verpassen könnte.\n\nDu kannst direkt loslegen, auch erst einmal nur mit a). Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich rechne „nur Aufgaben“ = 62 − beides, „nur Ideen“ = 53 − beides, „keines“ = 100 − (nur Aufgaben + nur Ideen + beides).\n\n| | beides | nur Abschluss | nur Ideen | keines |\n|---|---|---|---|---|\n| Werkstattleiter | 17 % | 45 % | 36 % | 2 % |\n| Leiterin | 48 % | 14 % | 5 % | 33 % |\n\nBeide Vermutungen passen, weil kein Anteil negativ ist und jede Zeile 100 % ergibt. Aus den zwei Einzelwerten allein kann man also nicht ablesen, wie viele beides wichtig finden (möglich wären 15 % bis 53 %).\n\n**b)** Vor 20 Jahren: beides 27 %, nur Abschluss 79 − 27 = 52 %, nur Ideen 35 − 27 = 8 %, keines 100 − 52 − 8 − 27 = 13 %.\n\n- **Für Werteverfall:** Der zuverlässige Abschluss ist von 79 % auf 62 % gefallen (−17 Prozentpunkte). Außerdem finden jetzt 33 % statt 13 % keines von beiden sehr wichtig.\n- **Für Wertesynthese:** „Beides“ ist von 27 % auf 48 % gestiegen (+21 Prozentpunkte). Von denen, die eigene Ideen sehr wichtig finden, wollen jetzt 48/53 ≈ 91 % auch zuverlässig abschließen, früher waren es 27/35 ≈ 77 %.\n\nAbwägung: Ich finde, die Wertesynthese erklärt mehr, weil Selbstentfaltung die Pflicht offenbar nicht verdrängt. Sie erklärt aber nicht alles, denn die Pflicht geht insgesamt zurück und die Gruppe „keines“ wächst stark. „Nicht sehr wichtig“ heißt allerdings nicht unbedingt unwichtig. Und weil es zwei Befragungen sind, weiß man nicht, ob sich einzelne Personen verändert haben oder ob inzwischen andere Leute im Betrieb arbeiten.\n\n**c)**\n- **Werteverfall:** Wenn Pflichtwerte schwächer sind, könnten Teams die Freiheit für eigene Vorlieben nutzen, Absprachen lockerer nehmen und den Termin eher reißen. Dann bräuchte es mehr Kontrolle oder Zwischentermine.\n- **Wertesynthese:** Wer beides will, bringt eigene Ideen beim Weg ein und hält trotzdem den Termin ein. Mehr Freiheit könnte sogar motivieren. Das gilt aber nicht für alle, weil nur 48 % beides sehr wichtig finden.\n- **Grund außerhalb der Werte:** Das Material wird zu spät geliefert (oder jemand ist krank), dann hilft auch die beste Einstellung nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Deutungen des Wertewandels beurteilen“ ist geschafft und gespeichert.**\n\n- **a)** Alle Werte stimmen, und du hast richtig erkannt, dass beide Vermutungen möglich sind. Auch die Spanne von 15 % bis 53 % ist korrekt.\n- **b)** Du hast beide Deutungen belegt und klar abgewogen. Besonders gut ist der Vergleich 91 % gegenüber 77 %: Er zeigt, dass Selbstentfaltung und Zuverlässigkeit häufiger zusammenkommen. Auch deine beiden Einschränkungen treffen zu, zur Bedeutung von „nicht sehr wichtig“ und dazu, dass zwei Befragungen keine Veränderung einzelner Personen zeigen.\n- **c)** Du hast aus jeder Deutung eine passende Erwartung abgeleitet und mit der verspäteten Lieferung eine Ursache außerhalb der Werte genannt.\n\nAls Nächstes folgt die Prüfungsaufgabe **„Wer übernimmt die Fahrten mit dem Bücherbus?“** mit 12 Punkten. Du bearbeitest sie allein und gibst einmal komplett ab, Rückmeldung bekommst du erst danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f052de7d-3053-5b0f8-57eb-699b9cfb61a4",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer übernimmt die Fahrten mit dem Bücherbus?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n**Material aus einem Modellland**\n\nDas Landesinstitut für Gesellschaftsforschung loste Ende 1976, 2001 und 2026 jeweils unter allen Menschen im Land aus, die im betreffenden Jahr 25 Jahre alt wurden. Alle Ausgelosten beantworteten denselben schriftlichen Fragebogen vollständig. Alle Angaben sind Modelldaten.\n\n**Frage zur Politik**\n\n„Welches Ziel soll die Politik zuerst verfolgen? Die Einkommen gegen steigende Lebenshaltungskosten sichern oder den Menschen mehr Mitsprache bei politischen Entscheidungen geben?“ Alle wählten genau ein Ziel. Die Lebenshaltungskosten sind die Ausgaben für das tägliche Leben.\n\n| Befragungsjahr | Geburtsjahrgang | Einkommen sichern | Mehr Mitsprache |\n|---|---|---|---|\n| 1976 | 1951 | 73 % | 27 % |\n| 2001 | 1976 | 54 % | 46 % |\n| 2026 | 2001 | 37 % | 63 % |\n\nAngaben zu den Lebensbedingungen in der Jugend fehlen im Archiv.\n\n**Fragen zum eigenen Leben**\n\nDie Befragten bewerteten zwei Ziele getrennt. Pflicht bedeutet hier „Zugesagte Aufgaben für andere auch bei Schwierigkeiten erfüllen“. Selbstentfaltung bedeutet „Eigene Ideen verwirklichen und selbst über meinen Weg entscheiden“. Die letzte Spalte zählt diejenigen, die allein die Pflicht sehr wichtig fanden.\n\n| Jahr | Pflicht sehr wichtig | Selbstentfaltung sehr wichtig | Nur Pflicht sehr wichtig |\n|---|---|---|---|\n| 1976 | 82 % | 34 % | 59 % |\n| 2001 | 74 % | 51 % | 37 % |\n| 2026 | 66 % | 69 % | 13 % |\n\n**Der Bücherbus**\n\nEin Verein sucht junge Erwachsene für seinen Bücherbus. Sie dürfen eigene Veranstaltungen für die Haltestellen entwickeln. Dafür sollen sie ein halbes Jahr lang fest vereinbarte Fahrten übernehmen. Der Verein hat dieses Angebot bisher noch nicht erprobt.\n\n---\n\n**Aufgaben**\n\n**A.** Beschreibe, wie sich die Rangfolge der politischen Ziele über die drei Befragungen verändert hat. Berechne die Veränderung des Anteils für Mitsprache von 1976 bis 2026 in Prozentpunkten. Eine Redakteurin meint „Wir hätten auch 2026 die Jahrgänge 1951 und 2001 miteinander vergleichen können. Dann wüssten wir dasselbe über den Wandel bei den 25-Jährigen.“ Beurteile ihren Vorschlag und erkläre, welche Rolle das Alter dabei spielt.\n\n**B.** Welcher Unterschied in den Lebensbedingungen während der Jugend könnte nach Ingleharts Theorie erklären, warum die Jahrgänge 1951 und 2001 die politische Frage unterschiedlich beantworteten? Erkläre mit beiden Hypothesen, wie dieser Unterschied zu den Antworten im Erwachsenenalter beitragen könnte. Sage, was an dieser Erklärung bisher ungesichert ist. Beschreibe außerdem ein Ergebnis einer späteren Befragung des Jahrgangs 2001, das für eine dauerhafte Prägung sprechen würde.\n\n**C.** Ein Vereinsmitglied behauptet „Der gesamte Zuwachs bei der Selbstentfaltung seit 1976 entfällt auf Menschen, denen die Pflicht weniger als sehr wichtig ist.“ Berechne für 1976 und 2026 jeweils den Anteil, der beides sehr wichtig findet, und den Anteil, der nur Selbstentfaltung sehr wichtig findet. Prüfe die Behauptung, indem du die Veränderungen beider Anteile vergleichst. Gib auch für 2001 den Anteil an, der beides sehr wichtig findet.\n\n**D.** Beurteile, ob eine der beiden Deutungen, Werteverfall oder Wertesynthese, die Entwicklung bei Pflicht und Selbstentfaltung insgesamt besser erklärt. Wäge dazu je einen Umfragebefund für beide Deutungen ab. Stell dir vor, eine Helferin hat eine Fahrt zugesagt. Für ihre eigene Veranstaltung an einer anderen Haltestelle ist nur noch genau dieser Termin frei. Für die Fahrt findet sich keine Vertretung. Erkläre für jede Deutung, was sich aus ihr über die Wahl der Helferin sagen lässt. Welche Information über die Werte der Helferin fehlt, um ihre Entscheidung besser vorherzusagen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n1976 stand „Einkommen sichern“ klar vorn (73 % gegen 27 %), 2001 nur noch knapp (54 % gegen 46 %), und 2026 hat sich die Rangfolge umgedreht (63 % Mitsprache, 37 % Einkommen).\nVeränderung bei Mitsprache: 63 − 27 = **+36 Prozentpunkte**.\n\nDen Vorschlag der Redakteurin halte ich für falsch. 2026 ist der Jahrgang 1951 schon 75 Jahre alt und der Jahrgang 2001 25. Man würde also Alte mit Jungen vergleichen und wüsste nicht, ob ein Unterschied am Alter (Lebensphase) oder am Jahrgang liegt. Über den Wandel bei den 25-Jährigen erfährt man so nichts. Im Material ist das Alter immer gleich und damit als Erklärung ausgeschaltet. Jahrgang und Zeitumstände im Befragungsjahr bleiben aber vermischt.\n\n**B.**\nMöglicher Unterschied (eine Annahme, denn Daten dazu fehlen): Der Jahrgang 1951 ist in knapperen, unsicheren Verhältnissen aufgewachsen, der Jahrgang 2001 mit mehr materieller Sicherheit.\n\n- **Mangelhypothese:** Man schätzt besonders, was knapp ist. Wer Knappheit erlebt, dem ist das Einkommen wichtiger. Wer versorgt ist, kann eher Mitsprache voranstellen.\n- **Sozialisationshypothese:** Diese Prioritäten werden vor allem in der Jugend geprägt und bleiben im Erwachsenenalter ziemlich stabil, auch wenn sich die Lage ändert.\n\nUngesichert ist, ob sich die Jugend der beiden Jahrgänge wirklich so unterschieden hat. Auch die Lage im Befragungsjahr (z. B. die Preise) kann die Antworten erklären.\n\nFür eine dauerhafte Prägung spräche: Der Jahrgang 2001 wird mit 50 Jahren wieder befragt, nachdem es eine Zeit mit stark steigenden Preisen gab, und wählt immer noch zu etwa 60 % Mitsprache.\n\n**C.**\nBeides = Pflicht − nur Pflicht. Nur Selbstentfaltung = Selbstentfaltung − beides.\n\n| Jahr | beides | nur Selbstentfaltung |\n|---|---|---|\n| 1976 | 82 − 59 = **23 %** | 34 − 23 = **11 %** |\n| 2001 | 74 − 37 = **37 %** | |\n| 2026 | 66 − 13 = **53 %** | 69 − 53 = **16 %** |\n\nBeides: +30 Prozentpunkte. Nur Selbstentfaltung: +5 Prozentpunkte. Zusammen sind das 35 = 69 − 34, passt.\nDie Behauptung ist **falsch**. Der größte Teil des Zuwachses (30 von 35 Punkten) liegt bei Menschen, denen auch die Pflicht sehr wichtig ist.\n\n**D.**\n- **Für Werteverfall:** Pflicht sinkt von 82 % auf 66 % (−16 Punkte). Der Anteil ohne eines von beiden „sehr wichtig“ steigt von 100 − 23 − 59 − 11 = 7 % auf 100 − 53 − 13 − 16 = 18 %.\n- **Für Wertesynthese:** „Beides“ steigt von 23 % auf 53 %.\n\nInsgesamt erklärt die Wertesynthese die Entwicklung besser. Selbstentfaltung kommt vor allem zusammen mit Pflicht hinzu, und 2026 ist „beides“ die größte Gruppe. Der Rückgang der Pflicht ist aber echt und spricht dafür, dass die Synthese nicht für alle gilt.\n\n**Helferin:**\n- **Werteverfall:** Wenn Pflicht an Gewicht verliert, wäre eher zu erwarten, dass sie ihre eigene Veranstaltung wählt und die Fahrt absagt. Das ist aber nur eine Tendenz für eine Gruppe und sagt nichts Sicheres über sie.\n- **Wertesynthese:** Ihr kann beides sehr wichtig sein. Dann steckt sie in einem echten Konflikt, weil sich hier nicht beides verbinden lässt. Die Deutung allein sagt nicht, wie sie wählt.\n\nEs fehlt, wie wichtig **ihr selbst** Pflicht und Selbstentfaltung sind und vor allem, **welches von beiden sie vorzieht, wenn sie sich ausschließen**. Die getrennten Bewertungen zeigen diese Rangfolge nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung ist als gemeistert gespeichert.** Glückwunsch!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Der Wechsel in der Rangfolge und die +36 Prozentpunkte stimmen. Du hast begründet, warum ein Altersvergleich im Jahr 2026 den Vergleich der 25-Jährigen über die Zeit nicht ersetzt. |\n| **B** | 3 / 3 | Du hast den Unterschied in der Jugend als Annahme gekennzeichnet, beide Hypothesen richtig angewendet und benannt, was ungesichert ist. Dein Ergebnis zum Jahrgang 2001 mit 50 Jahren spricht passend für eine dauerhafte Prägung. |\n| **C** | 3 / 3 | Alle Anteile stimmen, auch die 37 % für 2001. Der Vergleich von +30 und +5 Punkten widerlegt die Behauptung, und deine Summenprobe sichert das ab. |\n| **D** | 3 / 3 | Du hast beide Befunde abgewogen, beide Deutungen auf die Helferin angewendet und die fehlende Rangfolge im Konflikt genannt. |\n\n**Vergleich mit der Musterlösung**\n- Bei **A** nennt sie als Beispiel, dass Menschen mit zunehmendem Alter vielleicht mehr Wert auf ein sicheres Einkommen legen. So wird greifbar, was du mit „Lebensphase“ meinst.\n- Bei **D** sind auch andere Urteile möglich, etwa beide Deutungen gleich zu gewichten. Dein Urteil für die Wertesynthese ist gut begründet.\n\nAls Nächstes kommt das Lernziel **„Lebensläufe im Wandel vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50525c17-8ffd-5ac8-a01e-930928aad8c4",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 15.8
+   }
+  }
+ ]
+}

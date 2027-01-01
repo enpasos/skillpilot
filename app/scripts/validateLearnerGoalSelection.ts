@@ -1029,6 +1029,11 @@ const subjectRootCases = [
     landscape: JSON.parse(readFileSync('../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json', 'utf8')),
     views: ['de-de-gym-economics-gk', 'de-de-gym-economics-lk'],
   },
+  {
+    directory: 'politik-und-wirtschaft',
+    landscape: JSON.parse(readFileSync('../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_POLITIKWIRTSCHAFT.de.json', 'utf8')),
+    views: ['de-de-gym-politics-economics-gk', 'de-de-gym-politics-economics-lk'],
+  },
 ]
 const subjectRootEntries = prepareLandscapeEntries(subjectRootCases.map(({ landscape }) => landscape))
 

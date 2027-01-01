@@ -1,0 +1,828 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "05a4fd50-f9b4-5c4b-b1ea-428dd4525b1b",
+ "label": "comparing-welfare-states",
+ "title": "Sozialstaaten im Vergleich",
+ "taskId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+ "contentSha256": "sha256:5e78ea7f15b51e3b082c70f96aaea194f144472af4d07c509137ef749b3aa75d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:65efa1e1012b6a2301f58505022d4aae5e3a8f30eb5cd90618489f5dde67b18d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "comparing-two-central-banks",
+   "policy-for-the-future-of-work",
+   "comparing-welfare-states",
+   "economic-stimulus-programmes-in-retrospect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 44,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q2-lk/manual/walk-manual-transcript-44.json",
+   "finalSha256": "sha256:3b84f871361fa8fa613824e065e061dc47f3e82ce70d453803f18a82a2ff721d",
+   "sha256": "sha256:a77932a1591d2e0030100e69ab22f37b4645358c4311d836cf2894262779b1e5",
+   "bytes": 173276,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 23
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+     "completed": true,
+     "turn": 29,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 26,
+   "conversation": 5,
+   "stoppedAtGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 27,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47a9b2077310f38b7c3eed904a6db1c2fd99fd84f28d39c1551980278882c516",
+    "rubricRevision": "sha256:ff0758301567b4368060f57c946f2c2215e08db9f4a07e89bae514ef4de03892",
+    "fingerprint": "sha256:5b9b3d480880c78cac2a9804a4e6a66cac9b671817b5ab12de201cf2c12d729e",
+    "passedAt": "2027-01-01T12:06:04.182966Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 30,
+   "taskCoverage": 1,
+   "handedInTurn": 31,
+   "evaluatedInTurn": 31,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 31,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 31,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47a9b2077310f38b7c3eed904a6db1c2fd99fd84f28d39c1551980278882c516",
+    "rubricRevision": "sha256:ff0758301567b4368060f57c946f2c2215e08db9f4a07e89bae514ef4de03892",
+    "fingerprint": "sha256:5b9b3d480880c78cac2a9804a4e6a66cac9b671817b5ab12de201cf2c12d729e",
+    "passedAt": "2027-01-01T12:06:04.182966Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+   "toTitle": "Krisenpolitik im historischen Vergleich beurteilen",
+   "to": {
+    "block": "economic-stimulus-programmes-in-retrospect",
+    "unitId": "1f328ec8-970e-53f4-9e50-22567774a24c"
+   },
+   "turn": 32,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 23,
+   "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:03:29.005Z",
+   "endedAt": "2027-01-01T12:04:02.943Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:04:03.862Z",
+   "endedAt": "2027-01-01T12:06:27.890Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b1379112-8d5f-5ccd2-ee49-df646cc1745d": "Sozialstaatsmodelle vergleichen",
+  "a27b6a4d-b779-531d-ab4b-03ac24b20195": "Wie viel Sicherheit bleibt nach dem Verlust der Arbeit?",
+  "686c7843-01eb-5706-b09f-634edcf83db3": "Krisenpolitik im historischen Vergleich beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6023,
+  "learnerUsd": 0.1148,
+  "totalUsd": 0.7171
+ },
+ "startedAt": "2027-01-01T12:03:29.005Z",
+ "finishedAt": "2027-01-01T12:06:27.890Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sozialstaatsmodelle vergleichen\n\nHier beginnt eine neue Einheit. Sozialversicherung und Solidarprinzip hast du schon nachgewiesen. Jetzt geht es darum, **wer im Ernstfall wofür aufkommt** und warum Länder das verschieden regeln.\n\n**Der Einstiegsfall (erfunden)**\n\nNach einem Sturz braucht Ruth jeden Morgen Hilfe beim Waschen und Anziehen. Ihre Rente reicht für den Alltag, einen Pflegedienst kann sie davon aber kaum bezahlen. Muss ihr Sohn seine Arbeitszeit verkürzen?\n\nStell dir denselben Fall in drei Ländern vor:\n- **Land 1:** Aus Steuern wird eine einfache Pflege bezahlt, aber nur, wenn Einkommen und Ersparnisse unter bestimmten Grenzen liegen.\n- **Land 2:** Beschäftigte und Arbeitgeber zahlen Beiträge in Berufskassen. Wer versichert war, erhält einen Teil der Pflege, je nach Beruf unterschiedlich viel.\n- **Land 3:** Aus Steuern wird ein öffentlicher Pflegedienst bezahlt. Alle Einwohner mit festgestelltem Pflegebedarf erhalten die nötige Hilfe.\n\n**Deine erste Einschätzung:** Welchem Sozialstaatsmodell (liberal, konservativ, sozialdemokratisch) entspricht jedes Land am ehesten, und woran machst du das fest? Wie gewichtet jedes Eigenverantwortung und Solidarität?\n\nEin paar Sätze genügen. Wenn du die drei Modelle lieber erst erklärt haben möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "686c7843-01eb-5706-b09f-634edcf83db3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sozialstaatsmodelle vergleichen\n\nNach einem Sturz braucht Ruth jeden Morgen Hilfe beim Waschen und Anziehen. Ihre Rente reicht für den Alltag, aber kaum für einen Pflegedienst. **Muss ihr Sohn seine Arbeitszeit verkürzen, um ihr zu helfen?**\n\nDas hängt davon ab, wie der Sozialstaat gebaut ist. Um Modelle zu vergleichen, helfen drei Fragen:\n\n- **Finanzierung:** Wer zahlt, zum Beispiel alle über Steuern oder Versicherte über Beiträge?\n- **Zugang:** Wer hat Anspruch, und unter welcher Bedingung?\n- **Leistung:** Was bekommt Ruth, und was muss sie selbst tragen?\n\n**Deine erste Idee:** Wie würdest du die Pflege für Ruth regeln? Beantworte dazu kurz die drei Fragen und sag, was deine Regel für ihren Sohn bedeutet. Es muss noch nicht mit Fachbegriffen sein.\n\nWenn du lieber zuerst eine Erklärung der drei Modelle (liberal, konservativ, sozialdemokratisch) möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "686c7843-01eb-5706-b09f-634edcf83db3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Pflege über eine Pflichtversicherung mit Beiträgen finanzieren, Anspruch hätte jeder, bei dem ein Gutachten Pflegebedarf feststellt, und Ruth bekäme so viel bezahlt, dass ein Pflegedienst das morgendliche Waschen und Anziehen übernimmt, Extras zahlt sie selbst. Ihr Sohn müsste dann nicht kürzertreten, dürfte es aber freiwillig, auch wenn ich vermute, dass das für die Beitragszahler teuer wird.",
+   "coach": [
+    "Deine Regel hat eine klare Logik, und dein Kostenbedenken ist ein ernsthafter Einwand. Sie mischt Merkmale verschiedener Modelle:\n\n- **Pflichtversicherung mit Beiträgen** ist typisch für das konservative Modell.\n- **Hilfe nach festgestelltem Bedarf, unabhängig von Beruf und Lohn,** erinnert an das sozialdemokratische Modell. Dort wird sie aber aus Steuern bezahlt und steht allen Einwohnern zu. Bei „jeder“ musst du also klären, ob auch Menschen gemeint sind, die nie eingezahlt haben.\n- **Extras selbst zahlen** ist ein Stück Eigenverantwortung.\n\nZum Vergleich die drei Idealtypen. Reale Länder entsprechen keinem davon ganz.\n\n| Modell | Finanzierung | Zugang | Leistung |\n|---|---|---|---|\n| liberal | Steuern, daneben private Vorsorge | Prüfung der Bedürftigkeit | knappe Grundhilfe |\n| konservativ | Beiträge | frühere Versicherung | richtet sich oft nach Beruf oder Lohn |\n| sozialdemokratisch | Steuern | alle Einwohner mit Bedarf | gut ausgebaut, für alle nach gleichen Regeln |\n\n**Jetzt du, an einem neuen Risiko: Arbeitslosigkeit.** Die Länder sind erfunden.\n\n- **Tavia:** Beschäftigte und Arbeitgeber zahlen Beiträge. Wer mindestens 12 Monate eingezahlt hat, bekommt 60 % seines früheren Lohns.\n- **Merland:** Aus Steuern werden 500 Euro im Monat gezahlt, aber nur, wenn die Ersparnisse unter 3 000 Euro liegen. Einen Bewerbungskurs bekommen alle Arbeitslosen kostenlos.\n- **Solvik:** Aus Steuern bekommen alle arbeitslosen Einwohner, die Arbeit suchen, 1 400 Euro im Monat, auch ohne frühere Beschäftigung.\n\n1. Welchem Modell entspricht jedes Land am ehesten? Begründe mit Finanzierung, Zugang und Leistung.\n2. Wie gewichtet jedes Land Eigenverantwortung und Solidarität? Begründe das an denselben Merkmalen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, ist die Aufgabe mit Tavia, Merland und Solvik der nächste Schritt. Falls die Lernsitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sozialstaatsmodelle vergleichen\n\nAm Ende kannst du begründen, welchem Modell ein Land am ehesten entspricht, und beurteilen, wie die Modelle Eigenverantwortung und Solidarität gewichten.\n\n**Der Fall:** Nach einem Sturz braucht Ruth jeden Morgen Hilfe beim Waschen und Anziehen. Ihre Rente reicht für den Alltag, aber kaum für einen Pflegedienst. Muss ihr Sohn seine Arbeitszeit verkürzen, um ihr zu helfen?\n\nDas hängt davon ab, in welchem Land sie lebt. Für den Vergleich helfen drei Fragen:\n\n1. **Finanzierung:** Wer zahlt ein?\n2. **Zugang:** Wer hat Anspruch?\n3. **Leistung:** Was bekommt die Person?\n\n**Deine erste Idee:** Stell dir vor, du richtest die Pflegeabsicherung für Ruths Land ein. Würdest du nur Bedürftigen helfen, nur Versicherten nach ihren Beiträgen oder allen mit Pflegebedarf? Was spricht dafür, und wer müsste dann bezahlen?\n\nVermutungen reichen völlig. Wenn dir die drei Modelle (liberal, konservativ, sozialdemokratisch) noch neu sind, sag einfach „erklär mal“, dann gehen wir sie an Ruths Fall durch. Hast du an diesem Lernziel schon gearbeitet, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "686c7843-01eb-5706-b09f-634edcf83db3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde allen mit Pflegebedarf helfen, weil Ruth dann nicht davon abhängt, wie viel sie früher verdient hat oder ob ihr Sohn Zeit hat. Bezahlen müssten das vermutlich alle über Steuern, was aber teuer wäre. Erklär mal die drei Modelle an Ruths Fall.",
+   "coach": [
+    "Deine Idee entspricht im Kern dem **sozialdemokratischen Modell**. Du hast auch den Haken genannt: Ein Dienst für alle kostet viel, und das tragen die Steuerzahlenden.\n\nDie drei Modelle gehen auf Gøsta Esping-Andersen zurück. Es sind **Idealtypen**: Sie bündeln typische Merkmale, und „ideal“ heißt nicht „am besten“. Ruth und ihr Pflegebedarf sind in allen drei Ländern gleich.\n\n| | Liberal | Konservativ | Sozialdemokratisch |\n|---|---|---|---|\n| **Finanzierung** | Steuern | Beiträge von Beschäftigten und Arbeitgebern | Steuern |\n| **Zugang** | nur bei nachgewiesener Bedürftigkeit | wer versichert war | alle Einwohner mit Pflegebedarf |\n| **Leistung** | einfache Grundversorgung | Teil der Pflege, je nach Kasse verschieden hoch | die nötige Hilfe |\n| **Für Ruth** | Sie liegt über der Grenze und zahlt selbst. | Ihre Kasse zahlt einen Teil, den Rest sie oder die Familie. | Sie bekommt den Pflegedienst, ihr Sohn arbeitet weiter wie bisher. |\n\n**Eigenverantwortung** heißt, selbst vorzusorgen oder Kosten zu tragen. **Solidarität** heißt, Risiken gemeinsam zu tragen. Alle drei Modelle enthalten beides, nur unterschiedlich gewichtet. Wirkliche Länder mischen die Merkmale außerdem.\n\n**Jetzt du, mit einem neuen Risiko: Arbeitslosigkeit** (erfundene Länder)\n\n- **Arland:** Aus Steuern wird ein knapper Betrag gezahlt. Ihn bekommt nur, wer kaum Einkommen und Erspartes hat. Viele versichern sich zusätzlich privat.\n- **Belmar:** Beschäftigte und Arbeitgeber zahlen in eine Kasse ein. Wer mindestens 12 Monate eingezahlt hat, bekommt 60 % seines früheren Lohns.\n- **Corvia:** Aus Steuern erhalten alle Arbeitsuchenden einen Betrag, von dem man gut leben kann, dazu kostenlose Weiterbildung. Wer noch mehr will, kann sich privat zusatzversichern.\n\nTarek verliert seine Stelle. Er hat vorher 8 Monate gearbeitet und Beiträge gezahlt, wo es welche gibt. Er hat einige Ersparnisse, die über Arlands Grenze liegen.\n\n1. Welchem Modell entspricht jedes Land am ehesten? Begründe mit Finanzierung, Zugang und Leistung.\n2. Was bekommt Tarek jeweils, und was sagt das darüber, wie das Land Eigenverantwortung und Solidarität gewichtet?\n\nStichpunkte reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung**\n- **Arland: liberal.** Finanzierung aus Steuern, Zugang nur bei Bedürftigkeit (wenig Einkommen und Erspartes), Leistung knapp. Die private Zusatzversicherung passt auch dazu.\n- **Belmar: konservativ.** Beiträge von Beschäftigten und Arbeitgebern, Zugang nur mit mindestens 12 Monaten Einzahlung, Leistung 60 % vom früheren Lohn, also am Status orientiert.\n- **Corvia: sozialdemokratisch.** Aus Steuern, für alle Arbeitsuchenden, gutes Niveau plus Weiterbildung. Dass man sich zusätzlich privat versichern kann, ändert daran wenig, weil die Grundleistung schon zum guten Leben reicht.\n\n**2. Tarek**\n- **Arland:** Er bekommt nichts, weil seine Ersparnisse über der Grenze liegen. Er muss erst selbst davon leben. Eigenverantwortung wiegt viel, Solidarität greift nur im Notfall.\n- **Belmar:** Aus der Kasse bekommt er nichts, weil 8 Monate weniger als 12 sind, obwohl er eingezahlt hat. Solidarität gibt es nur innerhalb der Versicherten, die die Bedingung erfüllen, und der Anspruch muss durch eigene Beiträge erworben werden. Ob es daneben noch eine Grundsicherung gibt, steht nicht im Fall.\n- **Corvia:** Er bekommt den Betrag und die Weiterbildung, egal wie lange er gearbeitet hat und was er gespart hat. Solidarität wiegt am meisten. Eigenverantwortung bleibt eher bei der Jobsuche und der freiwilligen Zusatzversicherung, und bezahlen müssen es die Steuerzahlenden.",
+   "coach": [
+    "**Sehr gut, das Lernziel „Sozialstaatsmodelle vergleichen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Zuordnung:** Alle drei Länder stimmen, jeweils mit Finanzierung, Zugang und Leistung begründet. Du hast auch richtig erkannt, dass eine freiwillige Zusatzversicherung Corvia nicht gleich zu einem liberalen Land macht.\n- **Tarek:** Du zeigst genau, woran der Unterschied hängt: an Ersparnissen, Beitragsmonaten oder allein an der Arbeitssuche. Stark ist auch, dass du bei Belmar keine Grundsicherung dazuerfunden oder ausgeschlossen hast.\n- **Zum Schärfen:** Belmar gewichtet Solidarität nicht einfach „schwach“. Wer die Bedingung erfüllt, ist gemeinsam abgesichert. Dass sich die Zahlung nach dem früheren Lohn richtet, erhält aber Unterschiede aus dem Berufsleben.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Wie viel Sicherheit bleibt nach dem Verlust der Arbeit?“** vor, die diese Einheit abschließt. Du bearbeitest sie allein und gibst einmal ab, Hilfen gibt es erst nach der Bewertung.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a27b6a4d-b779-531d-ab4b-03ac24b20195"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Sicherheit bleibt nach dem Verlust der Arbeit?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite die Teile A bis D allein und gib sie **einmal vollständig** ab. Rückmeldung bekommst du erst nach der Abgabe.\n\n---\n\n**Material zur Arbeitslosigkeit in drei Modellländern**\n\nSina verliert ihre Stelle. Ihr früherer Monatslohn betrug \\(2\\,400\\) Euro. In Waldland hat sie \\(18\\) Monate Beiträge gezahlt. Sie hat \\(3\\,600\\) Euro Ersparnisse und keine private Versicherung gegen Arbeitslosigkeit. Sie wohnt jeweils im betreffenden Land und erfüllt alle weiteren Voraussetzungen. Alle Zahlen zu den Modellländern sind Modelldaten.\n\n| Land | Finanzierung | Leistungen im ersten Monat und Zugang |\n|---|---|---|\n| Küstenland | Steuern | Wer höchstens \\(2\\,700\\) Euro Ersparnisse hat, erhält \\(950\\) Euro. Für weiteren Schutz gibt es private Versicherungen. |\n| Waldland | Beiträge von Beschäftigten und Arbeitgebern in Berufskassen | Nach mindestens \\(14\\) Beitragsmonaten zahlt Sinas Berufskasse \\(65\\,\\%\\) des früheren Monatslohns. Andere Berufskassen zahlen teilweise andere Sätze. |\n| Seenland | Steuern | Alle arbeitslosen Einwohner erhalten \\(1\\,350\\) Euro und können den öffentlichen Nahverkehr kostenlos nutzen. |\n\n**Zwei Entscheidungen in einem vierten Modellland**\n\nÜber eine Geldleistung sind nur zwei Fälle bekannt. Alle weiteren persönlichen Voraussetzungen sind gleich.\n\n| Person | Beitragsmonate | Ersparnisse | Geldleistung erhalten |\n|---|---|---|---|\n| Jan | \\(21\\) | \\(700\\) Euro | ja |\n| Daria | \\(7\\) | \\(4\\,900\\) Euro | nein |\n\n**Die Absicherung im Modellland Flussland**\n\nFlussland übernimmt Regeln des deutschen Arbeitslosengelds, vereinfacht nach dem Sozialgesetzbuch III, insbesondere §§ 137, 142 und 149, Stand 29. Dezember 2026. Beschäftigte und Arbeitgeber zahlen grundsätzlich je die Hälfte der Beiträge. Wer arbeitslos und bei der Agentur für Arbeit arbeitslos gemeldet ist, braucht im Regelfall mindestens \\(12\\) Versicherungsmonate in den letzten \\(30\\) Monaten. Die Versicherung zahlt zum normalen Satz \\(60\\,\\%\\) des Leistungsentgelts. Das ist der frühere Lohn nach einheitlich berechneten Abzügen.\n\nAlle Personen in der Tabelle sind arbeitslos und arbeitslos gemeldet. Für sie gelten die Regeln ohne Ausnahmen oder erhöhten Satz. Flusslands eigene Grundhilfe erhält, wer kein Arbeitslosengeld bekommt und höchstens \\(600\\) Euro Ersparnisse hat. Sie beträgt \\(900\\) Euro im Monat und wird aus Steuern bezahlt. Weitere Hilfen gibt es im Modell nicht.\n\nX und Y sind zwei mögliche Entwicklungen im ersten Monat nach Betriebsschließungen. Versicherungsmonate, Leistungsentgelt und Ersparnisse gelten je Person.\n\n| Gruppe | Versicherungsmonate in den letzten \\(30\\) Monaten | Leistungsentgelt | Ersparnisse | Personen bei X | Personen bei Y |\n|---|---|---|---|---|---|\n| I | \\(18\\) | \\(2\\,500\\) Euro | \\(100\\) Euro | \\(30\\) | \\(10\\) |\n| II | \\(12\\) | \\(1\\,500\\) Euro | \\(100\\) Euro | \\(10\\) | \\(10\\) |\n| III | \\(8\\) | \\(1\\,500\\) Euro | \\(100\\) Euro | \\(10\\) | \\(30\\) |\n| IV | \\(8\\) | \\(1\\,500\\) Euro | \\(650\\) Euro | \\(10\\) | \\(10\\) |\n\n**Zwei Stimmen im Ausschuss für Soziales**\n\nEine Handwerksmeisterin sagt: „In unseren Betrieben zahlen beide Seiten in eine gemeinsame Kasse. Wer die Mindestzeit erreicht, bekommt bei höherem Leistungsentgelt mehr ausgezahlt. Die Grundhilfe greift erst, wenn die Versicherung nichts zahlt. Deshalb folgt unsere Absicherung bei Arbeitslosigkeit durchweg dem konservativen Modell.“\n\nDer Leiter einer Beratungsstelle sagt: „Zu uns kommen vor allem Menschen aus den Gruppen III und IV. Sie haben gleich viele Versicherungsmonate und dasselbe Leistungsentgelt. Ein kleiner Betrag über der Spargrenze kann sie die ganze Hilfe kosten. Dann kommt es darauf an, was sie selbst zurückgelegt haben. Das liberale Modell beschreibt unseren Sozialstaat bei Arbeitslosigkeit am besten.“\n\n**Der Reformauftrag**\n\nFür eine zusätzliche Geldleistung im ersten Monat stehen bei X und bei Y jeweils höchstens \\(24\\,000\\) Euro bereit. Die bisherigen Zahlungen bleiben unverändert. Flussland legt die Regel fest, bevor die Zahl der Betroffenen feststeht. Dieselbe Regel gilt für beide Entwicklungen. Sie darf alle Tabellenangaben nutzen. Zur Finanzierung stehen Steuern, zusätzliche Versicherungsbeiträge oder beides zur Wahl.\n\n---\n\n**A.** Ordne Küstenland, Waldland und Seenland für den Bereich Arbeitslosigkeit jeweils dem passendsten Sozialstaatsmodell zu. Begründe mit Finanzierung, Zugang und Leistung. Prüfe die Aussage „Wo Sina am meisten Geld bekommt, reicht die Solidarität am weitesten.“ Vergleiche dazu Sinas Schutz mit dem anderer Arbeitsloser und erkläre, was jeweils selbst aufzufangen ist. Berechne den Unterschied zwischen den beiden höchsten Geldleistungen für Sina.\n\n**B.** Nimm an, dass im vierten Land entweder allein eine Mindestzeit oder allein eine Höchstgrenze für Ersparnisse über die Geldleistung entscheidet. Welche Mindestzeiten in ganzen Beitragsmonaten erklären beide Entscheidungen über Jan und Daria? Welche Höchstgrenzen in ganzen Euro erklären sie? Begründe beide vollständigen Bereiche. Entwirf einen einzigen weiteren Fall, der die Regeln bei allen zulässigen Grenzwerten unterscheidet. Gib beide Entscheidungen an und begründe, warum sie bei allen zulässigen Grenzwerten verschieden ausfallen. Formuliere eine offene Frage zur Finanzierung.\n\n**C.** Erkläre für jede Stimme, welcher Befund ihre Deutung stützt und welche unausgesprochene Annahme den Befund mit dem Schluss verbindet. Prüfe an Finanzierung, Zugang und Leistung für die Gruppen der Tabelle, wie weit jede Deutung trägt und welchen Unterschied zwischen Eigenverantwortung und Solidarität sie verdeckt. Gib die bisherige monatliche Geldleistung je Person in allen vier Gruppen an.\n\n**D.** Entwirf eine Zusatzleistung für Flussland. Lege Finanzierung, Zugang und Höhe so fest, dass die Zahlung je Person bestimmbar ist. Wähle und begründe deinen Maßstab. Begründe mit mindestens drei Angaben, die in verschiedene Richtungen weisen, wer gemeinsame Hilfe erhält und welche Lasten die Betroffenen selbst tragen. Berechne die Kosten für X und Y, prüfe die Budgetgrenze und erkläre, wie sich der Wechsel von X zu Y auf die Wirkung deiner Regel auswirkt. Beantworte den stärksten Einwand und nenne eine konkrete Änderung der Verhältnisse, bei der du deine Regel überarbeiten würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "686c7843-01eb-5706-b09f-634edcf83db3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n| Land | Modell | Finanzierung | Zugang | Leistung |\n|---|---|---|---|---|\n| Küstenland | liberal | Steuern | nur bis 2 700 € Ersparnisse | knapp (950 €), Rest privat |\n| Waldland | konservativ | Beiträge in Berufskassen | mindestens 14 Beitragsmonate | 65 % vom früheren Lohn, je nach Kasse verschieden |\n| Seenland | sozialdemokratisch | Steuern | alle arbeitslosen Einwohner | 1 350 € und freier Nahverkehr |\n\n**Sina:**\n- Küstenland: 0 €, weil 3 600 € über der Grenze von 2 700 € liegen.\n- Waldland: 0,65 · 2 400 € = 1 560 €.\n- Seenland: 1 350 €.\n- Unterschied der beiden höchsten Beträge: 1 560 € − 1 350 € = **210 €**.\n\n**Zur Aussage:** Sie stimmt nicht. Sina bekommt in Waldland am meisten, aber wer weniger als 14 Monate eingezahlt hat, bekommt aus der Kasse nichts, und andere Kassen zahlen teils andere Sätze. Die Solidarität gilt also für die Versicherten, die die Bedingung erfüllen. In Seenland bekommen alle Arbeitslosen Hilfe, deshalb reicht sie dort am weitesten.\n\n**Selbst aufzufangen:** In Küstenland muss Sina alles aus Ersparnissen tragen, ärmere Arbeitslose nur das, was über 950 € hinausgeht. In Waldland trägt sie 840 € Lohnlücke, jemand mit zu wenigen Monaten den ganzen Ausfall. In Seenland trägt sie 1 050 € Lohnlücke.\n\n**Teil B**\n\n**Mindestzeit** (Leistung, wenn Monate ≥ Grenze): Jan bekommt Geld, also Grenze ≤ 21. Daria bekommt keins, also Grenze > 7. Möglich sind **8 bis 21 Monate**.\n\n**Spargrenze** (Leistung, wenn Ersparnisse ≤ Grenze): Jan bekommt Geld, also Grenze ≥ 700 €. Daria bekommt keins, also Grenze < 4 900 €. Möglich sind **700 bis 4 899 €**.\n\n**Neuer Fall:** Eine Person mit 24 Beitragsmonaten und 6 000 € Ersparnissen.\n- Mindestzeit-Regel: ja, denn 24 liegt über jeder möglichen Grenze (höchstens 21).\n- Spargrenzen-Regel: nein, denn 6 000 € liegen über jeder möglichen Grenze (höchstens 4 899 €).\n\n**Offene Frage:** Wird die Geldleistung aus Steuern oder aus Beiträgen bezahlt, und wer zahlt diese?\n\n**Teil C**\n\n**Bisherige Zahlungen je Person:**\n- I: 0,6 · 2 500 = **1 500 €** (Versicherung)\n- II: 0,6 · 1 500 = **900 €** (Versicherung, 12 Monate reichen)\n- III: **900 €** Grundhilfe (nur 8 Monate, 100 € liegen unter 600 €)\n- IV: **0 €** (nur 8 Monate, 650 € liegen über 600 €)\n\n**Handwerksmeisterin**\n- Stützender Befund: Beide Seiten zahlen Beiträge, es gibt eine Mindestzeit, und die Leistung steigt mit dem Entgelt (I: 1 500 €, II: 900 €).\n- Unausgesprochene Annahme: Die Versicherung ist das ganze System, und die Grundhilfe ändert als bloßer Nachrang nichts am Modell.\n- Reichweite: Für I und II trägt die Deutung. Bei III ist die Hilfe aber steuerfinanziert und bedürftigkeitsgeprüft, also liberal, und IV bekommt nichts. „Durchweg“ geht deshalb zu weit.\n- Verdeckt: II und III bekommen beide 900 €. II hat den Anspruch durch Beiträge erworben und darf Erspartes behalten. III bekommt das Geld nur, weil fast nichts gespart ist.\n\n**Leiter der Beratungsstelle**\n- Stützender Befund: III und IV haben gleiche Monate und gleiches Entgelt, aber 900 € gegen 0 €. Hier entscheiden allein die Ersparnisse.\n- Unausgesprochene Annahme: Die Menschen in seiner Beratung stehen für alle Arbeitslosen.\n- Reichweite: Für III und IV trägt die Deutung. I und II werden aber aus Beiträgen und ohne Vermögensprüfung bezahlt. Bei X sind das 40 von 60 Personen, bei Y nur 20 von 60.\n- Verdeckt: Er übersieht die Solidarität unter den Versicherten. Außerdem trifft die Eigenverantwortung bei IV gerade die, die etwas zurückgelegt haben: 50 € über der Grenze kosten 900 €.\n\n**Teil D**\n\n**Regel** (aus Steuern, monatlich, im ersten Monat):\n1. Wer arbeitslos gemeldet ist, kein Arbeitslosengeld bekommt und mehr als 600, aber weniger als 1 500 € Ersparnisse hat, erhält **900 € − (Ersparnisse − 600 €)**.\n2. Wer Arbeitslosengeld unter 1 000 € bekommt, erhält **100 € Zuschlag**.\n\n**Maßstab:** Zuerst Bedarf (kein harter Absturz an der Spargrenze), danach Anerkennung der Beiträge.\n\n**Drei Angaben in verschiedene Richtungen:**\n- **Ersparnisse:** IV hat mehr als III und trägt deshalb weiter einen Teil selbst. Ab 1 500 € gibt es nichts.\n- **Versicherungsmonate:** II hat die Mindestzeit erfüllt und soll etwas mehr haben als jemand mit Grundhilfe (1 000 € statt 900 €).\n- **Leistungsentgelt bzw. Höhe der Leistung:** I bekommt mit 1 500 € schon deutlich mehr und erhält keinen Zuschlag.\n\nIII bekommt nichts zusätzlich, weil die Grundhilfe schon gezahlt wird.\n\n**Kosten:**\n\n| | X | Y |\n|---|---|---|\n| IV: 10 · 850 € | 8 500 € | 8 500 € |\n| II: 10 · 100 € | 1 000 € | 1 000 € |\n| **Summe** | **9 500 €** | **9 500 €** |\n\nBeide Werte liegen unter 24 000 €, es bleiben je 14 500 €. Ich schöpfe das Budget bewusst nicht aus, weil die Zahl der Betroffenen vorher unbekannt ist. Bei 10 Personen in II reicht es bis 27 Personen in IV: 27 · 850 + 1 000 = 23 950 €.\n\n**Wechsel von X zu Y:** Die Zusatzkosten bleiben gleich, weil II und IV gleich groß sind. Es verschiebt sich aber von I (30 → 10) zu III (10 → 30). Die Regel erreicht in beiden Fällen 20 von 60 Personen und hilft den zusätzlichen Personen in III nicht. Die bisherigen Zahlungen ändern sich so:\n- X: 45 000 + 9 000 + 9 000 = 63 000 €\n- Y: 15 000 + 9 000 + 27 000 = 51 000 €\n\nDabei steigt die steuerbezahlte Grundhilfe von 9 000 auf 27 000 €.\n\n**Stärkster Einwand:** „IV hat mehr Erspartes als III und bekommt trotzdem neues Geld, III dagegen nichts.“ Antwort: III bekommt schon 900 €, IV mit 850 € weniger. Die Regel mildert nur den Sprung an der Grenze. Ein Nachteil bleibt: Zwischen 600 und 1 500 € kommt man mit Erspartem und Hilfe immer auf 1 500 €, zusätzliches Sparen bringt in diesem Bereich also nichts.\n\n**Wann ich die Regel ändern würde:** Wenn nach Betriebsschließungen mehr als 27 Personen in IV wären (bei 10 in II), würde das Budget nicht reichen. Dann würde ich zuerst den Zuschlag streichen und den Höchstbetrag für IV senken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (bestanden ab 10). Die Aufgabe ist nach meiner Bewertung damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Alle drei Zuordnungen mit Finanzierung, Zugang und Leistung. Du trennst die Höhe von Sinas Zahlung sauber davon, wie viele Menschen geschützt sind. Die 210 € stimmen. |\n| **B** | 3/3 | Beide Bereiche vollständig (8 bis 21 Monate, 700 bis 4 899 €). Dein Testfall trennt die Regeln bei jedem zulässigen Grenzwert, und die Finanzierungsfrage passt. |\n| **C** | 3/3 | Für beide Stimmen Befund, Annahme und Grenze der Deutung. Der Vergleich von II und III (gleiche 900 €, anderer Grund) trifft den Kern. Alle vier Beträge stimmen. |\n| **D** | 3/3 | Eindeutige Regel, Kosten für X und Y im Budget (je 9 500 €), Abwägung, Einwand und ein konkreter Anlass zur Änderung. Du benennst auch selbst, wo Sparen sich nicht mehr lohnt. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie ergänzt, dass man für einen reinen Vergleich von Sinas Hilfe auch wissen müsste, was ihr der freie Nahverkehr in Seenland erspart. Die 210 € vergleichen nur das Geld.\n- **D:** Ein Entwurf dort stockt alle auf mindestens 1 200 € auf. Das kostet 18 000 € bei X und 24 000 € bei Y. Ein anderer zahlt aus Beiträgen 20 % des Leistungsentgelts als Zuschlag.\n- **Dein Weg** ist gezielter und billiger und mildert den harten Sprung an der Spargrenze. Dafür bekommt III nichts zusätzlich, und mehr Betroffene in III (Entwicklung Y) ändern an deiner Zusatzleistung nichts. Beides hast du offen benannt.\n\nAls Nächstes steht **„Krisenpolitik im historischen Vergleich beurteilen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+      "expectedStateVersion": 30,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "686c7843-01eb-5706-b09f-634edcf83db3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.4,
+    "learner": 36.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Krisenpolitik im historischen Vergleich beurteilen\n\nAm Ende kannst du zwei Krisen vergleichen und beurteilen, was Daten über die Wirkung staatlicher Maßnahmen wirklich belegen.\n\n**Die Ausgangsfrage:** 2009 sank in Deutschland die Einkommensteuer, und der Staat förderte Investitionen in Schulen. Trotzdem lag die reale Wirtschaftsleistung \\(5{,}7\\,\\%\\) unter der von 2008.\n\n**Deine erste Idee:** Waren die Maßnahmen also wirkungslos? Und was müsstest du wissen, um das entscheiden zu können?\n\nEine Vermutung reicht. Wenn du lieber erst den Vergleich zwischen Weltwirtschaftskrise und Finanzkrise erklärt haben möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.9
+   }
+  }
+ ]
+}

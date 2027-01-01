@@ -1,0 +1,997 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "65d8b124-1041-52bd-904e-d6e7de8ae50b",
+ "label": "neighbours-across-a-border",
+ "title": "Nachbarn über die Grenze",
+ "taskId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+ "contentSha256": "sha256:2919205f522d02321981c043f50f75172caa327d5ded7cff4c6417ebe51545da",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 73
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+     "completed": true,
+     "turn": 76,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+     "completed": true,
+     "turn": 81,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 78,
+   "conversation": 15,
+   "stoppedAtGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 79,
+   "newLearningSession": true,
+   "resumedAtGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f15b3cf4c6c110f86ad15e7db0479bf92b4d316e81c0ea2f400711065791a2a6",
+    "rubricRevision": "sha256:33fd16330af5380989a92fa8349649a5dda1802a6b805c0a861b94be7d1c0595",
+    "fingerprint": "sha256:e63c4df602df24fe92390536a62fd112bab1a9d9c8da65c91d5dfff71422b82c",
+    "passedAt": "2027-01-01T12:35:33.623734Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 82,
+   "taskCoverage": 1,
+   "handedInTurn": 83,
+   "evaluatedInTurn": 83,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 83,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 83,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f15b3cf4c6c110f86ad15e7db0479bf92b4d316e81c0ea2f400711065791a2a6",
+    "rubricRevision": "sha256:33fd16330af5380989a92fa8349649a5dda1802a6b805c0a861b94be7d1c0595",
+    "fingerprint": "sha256:e63c4df602df24fe92390536a62fd112bab1a9d9c8da65c91d5dfff71422b82c",
+    "passedAt": "2027-01-01T12:35:33.623734Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+   "toTitle": "Vorstellungen von Heimat vergleichen",
+   "to": {
+    "block": "what-home-means",
+    "unitId": "caa2d1fe-4f3f-5bf4-837b-b9c6cff95fa8"
+   },
+   "turn": 84,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 73,
+   "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 77,
+   "goalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:32:33.844Z",
+   "endedAt": "2027-01-01T12:33:32.267Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:33:33.137Z",
+   "endedAt": "2027-01-01T12:35:54.788Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cd6b26ff-20f2-52fe-98b8-b76743e232e8": "Zusammenarbeit über Grenzen hinweg untersuchen",
+  "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40": "Einen Konflikt über Grenzen hinweg beurteilen",
+  "ae787cc8-4a44-59d2-9977-ac16d7a0685a": "Ein Schwimmbad und ein Flugplatz am Grenzfluss",
+  "0ad1f657-1b64-5159-b374-0210defc9cf3": "Vorstellungen von Heimat vergleichen",
+  "43134ce5-75ec-5853-9ebb-a7b2a043838c": "Den Wandel einer Region untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.8229,
+  "learnerUsd": 0.1429,
+  "totalUsd": 0.9658
+ },
+ "startedAt": "2027-01-01T12:32:33.844Z",
+ "finishedAt": "2027-01-01T12:35:54.788Z",
+ "transcript": [
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zusammenarbeit über Grenzen hinweg untersuchen**\n\nBei **grenzüberschreitender Zusammenarbeit** stimmen Beteiligte aus verschiedenen Staaten ihre Entscheidungen ab und tragen gemeinsam zu einem Vorhaben bei. Drei Fragen helfen beim Untersuchen:\n\n1. **Wer** arbeitet zusammen, und was würde ohne den jeweiligen Beitrag fehlen?\n2. **Welchen Nutzen** hat das, verglichen mit der Lage ohne das Vorhaben?\n3. **Was steht noch im Weg?** Nicht alles können die Beteiligten selbst entscheiden.\n\nProbier es direkt an einem Fall aus.\n\n### Ein Fahrrad für den Weg zum Bahnhof\n\nIn zwei erfundenen Nachbarländern wollen Betriebe gemeinsam ein Fahrrad entwickeln, das sich klein zusammenklappen lässt. Viele Menschen fahren mit dem Rad zum Bahnhof und nehmen es im Zug über die Grenze mit.\n\n- Ein Betrieb in **Lindauertal** kann besonders leichte Rahmen bauen. Ihm fehlt eine Verbindung, mit der sich der Rahmen sicher zusammenklappen lässt.\n- Ein Betrieb in **Steinbachhöhe** hat eine solche Verbindung entwickelt. Seine eigenen Rahmen sind so schwer, dass viele Fahrgäste das Rad kaum die Treppe zum Bahnsteig hinauftragen können.\n- Beide Betriebe bauen gemeinsam ein leichtes Klapprad. Es besteht den vorgeschriebenen Sicherheitstest im Land von Lindauertal.\n- Im Land von Steinbachhöhe darf ein neues Rad erst verkauft werden, wenn eine dort anerkannte Prüfstelle seine Sicherheit bestätigt hat. Die bisherige Prüfstelle ist dort nicht anerkannt. Die erforderliche Bestätigung kann frühestens im Herbst ausgestellt werden.\n\n**a)** Erkläre für jeden Betrieb, welchen Beitrag der andere leistet und welchen Vorteil das bringt.\n\n**b)** Beschreibe einen Nutzen für Fahrgäste. Unterscheide dabei eine Eigenschaft des fertigen Rads von einer Vermutung darüber, wie sich Fahrgäste künftig verhalten.\n\n**c)** Die Verkaufsleiterin sagt: „Wir haben doch bewiesen, dass das Rad sicher ist. Im Sommer können wir es in beiden Ländern verkaufen.“ Prüfe ihren Schluss. Erkläre auch, was aus dem fehlenden Nachweis im zweiten Land über die Sicherheit des Rads folgt.\n\n**d)** Im Herbst darf der Verkauf in beiden Ländern beginnen. An den Regeln und am Rad hat sich nichts geändert. Erschließe, was inzwischen geschehen sein muss.\n\nWenn du vorher lieber ein erklärtes Beispiel möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0ad1f657-1b64-5159-b374-0210defc9cf3"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenarbeit über Grenzen hinweg untersuchen\n\nEs geht darum, **wer** über eine Staatsgrenze hinweg zusammenarbeitet, **was** das bringt und **welche Hindernisse** bleiben.\n\n**Ein Beispiel:** Mira wohnt in Talheim und macht ihre Ausbildung in einer Werkstatt in Höhenfeld. Die beiden Orte liegen in zwei verschiedenen (erfundenen) Ländern. Der Bus aus Talheim fährt nur bis zur Grenze. Wenn Mira dort aussteigt, ist der Anschlussbus nach Höhenfeld gerade weg, und sie wartet fast eine Stunde.\n\n**Was meinst du: Warum fährt nicht einfach ein Bus durch?** Wer müsste dafür mitmachen, und woran könnte es scheitern?\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du dabei schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0ad1f657-1b64-5159-b374-0210defc9cf3"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dafür müssten die Verkehrsbetriebe und die Gemeinden oder Behörden auf beiden Seiten der Grenze mitmachen. Scheitern könnte es daran, wer die Fahrt bezahlt, und daran, dass in beiden Ländern unterschiedliche Regeln für Genehmigungen, Tarife und Fahrpläne gelten.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du nennst Beteiligte auf beiden Seiten und zwei mögliche Hindernisse, das Geld und die unterschiedlichen Regeln.\n\nIn unserem Beispiel hat jede Seite eine Aufgabe:\n\n- **Die beiden Städte** bestellen und bezahlen bisher nur die Fahrten auf ihrer Seite. Für eine gemeinsame Linie müssten sie vereinbaren, wie sie die Kosten teilen.\n- **Die beiden Busunternehmen** führen die Fahrten aus. Sie könnten sich auf der ganzen Strecke abwechseln und den Fahrplan auf Arbeits- und Unterrichtsbeginn abstimmen.\n- **Die zuständigen Stellen in beiden Ländern** müssen die Fahrten auf ihrem Gebiet jeweils genehmigen. Die Städte können das hier nicht selbst übernehmen.\n\nDas ist **grenzüberschreitende Zusammenarbeit**: Beteiligte aus verschiedenen Staaten stimmen ihre Entscheidungen ab und tragen zu einem gemeinsamen Vorhaben bei.\n\nJetzt bist du mit einem neuen Fall dran, auch mit der Frage nach dem Nutzen.\n\n### Ein Fahrrad für den Weg zum Bahnhof\n\nIn zwei erfundenen Nachbarländern wollen Betriebe gemeinsam ein Fahrrad entwickeln, das sich klein zusammenklappen lässt. Viele Menschen fahren mit dem Rad zum Bahnhof und nehmen es im Zug über die Grenze mit.\n\n- Ein Betrieb in Lindauertal kann besonders leichte Rahmen bauen. Ihm fehlt eine Verbindung, mit der sich der Rahmen sicher zusammenklappen lässt.\n- Ein Betrieb in Steinbachhöhe hat eine solche Verbindung entwickelt. Seine eigenen Rahmen sind so schwer, dass viele Fahrgäste das Rad kaum die Treppe zum Bahnsteig hinauftragen können.\n- Beide Betriebe bauen gemeinsam ein leichtes Klapprad. Es besteht den vorgeschriebenen Sicherheitstest im Land von Lindauertal.\n- Im Land von Steinbachhöhe darf ein neues Rad erst verkauft werden, wenn eine dort anerkannte Prüfstelle seine Sicherheit bestätigt hat. Die bisherige Prüfstelle ist dort nicht anerkannt. Die erforderliche Bestätigung kann frühestens im Herbst ausgestellt werden.\n\n**a)** Erkläre für jeden Betrieb, welchen Beitrag der andere leistet und welchen Vorteil das bringt.\n\n**b)** Beschreibe einen Nutzen für Fahrgäste. Unterscheide dabei eine Eigenschaft des fertigen Rads von einer Vermutung darüber, wie sich Fahrgäste künftig verhalten.\n\n**c)** Die Verkaufsleiterin sagt: „Wir haben doch bewiesen, dass das Rad sicher ist. Im Sommer können wir es in beiden Ländern verkaufen.“ Prüfe ihren Schluss. Erkläre auch, was aus dem fehlenden Nachweis im zweiten Land über die Sicherheit des Rads folgt.\n\n**d)** Im Herbst darf der Verkauf in beiden Ländern beginnen. An den Regeln und am Rad hat sich nichts geändert. Erschließe, was inzwischen geschehen sein muss.\n\nAntworte in eigenen Worten. Stichpunkte reichen, wenn deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Für Lindauertal:** Steinbachhöhe liefert die Klappverbindung. Dadurch kann der Betrieb aus seinem leichten Rahmen ein Rad machen, das sich sicher zusammenklappen lässt.\n- **Für Steinbachhöhe:** Lindauertal liefert den leichten Rahmen. Dadurch wird aus der Verbindung ein Rad, das man auch die Bahnsteigtreppe hochtragen kann, was vermutlich mehr Käufer anspricht.\n\n**b)**\n- **Eigenschaft des Rads:** Es ist leicht und klappbar. Fahrgäste können es also besser die Treppe hochtragen und im Zug mitnehmen.\n- **Vermutung:** Dass deshalb mehr Leute mit Rad und Zug über die Grenze pendeln. Das ist noch nicht belegt und hängt z. B. auch vom Preis und vom Zugangebot ab.\n\n**c)** Der Schluss stimmt nicht. Der bestandene Test gilt für die Zulassung im Land von Lindauertal. Im Land von Steinbachhöhe braucht man zusätzlich die Bestätigung einer dort anerkannten Prüfstelle, und die gibt es frühestens im Herbst. Im Sommer darf dort also nicht verkauft werden.\nDer fehlende Nachweis heißt aber nicht, dass das Rad unsicher ist. Es ist dort nur noch nicht anerkannt geprüft. Der erste Test spricht weiterhin für die Sicherheit, reicht aber rechtlich im zweiten Land nicht.\n\n**d)** Da sich Regeln und Rad nicht geändert haben, muss eine im Land von Steinbachhöhe anerkannte Prüfstelle inzwischen die Sicherheit bestätigt haben. Dass der Herbst gekommen ist, reicht allein nicht, denn „frühestens im Herbst“ ist keine Garantie. Die bisherige Prüfstelle kann es nur gewesen sein, falls sie inzwischen anerkannt wurde und damit die Bestätigung gültig wäre. Wahrscheinlicher ist, dass eine schon anerkannte Stelle geprüft hat.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Zusammenarbeit über Grenzen hinweg untersuchen“ hast du damit erreicht, und das ist gespeichert.**\n\n- **a)** Du zeigst für beide Betriebe, wie sich die Beiträge ergänzen: Erst Rahmen und Verbindung zusammen ergeben ein leichtes, klappbares Rad.\n- **b)** Du trennst sauber zwischen der Eigenschaft (leicht und klappbar) und der Vermutung (mehr Pendelnde). Preis und Zugangebot als weitere Einflüsse zu nennen, ist stark.\n- **c)** Du unterscheidest richtig zwischen bestandenem Test und Verkaufserlaubnis. „Noch nicht anerkannt geprüft“ heißt nicht „unsicher“.\n- **d)** Dein Schluss stimmt: Eine in Steinbachhöhe anerkannte Prüfstelle muss die Sicherheit bestätigt haben. Richtig ist auch, dass der Herbstbeginn allein nichts garantiert. *Welche* Stelle es war, lässt sich aus dem Fall nicht ablesen.\n\nAls Nächstes käme **„Einen Konflikt über Grenzen hinweg beurteilen“**. Dabei geht es darum, Interessen und Zuständigkeiten auf beiden Seiten herauszuarbeiten und mögliche Lösungen zu bewerten.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Konflikt über Grenzen hinweg beurteilen\n\nDieses Mal reicht es nicht, die Zusammenarbeit zu beschreiben. Hier sind sich die Nachbarn uneinig, und du beurteilst, was eine Lösung taugt.\n\n**Ein Beispiel:** Auenheim hat einen Badeplatz am Fluss. Nach starkem Regen muss die Stadt ihn oft sperren, weil Abwasser aus dem Speicher von Felsbach im Nachbarland in den Fluss gelangt. Auenheim verlangt: *„Felsbach soll sofort einen größeren Speicher bauen!“* Felsbach müsste dafür allerdings die geplante Erneuerung undichter Trinkwasserleitungen verschieben. (Beide Orte sind erfunden.)\n\n**Was meinst du: Kann Auenheim den Bau einfach anordnen? Und welche Interessen stehen sich hier gegenüber?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0ad1f657-1b64-5159-b374-0210defc9cf3"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Konflikt über Grenzen hinweg beurteilen\n\nEs geht darum, was passiert, wenn Nachbarn sich streiten, zwischen denen eine Staatsgrenze liegt. Wer will was, wer darf was entscheiden, und welche Lösung taugt für beide Seiten?\n\n**Ein erfundener Fall:** Unterhalb der Grenze liegt am Fluss der Badeplatz der Stadt Auenheim. Nach starkem Regen muss er oft gesperrt werden. Messungen zeigen, dass dann Abwasser aus dem Speicher der Stadt Felsbach im Nachbarland in den Fluss gelangt. Auenheim verlangt: „Felsbach soll sofort einen größeren Speicher bauen!“\n\nFelsbach hat allerdings eigene Sorgen. Bei vollem Speicher soll sich kein Abwasser bis in die Häuser zurückstauen. Außerdem ist Geld für die Erneuerung undichter Trinkwasserleitungen eingeplant, die sich bei einem Neubau verschieben müsste.\n\n**Was meinst du: Darf Auenheim den Bau anordnen? Und was könnte die Stadt sonst tun?**\n\nEine erste Vermutung mit kurzer Begründung reicht. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann gehen wir den Fall zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0ad1f657-1b64-5159-b374-0210defc9cf3"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Auenheim darf den Bau nicht anordnen, weil Felsbach in einem anderen Staat liegt und die Stadt dort keine Hoheitsgewalt hat. Sie könnte aber mit Felsbach verhandeln, etwa über eine Mitfinanzierung oder eine schrittweise Lösung, oder sich an ihre eigene Regierung oder eine gemeinsame Flusskommission wenden.",
+   "coach": [
+    "**Gut begründet.** Auenheims Stadtrat hat keine Hoheitsgewalt in Felsbach, und dass die Stadt betroffen ist, ändert daran nichts. Verhandeln, mitfinanzieren und schrittweise vorgehen sind sinnvolle Wege.\n\nErgänzen würde ich, **wer in Felsbachs Land was entscheidet**. Über den Bau entscheidet in unserem Fall allein der Stadtrat von Felsbach. Die dortige Wasserbehörde legt aber fest, unter welchen Bedingungen Abwasser in den Fluss darf, und prüft, ob sie eingehalten werden. Bevor sie diese Bedingungen festlegt, muss sie Auenheim anhören. Auenheim kann dort also seine Messungen vorlegen, mitentscheiden darf es aber nicht.\n\nJetzt bist du mit einem neuen Fall dran:\n\n### Markttag an der Grenzbrücke\n\nIm erfundenen Ort Wiesengrund findet samstags ein Markt statt. Viele Gäste kommen mit dem Auto aus dem Nachbarland über die Brücke von Hafenried. Vor dem vollen Marktparkplatz warten die Autos bis nach Hafenried zurück. Dort stehen die Linienbusse im Stau.\n\nWiesengrund will den Markt für Gäste aus dem Nachbarland gut erreichbar halten. Die Busfahrerin aus Hafenried berichtet, dass ihre Fahrgäste samstags oft den Anschluss am Bahnhof verpassen.\n\nFür den Fall gelten diese Zuständigkeiten. Wiesengrund bestimmt die Öffnungszeiten des Marktes und verwaltet den Parkplatz. Hafenried entscheidet über die Nutzung der Straßen auf seiner Seite. Auf der Brücke dürfen nur die Verkehrsbehörden beider Länder gemeinsam die Aufteilung der Fahrspuren ändern.\n\nZwei Vorschläge liegen vor.\n\n- **Reservierung.** Wiesengrund vergibt für jede Stunde nur so viele Zufahrten zum Parkplatz, wie Plätze frei werden. Im Versuch verschwand die Warteschlange. Wer erst am Markttag über den Besuch entschied, bekam oft keine Reservierung mehr.\n- **Busspur.** Eine Fahrspur auf der Brücke und der Zufahrt in Hafenried soll den Linienbussen vorbehalten sein. Die Busse könnten dann am Stau vorbeifahren. Für Autos bliebe weniger Platz. Die Behörden beider Länder haben noch nicht entschieden.\n\n**a)** Arbeite für beide Orte je ein Interesse heraus. Erkläre, warum die Autos auf der einen Seite der Grenze ein Problem auf der anderen Seite verursachen.\n\n**b)** Der Bürgermeister von Hafenried möchte die ganze Busspur am Montag selbst einrichten lassen. Prüfe, wie weit seine Stadt darüber entscheiden darf.\n\n**c)** Beurteile beide Vorschläge danach, wie sie den Fahrgästen der Busse und den Marktgästen helfen oder schaden und wie leicht sie sich umsetzen lassen. Empfiehl einen Vorschlag. Begründe, welches Ziel für dich in diesem Fall schwerer wiegt.\n\n**d)** Nenne eine Änderung der Umstände, die einen wichtigen Grund für deine Empfehlung schwächen würde. Erkläre die Wirkung dieser Änderung.\n\nAntworte in deinen eigenen Worten, Stichpunkte mit Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Interesse Wiesengrund:** Der Markt soll für Gäste aus dem Nachbarland gut erreichbar bleiben, auch wegen des Umsatzes der Händler (Letzteres ist meine Annahme).\n- **Interesse Hafenried:** Die Linienbusse sollen durchkommen, damit die Fahrgäste ihren Anschluss am Bahnhof erreichen.\n- **Wirkung über die Grenze:** Der Markt und der volle Parkplatz liegen in Wiesengrund. Es wollen mehr Autos hinein, als Plätze frei werden, also warten sie. Die Schlange reicht über die Brücke bis nach Hafenried und blockiert dort auch die Busse. Wiesengrund hat den Nutzen des Marktes, einen Teil der Kosten (Zeitverlust, verpasste Anschlüsse) tragen Leute in Hafenried, also ein negativer externer Effekt.\n\n**b)**\n- Hafenried entscheidet nur über die Straßen auf seiner Seite. Dort dürfte die Stadt die Busspur auf der Zufahrt einrichten, nach dem Fall also auch am Montag, falls nicht noch andere Vorschriften zu beachten sind.\n- Auf der Brücke darf Hafenried nichts allein ändern, auch nicht auf seiner Hälfte. Das können nur die Verkehrsbehörden beider Länder gemeinsam, und die haben noch nicht entschieden.\n- Die ganze Busspur kann der Bürgermeister also nicht selbst einrichten. Er kann den Teil in Hafenried veranlassen (soweit er dafür innerhalb der Stadt zuständig ist) und für die Brücke einen Antrag bei der Behörde seines Landes stellen.\n\n**c)**\n| | Busfahrgäste | Marktgäste | Umsetzung |\n|---|---|---|---|\n| Reservierung | Schlange verschwand im Versuch, Busse kommen durch | kein Warten, aber spontane Gäste bekommen oft keinen Platz | relativ leicht, Wiesengrund verwaltet den Parkplatz selbst; braucht aber Buchung und Kontrolle |\n| Busspur | fahren am Stau vorbei, auch wenn es weiter Stau gibt | weniger Platz für Autos, vermutlich längeres Warten, aber weiter spontaner Besuch möglich | schwerer, für die Brücke müssen beide Länder zustimmen |\n\n**Empfehlung: Reservierung.** Mir wiegt schwerer, dass die Busfahrgäste bald und verlässlich ihren Anschluss bekommen. Sie haben den Schaden, ohne ihn zu verursachen, und können schlecht ausweichen. Marktgäste können dagegen vorher reservieren. Der Nachteil für Spontane bleibt aber. Man könnte ihn mildern, indem man sie auf den Bus verweist, der dann wieder durchkommt.\n\n**d)**\nAngenommen, viele Gäste kommen trotz ausgebuchtem oder fehlendem Platz mit dem Auto und warten vor dem Parkplatz oder suchen dort. Dann entsteht die Schlange wieder, und die Busse stehen erneut im Stau. Damit fällt mein wichtigster Grund weg, nämlich dass die Reservierung die Schlange beseitigt. Der Versuch zeigt ja nicht sicher, dass das auf Dauer so bleibt. Dann wäre die Busspur besser, weil sie die Busse auch bei Stau durchlässt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das ist dir gelungen. Das Lernziel „Einen Konflikt über Grenzen hinweg beurteilen“ sehe ich als erreicht, und es ist gespeichert.**\n\n- **Interessen und Wirkung:** Du erklärst klar, wie der volle Parkplatz in Wiesengrund die Busse in Hafenried aufhält. „Negativer externer Effekt“ passt, und deine Annahme zum Umsatz hast du sauber als solche gekennzeichnet.\n- **Zuständigkeit:** Du trennst richtig zwischen der Zufahrt und der Brücke, auch für Hafenrieds „eigene Hälfte“.\n- **Urteil:** Du vergleichst Folgen und Umsetzbarkeit, legst deinen Maßstab offen und nennst den Nachteil, der bleibt.\n- **Veränderte Bedingung:** Du triffst den Punkt, an dem deine Empfehlung hängt, nämlich ob die Schlange wirklich wegbleibt.\n\n**Ein Tipp zum Weiterdenken:** Bei b) könntest du noch prüfen, was eine Busspur nur auf Hafenrieds Seite bringt. Stehen die Busse danach auf der Brücke wieder im selben Stau, hilft die Teillösung nur begrenzt.\n\nAls Nächstes bietet sich die Prüfungsaufgabe **„Ein Schwimmbad und ein Flugplatz am Grenzfluss“** an, die diese Einheit abschließt. Du bearbeitest sie ohne Hilfen und gibst alles auf einmal ab.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "acd625ab-1bd1-5c1e-9d13-18ef7b3ffd40",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ae787cc8-4a44-59d2-9977-ac16d7a0685a"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Schwimmbad und ein Flugplatz am Grenzfluss\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib **alle Teile auf einmal** ab. Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\n### Material zum Schwimmbad\n\nDie erfundenen Städte Brückfeld im Land West und Sandwerth im Land Ost liegen einander am Grenzfluss gegenüber. Eine Fußgängerbrücke verbindet sie.\n\nBrückfelds Hallenbad ist geschlossen. Dach und Wasseranlage müssen erneuert werden. Brückfeld kann nur das Dach bezahlen und Sandwerth nur die Wasseranlage. Beide haben ihren Anteil bezahlt. Das Bad bleibt Eigentum von Brückfeld. Für Sandwerths Klassen sind feste Zeiten vorgesehen. Nach der Vereinbarung entscheidet Brückfeld vor jedem Schulhalbjahr, ob es diese Zeiten freigibt.\n\nBisher fahren Sandwerths Klassen zum Schwimmen ins Landesinnere. Diese Möglichkeit bleibt bestehen. Für beide Bäder gelten folgende Modelldaten je Schwimmtag. Die übrige Zeit des gleich langen Schultags steht für andere Fächer zur Verfügung.\n\n| Zeit in Minuten | Bad im Landesinneren | Bad in Brückfeld |\n|---|---|---|\n| Insgesamt für den Schwimmbadbesuch vorgesehen | 125 | 65 |\n| Davon Hinweg und Rückweg zusammen | 75 | 15 |\n| Davon Umziehen und Duschen | 15 | 15 |\n\nDie verbleibende Zeit verbringen die Klassen im Wasser.\n\nNach der Wiedereröffnung ist für jede Schulstunde eine einzige Aufsicht eingeteilt. Sie muss vom Bad und vom Schulamt der Stadt anerkannt sein, aus der die Klasse kommt. Nur diese beiden Bedingungen entscheiden darüber, ob die Aufsicht die Klasse betreuen darf.\n\n**Prüfung des geplanten Stundenplans**\n\n| Tag | Aufsicht | Darf Brückfelds Klasse beaufsichtigen | Darf Sandwerths Klasse beaufsichtigen |\n|---|---|---|---|\n| Montag | Jule | ja | nein |\n| Dienstag | Karim | nein | ja |\n\nAn jedem der beiden Tage hat jede Stadt eine eigene Stunde. Die Klassen können ihre Zeiten nicht wechseln. Jule und Karim stehen an beiden Tagen zu allen Stunden zur Verfügung. Beide sollen gleich viele Stunden übernehmen.\n\n### Material zum Flugplatz\n\nVom Flugplatz in Sandwerth startet frühmorgens ein Frachtflug. Er weckt Menschen in zwei Wohnvierteln Brückfelds. Im Uferquartier gehören alle Wohnungen der Stadt, im Parkviertel sind alle Wohnungen in privatem Eigentum.\n\nDer frühe Flug erreicht den einzigen Anschlussflug des Tages. So liefern Betriebe aus Sandwerth dringend benötigte Ersatzteile pünktlich. Einige Teile sind bereits am Vorabend fertig, andere erst in der Nacht.\n\nDie Luftfahrtbehörde von Ost entscheidet allein, ob der Flug im kommenden Jahr früh bleibt oder später startet. Sie muss zuvor Brückfeld anhören. Beide Städte dürfen ihr Vorschläge vorlegen. Ein späterer Start würde die Menschen in beiden Vierteln morgens schlafen lassen. Die Fracht würde den Anschluss verpassen und einen Tag später ankommen.\n\nDie Städte haben gemeinsam Geld zurückgelegt. Keine kann allein darüber verfügen. Es reicht für eine der folgenden Maßnahmen. Die Städte müssen sich vor der Entscheidung der Behörde verbindlich auf genau eine der beiden Maßnahmen festlegen. Die Wahl darf nicht davon abhängen, wie die Behörde entscheidet. Danach können sie das Geld für das kommende Jahr nicht mehr anders verwenden.\n\n- Brückfeld kann in allen seinen Wohnungen im Uferquartier Schallschutzfenster mit Lüftung einbauen lassen. Bei geschlossenen Fenstern könnten die Menschen dort auch während des Starts ungestört schlafen. Für private Wohnungen ist kein Einbau vorgesehen.\n- Sandwerth kann einen Lastwagen bestellen, der jeden Abend die bis dahin fertigen Teile direkt zum Flughafen des Anschlussflugs bringt. Diese Teile erreichen den Anschluss auch bei einem späteren Start. Für die nachts fertiggestellten Teile kommt die Fahrt zu früh.\n\n### Zwei öffentliche Stellungnahmen vor der Entscheidung\n\nEin Mitglied des Stadtrats von Brückfeld erklärt bei einer Bürgerversammlung:\n\n> „Wir sollten Sandwerths Schulzeiten erst freigeben, wenn der Flug später startet. Der kurze Weg zum Bad ist für Sandwerth ein guter Grund, sich unserem Widerspruch anzuschließen. Bei der Anhörung sollten wir uns gemeinsam für einen späteren Start einsetzen.“\n\nEine Vertreterin der Betriebe aus Sandwerth schreibt in der Stadtzeitung:\n\n> „Ohne unseren Beitrag zur Wasseranlage bliebe das Bad geschlossen. Die Schulzeiten sollen vom ersten Tag an gelten. Für den frühen Flug spricht, dass selbst nachts gefertigte Ersatzteile pünktlich ankommen. Mit dem gemeinsamen Geld lassen sich die Fenster bezahlen. So kommen beide Seiten zu ihrem Recht.“\n\n### Aufgaben\n\n**A.** Untersuche, was die Zusammenarbeit beiden Städten gegenüber einem Alleingang ermöglicht. Erkläre, wie sich ihre Beiträge ergänzen. Prüfe für Sandwerth, wofür die kürzere Fahrt tatsächlich Zeit schafft, wenn die Schulstunden stattfinden. Belege dein Ergebnis mit einem Vergleich der Zeiten im Wasser und gib den Zeitgewinn für andere Fächer an.\n\n**B.** Erschließe aus der Tabelle, welche Anerkennungen Jule und Karim jeweils besitzen und welche ihnen fehlen. Begründe deine Schlüsse mit den Klassen, die sie beaufsichtigen dürfen, und denen, die sie nicht beaufsichtigen dürfen. Erkläre, warum die geplante Verteilung der Aufsicht die gemeinsame Nutzung trotz fester Zeiten einschränkt. Gib einen passenden neuen Einsatzplan für alle Stunden an, der ohne weitere Anerkennungen auskommt.\n\n**C.** Rekonstruiere für jede Stellungnahme, wie sie von einem Interesse zu ihrem Vorschlag gelangt. Arbeite jeweils eine unausgesprochene Annahme heraus und prüfe sie am Fall. Beurteile außerdem, was ein gemeinsamer Widerspruch der Städte bewirken kann. Zeige zum Schluss, wen die vorgeschlagene Sperre der Schulzeiten unmittelbar treffen würde und mit welcher Folge.\n\n**D.** Entwirf für das kommende Jahr eine konkrete Vereinbarung über Schwimmbad und Fluglärm, die beide Städte mit guten Gründen annehmen könnten. Zeige für beide möglichen Startzeiten, was deine Vereinbarung erreicht und welche Nachteile bleiben. Wähle selbst einen Maßstab für dein Urteil und begründe ihn. Wäge mindestens drei Angaben aus dem Material gegeneinander ab, die für unterschiedliche Entscheidungen sprechen. Beantworte den stärksten Einwand gegen deine Vereinbarung. Nenne zum Schluss eine konkrete Änderung der Umstände, bei der du die Vereinbarung ändern würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0ad1f657-1b64-5159-b374-0210defc9cf3"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Was die Zusammenarbeit ermöglicht**\n\n- Allein könnte keine Stadt das Bad öffnen. Brückfeld kann nur das Dach bezahlen und Sandwerth nur die Wasseranlage, aber das Bad braucht beides. Brückfeld bekommt so sein Bad zurück, Sandwerth ein nahes Bad mit festen Zeiten (sofern Brückfeld sie freigibt).\n- Zeit im Wasser für Sandwerths Klassen:\n  - Landesinneres: 125 − 75 − 15 = **35 Minuten**\n  - Brückfeld: 65 − 15 − 15 = **35 Minuten**\n- Die kürzere Fahrt bringt also **keine zusätzliche Wasserzeit**. Sie schafft 125 − 65 = **60 Minuten je Schwimmtag für andere Fächer** (Kontrolle: Fahrt 75 − 15 = 60).\n\n**B. Aufsicht**\n\nNötig sind zwei Anerkennungen: vom Bad und vom Schulamt der Stadt, aus der die Klasse kommt.\n\n- **Jule** darf Brückfelds Klasse betreuen, hat also die Anerkennung des Bades und die des Schulamts Brückfeld. Sandwerths Klasse darf sie nicht betreuen. Da das Bad sie anerkennt, fehlt ihr die des Schulamts Sandwerth.\n- **Karim** darf Sandwerths Klasse betreuen, hat also Bad und Schulamt Sandwerth. Ihm fehlt das Schulamt Brückfeld.\n- **Problem:** Am Montag gibt es nur Jule, also fällt Sandwerths Stunde aus. Am Dienstag gibt es nur Karim, also fällt Brückfelds Stunde aus. Weil die Klassen ihre Zeiten nicht wechseln können, verliert jede Stadt eine von zwei Stunden.\n- **Neuer Plan:**\n\n| Tag | Brückfelds Stunde | Sandwerths Stunde |\n|---|---|---|\n| Montag | Jule | Karim |\n| Dienstag | Jule | Karim |\n\nBeide übernehmen je 2 Stunden, und neue Anerkennungen sind nicht nötig.\n\n**C. Die Stellungnahmen**\n\n*Stadtratsmitglied Brückfeld*\n- Gedankengang: Die Leute sollen schlafen können → Schulzeiten zurückhalten → Sandwerth will den kurzen Weg und schließt sich deshalb dem Widerspruch an → gemeinsam für den späteren Start.\n- Annahme: Sandwerth sind die Schulzeiten wichtiger als die pünktlichen Ersatzteile.\n- Prüfung: Das ist zweifelhaft. Sandwerth kann weiter ins Landesinnere fahren, mit gleicher Wasserzeit, und verliert \"nur\" 60 Minuten je Schwimmtag. Die Teile sind dagegen dringend. Außerdem könnte der Druck das Vertrauen beschädigen, nachdem Sandwerth die Wasseranlage schon bezahlt hat.\n\n*Vertreterin der Betriebe*\n- Gedankengang: Interesse an pünktlicher Lieferung und am Bad → früher Flug bleibt, Schulzeiten gelten ab dem ersten Tag, Fenster als Ausgleich → beide Seiten kommen zu ihrem Recht.\n- Annahme: Mit den Fenstern ist Brückfelds Lärmproblem gelöst.\n- Prüfung: Das stimmt nur teilweise. Fenster bekommen nur die städtischen Wohnungen im Uferquartier, und sie wirken bei geschlossenen Fenstern. Das Parkviertel wird weiter geweckt.\n- Auch \"ab dem ersten Tag\" ist kein Anspruch aus dem Beitrag allein, denn nach der Vereinbarung entscheidet Brückfeld vor jedem Halbjahr über die Freigabe.\n\n*Gemeinsamer Widerspruch:* Die Städte können ihre Argumente und Vorschläge vorlegen, und gemeinsam haben diese vielleicht mehr Gewicht. Binden können sie die Behörde nicht, denn die Luftfahrtbehörde Ost entscheidet allein. Sie muss nur Brückfeld vorher anhören.\n\n*Sperre der Schulzeiten:* Sie trifft unmittelbar Sandwerths Schulklassen, nicht die Behörde und nicht die Betriebe. Die Klassen müssten weiter ins Landesinnere fahren und hätten je Schwimmtag 60 Minuten weniger für andere Fächer.\n\n**D. Meine Vereinbarung für das kommende Jahr**\n\n1. Das gemeinsame Geld geht verbindlich und vor der Entscheidung der Behörde in die **Schallschutzfenster** im Uferquartier.\n2. Brückfeld sagt zu, Sandwerths Schulzeiten in beiden Halbjahren freizugeben, egal wie die Behörde entscheidet.\n3. Es gilt der Aufsichtsplan aus B.\n4. Bei der Anhörung darf jede Stadt ihre Sicht offen vertreten. Niemand koppelt das Bad daran.\n\n**Mein Maßstab:** Vorrang hat, was einen täglich wiederkehrenden gesundheitlichen Schaden (gestörten Schlaf) sicher begrenzt, ohne andere neu zu belasten. Schlaf lässt sich nicht nachliefern, und die Maßnahme soll auch dann wirken, wenn alles beim Alten bleibt.\n\n| Start | Was erreicht wird | Was an Nachteilen bleibt |\n|---|---|---|\n| früh | Uferquartier kann ungestört schlafen, alle Teile kommen pünktlich, Sandwerth hat die Schulzeiten | Parkviertel wird weiter geweckt, Uferquartier muss die Fenster geschlossen halten |\n| spät | beide Viertel schlafen, Sandwerth hat die Schulzeiten | alle Fracht kommt einen Tag später, die Fenster werden für diesen Flug nicht gebraucht |\n\n**Abwägung**\n- Die Fenster schützen beim frühen Start sicher die Menschen im Uferquartier. Das spricht für die Fenster.\n- Der Lastwagen würde beim späten Start die abends fertigen dringenden Teile retten. Das spricht für den Lastwagen.\n- Nachts fertige Teile erreicht der Lastwagen nicht, nur der frühe Flug. Das schwächt den Lastwagen und spricht für den frühen Start.\n- Das Parkviertel hat von den Fenstern nichts und schläft nur bei spätem Start. Das spricht für einen späten Start.\n\nIch wähle die Fenster, weil der Lastwagen beim frühen Start niemandem zusätzlichen Schlaf bringt. Der Preis ist, dass beim späten Start die Teile schlechter abgesichert sind.\n\n**Stärkster Einwand:** \"Das Parkviertel wird genauso geweckt und geht leer aus, nur weil die Wohnungen privat sind. Und beim späten Start war das Geld umsonst, während dringende Teile liegen bleiben.\"\n\n**Antwort:** Das stimmt zum Teil, und ungerecht bleibt es für das Parkviertel. Beim frühen Start würde ihm der Lastwagen aber auch nicht helfen, und dann hätte gar niemand eine Entlastung. Die Städte sollten offen sagen, dass diese Lücke bleibt, und für spätere Jahre über das Parkviertel verhandeln. Das Risiko beim späten Start nehme ich in Kauf, weil ich nicht weiß, wie die Behörde entscheidet, und die Wahl nicht davon abhängen darf.\n\n**Änderung der Umstände:** Könnte der Lastwagen nachts später losfahren und auch die nachts gefertigten Teile rechtzeitig zum Anschlussflug bringen, würde ich den Lastwagen wählen und mit Sandwerth den späten Start vorschlagen. Setzt die Behörde ihn fest, könnten beide Viertel schlafen und alle Teile kämen pünktlich an. Beim frühen Start blieben allerdings beide Viertel ohne Schutz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung „Ein Schwimmbad und ein Flugplatz am Grenzfluss“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zusammenarbeit | 3/3 | Du zeigst, dass sich Dach und Wasseranlage ergänzen. Beide Rechnungen ergeben 35 Minuten im Wasser, und der Gewinn von 60 Minuten geht an andere Fächer. |\n| **B** Aufsicht | 3/3 | Die Anerkennungen sind richtig erschlossen, das Problem ist erklärt und der neue Plan geht auf. |\n| **C** Stellungnahmen | 3/3 | Beide Gedankengänge und Annahmen sind geprüft. Du trennst sauber zwischen Überzeugen und Entscheiden und benennst, wen die Sperre trifft. |\n| **D** Vereinbarung | 3/3 | Du nennst Maßstab, beide Startzeiten, Abwägung, Einwand und eine passende Änderungsbedingung. |\n\n**Zwei Feinheiten für künftige Klausuren**\n- **B:** Bei Karim kannst du den Schluss so ausdrücklich ziehen wie bei Jule: Das Bad erkennt ihn an, also kann für Brückfelds Klasse nur das Schulamt Brückfeld fehlen.\n- **D:** Sag deutlicher, warum Sandwerth gemeinsames Geld für Fenster in Brückfeld ausgeben sollte. Die zugesagten Schulzeiten sind die Gegenleistung, und diese Verbindung könntest du offen aussprechen.\n\n**Zum Vergleich mit der Musterlösung:** In A bis C kommt sie im Kern zum selben Ergebnis wie du. Bei D wählt ihr Hauptbeispiel den **Lastwagen** und den gemeinsamen Einsatz für den späten Start, weil auch das Parkviertel schlafen können soll. Sie nennt aber ausdrücklich auch deinen Weg mit den **Fenstern** als möglich. Dort unterstützen beide Städte zusätzlich den frühen Start. Du lässt die Haltung bei der Anhörung dagegen offen, was ebenfalls vertretbar ist.\n\nAls Nächstes schlage ich **„Vorstellungen von Heimat vergleichen“** vor.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0ad1f657-1b64-5159-b374-0210defc9cf3"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 35.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vorstellungen von Heimat vergleichen\n\n„Heimat“ klingt vertraut, doch nicht alle meinen damit dasselbe. Und wenn das Wort in der Politik fällt, lohnt die Frage, wer dazugehören soll.\n\n**Ein erfundener Fall:** In einer Stadt soll eine Brücke die alte Flussfähre ersetzen. Vor der Entscheidung bittet der Stadtrat um Vorschläge für die Zukunft der Fähre. In der Stadtzeitung erzählen zwei Menschen, was sie ihnen bedeutet.\n\n> **Mira** (wohnt inzwischen weit weg): „Als Kind bin ich mit meinem Großvater übergesetzt. Wenn die Kette der Fähre über den Boden rasselt, höre ich ihn wieder lachen. Das ist für mich Heimat.“\n\n> **Jaro:** „Ich bin erst im Herbst hergezogen. Auf der Fähre habe ich die Leute kennengelernt, mit denen ich jetzt jeden Morgen zur Arbeit fahre. Seit wir auch abends zusammen kochen, fühle ich mich hier zu Hause.“\n\nDie Liste Uferweg wirbt für den Erhalt der Fähre. Auf ihrem Flugblatt steht:\n\n> „Wir, die hier aufgewachsen sind, wissen, was unsere Heimat braucht.“\n\n**Was meinst du:**\n1. Was verbindet Miras und Jaros Vorstellung von Heimat, und was unterscheidet sie?\n2. Wen schließt das „Wir“ auf dem Flugblatt ein, und wen nicht?\n\nEin erster Gedanke mit einem Beleg aus den Texten reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "43134ce5-75ec-5853-9ebb-a7b2a043838c"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

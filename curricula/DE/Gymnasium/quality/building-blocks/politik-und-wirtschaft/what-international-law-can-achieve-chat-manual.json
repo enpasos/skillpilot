@@ -1,0 +1,940 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "b5984c1f-297e-5d37-a058-ac177bf55e68",
+ "label": "what-international-law-can-achieve",
+ "title": "Was das Völkerrecht leistet",
+ "taskId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+ "contentSha256": "sha256:e39dd6b07fd6a7b595486168a77f96295261b57382c520872d4553ba08ca68fd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 140,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/manual/walk-manual-transcript-140.json",
+   "finalSha256": "sha256:0151064dc15c3656e8b75bf6cc9ed0b94a6d1b7612b14cc119a466f99a2338c9",
+   "sha256": "sha256:65ec4e753ec1414cc1669c4409556680eff6d7c97928d16348295cd483099974",
+   "bytes": 559132,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 56,
+   "firstGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 55
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+     "completed": true,
+     "turn": 62,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 9,
+   "stoppedAtGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5f0a775103b360ca128c38c487f17d89ed7e37593f49b6bd6f0e5a6112e69069",
+    "rubricRevision": "sha256:d89b468175166ff866251e13b70dedfb1cda71b99345b8677f4059d122fd29c6",
+    "fingerprint": "sha256:7acdd42a13c6c55f5bbac356be392e791b561ac7152f56d5ee134d794d0ab16b",
+    "passedAt": "2027-01-01T11:31:53.804721Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5f0a775103b360ca128c38c487f17d89ed7e37593f49b6bd6f0e5a6112e69069",
+    "rubricRevision": "sha256:d89b468175166ff866251e13b70dedfb1cda71b99345b8677f4059d122fd29c6",
+    "fingerprint": "sha256:7acdd42a13c6c55f5bbac356be392e791b561ac7152f56d5ee134d794d0ab16b",
+    "passedAt": "2027-01-01T11:31:53.804721Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+   "toTitle": "Die Handlungsfähigkeit der Vereinten Nationen beurteilen",
+   "to": {
+    "block": "the-united-nations-in-a-conflict",
+    "unitId": "4e19b432-c1de-5669-96c0-283be4b2bfee"
+   },
+   "turn": 66,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 55,
+   "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:29:42.572Z",
+   "endedAt": "2027-01-01T11:30:09.247Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:30:10.173Z",
+   "endedAt": "2027-01-01T11:32:12.543Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "795106d0-96a5-50cf7-0913-290f3a987e5e": "Völkerrecht auf einen Fall anwenden",
+  "a751ae7b-5eba-5d90-b4fb-485756454ef6": "Raketenangriffe und eine geplante Bahnstrecke",
+  "0a4f24c6-08a5-56398-3931-1aa1f486e408": "Die Handlungsfähigkeit der Vereinten Nationen beurteilen",
+  "9305b4ed-472c-5839-9360-2ef6a8cb3304": "Mittel der Friedenssicherung beurteilen",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.6696,
+  "learnerUsd": 0.1101,
+  "totalUsd": 0.7797
+ },
+ "startedAt": "2027-01-01T11:29:42.572Z",
+ "finishedAt": "2027-01-01T11:32:12.543Z",
+ "transcript": [
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Völkerrecht auf einen Fall anwenden\n\nIn der Prüfung ging es um Gewalt innerhalb eines Landes. Jetzt geht es um Gewalt zwischen Staaten.\n\n**Der Fall:** Die Armee des Modelllands R dringt mit Panzern weit in das Nachbarland S ein. Alle beteiligten Staaten sind UN-Mitglieder.\n\nZwei Regeln der UN-Charta, vereinfacht:\n\n- **Art. 2 Abs. 4:** Staaten dürfen in ihren Beziehungen zueinander weder mit Gewalt drohen noch Gewalt anwenden, wenn sich das gegen das Gebiet oder die politische Unabhängigkeit eines Staates richtet oder sonst den Zielen der UN widerspricht.\n- **Art. 51:** Bei einem bewaffneten Angriff ist Selbstverteidigung erlaubt, allein oder gemeinsam mit anderen, bis der Sicherheitsrat die nötigen Maßnahmen getroffen hat. Die Abwehr ist ihm sofort zu melden.\n\n**Darf S auf die Panzer schießen? Und darf ein drittes Land T dabei helfen? Unter welchen Bedingungen?**\n\nSchreib mir deine erste Einschätzung. Wenn dir etwas unklar ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9305b4ed-472c-5839-9360-2ef6a8cb3304"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Völkerrecht auf einen Fall anwenden\n\nBeim Völkerrecht geht es um zwei Fragen: Was ist Staaten erlaubt, und was bewirkt das, wenn es keine Weltpolizei gibt? Wir beginnen mit der ersten.\n\n**Der Fall:** Die Armee des Modelllands R dringt mit Panzern weit in das Nachbarland S ein und rückt weiter vor. Das Modellland T überlegt zu helfen. Alle drei Staaten sind Mitglieder der Vereinten Nationen.\n\n**Dein Werkzeug: die UN-Charta (vereinfacht)**\n\n- **Artikel 2 Absatz 4:** In ihren Beziehungen zu anderen Staaten dürfen Mitglieder weder mit Gewalt drohen noch Gewalt anwenden, wenn sich das gegen das Gebiet oder die politische Unabhängigkeit eines Staates richtet oder sonst den Zielen der UN widerspricht.\n- **Artikel 51:** Bei einem bewaffneten Angriff ist die Selbstverteidigung erlaubt, allein (individuell) oder gemeinsam mit anderen Staaten (kollektiv), bis der Sicherheitsrat die nötigen Maßnahmen zur Sicherung des Friedens getroffen hat. Die Abwehr ist ihm sofort zu melden.\n\n**Deine erste Einschätzung:** Darf S auf die Panzer schießen, und darf T helfen? Begründe mit den Artikeln und sag auch, welche Bedingungen dafür erfüllt sein müssen.\n\nEs muss noch nicht perfekt sein. Wenn dir das neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9305b4ed-472c-5839-9360-2ef6a8cb3304"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, S darf auf die Panzer schießen und T darf helfen: R verstößt mit dem Einmarsch gegen Art. 2 Abs. 4, und das ist ein bewaffneter Angriff, also greift die Selbstverteidigung nach Art. 51, für T als kollektive. Bedingung ist, dass S die Hilfe will bzw. darum bittet, dass die Abwehr sofort dem Sicherheitsrat gemeldet wird und dass das Recht nur gilt, bis der Sicherheitsrat die nötigen Maßnahmen getroffen hat.",
+   "coach": [
+    "Das ist richtig. Du begründest, warum R gegen das Gewaltverbot verstößt, und leitest daraus die Selbstverteidigung von S und die kollektive Hilfe durch T ab. Auch die Bitte, die Meldepflicht und die zeitliche Grenze durch den Sicherheitsrat stimmen.\n\nEine Ergänzung zur Bitte: S muss auch selbst erklären, dass es angegriffen wurde. T kann das nicht an seiner Stelle feststellen.\n\nOffen ist noch, **wie weit** die Abwehr gehen darf. Dazu entwickelt sich der Fall weiter:\n\nS erklärt, angegriffen worden zu sein, und bittet T: „Helft uns, die Panzer in unserem Norden aufzuhalten.“ Der Sicherheitsrat hat noch nichts beschlossen. T tut zwei Dinge:\n\n1. T beschießt die vorrückenden Panzer in S, die anders nicht rechtzeitig zu stoppen sind.\n2. T bombardiert außerdem ein Kraftwerk tief in R, das mit dem Vormarsch nichts zu tun hat, „damit R eine Lektion lernt“.\n\n**Prüfe beide Handlungen einzeln: Sind sie von der Selbstverteidigung gedeckt? Nach welchen Maßstäben?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Völkerrecht auf einen Fall anwenden\n\nDabei geht es um zwei Fragen: **Wann darf ein Staat Gewalt einsetzen?** Und **was bewirkt ein Verbot, das sich nur begrenzt durchsetzen lässt?**\n\n**Unser Einstiegsfall:** Die Armee des Modelllands R dringt mit Panzern weit in das Nachbarland S ein. Alle Staaten in diesem Fall sind UN-Mitglieder, auch das Modellland T.\n\n**Dein Werkzeug, vereinfachte Auszüge aus der UN-Charta:**\n\n- **Art. 2 Abs. 4:** Staaten dürfen in ihren Beziehungen zueinander weder mit Gewalt drohen noch Gewalt anwenden, wenn sich das gegen das Gebiet oder die politische Unabhängigkeit eines Staates richtet oder sonst den Zielen der UN widerspricht.\n- **Art. 51:** Bei einem bewaffneten Angriff darf sich ein Staat allein oder gemeinsam mit anderen verteidigen, bis der Sicherheitsrat die nötigen Maßnahmen zur Sicherung des Friedens getroffen hat. Die Abwehr ist dem Rat sofort zu melden.\n\n**Deine erste Einschätzung:** Darf S auf die Panzer schießen, und darf T dabei helfen? Begründe kurz mit den Auszügen und nenne auch Bedingungen, falls du welche siehst.\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9305b4ed-472c-5839-9360-2ef6a8cb3304"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, S darf auf die Panzer schießen, und T darf wohl auch helfen. R verstößt mit dem Einmarsch gegen Art. 2 Abs. 4, weil das ein Angriff auf das Gebiet von S ist, und deshalb darf sich S nach Art. 51 „allein oder gemeinsam mit anderen“ verteidigen. Als Bedingungen sehe ich, dass S die Hilfe von T auch will, dass die Abwehr sofort dem Sicherheitsrat gemeldet wird und dass das Recht nur gilt, bis der Rat die nötigen Maßnahmen getroffen hat.",
+   "coach": [
+    "**Richtig, das ist sauber begründet.** Du hast die Verletzung des Gewaltverbots erkannt, Art. 51 angewendet und Meldung und zeitliche Grenze mitgedacht. Genauer gesagt muss S nicht nur Hilfe wollen, sondern **selbst erklären, angegriffen worden zu sein, und T darum bitten**.\n\n**Eine Grenze fehlt noch:** Auch wer sich verteidigen darf, darf nicht alles. Nach dem Internationalen Gerichtshof muss die Abwehr\n\n- **erforderlich** sein: Sie ist nötig, um den Angriff abzuwehren.\n- **verhältnismäßig** sein: Umfang der Gewalt und Ziel der Abwehr passen zueinander.\n\nJetzt bist du dran, der Fall geht weiter:\n\n> S erklärt, angegriffen worden zu sein, und bittet T, **den Vormarsch zu stoppen**. Beide melden ihre Abwehr sofort. T hält die Panzer in S auf. Danach bombardiert T zusätzlich eine weit entfernte Hafenstadt in R, „damit R eine Lektion lernt“.\n>\n> Der Sicherheitsrat **empfiehlt** nur Verhandlungen. Mehrere Handelspartner von R, die selbst an sicheren Grenzen interessiert sind, setzen wegen des Einmarschs Gespräche über neue Aufträge aus.\n\n**a)** Vergleiche das Verhalten von T mit den rechtlichen Vorgaben: Was ist gedeckt, was nicht?\n\n**b)** Endet durch die Empfehlung des Sicherheitsrats das Recht auf Selbstverteidigung? Begründe.\n\n**c)** Jemand sagt: „Ohne Weltpolizei ist das Gewaltverbot wertlos.“ Was hältst du davon? Nutze den Fall und nenne auch, was gegen deine Ansicht spricht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Gedeckt ist, dass T die Panzer in S aufhält: S hat erklärt, angegriffen worden zu sein, hat T gebeten, und beide haben ihre Abwehr gemeldet. Den Vormarsch zu stoppen ist erforderlich und passt im Umfang zum Angriff.\n\nNicht gedeckt ist die Bombardierung der Hafenstadt. Sie ist nicht erforderlich, weil die Panzer schon aufgehalten sind. Sie ist auch nicht verhältnismäßig, weil das Ziel „Lektion erteilen“ Bestrafung ist und keine Abwehr. Außerdem ging die Bitte von S nur darauf, den Vormarsch zu stoppen. Damit verstößt T selbst gegen Art. 2 Abs. 4.\n\nb) Nein, das Recht endet dadurch nicht. Art. 51 sagt, es gilt, bis der Rat die **nötigen Maßnahmen zur Sicherung des Friedens** getroffen hat. Eine bloße Empfehlung zu verhandeln sichert den Frieden noch nicht, solange R weiter in S steht und angreifen kann. Die Abwehr muss aber weiterhin erforderlich und verhältnismäßig sein. Wenn R sich zum Beispiel ganz zurückzieht, sieht es anders aus.\n\nc) Ich halte „wertlos“ für zu stark. Auch ohne Weltpolizei bewirkt das Verbot im Fall etwas: Es gibt einen Maßstab, nach dem R klar im Unrecht ist und S und T sich rechtmäßig wehren dürfen. Und die Handelspartner setzen Gespräche über Aufträge aus, R hat also Kosten, weil andere selbst an sicheren Grenzen interessiert sind. Man kann damit auch das Vorgehen von T gegen die Hafenstadt kritisieren.\n\nDagegen spricht: R ist trotz Verbot einmarschiert, und der Sicherheitsrat empfiehlt nur. Die Handelspartner handeln freiwillig und vielleicht nur so lange, wie es ihnen nicht zu sehr schadet. Ein mächtiger Staat, auf den andere wirtschaftlich angewiesen sind, käme wahrscheinlich leichter davon. Mein Urteil: Das Verbot wirkt begrenzt, aber es ist nicht wertlos.",
+   "coach": [
+    "**Sehr stark.** In a) trennst du sauber zwischen Abwehr und Bestrafung und beachtest auch die Grenze der Bitte. In b) liest du Art. 51 genau. In c) wägst du ab und kommst zu einem begründeten Urteil.\n\nOffen ist noch, ob Gewalt auch **ohne Selbstverteidigung** erlaubt sein kann. Dafür gibt es vor allem zwei weitere Wege:\n\n- **Zustimmung:** Ein Staat kann fremde Truppen wirksam um einen Einsatz auf seinem Gebiet bitten. Er kann diese Zustimmung auch zurücknehmen.\n- **Sicherheitsrat, Art. 39 und 42 (vereinfacht):** Der Rat kann etwa einen Friedensbruch feststellen. Hält er Mittel ohne militärische Gewalt für unzureichend, kann er militärische Maßnahmen zur Sicherung des Friedens zulassen.\n\n**Neuer Fall:** Im Modellland V kämpfen bewaffnete Gruppen. Niemand hat einen anderen Staat angegriffen.\n\n1. V bittet das Modellland W wirksam: „Sichert bis März die Brücke im Norden.“ W sichert im Februar die Brücke und besetzt außerdem gegen den Willen von V einen Flughafen im Süden.\n2. Später stellt der Sicherheitsrat einen Friedensbruch fest. Er hält nicht-militärische Mittel für unzureichend und erlaubt den Mitgliedstaaten, die Versorgungswege in V **bis Juni militärisch zu schützen**. Das Modellland X schützt daraufhin im Mai einen Versorgungsweg. Im August ist X immer noch mit Truppen dort, ohne neue Erlaubnis und ohne Bitte von V.\n\n**Prüfe für beide:** Welche Handlungen sind gedeckt, welche nicht, und worauf stützt du das jeweils?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. W in V**\n\n- **Brücke im Februar: gedeckt.** V hat wirksam darum gebeten, und W bleibt bei Ort (Brücke im Norden), Zweck (sichern) und Zeit (bis März). Grundlage ist also die Zustimmung von V.\n- **Flughafen im Süden: nicht gedeckt.** Die Bitte galt nur für die Brücke, und die Besetzung geschieht sogar gegen den Willen von V. Selbstverteidigung scheidet aus, weil niemand W angegriffen hat, und eine Erlaubnis des Sicherheitsrats gibt es im Fall nicht. Damit verstößt W gegen Art. 2 Abs. 4.\n\n**2. X in V**\n\n- **Schutz des Versorgungswegs im Mai: gedeckt.** Der Rat hat einen Friedensbruch festgestellt (Art. 39), hält nicht-militärische Mittel für unzureichend und erlaubt den militärischen Schutz bis Juni (Art. 42). X ist Mitgliedstaat und hält Zweck und Frist ein. Eine Bitte von V braucht es dafür nicht.\n- **Truppen im August: nicht gedeckt.** Die Erlaubnis ist im Juni ausgelaufen, es gibt keine neue, keine Bitte von V und keinen Angriff, gegen den sich X verteidigen müsste. Dass der Einsatz vorher erlaubt war, reicht nicht. Deshalb verstößt X jetzt gegen Art. 2 Abs. 4.\n\nKurz geprüft: Bei jeder Handlung habe ich gefragt, ob es eine Grundlage gibt (Zustimmung, Rat oder Selbstverteidigung) und ob deren Grenzen bei Ort, Zweck und Zeit eingehalten sind.",
+   "coach": [
+    "**Alle vier Handlungen hast du richtig eingeordnet.** Bei W erkennst du, dass die Zustimmung nur so weit reicht wie die Bitte. Bei X trennst du die befristete Erlaubnis des Rates von der Zeit danach.\n\n**„Völkerrecht auf einen Fall anwenden“ ist damit gemeistert und gespeichert.** Du hast Gewalteinsätze mit der UN-Charta geprüft, das Verhalten an den Vorgaben gemessen und die Wirkung des Verbots abgewogen.\n\nJetzt ist 1 Karteikarte dieser Einheit fällig. Danach käme als nächster Schritt die Prüfungsaufgabe „Raketenangriffe und eine geplante Bahnstrecke“.\n\n**Machen wir zuerst die Karte, oder möchtest du noch bei Fragen zum Völkerrecht bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a751ae7b-5eba-5d90-b4fb-485756454ef6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte ist in der Kartenansicht bereit. Beantworte und bewerte sie dort.\n\nSchreib danach **„weiter“**, dann machen wir mit dem nächsten Schritt weiter, der Prüfungsaufgabe „Raketenangriffe und eine geplante Bahnstrecke“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "b5984c1f-297e-5d37-a058-ac177bf55e68",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Raketenangriffe und eine geplante Bahnstrecke\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile A bis D zusammen in einer Abgabe ab. Rückmeldung gibt es erst nach der vollständigen Abgabe.\n\n---\n\n### Material zum erfundenen Fall\n\nAlle beteiligten Modellländer sind UN-Mitglieder.\n\nSeit Tagen beschießt die Armee von L aus den Raketenstellungen Nord und Süd auf ihrem Gebiet mehrere Städte in P. Nur ein gezielter Beschuss der jeweiligen Stellung kann die dortigen Angriffe rechtzeitig beenden. Dabei genügt es, die Abschussgeräte zu zerstören.\n\nDie Armee von Q könnte die Abschussgeräte in Süd zerstören. Noch vor den Einsätzen von P erhält Q eine Nachricht der Regierung von P. Sie ist zu diesem Zeitpunkt die einzige Äußerung von P zu dem Angriff. Ihr Inhalt ist unbekannt.\n\nP beschießt die Stellung Nord gezielt und zerstört nur die Abschussgeräte. Zusätzlich beschießt es eine stillgelegte Kaserne in L. Von ihr geht keine Gefahr aus. Die Regierung von P erklärt dazu: „L soll für die Angriffe einen Preis zahlen.“ P meldet beide Einsätze sofort dem Sicherheitsrat. L hat keinem Einsatz zugestimmt.\n\nDer Sicherheitsrat stellt einen Friedensbruch fest und empfiehlt Verhandlungen. Weitere Maßnahmen hat er bisher weder beschlossen noch getroffen. Das unbeteiligte Modellland Z erwägt, den Hafen von L mit Kriegsschiffen zu sperren. Es hat keine Bitte um militärische Hilfe erhalten.\n\nMehrere Nachbarstaaten berufen sich öffentlich auf das Gewaltverbot. Sie setzen die Gespräche mit L über eine neue Bahnstrecke aus, bis L den Beschuss beendet. Die Strecke würde den Transport von Lebensmitteln in allen beteiligten Ländern verbilligen.\n\nEin internes Protokoll aus L hält fest: „Wir brauchen die Bahn. Wir sollten über ein Ende des Beschusses verhandeln.“ Gleichzeitig meldet die Armee von L knappe Raketenvorräte. L bietet Gespräche an. Aus Süd wird weiter geschossen.\n\n### Auszüge aus der UN-Charta\n\n**Artikel 2 Absatz 4:** „Alle Mitglieder unterlassen in ihren internationalen Beziehungen jede gegen die territoriale Unversehrtheit oder die politische Unabhängigkeit eines Staates gerichtete oder sonst mit den Zielen der Vereinten Nationen unvereinbare Androhung oder Anwendung von Gewalt.“\n\n**Artikel 51:** „Diese Charta beeinträchtigt im Falle eines bewaffneten Angriffs gegen ein Mitglied der Vereinten Nationen keineswegs das naturgegebene Recht zur individuellen oder kollektiven Selbstverteidigung, bis der Sicherheitsrat die zur Wahrung des Weltfriedens und der internationalen Sicherheit erforderlichen Maßnahmen getroffen hat. Maßnahmen, die ein Mitglied in Ausübung dieses Selbstverteidigungsrechts trifft, sind dem Sicherheitsrat sofort anzuzeigen […].“\n\n**Artikel 39:** „Der Sicherheitsrat stellt fest, ob eine Bedrohung oder ein Bruch des Friedens oder eine Angriffshandlung vorliegt; er gibt Empfehlungen ab oder beschließt, welche Maßnahmen auf Grund der Art. 41 und 42 zu treffen sind, um den Weltfrieden und die internationale Sicherheit zu wahren oder wiederherzustellen.“\n\n**Artikel 42:** „Ist der Sicherheitsrat der Auffassung, dass die in Art. 41 vorgesehenen Maßnahmen unzulänglich sein würden oder sich als unzulänglich erwiesen haben, so kann er mit Luft-, See- oder Landstreitkräften die zur Wahrung oder Wiederherstellung des Weltfriedens und der internationalen Sicherheit erforderlichen Maßnahmen durchführen. Sie können Demonstrationen, Blockaden und sonstige Einsätze der Luft-, See- oder Landstreitkräfte von Mitgliedern der Vereinten Nationen einschließen.“\n\nDie in Artikel 41 genannten Maßnahmen kommen ohne militärische Gewalt aus.\n\n### Aufgaben\n\n**A.** Prüfe anhand von Artikel 2 Absatz 4 und Artikel 51 die beiden Einsätze von P getrennt. Erkläre dazu, welches Verbot berührt ist, ob ein bewaffneter Angriff vorliegt und welche Bedeutung Erforderlichkeit und Verhältnismäßigkeit für jeden Einsatz haben. Berücksichtige den bisherigen Stand im Sicherheitsrat. Gib außerdem an, ob P die Meldepflicht erfüllt hat.\n\n**B.** Angenommen, Q dürfte unmittelbar nach Erhalt der Nachricht die Abschussgeräte in Süd in kollektiver Selbstverteidigung zerstören. Erschließe rückwärts, welche beiden Aussagen die unbekannte Nachricht von P dafür mindestens enthalten müsste. Formuliere eine passende Nachricht in direkter Rede. Erkläre mit den Angaben zu Süd, welche Grenze Q auch nach einer solchen Nachricht beim Einsatz von Gewalt einhalten müsste.\n\n**C.** Der Regierungschef von Z sagt: „Der Sicherheitsrat hat den Friedensbruch festgestellt. Außerdem steht die Blockade ausdrücklich in Artikel 42. Damit dürfen wir den Hafen sperren.“ Beurteile seine Begründung anhand von Artikel 39 und Artikel 42. Erkläre, welche Einschätzung und welche Entscheidung des Rates für eine solche Erlaubnis noch fehlen. Nenne außerdem den Inhalt der bisherigen Empfehlung.\n\n**D.** Eine Abgeordnete sagt: „Solange aus Süd geschossen wird, hat das Gewaltverbot überhaupt nichts bewirkt.“ Beurteile diese Aussage. Erkläre dazu, wie die gemeinsame Regel das Verhalten der Nachbarstaaten und von L beeinflusst haben könnte. Nenne eine weitere mögliche Ursache aus dem Material für das Gesprächsangebot. Wie weit reicht nach diesen Belegen die Wirkung des Verbots?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a751ae7b-5eba-5d90-b4fb-485756454ef6"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0a4f24c6-08a5-56398-3931-1aa1f486e408"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die beiden Einsätze von P**\n\n*Ausgangslage:* L beschießt seit Tagen mit Raketen Städte in P. Damit verletzt L das Gewaltverbot aus Art. 2 Abs. 4, und es liegt ein bewaffneter Angriff im Sinne von Art. 51 vor. Auch die Einsätze von P sind Gewalt gegen das Gebiet eines Staates und berühren dieses Verbot. Erlaubt sind sie nur, wenn die Selbstverteidigung sie deckt, denn L hat nicht zugestimmt und der Rat hat nichts erlaubt.\n\n- **Stellung Nord: gedeckt.** Der Einsatz ist erforderlich, weil nur ein gezielter Beschuss die Angriffe von dort rechtzeitig beenden kann. Er ist verhältnismäßig, weil P nur die Abschussgeräte zerstört, und das genügt.\n- **Kaserne: nicht gedeckt.** Von ihr geht keine Gefahr aus, der Beschuss ist also nicht erforderlich. Das Ziel „einen Preis zahlen“ ist Vergeltung und keine Abwehr, deshalb passt er auch im Verhältnis nicht. Damit verstößt P selbst gegen Art. 2 Abs. 4.\n- **Sicherheitsrat:** Er hat den Friedensbruch festgestellt und Verhandlungen empfohlen, aber noch keine erforderlichen Maßnahmen getroffen. Das Recht auf Selbstverteidigung besteht also weiter.\n- **Meldepflicht:** P hat sie erfüllt, weil es beide Einsätze sofort gemeldet hat. Die Meldung macht den Beschuss der Kaserne aber nicht rechtmäßig.\n\n**B. Die Nachricht an Q**\n\nSie müsste mindestens enthalten, dass P erklärt, Opfer eines bewaffneten Angriffs zu sein, und dass P Q um Hilfe bittet.\n\n„Wir werden von L mit Raketen bewaffnet angegriffen. Wir bitten Q, uns bei der Verteidigung zu helfen und die Abschussgeräte in der Stellung Süd zu zerstören.“\n\n*Grenze:* Auch dann darf Q nur so weit gehen, wie es erforderlich und verhältnismäßig ist und die Bitte reicht. Das heißt: gezielt die Abschussgeräte in Süd zerstören, weil das genügt. Andere Ziele oder eine Bestrafung von L wären nicht gedeckt. Q müsste seinen Einsatz außerdem sofort dem Sicherheitsrat melden.\n\n**C. Die Begründung von Z**\n\nDie Begründung reicht nicht. Nach Art. 39 hat der Rat zwar den Friedensbruch festgestellt. Damit ist aber noch keine Gewalt erlaubt. Bisher hat er nur **empfohlen, zu verhandeln**.\n\nArt. 42 nennt die Blockade nur als etwas, das möglich ist. Es fehlen:\n\n1. die **Einschätzung** des Rates, dass Maßnahmen ohne militärische Gewalt (Art. 41) unzulänglich wären oder sich als unzulänglich erwiesen haben,\n2. eine **Entscheidung** des Rates für militärische Maßnahmen, die Z die Sperrung des Hafens erlaubt.\n\nAuf kollektive Selbstverteidigung kann sich Z auch nicht stützen, weil es keine Bitte um militärische Hilfe bekommen hat. Die Sperrung wäre nach jetzigem Stand ein Verstoß gegen Art. 2 Abs. 4.\n\n**D. Hat das Verbot nichts bewirkt?**\n\n„Überhaupt nichts“ ist zu stark. Eine mögliche Wirkungskette ist: Die Nachbarstaaten berufen sich auf das Gewaltverbot und setzen die Bahngespräche aus. L entgeht dadurch ein Vorteil, den es laut Protokoll braucht („Wir brauchen die Bahn“). Deshalb überlegt L, über ein Ende des Beschusses zu verhandeln, und bietet Gespräche an. Die gemeinsame Regel gibt den Nachbarn dabei einen Maßstab und eine klare Bedingung: Der Beschuss muss enden. Sie nehmen dafür auch selbst einen Nachteil in Kauf, weil die Bahn bei allen Lebensmittel verbilligen würde.\n\nEine andere mögliche Ursache sind die **knappen Raketenvorräte**. L könnte Gespräche anbieten, weil ihm die Munition ausgeht. Vielleicht spielt auch eine Rolle, dass P die Abschussgeräte in Nord zerstört hat.\n\n*Reichweite:* Das Verbot kann mitgewirkt haben, aber die Belege zeigen nicht, wie groß sein Anteil war. Aus Süd wird weiter geschossen, und ein Gesprächsangebot ist noch kein Ende der Gewalt. Das Protokoll spricht für den Einfluss der Bahn, beweist aber nicht, dass L das Verbot selbst als bindend ansieht. Mein Urteil: Das Verbot hat hier möglicherweise über den Druck anderer Staaten etwas bewirkt, den Beschuss aber bisher nicht beendet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Aufgabe ist damit aus meiner Sicht gemeistert und gespeichert. Eine starke Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Einsätze von P** | 3 / 3 | Du hast Nord und Kaserne sauber getrennt, Erforderlichkeit und Verhältnismäßigkeit am Fall begründet und den Stand im Rat und die Meldepflicht beachtet. |\n| **B. Nachricht an Q** | 3 / 3 | Erklärung des Angriffs und Bitte um Hilfe stimmen, die direkte Rede passt, und du begrenzt Q auf die Abschussgeräte in Süd. |\n| **C. Blockade durch Z** | 3 / 3 | Du trennst Feststellung, Empfehlung und Erlaubnis und benennst beide fehlenden Schritte. |\n| **D. Wirkung des Verbots** | 3 / 3 | Du zeigst eine nachvollziehbare Wirkungskette, nennst die knappen Vorräte als andere Ursache und behauptest nicht mehr, als die Belege hergeben. |\n\n**Zum Vergleich mit der Musterlösung:** Inhaltlich deckt sich deine Antwort mit ihr. Zwei Punkte zum Mitnehmen:\n\n- **In C** müsste die Erlaubnis des Rates auch **genau diese Blockade durch Z** umfassen. Bei dir steht das in „die Z die Sperrung des Hafens erlaubt“. Genau darauf solltest du auch künftig achten.\n- **In D** gehst du mit dem Hinweis, dass das Protokoll keine Anerkennung des Verbots als bindend belegt, sogar etwas weiter als die Musterlösung.\n\nAls Nächstes käme **„Die Handlungsfähigkeit der Vereinten Nationen beurteilen“**.\n\n**Gehen wir dorthin weiter, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+      "expectedStateVersion": 48,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a751ae7b-5eba-5d90-b4fb-485756454ef6",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a4f24c6-08a5-56398-3931-1aa1f486e408"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Handlungsfähigkeit der Vereinten Nationen beurteilen\n\nDu weißt schon, wann Gewalt erlaubt ist. Jetzt geht es darum, **wann die UN tatsächlich handeln können** und wie man das bewertet.\n\n**Der Fall:** Im Modellland Daro endet ein Bürgerkrieg. Beide Seiten stimmen einer UN-Mission zu. Polizistinnen und Polizisten sollen nachts am Hafen Streife gehen, weil dort zurückkehrende Geflüchtete bedroht wurden.\n\n**Die Regeln im Sicherheitsrat:**\n\n- Er hat **15 Mitglieder**. China, Frankreich, Russland, das Vereinigte Königreich und die USA sind ständig dabei, 10 weitere werden für zwei Jahre gewählt.\n- Für **Verfahrensfragen**, etwa die Tagesordnung, genügen **9 Ja-Stimmen**.\n- Für **Sachentscheidungen**, etwa eine Mission, braucht es **9 Ja-Stimmen** und **kein Nein eines ständigen Mitglieds** (Veto). Dessen Enthaltung oder Abwesenheit ist kein Veto.\n- Die UN haben **keine eigene ständige Polizei oder Armee**. Jeder Staat entscheidet selbst, ob er Personal schickt.\n\n**Deine erste Einschätzung:** 11 Mitglieder stimmen mit Ja, 4 enthalten sich, darunter ein ständiges Mitglied. Ist die Mission beschlossen? Und kann damit gleich in der ersten Nacht die Streife losgehen? Begründe kurz.\n\nWenn dir etwas davon neu oder unklar ist, frag einfach, dann erkläre ich es an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9305b4ed-472c-5839-9360-2ef6a8cb3304"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.8
+   }
+  }
+ ]
+}

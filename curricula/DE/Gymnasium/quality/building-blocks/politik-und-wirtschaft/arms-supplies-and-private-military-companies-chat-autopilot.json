@@ -1,0 +1,836 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "57ef650d-9f61-5f4c-a450-a4b9807c1e14",
+ "label": "arms-supplies-and-private-military-companies",
+ "title": "Waffenlieferungen und private Militärfirmen",
+ "taskId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+ "contentSha256": "sha256:15c3ad209d94f1402c9afaca4fb5a85b084c84962cbb64b678e37cebe7e2df6b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 119: set_skillpilot_mastery answered CAPABILITY_MISMATCH, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "forms-of-protest",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 163,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/autopilot/walk-autopilot-transcript-163.json",
+   "finalSha256": "sha256:e2763c5132d728f8ba1cdb05fe925c48274ec9b5973fc7f63d16df212cc9cec4",
+   "sha256": "sha256:25d968859276eb674b113eafaeaa09426baa739bbf4194541cc03b2d64f16509",
+   "bytes": 713041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 120,
+   "firstGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+   "chosenBy": "backend",
+   "startedInTurn": 119
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+     "completed": true,
+     "turn": 122,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+     "completed": true,
+     "turn": 126,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 123,
+   "conversation": 25,
+   "stoppedAtGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 124,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d86f0c0026213312ab34b6abb3e8f71474ba6b029e85e66a816e3081f68f2d73",
+    "rubricRevision": "sha256:55ee2f06b9992a3463069663fd5eee2a82a1bc670b9fa5c9de331bb3e2511da8",
+    "fingerprint": "sha256:9d0f5c1cae1365cdad32281e3bef7800428825f3864dda9d6f5becd4ce0cdfcd",
+    "passedAt": "2027-01-01T12:47:28.161102Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 127,
+   "taskCoverage": 1,
+   "handedInTurn": 128,
+   "evaluatedInTurn": 128,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 128,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 128,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d86f0c0026213312ab34b6abb3e8f71474ba6b029e85e66a816e3081f68f2d73",
+    "rubricRevision": "sha256:55ee2f06b9992a3463069663fd5eee2a82a1bc670b9fa5c9de331bb3e2511da8",
+    "fingerprint": "sha256:9d0f5c1cae1365cdad32281e3bef7800428825f3864dda9d6f5becd4ce0cdfcd",
+    "passedAt": "2027-01-01T12:47:28.161102Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+   "toTitle": "Regeln des humanitären Völkerrechts anwenden",
+   "to": {
+    "block": "the-rules-of-war",
+    "unitId": "6bdc34b4-0790-59a0-8cdf-6d30530d719a"
+   },
+   "turn": 128,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 119,
+   "goalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 122,
+   "goalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 126,
+   "goalId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 128,
+   "goalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:44:47.694Z",
+   "endedAt": "2027-01-01T12:45:39.753Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:45:40.618Z",
+   "endedAt": "2027-01-01T12:47:36.031Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e8f886e0-18b7-59639-db25-9d2c04f28cf2": "Waffenlieferungen abwägen",
+  "3064da55-09bb-555ee-f1f5-93bab3fdab2d": "Private Militärfirmen beurteilen",
+  "2257fe6f-190a-5760-891a-9f4662d73f53": "Flugabwehr für Lurin und ein Polizeieinsatz in Varen",
+  "2db09361-d9b5-57560-4db3-75fc7830ac8e": "Regeln des humanitären Völkerrechts anwenden",
+  "72a19484-7fac-5310-8e70-96e9eb337cc3": "Der Angriff auf den Hafen und die Getreidehilfe"
+ },
+ "cost": {
+  "coachUsd": 0.658,
+  "learnerUsd": 0.1507,
+  "totalUsd": 0.8087
+ },
+ "startedAt": "2027-01-01T12:44:47.694Z",
+ "finishedAt": "2027-01-01T12:47:36.031Z",
+ "transcript": [
+  {
+   "index": 119,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Beobachtung und Belege**\n\n**Arbeitsbedingungen:** Weil die Reporterin auf dem Kriegsschiff mitfährt, ist sie beim Angriff nah dabei und kann selbst sehen, was passiert. Begrenzt ist das durch ihren festen Standort: Die Werft verdeckt den Speicher. Außerdem hängt ihr Zugang von Bergmark ab, also von der angreifenden Seite. Ob man ihr Vorgaben gemacht hat, steht nicht im Material.\n\n**„Das Speicherdach wurde in der Zeit um den Angriff beschädigt“:** Das ist gut belegt. Die Hafenkamera zeigt das Dach unmittelbar vorher heil, der Feuerwehrmann unmittelbar danach mit einem großen Loch. Ort und Zeit sind geprüft. Der Radiobericht widerspricht nicht, denn „vom Schiff aus sah ich nur die Werft rauchen“ heißt nicht, dass der Speicher unbeschädigt blieb. Sie konnte ihn gar nicht sehen. Die Aufnahmen legen nahe, dass der Angriff das Loch verursacht hat, den genauen Hergang zeigen sie aber nicht.\n\n**„Die Luftwaffe wollte die Brotversorgung treffen“:** Das ist nicht belegt. Ein Schaden zeigt keine Absicht. Der Speicher könnte auch versehentlich getroffen worden sein, etwa bei einem Angriff auf die Werft. Die Zeitung verbreitet die Deutung und stellt sie neben die Bilder, liefert aber keinen eigenen Beleg für die Absicht. Ursprüngliche Quelle ist die Regierung Ufermarks, also eine Konfliktpartei. Nötig wären zum Beispiel Einsatzbefehle oder Zielangaben.\n\n**B. Die Debatte**\n\n**Gemeinsame Streitfrage:** Soll Talmark zusätzlich zur vereinbarten Lieferung seine Reserve mitschicken, und wenn ja, wie viel?\n\n**Spannweite:**\n- Liste Hainplatz: die ganze Reserve, weil in Ufermark bald das Brot fehlt.\n- Forum Uferweg: die Hälfte, um zusätzlich zu helfen und einen Teil für schlechte Zeiten zu behalten.\n- Landwirtschaftsverband: nichts aus der Reserve, weil Talmark sie bei einer schlechten Ernte selbst braucht.\n\n**Die Einteilung des Gesprächsleiters ist falsch.** Der Verband lehnt nur die Freigabe der Reserve ab, nicht jede Hilfe. Außerdem gibt es nicht nur zwei Seiten, weil das Forum dazwischen liegt. Schon am Sonntag haben Talmark und Seeland unabhängig von der Reserve eine gemeinsame Lieferung aus ihren gewöhnlichen Vorräten zugesagt, die aber nur einen Teil der Lücke deckt.\n\n**C. Urteil zum Vorschlag des Forums**\n\n**Maßstab:** Möglichst viel akute Not verhindern, ohne die eigene Versorgung ganz ungesichert zu lassen. Das ist wichtig, weil Talmark Verantwortung für die eigene Bevölkerung hat und die Reserve erst nach der nächsten Ernte ersetzt werden kann.\n\n**Dafür:** Die Not in Ufermark ist absehbar und die Lieferung vom Sonntag reicht nicht. Die halbe Reserve hilft zusätzlich.\n\n**Starker Einwand (Verband):** Der Ertrag der nächsten Ernte ist unsicher. Fällt sie schlecht aus, reicht die halbe Reserve vielleicht nicht, und Ersatz gibt es dann noch nicht.\n\n**Abwägung:** Für mich wiegt die zusätzliche Hilfe schwerer. Der Mangel in Ufermark steht fest und kommt bald, der Ausfall in Talmark ist nur möglich, und die andere Hälfte bleibt als Puffer. Ich bin also für den Vorschlag, aber mit Vorbehalt: Das Material sagt nicht, wie groß die Reserve ist, wie viel der Lücke die Hälfte schließt und ob der Rest bei einem Ernteausfall reicht.\n\n**Was mein Urteil ändern würde:** Wenn zum Beispiel eine Dürre die Felder in Talmark schwer schädigt und eine schlechte Ernte wahrscheinlich wird, wäre ich dafür, die Reserve zu behalten.\n\n**D. Rückwärts von der früheren Abfahrt**\n\n**Gemeinsame Hilfszusage:** Die Zeitungsbilder und die Briefe haben sie nicht beeinflusst. Die Zusage stammt vom Sonntag, der Angriff war erst am Montag, die Bilder erschienen am Dienstag.\n\n**Wahl des Abfahrtstermins:** Hier ist der Einfluss auf Talmark gut belegt.\n- Mittwoch: Talmark nimmt Seelands Angebot an, und die frühere Abfahrt wird vereinbart.\n- Das interne Protokoll nennt als Grund: „Wegen der Briefe halten wir weiteres Warten politisch für zu riskant.“\n- Die Briefe vom Dienstag verweisen auf die Zeitungsbilder.\n- Am Sonntag wollte Talmark noch warten.\n\nDie Kette ist also: Bilder → Briefe → Sorge vor dem politischen Risiko → Annahme des Angebots.\n\n**Rolle von Seelands Angebot:** Es lag schon am Sonntag vor, ist also keine Folge der Bilder. Es hat die frühere Abfahrt ermöglicht oder erleichtert, weil Seeland die Mehrkosten trägt. Allein hat es Talmark aber nicht zur Zustimmung gebracht. Offen bleibt, ob die Briefe auch ohne die Kostenübernahme gereicht hätten. Für Seeland ist kein Einfluss der Bilder belegt.\n\n**Was sich noch nicht ableiten lässt:** dass das Getreide tatsächlich früher ankommt und die Bedürftigen erreicht. Vereinbart ist nur die frühere Abfahrt. Unterwegs oder bei der Verteilung kann noch etwas schiefgehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Ich habe deine Abgabe bewertet und gespeichert, hier ist die Rückmeldung.\n\n## 12 von 12 Punkten, bestanden\nZum Bestehen waren 10 Punkte nötig. Meiner Einschätzung nach ist diese Prüfung damit geschafft.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Angriff und Belege** | 3/3 | Du hast erklärt, warum die verdeckte Sicht dem Schaden nicht widerspricht, und den Schaden (gut belegt) klar von der Absicht (nicht belegt) getrennt. Auch die Regierung Ufermarks als Quelle stimmt. |\n| **B. Debatte** | 3/3 | Gemeinsame Streitfrage, drei Forderungen mit Gründen, die falsche Zweiteilung widerlegt und die Zusage vom Sonntag genannt. |\n| **C. Urteil** | 3/3 | Offener Maßstab, Abwägung von sicherem Mangel gegen möglichen Ausfall und eine konkrete Bedingung für ein anderes Urteil. |\n| **D. Einfluss rückwärts** | 3/3 | Zusage und Termin sauber getrennt, die Kette mit dem Protokoll belegt, Seelands Angebot richtig eingeordnet und eine offene Frage zur Durchführung genannt. |\n\n**Zum Vergleich mit der Musterlösung:** In C hält sie auch andere Urteile für vertretbar. Vom Standpunkt der Liste Hainplatz aus kann man für die **ganze** Reserve plädieren: Die Not ist absehbar, der Ernteausfall nur möglich. Dein Abwägungsgrund „fest stehender Mangel gegen möglichen Ausfall“ spräche sogar dafür. Um die Hälfte noch fester zu begründen, könntest du ausdrücklich sagen, warum der Puffer trotzdem mehr zählt als die zweite Hälfte für Ufermark. Einen Punkt kostet das nicht.\n\nAls Nächstes käme **„Waffenlieferungen abwägen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "expectedStateVersion": 45,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "CAPABILITY_MISMATCH",
+      "message": "Reload the active exam task and get its evaluation again before grading and saving."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e8f886e0-18b7-59639-db25-9d2c04f28cf2"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "expectedStateVersion": 45,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.3,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Waffenlieferungen abwägen\n\n**Der Fall:** Die Armee eines Nachbarstaats hat im Modellland Orven einen Gebirgspass besetzt. Darüber führt die einzige Straße zu mehreren Dörfern. Orvens Regierung bittet Deutschland um Panzer, um die Straße zurückzuerobern.\n\n**Genügt es für eine Lieferung, dass Orven angegriffen wurde?**\n\nBei der Antwort helfen drei Fragen, die man auseinanderhalten sollte:\n\n1. **Darf Orven sich wehren?** Ja. Artikel 51 der UN-Charta erlaubt die Selbstverteidigung gegen einen bewaffneten Angriff, bis der Sicherheitsrat die erforderlichen Maßnahmen getroffen hat. Deutschland wird allein durch eine Waffenlieferung nicht zur Konfliktpartei.\n2. **Darf Deutschland liefern?** Das wird eigens geprüft. Der Hersteller braucht eine Genehmigung für die Beförderung der Kriegswaffen und eine für die Ausfuhr, sofern dafür keine Allgemeine Genehmigung gilt. Abzulehnen ist etwa bei Gefahr eines Angriffskriegs oder bei eindeutigem Risiko interner Repression, anderer schwerer Menschenrechtsverletzungen oder schwerer Verstöße gegen das humanitäre Völkerrecht. Deshalb kommt es darauf an, wer die Panzer wirklich bekommt und wofür.\n3. **Soll Deutschland liefern?** Was erlaubt ist, ist noch nicht geboten. Hier wägst du mögliche Folgen ab: Die Straße könnte wieder offen sein und Lebensmittel könnten die Dörfer erreichen. Der Gegner könnte aber auch Truppen nachschicken, sodass länger in der Nähe der Dörfer gekämpft wird.\n\n**Dein erster Gedanke:** Angenommen, es gibt keinen zwingenden Ablehnungsgrund. Was müsstest du über die Lage wissen, um für oder gegen die Lieferung zu entscheiden, und was würde für dich am schwersten wiegen?\n\nEine vorläufige Antwort reicht. Du kannst auch zuerst nachfragen, wenn dir an den Regeln etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3064da55-09bb-555ee-f1f5-93bab3fdab2d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich müsste wissen, wer die Panzer wirklich bekommt, ob sie tatsächlich helfen, die Straße zu öffnen, und wie groß die Gefahr ist, dass bei den Kämpfen Zivilisten in den Dörfern getroffen werden. Am schwersten wiegt für mich der Schutz der Dorfbewohner: Ich wäre eher für die Lieferung, wenn ihre Versorgung anders nicht gesichert werden kann und die Kämpfe sie nicht noch stärker gefährden.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du legst deinen Maßstab offen, den Schutz der Dorfbewohner, und knüpfst dein Ja an zwei Bedingungen: Die Versorgung ist anders nicht zu sichern, und die Kämpfe gefährden die Menschen nicht noch stärker. So sieht man auch, wann dein Urteil kippen würde.\n\nEine Ergänzung: Die Frage, wer die Panzer bekommt und wofür, gehört nicht nur zum Abwägen. Sie wird **zuerst rechtlich** geprüft. Greift ein zwingender Ablehnungsgrund, hilft auch ein großer Nutzen für die Dörfer nicht.\n\nJetzt wendest du das selbst auf einen neuen Fall an:\n\n### Gewehre für die Grenzwache\n\nIm Modellland Belan überfallen bewaffnete Gruppen regelmäßig Grenzposten. Die Regierung bittet einen deutschen Hersteller um Maschinengewehre für die Grenzwache. Sie gelten im Fall als Kriegswaffen. Belan gehört nicht zur EU. Der Hersteller will die Waffen auf öffentlichen Straßen zum Hafen bringen und von dort ausführen.\n\nEin zuständiges UN-Gremium hat festgestellt, dass eine besondere Polizeieinheit in Belan friedliche Proteste mit Waffengewalt unterdrückt und damit schwere Menschenrechtsverletzungen begangen hat. Die Grenzwache war daran nicht beteiligt. Allerdings hat sie früher entgegen einer schriftlichen Zusage Waffen an genau diese Polizeieinheit weitergegeben. Beide nutzen noch dasselbe Waffenlager. Wer dort Waffen entnimmt, wird nicht erfasst.\n\nBelan bietet nun ein getrenntes Lager an. Eine unabhängige Prüferin soll dort die Ausgabe jeder Waffe kontrollieren dürfen. Die Regierung hat dem Bau zugestimmt. Das Lager steht noch nicht.\n\n**a)** Erkläre, wofür der Hersteller grundsätzlich zwei Genehmigungen braucht und welche Behörden zuständig sind.\n\n**b)** Unterscheide die Bedeutung des UN-Befunds von der Bedeutung der früheren Weitergabe für die Prüfung dieser Lieferung. Erkläre, wann die Gefahr interner Repression zur Ablehnung zwingt.\n\n**c)** Ein Mitarbeiter sagt: „Die Regierung hat ein eigenes Lager zugesagt. Damit wissen wir genug über die Endverwendung.“ Prüfe den Schluss. Nenne zwei Beobachtungen, die das Angebot glaubwürdiger machen würden.\n\n**d)** Angenommen, die Kontrollen funktionieren inzwischen und die Prüfung ergibt keinen zwingenden Ablehnungsgrund. Empfiehl, ob Deutschland jetzt liefern sollte. Wäge den Schutz der Grenzwache gegen einen begründeten Einwand ab. Nenne eine Bedingung, unter der sich deine Empfehlung ändern würde.\n\nAntworte in deinen eigenen Worten, Stichpunkte mit Begründung genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zwei Genehmigungen**\n- **Beförderung:** Die Maschinengewehre sind Kriegswaffen. Schon der Transport auf öffentlichen Straßen zum Hafen braucht eine Genehmigung nach dem Kriegswaffenkontrollgesetz. Zuständig ist hier, bei einem privaten Hersteller, das Bundeswirtschaftsministerium.\n- **Ausfuhr:** Das Verbringen aus Deutschland nach Belan muss nach dem Außenwirtschaftsrecht genehmigt werden. Zuständig ist das BAFA (Bundesamt für Wirtschaft und Ausfuhrkontrolle).\n- Eine Genehmigung ersetzt die andere nicht.\n\n**b) UN-Befund und frühere Weitergabe**\n- **UN-Befund:** Er zeigt, dass es in Belan schwere Menschenrechtsverletzungen gibt und wer sie begangen hat, nämlich die Polizeieinheit. Er belegt nicht, dass die Grenzwache selbst beteiligt war.\n- **Frühere Weitergabe:** Sie stellt die Verbindung zu dieser Lieferung her. Die Gewehre könnten wieder bei der Polizei landen, obwohl es eine schriftliche Zusage gab. Das gemeinsame Lager ohne Erfassung macht das leicht möglich.\n- **Ablehnung:** Sie ist zwingend, wenn ein eindeutiges Risiko besteht, dass die gelieferten Waffen zu interner Repression benutzt werden. Es muss noch nicht passiert sein. Ein allgemein schlechter Ruf des Staates reicht aber nicht allein, es kommt auf Empfänger und Verwendung an. Im jetzigen Zustand würde ich das Risiko als eindeutig ansehen und ablehnen.\n\n**c) „Damit wissen wir genug“**\nDer Schluss stimmt nicht. Eine Zusage ist noch keine Kontrolle. Das Lager steht noch nicht, und eine schriftliche Zusage wurde schon einmal gebrochen. Auch ein eigenes Lager verhindert nicht, dass Waffen nach der Ausgabe weitergereicht werden.\n\nGlaubwürdiger wäre das Angebot, wenn man beobachtet:\n1. Das getrennte Lager ist fertig und in Betrieb, und die Polizeieinheit hat keinen Zugang.\n2. Die Prüferin kann auch unangekündigt kontrollieren, jede Ausgabe und Rückgabe ist mit Seriennummer und Person erfasst, und die Bestände stimmen über mehrere Monate.\n\n**d) Empfehlung**\nIch würde liefern, aber nur eine begrenzte Stückzahl, die zum Bedarf an den Grenzposten passt, und mit fortlaufenden Kontrollen.\n- **Dafür:** Die Grenzwache wird regelmäßig überfallen. Mit besserer Ausrüstung kann sie sich und die Grenze eher schützen.\n- **Einwand:** Gewehre halten sehr lange. Die Regierung kann später die Regeln ändern oder die Prüferin ausweisen, und dann lassen sich die Waffen kaum zurückholen. Außerdem hat dieselbe Regierung eine Polizei, die Proteste gewaltsam unterdrückt.\n- **Abwägung:** Der Schutz wiegt für mich schwerer, weil die Überfälle jetzt stattfinden und die Kontrollen laut Annahme funktionieren. Der Einwand bleibt aber bestehen, deshalb nur schrittweise liefern.\n- **Änderung:** Wenn auch nur eine Waffe bei der Polizeieinheit auftaucht oder die Prüferin nicht mehr kontrollieren darf, wäre ich gegen jede weitere Lieferung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Waffenlieferungen abwägen“ ist nach meiner Einschätzung erreicht und gespeichert.** Du hast die Regeln selbst auf einen neuen Fall angewendet und ein begründetes Urteil gefällt.\n\n- **a)** Du hast Beförderung und Ausfuhr getrennt und die Behörden richtig zugeordnet.\n- **b)** Das ist besonders gelungen: Der UN-Befund zeigt das Problem im Land, erst die frühere Weitergabe verbindet es mit dieser Lieferung. Richtig ist auch, dass ein eindeutiges Risiko genügt und noch nichts passiert sein muss.\n- **c)** Du trennst Zusage und Kontrolle, und deine beiden Beobachtungen lassen sich überprüfen.\n- **d)** Du wägst Schutz und Einwand ab, begrenzt die Lieferung und sagst klar, wann du anders urteilen würdest.\n\n**Eine Feinheit zu d):** Deine Änderungsbedingung greift erst, wenn schon etwas schiefgegangen ist. Du könntest zusätzlich ein Frühwarnzeichen nennen, etwa wenn Bestände nicht stimmen oder eine Kontrolle verschoben wird.\n\nAls Nächstes kommt **„Private Militärfirmen beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Waffenlieferungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Waffenlieferungen abwägen“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Private Militärfirmen beurteilen\n\nDie Leitfrage dazu: **Wenn ein Staat eine militärische Aufgabe an eine Firma vergibt, wer kontrolliert sie dann, und wer muss sich verantworten?**\n\n**Der Fall:** Im Modellland Davin herrscht ein bewaffneter Konflikt. Die Regierung bezahlt eine Firma aus dem Modellland Ulmar dafür, Lastwagen mit Lebensmitteln zu begleiten und Angriffe abzuwehren. An einer Sperre halten bewaffnete Beschäftigte der Firma einen Fahrer stundenlang fest.\n\nEin Offizier der Regierung darf den Einsatz stoppen, bekommt aber erst am Monatsende einen Bericht der Firma. Der Fahrer will wissen, wer das Festhalten angeordnet hat. Die Regierung verweist ihn an die Firma, die Firma verweist ihn an die Regierung.\n\n**Dein erster Gedanke:** Welche Aufgabe hat die Firma hier übernommen, und wo siehst du eine Lücke bei der Kontrolle oder bei der Verantwortung?\n\nEine vorläufige Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon früher an diesem Ziel gearbeitet hast, schreib mir auch kurz, was du dabei gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2db09361-d9b5-57560-4db3-75fc7830ac8e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Firma übernimmt eine Sicherheitsaufgabe mit Waffengewalt, die eigentlich nah an staatlichem Gewaltmonopol liegt, und die Kontrolle ist lückenhaft, weil der Offizier erst am Monatsende einen Bericht von der Firma selbst bekommt. Bei der Verantwortung schieben sich Regierung und Firma das Festhalten gegenseitig zu, sodass der Fahrer nicht weiß, wer es angeordnet hat und wo er sich beschweren kann.",
+   "coach": [
+    "Das ist ein guter Start. Du hast beide Probleme getrennt: Bei der Kontrolle erfährt der Offizier zu spät und nur von der Firma selbst, was passiert. Bei der Verantwortung bleibt offen, wer gehandelt und wer angeordnet hat.\n\n**Eine Ergänzung zur Aufgabe:** Beauftragt ist der Schutz der Transporte vor Angriffen. Dass die Firma auch Menschen festhalten darf, folgt daraus nicht.\n\nJetzt fehlt noch, eine Regelung zu beurteilen. Dafür bekommst du einen neuen Fall.\n\n**Ein Vertrag für die Bewachung eines Flugplatzes**\n\nIm Modellland Rovin herrscht ein bewaffneter Konflikt. Die Regierung des Modelllands Elar betreibt mit Rovins Zustimmung einen Flugplatz für Hilfsflüge in Rovin. Elar beauftragt eine private Militärfirma aus dem Modellland Meren mit der Bewachung. Die Firma erhält für jede zusätzlich eingesetzte Wachkraft mehr Geld. Ihre Leiterin bestimmt allein, wie viele Kräfte sie einsetzt.\n\nDie Regierung von Elar hat vor Vertragsbeginn die Ausbildung der Wachleute geprüft. Rovins Behörden dürfen den Flugplatz betreten und bei Gefahr den Wachdienst stoppen. Sie erfahren bisher nur durch Beschwerden von Vorfällen. Die Firma führt ein Verzeichnis aller Wachleute und ihrer Schichten. Sie darf Beschwerden gegen ihr Personal selbst abschließend beurteilen. Andere Stellen erhalten ihre Unterlagen nicht.\n\n**Der Vorschlag:** Elar will eine unabhängige Stelle einrichten, die Beschwerden unmittelbar entgegennimmt, alle Unterlagen einsehen darf und Vorwürfe zügig untersucht.\n\n**Deine Aufgabe:** Beurteile, wie gut diese Regel\n1. die Kontrolle während des Einsatzes und\n2. die spätere Klärung der Verantwortung verbessert.\n\nErgänze dann eine Regel für die wichtigste Lücke, die noch bleibt, und begründe, warum sie hilft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kontrolle während des Einsatzes**\n\nDie Stelle verbessert sie etwas. Beschwerden gehen nicht mehr nur an die Firma, und bei zügiger Untersuchung erfährt man von Problemen, solange der Einsatz noch läuft. Rovin darf schon jetzt bei Gefahr stoppen, bekäme dafür aber erst dann bessere Informationen, wenn die Stelle ihre Erkenntnisse auch an Rovins Behörden weitergeben muss. Das steht im Vorschlag nicht. Außerdem wird sie erst aktiv, wenn sich jemand beschwert. Vorfälle, bei denen sich Betroffene nicht trauen oder die Stelle nicht kennen, bleiben unbemerkt.\n\n**2. Spätere Klärung der Verantwortung**\n\nHier hilft sie mehr. Sie darf alle Unterlagen sehen, also auch das Verzeichnis mit Wachleuten und Schichten. So lässt sich eher feststellen, wer gehandelt hat, und die Firma urteilt nicht mehr allein in eigener Sache. Offen bleibt aber, wer etwas angeordnet hat, wenn Befehle nicht dokumentiert werden. Auch ist nicht geregelt, ob die Firma die Beschwerde weiterhin „abschließend“ beurteilen darf und was aus dem Ergebnis der Stelle folgt. Untersuchen ist noch nicht bestrafen oder entschädigen.\n\n**Ergänzende Regel**\n\nAls wichtigste Lücke sehe ich die fehlenden Folgen. Meine Regel: Die Feststellungen der Stelle ersetzen die abschließende Entscheidung der Firma. Bei Verdacht auf eine Straftat muss die Stelle den Fall an die zuständige Justiz in Rovin oder Elar weiterleiten. Außerdem muss sie Rovins Behörden sofort über schwere Vorwürfe informieren.\n\nDas hilft, weil die Firma sich dann nicht mehr selbst freisprechen kann, Betroffene eine Chance auf Konsequenzen haben und Rovin rechtzeitig stoppen kann. Eine Grenze bleibt: Ob wirklich jemand vor Gericht kommt, hängt davon ab, welches Recht gilt und ob die Justiz im Konflikt überhaupt arbeitet.",
+   "coach": [
+    "In meiner Einschätzung hast du dieses Lernziel erreicht: **„Private Militärfirmen beurteilen“ ist als gemeistert gespeichert.**\n\nDas ist dir besonders gut gelungen:\n- **Zwei Zeitpunkte getrennt:** Du hast die Kontrolle im laufenden Einsatz und die spätere Klärung der Verantwortung einzeln beurteilt und begründet, warum die Regel bei der zweiten mehr hilft.\n- **Grenzen des Vorschlags erkannt:** Die Stelle wird erst bei Beschwerden aktiv, muss Rovin nichts mitteilen, und aus ihrer Untersuchung folgt noch nichts.\n- **Eigene Regel:** Sie setzt genau an der Lücke an, die du für die wichtigste hältst, und du nennst auch, was sie nicht garantieren kann.\n\nAls Nächstes steht die Prüfungsaufgabe **„Flugabwehr für Lurin und ein Polizeieinsatz in Varen“** an (12 Punkte). Du bearbeitest sie allein und gibst einmal vollständig ab, Hinweise gibt es dabei nicht.\n\nMöchtest du jetzt zur Prüfung weitergehen, oder hast du vorher noch Fragen zu den privaten Militärfirmen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3064da55-09bb-555ee-f1f5-93bab3fdab2d",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Flugabwehr für Lurin und ein Polizeieinsatz in Varen\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung einmal vollständig. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n### Material zur Flugabwehr\n\nDie Modellländer Lurin und Varen gehören nicht zur EU. Lurin wird aus der Luft angegriffen. Es bittet Deutschland um Flugabwehrraketen zum Schutz seines einzigen Flughafens. Dort landen Flugzeuge mit dringend benötigten Medikamenten. Die Fluggesellschaften wollen die Flüge einstellen, wenn eine sichere Landung nicht mehr möglich ist.\n\nDeutschland hat seinem Bündnispartner Lurin zugesagt, Hilfsanfragen rasch zu prüfen. Eine bestimmte Hilfe ist nicht vereinbart. Die angreifende Regierung droht, bei einer Lieferung zusätzlich Lurins bisher verschonten Handelshafen anzugreifen. Ob sie die Drohung umsetzt, ist offen.\n\nEin deutscher Hersteller will die Raketen auf öffentlichen Straßen zur Grenze bringen. Sie gelten als Kriegswaffen. Keine Allgemeine Genehmigung greift. Ein zuständiges UN-Gremium hat schwere Menschenrechtsverletzungen durch Lurins Gefängnisverwaltung festgestellt. Sie hält Menschen wegen friedlicher Kritik an der Regierung willkürlich fest. Die Flugabwehr untersteht einer anderen Behörde. Verlässliche Unterlagen belegen, dass nur Lurins Flugabwehr die Raketen zur Abwehr von Luftangriffen auf den Flughafen einsetzen soll.\n\n### Material zum Polizeieinsatz\n\nVaren hat wegen eines vorübergehenden Personalmangels ausnahmsweise eine private Militärfirma für Polizeiaufgaben bei einer Demonstration bezahlt. Die Polizei darf den Einsatz stoppen. Sie verfolgt ihn aus einer entfernten Zentrale über Funk.\n\nDie Versammlung bleibt friedlich. Eine Wachfrau stößt auf Befehl einen Teilnehmer zu Boden. Eine stumme Aufnahme zeigt, wie die Wachfrau den Teilnehmer zu Boden stößt. Sowohl der Polizeileiter als auch die Firmenleiterin konnten ihr über Funk Befehle geben. Der Funkverkehr wurde nicht gespeichert.\n\nFür künftige Einsätze liegen zwei Vorschläge vor.\n- **Regel Aufsicht**. Eine Polizeibeamtin vor Ort beobachtet den Einsatz und darf sofort eingreifen. Sie schreibt anschließend einen Bericht ohne Namen.\n- **Regel Nachweis**. Alle Befehle und Gewalteinsätze werden mit Namen, Zeit und Anlass festgehalten. Eine unabhängige Stelle erhält die Unterlagen am Folgetag und untersucht Vorwürfe zügig.\n\n### Regeln für die Prüfung, vereinfacht\n\nFür die gewerbliche Lieferung gelten § 3 Absatz 3 Kriegswaffenkontrollgesetz und § 8 Außenwirtschaftsverordnung. Nach dem zweiten EU-Kriterium verlangen Feststellungen zuständiger UN-Gremien über schwere Menschenrechtsverletzungen besondere Sorgfalt im Einzelfall. Die Ausfuhr ist abzulehnen, wenn ein eindeutiges Risiko besteht, dass die Waffen zur internen Repression oder dazu eingesetzt werden, andere schwere Menschenrechtsverletzungen zu begehen oder zu ermöglichen. Ein eindeutiges Risiko, mit den Waffen schwere Verstöße gegen das humanitäre Völkerrecht zu begehen, ist ein eigener Ablehnungsgrund.\n\nBei Demonstrationen muss der Staat auch für das Verhalten privater Polizeikräfte einstehen. Gewaltfreie Mittel haben Vorrang. Gewalt muss einem rechtmäßigen Zweck dienen, erforderlich und verhältnismäßig sein. Der Staat muss Vorwürfe rechtswidriger Gewalt zügig, wirksam und unparteiisch untersuchen und Betroffenen wirksamen Rechtsschutz gewähren.\n\n---\n\n### Aufgaben\n\n**A.** Eine Abgeordnete sagt über Lurin: „Nach dem UN-Befund ist jede Waffenlieferung dorthin verboten.“ Prüfe diese Aussage anhand der EU-Regeln und der Angaben zur Endverwendung. Erkläre, was die interne Repression in Lurin für die Entscheidung über die Raketen bedeutet und was noch offenbleibt. Nenne außerdem für die beiden erforderlichen Genehmigungen jeweils den Gegenstand und die zuständige Behörde.\n\n**B.** Nimm für diesen Teil an, dass die gesamte rechtliche Prüfung keinen zwingenden Ablehnungsgrund ergeben hat. Ein Abgeordneter sagt: „Die Raketen dienen der Verteidigung. Also kann die Lieferung die Kämpfe nicht ausweiten.“ Prüfe seinen Schluss. Empfiehl, ob Deutschland die Lieferung jetzt genehmigen sollte. Erkläre dazu je eine mögliche Folge für und gegen die Lieferung mit den Zwischenschritten. Benenne deine Maßstäbe und begründe, welcher Grund schwerer wiegt. Beziehe die Bündniszusage in deine Abwägung ein. Nenne eine Veränderung der Lage, die dein Urteil ändern würde.\n\n**C.** Rekonstruiere für den Vorfall in Varen zwei mögliche Befehlswege. Zeige, was die Aufnahme in beiden Fällen belegt und was offenbleibt. Erkläre, welche Aufgabe die Firma übernommen hat und weshalb sich der Staat bei keinem der beiden Abläufe von seiner Verantwortung freisprechen kann. Nenne einen Beleg, der zwischen den beiden Abläufen unterscheiden könnte.\n\n**D.** Beurteile beide vorgeschlagenen Regeln für Varen. Prüfe für jede, wie gut sie ein Eingreifen während des Einsatzes und die spätere Klärung der Verantwortung ermöglicht. Begründe, welche Regel für den geschilderten Fall den größeren Fortschritt brächte, wenn zunächst nur eine eingeführt werden könnte. Nenne eine verbleibende Lücke der gewählten Regel und ergänze die Regel so, dass sie diese Lücke schließt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussage der Abgeordneten**\n\nDie Aussage ist so nicht richtig. Der UN-Befund führt nicht automatisch zu einem Verbot, sondern verlangt besondere Sorgfalt im Einzelfall. Abzulehnen ist die Ausfuhr, wenn ein eindeutiges Risiko besteht, dass *diese Waffen* zur internen Repression oder zu anderen schweren Menschenrechtsverletzungen eingesetzt werden oder diese ermöglichen.\n\n- Die Repression ist real: Die Gefängnisverwaltung hält Kritiker willkürlich fest. Deutschland muss deshalb genau prüfen, ob die Raketen dabei eine Rolle spielen könnten.\n- Nach den verlässlichen Unterlagen soll nur die Flugabwehr, eine andere Behörde, die Raketen gegen Luftangriffe auf den Flughafen einsetzen. Flugabwehrraketen taugen auch kaum dazu, Menschen festzunehmen oder festzuhalten. Nach diesen Angaben sehe ich beim zweiten Kriterium kein eindeutiges Risiko.\n- Offen bleibt, ob ein eindeutiges Risiko schwerer Verstöße gegen das humanitäre Völkerrecht besteht, ob die übrigen EU-Kriterien erfüllt sind (z. B. Folgen für den Konflikt, Gefahr der Weitergabe) und wie die Regierung politisch entscheidet. \"Kein zwingender Grund aus Kriterium 2\" heißt also noch nicht \"genehmigt\".\n\nDie zwei Genehmigungen:\n1. Nach § 3 Abs. 3 KrWaffKontrG: Gegenstand ist die Beförderung der Kriegswaffen zur Ausfuhr, hier auf der Straße zur Grenze. Zuständig ist bei gewerblichen Lieferungen das Bundeswirtschaftsministerium.\n2. Nach § 8 AWV: Gegenstand ist die Ausfuhr der Raketen nach Lurin. Zuständig ist das Bundesamt für Wirtschaft und Ausfuhrkontrolle (BAFA). Eine Allgemeine Genehmigung greift nicht.\n\n**B. Schluss des Abgeordneten und Empfehlung**\n\nDer Schluss ist falsch. Der Verteidigungszweck sagt, wozu die Raketen eingesetzt werden sollen, aber nicht, wie der Gegner reagiert. Er droht ja gerade bei einer Lieferung mit Angriffen auf den Handelshafen.\n\n- **Für die Lieferung:** Raketen kommen an → Angriffe auf den Flughafen können eher abgewehrt werden → sichere Landungen bleiben möglich → die Gesellschaften fliegen weiter → Kranke bekommen ihre Medikamente.\n- **Gegen die Lieferung:** Deutschland liefert → der Angreifer setzt seine Drohung um → der bisher verschonte Hafen wird getroffen → Zivilisten werden gefährdet und andere Einfuhren fallen aus → der Konflikt weitet sich aus.\n\n**Maßstäbe:** Schutz von Leben und Versorgung, Wahrscheinlichkeit der Folge, ihre Schwere und Bündnisverlässlichkeit.\n\n**Empfehlung:** Deutschland sollte jetzt genehmigen, mit der Bedingung, dass die Raketen bei der Flugabwehr bleiben und nur zum Schutz des Flughafens dienen. Schwerer wiegt für mich der Schutz des Flughafens: Er wird schon angegriffen, es ist der einzige, und ohne sichere Landung fallen dringend benötigte Medikamente weg. Der Schaden am Hafen wäre auch schwer, ist aber unsicher. Außerdem würde ein Verzicht wegen der Drohung dem Angreifer zeigen, dass Drohen wirkt. Dass er den Hafen dann wirklich verschont, ist nicht garantiert.\n\nDie Bündniszusage verpflichtet zur raschen Prüfung, nicht zur Lieferung. Sie spricht dafür, schnell zu entscheiden, und gibt der Hilfe zusätzlich etwas Gewicht, ersetzt aber die Abwägung nicht.\n\n**Mein Urteil würde sich ändern,** wenn es verlässliche Hinweise gäbe, dass der Angriff auf den Hafen bei einer Lieferung fest vorbereitet ist, der Hafen nicht geschützt werden kann und die Versorgung der Bevölkerung stärker von ihm abhängt als vom Flughafen. Dann würde ich vorerst nicht genehmigen.\n\n**C. Vorfall in Varen**\n\n- **Weg 1:** Polizeileiter in der Zentrale → Funkbefehl → Wachfrau → Stoß.\n- **Weg 2:** Firmenleiterin → Funkbefehl → Wachfrau → Stoß.\n\nDie Aufnahme belegt in beiden Fällen, dass die Wachfrau den Teilnehmer zu Boden gestoßen hat. Weil sie stumm ist, bleibt offen, wer den Befehl gab, wie er lautete und welcher Anlass genannt wurde. Dass es einen Befehl gab, steht im Sachverhalt, nicht in der Aufnahme.\n\nDie Firma hat eine Polizeiaufgabe übernommen, also eine staatliche Aufgabe, bei der Gewalt gegen Versammlungsteilnehmer angewendet werden kann. Der Staat muss für private Polizeikräfte bei Demonstrationen einstehen. Das gilt bei Weg 1, weil sein eigener Beamter befohlen hat, und bei Weg 2, weil er die Firma eingesetzt hat und den Einsatz stoppen konnte. Auslagern befreit ihn nicht. Er muss zügig und unparteiisch untersuchen und Rechtsschutz gewähren. Da die Versammlung friedlich war, ist auch kein Grund erkennbar, warum der Stoß erforderlich und verhältnismäßig gewesen sein sollte. Die Wachfrau und die befehlende Person können daneben selbst verantwortlich sein.\n\n**Unterscheidender Beleg:** ein Verbindungs- oder Geräteprotokoll des Funks, das zeigt, welches Gerät unmittelbar vor dem Stoß gesendet hat, falls so etwas gespeichert ist. Sonst eine glaubhafte Aussage einer Person, die in der Zentrale oder neben der Firmenleiterin den Befehl gehört hat.\n\n**D. Die zwei Regeln**\n\n| | Eingreifen während des Einsatzes | Spätere Klärung |\n|---|---|---|\n| Aufsicht | stark: Beamtin sieht selbst und darf sofort eingreifen. Einen plötzlichen Stoß verhindert sie aber nicht sicher. | schwach: Bericht ohne Namen, keine unabhängige Untersuchung vorgesehen |\n| Nachweis | schwach: Unterlagen kommen erst am Folgetag. Höchstens wirkt abschreckend, dass Namen festgehalten werden. | stark: Name, Zeit, Anlass, unabhängige und zügige Untersuchung |\n\n**Wahl: Regel Nachweis.** Im geschilderten Fall ist das Hauptproblem, dass niemand feststellen kann, wer den Stoß befohlen hat. Genau das würde die Regel ändern und damit auch Rechtsschutz ermöglichen. Die Polizei kann außerdem schon jetzt stoppen, wenn auch nur aus der Ferne. Der Preis dieser Wahl ist, dass ein Eingreifen vor Ort kaum besser wird.\n\n**Verbleibende Lücke:** Die Regel sagt nicht, wer die Befehle festhält. Macht das die Firma oder die Polizei selbst im Nachhinein, können Einträge fehlen oder geschönt sein.\n\n**Ergänzung:** Befehle dürfen nur über einen Funkkanal gegeben werden, der automatisch und unveränderbar mit Sprecherkennung und Uhrzeit aufzeichnet. Die unabhängige Stelle bekommt die Originalaufnahme direkt. Ohne funktionierende Aufzeichnung darf die Firma nicht eingesetzt werden. So hängt der Nachweis nicht von den Angaben der Beteiligten ab. Mündliche Anweisungen direkt vor Ort erfasst das allerdings nur, wenn man sie verbietet oder zusätzlich Körpermikrofone vorschreibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nIn meiner Einschätzung hast du die Prüfung **„Flugabwehr für Lurin und ein Polizeieinsatz in Varen“** sehr gut gelöst. Sie ist **als gemeistert gespeichert**.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** UN-Befund und Genehmigungen | 3/3 | Du trennst die besondere Sorgfalt von der Pflicht zur Ablehnung, argumentierst mit Zuständigkeit und Endverwendung und hältst offen, was noch zu prüfen ist. Beide Genehmigungen sind richtig zugeordnet. |\n| **B** Abwägung | 3/3 | Du widerlegst den Schluss, erklärst beide Folgen in Schritten, benennst Maßstäbe, ordnest die Bündniszusage richtig ein und nennst eine Bedingung für ein anderes Urteil. |\n| **C** Befehlswege | 3/3 | Du trennst sauber, was die Aufnahme zeigt und was nur im Sachverhalt steht. Die Verantwortung des Staates begründest du für beide Wege. |\n| **D** Regelvergleich | 3/3 | Du prüfst beide Regeln in beiden Hinsichten, begründest deine Wahl am Vorfall und schließt die benannte Lücke konkret. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Die Musterlösung hält auch eine Ablehnung für vertretbar, wenn man die Gefahr am Hafen höher gewichtet. Entscheidend ist die Begründung, nicht das Ergebnis.\n- **D:** Sie schlägt als Ergänzung eine Polizeibeamtin vor Ort vor, die die Befehle mithört und eingreifen darf. Damit wird das schwache Eingreifen gestärkt, das du als Preis deiner Wahl genannt hast. Deine Ergänzung sichert dagegen den Nachweis selbst ab. Beides ist gut begründbar.\n\nAls nächstes Thema folgt **„Regeln des humanitären Völkerrechts anwenden“**. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+      "expectedStateVersion": 48,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2257fe6f-190a-5760-891a-9f4662d73f53",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 32
+   }
+  }
+ ]
+}

@@ -1,0 +1,992 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ad1ee049-0661-521c-a45d-d133adae4025",
+ "label": "images-of-war",
+ "title": "Bilder vom Krieg",
+ "taskId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+ "contentSha256": "sha256:25c943b82b1e0eba47eb7843ede07b79b5a6deaa2a8d09c4320d9ad4181d93bb",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback images-of-war: passed after 2 evaluation reads",
+  "connector: turn 119: set_skillpilot_mastery answered CAPABILITY_MISMATCH, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "forms-of-protest",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 163,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/autopilot/walk-autopilot-transcript-163.json",
+   "finalSha256": "sha256:e2763c5132d728f8ba1cdb05fe925c48274ec9b5973fc7f63d16df212cc9cec4",
+   "sha256": "sha256:25d968859276eb674b113eafaeaa09426baa739bbf4194541cc03b2d64f16509",
+   "bytes": 713041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 107,
+   "firstGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+   "chosenBy": "backend",
+   "startedInTurn": 106
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+     "completed": true,
+     "turn": 109,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+     "completed": true,
+     "turn": 113,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+     "completed": true,
+     "turn": 117,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 110,
+   "conversation": 23,
+   "stoppedAtGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 111,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:977b1dc8d3a4d0a251dd7d500be741a45227a03707e85af624463dbe191033bf",
+    "rubricRevision": "sha256:e64ccc52d7cbc98f66ebab34f0c4085d50d09abb76e3245ba1817a14b0cb08fd",
+    "fingerprint": "sha256:b760a27d87e79cf3f04da4df0248f3f6314843a53c135fa89e3fab8a6dd03515",
+    "passedAt": "2027-01-01T12:44:38.685729Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 118,
+   "taskCoverage": 1,
+   "handedInTurn": 119,
+   "evaluatedInTurn": 119,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 119,
+   "evaluationReads": 2,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 119,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:977b1dc8d3a4d0a251dd7d500be741a45227a03707e85af624463dbe191033bf",
+    "rubricRevision": "sha256:e64ccc52d7cbc98f66ebab34f0c4085d50d09abb76e3245ba1817a14b0cb08fd",
+    "fingerprint": "sha256:b760a27d87e79cf3f04da4df0248f3f6314843a53c135fa89e3fab8a6dd03515",
+    "passedAt": "2027-01-01T12:44:38.685729Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+   "toTitle": "Waffenlieferungen abwägen",
+   "to": {
+    "block": "arms-supplies-and-private-military-companies",
+    "unitId": "57ef650d-9f61-5f4c-a450-a4b9807c1e14"
+   },
+   "turn": 119,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 106,
+   "goalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 109,
+   "goalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 117,
+   "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 119,
+   "goalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:41:20.943Z",
+   "endedAt": "2027-01-01T12:42:04.598Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:42:05.478Z",
+   "endedAt": "2027-01-01T12:44:46.863Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1": "Kriegsberichterstattung beurteilen",
+  "3ac699e1-8d54-5ead-b820-47dd848737d2": "Eine außenpolitische Debatte auswerten",
+  "f678d765-3cb9-57bec-04b3-144ee7dd944c": "Medien als Akteure internationaler Politik beurteilen",
+  "72a19484-7fac-5310-8e70-96e9eb337cc3": "Der Angriff auf den Hafen und die Getreidehilfe",
+  "e8f886e0-18b7-59639-db25-9d2c04f28cf2": "Waffenlieferungen abwägen",
+  "25c49689-0d5c-5f59-92e3-d0277dd10c13": "Eine Wohnung, ein Beruf und die Hilfe nach dem Hochwasser"
+ },
+ "cost": {
+  "coachUsd": 0.7823,
+  "learnerUsd": 0.1717,
+  "totalUsd": 0.954
+ },
+ "startedAt": "2027-01-01T12:41:20.943Z",
+ "finishedAt": "2027-01-01T12:44:46.863Z",
+ "transcript": [
+  {
+   "index": 106,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wohnung**\n\nBeim Auszug Ende Juni könnte Ina die Wohnung sofort ihrem Sohn geben. Paul hätte aber erst ab 1. Oktober eine neue Wohnung, ihm würde also von Juli bis September (3 Monate) Wohnraum fehlen. Das ist eine Härte, weil angemessener Ersatz zu zumutbaren Bedingungen fehlt. Bei der Fortsetzung bis Ende September bleibt Paul diese Zeit in der Wohnung.\n\n§ 574 BGB begrenzt Inas Freiheit, über ihre Wohnung zu verfügen, trotz wirksamer Kündigung für eine gewisse Zeit. Dadurch schützt er Pauls Freiheit, sein Leben ohne drohende Wohnungslosigkeit zu planen und nicht irgendein unzumutbares Angebot annehmen zu müssen.\n\nDer neue Mietvertrag zeigt, dass Pauls Härte auf drei Monate begrenzt ist. Inas Interesse (der weite Arbeitsweg ihres Sohnes) wird also nur aufgeschoben, nicht aufgegeben. Fällt die Ersatzwohnung weg, muss neu abgewogen werden: Wie lange fehlt Ersatz voraussichtlich, sucht Paul weiter gründlich, und wie dringend ist der Bedarf des Sohnes inzwischen? Ein längeres Bleiben folgt daraus nicht automatisch.\n\nGrenze: Der Widerspruch ist ausgeschlossen, wenn die Vermieterin fristlos kündigen darf. Das darf Ina hier nicht.\n\n**B. Ehe**\n\nDer Schluss ist falsch. Freiheit zeigt sich nicht nur darin, was man tut, sondern auch darin, was man rechtlich wählen darf. 1976 war der Frau der Haushalt gesetzlich zugewiesen, und bezahlt arbeiten durfte sie nur, soweit das damit vereinbar war. 1978 entscheiden beide gemeinsam und beide dürfen arbeiten. Dieselbe Aufteilung ist jetzt eine Vereinbarung zwischen Gleichberechtigten.\n\nAndere Aufteilung: Die Frau arbeitet Vollzeit, der Mann führt überwiegend den Haushalt. 1978 können sie das gemeinsam vereinbaren, wenn beide Rücksicht nehmen. 1976 hätte die Frau das nur gedurft, soweit es mit ihren Pflichten, vor allem der Haushaltsführung, vereinbar war.\n\nGrenze heute: Beide müssen bei Wahl und Ausübung der Arbeit aufeinander und auf die Familie Rücksicht nehmen. Die frühere Regel wurde am 1. Juli 1977 abgelöst.\n\n**C. Hochwasser: Stimmen und Rechtswege**\n\nDer Einwand des Vertreters stützt für sich genommen eine Petition nach Art. 17 GG, also die Bitte an den Bundestag, das Gesetz zu ändern. Das Gesetz schließt Kopien ausdrücklich aus, deshalb kann die Behörde nicht einfach zahlen. Dass die Regel ihrem Zweck schlecht dient, belegt allein noch keinen Verstoß gegen das Grundgesetz.\n\n- Vertreter: Sein Maßstab ist der Bedarf bzw. der Zweck (rasch wieder arbeitsfähig). Er nimmt stillschweigend an, dass die Bestätigungen von Händler und Bank genügen und keine Doppelzahlung droht. Sie belegen aber nur Kauf und Zahlung, nicht, dass noch nichts erstattet wurde. Bei zwei Zahlstellen mit Austausch nur freitags ist das ein echtes Problem.\n- Richterin: Ihr Maßstab ist die gleiche Anwendung einer festen Regel. Sie nimmt stillschweigend an, dass gleiche Anwendung schon gerecht ist und die einzige Alternative offene Ausnahmen sind, bei denen gutes Erzählen zählt. Bankbestätigungen sind aber ein festes Kriterium, und ein Original zu behalten, kann nach einer Überschwemmung nicht jedem gleich gelingen.\n\nRückwärts: Wenn das Gericht pflichtgemäß vorlegt, dann gilt erstens, dass der Ausgang von Veras Prozess von der Gültigkeit der Originalpflicht abhängt, und zweitens, dass das Gericht von ihrer Verfassungswidrigkeit überzeugt ist. Der Prozess wird ausgesetzt, bis das Bundesverfassungsgericht entschieden hat. Vera kann trotzdem gleichzeitig eine Petition einreichen.\n\n**D. Neue Regel**\n\n1. Jeder Betrieb wird fest *einer* der beiden Zahlstellen zugeordnet (z. B. nach Betriebsnummer). Nur dort darf er Anträge stellen, ein Wahlrecht gibt es nicht mehr.\n2. Als Nachweis gilt das Original oder eine Kopie mit Echtheitsbestätigung des Händlers und Zahlungsbestätigung der Bank. Persönliche Schilderungen zählen nicht.\n3. Vor jeder Zahlung prüft die Stelle in ihrer Liste die Kombination aus Betrieb, Händler und Rechnungsnummer und trägt den Antrag sofort ein.\n4. Bei vollständigem Nachweis muss das Geld innerhalb von zwei Arbeitstagen beim Betrieb sein.\n\nIch nehme an, dass die Regel seit Beginn der Hilfe gilt, es also keine alten Zahlungen bei der anderen Stelle gibt.\n\nMaßstab: Bedarfsgerechtigkeit mit gleichen, festen Kriterien. Wer den Schaden und die Kosten nachweisen kann, soll das Geld rechtzeitig bekommen, und niemand doppelt. Dafür verbinde ich:\n- Händler und Bank können Kauf und Zahlung bestätigen (spricht für Kopien).\n- Der Austausch nur freitags ermöglicht sonst Doppelzahlungen (spricht gegen freie Wahl der Stelle bei Kopien).\n- Die Sorge der Richterin vor geschicktem Erzählen (spricht für feste Nachweise).\n- Veras Frist bis Donnerstag (spricht für eine schnelle Zahlung).\n\nVera: Sie beantragt am Montag bei ihrer Stelle mit Kopie und beiden Bestätigungen. In der Liste steht nichts, also hat sie das Geld spätestens am Mittwoch und kann bis Donnerstag Stoff kaufen.\n\nDoppelantrag: Vera findet am Dienstag das Original wieder und reicht es zusätzlich ein. Ihre Stelle sieht Betrieb, Händler und Nummer schon in der Liste und lehnt ab, auch wenn die erste Zahlung noch nicht angekommen ist. Bei der anderen Stelle ist sie nicht zugelassen, diese zahlt also nicht.\n\nNachteil: Die Betriebe verlieren die Wahl der Zahlstelle, auch wenn die andere näher oder weniger überlastet ist. Außerdem hängt die Kopie-Lösung davon ab, dass Händler und Bank schnell bestätigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nNach meiner Einschätzung ist diese Prüfungsaufgabe gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Wohnung** | 3/3 | Du hast beide Seiten abgewogen: Pauls Härte ist auf drei Monate begrenzt, Inas Interesse nur aufgeschoben. Bei Wegfall der Wohnung lässt du das Ergebnis offen und nennst die Grenze der fristlosen Kündigung. |\n| **B. Ehe** | 3/3 | Du trennst die gleiche Aufteilung von der Freiheit, über sie zu entscheiden, zeigst das an einer anderen Aufteilung und nennst Rücksichtspflicht und Stichtag. |\n| **C. Rechtswege** | 3/3 | Petition und Vorlage sind sauber getrennt. Du deckst bei beiden Stimmen Maßstab und verschwiegene Annahme auf und ziehst den Rückschluss aus der Vorlage richtig. |\n| **D. Neue Regel** | 3/3 | Deine Regel ist anwendbar, begründet und an beiden Fällen geprüft, und du nennst einen Nachteil. |\n\n### Zum Vergleich mit der Musterlösung\n\nDein Weg entspricht im Kern dem ersten Entwurf dort. Zwei Punkte kannst du noch schärfen, sie kosten hier nichts:\n\n- **Übergang in D:** Du nimmst an, dass deine Regel seit Beginn der Hilfe gilt. Wird sie erst später eingeführt, könnte eine Rechnung schon bei der anderen Stelle bezahlt worden sein. Die Musterlösung löst das so: Die Regel gilt erst ab einem Listentausch am Freitagabend, bei dem jede Stelle die früheren Auszahlungen der anderen übernimmt.\n- **Begründung in B:** Noch deutlicher wird dein Argument mit dem Satz, dass das Paar die gesetzliche Zuweisung des Haushalts an die Frau früher nicht einfach durch eine Vereinbarung aufheben konnte.\n\nDie Musterlösung zeigt für D auch eine Alternative: Beide Zahlstellen bleiben wählbar, dafür wird erst nach dem Abgleich am Freitag gezahlt. Das schützt die Wahlfreiheit, aber Vera verpasst dann ihre Frist.\n\nAls Nächstes folgt das Thema **„Kriegsberichterstattung beurteilen“**. **Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+      "expectedStateVersion": 41,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.2,
+    "learner": 27.3
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kriegsberichterstattung beurteilen\n\nEs geht darum, **unter welchen Bedingungen** Bilder und Berichte aus einem Krieg entstehen und **wie weit sie eine Aussage tragen**.\n\nEin erfundener Fall: In einer Stadt herrscht Krieg, und die Armee hat Züge bereitgestellt, um Menschen fortzubringen. Eine Fotografin reist mit einer Einheit dieser Armee, fährt in deren Fahrzeugen mit und übernachtet bei den Soldaten (**eingebettete Berichterstattung**). Sie sieht, wie Menschen in den letzten bereitgestellten Zug steigen, und fotografiert gleich nach der Abfahrt den leeren Bahnsteig. Dann fährt sie mit der Einheit weiter, ohne die Wohnviertel zu besuchen.\n\nEine Zeitung druckt das Foto mit der Überschrift **„Alle haben die Stadt verlassen.“**\n\n**Wie weit würdest du dieser Überschrift trauen, und was hat die Art, wie das Foto entstanden ist, damit zu tun?**\n\nEin erster Gedanke reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst. Und falls du schon früher an diesem Ziel gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3ac699e1-8d54-5ead-b820-47dd848737d2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde der Überschrift nicht weit trauen: Das Foto zeigt nur, dass der Bahnsteig kurz nach Abfahrt des letzten bereitgestellten Zuges leer war, aber nicht, ob in den Wohnvierteln noch Menschen sind. Weil die Fotografin mit der Armee unterwegs war und die Viertel nicht besucht hat, sah sie nur einen Ausschnitt, der wohl auch davon abhing, wohin die Einheit fuhr, und „Alle haben die Stadt verlassen“ ist damit nicht belegt.",
+   "coach": [
+    "Das trifft den Kern. Du trennst, was das Foto zeigt (leerer Bahnsteig kurz nach der Abfahrt), von dem, was die Überschrift behauptet (niemand ist mehr in der Stadt). Und du erklärst die Lücke damit, wie das Foto entstanden ist: Die Route der Einheit bestimmte mit, was die Fotografin sehen konnte. „Nicht belegt“ ist auch genau richtig, denn widerlegt ist die Überschrift damit noch nicht.\n\nPrüfe das jetzt an einem anderen Fall: **Ein stiller Morgen auf dem Platz**\n\nIn einer erfundenen Stadt im Krieg hat eine bewaffnete Gruppe mit Anschlägen auf die Bevölkerung gedroht. Sie will durch Angst politische Forderungen durchsetzen. Eine solche Gruppe nennt man eine Terrorgruppe.\n\nAm Mittwoch veröffentlicht die Gruppe einen Film mit dem Titel **„Aus Angst vor uns bleibt die ganze Stadt zu Hause“**. In den Aufnahmen vom Rathausplatz ist niemand zu sehen. Die Gruppe hat den Film aus mehreren kurzen Aufnahmen zusammengeschnitten. Eine Redaktion hat geprüft, dass alle Aufnahmen am Mittwoch kurz nach Sonnenaufgang auf diesem Platz entstanden sind.\n\nDie Stadtverwaltung hatte schon am Montag wegen beschädigter Stromleitungen den Zutritt zum Rathausplatz bis Mittwochmittag verboten. Die übrigen Straßen blieben zugänglich.\n\nEin Radioreporter steht am Mittwoch kurz nach Sonnenaufgang vor einer Brotausgabe in einem anderen Viertel. Er berichtet live, dass dort Einwohner des Viertels Schlange stehen. Eine Mitarbeiterin der Brotausgabe hat unabhängig davon im Arbeitsprotokoll festgehalten, dass sie zu dieser Zeit bereits Brot ausgegeben hat.\n\n**a)** Erkläre, wie die Terrorgruppe durch die Wahl des Ortes und den Titel des Films auf das Publikum wirken will.\n\n**b)** Beurteile getrennt, wie gut die Angaben diese Aussagen stützen:\n1. „In den gezeigten Ausschnitten des Rathausplatzes ist niemand zu sehen.“\n2. „Am Morgen blieb die ganze Stadt zu Hause.“\n3. „Aus Angst vor der Gruppe mieden die Menschen den Platz.“\n\n**c)** Ein Redakteur beruft sich auf die Warteschlange und will den Film mit der Überschrift „Die Drohung hat niemanden eingeschüchtert“ zurückweisen. Prüfe seinen Schluss und formuliere eine Überschrift, die durch das Material gedeckt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Rathausplatz ist vermutlich ein zentraler, bekannter Ort, an dem man normalerweise Menschen erwartet. Wenn er leer ist, wirkt das, als stünde das ganze Leben still. Der Titel gibt dem Publikum gleich die Deutung vor: Die Leere komme von der Angst, und sie gelte für die ganze Stadt. So will sich die Gruppe mächtig zeigen, weitere Angst erzeugen und damit Druck für ihre politischen Forderungen machen.\n\n**b)**\n1. **Gut belegt**, aber nur für die gezeigten Ausschnitte. Die Redaktion hat Ort und Zeit geprüft. Weil der Film aus kurzen Aufnahmen zusammengeschnitten ist, weiß man nicht, was außerhalb des Bildes oder zwischen den Aufnahmen war.\n2. **Nicht gestützt, sondern widerlegt.** Der Film zeigt nur einen Platz. Außerdem standen laut Reporter Menschen an der Brotausgabe Schlange, und das Protokoll bestätigt unabhängig davon, dass dort zu dieser Zeit Brot ausgegeben wurde (die Schlange selbst bestätigt es allerdings nicht). Also blieb nicht die ganze Stadt zu Hause.\n3. **Nicht belegt.** Der Zutritt zum Platz war wegen der beschädigten Stromleitungen bis Mittag verboten. Das erklärt die Leere auch ohne Angst. Ausschließen kann man aber nicht, dass manche zusätzlich Angst hatten. Dazu müsste man z. B. Leute befragen.\n\n**c)** Der Schluss geht zu weit. Die Schlange zeigt, dass manche Menschen in diesem Viertel draußen waren, aber nicht, dass niemand eingeschüchtert war. Man kann auch Angst haben und trotzdem rausgehen, weil man Brot braucht. Und über die Leute, die zu Hause geblieben sind, sagt die Schlange nichts.\n\nMeine Überschrift: **„Nicht die ganze Stadt blieb zu Hause: Menschen an Brotausgabe, Rathausplatz war ohnehin gesperrt“**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. Das Lernziel **Kriegsberichterstattung beurteilen** ist damit aus meiner Sicht erreicht und gespeichert.\n\n- **Wirkung des Films:** Du hast gezeigt, wie Ort und Titel zusammenspielen: Der leere Platz liefert das Bild, der Titel die Deutung und dehnt sie auf die ganze Stadt aus.\n- **Die drei Aussagen:** Du hast sauber zwischen belegt, widerlegt und nicht belegt unterschieden. Sehr genau war auch, dass das Protokoll die Brotausgabe bestätigt, nicht aber die Schlange.\n- **Beobachtung und Motiv:** Das Zutrittsverbot erklärt die Leere, schließt Angst aber nicht aus. Auch beim Schluss des Redakteurs hast du das richtig getrennt.\n- **Überschrift:** Sie ist durch das Material gedeckt. Noch präziser wäre „Rathausplatz war bis Mittag ohnehin gesperrt“.\n\nAls Nächstes käme **Eine außenpolitische Debatte auswerten**: Dabei arbeitest du heraus, wie weit die Positionen verschiedener Parteien und Gruppen auseinanderliegen, und beurteilst eine davon.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Kriegsberichterstattung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 7
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. **Kriegsberichterstattung beurteilen** ist gespeichert, und beim nächsten Mal kannst du mit **Eine außenpolitische Debatte auswerten** weitermachen.\n\nWenn du wiederkommst und die Sitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) einfach neu über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine außenpolitische Debatte auswerten\n\nEs geht darum, in einem Streit zu erkennen, **wie weit die Positionen auseinanderliegen**, und eine davon **begründet zu beurteilen**.\n\n**Ein erfundener Fall zum Einstieg:** In einem Kriegsgebiet haben beide Seiten eine Waffenruhe vereinbart, also die Kämpfe eingestellt. Schon bald werfen sie sich gegenseitig Verstöße vor. Soll das Modellland Erlenau eigene Leute schicken, um die Waffenruhe zu überwachen?\n\n- **Liste Brückenbogen (Partei):** „Sofort unbewaffnete Beobachter entsenden. Wenn Verstöße öffentlich werden können, halten sich beide Seiten vielleicht eher an die Waffenruhe.“\n- **Verband für Friedensbeobachtung:** „Ein gemeinsames Team mit einem Staat bilden, dem beide Seiten vertrauen. Dann erkennen sie den Bericht eher an. Die Vorbereitung dauert aber einige Wochen.“\n- **Forum Parkring (Partei):** „Erlenau hat einer Seite früher Fahrzeuge geliefert, die andere könnte uns misstrauen. Bezahlen wir lieber Beobachter aus Staaten, die keine Seite beliefert haben.“\n\nSo gehst du vor:\n1. **Gemeinsame Streitfrage finden:** Worauf antworten alle drei?\n2. **Spannweite ordnen:** Wer will was, und aus welchem Grund?\n3. **Eine Position beurteilen:** Lege offen, woran du sie misst, und wäge die Argumente ab.\n\n**Wie würdest du die ersten beiden Schritte für diesen Fall beantworten?** Eine erste Idee in Stichworten reicht. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das und was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f678d765-3cb9-57bec-04b3-144ee7dd944c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Die gemeinsame Streitfrage ist, wie die Waffenruhe überwacht werden soll und ob Erlenau dafür eigene Leute schickt. Brückenbogen will sofort eigene unbewaffnete Beobachter (Öffentlichkeit bremst Verstöße), der Verband ein gemeinsames Team mit einem Staat, dem beide trauen (Bericht wird eher anerkannt, dauert aber), und das Forum nur Geld für Beobachter aus anderen Staaten (Erlenau könnte wegen der Fahrzeuglieferung als parteiisch gelten).",
+   "coach": [
+    "Das trifft den Kern. Du hast **eine** Streitfrage gefunden, auf die alle drei antworten, und zu jeder Forderung den Grund genannt.\n\nEine kleine Schärfung zur Spannweite: Alle drei wollen, dass überwacht wird. Sie streiten also nicht über das Ob der Überwachung, sondern darüber, **wie stark Erlenau selbst beteiligt sein soll**: allein mit eigenen Leuten, gemeinsam mit einem anderen Staat oder nur mit Geld.\n\n**Jetzt Schritt 3:** Wähle eine der drei Positionen und beurteile sie.\n- Nach welchem **Maßstab** beurteilst du sie, und warum ist der hier wichtig?\n- Was spricht nach diesem Maßstab **für** die Position, und welcher starke Einwand der anderen spricht **dagegen**?\n- Wie fällt dein **Urteil** aus?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich beurteile die Position des Verbands (gemeinsames Team mit einem Staat, dem beide vertrauen).\n\n**Maßstab:** Glaubwürdigkeit, also ob beide Seiten die Berichte anerkennen. Das ist wichtig, weil sie sich schon gegenseitig Verstöße vorwerfen. Ein Bericht, den eine Seite als parteiisch abtut, klärt den Streit nicht und bremst wahrscheinlich auch keine Verstöße.\n\n**Dafür:** Durch den Partnerstaat, dem beide vertrauen, hängt der Bericht nicht allein an Erlenau. Trotzdem übernimmt Erlenau selbst Verantwortung.\n\n**Dagegen:** Der stärkste Einwand kommt vom Forum: Auch im gemeinsamen Team sitzen Leute aus Erlenau, und wegen der Fahrzeuglieferung könnte die andere Seite den ganzen Bericht anzweifeln. Dazu kommt das Argument von Brückenbogen, dass in den Wochen der Vorbereitung niemand beobachtet und die Waffenruhe schon scheitern könnte.\n\n**Urteil:** Ich bin bedingt für den Verband. Er ist nur dann die beste Lösung, wenn die misstrauische Seite dem Team mit Erlenaus Beteiligung vorher ausdrücklich zustimmt. Tut sie das nicht, wäre der Vorschlag des Forums besser, weil Glaubwürdigkeit für mich mehr zählt als eine eigene sichtbare Beteiligung. Die Verzögerung nehme ich in Kauf, sie bleibt aber ein echter Nachteil.",
+   "coach": [
+    "**Stark, meiner Einschätzung nach hast du dieses Lernziel erreicht, und das ist gespeichert.**\n\n- **Spannweite:** Du hast die drei Positionen an einer gemeinsamen Streitfrage geordnet und ihre Gründe genannt.\n- **Maßstab:** Du hast Glaubwürdigkeit offengelegt und erklärt, warum sie bei gegenseitigen Vorwürfen zählt.\n- **Urteil:** Du hast beide Einwände gewogen und eine klare Bedingung genannt, unter der sich dein Urteil ändert. Damit bleibst du auch nicht einfach bei der „Mitte“ als bequemem Kompromiss.\n\nAls Nächstes käme **„Medien als Akteure internationaler Politik beurteilen“**: Wie stark beeinflussen Berichte und öffentliche Reaktionen, was Staaten miteinander aushandeln?\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Debatte bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ac699e1-8d54-5ead-b820-47dd848737d2",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Medien als Akteure internationaler Politik beurteilen\n\nBei den Vermittlungen hast du gefragt, was Parteien fordern. Jetzt geht es darum, ob **Berichte und öffentliche Reaktionen** den Gang von Verhandlungen tatsächlich verändert haben.\n\nDass etwas *nach* einem Bericht passiert, heißt noch nicht, dass es *wegen* des Berichts passiert. Drei Fragen helfen:\n1. **Wirkungskette:** Lässt sich der Weg vom Bericht über die öffentliche Reaktion bis zur Entscheidung belegen?\n2. **Andere Ursachen:** Was könnte das Ergebnis auch ohne den Bericht erklären?\n3. **Grenzen:** Was genau wurde beeinflusst, und was bleibt offen?\n\n**Ein erfundener Fall:** Zwei Staaten im Krieg verhandeln über einen Gefangenenaustausch.\n- **Montag:** Die Verhandlungsteams einigen sich auf einen Entwurf. Die Regierungen müssen noch zustimmen.\n- **Mittwoch:** Eine Regierung meldet, dass auf der Liste mehrere Namen fehlen, und verlangt eine Prüfung.\n- **Donnerstag:** Eine Zeitung titelt über den Entwurf: „Nachgeben vor dem Gegner“. Viele Menschen fordern in Briefen an ihre Regierung die Ablehnung und zitieren die Schlagzeile.\n- **Freitag:** Der Regierungschef schreibt seinem Team: „Nach diesen Briefen fürchte ich, die Unterstützung für unsere Politik zu verlieren. Stimmen Sie auch dann nicht zu, wenn die Liste heute noch ergänzt wird.“ Die andere Seite lehnt weitere Zugeständnisse ab, und die Gespräche enden vorerst.\n\n**Deine erste Idee:** Hat die Zeitung die Verhandlungen zum Scheitern gebracht? Gehe die drei Fragen in Stichworten durch. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das und was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Die Zeitung hat wohl zum vorläufigen Scheitern beigetragen, aber sicher nicht allein.\n\n1. **Wirkungskette:** Schlagzeile → Briefe, die sie zitieren → Regierungschef nennt die Briefe und seine Angst um Unterstützung → Team soll nicht zustimmen. Das ist ziemlich gut belegt.\n2. **Andere Ursachen:** Die fehlenden Namen waren schon vor dem Bericht ein Streitpunkt, und die andere Seite wollte nicht weiter nachgeben. Allein erklären die Namen es aber nicht, weil er auch bei ergänzter Liste nicht zustimmen will.\n3. **Grenzen:** Belegt ist nur der Einfluss auf die Haltung *einer* Regierung. Offen bleibt, ob die Briefe die Mehrheit abbilden, ob die Leute auch ohne die Schlagzeile protestiert hätten und ob die Gespräche später weitergehen.",
+   "coach": [
+    "Das ist eine sehr saubere Analyse. Du hast die Kette Schritt für Schritt belegt und mit der ergänzten Liste gezeigt, warum die fehlenden Namen das Ergebnis **nicht allein** erklären. Auch bei den Grenzen bist du vorsichtig: Briefe sind noch keine Mehrheit, und „vorerst gescheitert“ ist nicht endgültig gescheitert.\n\nEine Ergänzung: Offen bleibt auch, ob es **ohne** den öffentlichen Druck eine Einigung gegeben hätte. Dass er zur Verhärtung beigetragen hat, ist etwas anderes, als dass er allein über das Scheitern entschieden hat.\n\n**Diese Aufgabe ist damit gelöst, für das Lernziel fehlt noch etwas:** Du solltest zeigen, dass du auch unterscheiden kannst, was schon **vor** dem Medienbericht vereinbart war und was sich erst **danach** geändert hat. Dazu passt ein zweiter Fall, in dem die Zusammenarbeit nicht abbricht, sondern eine Einigung zustande kommt.\n\nWollen wir den angehen, oder hast du erst noch eine Frage?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Die gemeinsame Suche nach Vermissten**\n\nNach einem Krieg wollen die Regierungen der Modellländer Lindental und Steinau gemeinsam nach Vermissten suchen. Dazu sollen ihre Suchdienste Angaben über dieselben Personen miteinander vergleichen. Der Fall ist erfunden.\n\n- **Montag:** Die Regierungen vereinbaren, dass die Suchdienste ab dem kommenden Monat Namen und Geburtsdaten austauschen. Ob sie auch die letzten bekannten Anschriften weitergeben, bleibt offen.\n- **Dienstag:** Eine Radiosendung in Lindental berichtet von Menschen, die denselben Namen und dasselbe Geburtsdatum haben. Eine Mitarbeiterin des Suchdienstes erklärt, eine frühere Anschrift könne Verwechslungen verhindern.\n- **Mittwoch:** Viele Angehörige verlangen in einer gemeinsamen Erklärung unter Berufung auf die Sendung, die Anschriften einzubeziehen. Ein Verband warnt, dass dadurch auch die Wohnorte von Menschen bekannt werden könnten, die sich vor Verfolgung schützen müssen.\n- **Donnerstag:** Ein bereits am Montag beauftragtes Team schlägt vor, die Anschriften nur mit Zustimmung der Betroffenen auszutauschen, sofern diese erreichbar sind. Sonst sollen die Anschriften geheim bleiben.\n- **Freitag:** Beide Regierungen ergänzen die Vereinbarung um diesen Vorschlag. Die Ministerin aus Lindental erklärt im Verhandlungsprotokoll: „Die Erklärung der Angehörigen hat mich bewogen, auf eine Lösung noch in dieser Woche zu drängen. Ohne den Schutz der Anschriften hätte Steinau nicht zugestimmt.“\n\n**Deine Aufgaben:**\n\n**a)** Unterscheide, was am Montag bereits vereinbart war und was sich bis Freitag änderte.\n\n**b)** Erkläre mit Belegen, auf welchem Weg die Radiosendung den Verlauf der Verhandlungen beeinflusst haben dürfte. Prüfe, welchen Anteil das beauftragte Team an der Einigung hatte.\n\n**c)** Gehe vom Ergebnis aus. Ein Zeitungsbericht behauptet: „Die Angehörigen haben mit ihrer Forderung die gemeinsame Suche erst möglich gemacht und sich vollständig durchgesetzt.“ Prüfe für beide Teile der Behauptung, was die Quellen belegen und was offenbleibt.\n\n**d)** Angenommen, die gesamte Aussage der Ministerin fehlte im Protokoll. Welche beiden Schlüsse aus Teil b wären dann schwächer belegt?\n\nStichworte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vorher und nachher**\n- **Schon am Montag vereinbart:** Die Suchdienste tauschen ab dem kommenden Monat Namen und Geburtsdaten aus. Die gemeinsame Suche stand damit, und das Team war auch schon beauftragt. Offen waren nur die Anschriften.\n- **Bis Freitag geändert:** Anschriften werden zusätzlich ausgetauscht, aber nur mit Zustimmung der erreichbaren Betroffenen. Sonst bleiben sie geheim.\n\n**b) Einfluss der Sendung und Anteil des Teams**\n- **Weg:** Die Sendung (Dienstag) zeigt das Verwechslungsproblem. Die Angehörigen berufen sich am Mittwoch ausdrücklich auf sie und fordern die Anschriften. Die Ministerin sagt, diese Erklärung habe sie bewogen, auf eine Lösung noch in dieser Woche zu drängen. Belegt ist damit vor allem ein Einfluss auf das **Tempo** auf Seiten Lindentals. Für Steinau ist kein Einfluss der Sendung belegt.\n- **Team:** Es war schon am Montag beauftragt, also nicht erst wegen der Sendung. Von ihm stammt der Vorschlag, der am Freitag übernommen wurde, und laut Ministerin hätte Steinau ohne den Schutz der Anschriften nicht zugestimmt. Das Team hatte also einen großen Anteil am **Inhalt** der Einigung. Offen bleibt, ob die Warnung des Verbands seinen Vorschlag beeinflusst hat und ob es ohne die Sendung genauso entschieden hätte.\n\n**c) Die Zeitungsbehauptung**\n- **„Suche erst möglich gemacht“:** Das stimmt so nicht, weil der Austausch von Namen und Geburtsdaten schon am Montag vereinbart war, also vor der Sendung. Belegt ist nur, dass die Erklärung die Ergänzung beschleunigt hat. Offen ist, ob die Ergänzung ohne sie später oder gar nicht gekommen wäre.\n- **„Vollständig durchgesetzt“:** Das stimmt auch nicht. Die Anschriften werden einbezogen, aber nur mit Zustimmung. Bei Nichtzustimmung oder Nichterreichbarkeit bleiben sie geheim. Es ist also ein Teilerfolg. Offen ist, wie viele zustimmen und ob die Angehörigen mit der Lösung zufrieden sind.\n\n**d) Ohne die Aussage der Ministerin**\n1. Dass die Erklärung der Angehörigen (und damit indirekt die Sendung) die Verhandlungen beschleunigt hat. Dann hätten wir fast nur noch die zeitliche Reihenfolge.\n2. Dass der Schutz der Anschriften, also der Vorschlag des Teams, für Steinaus Zustimmung entscheidend war. Belegt bliebe nur, dass der Vorschlag übernommen wurde.\n\nKurz geprüft: Auch mit der Aussage ist es nur die Selbstauskunft einer Ministerin aus Lindental, über Steinaus Gründe also nicht aus erster Hand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gute Abgabe. Meiner Einschätzung nach hast du auch dieses Lernziel erreicht, und das ist gespeichert.**\n\n- **Vorher und nachher:** Du hast klar getrennt, dass die gemeinsame Suche schon stand und nur die Anschriften offen waren.\n- **Einfluss:** Du hast den Weg belegt und das **Tempo** (Angehörige und Sendung) vom **Inhalt** (Team) unterschieden. Dass für Steinau kein Einfluss der Sendung belegt ist, war genau beobachtet.\n- **Behauptung und Gegenprobe:** Du hast beide Teile einzeln geprüft und gesehen, welche Schlüsse an der Aussage der Ministerin hängen.\n- **Quellenkritik:** Dein Zusatz, dass es nur die Selbstauskunft einer Ministerin aus Lindental ist, war ein starker Punkt.\n\nAls Nächstes folgt die Prüfung **„Der Angriff auf den Hafen und die Getreidehilfe“** mit höchstens 12 Punkten. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal ab, Hinweise und Rückmeldung gibt es erst danach.\n\nMöchtest du jetzt damit starten, oder erst noch bei Fragen zum Medieneinfluss bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f678d765-3cb9-57bec-04b3-144ee7dd944c",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Angriff auf den Hafen und die Getreidehilfe\n\n**Prüfung, höchstens 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Rückmeldung bekommst du erst danach.\n\n---\n\n**Material zum Angriff**\n\nAlle Länder und Ereignisse sind erfunden. Am Montag greift die Luftwaffe Bergmarks den Hafen von Ufermark an. Ort und Zeit der drei Aufnahmen sind geprüft.\n\n- Eine Reporterin reist mit einem Kriegsschiff Bergmarks. Ihr Foto vom Deck zeigt während des Angriffs Rauch über der Werft. Die Werft verdeckt den Getreidespeicher. Im Abendradio berichtet sie: „Vom Schiff aus sah ich nur die Werft rauchen.“\n- Eine fest installierte Hafenkamera zeigt unmittelbar vor dem Angriff ein unbeschädigtes Speicherdach.\n- Ein Feuerwehrmann fotografiert unmittelbar danach ein großes Loch in diesem Dach.\n\nEine Zeitung veröffentlicht am Dienstag die beiden letzten Bilder und übernimmt die Deutung der Regierung Ufermarks: „Bergmark wollte unsere Brotversorgung treffen.“\n\n**Material zur Debatte in Talmark**\n\nIn Ufermark reicht das verfügbare Getreide bis zur nächsten Ernte nur für einen Teil der Bevölkerung. Talmark und Seeland haben am Sonntag eine gemeinsame Lieferung aus ihren gewöhnlichen Vorräten vereinbart. Sie deckt nur einen Teil der Lücke. Talmark könnte zusätzlich seine Reserve für Ernteausfälle mitschicken. Ersatz gibt es frühestens nach der nächsten Ernte. Deren Ertrag ist unsicher.\n\n- **Partei Liste Hainplatz:** „Gebt die ganze Reserve frei. In Ufermark fehlt das Brot schon bald.“\n- **Landwirtschaftsverband:** „Behaltet die ganze Reserve. Bei einer schlechten Ernte brauchen wir sie selbst.“\n- **Partei Forum Uferweg:** „Schickt die Hälfte. So helfen wir zusätzlich und behalten einen Teil für schlechte Zeiten.“\n\n**Material zu den Verhandlungen**\n\nAm Sonntag bot Seeland an, die Mehrkosten einer früheren Abfahrt zu tragen. Talmark wollte noch warten. Am Dienstag fordern zahlreiche Bürger in Briefen unter Verweis auf die Zeitungsbilder eine sofortige Abfahrt. Am Mittwoch nimmt Talmark Seelands Angebot an. Im internen Protokoll von Talmarks Regierung steht: „Wegen der Briefe halten wir weiteres Warten politisch für zu riskant.“ Beide Regierungen vereinbaren die frühere Abfahrt. Über die Reserve ist noch nicht entschieden.\n\n---\n\n**A.** Erkläre, wie die Arbeitsbedingungen der Reporterin ihre Beobachtung ermöglichen und begrenzen. Prüfe anhand der drei Aufnahmen und der beiden Berichte, wie gut zwei Aussagen belegt sind: „Das Speicherdach wurde in der Zeit um den Angriff beschädigt.“ „Die Luftwaffe wollte die Brotversorgung treffen.“ Erkläre dabei, ob der Radiobericht der ersten Aussage widerspricht und was der Zeitungsbericht zur Prüfung der zweiten Aussage beiträgt. Nenne zusätzlich die ursprüngliche Quelle der Deutung in der Zeitung.\n\n**B.** Ein Gesprächsleiter fasst die Debatte zusammen: „Eine Seite will Ufermark helfen, die andere lehnt jede Hilfe ab.“ Prüfe diese Einteilung. Arbeite dazu die gemeinsame Streitfrage, die Spannweite der drei Forderungen und die jeweiligen Gründe heraus. Welche Hilfe hatten Talmark und Seeland schon am Sonntag unabhängig von der Reserve zugesagt?\n\n**C.** Beurteile den Vorschlag des Forums Uferweg. Lege einen Maßstab offen und erkläre, warum er für diese Entscheidung wichtig ist. Wäge anhand des Materials einen Grund für den Vorschlag gegen einen starken Einwand einer anderen Gruppe ab. Begründe, welcher Grund für dein Urteil schwerer wiegt. Nenne zusätzlich eine konkrete Veränderung der Lage, die dein Urteil ändern könnte.\n\n**D.** Gehe von der vereinbarten früheren Abfahrt rückwärts. Beurteile für die gemeinsame Hilfszusage und die Wahl des Abfahrtstermins getrennt, ob und wie die Zeitungsbilder und die öffentliche Reaktion die jeweilige Entscheidung beeinflusst haben. Belege die Schritte deiner Erklärung und prüfe, welche Rolle Seelands Angebot dabei spielte. Nenne zusätzlich eine Aussage über die tatsächliche Durchführung der Hilfe, die sich aus dem Ergebnis der Verhandlungen noch nicht ableiten lässt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Beobachtung und Belege**\n\n**Arbeitsbedingungen:** Weil die Reporterin auf dem Kriegsschiff mitfährt, ist sie beim Angriff nah dabei und kann selbst sehen, was passiert. Begrenzt ist das durch ihren festen Standort: Die Werft verdeckt den Speicher. Außerdem hängt ihr Zugang von Bergmark ab, also von der angreifenden Seite. Ob man ihr Vorgaben gemacht hat, steht nicht im Material.\n\n**„Das Speicherdach wurde in der Zeit um den Angriff beschädigt“:** Das ist gut belegt. Die Hafenkamera zeigt das Dach unmittelbar vorher heil, der Feuerwehrmann unmittelbar danach mit einem großen Loch. Ort und Zeit sind geprüft. Der Radiobericht widerspricht nicht, denn „vom Schiff aus sah ich nur die Werft rauchen“ heißt nicht, dass der Speicher unbeschädigt blieb. Sie konnte ihn gar nicht sehen. Die Aufnahmen legen nahe, dass der Angriff das Loch verursacht hat, den genauen Hergang zeigen sie aber nicht.\n\n**„Die Luftwaffe wollte die Brotversorgung treffen“:** Das ist nicht belegt. Ein Schaden zeigt keine Absicht. Der Speicher könnte auch versehentlich getroffen worden sein, etwa bei einem Angriff auf die Werft. Die Zeitung verbreitet die Deutung und stellt sie neben die Bilder, liefert aber keinen eigenen Beleg für die Absicht. Ursprüngliche Quelle ist die Regierung Ufermarks, also eine Konfliktpartei. Nötig wären zum Beispiel Einsatzbefehle oder Zielangaben.\n\n**B. Die Debatte**\n\n**Gemeinsame Streitfrage:** Soll Talmark zusätzlich zur vereinbarten Lieferung seine Reserve mitschicken, und wenn ja, wie viel?\n\n**Spannweite:**\n- Liste Hainplatz: die ganze Reserve, weil in Ufermark bald das Brot fehlt.\n- Forum Uferweg: die Hälfte, um zusätzlich zu helfen und einen Teil für schlechte Zeiten zu behalten.\n- Landwirtschaftsverband: nichts aus der Reserve, weil Talmark sie bei einer schlechten Ernte selbst braucht.\n\n**Die Einteilung des Gesprächsleiters ist falsch.** Der Verband lehnt nur die Freigabe der Reserve ab, nicht jede Hilfe. Außerdem gibt es nicht nur zwei Seiten, weil das Forum dazwischen liegt. Schon am Sonntag haben Talmark und Seeland unabhängig von der Reserve eine gemeinsame Lieferung aus ihren gewöhnlichen Vorräten zugesagt, die aber nur einen Teil der Lücke deckt.\n\n**C. Urteil zum Vorschlag des Forums**\n\n**Maßstab:** Möglichst viel akute Not verhindern, ohne die eigene Versorgung ganz ungesichert zu lassen. Das ist wichtig, weil Talmark Verantwortung für die eigene Bevölkerung hat und die Reserve erst nach der nächsten Ernte ersetzt werden kann.\n\n**Dafür:** Die Not in Ufermark ist absehbar und die Lieferung vom Sonntag reicht nicht. Die halbe Reserve hilft zusätzlich.\n\n**Starker Einwand (Verband):** Der Ertrag der nächsten Ernte ist unsicher. Fällt sie schlecht aus, reicht die halbe Reserve vielleicht nicht, und Ersatz gibt es dann noch nicht.\n\n**Abwägung:** Für mich wiegt die zusätzliche Hilfe schwerer. Der Mangel in Ufermark steht fest und kommt bald, der Ausfall in Talmark ist nur möglich, und die andere Hälfte bleibt als Puffer. Ich bin also für den Vorschlag, aber mit Vorbehalt: Das Material sagt nicht, wie groß die Reserve ist, wie viel der Lücke die Hälfte schließt und ob der Rest bei einem Ernteausfall reicht.\n\n**Was mein Urteil ändern würde:** Wenn zum Beispiel eine Dürre die Felder in Talmark schwer schädigt und eine schlechte Ernte wahrscheinlich wird, wäre ich dafür, die Reserve zu behalten.\n\n**D. Rückwärts von der früheren Abfahrt**\n\n**Gemeinsame Hilfszusage:** Die Zeitungsbilder und die Briefe haben sie nicht beeinflusst. Die Zusage stammt vom Sonntag, der Angriff war erst am Montag, die Bilder erschienen am Dienstag.\n\n**Wahl des Abfahrtstermins:** Hier ist der Einfluss auf Talmark gut belegt.\n- Mittwoch: Talmark nimmt Seelands Angebot an, und die frühere Abfahrt wird vereinbart.\n- Das interne Protokoll nennt als Grund: „Wegen der Briefe halten wir weiteres Warten politisch für zu riskant.“\n- Die Briefe vom Dienstag verweisen auf die Zeitungsbilder.\n- Am Sonntag wollte Talmark noch warten.\n\nDie Kette ist also: Bilder → Briefe → Sorge vor dem politischen Risiko → Annahme des Angebots.\n\n**Rolle von Seelands Angebot:** Es lag schon am Sonntag vor, ist also keine Folge der Bilder. Es hat die frühere Abfahrt ermöglicht oder erleichtert, weil Seeland die Mehrkosten trägt. Allein hat es Talmark aber nicht zur Zustimmung gebracht. Offen bleibt, ob die Briefe auch ohne die Kostenübernahme gereicht hätten. Für Seeland ist kein Einfluss der Bilder belegt.\n\n**Was sich noch nicht ableiten lässt:** dass das Getreide tatsächlich früher ankommt und die Bedürftigen erreicht. Vereinbart ist nur die frühere Abfahrt. Unterwegs oder bei der Verteilung kann noch etwas schiefgehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Ich habe deine Abgabe bewertet und gespeichert, hier ist die Rückmeldung.\n\n## 12 von 12 Punkten, bestanden\nZum Bestehen waren 10 Punkte nötig. Meiner Einschätzung nach ist diese Prüfung damit geschafft.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Angriff und Belege** | 3/3 | Du hast erklärt, warum die verdeckte Sicht dem Schaden nicht widerspricht, und den Schaden (gut belegt) klar von der Absicht (nicht belegt) getrennt. Auch die Regierung Ufermarks als Quelle stimmt. |\n| **B. Debatte** | 3/3 | Gemeinsame Streitfrage, drei Forderungen mit Gründen, die falsche Zweiteilung widerlegt und die Zusage vom Sonntag genannt. |\n| **C. Urteil** | 3/3 | Offener Maßstab, Abwägung von sicherem Mangel gegen möglichen Ausfall und eine konkrete Bedingung für ein anderes Urteil. |\n| **D. Einfluss rückwärts** | 3/3 | Zusage und Termin sauber getrennt, die Kette mit dem Protokoll belegt, Seelands Angebot richtig eingeordnet und eine offene Frage zur Durchführung genannt. |\n\n**Zum Vergleich mit der Musterlösung:** In C hält sie auch andere Urteile für vertretbar. Vom Standpunkt der Liste Hainplatz aus kann man für die **ganze** Reserve plädieren: Die Not ist absehbar, der Ernteausfall nur möglich. Dein Abwägungsgrund „fest stehender Mangel gegen möglichen Ausfall“ spräche sogar dafür. Um die Hälfte noch fester zu begründen, könntest du ausdrücklich sagen, warum der Puffer trotzdem mehr zählt als die zweite Hälfte für Ufermark. Einen Punkt kostet das nicht.\n\nAls Nächstes käme **„Waffenlieferungen abwägen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "expectedStateVersion": 45,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "CAPABILITY_MISMATCH",
+      "message": "Reload the active exam task and get its evaluation again before grading and saving."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e8f886e0-18b7-59639-db25-9d2c04f28cf2"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "expectedStateVersion": 45,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72a19484-7fac-5310-8e70-96e9eb337cc3",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8f886e0-18b7-59639-db25-9d2c04f28cf2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.3,
+    "learner": 21.7
+   }
+  }
+ ]
+}

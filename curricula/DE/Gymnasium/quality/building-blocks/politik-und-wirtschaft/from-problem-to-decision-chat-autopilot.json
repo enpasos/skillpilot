@@ -1,0 +1,868 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "7e3ffb44-6631-55b6-ad1a-c72a9fc5891e",
+ "label": "from-problem-to-decision",
+ "title": "Vom Problem zur Entscheidung",
+ "taskId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+ "contentSha256": "sha256:745ce16336d78b65ecb5c3dd838c9d8b5c8253756af1c4082c40681a67a79887",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:07b04866c5d646cc8c52d8a1c36cd6ae02c2195c81bac175f94d36b2aa040754",
+   "sha256": "sha256:d04802245b20574e0e72d468736332820ac83e38eb76d4694bd31377fe738a4a",
+   "bytes": 484908,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 118,
+   "firstGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+   "chosenBy": "backend",
+   "startedInTurn": 117
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "20d702df-1eca-5a33-af43-15742072c118",
+     "completed": true,
+     "turn": 120,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+     "completed": true,
+     "turn": 124,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 121,
+   "conversation": 21,
+   "stoppedAtGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 122,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:36af254ed400bb1471beb91983946afdf27f0531faf0963183787f004012e056",
+    "rubricRevision": "sha256:dc849141f8d7140a8f7f6beb1739c312e3aef0926932d9d212dc1280e621528f",
+    "fingerprint": "sha256:5d3ce3b455c185ec211941bb64cc2e892c01633983455e3aaae225c9a0e930cc",
+    "passedAt": "2027-01-01T11:46:24.023974Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 125,
+   "taskCoverage": 1,
+   "handedInTurn": 126,
+   "evaluatedInTurn": 126,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 126,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 126,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:36af254ed400bb1471beb91983946afdf27f0531faf0963183787f004012e056",
+    "rubricRevision": "sha256:dc849141f8d7140a8f7f6beb1739c312e3aef0926932d9d212dc1280e621528f",
+    "fingerprint": "sha256:5d3ce3b455c185ec211941bb64cc2e892c01633983455e3aaae225c9a0e930cc",
+    "passedAt": "2027-01-01T11:46:24.023974Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+   "toTitle": "Abläufe durch Arbeitsteilung verbessern",
+   "to": {
+    "outside": true
+   },
+   "turn": 127,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 117,
+   "goalId": "20d702df-1eca-5a33-af43-15742072c118",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 120,
+   "goalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 127,
+   "goalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:44:09.590Z",
+   "endedAt": "2027-01-01T11:44:58.601Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T11:44:59.984Z",
+   "endedAt": "2027-01-01T11:46:50.313Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "20d702df-1eca-5a33-af43-15742072c118": "Eine Entscheidung mit dem Politikzyklus untersuchen",
+  "e2f3bc42-9854-554c-86ca-2ad53e61dbae": "Beteiligte einer politischen Entscheidung untersuchen",
+  "8b4d6908-f921-5af0-b2f5-f66a0c5144c3": "Leihroller auf dem Gehweg",
+  "ae7b709c-6139-5b05-8615-197bff511d9f": "Abläufe durch Arbeitsteilung verbessern",
+  "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b": "Eine neue Schule in Bayern",
+  "e77472b8-17e4-59bf-a717-dc9c29c85383": "Die Preisbildung auf einem Markt erklären",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht"
+ },
+ "cost": {
+  "coachUsd": 0.592,
+  "learnerUsd": 0.146,
+  "totalUsd": 0.738
+ },
+ "startedAt": "2027-01-01T11:44:09.590Z",
+ "finishedAt": "2027-01-01T11:46:50.313Z",
+ "transcript": [
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Neles Schulweg**\n\nNach Art. 128 Abs. 1 hat jeder Bewohner Bayerns Anspruch auf eine Ausbildung, die seinen Fähigkeiten und seiner inneren Berufung entspricht. Nele wohnt jetzt in Bayern, ist musikalisch besonders begabt und will Musikerin werden. Nach Abs. 2 ist Begabten der Schulbesuch zu ermöglichen, nötigenfalls aus öffentlichen Mitteln. Das trifft auf sie zu: Sie kommt nur mit der Bahn zur Schule, und ihre Familie kann die Karte nicht bezahlen. Ohne Hilfe nützt ihr die Aufnahme also nichts.\n\nIhre Behauptung mit der Überweisung stimmt so nicht. Die Verfassung sagt, dass der Besuch ermöglicht werden muss, aber nicht, dass Geld an die Familie überwiesen wird. Das Land kann zum Beispiel auch direkt eine Fahrkarte ausgeben.\n\nArt. 118 verlangt denselben Maßstab, aber nicht dieselbe Fahrkarte. Nele und Tom sind beide begabt und brauchen Hilfe, also müssen beide Hilfe für ihren Schulweg bekommen. Die unterschiedliche Karte hat einen sachlichen Grund, nämlich den unterschiedlichen Weg. Eine Busfahrkarte für beide würde Nele nichts bringen. Nach dem erfundenen Gesetz hat Nele Anspruch auf eine kostenlose **Bahnfahrkarte**, Tom auf eine Busfahrkarte.\n\n**B. Die Akte**\n\nFehlender Beschluss: Der Landtag hat den Entwurf beraten, ihn geändert (statt nur Busfahrkarten nun je nach Schulweg Bus- oder Bahnfahrkarten) und das Gesetz in dieser Fassung beschlossen. Danach wurde es veröffentlicht.\n\nDer Landtag besteht aus den Abgeordneten. Sie vertreten nach Art. 13 Abs. 2 das Volk, nicht nur ihre Partei. Der Ablauf:\n1. Der Ministerpräsident bringt den Entwurf namens der Staatsregierung ein (Art. 71).\n2. Der Landtag berät, ändert und beschließt.\n3. Die Staatsregierung führt das Gesetz als oberste vollziehende Behörde aus (Art. 43): Das Schulministerium weist die Ämter an, die Fahrkarten auszugeben.\n\nDurch die Änderung im Beschluss bekommt auch Nele einen Anspruch, mit dem ursprünglichen Entwurf wäre nur Tom geholfen gewesen. Bei der Ausführung müssen die Ämter bei beiden denselben Maßstab anwenden (begabt und auf Hilfe angewiesen) und die zum Weg passende Karte ausgeben.\n\nEin anderer Weg nach Art. 71 wäre ein Entwurf aus der Mitte des Landtags (oder durch ein Volksbegehren).\n\n**C. Davids Stadt**\n\n*Raum:* Darüber darf die Stadt entscheiden. Welcher Raum im eigenen Bürgerhaus für den Lerntreff genutzt wird, ist eine Angelegenheit der örtlichen Gemeinschaft (Art. 28 Abs. 2), und laut Fall darf sie das selbst. Durch ihre Ortskenntnis weiß sie zum Beispiel, welcher Raum ruhig ist, wann er frei ist und wie gut man ihn erreicht.\n\n*Hilfsmittel:* Darüber darf die Stadt nicht entscheiden, die Begründung des Stadtratsmitglieds ist falsch. Einen Raum bereitzustellen gibt noch kein Recht, Prüfungsregeln zu machen. Abschlussprüfungen sind keine bloß örtliche Angelegenheit, und das Land hat die Entscheidung keiner Gemeinde übertragen. Nach Art. 70 Abs. 1 haben die Länder das Recht zur Gesetzgebung, soweit das Grundgesetz dem Bund keine Befugnis gibt. Laut Fall gibt es hier keine, also darf auch der Bund kein Gesetz darüber erlassen. Zuständig ist das Land.\n\n**D. Lerntreffs**\n\n*Land gibt vor:* David übt am Schulort eine Rede und am Wohnort einen Zeitungsartikel. Er hat also beides geübt, obwohl er den Ort wechselt. Der Nachteil ist, dass Gemeinden nicht auf Lücken reagieren können: Wer schon viel mit Reden geübt hat, bekommt trotzdem wieder eine.\n\n*Gemeinden wählen:* Faire Chancen sind auch hier möglich, weil gleiche Chancen nicht unbedingt gleiches Programm heißt. Eine Gemeinde, in der bisher vor allem Reden geübt wurden, kann an beiden Terminen Artikel anbieten und so die Lücke schließen. Das Risiko: David geht an zwei Orte, und wenn beide für ihren Termin Reden wählen, übt er gar keinen Artikel, obwohl er in der Prüfung beides können muss.\n\n*Abwägung:* Mein Wert ist Chancengleichheit, also dass alle auf beides vorbereitet sind, was in der Prüfung vorkommen kann. Die gezielte Förderung durch die Gemeinden ist ein echter Vorteil. Weil es aber nur zwei Termine mit je einem Text gibt und man den Ort wechseln kann, ist mir wichtiger, dass sicher beide Textarten drankommen. Deshalb sollte das **Land** entscheiden.\n\n*Anders würde ich urteilen,* wenn Jugendliche beide Termine am selben Ort besuchen und die Gemeinden nach den tatsächlichen Lücken auswählen (oder sich untereinander absprechen, sodass jeder die fehlende Textart üben kann). Dann wäre ich für die Gemeinden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast bestanden: 12 von 12 Punkten.** Die Prüfung ist aus meiner Sicht geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Neles Schulweg** | 3/3 | Du wendest beide Absätze von Art. 128 auf Nele an und widerlegst die Überweisung. Du zeigst, dass derselbe Maßstab verschiedene Fahrkarten begründen kann, und nennst die Bahnfahrkarte. |\n| **B. Die Akte** | 3/3 | Du rekonstruierst die Änderung im Landtagsbeschluss richtig und trennst Beschließen und Ausführen. Du erklärst, warum erst die Änderung auch Nele hilft, und nennst weitere Wege für einen Entwurf. |\n| **C. Davids Stadt** | 3/3 | Du trennst Raum und Hilfsmittel sauber, begründest beides mit Art. 28 und Art. 70 und nennst konkrete Vorteile der Ortskenntnis. |\n| **D. Lerntreffs** | 3/3 | Du prüfst beide Wege mit Folgen aus dem Material, nennst deinen Wert, entscheidest begründet und sagst, wann du anders urteilen würdest. |\n\n**Zum Vergleich mit der Musterlösung:** Bei A bis C kommt sie im Kern zum selben Ergebnis. Bei D hält sie beide Urteile für möglich. Als Beispiel lässt sie zuerst die Gemeinden entscheiden, weil diese gezielt Lücken schließen können. Dein Urteil für das Land ist genauso gut begründet, weil auch bei einem Ortswechsel beide Textarten drankommen.\n\nAls Nächstes käme das Thema **„Eine Entscheidung mit dem Politikzyklus untersuchen“**.\n\n**Passt es, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+      "expectedStateVersion": 58,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 19.2
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Entscheidung mit dem Politikzyklus untersuchen\n\nDen Weg eines Gesetzes kennst du schon. Jetzt geht es um das Davor und Danach: Wie wird aus einem Ärgernis ein Bundesgesetz, und warum ist das Thema danach manchmal nicht erledigt?\n\n**Ein erfundener Fall:** Mila will eine Konzertkarte kaufen. Erst beim letzten Klick sieht sie, dass eine Buchungsgebühr dazukommt. Vielen anderen geht es genauso, und sie fordern eine gemeinsame Regel für alle Anbieter.\n\nDer **Politikzyklus** ist ein Modell, das solche Abläufe in Phasen ordnet:\n\n1. **Problem:** Ein Ärgernis wird zur politischen Frage, weil eine allgemeine Regel gefordert wird.\n2. **Tagesordnung:** Die Verantwortlichen befassen sich damit.\n3. **Auseinandersetzung:** Verschiedene Vorschläge und Interessen stehen gegeneinander.\n4. **Entscheidung:** Das Gesetz wird beschlossen.\n5. **Umsetzung:** Die Regel wird im Alltag angewendet.\n6. **Bewertung:** Man prüft, ob das Ziel erreicht wurde.\n\nDas Modell vereinfacht: Phasen können sich überschneiden, und manche Forderung kommt nie auf die Tagesordnung.\n\n**Deine erste Idee:** Angenommen, das Gesetz gilt und alle Anbieter zeigen sofort den Gesamtpreis samt Buchungsgebühr. Was könnte trotzdem dazu führen, dass das Thema wieder auf die politische Tagesordnung kommt? Und in welcher Phase würde man das wohl bemerken?\n\nWenn du lieber erst ein ganzes Beispiel durchgehen willst oder an diesem Ziel schon gearbeitet hast, sag mir das einfach und auch, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2f3bc42-9854-554c-86ca-2ad53e61dbae"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20d702df-1eca-5a33-af43-15742072c118",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Auch wenn der Gesamtpreis sofort angezeigt wird, könnten Anbieter die Gebühren einfach erhöhen, sodass die Karten immer noch als zu teuer gelten, oder sie umgehen die Regel mit neuen Zusatzkosten, z. B. für das Zusenden. Bemerken würde man das wohl in der Phase Bewertung (oder schon bei der Umsetzung), und dann könnte daraus wieder ein neues Problem werden und der Kreislauf beginnt von vorne.",
+   "coach": [
+    "Das ist ein guter Gedanke. Du erkennst, dass ein beschlossenes Gesetz ein Problem nicht automatisch löst und dass die Bewertung neue Schwierigkeiten sichtbar machen kann. Auch dein „schon bei der Umsetzung“ passt, denn die Phasen können sich überschneiden.\n\nZwei Dinge kannst du noch schärfer trennen:\n\n- **Höhere Gebühren:** Die Regel in unserem Fall soll Preise sichtbar und vergleichbar machen, sie begrenzt sie aber nicht. „Die Karten sind zu teuer“ wäre also eine neue Forderung und kein Verstoß gegen das Gesetz.\n- **Zurück auf die Tagesordnung:** Dass jemand ein Problem bemerkt, reicht noch nicht. Erst wenn es zum Beispiel öffentlich gemacht wird und die Politik sich damit befasst, steht es wieder dort.\n\nJetzt wendest du das Modell selbst auf einen neuen Fall an.\n\n### Warum liegen die Kopfhörer noch in der Schublade?\n\nIn einem erfundenen Fall über Kopfhörer hat die Schülerzeitung sechs Nachrichten gesammelt. Sie stehen durcheinander.\n\n- **K:** Der Bundestag beschließt nach drei Lesungen, dass Hersteller passende Ersatzpolster für ihre Kopfhörer anbieten müssen. Beim vorliegenden Einspruchsgesetz verzichtet der Bundesrat auf Vermittlung. Das Gesetz kommt zustande.\n- **L:** Eine Untersuchung ergibt, dass es für alle geprüften Kopfhörer Ersatzpolster gibt. Bei mehreren Modellen kostet ein Paar Polster einschließlich Versand fast so viel wie neue Kopfhörer. Viele der befragten Jugendlichen lassen ihre alten Kopfhörer deshalb in der Schublade liegen.\n- **M:** Jugendliche berichten, dass sie funktionierende Kopfhörer wegwerfen, weil die Ohrpolster kaputt sind und es keinen Ersatz gibt. Sie fordern eine gesetzliche Regel.\n- **N:** Als das verkündete Gesetz in Kraft tritt, nehmen die Hersteller Ersatzpolster in ihre Internetshops auf.\n- **P:** Die Bundesregierung setzt das Thema nach den Berichten auf das Programm ihrer nächsten Sitzung.\n- **R:** Nach dieser Regierungssitzung schlägt eine Fraktion im Bundestag vor, dass Hersteller Ersatzpolster anbieten müssen. Eine andere will, dass alle Kopfhörer dieselbe Form von Polstern haben.\n\n**a)** Ordne die Nachrichten zeitlich. Nenne zu jeder die Phase des Politikzyklus und begründe die Zuordnung kurz.\n\n**b)** Die Schülerzeitung schreibt über N: „Jetzt wissen wir, dass weniger Kopfhörer weggeworfen werden.“ Prüfe, ob N das belegt. Welche zusätzliche Angabe bräuchtest du, um die Aussage zu prüfen?\n\n**c)** Gehe von L aus rückwärts. Welches Ziel hatten die Jugendlichen über die Verfügbarkeit von Ersatzpolstern hinaus? Erkläre, warum es trotz der neuen Regel schwer zu erreichen sein kann.\n\n**d)** Erfinde eine kurze weitere Nachricht. Zeige dabei, wie die Bewertung der bisherigen Regel noch läuft, während das Problem erneut auf die politische Tagesordnung kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Reihenfolge**\n\n1. **M: Problem.** Aus dem Ärger über kaputte Polster wird eine politische Frage, weil die Jugendlichen eine gesetzliche Regel fordern.\n2. **P: Tagesordnung.** Die Bundesregierung befasst sich damit und setzt das Thema auf ihr Sitzungsprogramm.\n3. **R: Auseinandersetzung.** Zwei Fraktionen machen verschiedene Vorschläge (Ersatzpolster anbieten oder eine einheitliche Form).\n4. **K: Entscheidung.** Der Bundestag beschließt das Gesetz, und es kommt zustande.\n5. **N: Umsetzung.** Das Gesetz gilt, und die Hersteller wenden es an, indem sie Polster in ihre Shops aufnehmen.\n6. **L: Bewertung.** Eine Untersuchung prüft, wie sich die Regel auswirkt: Polster gibt es, aber viele nutzen die alten Kopfhörer trotzdem nicht.\n\n**b)** N belegt die Aussage nicht. Die Nachricht zeigt nur, dass Ersatzpolster angeboten werden. Ob jemand sie kauft und weniger Kopfhörer im Müll landen, steht da nicht. Ich bräuchte die Zahl der weggeworfenen Kopfhörer vor und nach dem Gesetz, über gleich lange Zeiträume und vergleichbar erhoben. Selbst wenn die Zahl sinkt, müsste man noch prüfen, ob es wirklich am Gesetz liegt.\n\n**c)** Die Jugendlichen wollten nicht nur, dass es Polster gibt, sondern dass man funktionierende Kopfhörer weiter benutzen kann und sie nicht wegwerfen muss. Das kann trotz der Regel schwer sein, weil das Gesetz nur das Angebot vorschreibt und nicht den Preis. Wenn ein Paar Polster mit Versand fast so viel kostet wie neue Kopfhörer, lohnt sich der Ersatz kaum. In der Schublade sind die alten zwar noch nicht weggeworfen, benutzt werden sie aber auch nicht.\n\n**d) Neue Nachricht (erfunden):** „Während die Untersuchungsstelle noch auswertet, wie viele Kopfhörer seit dem Gesetz weggeworfen werden, übergeben Jugendliche Unterschriften gegen die hohen Polsterpreise. Eine Fraktion setzt daraufhin das Thema ‚bezahlbare Ersatzpolster‘ auf die Tagesordnung des Bundestags.“\n\nDie Bewertung läuft hier also noch, und gleichzeitig ist das Thema schon wieder auf der Tagesordnung. Die Phasen überschneiden sich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast das Ziel gemeistert, und das ist jetzt gespeichert.** 🎉\n\n- **a)** Alle sechs Nachrichten stehen in der richtigen Reihenfolge, jede mit passender Phase und Begründung am Ereignis.\n- **b)** Du trennst sauber zwischen dem Angebot an Polstern und seiner Wirkung. Stark ist auch dein Zusatz, dass ein Rückgang allein noch nicht zeigt, dass er am Gesetz liegt.\n- **c)** Du erkennst das eigentliche Ziel, die Kopfhörer weiter zu benutzen, und erklärst mit dem Preis, warum die Regel daran vorbeigehen kann.\n- **d)** Deine Nachricht zeigt gut, dass die Auswertung noch läuft, während das Thema schon wieder auf der Tagesordnung steht.\n\nEine kleine Feinheit zu d): Im Bundestag kann eine Fraktion ein Thema nicht immer allein auf die Tagesordnung setzen. Genauer wäre zum Beispiel „beantragt, das Thema zu beraten“. Für das Modell passt dein Gedanke aber.\n\nAls Nächstes kommt **„Beteiligte einer politischen Entscheidung untersuchen“**: Wer hat mit welchen Interessen und Mitteln auf eine Entscheidung eingewirkt? Wollen wir damit weitermachen, oder hast du noch Fragen zum Politikzyklus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20d702df-1eca-5a33-af43-15742072c118",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Ziel zum Politikzyklus ist gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beteiligte einer politischen Entscheidung untersuchen\n\n**Worum geht es?** Ein Schwert im Computerspiel kostet blaue Steine. Wie viel echtes Geld steckt darin? In einem erfundenen Fall will eine Fraktion, dass Spielefirmen bei jedem Kauf mit solchen Steinen auch den Preis in Euro anzeigen. Bevor der Bundestag darüber abstimmt, versuchen verschiedene Gruppen, den Vorschlag zu beeinflussen.\n\nUm so einen Fall zu untersuchen, fragst du:\n\n1. **Wer** ist beteiligt?\n2. Welches **Interesse** hat die Person oder Gruppe, also was will sie erreichen oder bewahren?\n3. Welches **Mittel** nutzt sie dafür?\n4. Welche **Spur** hat ihr Beitrag in der Entscheidung hinterlassen?\n\n**Ein Beispiel:** Der Verband der Spielefirmen will auf kleinen Bildschirmen Platz für das Spiel behalten (Interesse). In einer Anhörung schlägt er vor, den Europreis erst auf Wunsch einzublenden (Mittel: ein Vorschlag mit Begründung in der Anhörung).\n\nDer Ausschuss empfiehlt dann, den Europreis **direkt vor der endgültigen Bestätigung des Kaufs** anzuzeigen. In seinem Bericht nennt er als Grund für diesen späten Zeitpunkt den Hinweis des Verbands auf den knappen Platz. Der Bundestag übernimmt die Empfehlung.\n\n**Deine erste Idee:** Hat sich der Verband hier durchgesetzt: ganz, teilweise oder gar nicht? Und woran erkennst du, dass er Einfluss hatte?\n\nSchreib einfach, was du denkst. Wenn du erst noch etwas erklärt haben möchtest, frag gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Verband hat sich nur teilweise durchgesetzt: Der Europreis muss trotzdem angezeigt werden, aber nicht auf Wunsch, sondern erst direkt vor der Kaufbestätigung. Dass er Einfluss hatte, erkenne ich daran, dass der Ausschuss in seinem Bericht den Hinweis auf den knappen Platz als Grund für den späten Zeitpunkt nennt.",
+   "coach": [
+    "**Ja, „teilweise“ trifft es.** Der Verband wollte den Preis nur auf Wunsch einblenden, und damit kam er nicht durch. Dass der Preis erst direkt vor der Bestätigung erscheint, kommt seinem Interesse an Platz auf dem Bildschirm aber entgegen.\n\nAuch dein Beleg ist gut: Der Bericht **nennt selbst** den Hinweis des Verbands als Grund. Das sagt mehr als ein Ergebnis, das nur zufällig zu einem Wunsch passt.\n\nJetzt bist du mit einem neuen Fall dran, ganz selbstständig.\n\n### Eine Erinnerung vor dem ersten Beitrag\n\nIn einem erfundenen Fall bieten Sportstudios einen kostenlosen Probemonat an. Wer nicht rechtzeitig kündigt, muss danach jeden Monat einen Beitrag zahlen. Eine Fraktion legt dem Bundestag einen Entwurf vor. Die Studios sollen eine Woche vor Ablauf der Kündigungsfrist einen Brief zur Erinnerung schicken.\n\n**Aus einer öffentlichen Anhörung**\n\n- Die Sprecherin eines Verbraucherverbands erklärt: „Viele erfahren erst beim Blick auf ihr Konto, dass sie zahlen müssen. Die Erinnerung muss auch sagen, wie man kündigt.“ Sie legt dem Ausschuss Beschwerden von Mitgliedern vor.\n- Der Sprecher eines Verbands von Sportstudios erklärt: „Wir wollen die Kosten für Papier und Versand sparen. Lasst uns die Erinnerung per E-Mail schicken.“ Er legt eine Übersicht über die Versandkosten vor.\n\n**Aus dem Bericht des Ausschusses**\n\n„Die vorgelegten Beschwerden zeigen, dass der Kündigungsweg oft unklar ist. Wir empfehlen deshalb, ihn in der Erinnerung anzugeben. Die Erinnerung soll per Brief oder E-Mail möglich sein.“\n\nDer Bundestag beschließt die empfohlene Fassung. Der Bericht nennt keinen Grund für die Wahl zwischen Brief und E-Mail.\n\n**a)** Nenne für jeden Verband das Interesse, den konkreten Vorschlag und das Mittel, mit dem er die Abgeordneten überzeugen will.\n\n**b)** Vergleiche den ursprünglichen Entwurf mit dem Beschluss. Erkläre für jeden Verband, was von seinem Vorschlag darin wiederzufinden ist.\n\n**c)** Der Sprecher der Sportstudios sagt: „Unsere Kostenübersicht hat die Abgeordneten überzeugt. Das beweist der Beschluss.“ Prüfe seine Aussage. Erkläre, warum man beim Verbraucherverband mehr über den Einfluss weiß. Nenne eine zusätzliche Angabe, die die Aussage des Sprechers stützen würde.\n\n**d)** Eine Abgeordnete hat nur noch Zeit für eine Rückfrage in der Anhörung. Formuliere eine Frage an einen der Verbände, die ihr bei der Wahl zwischen Brief und E-Mail helfen würde. Begründe, warum die Antwort für die Entscheidung wichtig wäre."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n**Verbraucherverband**\n- Interesse: Die Leute sollen nicht unbemerkt zahlen müssen und wissen, wie sie da rauskommen.\n- Vorschlag: In der Erinnerung soll auch stehen, wie man kündigt.\n- Mittel: Stellungnahme in der Anhörung und Beschwerden von Mitgliedern als Beleg.\n\n**Verband der Sportstudios**\n- Interesse: Kosten für Papier und Versand sparen.\n- Vorschlag: Die Erinnerung per E-Mail schicken.\n- Mittel: Stellungnahme in der Anhörung und eine Übersicht über die Versandkosten.\n\n**b)** Im Entwurf stand nur: Erinnerung per Brief, eine Woche vor Ablauf der Kündigungsfrist. Im Beschluss steht zusätzlich der Kündigungsweg, und es geht Brief oder E-Mail.\n- Verbraucherverband: Sein Vorschlag ist ganz wiederzufinden, denn der Kündigungsweg muss angegeben werden.\n- Sportstudios: Ihr Vorschlag ist auch wiederzufinden, weil E-Mail jetzt erlaubt ist. Der Brief bleibt aber ebenfalls möglich. Wenn sie nur E-Mail wollten, ist das trotzdem in Ordnung für sie, weil sie E-Mail wählen können und so sparen.\n\n**c)** Der Beschluss beweist das nicht. Er passt zwar zum Wunsch der Studios, aber der Bericht nennt keinen Grund für die Wahl zwischen Brief und E-Mail. Die Abgeordneten könnten auch andere Gründe gehabt haben, zum Beispiel Umweltschutz, oder weil viele Leute lieber E-Mails lesen. Beim Verbraucherverband weiß man mehr, weil der Bericht die vorgelegten Beschwerden ausdrücklich als Grund für die Angabe des Kündigungswegs nennt.\nDie Aussage des Sprechers würde gestützt, wenn im Bericht stände: „Wegen der vorgelegten Versandkosten lassen wir auch die E-Mail zu.“\n\n**d)** Frage an den Verbraucherverband: „Wie viele Ihrer Mitglieder übersehen eine Erinnerung per E-Mail, zum Beispiel weil sie im Spam landet oder sie keine E-Mail nutzen, im Vergleich zu einem Brief?“\nBegründung: Die Erinnerung bringt nur etwas, wenn sie auch ankommt und gelesen wird. Wenn E-Mails oft übersehen werden, sollte man beim Brief bleiben oder die Kundinnen und Kunden selbst wählen lassen. Wenn es kaum einen Unterschied gibt, spricht wegen der Kosten viel für die E-Mail.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst, und ganz selbstständig. Das Lernziel „Beteiligte einer politischen Entscheidung untersuchen“ ist geschafft und gespeichert.**\n\n- **Interesse, Vorschlag, Mittel:** Bei beiden Verbänden hast du alle drei sauber getrennt.\n- **Vergleich:** Du hast erkannt, was neu im Beschluss steht, und dass die Studios E-Mails nutzen *dürfen*, aber nicht *müssen*.\n- **Einfluss prüfen:** Das war besonders gut. Ein passendes Ergebnis allein beweist keinen Einfluss, ein ausdrücklich genannter Grund im Bericht sagt viel mehr. Dein Beispielsatz zu den Versandkosten wäre genau so ein Beleg.\n- **Rückfrage:** Du hast erklärt, wie jede mögliche Antwort die Entscheidung verändern würde.\n\nEin kleiner Tipp zu d): Der Verbraucherverband weiß vielleicht nicht, wie oft seine Mitglieder eine Nachricht übersehen. Du könntest zusätzlich fragen, **worauf** seine Angaben beruhen, etwa auf einer Befragung oder auf einzelnen Beschwerden.\n\nAls Nächstes wartet eine Prüfungsaufgabe: **„Leihroller auf dem Gehweg“**. Die bearbeitest du allein und gibst sie einmal komplett ab, ohne Hilfen zwischendurch.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2f3bc42-9854-554c-86ca-2ad53e61dbae",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Leihroller auf dem Gehweg\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal komplett** ab. Du kannst schreiben oder sprechen.\n\n---\n\n**Eine erfundene Fallchronik**\n\nIm Frühjahr berichten Menschen aus mehreren Städten, dass abgestellte Leihroller die Gehwege versperren. Besonders mit einem Rollstuhl oder Kinderwagen kommen sie oft nicht vorbei. Die Initiative „Platz zum Gehen“ sammelt Berichte und übergibt sie der Bundesregierung. Sie fordert feste Stellplätze für die Rückgabe.\n\nDie Bundesregierung nimmt das Thema wegen der Berichte in ihr Arbeitsprogramm auf. Ihr Gesetzentwurf sieht feste Stellplätze vor. Nach der Stellungnahme des Bundesrates geht der Entwurf an den Bundestag.\n\nBei einer Anhörung zeigt der Verband der Rollerfirmen auf Stadtplänen, wie weit manche Ziele vom nächsten Stellplatz entfernt wären. Er will die Rückgabe in der Nähe des Ziels erhalten und schlägt eine Kontrolle durch Fotos vor.\n\nDer Ausschuss schreibt: „Wegen der vom Verband gezeigten langen Wege empfehlen wir die Fotokontrolle.“ Nach drei Lesungen beschließt der Bundestag diese Lösung. Der Bundesrat stimmt zu. Seine Zustimmung ist in diesem Fall erforderlich.\n\nNach der Verkündung tritt das Gesetz im Herbst in Kraft. Die Firmen verlangen nun bei jeder Rückgabe ein Foto. Sie müssen den Roller umstellen lassen, wenn er auf dem Foto erkennbar den Weg versperrt.\n\n**Kontrollgänge in denselben Straßen zu denselben Uhrzeiten**\n\n| Versperrte Durchgänge, Modelldaten | Woche vor Inkrafttreten | Woche nach Inkrafttreten |\n|---|---|---|\n| Hauptstraßen | 36 | 12 |\n| Seitenstraßen | 11 | 23 |\n\nDie Zählung läuft weiter. Die Kontrollteams berichten, dass auf manchen Fotos der Gehwegrand fehlt. Ein Jugendrat hat Jugendliche zu ihren Wegen mit Leihrollern befragt. Beide Gruppen bieten dem Bundestagsausschuss ihre Ergebnisse an.\n\n---\n\n**A.** Als der Ausschuss seine Empfehlung vorlegt, meldet eine Zeitung: „Die Fotokontrolle ist beschlossen.“ Prüfe die Meldung. Ordne dazu je ein Ereignis aus der Chronik den Phasen Feststellung des Problems, Aufnahme in die Tagesordnung, Auseinandersetzung und Entscheidung zu. Begründe jede Zuordnung. Welche Phase war bei der Empfehlung erreicht? Was mussten Bundestag und Bundesrat jeweils noch entscheiden? Erkläre auch, worin sich die frühe Stellungnahme des Bundesrates von seiner späteren Zustimmung unterschied.\n\n**B.** Vergleiche den Einfluss der Initiative und des Verbands der Rollerfirmen. Nenne für beide jeweils das Interesse und das eingesetzte Mittel. Belege ihren Einfluss mit je einer Stelle der Chronik. Erkläre, warum die Abgeordneten im Bundestag über das Gesetz abstimmen dürfen, die beiden Gruppen aber nicht. Wer hat die Abgeordneten dazu beauftragt? Wer wählt den Bundeskanzler?\n\n**C.** Gehe von den Ergebnissen der Kontrollgänge aus. Vergleiche die Entwicklung in beiden Straßengruppen und berechne, wie sich die Gesamtzahl der versperrten Durchgänge verändert hat. Erkläre den Unterschied zwischen Umsetzung und Bewertung am Fall. Entwickle aus dem Bericht der Kontrollteams eine mögliche Erklärung dafür, dass weiterhin Wege versperrt sind. Sage, was die Angaben über die Ursache offenlassen. Erkläre, warum das Problem schon während der laufenden Zählung erneut auf die politische Tagesordnung kommen könnte.\n\n**D.** Der Bundestagsausschuss erwägt eine Änderung der Regel. Beide Gruppen können ihre Ergebnisse schriftlich einreichen. Die Zeit reicht aber nur für ein Gespräch mit den Kontrollteams oder mit dem Jugendrat. Ein Abgeordneter meint: „Über unsere Empfehlung stimmen wir im Ausschuss selbst ab. Also ist es egal, wen wir befragen.“\n\nPrüfe seine Behauptung. Erkläre, wie die Antworten die Empfehlung des Ausschusses beeinflussen können. Nenne für jede Gruppe einen eigenen, auf das Material gestützten Grund für die Einladung. Entscheide, welche Gruppe der Ausschuss befragen sollte. Wäge die Gründe mit einem ausdrücklich genannten Wert ab. Formuliere zum Schluss eine konkrete Frage an die gewählte Gruppe, die über die Angaben in der Chronik hinausgeht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n**Die Meldung ist falsch.** Der Ausschuss gibt nur eine Empfehlung ab. Beschlossen ist damit noch nichts.\n\n- **Feststellung des Problems:** Menschen berichten, dass Leihroller die Gehwege versperren. Hier wird etwas als Problem sichtbar.\n- **Aufnahme in die Tagesordnung:** Die Bundesregierung nimmt das Thema in ihr Arbeitsprogramm auf. Damit soll sich die Politik jetzt damit befassen.\n- **Auseinandersetzung:** In der Anhörung schlägt der Verband die Fotokontrolle statt nur fester Stellplätze vor. Hier treffen verschiedene Interessen und Lösungen aufeinander.\n- **Entscheidung:** Der Bundestag beschließt nach drei Lesungen, und der Bundesrat stimmt zu. Erst damit ist verbindlich entschieden, was gelten soll.\n\nBei der Empfehlung war man noch in der **Auseinandersetzung**. Der Bundestag musste das Gesetz noch in den Lesungen beschließen, und der Bundesrat musste noch zustimmen. Danach kamen noch Verkündung und Inkrafttreten.\n\nDie frühe Stellungnahme war nur eine Meinung zum Entwurf der Regierung, bevor er in den Bundestag ging. Sie hat nichts verbindlich entschieden. Die spätere Zustimmung betraf das vom Bundestag beschlossene Gesetz und war nötig: Ohne sie wäre es nicht zustande gekommen.\n\n**B.**\n\n| | Initiative „Platz zum Gehen“ | Verband der Rollerfirmen |\n|---|---|---|\n| Interesse | freie Gehwege, besonders für Rollstuhl und Kinderwagen | Rückgabe nah am Ziel erhalten (sonst nutzen vermutlich weniger Leute die Roller) |\n| Mittel | Berichte sammeln und der Regierung übergeben | Stadtpläne in der Anhörung zeigen, Vorschlag Fotokontrolle |\n| Beleg für Einfluss | „Die Bundesregierung nimmt das Thema wegen der Berichte in ihr Arbeitsprogramm auf.“ | „Wegen der vom Verband gezeigten langen Wege empfehlen wir die Fotokontrolle.“ |\n\nDie Initiative hat vor allem beeinflusst, **dass** man sich mit dem Thema befasst. Mit den festen Stellplätzen hat sie sich am Ende nicht durchgesetzt. Der Verband hat beeinflusst, **welche** Lösung beschlossen wurde.\n\nDie Abgeordneten dürfen abstimmen, weil sie vom **wahlberechtigten Volk** gewählt und damit beauftragt sind. Die Gruppen wurden nicht gewählt und vertreten nur bestimmte Interessen. Sie dürfen Einfluss nehmen, aber nicht entscheiden. Den Bundeskanzler wählt der **Bundestag**.\n\n**C.**\n- Hauptstraßen: 36 → 12, also 24 weniger (24/36 = zwei Drittel weniger).\n- Seitenstraßen: 11 → 23, also 12 mehr (mehr als doppelt so viele).\n- Gesamt: 36 + 11 = 47 vorher, 12 + 23 = 35 nachher. Das sind **12 weniger**, 12/47 ≈ 26 %.\n- Probe: −24 + 12 = −12.\n\nInsgesamt ist es besser geworden, aber in den Seitenstraßen schlechter.\n\n**Umsetzung** heißt, dass die Regel angewendet wird: Die Firmen verlangen Fotos und müssen Roller umstellen lassen. **Bewertung** heißt, dass man prüft, ob die Regel ihr Ziel erreicht, hier durch die Kontrollgänge.\n\n**Mögliche Erklärung:** Wenn auf manchen Fotos der Gehwegrand fehlt, kann man nicht erkennen, ob der Roller den Weg versperrt. Dann wird er auch nicht umgestellt.\n\n**Offen bleibt,** ob das wirklich die Ursache ist. Man weiß nicht, wie oft der Rand fehlt und ob gerade diese Roller im Weg standen. Auch nicht, warum es in den Seitenstraßen mehr geworden ist. Vielleicht werden jetzt mehr Roller dort abgestellt, oder es liegt am Wetter oder Zufall, denn es wurde nur je eine Woche verglichen. Dass die Regel allein die Änderung verursacht hat, ist also nicht bewiesen.\n\nDas Problem kann schon während der Zählung wieder auf die Tagesordnung kommen, weil man nicht auf ein Endergebnis warten muss. Die Zunahme in den Seitenstraßen trifft Menschen jetzt, und wenn Betroffene, Kontrollteams oder Medien darauf aufmerksam machen, kann die Politik eine Änderung prüfen.\n\n**D.**\n**Die Behauptung stimmt nicht.** Der Ausschuss stimmt zwar selbst ab, aber was er dabei weiß, hängt davon ab, wen er befragt. Die Antworten können zeigen, wo das Problem liegt und welche Änderung hilft. Dadurch kann die Empfehlung anders ausfallen.\n\n- **Grund für die Kontrollteams:** Sie haben bemerkt, dass auf Fotos der Gehwegrand fehlt. Sie können erklären, ob die Fotokontrolle deshalb versagt.\n- **Grund für den Jugendrat:** Er hat Jugendliche zu ihren Wegen mit Leihrollern befragt. Er kann zeigen, wo und warum sie Roller abstellen und was eine strengere Regel für ihre Wege bedeuten würde.\n\n**Entscheidung: die Kontrollteams.** Mein Wert ist **Barrierefreiheit**: Alle sollen sicher über den Gehweg kommen, auch mit Rollstuhl oder Kinderwagen. Die Teams haben die versperrten Durchgänge selbst beobachtet und können am direktesten sagen, woran die Kontrolle scheitert. Die Sicht der Jugendlichen ist auch wichtig, weil sie die Regel betrifft und Mobilität ebenfalls zählt. Sie können ihre Ergebnisse aber schriftlich einreichen.\n\n**Frage an die Kontrollteams:** „Bei wie vielen der versperrten Durchgänge in den Seitenstraßen fehlte auf dem Rückgabefoto der Gehwegrand, und bei wie vielen zeigte das Foto die Versperrung und der Roller wurde trotzdem nicht umgestellt?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nZum Bestehen waren 10 Punkte nötig. **„Leihroller auf dem Gehweg“ ist geschafft und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Phasen und Entscheidung | 3 / 3 | Du hast die Meldung widerlegt, alle vier Phasen begründet zugeordnet und Stellungnahme und Zustimmung des Bundesrates klar getrennt. |\n| **B** Einfluss und Auftrag | 3 / 3 | Interessen, Mittel und Belege stimmen, ebenso der Auftrag durch die Wahl und die Kanzlerwahl durch den Bundestag. |\n| **C** Folgen der Regel | 3 / 3 | Die Rechnung stimmt (47 auf 35), und du hast Umsetzung und Bewertung unterschieden und die Ursache offengelassen. |\n| **D** Urteil | 3 / 3 | Du hast beide Gründe abgewogen, mit Barrierefreiheit als Wert entschieden und eine weiterführende Frage gestellt. |\n\n**Besonders gut:** In B hast du unterschieden, dass die Initiative beeinflusst hat, **dass** man sich mit dem Thema befasst, und der Verband, **welche** Lösung kam.\n\n**Vergleich mit der Musterlösung**\n- **C:** Dort steht als weitere Lücke, dass man nicht weiß, **aus welchen Straßen** die unvollständigen Fotos stammen. Deine Frage in D zielt genau darauf.\n- **D:** Auch die Wahl des Jugendrats wäre mit guter Begründung voll gewertet worden.\n- **Ein Tipp ohne Punktabzug:** Die Musterfrage lautet, woran Firmen auf einem Foto zuverlässig erkennen können, ob noch Platz für einen Rollstuhl bleibt. Deine Frage sucht die Fehlerursache, diese sucht schon nach der Verbesserung. Außerdem ist offen, ob die Kontrollteams zu jedem versperrten Durchgang das Rückgabefoto kennen.\n\nDamit ist in deinem aktuellen Lernbereich **alles erledigt (36 von 36 Zielen)**. Zu deinen Lernkarten ist heute nichts fällig. Die Kartenprüfung öffnet erst morgen, weil die Karten heute gelernt oder geprüft wurden.\n\nMöchtest du jetzt einen neuen Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+      "expectedStateVersion": 61,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b4d6908-f921-5af0-b2f5-f66a0c5144c3",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich nicht mehr, und ich möchte gern noch weiterlernen. Ich nehme den neuen Lernbereich, den du als nächsten Schritt empfiehlst. Wenn du keinen bestimmten empfiehlst, nehme ich den ersten auf deiner Liste.",
+   "coach": [
+    "Ich habe keinen Bereich besonders hervorzuheben, deshalb habe ich wie gewünscht den ersten auf der Liste eingestellt: **Klasse 9**.\n\nBevor es mit dem neuen Thema losgeht: **2 Lernkarten aus diesem Bereich sind fällig.** Übe sie im Lernkarten-Fenster und schreib mir danach „fertig“, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-politics-economics:structure:politics-economics-j9"
+      ],
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e77472b8-17e4-59bf-a717-dc9c29c85383"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "politics-economics-j9",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 63,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ae7b709c-6139-5b05-8615-197bff511d9f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.3
+   }
+  }
+ ]
+}

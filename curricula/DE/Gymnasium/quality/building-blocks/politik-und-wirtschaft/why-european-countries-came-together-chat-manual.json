@@ -1,0 +1,1034 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "9d22c46e-9f22-51b4-a33b-de062a79e412",
+ "label": "why-european-countries-came-together",
+ "title": "Warum sich Europa zusammenschloss",
+ "taskId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+ "contentSha256": "sha256:b2e0e81505eba36632c9cd275702c2fbacb62e6f3778eb9bb4e642a35017dc06",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 129,
+   "firstGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 128
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+     "completed": true,
+     "turn": 132,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+     "completed": true,
+     "turn": 137,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 134,
+   "conversation": 23,
+   "stoppedAtGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 135,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:66142f24844914bbea5c593d96f54270abed57fcecf60c2e92140d625eb82ddc",
+    "rubricRevision": "sha256:0de1bb5c52c7c5c66f1ba9758a566eb9cb219385adc518406fca0ee3f62ba061",
+    "fingerprint": "sha256:be5afbb87fe121b55b1b582f9df1892d3b8650248977393a4743d8e40ffd1863",
+    "passedAt": "2027-01-01T11:54:58.972580Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 138,
+   "taskCoverage": 1,
+   "handedInTurn": 139,
+   "evaluatedInTurn": 139,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 139,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 139,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:66142f24844914bbea5c593d96f54270abed57fcecf60c2e92140d625eb82ddc",
+    "rubricRevision": "sha256:0de1bb5c52c7c5c66f1ba9758a566eb9cb219385adc518406fca0ee3f62ba061",
+    "fingerprint": "sha256:be5afbb87fe121b55b1b582f9df1892d3b8650248977393a4743d8e40ffd1863",
+    "passedAt": "2027-01-01T11:54:58.972580Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+   "toTitle": "Den Weg einer EU-Regel erklären",
+   "to": {
+    "block": "who-decides-in-the-eu",
+    "unitId": "e91cc04a-8a6c-5dee-bb37-7810b77dbef2"
+   },
+   "turn": 140,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 128,
+   "goalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 133,
+   "goalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 138,
+   "goalId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 140,
+   "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:52:32.885Z",
+   "endedAt": "2027-01-01T11:53:42.790Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:53:43.648Z",
+   "endedAt": "2027-01-01T11:55:28.851Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd": "Ziele und Ergebnisse der europäischen Einigung beurteilen",
+  "6098f7cb-4bd7-528f-afd4-bfec888e7536": "Zugehörigkeit zu Europa erklären",
+  "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9": "Europa in unserer Schule. Was zeigen die Ausstellungsstücke?",
+  "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c": "Den Weg einer EU-Regel erklären",
+  "0f9d0252-0719-55f24-935a-284e55fe47d3": "Wirkungen der EU im Alltag beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7154,
+  "learnerUsd": 0.104,
+  "totalUsd": 0.8194
+ },
+ "startedAt": "2027-01-01T11:52:32.885Z",
+ "finishedAt": "2027-01-01T11:55:28.851Z",
+ "transcript": [
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ziele und Ergebnisse der europäischen Einigung beurteilen\n\n**Der Fall:** In einer Schulausstellung liegt ein Stück Stahl unter dem Schild „Frieden in Europa“. Was hat Stahl mit Frieden zu tun?\n\n**Der Anfang:** Nach zwei Weltkriegen wollten europäische Staaten einen weiteren Krieg untereinander verhindern. Aus Stahl konnte man Waffen bauen, und für die Stahlindustrie war Kohle damals ein wichtiger Rohstoff.\n\nAm 9. Mai 1950 schlug der französische Außenminister Robert Schuman deshalb vor, die Kohle- und Stahlproduktion Frankreichs und der Bundesrepublik Deutschland einer gemeinsamen Behörde zu unterstellen. 1952 entstand so die Europäische Gemeinschaft für Kohle und Stahl, mit Belgien, Italien, Luxemburg und den Niederlanden als weiteren Mitgliedern. Die unabhängige Behörde durfte von Unternehmen Auskünfte verlangen und bei Verstößen Geldbußen verhängen.\n\nDas war ein Schritt der **europäischen Einigung**: Staaten vereinbaren gemeinsame Regeln und übertragen einer gemeinsamen Einrichtung Aufgaben, die sie vorher allein erledigten.\n\n**Deine erste Idee:** Warum könnte diese gemeinsame Aufsicht über Kohle und Stahl einen Krieg zwischen den früheren Gegnern erschweren? Erkläre es in ein bis zwei Sätzen mit eigenen Worten.\n\nDanach schauen wir auf Wohlstand und Demokratie und darauf, wie weit diese Ziele wirklich erreicht wurden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ziele und Ergebnisse der europäischen Einigung beurteilen\n\nStell dir eine Schulausstellung vor: Dort liegt ein Stück Stahl unter dem Schild **„Frieden in Europa“**.\n\n**Was hat Stahl mit Frieden zu tun?**\n\nDazu ein Anhaltspunkt: 1950, wenige Jahre nach dem Zweiten Weltkrieg, schlug der französische Außenminister Robert Schuman vor, die Kohle- und Stahlproduktion Frankreichs und der Bundesrepublik Deutschland einer gemeinsamen Behörde zu unterstellen.\n\nWas glaubst du, was er damit erreichen wollte, und warum ging es gerade um Kohle und Stahl? Eine erste Vermutung in ein bis drei Sätzen reicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Schuman wollte verhindern, dass Deutschland und Frankreich noch einmal Krieg gegeneinander führen. Kohle und Stahl brauchte man für Waffen und Rüstung, und wenn eine gemeinsame Behörde das kontrolliert, kann kein Land heimlich aufrüsten.",
+   "coach": [
+    "Das trifft den Kern. Du nennst das **Ziel** (kein neuer Krieg) und den **Weg** (gemeinsame Kontrolle über das, was man zum Rüsten braucht). Genauer wäre nur: Heimliches Aufrüsten wurde dadurch *schwieriger*, aber nicht völlig unmöglich.\n\nAus dem Vorschlag wurde 1952 die Europäische Gemeinschaft für Kohle und Stahl. Mitglieder waren neben Frankreich und der Bundesrepublik auch Belgien, Italien, Luxemburg und die Niederlande.\n\n**Nächste Station: Wohlstand**\n\n1957 vereinbarten diese sechs Staaten in Rom einen gemeinsamen Markt. Sie wollten damit den Wohlstand erhöhen, die Menschen sollten also materiell besser leben können. Bis 1968 fielen die Zölle zwischen den sechs Staaten weg, also die Abgaben auf Waren beim Grenzübertritt.\n\nAuf der Schulausstellung sagt nun jemand:\n\n> „Die Zölle sind weggefallen. Damit war das Ziel erreicht, und alle lebten besser.“\n\n**Wie beurteilst du diesen Satz?** Erkläre,\n1. wie der Wegfall der Zölle den Menschen nützen *konnte*,\n2. warum das allein noch nicht beweist, dass alle besser lebten, und\n3. welche Angaben du bräuchtest, um das zu prüfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Wie der Wegfall der Zölle nützen konnte:** Ohne Zölle werden Waren aus den anderen fünf Ländern billiger, wenn die Händler die Ersparnis weitergeben. Man kann sich dann für das gleiche Geld mehr leisten und hat mehr Auswahl. Firmen können außerdem leichter ins Ausland verkaufen, also vielleicht mehr produzieren und Leute einstellen.\n\n2. **Warum das nicht beweist, dass alle besser lebten:** Dass die Zölle weg sind, ist erst mal nur eine Maßnahme und noch kein Ergebnis. Manche Betriebe kommen mit der neuen Konkurrenz vielleicht nicht klar, dann verlieren Menschen ihre Arbeit. Und selbst wenn es im Durchschnitt mehr Wohlstand gab, muss das nicht für jeden gelten. Es kann auch andere Gründe für mehr Wohlstand gegeben haben, zum Beispiel den allgemeinen Aufschwung nach dem Krieg.\n\n3. **Welche Angaben ich bräuchte:**\n- Löhne und Preise vorher und nachher, also was man sich vom Einkommen kaufen konnte\n- Arbeitslosenzahlen, auch getrennt nach Branchen und Regionen\n- die Verteilung der Einkommen, damit man nicht nur den Durchschnitt sieht\n- den Handel zwischen den sechs Staaten\n- zum Vergleich die Entwicklung in ähnlichen Ländern, die nicht dabei waren, um zu sehen, was wirklich an den Zöllen lag\n\nMein Urteil: Der Satz geht zu weit. Der Wegfall der Zölle konnte helfen, aber ob das Ziel erreicht wurde und für wen, muss man erst prüfen.",
+   "coach": [
+    "Das ist sehr stark begründet. Du trennst die Maßnahme vom Ergebnis, fragst, *für wen* es besser wurde, und suchst mit den Vergleichsländern nach anderen Erklärungen.\n\nEs fehlen noch zwei Dinge: Wie steht es um **Demokratie**, und was ist aus dem **Frieden** geworden? Eine Klasse sammelt dafür Material für eine Sendung im Schulradio über die Erweiterung der EU, also die Aufnahme weiterer Staaten.\n\n**Material**\n\n- **Bedingungen von 1993:** Wer beitreten wollte, brauchte unter anderem verlässliche Einrichtungen, etwa unabhängige Gerichte, die Demokratie, Rechtsstaatlichkeit und Menschenrechte sichern und Minderheiten schützen. Rechtsstaatlichkeit heißt: Auch die Regierung ist an das Recht gebunden.\n- **Ziele von 2002:** Die Staats- und Regierungschefs der EU erklärten, die Erweiterung solle die Teilung Europas überwinden und neue Trennlinien vermeiden. Sie wollten unter anderem Demokratie, Frieden und Wohlstand fördern.\n- **2004:** Am 1. Mai traten 10 Staaten bei, darunter Polen, Tschechien und Ungarn.\n- **Rückblick von 2012:** Das Norwegische Nobelkomitee erklärte bei der Vergabe des Friedensnobelpreises an die EU, die Aussicht auf einen Beitritt habe in Griechenland, Portugal und Spanien die Demokratie gestärkt. Diese Länder waren schon vor 2004 aufgenommen worden. Das Komitee würdigte auch die Aussöhnung Deutschlands und Frankreichs.\n- **Außerdem:** Westeuropa stand nach 1949 auch unter dem militärischen Schutz der USA im Verteidigungsbündnis NATO.\n\n**Aufgaben**\n\na) Nenne aus den Angaben von 1993 bis 2004 eine Bedingung für die Aufnahme, zwei Ziele und ein tatsächlich eingetretenes Ergebnis.\n\nb) Wie kann ein Staat schon *vor* seinem Beitritt demokratischer werden? Erkläre das in zwei Schritten am Beispiel unabhängiger Gerichte.\n\nc) Ein Schüler schlägt vor: „Mit der Aufnahme der 10 Staaten war das Ziel erreicht. Die Demokratie war nun in allen 10 Ländern auf Dauer gesichert.“ Beurteile den Satz. Was spricht für einen Fortschritt, wie weit reicht der Rückblick von 2012 als Beleg, und was müsste man nach 2004 beobachten?\n\nd) Wie weit hat die europäische Einigung zum **Frieden** beigetragen? Urteile kurz mithilfe des Materials."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bedingung, Ziele, Ergebnis**\n- Bedingung (1993): verlässliche Einrichtungen wie unabhängige Gerichte, die Demokratie, Rechtsstaatlichkeit, Menschenrechte und Minderheitenschutz sichern.\n- Zwei Ziele (2002): die Teilung Europas überwinden und Frieden fördern (außerdem Demokratie und Wohlstand).\n- Eingetretenes Ergebnis: Am 1. Mai 2004 traten 10 Staaten bei, darunter Polen, Tschechien und Ungarn.\n\n**b) Demokratischer schon vor dem Beitritt**\n1. Ein Staat will Mitglied werden, und die EU macht unabhängige Gerichte zur Bedingung. Damit hat die Regierung einen Anreiz, Gesetze zu ändern, zum Beispiel so, dass sie Richter nicht einfach absetzen kann, wenn ihr ein Urteil nicht passt.\n2. Dann können die Gerichte auch gegen die Regierung entscheiden. Die Regierung ist also an das Recht gebunden, und Bürger und Minderheiten können ihre Rechte einklagen.\n\nDas klappt aber nur, wenn die Änderungen auch wirklich angewendet werden und nicht nur auf dem Papier stehen.\n\n**c) „Demokratie auf Dauer gesichert“**\nDer Satz geht zu weit.\n- Für einen Fortschritt spricht, dass die 10 Staaten für die Aufnahme die Bedingungen erfüllen mussten. Das zeigt den Stand zum Beitritt, aber nicht, dass es so bleibt.\n- Der Rückblick von 2012 spricht über Griechenland, Portugal und Spanien, also nicht über die 10 Staaten von 2004. Er zeigt, dass die Aussicht auf Beitritt die Demokratie stärken *kann*. Er beweist aber nicht, dass das überall und für immer gilt. Außerdem ist es die Einschätzung eines Komitees, und es kann auch andere Gründe gegeben haben.\n- Nach 2004 müsste man beobachten, ob die Gerichte unabhängig bleiben, ob Wahlen frei und fair sind, ob Medien die Regierung kritisieren können und ob Minderheiten geschützt werden. Soweit ich weiß, gab es später zum Beispiel in Ungarn und Polen Streit mit der EU über die Rechtsstaatlichkeit.\n\n**d) Beitrag zum Frieden**\nIch finde, die Einigung hat viel zum Frieden beigetragen, aber nicht allein. Dafür spricht, dass Kohle und Stahl gemeinsam kontrolliert wurden, was Rüsten gegeneinander schwerer machte. Durch den gemeinsamen Markt waren die Staaten auch wirtschaftlich enger verbunden, und das Nobelkomitee würdigte 2012 die Aussöhnung von Deutschland und Frankreich. Allerdings stand Westeuropa auch unter dem Schutz der USA in der NATO. Das kann ebenfalls ein Grund dafür sein, dass es friedlich blieb, vor allem gegenüber Gefahren von außen. Wie groß der Anteil der EU genau ist, kann man mit dem Material nicht messen. Und Frieden zwischen den Mitgliedern heißt nicht, dass es in ganz Europa keinen Krieg gab, zum Beispiel in Jugoslawien in den 1990ern und in der Ukraine.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Nach meiner Einschätzung hast du dieses Lernziel erreicht, und es ist gespeichert.** 🎉\n\nDas ist dir besonders gut gelungen:\n- **Ziele und Ergebnisse:** Du hast klar getrennt, was die Staaten wollten und was tatsächlich eingetreten ist.\n- **Wohlstand:** Du hast erklärt, wie der Wegfall der Zölle nützen konnte, und gezeigt, warum das noch nicht beweist, dass alle besser lebten.\n- **Demokratie:** Du hast erkannt, dass der Rückblick von 2012 andere Länder betrifft als die zehn von 2004. Und dass eine erfüllte Aufnahmebedingung noch keine dauerhafte Demokratie garantiert. Dein Hinweis auf den späteren Streit um die Rechtsstaatlichkeit mit Ungarn und Polen passt dazu.\n- **Frieden:** Dein Urteil ist ausgewogen. Du nennst den Beitrag der Einigung, auch die NATO als weiteren Grund und die Grenzen dessen, was man messen kann.\n\nAls Nächstes würde **„Zugehörigkeit zu Europa erklären“** folgen. Darin geht es darum, wie man sich zugleich seinem Ort, seinem Land und Europa zugehörig fühlen kann. Damit wird auch die aktuelle Einheit vervollständigt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur europäischen Einigung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6098f7cb-4bd7-528f-afd4-bfec888e7536"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zugehörigkeit zu Europa erklären\n\nDie Schülerin Amira (ein erfundener Fall) sagt:\n\n> „Wenn ich beim Stadtfest auf der Bühne stehe, fühle ich mich hier zu Hause. Beim Länderspiel feuere ich mein Land an. Und wenn unser Chor mit den anderen Chören aus Europa singt, fühle ich mich als Europäerin.“\n\n**Muss Amira sich entscheiden, wohin sie gehört?** Und was verbindet sie jeweils mit den Menschen, die sie in diesen drei Momenten mit „wir“ meinen könnte?\n\nSchreib einfach deine erste Idee auf. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zugehörigkeit zu Europa erklären\n\nDazu ein erfundener Fall. Die Schülerin Amira sagt:\n\n> „Wenn ich beim Stadtfest auf der Bühne stehe, fühle ich mich hier zu Hause. Beim Länderspiel feuere ich mein Land an. Und wenn unser Chor mit den anderen Chören aus Europa singt, fühle ich mich als Europäerin.“\n\n**Muss Amira sich entscheiden, wohin sie gehört?** Was denkst du, und warum? Achte darauf, wen sie jeweils mit „wir“ meinen könnte und was sie mit diesen Menschen verbindet.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube nicht, dass Amira sich entscheiden muss, weil man zu mehreren Gruppen gleichzeitig gehören kann. Beim Stadtfest meint sie mit „wir“ die Leute aus ihrer Stadt, die sie kennt, beim Länderspiel die Menschen ihres Landes und beim Chor die Sängerinnen und Sänger aus Europa, mit denen sie das gemeinsame Singen verbindet.",
+   "coach": [
+    "Richtig, Amira muss sich nicht entscheiden. Du hast auch zu jedem „wir“ die passende Gruppe genannt. Ergänzen kann man: Je nach Erlebnis tritt eine Zugehörigkeit stärker hervor, ohne dass die anderen verschwinden.\n\nJetzt geht es genauer darum, **was eine Zugehörigkeit zu Europa ausmachen kann**. Bei Amira ist es ein gemeinsames Erlebnis. Hier sind zwei neue, erfundene Aussagen:\n\n> **Nora** aus Norwegen, das nicht zur EU gehört: „Wenn irgendwo in Europa Journalisten eingesperrt werden, regt mich das auf, als ginge es um uns. Eine freie Presse gehört für mich zu dem Europa, in dem ich leben will.“\n\n> **Emil** aus einem EU-Land: „Ich wohne in einem anderen EU-Land und habe dort den Gemeinderat mitgewählt. Seitdem habe ich das Gefühl, auch hier dazuzugehören, und zwar als Europäer.“\n\n1. Was verbindet Nora und was Emil jeweils mit Europa?\n2. Jemand behauptet: „Nur Emil kann sich wirklich als Europäer fühlen, weil nur er einen EU-Pass hat.“ Stimmt das? Begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nora verbindet mit Europa gemeinsame Werte, vor allem die Pressefreiheit. Wenn Journalisten eingesperrt werden, fühlt sie sich mitbetroffen und spricht von „uns“. Emil verbindet mit Europa ein Recht und die Mitbestimmung: Er durfte in einem anderen EU-Land den Gemeinderat mitwählen und fühlt sich seitdem auch dort zugehörig.\n\n2. Nein, das stimmt nicht. Europa ist nicht dasselbe wie die EU, denn Norwegen liegt in Europa, auch wenn es kein EU-Mitglied ist. Außerdem ist Zugehörigkeit auch ein Gefühl, das durch gemeinsame Werte oder Erlebnisse entstehen kann, wie bei Nora oder bei Amira mit ihrem Chor. Dafür braucht man keinen EU-Pass. Der Pass bzw. die Staatsbürgerschaft eines EU-Landes gibt Emil aber bestimmte Rechte, zum Beispiel das Kommunalwahlrecht in einem anderen EU-Land, die Nora so nicht automatisch hat.",
+   "coach": [
+    "Sehr gut, beide Antworten stimmen. Du hast bei Nora die **Werte** (freie Presse) und bei Emil das **Recht mitzubestimmen** erkannt. Die Behauptung zum Pass hast du auch überzeugend widerlegt: Du trennst das **Gefühl der Zugehörigkeit** von den **Rechten**, die mit der Staatsangehörigkeit eines EU-Landes verbunden sind.\n\nDamit ist das Lernziel **„Zugehörigkeit zu Europa erklären“** aus meiner Sicht erreicht und gespeichert.\n\nAls Nächstes ist die Abschlussaufgabe **„Europa in unserer Schule. Was zeigen die Ausstellungsstücke?“** vorgeschlagen. Das ist eine Prüfung, die du allein bearbeitest und einmal vollständig abgibst. Sie behandelt, was die europäische Einigung für Frieden, Wohlstand, Demokratie und Zugehörigkeit bedeutet.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Zugehörigkeit zu Europa?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6098f7cb-4bd7-528f-afd4-bfec888e7536",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Europa in unserer Schule. Was zeigen die Ausstellungsstücke?\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\nEine Schule plant eine Ausstellung über Europa. Die Zeittafel fasst historische Quellen zusammen. Die übrigen Beispiele sind erfunden.\n\n### Fünf Stationen\n\n| Zeit | Eintrag |\n|---|---|\n| 1950 bis 1952 | Nach Schumans Vorschlag übernehmen 6 Staaten gemeinsam die Aufsicht über Kohle und Stahl. Die unabhängige Behörde darf Auskünfte verlangen und Geldbußen verhängen. |\n| 1957 bis 1968 | Die 6 Staaten wollen durch einen gemeinsamen Markt den Lebensstandard erhöhen. Die Zölle im Warenhandel untereinander fallen weg. |\n| 1993 | Der Vertrag von Maastricht tritt in Kraft. Unionsbürger dürfen in ihrem EU-Wohnstaat bei Kommunalwahlen unter denselben Bedingungen wie dessen Staatsangehörige wählen und kandidieren. |\n| 2004 | 10 Staaten treten der EU bei, darunter Polen. |\n| 2012 | Das Nobelkomitee würdigt die deutsch-französische Aussöhnung. Eine andere Erklärung für die Sicherheit Westeuropas betont den militärischen Schutz durch die USA in der NATO. |\n\n### Ein Zelt aus einem anderen Mitgliedstaat\n\nModelldaten für einen Laden je Zelt in Geldeinheiten. Alle übrigen Kosten bleiben gleich.\n\n| | Vor dem Wegfall des Zolls | Danach |\n|---|---|---|\n| Einkauf ohne Zoll | 54 | 54 |\n| Zoll | 8 | 0 |\n| Verkaufspreis | 78 | 73 |\n\n### Eine Kommunalwahl nach 2004\n\nEwa hat ausschließlich die polnische Staatsangehörigkeit und wohnt in Frankreich. In Polen darf sie weiterhin wählen und kandidieren. In Frankreich erfüllt sie alle für sie geltenden Voraussetzungen, um zu wählen und für den Gemeinderat zu kandidieren. Auch bei der Anmeldung ihrer Kandidatur hat sie alle Vorgaben erfüllt. Die Gemeinde trägt Ewa ins Wählerverzeichnis ein, die Liste der Wahlberechtigten. Die zuständige Behörde, die Präfektur, lehnt Ewas Kandidatur allein wegen ihrer Staatsangehörigkeit ab.\n\n### Drei Stimmen aus der Schule\n\n- **Nuri:** „Ich rudere für unsere Stadt. Bei internationalen Rennen halte ich zu meinem Land. Mit Teams aus ganz Europa schützen wir gemeinsam unsere Flüsse. Da denke ich auch an uns Europäer.“\n- **Elena:** „Mich verbindet mit Europa, dass die Stimme jedes Menschen zählen soll. Deshalb kritisiere ich die Ablehnung von Ewas Kandidatur.“\n- **Finn:** „Ich bin Unionsbürger. Als mein Zuhause empfinde ich eigentlich nur unseren Ort.“\n\n---\n\n### Aufgaben\n\n**A.** Frankreich und Deutschland wollten einen weiteren Krieg gegeneinander verhindern. Warum zeigt die Aussöhnung, die das Nobelkomitee 2012 würdigte, dass sie diesem Ziel näherkamen? Vergleiche die gemeinsame Aufsicht über Kohle und Stahl mit einem erfundenen Gegenentwurf: „Die Regierungen versprechen einander Frieden. Jede entscheidet selbst, welche Produktionszahlen sie veröffentlicht.“ In einem Bericht fehlen die Zahlen eines Stahlwerks. Erkläre, was die gemeinsame Behörde hier prüfen könnte, was beim Gegenentwurf offenbliebe und warum der Unterschied für das Ziel wichtig ist. Nenne außerdem eine mögliche Folge eines Regelverstoßes für das Unternehmen. Beurteile dann, wie viel die europäische Einigung zum Frieden beigetragen haben kann. Berücksichtige die andere Erklärung für die Sicherheit Westeuropas.\n\n**B.** Auf einem Schild steht „Im Zeltbeispiel kam die ganze Zollersparnis bei der Kundschaft an. Damit ist bewiesen, dass alle Menschen in den Mitgliedstaaten wohlhabender wurden.“ Prüfe beide Aussagen. Berechne, wie viel die Kundschaft je Zelt spart und wie sich der Betrag verändert, der dem Laden nach Einkauf und Zoll je Zelt bleibt. Beurteile anhand des Ziels von 1957, welchen Fortschritt das Beispiel zeigt und wie weit der Beleg reicht. Nenne eine zusätzliche Angabe, mit der du die Entwicklung des Wohlstands besser beurteilen könntest.\n\n**C.** Erkläre mithilfe der Einträge von 1993 und 2004, welche beiden politischen Rechte Ewa bei dieser Wahl hat. Prüfe die Eintragung ins Wählerverzeichnis und die Ablehnung ihrer Kandidatur einzeln. Beurteile an diesem Fall, wie weit die europäische Einigung den Wert Demokratie verwirklicht hat. Erkläre dabei, welchen Unterschied es für die Vertretung der Bevölkerung macht, ob Ewa auch kandidieren darf. Nenne außerdem eine Änderung des Vorgehens, die ihr beide Rechte sichern würde.\n\n**D.** Auf einem Fragebogen für die Ausstellung steht „Wem fühlst du dich verbunden? Kreuze genau eine Antwort an. Meinem Ort, meinem Land oder Europa.“\nAngenommen, Nuri und Elena kreuzen beide „Europa“ an. Erkläre mit je einer Stelle aus Nuris Aussage, wie seine drei Zugehörigkeiten zusammenpassen und welche davon sein Kreuz verdeckt. Vergleiche die Gründe, die hinter den gleichen Antworten von Nuri und Elena stehen. Könnte die Angabe der Staatsangehörigkeit in Finns Pass seine Antwort ersetzen? Begründe mit seiner Aussage. Schlage eine Verbesserung des Fragebogens vor und erkläre, was dadurch sichtbar würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Dass Frankreich und Deutschland sich ausgesöhnt haben, zeigt, dass aus Kriegsgegnern Partner wurden, die sich mehr vertrauen. Damit ist ein neuer Krieg zwischen ihnen unwahrscheinlicher.\n\nBei der gemeinsamen Aufsicht kann die unabhängige Behörde wegen der fehlenden Zahlen Auskünfte vom Stahlwerk verlangen. So kann sie prüfen, wie viel dort wirklich produziert wurde. Beim Gegenentwurf entscheidet jede Regierung selbst, was sie veröffentlicht. Es bliebe also offen, ob nur ein Fehler vorliegt oder ob heimlich mehr Stahl produziert wird, zum Beispiel für Waffen. Das ist wichtig, weil man Kohle und Stahl für die Rüstung braucht und Kontrolle Misstrauen abbaut. Ein bloßes Versprechen kann man nicht überprüfen. Verstößt das Unternehmen gegen die Regeln, etwa indem es die Auskunft verweigert, kann die Behörde eine Geldbuße verhängen.\n\nUrteil: Die Einigung hat wahrscheinlich viel zum Frieden zwischen den beteiligten Staaten beigetragen, durch gemeinsame Kontrolle und Zusammenarbeit. Sie erklärt aber nicht alles. Westeuropa war auch durch den militärischen Schutz der USA in der NATO gesichert, vor allem gegen Bedrohungen von außen. Die Einigung war also ein wichtiger Grund, aber nicht allein der Grund für den Frieden.\n\n**B.** Ersparnis der Kundschaft: 78 − 73 = 5 Geldeinheiten je Zelt.\nDem Laden bleibt vorher: 78 − 54 − 8 = 16. Danach: 73 − 54 − 0 = 19. Das sind 3 mehr.\nProbe: 5 + 3 = 8, also genau der weggefallene Zoll.\n\nDie erste Aussage ist falsch: Nur 5 von 8 kamen bei der Kundschaft an, 3 beim Laden. Die zweite ist auch nicht bewiesen. Das Beispiel zeigt einen Fortschritt in Richtung des Ziels von 1957: Das Zelt wird billiger, man kann sich mit demselben Geld mehr leisten. Es betrifft aber nur ein Produkt und einen Laden, und es sind Modelldaten. Über alle Menschen sagt es nichts, manche kaufen kein Zelt, und Hersteller im eigenen Land könnten durch die Konkurrenz Nachteile haben.\nZusätzliche Angabe: wie sich die Einkommen verschiedener Gruppen im Vergleich zu den Preisen über mehrere Jahre entwickelt haben (Kaufkraft).\n\n**C.** Polen ist seit 2004 in der EU, also ist Ewa Unionsbürgerin. Nach Maastricht (1993) darf sie in ihrem Wohnstaat Frankreich bei Kommunalwahlen unter denselben Bedingungen wie Franzosen wählen (aktives Wahlrecht) und kandidieren (passives Wahlrecht).\nEintragung ins Wählerverzeichnis: Das ist richtig, sie erfüllt die Voraussetzungen und darf wählen.\nAblehnung der Kandidatur: Das ist nicht zulässig, weil sie alle Vorgaben erfüllt hat und nur wegen ihrer Staatsangehörigkeit abgelehnt wird.\n\nUrteil: Die Einigung hat die Demokratie erweitert, weil Menschen dort mitbestimmen können, wo sie leben. Der Fall zeigt aber, dass ein Recht auf dem Papier noch nicht heißt, dass es auch umgesetzt wird. Außerdem geht es hier nur um die Kommunalwahl, über die Demokratie insgesamt sagt der Fall nicht alles.\nWenn Ewa nur wählen darf, kann sie zwischen den anderen auswählen. Wenn sie auch kandidieren darf, kann sie selbst im Gemeinderat vertreten, was ihr und anderen wichtig ist, und die Wählenden haben eine Auswahl mehr. Ohne das sind zugezogene Unionsbürger schlechter vertreten.\nÄnderung: Die Präfektur nimmt die Ablehnung zurück und lässt die Kandidatur zu. Sie prüft bei Unionsbürgern nur dieselben Bedingungen wie bei Franzosen und lehnt niemanden wegen der Staatsangehörigkeit ab. Die Eintragung ins Wählerverzeichnis bleibt.\n\n**D.** Nuri gehört zu mehreren Gruppen gleichzeitig: zur Stadt („Ich rudere für unsere Stadt“), zum Land („Bei internationalen Rennen halte ich zu meinem Land“) und zu Europa („Da denke ich auch an uns Europäer“). Das passt zusammen, weil es je nach Situation um ein anderes „wir“ geht. Sein Kreuz bei „Europa“ verdeckt die Verbundenheit mit Stadt und Land.\nNuri fühlt sich durch eine gemeinsame Tätigkeit mit Europa verbunden, den Schutz der Flüsse. Elena dagegen durch einen Wert, dass jede Stimme zählen soll, also Demokratie. Die Antwort ist gleich, die Gründe sind verschieden.\nFinns Pass kann seine Antwort nicht ersetzen. Er ist zwar Unionsbürger, sagt aber: „Als mein Zuhause empfinde ich eigentlich nur unseren Ort.“ Die Staatsangehörigkeit ist ein rechtlicher Status und sagt nicht, was jemand fühlt.\nVerbesserung: Mehrere Kreuze erlauben und darunter fragen: „Warum? Nenne ein Beispiel.“ Dann sieht man, dass Menschen sich mehrfach zugehörig fühlen können und aus welchen Gründen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). In meiner Bewertung ist **„Europa in unserer Schule. Was zeigen die Ausstellungsstücke?“** damit gemeistert und gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Frieden | 3 / 3 | Du erklärst, warum die Aussöhnung die Kriegsgefahr senkt, und zeigst am Stahlwerk, was Kontrolle gegenüber einem bloßen Versprechen leistet. Die Geldbuße ist genannt, und du gewichtest die Einigung gegenüber dem Schutz durch die NATO. |\n| **B** Wohlstand | 3 / 3 | Die Rechnung stimmt (5 für die Kundschaft, 3 für den Laden, mit Probe). Du begrenzt die Reichweite des Belegs und nennst mit der Kaufkraft eine passende Zusatzangabe. |\n| **C** Demokratie | 3 / 3 | Du leitest beide Rechte richtig her, prüfst Eintragung und Ablehnung getrennt und unterscheidest ein Recht auf dem Papier von seiner Umsetzung. Dein Änderungsvorschlag sichert beide Rechte. |\n| **D** Zugehörigkeit | 3 / 3 | Du belegst alle drei Bindungen, trennst Nuris Tätigkeit von Elenas Wert und argumentierst bei Finn mit seiner eigenen Aussage. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dort wird der Friedensbeitrag so begründet: Die früheren Gegner konnten Streit leichter gemeinsam lösen. Das ergänzt dein Argument mit dem Vertrauen gut. Außerdem hält sie fest, dass die Zeittafel allein nicht zeigt, wie groß der Anteil der Einigung und der des US-Schutzes am Frieden ist.\n- **D:** Die Musterlösung erlaubt mehrere Kreuze. Dein zusätzliches „Warum?“ geht weiter, weil so auch die Gründe sichtbar werden.\n\nAls Nächstes ist **„Den Weg einer EU-Regel erklären“** vorgeschlagen.\n\n**Wollen wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+      "expectedStateVersion": 85,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f1d3cd70-1dd5-5f66-b49f-98adbe3932d9",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg einer EU-Regel erklären\n\n**Ein Beispiel:** Seit dem 28. Dezember 2024 brauchen per Kabel aufladbare Handys, die neu auf den EU-Markt kommen, eine USB-C-Buchse. So kam es dazu:\n\n1. **Warum darf die EU das?** Die Mitgliedstaaten haben in den **EU-Verträgen** vereinbart, worüber die EU entscheiden darf. Dazu gehört der **Binnenmarkt**, also der gemeinsame Markt über Ländergrenzen hinweg. Die Zuständigkeit dafür teilen sich EU und Mitgliedstaaten.\n2. **Vorschlag:** Die **Europäische Kommission**, die die gemeinsamen Interessen der EU im Blick haben soll, schlug 2021 den einheitlichen Anschluss vor.\n3. **Entscheidung:** Das **Europäische Parlament** (von den Bürgerinnen und Bürgern gewählt) und der **Rat der EU** (Ministerinnen und Minister der Mitgliedstaaten) konnten Änderungen verlangen. Beide stimmten schließlich demselben Text zu. Weicht der Rat vom Text des Parlaments ab, geht seine Fassung dorthin zurück. Lehnt die Mehrheit aller Abgeordneten sie ab, ist der Vorschlag gescheitert.\n4. **Streit um die Auslegung:** Ein nationales Gericht kann den **Gerichtshof der EU** fragen, wie die Regel zu verstehen ist. Der Gerichtshof klärt das verbindlich, den konkreten Fall entscheidet das nationale Gericht.\n\nDieser Weg heißt **ordentliches Gesetzgebungsverfahren**.\n\n---\n\n### Jetzt du: Was passiert, wenn der Verschluss am Schulranzen bricht?\n\nIn einem erfundenen Fall gelten in den Mitgliedstaaten unterschiedliche Regeln dafür, ob die Verschlüsse an Schulranzen austauschbar sein müssen. Die Europäische Kommission schlägt für den Binnenmarkt eine gemeinsame Regel vor. Die Verschlüsse sollen sich einzeln austauschen lassen. Es gilt das ordentliche Gesetzgebungsverfahren.\n\nDas Europäische Parlament will zusätzlich, dass Hersteller passende Ersatzteile kostenlos liefern. Der Rat der EU verlangt dagegen, dass die Hersteller für Ersatzteile Geld nehmen dürfen. Er schickt seine Fassung an das Parlament zurück. Dort lehnt die Mehrheit aller Abgeordneten diese Fassung ab.\n\nDie Schülerzeitung schreibt daraufhin: „Brüssel hat kostenlose Ersatzteile beschlossen!“\n\nFür einen neuen Anlauf liegen drei Stellungnahmen vor:\n- Eine Herstellerin erklärt, dass die kostenlose Lieferung Geld kostet. Ihre Firma müsste dafür den Verkaufspreis der Ranzen erhöhen.\n- Ein Schüler erklärt, dass manche Familien einen kaputten Ranzen weiterbenutzen müssten, wenn ein Ersatzteil zu teuer wäre.\n- Eine Umweltgruppe erklärt, dass weniger Abfall entstehen könnte, wenn sich mehr Ranzen reparieren ließen.\n\n**a)** Erkläre, warum die EU für Schulranzen gemeinsame Regeln festlegen darf. Nenne die Grundlage dafür.\n\n**b)** Prüfe die Schlagzeile. Erkläre, wer den Vorschlag gemacht hat, wen die beiden entscheidenden Stellen vertreten und an welchem Schritt der Vorschlag gescheitert ist.\n\n**c)** Entwickle für einen neuen Vorschlag einen Ausgleich zwischen drei Zielen. Die Herstellung soll wirtschaftlich möglich bleiben, Familien sollen sich Reparaturen leisten können, und es soll weniger Abfall entstehen. Begründe, wie dein Vorschlag jedem Ziel dient. Nenne einen möglichen Nachteil.\n\n**d)** Angenommen, eine gemeinsame Regel für austauschbare Verschlüsse ist später beschlossen. Vor einem nationalen Gericht ist strittig, ob ein Verschluss als austauschbar gilt, wenn man dafür ein besonderes Werkzeug braucht. Ein Schüler meint, jetzt müsse der Rat den Streit entscheiden. Erkläre, welchen Weg das Gericht stattdessen gehen kann und wer am Ende über den einzelnen Ranzen entscheidet.\n\nDu kannst alles auf einmal beantworten oder Schritt für Schritt. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f9d0252-0719-55f24-935a-284e55fe47d3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

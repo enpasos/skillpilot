@@ -1,0 +1,859 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "3ebabd5b-1b7a-5c00-8b3c-54709f3d8188",
+ "label": "reforming-the-united-nations",
+ "title": "Die Vereinten Nationen erneuern",
+ "taskId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+ "contentSha256": "sha256:74b997850f681e54ed9997420d49a0c224dcb0b5219c0acaa0cb84cc1f271473",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "forms-of-protest",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 163,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/autopilot/walk-autopilot-transcript-163.json",
+   "finalSha256": "sha256:e2763c5132d728f8ba1cdb05fe925c48274ec9b5973fc7f63d16df212cc9cec4",
+   "sha256": "sha256:25d968859276eb674b113eafaeaa09426baa739bbf4194541cc03b2d64f16509",
+   "bytes": 713041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 153,
+   "firstGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+   "chosenBy": "backend",
+   "startedInTurn": 152
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+     "completed": true,
+     "turn": 155,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+     "completed": true,
+     "turn": 159,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 156,
+   "conversation": 31,
+   "stoppedAtGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 157,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41117922228bbeb3353c5057311906adaa84e29d2e5e8e622d7480aa1a82861f",
+    "rubricRevision": "sha256:104b4f77991103dbebb70f4271b67c167913597655183229aae7dad10dea4ae4",
+    "fingerprint": "sha256:17c434bbab89ee3bed61633bb5d220be805a7ccb602bfe159b109993eacd4e2c",
+    "passedAt": "2027-01-01T12:56:44.660516Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 160,
+   "taskCoverage": 1,
+   "handedInTurn": 161,
+   "evaluatedInTurn": 161,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 161,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 161,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:41117922228bbeb3353c5057311906adaa84e29d2e5e8e622d7480aa1a82861f",
+    "rubricRevision": "sha256:104b4f77991103dbebb70f4271b67c167913597655183229aae7dad10dea4ae4",
+    "fingerprint": "sha256:17c434bbab89ee3bed61633bb5d220be805a7ccb602bfe159b109993eacd4e2c",
+    "passedAt": "2027-01-01T12:56:44.660516Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "toTitle": "Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen",
+   "to": {
+    "outside": true
+   },
+   "turn": 162,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 152,
+   "goalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 155,
+   "goalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 159,
+   "goalId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 162,
+   "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:54:08.707Z",
+   "endedAt": "2027-01-01T12:55:07.045Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:55:08.017Z",
+   "endedAt": "2027-01-01T12:57:12.412Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a": "Reformen für die Vereinten Nationen beurteilen",
+  "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d": "Die Arbeit einer UN-Hilfsorganisation einordnen",
+  "1c5fd31f-d0a3-580d-8ea4-303c027c4a41": "Neue Sitze im Sicherheitsrat und Hilfe für ein abgeschnittenes Tal",
+  "4c185dbe-5c0b-510e-ba67-58c371b6faa6": "Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen",
+  "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d": "Wahlkampf auf den Plätzen Luriens",
+  "ce64cec3-8a8b-521c-ad12-7ced6ce1da70": "Die Lastverteilung einer Steuer im Marktmodell bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.6555,
+  "learnerUsd": 0.1622,
+  "totalUsd": 0.8177
+ },
+ "startedAt": "2027-01-01T12:54:08.707Z",
+ "finishedAt": "2027-01-01T12:57:12.412Z",
+ "transcript": [
+  {
+   "index": 152,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gerichte und Kontrolle staatlicher Macht**\n\nBei der ersten Wahl entschieden die Behörden selbst über Beschwerden gegen ihre eigenen Verbote. Sie kontrollierten sich also selbst. Bei der zweiten Wahl prüfen unabhängige Gerichte, damit ist die kontrollierende Stelle von der verbietenden getrennt (Gewaltenteilung).\n\nZwei Voraussetzungen für eine wirksame Entscheidung:\n- Sie kommt rechtzeitig. Die Richter können noch am Eingangstag aufheben. Nach dem Termin würde die Aufhebung der Kundgebung nichts mehr nützen.\n- Sie wird umgesetzt. Die Polizei muss das und tut es auch, sonst stünde das Recht nur auf dem Papier.\n\nZiele: Die Regierung will Streit vor dem Termin beilegen, ihr geht es nach den Angaben um eine geordnete, schnelle Klärung. Das Bündnis will gleiche Chancen im Wahlkampf. Beides passt zu den Gerichten, ist aber nicht dasselbe.\n\nUrteil: Der Staatsaufbau trägt zur Demokratisierung bei, weil die Opposition sich gegen Verbote wehren kann. Die Grenze ist, dass man persönlich zum Gericht muss. Wer nicht hinkommt, hat davon wenig.\n\nNicht ausgesagt wird z. B., ob die Wahl geheim ist.\n\n**B. Einfluss**\n- Gerichte: Das Platzbündnis erreichte sie in Verhandlungen mit der Regierung, die Regierung stimmte zu. Beides sind innere Maßnahmen.\n- Öffentliche Verhandlungen: Die ausländische Regierung machte den Kredit davon abhängig (äußere Maßnahme), Lurien öffnete die Verhandlungen (innere Umsetzung).\n\nInteressen laut Anweisung: erstens ein rechtsstaatliches, Willkür soll sichtbar werden. Zweitens ein wirtschaftliches, Bauaufträge für die eigenen Firmen. Das zweite schließt das erste nicht aus, zeigt aber, dass die Hilfe nicht uneigennützig ist.\n\nDie Deutung „ohne Kredit keine Gerichte“ ist nicht belegt. Die Bedingung betrifft nur die Öffentlichkeit der Verhandlungen, die Gerichte hat laut Material das Bündnis ausgehandelt. Fehlende Angabe: Wann wurde die Kreditbedingung erstmals angesprochen, vor oder nach der Einigung über die Gerichte? Käme sie erst danach, spräche das klar gegen die Deutung. Käme sie davor, wäre ein Einfluss möglich, aber noch nicht bewiesen.\n\n**C. Fahrten und Geld**\n\nBeschwerden müssen persönlich abgegeben werden. Die Fahrt bringt die Partei zum Gericht, das Geld der Stiftung macht den Mietwagen bezahlbar. Dann kann das Gericht am selben Tag aufheben, die Polizei setzt das um, und die Kundgebung kann wie geplant stattfinden.\n\nVon 5 ausgefallenen Fahrten scheiterten 4 an leeren Kassen (4 : 5 = 80 %) und 1 am fehlenden Wagen (20 %). Geldmangel war also häufiger. Die Erstattung kommt erst nach bezahlter Rechnung und hilft einem Verein mit leerer Kasse deshalb nicht.\n\nEin Ausfall konnte bedeuten: keine Beschwerde, das Verbot bleibt, die Kundgebung fällt aus oder verschiebt sich, und die Partei erreicht weniger Wähler als andere.\n\nNeue Regel: Der Verein bucht, der Vermieter schickt die Rechnung an die Stiftung, und die Stiftung zahlt vor der Fahrt direkt an den Vermieter. Dafür sagt sie die Übernahme schon bei der Buchung verbindlich zu. Nach der Fahrt bestätigt der Verein, dass sie stattgefunden hat.\n\n**D. Zahlen und Förderung**\n\n| Bezirk | 1. Wahl | 2. Wahl | Veränderung |\n|---|---|---|---|\n| West | 11 : 25 = 44 % | 18 : 25 = 72 % | +28 Prozentpunkte |\n| Ost | 12 : 25 = 48 % | 16 : 25 = 64 % | +16 Prozentpunkte |\n\nDie Anstiege unterscheiden sich um 12 Prozentpunkte.\n\nDie Aussage der Stiftung ist so nicht belegt. Die Tabelle erfasst nur die **zunächst verbotenen** Kundgebungen, nicht alle geplanten. Wie viele insgesamt geplant waren und wie viele davon stattfanden, wissen wir nicht.\n\nZiel: Bezogen auf die verbotenen Kundgebungen ist der Anteil im Westen deutlich gestiegen, das Ziel wurde also teilweise erreicht. 7 von 25 fanden aber weiter nicht wie geplant statt. Auch der Osten stieg ohne Fahrten um 16 Punkte, vermutlich helfen also die Gerichte oder anderes in beiden Bezirken. Wäre der Westen ohne Programm wie der Osten verlaufen, wären dort 44 + 16 = 60 % zu erwarten, also 15 statt 18 Kundgebungen. Die 12 Punkte sind ein Hinweis auf einen Beitrag der Fahrten, aber kein Beweis. Es geht nur um 3 Kundgebungen, die Bezirke können sich auch sonst unterscheiden, und wir wissen nicht, wie oft die Fahrten genutzt wurden.\n\nEntscheidung: Ja, weiter fördern, aber befristet, mit Direktzahlung und Erfassung, welche Kundgebung von welcher Fahrt abhing.\n- Dafür: 4 von 5 Ausfällen lagen am Geld, dort kann die Stiftung gezielt helfen.\n- Dagegen: Der Anstieg im Osten zeigt, dass ein großer Teil der Verbesserung auch ohne Fahrten möglich sein kann. Der eigene Anteil der Fahrten ist unsicher.\n\nDas Dafür wiegt für mich schwerer, weil es um Chancengleichheit geht: Das Recht auf Beschwerde soll nicht davon abhängen, ob ein Verein Geld vorstrecken kann.\n\nBegünstigend ist, dass die Gerichte am selben Tag entscheiden können und die Polizei die Entscheidungen umsetzt. Dann führt eine gelungene Fahrt eher zur Kundgebung. Begrenzend ist, wenn kein Wagen verfügbar ist (1 von 5 Fällen), denn dann hilft auch das Geld nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden mit 12 von 12 Punkten.** „Wahlkampf auf den Plätzen Luriens“ ist nach meiner Einschätzung gemeistert und gespeichert. Bestanden war sie ab 10 Punkten.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Gerichte | 3 / 3 | Wechsel von der Selbstkontrolle zur unabhängigen Prüfung, Rechtzeitigkeit und Durchsetzung, Vergleich der Ziele, Urteil mit Grenze, Wahlgeheimnis als offenes Merkmal |\n| **B** Einflüsse | 3 / 3 | Innere und äußere Beiträge, beide Interessen, klare Trennung zwischen der Einrichtung der Gerichte und der Öffnung der Verhandlungen, passende Zeitangabe |\n| **C** Fahrten | 3 / 3 | Wirkungskette, 4 zu 1 belegt, Folge eines Ausfalls, Direktzahlung ohne Vorkasse |\n| **D** Förderung | 3 / 3 | Richtige Anteile und 12 Prozentpunkte Unterschied, Schluss nur auf verbotene Kundgebungen, vorsichtige Aussage zu den Fahrten, abgewogene Entscheidung |\n\n**Zum Vergleich mit der Musterlösung**\n- **Ziel der Stiftung (D):** Du schreibst „teilweise erreicht“. Das Ziel war aber nur ein *größerer* Anteil, nicht alle Kundgebungen. Für die verbotenen Kundgebungen im Westen ist es mit dem Anstieg von 44 % auf 72 % erreicht. Offen ist, welchen Anteil die Fahrten daran hatten. Das kostet keinen Punkt.\n- **Zeitangabe (B):** Die Musterlösung fragt, ob die Gerichte schon vor dem Kreditangebot verbindlich beschlossen waren. Deine Frage nach dem Zeitpunkt der Kreditbedingung leistet dasselbe.\n- **Förderentscheidung (D):** Auch ein vorläufiges Aussetzen wäre begründbar gewesen, wenn man die Unsicherheit über den Nutzen der Fahrten stärker gewichtet.\n\nAls Nächstes folgt **„Reformen für die Vereinten Nationen beurteilen“**: Wer sollte im Sicherheitsrat dauerhaft mitentscheiden, und kann der Rat dann noch handeln?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+      "expectedStateVersion": 56,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reformen für die Vereinten Nationen beurteilen\n\nAm Ende sollst du Reformvorschläge für den Sicherheitsrat nach drei Maßstäben vergleichen und begründet beurteilen können: **Vertretung**, **Handlungsfähigkeit** und **Aussicht auf Zustimmung**.\n\nWir beginnen mit einer Szene. In einer Verhandlung fragt eine Diplomatin:\n\n> „Afrika hat doch schon 3 Sitze. Was würde ein ständiger Sitz ändern?“\n\nDazu der Stand vom 29. Dezember 2026:\n\n- Afrika hat 3 der 10 Wahlsitze.\n- Gewählt wird für 2 Jahre, eine unmittelbare Wiederwahl ist ausgeschlossen.\n- Unter den 5 ständigen Mitgliedern ist kein afrikanischer Staat.\n\n**Was würdest du der Diplomatin antworten?** Eine erste Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach.\n\nFalls du an diesem Ziel schon einmal gearbeitet hast: Frühere Gespräche sehe ich nicht. Schreib mir dann kurz dazu, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde ihr sagen: Die 3 Wahlsitze sind nur befristet (2 Jahre, keine direkte Wiederwahl). Ein ständiger Sitz würde Afrika dauerhaft vertreten und mehr Einfluss geben, vor allem wenn er mit einem Vetorecht verbunden wäre. Ohne Veto wäre der Unterschied kleiner, und welcher Staat den Sitz bekäme, wäre wohl umstritten.",
+   "coach": [
+    "Das ist ein guter Anfang. Du unterscheidest **befristet** und **dauerhaft**, siehst die Rolle des Vetos und erkennst einen Streitpunkt: Wer bekäme den Sitz?\n\nZwei Dinge kannst du der Diplomatin noch sagen:\n\n- **Dauer hilft auch ohne Veto.** Ein ständiges Mitglied kann eine Verhandlung über viele Jahre begleiten und stimmt immer mit. Bei Wahlsitzen kommen dafür mehr Staaten an die Reihe.\n- **Ein Staat ist nicht die ganze Region.** Ein ständiger Sitz für ein Land heißt nicht automatisch, dass seine Nachbarn sich vertreten fühlen.\n\nDamit eine Reform gilt, muss nach Artikel 108 der UN-Charta zuerst die Generalversammlung mit zwei Dritteln ihrer Mitglieder zustimmen. Danach müssen zwei Drittel aller UN-Mitglieder sie ratifizieren, also nach ihrem Verfassungsrecht verbindlich bestätigen, darunter **alle 5 ständigen Ratsmitglieder**.\n\nWende das jetzt auf einen neuen Fall an.\n\n### Wer begleitet die Friedensgespräche weiter?\n\nIn einem erfundenen Fall begleitet der Sicherheitsrat Friedensgespräche, die voraussichtlich mehrere Jahre dauern. Die Delegierte eines gewählten Ratsmitglieds hat das Vertrauen beider Streitparteien gewonnen. Die Amtszeit ihres Landes endet bald. Andere Staaten derselben Region warten seit vielen Jahren auf einen Sitz.\n\nZwei Vorschläge sollen Artikel 23 der UN-Charta ändern. Die Zahl der Sitze, ihre regionale Verteilung und die Abstimmungsregeln im Rat bleiben gleich.\n\n- **Wiederwahl:** Nach 2 Jahren darf ein Staat unmittelbar für weitere 2 Jahre gewählt werden. Danach muss er aussetzen.\n- **Jahreswahl:** Die Amtszeit dauert nur 1 Jahr. Eine unmittelbare Wiederwahl bleibt ausgeschlossen. Jedes Jahr werden alle Wahlsitze neu besetzt.\n\nBei getrennten Probeabstimmungen unter den 193 Mitgliedern der Generalversammlung erhält die Wiederwahl 128 Ja-Stimmen und die Jahreswahl 136. Alle 5 ständigen Ratsmitglieder kündigen an, beide Änderungen zu ratifizieren. Die übrigen Staaten haben dazu noch keine Erklärung abgegeben. Alle Abstimmungsangaben sind Modelldaten.\n\n**a)** Erkläre für jeden Vorschlag einen Vorteil für die Vertretung oder die Handlungsfähigkeit und einen möglichen Nachteil. Beziehe dich auf die Friedensgespräche und die wartenden Staaten.\n\n**b)** Prüfe, wie weit jeder Vorschlag bei den angekündigten und in den Probeabstimmungen gezeigten Mehrheiten käme. Wie viele weitere Staaten müssten bei der Jahreswahl neben den 5 ständigen Mitgliedern mindestens ratifizieren?\n\n**c)** Angenommen, die Reform zur Wiederwahl gilt bereits. Sichert sie dem Land eine weitere Amtszeit im Rat? Sichert sie der Delegierten weitere 2 Jahre als Vertreterin ihres Landes? Begründe beides.\n\n**d)** Empfiehl für diesen Fall eine der beiden Reformen. Wäge ihren stärksten Vorteil gegen einen Vorteil der anderen ab. Berücksichtige die Aussicht auf Zustimmung und nenne eine Bedingung, unter der du anders urteilen würdest.\n\nDu kannst alles auf einmal beantworten oder Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Wiederwahl:** Vorteil für die Handlungsfähigkeit: Das Land könnte bis zu 4 Jahre im Rat bleiben, und die Delegierte, der beide Streitparteien vertrauen, könnte die Gespräche weiter begleiten. Nachteil für die Vertretung: Die anderen Staaten der Region, die schon lange warten, müssten noch länger warten.\n- **Jahreswahl:** Vorteil für die Vertretung: Jedes Jahr kommen neue Staaten dran, also doppelt so viele in derselben Zeit. Nachteil für die Handlungsfähigkeit: Nach einem Jahr ist das Land raus. Neue Mitglieder müssen sich erst einarbeiten und Vertrauen aufbauen, und das bei allen Wahlsitzen gleichzeitig.\n\n**b)**\nZwei Drittel von 193 sind 193 · 2 : 3 = 128,67, also mindestens **129**.\n- Wiederwahl: 128 < 129. Sie scheitert schon in der Generalversammlung um eine Stimme, auch wenn alle 5 ständigen Mitglieder ratifizieren würden.\n- Jahreswahl: 136 ≥ 129. Sie kommt durch die Generalversammlung. Danach müssen mindestens 129 Staaten ratifizieren, also neben den 5 ständigen noch 129 − 5 = **124**. Ob das klappt, ist offen, denn ein Ja in der Probeabstimmung ist noch keine Ratifizierung.\n\n**c)**\n- Für das Land: Nein. Die Reform *erlaubt* nur die Wiederwahl. Es müsste wieder kandidieren und gewählt werden.\n- Für die Delegierte: Nein. Wer ein Land vertritt, entscheidet dessen Regierung. Sie könnte auch bei einer Wiederwahl abberufen werden, zum Beispiel nach einem Regierungswechsel.\n\n**d)**\nIch empfehle die **Wiederwahl**. Ihr stärkster Vorteil ist die mögliche Kontinuität bei Gesprächen, die mehrere Jahre dauern. Die Jahreswahl lässt zwar mehr Staaten drankommen, aber ein Jahr ist für so einen Prozess sehr kurz. Bei der Zustimmung steht die Wiederwahl schlechter da: Ihr fehlt eine Stimme, man müsste also mindestens einen weiteren Staat überzeugen, und danach bräuchte es noch die Ratifizierungen.\n\nAnders würde ich urteilen, wenn die Friedensgespräche nicht an diesem Land hängen, zum Beispiel weil ein UN-Vermittler sie führt und die Delegierte kaum eine Rolle spielt. Dann wäre mir die Chance für die wartenden Staaten wichtiger, und ich wäre für die Jahreswahl.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Ziel „Reformen für die Vereinten Nationen beurteilen“ ist geschafft und gespeichert.**\n\n- **a)** Du hast für beide Regeln Nutzen und Preis benannt. Stark ist dein Hinweis, dass bei der Jahreswahl alle neuen Mitglieder gleichzeitig bei null anfangen.\n- **b)** Die Rechnung stimmt: 129 Stimmen sind nötig, und neben den 5 ständigen Mitgliedern fehlen noch 124 Ratifikationen. Richtig ist auch, dass ein Ja in der Probeabstimmung noch keine Ratifizierung ist.\n- **c)** Du trennst sauber: Die Reform macht eine Wiederwahl nur möglich, und über die Vertretung entscheidet die Regierung des Landes.\n- **d)** Dein Urteil ist abgewogen: Du empfiehlst die Wiederwahl, obwohl ihre Aussicht auf Zustimmung schlechter ist, und sagst, wann du anders entscheiden würdest.\n\nEin Gedanke zum Weiterdenken: Für die wartenden Staaten zählt nicht nur, wie viele an die Reihe kommen, sondern auch, ob sie in *einem* Jahr wirklich etwas bewirken können. Mehr Sitzwechsel bedeuten also nicht automatisch mehr Einfluss.\n\nAls Nächstes käme **„Die Arbeit einer UN-Hilfsorganisation einordnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Reform des Sicherheitsrats?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, hier ist Schluss für heute. Dein Erfolg beim Ziel zur Reform des Sicherheitsrats ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Als Nächstes steht die Arbeit einer UN-Hilfsorganisation an.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Arbeit einer UN-Hilfsorganisation einordnen\n\nDu untersuchst an einem Fall, was eine UN-Hilfsorganisation zu einem der **UN-Ziele für nachhaltige Entwicklung** beitragen kann und wovon ihre Wirkung abhängt.\n\n**Unser Fall:** Das Welternährungsprogramm der Vereinten Nationen (WFP) unterstützt Schulspeisungen. An einer Schule im Südsudan bekommen die Kinder eine Mahlzeit. Später liest eine Lehrerin, dass Kinder an geförderten Schulen besser rechnen als Kinder an Vergleichsschulen.\n\n**Kann sie daraus schließen, dass die Schulmahlzeiten den Hunger verringert haben?**\n\nSchreib einfach deine erste Idee mit einer kurzen Begründung, sie muss noch nicht fertig sein. Wenn du lieber erst eine Erklärung zum WFP und zu den UN-Zielen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, so direkt kann sie das nicht schließen: Bessere Rechenleistungen sind nicht dasselbe wie weniger Hunger, und die geförderten Schulen könnten sich auch sonst von den Vergleichsschulen unterscheiden, zum Beispiel durch mehr Lehrkräfte oder eine sicherere Lage. Dafür bräuchte man eher Daten zur Ernährung der Kinder, am besten vorher und nachher und im Vergleich.",
+   "coach": [
+    "Ja, das ist richtig und gut begründet. Du trennst **Leistung** von **Hunger** und siehst, dass die Schulen sich auch aus anderen Gründen unterscheiden können. Auch dein Vorschlag, Ernährungsdaten vorher und nachher mit einer Vergleichsgruppe zu erheben, passt.\n\nOffen ist noch, **wie** eine Hilfe zu einem UN-Ziel beiträgt und **wovon** ihre Wirkung abhängt. Probier das an einem neuen Fall.\n\n### Geld für Lebensmittel in zwei Orten\n\nNach einem schweren Sturm unterstützt das WFP im Modellland Selun Haushalte mit Geld für Lebensmittel. In den Orten Auenfeld und Steinbach erhält jeder erfasste Haushalt denselben Betrag. Alle folgenden Angaben sind Modelldaten.\n\nEin unabhängiges Team befragt dieselben Haushalte in der Woche vor der ersten Zahlung und in der Woche danach. Es fragt, ob jemand im Haushalt aus Mangel an Lebensmitteln mindestens 1 Mahlzeit ausgelassen hat.\n\n| Ort | Befragte Haushalte | Ja vor der Zahlung | Ja nach der Zahlung |\n|---|---|---|---|\n| Auenfeld | 150 | 90 | 36 |\n| Steinbach | 125 | 75 | 60 |\n\nIn Auenfeld sind die Geschäfte wieder gut gefüllt. In Steinbach ist die einzige Zufahrtsstraße noch gesperrt. Die Geschäfte haben nur wenige Vorräte und verlangen deutlich höhere Preise als vor dem Sturm. Über weitere Hilfen liegen keine Angaben vor.\n\n**a)** Nenne das passende UN-Nachhaltigkeitsziel. Erkläre in zwei Schritten, wie die Geldzahlung dazu beitragen kann.\n\n**b)** Berechne für beide Orte den Anteil der Haushalte mit ausgelassenen Mahlzeiten vor und nach der Zahlung. Vergleiche die Veränderungen.\n\n**c)** Arbeite vom Ergebnis zurück. Erkläre mit den Angaben zu den Geschäften, warum die Veränderung in Steinbach geringer ausgefallen sein könnte. Welche Angabe fehlt, um eine andere mögliche Erklärung zu prüfen?\n\n**d)** Ein Mitarbeiter schlägt vor, allen Haushalten in Steinbach einfach mehr Geld zu geben. Erkläre, unter welcher Bedingung das helfen könnte und wann eine andere Form der Hilfe nötig wäre. Nenne eine passende Alternative und eine Voraussetzung dafür."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Passend ist **Ziel 2 „Kein Hunger“**.\n1. Durch das Geld haben die Haushalte mehr Kaufkraft und können mehr Lebensmittel kaufen.\n2. Dadurch müssen sie seltener Mahlzeiten auslassen, der Hunger geht also zurück.\n\nDas klappt aber nur, wenn es genug Lebensmittel zu bezahlbaren Preisen gibt.\n\n**b)**\n- Auenfeld: vorher 90/150 = 60 %, nachher 36/150 = 24 %. Das sind 36 Prozentpunkte weniger (relativ 36/60 = 60 % weniger).\n- Steinbach: vorher 75/125 = 60 %, nachher 60/125 = 48 %. Das sind 12 Prozentpunkte weniger (relativ 12/60 = 20 % weniger).\n\nBeide Orte starten gleich, aber in Auenfeld ist der Rückgang dreimal so groß. Probe: 24 % von 150 sind 36, und 48 % von 125 sind 60.\n\n**c)** Vom Ergebnis zurück: In Steinbach lassen noch viele Haushalte Mahlzeiten aus. Also konnten sie vermutlich nicht genug Essen kaufen. Das liegt wahrscheinlich daran, dass wegen der gesperrten Straße wenig Ware da ist und die Preise hoch sind. Für denselben Betrag bekommt man dort also weniger.\n\nEine andere mögliche Erklärung wäre, dass die Haushalte in Steinbach größer sind. Dann reicht derselbe Betrag pro Haushalt für weniger Essen pro Person. Dafür fehlt die Angabe, wie viele Personen in den Haushalten leben.\n\n**d)** Mehr Geld könnte helfen, wenn noch genug Lebensmittel in den Geschäften sind (oder nachgeliefert werden können) und die Haushalte sie sich nur nicht leisten können. Wenn das Angebot aber wegen der Sperrung knapp ist, kann zusätzliches Geld die Preise weiter hochtreiben. Dann bekommen manche vielleicht mehr, aber insgesamt gibt es nicht mehr Essen.\n\nIn dem Fall wäre es besser, Lebensmittel direkt zu liefern und zu verteilen. Voraussetzung dafür ist, dass man den Ort überhaupt erreicht, zum Beispiel über eine freigeräumte Straße, mit Booten oder aus der Luft, und dass die Verteilung vor Ort organisiert ist.",
+   "coach": [
+    "Sehr gut gelöst. **Dieses Lernziel hast du gemeistert, und es ist gespeichert.**\n\n- **a)** Du führst sauber vom Geld über den Einkauf zu weniger ausgelassenen Mahlzeiten und damit zu Ziel 2, samt der Bedingung, dass genug bezahlbare Lebensmittel da sein müssen.\n- **b)** Alle Anteile stimmen. Du unterscheidest auch richtig zwischen **Prozentpunkten** und relativem Rückgang.\n- **c)** Du erklärst den Unterschied mit knapper Ware und hohen Preisen und formulierst es vorsichtig als Vermutung. Die Haushaltsgröße ist eine gute Alternativerklärung mit der passenden fehlenden Angabe.\n- **d)** Du trennst klar zwischen fehlender Kaufkraft und fehlendem Angebot und nennst für die Lebensmittellieferung eine nötige Voraussetzung, nämlich den Zugang zum Ort.\n\nAls Nächstes käme eine **Prüfungsaufgabe**: „Neue Sitze im Sicherheitsrat und Hilfe für ein abgeschnittenes Tal“ mit höchstens 12 Punkten. Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum aktuellen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b35fd70b-4b69-51e4d-8d6b-ab855cccd32d",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neue Sitze im Sicherheitsrat und Hilfe für ein abgeschnittenes Tal\n\nDies ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und schick sie zusammen als eine vollständige Abgabe. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n### Material zur Reform\n\nDie Vorschläge, Abstimmungen und Zusagen sind erfundene Modelldaten. Ausgangspunkt sind die 193 UN-Mitgliedstaaten und der Sicherheitsrat mit 15 Sitzen am 29. Dezember 2026.\n\n- **Dauer:** Afrika sowie Lateinamerika und die Karibik erhalten je 1 zusätzlichen ständigen Sitz ohne Veto. Für Sachbeschlüsse braucht es 11 Ja-Stimmen. Jedes bisherige Veto bleibt bestehen.\n- **Wechsel:** Beide Regionen erhalten je 2 zusätzliche Wahlsitze für jeweils 2 Jahre. Für Sachbeschlüsse braucht es 12 Ja-Stimmen. Erst das Nein von mindestens 2 bisherigen ständigen Mitgliedern wirkt als Veto.\n\nBei einer Probeabstimmung über eine Friedensmission stimmen von den bisherigen Mitgliedern 9 mit Ja. 1 ständiges Mitglied stimmt dagegen. Die übrigen enthalten sich. Bei Dauer stimmen beide neuen Mitglieder zu. Bei Wechsel stimmen 2 neue Mitglieder zu, die übrigen enthalten sich.\n\nIn getrennten Abstimmungen der Generalversammlung erhält Dauer 137 Ja-Stimmen, Wechsel 143. Bei Dauer stimmt 1 bisheriges ständiges Mitglied dagegen.\n\nDie Tabelle zeigt, welche Gruppen anschließend eine Ratifikation zusagen. Innerhalb jeder Gruppe gilt die Angabe für alle Staaten.\n\n| Gruppe | Staaten | davon bisher ständig im Rat | Dauer | Wechsel |\n|---|---|---|---|---|\n| K | 76 | 4 | ja | ja |\n| L | 32 | 0 | ja | nein |\n| M | 22 | 0 | ja | nein |\n| N | 29 | 1 | nein | ja |\n| P | 21 | 0 | nein | ja |\n| R | 13 | 0 | nein | nein |\n\n### Material zur Fluthilfe\n\nIm Modellland Vela bringt das WFP nach einer Flut Lebensmittel mit einer Fähre ins Tal. Alle 250 Haushalte holen ein Paket ab. Ein unabhängiges Team befragt alle Haushalte. In der Woche vor der Ausgabe ließen in 95 Haushalten Menschen aus Lebensmittelmangel Mahlzeiten aus, in der Woche danach in 45. Am Tag der Ausgabe öffnete der einzige Lebensmittelmarkt im Tal wieder. Für den nächsten Monat fehlt der Fähre bisher der Treibstoff.\n\n### Aufgaben\n\n**A.** Prüfe für beide Reformen, ob der Sicherheitsrat die Friedensmission beschließen könnte. Zeige jeweils, wie die Zahl der Ja-Stimmen und die Vetoregel zusammenwirken. Wie viele der zusätzlichen Mitglieder müssten bei Wechsel insgesamt mit Ja stimmen, wenn die bisherigen Mitglieder ihr Verhalten beibehalten?\n\n**B.** Prüfe nach Artikel 108 der UN-Charta für beide Reformen, ob sie in Kraft treten würden, wenn genau die Staaten mit einer Ja-Zusage ratifizieren. Berechne dazu die nötige Mehrheit und die Zahl der zugesagten Ratifikationen. Arbeite dann rückwärts. Welche kleinste Änderung bei den Zusagen einzelner Staaten wäre für jede Reform nötig? Erkläre außerdem, welche Wirkung das Nein des ständigen Mitglieds bei der Abstimmung der Generalversammlung über Dauer hat.\n\n**C.** Empfiehl eine der beiden Reformen für weitere Verhandlungen. Vergleiche dafür die Vertretung der Regionen, die Handlungsfähigkeit des Rats und die Aussicht auf Zustimmung. Stütze dich bei jedem Vergleich auf das Material. Wäge den stärksten Grund für die andere Reform gegen deine Empfehlung ab. Welcher Wert trägt dein Urteil? Ändere für einen einzelnen Staat die Angabe zur Ratifikation einer Reform und erkläre, ob und warum sich dadurch deine Empfehlung ändert.\n\n**D.** Im Bericht der Ausgabestelle steht: „Alle Haushalte haben ihr Paket erhalten. Damit haben wir den Hunger im Tal beseitigt. Die gesamte Verbesserung geht auf unsere Lieferung zurück.“ Prüfe beide Schlüsse. Benenne das passende UN-Nachhaltigkeitsziel und erkläre, wie die Lieferung dazu beitragen kann. Berechne die beiden Anteile der Haushalte mit ausgelassenen Mahlzeiten. Erkläre anhand des Materials, was über die Ursache der Veränderung offenbleibt und wovon eine weitere Versorgung abhängt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sicherheitsrat**\n\nBisher hat der Rat 15 Sitze. Bei der Probeabstimmung gibt es von diesen 9 Ja, 1 Nein (ständiges Mitglied) und 5 Enthaltungen.\n\n- **Dauer** (17 Sitze, 11 Ja nötig): 9 + 2 = **11 Ja**. Die Zahl reicht, aber jedes bisherige Veto bleibt, und das Nein eines ständigen Mitglieds blockiert. Die Mission ist **nicht beschlossen**.\n- **Wechsel** (19 Sitze, 12 Ja nötig): 9 + 2 = **11 Ja**. Ein einzelnes Nein wirkt hier nicht als Veto, aber es fehlt eine Ja-Stimme. Die Mission ist **nicht beschlossen**.\n\nBei Wechsel müssten 12 − 9 = **3 der 4 zusätzlichen Mitglieder** mit Ja stimmen.\n\n**B. Artikel 108**\n\nNötig sind zuerst zwei Drittel der Mitglieder der Generalversammlung und dann die Ratifikation durch zwei Drittel der UN-Mitglieder, darunter alle fünf ständigen Ratsmitglieder. 193 · 2/3 = 128,67, also **129 Staaten**.\n\nAnnahme in der Generalversammlung: Dauer 137 ≥ 129 und Wechsel 143 ≥ 129, beide sind angenommen.\n\nRatifikation:\n- **Dauer:** K + L + M = 76 + 32 + 22 = **130**. Die Zahl reicht, aber das ständige Mitglied in Gruppe N sagt nein. Sie tritt **nicht in Kraft**.\n- **Wechsel:** K + N + P = 76 + 29 + 21 = **126**. Alle fünf Ständigen sind dabei (4 in K, 1 in N), aber es fehlen 3 Staaten. Sie tritt **nicht in Kraft**.\n\nKleinste Änderung:\n- Dauer: **1 Staat**, nämlich das ständige Mitglied in N sagt ja (dann 131 und alle fünf Ständigen).\n- Wechsel: **3 beliebige Staaten** aus L, M oder R sagen zusätzlich ja (dann 129).\n\nDas Nein des ständigen Mitglieds in der Generalversammlung ist dort **kein Veto**. Es zählt nur als eine Gegenstimme, deshalb wird Dauer trotzdem angenommen. Erst wenn dieser Staat nicht ratifiziert, verhindert er das Inkrafttreten.\n\n**C. Empfehlung: Wechsel**\n\n- **Vertretung:** Wechsel bringt je Region 2 zusätzliche Sitze (zusammen 4), so können mehr Staaten mitwirken, allerdings nur für jeweils 2 Jahre. Dauer bringt je Region nur 1 Sitz, dafür ständig, aber ohne Veto.\n- **Handlungsfähigkeit:** Bei Dauer scheitert die Probeabstimmung trotz 11 Ja an einem einzigen Veto. Bei Wechsel kann ein Staat allein nicht blockieren. Allerdings sind 12 Ja nötig, und im Beispiel reicht es auch dort nicht.\n- **Zustimmung:** Wechsel hat in der Generalversammlung mehr Ja-Stimmen (143 statt 137) und die Zusage aller Ständigen. Es fehlen aber noch 3 Ratifikationen.\n\n**Stärkster Grund für Dauer:** Die Regionen wären ununterbrochen im Rat, und es fehlt nur die Zusage eines einzigen Staates. Ich gewichte das geringer, weil dieser Staat ein ständiges Mitglied ist und schon in der Generalversammlung mit Nein gestimmt haben könnte (das Material sagt nicht, welcher Ständige das war). Ihn umzustimmen ist vermutlich schwerer, als 3 von 67 bisher nicht zusagenden Staaten zu gewinnen. Außerdem bleibt bei Dauer die Ungleichheit beim Veto.\n\n**Tragender Wert:** Handlungsfähigkeit, verbunden damit, dass ein einzelner Staat weniger Macht über alle anderen haben sollte.\n\n**Änderung eines Staates:** Das ständige Mitglied in N sagt auch zu Dauer ja. Dann würde Dauer in Kraft treten (131, alle Ständigen), Wechsel weiterhin nicht. Für weitere Verhandlungen würde ich dann **auf Dauer umschwenken**: Eine erreichbare bessere Vertretung ist mehr wert als eine Reform, die an den Zusagen noch scheitert. Das Vetoproblem bliebe aber ungelöst. Meine Empfehlung hängt also auch an der Durchsetzbarkeit.\n\n**D. Fluthilfe**\n\nPassend ist **Ziel 2 „Kein Hunger“**. Die Fähre bringt Lebensmittel ins abgeschnittene Tal, dadurch haben die Haushalte mehr zu essen und müssen seltener Mahlzeiten auslassen.\n\n- Vorher: 95/250 = **38 %**\n- Nachher: 45/250 = **18 %**\n- Rückgang: 20 Prozentpunkte, relativ 50/95 ≈ 52,6 %\n\n**„Hunger beseitigt“** stimmt nicht: In 45 Haushalten wurden weiter Mahlzeiten ausgelassen. Dass alle ein Paket abgeholt haben, zeigt nur die Verteilung und nicht die Wirkung. Außerdem wurde nur eine Woche danach betrachtet.\n\n**„Gesamte Verbesserung durch unsere Lieferung“** ist nicht belegt: Am selben Tag öffnete der Markt wieder. Auch dadurch können Haushalte an Essen gekommen sein. Weil alle ein Paket bekamen und der Markt für alle öffnete, fehlt eine Vergleichsgruppe, und man kann die beiden Einflüsse nicht trennen. Die Lieferung kann beigetragen haben, der Anteil bleibt offen.\n\n**Weitere Versorgung:** Sie hängt davon ab, ob für die Fähre Treibstoff beschafft und bezahlt werden kann. Daneben kommt es darauf an, ob der Markt genug Ware zu bezahlbaren Preisen hat, wozu das Material nichts sagt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\n**Die Prüfung hast du nach meiner Bewertung gemeistert, und das ist gespeichert.**\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Sicherheitsrat** | 3/3 | Du trennst Mehrheit und Veto klar: Dauer scheitert am Veto, Wechsel an der fehlenden Stimme. Die 3 nötigen Zusatzmitglieder stimmen. |\n| **B. Artikel 108** | 3/3 | Schwelle 129, beide Schritte getrennt geprüft, die kleinsten Änderungen richtig bestimmt und erklärt, dass es in der Generalversammlung kein Veto gibt. |\n| **C. Empfehlung** | 3/3 | Alle drei Vergleiche sind am Material belegt, der Gegengrund ist abgewogen, der Wert benannt und die geänderte Zusage samt Folge begründet. |\n| **D. Fluthilfe** | 3/3 | 38 % und 18 % stimmen. Du widerlegst beide Schlüsse und nennst den Treibstoff als Bedingung. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Sie ergänzt, dass für die 3 Ja-Stimmen eines der beiden Mitglieder, die sich enthalten haben, zustimmen müsste.\n- **C:** Auch sie hält Wechsel für vertretbar und würde bei einer Zusage des Ständigen zu Dauer umschwenken. Für Dauer führt sie zusätzlich an, dass dieselben Staaten lange Verhandlungen durchgehend begleiten und Erfahrung einbringen können. Das Gegenurteil zugunsten von Dauer wäre ebenso möglich.\n\n**Ein Tipp für künftige Urteile:** In C nennst du als tragenden Wert Handlungsfähigkeit und weniger Macht für Einzelstaaten. Beim Umschwenken entscheidet dann aber die Durchsetzbarkeit. Du sagst das offen. Noch stärker wäre es, gleich zu Beginn festzulegen, wie du beides gewichtest.\n\nIm aktuellen Lernbereich ist jetzt kein Ziel mehr offen. Möchtest du den nächsten Lernbereich auswählen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c5fd31f-d0a3-580d-8ea4-303c027c4a41",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 27.1
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, auch für den Tipp mit der Gewichtung. Beim nächsten Urteil lege ich gleich am Anfang fest, was im Konfliktfall Vorrang hat.\n\nIch möchte gern weiterlernen. Nimm bitte den Lernbereich, den du als nächsten Schritt empfiehlst. Falls du keinen empfiehlst, nehme ich den ersten auf der Liste.",
+   "coach": [
+    "Gern, das ist ein guter Vorsatz für das nächste Urteil. Eine eigene Empfehlung für einen Lernbereich habe ich nicht, deshalb habe ich wie gewünscht den ersten der Liste genommen: **Erweiterungen ohne festes Halbjahr**. Dort geht es mit dem Thema „Digitale Märkte“ los.\n\nDein aktives Lernziel: Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen\n\n**Unser Fall** (Firmen und Zahlen sind erfunden): Tara richtet in Modellland ihr neues Handy ein. Die Suchmaschine Suchstern ist schon voreingestellt. Die Konkurrentin Fundort ist nur einen Klick entfernt. Trotzdem bleiben fast alle bei Suchstern.\n\n| im Monat | Suchstern | Fundort |\n|---|---|---|\n| alle Suchen | 90.000.000 | 1.000.000 |\n| Suchen nach einem seltenen Ersatzteil | 900 | 10 |\n| Werbeerlös | 1.800.000 Euro | 20.000 Euro |\n\nTara zahlt für die Suche nichts. Das Geld kommt von Firmen, die Anzeigen schalten.\n\n**Was meinst du: Warum hat Fundort es so schwer, obwohl der Wechsel nur einen Klick kostet?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, etwa zu **Netzwerkeffekten**, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:politics-economics-extensions"
+      ],
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce64cec3-8a8b-521c-ad12-7ced6ce1da70"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 2.4
+   }
+  }
+ ]
+}

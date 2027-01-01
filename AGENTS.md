@@ -160,10 +160,12 @@ curriculum asks for them. 29 goals on politics and society have their place in t
 `courseFloors` holds the M8. After a change of a title, question, order or prerequisite the readings of the whole course and the free
 run are renewed before the merge.
 
-**The course of Politics and Economics is built.** The [working plan](docs/dev/m9-politik-und-wirtschaft.md) leads the
-work. The course in `scripts/config/canonical-course-politik-und-wirtschaft.json` has 281 blocks with 538 goals. 145 of
-them are whole blocks of Economics, the other 136 teach politics and society. They have lessons, exercises, closing tasks
-and pictures and still need the second reading and the walk in the chat.
+**Politics and Economics has M8 and M9 in all three courses (1 January 2027).** Its
+[working plan](docs/dev/m9-politik-und-wirtschaft.md) names every step. The course in
+`scripts/config/canonical-course-politik-und-wirtschaft.json` has 281 blocks with 538 goals. 145 of them are whole blocks
+of Economics, the other 136 teach politics and society. Every block has two independent readings and a walk in the chat
+with and without AutoPilot. The reading of the whole course also found errors in 31 blocks shared with Economics. They
+were corrected, read and walked again, and so Economics keeps its M9. `courseFloors` holds the M8 here too.
 [The list of goals](docs/dev/m9-politik-und-wirtschaft-lernziele-2026-12-29.md) names the 198 goals that rest, the new
 ones and the block that teaches each of the 29 goals from Economics. Those 29 rest as soon as the views of Economics take
 over these blocks. The way of a Land follows only its political subject. The curriculum of a subject of its own for

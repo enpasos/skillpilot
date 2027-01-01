@@ -1,0 +1,869 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "10b54118-b682-51eb-88ef-6629af026a02",
+ "label": "the-ideas-behind-party-programmes",
+ "title": "Ideen hinter den Programmen",
+ "taskId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+ "contentSha256": "sha256:3569effb363afee60c9ef9ec64d7bc06399c885a9c13361e081dc5866ce6a86b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+   "chosenBy": "backend",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+     "completed": true,
+     "turn": 19,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 3,
+   "stoppedAtGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a2a2cfec34cabe7834f8570b4a3f6aa8d1a91f662a59b6d5cd9ead41b5078501",
+    "rubricRevision": "sha256:fc11faf4cbbc6aeef0308eb970e0e2b787b9851fff4d51c685cb7882cb16c285",
+    "fingerprint": "sha256:2666b4d5f8d5edfbd72fd30f65d5f9079e8c378ada571208d051bb583c5237cb",
+    "passedAt": "2027-01-01T12:00:26.177243Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a2a2cfec34cabe7834f8570b4a3f6aa8d1a91f662a59b6d5cd9ead41b5078501",
+    "rubricRevision": "sha256:fc11faf4cbbc6aeef0308eb970e0e2b787b9851fff4d51c685cb7882cb16c285",
+    "fingerprint": "sha256:2666b4d5f8d5edfbd72fd30f65d5f9079e8c378ada571208d051bb583c5237cb",
+    "passedAt": "2027-01-01T12:00:26.177243Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+   "toTitle": "Demokratie als öffentliche Verständigung beurteilen",
+   "to": {
+    "block": "different-ideas-of-democracy",
+    "unitId": "451b0fa4-4ff9-5816-8b3d-3de10acd79f0"
+   },
+   "turn": 21,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:58:00.282Z",
+   "endedAt": "2027-01-01T11:58:51.211Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:58:52.112Z",
+   "endedAt": "2027-01-01T12:00:32.130Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "88adacf9-e40b-5009-b906-b832b0b00c98": "Politische Grundströmungen vergleichen",
+  "dd782cb5-644d-5a68-a821-aba23b8bab7a": "Eine politische Position auf ihre Grundideen zurückführen",
+  "79ed615b-c1c6-5ba5-b174-6afcfd2db61f": "Freie Fahrt im Modellland",
+  "2ae868cf-3b3c-5210-8bf4-747699909777": "Demokratie als öffentliche Verständigung beurteilen",
+  "eb329af6-d750-530e-800e-efd56cbe1995": "Wer erhält Geld für den Wiederaufbau der Insel?",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.6499,
+  "learnerUsd": 0.1274,
+  "totalUsd": 0.7773
+ },
+ "startedAt": "2027-01-01T11:58:00.282Z",
+ "finishedAt": "2027-01-01T12:00:32.130Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Hobbes und Locke**\n\n*Was die Menschen befürchten:* Nach Hobbes (Kap. XVII) müssen sie „vor gegenseitigen Übergriffen“ geschützt werden. Nach Locke (§ 123) ist die Ausübung des Rechts über sich und den Besitz „ständig durch Übergriffe anderer gefährdet“. In beiden Fällen geht die Gefahr also von anderen Menschen aus, und deshalb lassen sie sich auf eine gemeinsame Gewalt ein: bei Hobbes, indem sie eine „gemeinsame Macht“ errichten, bei Locke, indem sie sich mit anderen „zusammenschließen“.\n\n*Gemeinsamkeit:* Die Staatsgewalt soll Sicherheit vor Übergriffen schaffen.\n\n*Unterschied:* Bei Hobbes übertragen die Menschen „all ihre Macht und Stärke“ einem Menschen oder einer Versammlung. Bei Locke ist die Macht nur anvertraut und an Bedingungen gebunden. Wollen die Gesetzgeber unbeschränkt über Leben, Freiheit und Besitz bestimmen, „verlieren sie die Macht, die das Volk in ihre Hände gelegt hatte“ (§ 222).\n\n**B. Die Gruppe**\n\n*Mögliches Motiv:* Die Gruppe hat die Veröffentlichung vielleicht nur unterstützt, weil sie dachte, sie treffe andere und nicht die eigenen Mitglieder.\n\n*Rousseau:* Der Gemeinwille zielt auf das gemeinsame Interesse, der Wille aller ist nur eine Summe von Einzelwillen. Eine Ausnahme nur für die eigenen Leute, aber nicht für andere in derselben Lage, stützt die Deutung, dass ein privates Gruppeninteresse dahintersteht. Eine allgemeine Regel müsste für alle Gleichen gleich gelten. Sicher ist das aber nicht, denn das Motiv kann sich auch erst später geändert haben.\n\n*Übrige Abstimmende:* Über ihre Gründe lässt sich daraus nichts ableiten. Sie könnten aus Sorge um Kontrolle des Geldes zugestimmt haben. Auch folgt daraus nicht, dass der Beschluss dem Gemeinwillen widerspricht, denn das Verhalten einer Gruppe sagt nichts über alle.\n\n*Offene Frage:* „Aus welchen Gründen sollen Ihre Mitglieder anders behandelt werden als andere Empfänger, und was war Ihnen bei der Abstimmung wichtig?“\n\n**C. Der Anspruch der Versammlung**\n\n*Volkssouveränität (Rousseau):* Die Macht beruht auf dem Volk, und Gesetze sollen auf das gemeinsame Interesse zielen. Art. 20 Abs. 2: „Alle Staatsgewalt geht vom Volke aus.“ Sie wird aber nicht nur durch die Gesetzgebung ausgeübt, sondern auch durch Organe der vollziehenden Gewalt und der Rechtsprechung. Die Wahl macht die Versammlung also nicht zur einzigen Trägerin der Staatsgewalt.\n\n*Gewaltenteilung (Montesquieu):* Die Gewalten müssen getrennt sein, damit sie sich begrenzen und Freiheit möglich ist. Art. 20 Abs. 2 spricht von „besonderen Organen“ der drei Gewalten. Verwaltung und Gerichte haben also eigene Aufgaben, und die Versammlung kann sie nicht allein übernehmen.\n\n*Menschenrechte (Locke):* Rechte des Einzelnen begrenzen auch die Gesetzgeber (§ 222). Art. 1 Abs. 2 bekennt sich zu „unverletzlichen und unveräußerlichen Menschenrechten“, und nach Abs. 3 binden die Grundrechte Gesetzgebung, vollziehende Gewalt und Rechtsprechung. Also tragen Verwaltung und Gerichte eigene Verantwortung, und auch die Versammlung selbst ist gebunden.\n\nWörter zur unmittelbaren Geltung: „als unmittelbar geltendes Recht“.\n\nErgebnis: Die Behauptung ist falsch.\n\n**D. Die Liste**\n\n*Schluss der Abgeordneten:* Er trägt nicht. Das Volk hat beschlossen, Namen und Beträge zu veröffentlichen, aber nicht, wann. „Sofort“ folgt also nicht aus dem Beschluss. Außerdem schützt die Verfassung die persönlichen Daten und sieht vor, dass ein unabhängiges Gericht bei Beschwerden prüft. Wenn das Gericht einen Namen aufhält, handelt es im Rahmen der Verfassung.\n\n*Sofort:* Ortskundige können vor der Auszahlung Hinweise geben, z. B. auf unbeschädigte Häuser, und die Verwaltung kann die Zahlung noch stoppen. Aber auch ein Eintrag, den das Gericht später für unzulässig hält, ist dann schon öffentlich, kann kopiert worden sein und lässt sich durch Löschen kaum zurückholen.\n\n*Aufschub:* Wer Beschwerde einlegt, ist bis zur Prüfung geschützt. Dafür wird bei diesen Fällen vor der Prüfung ausgezahlt. Falsche Zahlungen an sie fallen womöglich erst auf, wenn das Geld kaum zurückzuholen ist. Auch Leute, die etwas zu verbergen haben, könnten deshalb Beschwerde einlegen.\n\n*Abwägung und Entscheidung:* Öffentliche Kontrolle ist wichtig, weil sie Missbrauch von Hilfsgeld verhindern kann und das Volk die Veröffentlichung gewollt hat. Ich entscheide mich trotzdem für den Aufschub. Der Eingriff bei „Sofort“ lässt sich kaum rückgängig machen, und der Rechtsschutz käme zu spät. Beim Aufschub wird die große Mehrheit ohne Beschwerde weiterhin vor der Auszahlung kontrolliert. Der Nachteil bei den Beschwerdefällen bleibt, ich halte ihn aber für begrenzter.\n\n*Was meine Entscheidung kippen könnte:* Wenn sehr viele oder gerade die Empfänger der höchsten Beträge Beschwerde einlegen und es konkrete Anzeichen für Missbrauch gibt, würde die Kontrolle vor der Auszahlung weitgehend ausfallen. Dann wäre ich eher für „Sofort“.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Prüfung bestanden: 12 von 12 Punkten\n\n**„Wer erhält Geld für den Wiederaufbau der Insel?“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Hobbes und Locke | 3 / 3 | Beide Textstellen passen. Gemeinsamen Zweck und unterschiedliche Reichweite der Macht hast du klar getrennt und mit § 222 belegt. |\n| **B** Die Gruppe | 3 / 3 | Du begründest das private Motiv mit der ungleichen Behandlung, ziehst daraus keine zu weiten Schlüsse und stellst eine offene Frage. |\n| **C** Die Versammlung | 3 / 3 | Alle drei Ideen sind mit Denker, Grundgesetz und Folge für den Anspruch verbunden, und das Zitat stimmt. |\n| **D** Die Liste | 3 / 3 | Du trennst das „Ob“ vom „Wann“, erklärst für beide Vorschläge Folgen, entscheidest begründet und nennst, was die Entscheidung kippen könnte. |\n\n**Zum Vergleich mit der Musterlösung, ohne Einfluss auf die Punkte:**\n- **A:** Man kann noch ergänzen, dass die Menschen bei Locke schon vor dem Staat Rechte haben. Das erklärt, warum die Macht an deren Schutz gebunden bleibt.\n- **B:** Deine Frage ließe sich schärfer auf das Motiv richten: „Welche Rolle spielte bei Ihrer damaligen Unterstützung, dass auch eigene Mitglieder Hilfen erhalten könnten?“\n- **D:** Die Musterlösung entscheidet sich wie du für den Aufschub, hält aber auch „Sofort“ für begründbar. Ein weiterer Umstand wäre wichtig: Könnte die Verwaltung falsche Zahlungen zuverlässig zurückholen, verlöre das Argument für „Sofort“ viel Gewicht.\n\nAls Nächstes käme **„Politische Grundströmungen vergleichen“**: Liberalismus, Konservatismus, demokratischer Sozialismus und die ökologische Perspektive. Ist es in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Politische Grundströmungen vergleichen\n\nEin See im Modellland gehört der Gemeinde. **Wer darf dort mit dem Fischfang seinen Lebensunterhalt verdienen?** Dazu gibt es drei Vorschläge:\n\n**Gruppe 1:** „Jeder kann selbst beurteilen, ob die Fischerei zu ihm passt. Für alle muss dasselbe Recht gelten, eine Erlaubnis zu beantragen. Der Rat muss begründen, warum er jemanden ausschließt.“\n\n**Gruppe 2:** „Auch ein kluger Rat kann sich irren. In den Fischergemeinschaften lernen die Jungen von den Alten, welche Pflichten alle am See haben. Wer sich bewährt hat, soll weiterhin die Fangzeiten einteilen. Ungerechte Regeln sollten wir einzeln ändern.“\n\n**Gruppe 3:** „Wir können selbst entscheiden und einander helfen. Was nützt das gleiche Recht auf Fischfang, wenn einem Unternehmen alle Boote gehören? Die Gemeinde soll Boote kaufen und sie unter der gewählten Leitung der Fischenden günstig verleihen.“\n\nAn diesen Texten lernst du, **Liberalismus, Konservatismus und demokratischen Sozialismus** zu unterscheiden. Dabei helfen vier Fragen: Wie wird der Mensch gesehen? Was bedeutet Freiheit? Was bedeutet Gleichheit? Was soll der Staat tun? Später fragen wir zusätzlich, was die Vorschläge für den Fischbestand bedeuten.\n\n**Dein erster Versuch:** Welche Gruppe passt zu welcher Strömung, und woran im Text erkennst du das?\n\nVermutungen sind völlig in Ordnung. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir zuerst an den drei Gruppen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ae868cf-3b3c-5210-8bf4-747699909777"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Gruppe 1 ist liberal (gleiches Recht für alle, eigene Wahl, der Staat muss Ausschlüsse begründen), Gruppe 2 konservativ (bewährte Traditionen und Pflichten, Skepsis gegenüber großen Umbrüchen) und Gruppe 3 demokratisch-sozialistisch (gleiches Recht nützt wenig ohne Mittel, deshalb soll die Gemeinde Boote stellen und die Fischenden sollen mitbestimmen).",
+   "coach": [
+    "Ja, alle drei Zuordnungen stimmen, und du hast sie passend am Text begründet. Besonders wichtig ist dein Punkt zu Gruppe 3: Ein gleiches Recht und die Mittel, es auch zu nutzen, sind zweierlei.\n\nEine Ergänzung zu Gruppe 2: „Konservativ“ heißt nicht, dass alles so bleiben muss. Die Gruppe will ungerechte Regeln durchaus ändern, aber einzeln und vorsichtig, weil sich auch kluge Planer irren können.\n\nJetzt wendest du das auf einen neuen Fall an und gehst dabei einen Schritt weiter.\n\n### Wer darf auf die Bühne?\n\nIn einer erfundenen Stadt gibt es nur ein großes Theater. Es gehört der Stadt. Eine private Agentur entscheidet bisher allein, welche Gruppen dort auftreten. Sie verlangt eine hohe Gebühr. Drei Gruppen schreiben vor der Entscheidung über die künftige Nutzung an den Stadtrat.\n\n**Gruppe Vorhang:** „Wir können gemeinsam ein Theater führen und trotzdem eigene Stücke entwickeln. Das gleiche Recht, sich zu bewerben, hilft armen Gruppen wenig. Die Stadt soll die Gebühr senken. Ein von allen Theatergruppen gewählter Ausschuss soll über die Auftritte entscheiden.“\n\n**Gruppe Parkett:** „Menschen finden ihren eigenen künstlerischen Weg. Alle sollen nach denselben veröffentlichten Regeln eine Bühne mieten können. Die Stadt soll dafür sorgen, dass Verträge eingehalten werden. Welches Stück jemand aufführt, geht die Stadt zunächst einmal nichts an.“\n\n**Gruppe Rang:** „Über Generationen haben wir gelernt, wie die verschiedenen Gruppen miteinander auskommen. Wer alles neu ordnet, kann viel übersehen. Feste Spielzeiten und die Pflicht, anderen Gruppen Platz zu lassen, geben allen Raum für eigene Stücke. Die erfahrenen Mitglieder unserer Theatervereine sollen die Spielzeiten einteilen. Wir wollen erst einmal erproben, ob eine niedrigere Gebühr hilft.“\n\nFür die Bühnenbilder kauft das Theater jedes Jahr Holz aus einem eigenen Wald. Dort wird seit Jahren mehr Holz geschlagen, als nachwächst.\n\n**a)** Ordne die drei Stellungnahmen jeweils einer Grundströmung zu. Belege für jede das Menschenbild und die Aufgabe, die sie der Stadt zugedacht hat.\n\n**b)** Vergleiche, was Vorhang und Parkett unter Freiheit und Gleichheit verstehen. Erkläre an einer Gruppe ohne Geld, worin der Unterschied liegt. Ergänze kurz, was Freiheit und Gleichheit bei Rang bedeuten.\n\n**c)** Ein Ratsmitglied sagt: „Rang und Vorhang wollen beide eine niedrigere Gebühr. Also haben sie dieselbe Vorstellung davon, wer entscheiden soll.“ Prüfe den Schluss an beiden Texten.\n\n**d)** Formuliere aus ökologischer Sicht eine Forderung an das Theater. Erkläre, welche Folgen der bisherige Holzverbrauch für spätere Generationen hat und warum eine Einigung über die Auftritte das Problem im Wald offenließe.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Du kannst auch Teil für Teil antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Parkett → liberal.** Menschenbild: Jeder findet selbst seinen künstlerischen Weg, ist also selbstbestimmt. Aufgabe der Stadt: gleiche, veröffentlichte Regeln für alle und Verträge durchsetzen, sich aber in die Stücke nicht einmischen.\n- **Rang → konservativ.** Menschenbild: Einzelne können viel übersehen, Wissen wächst über Generationen, und Menschen stehen in Pflichten zueinander. Aufgabe der Stadt: bewährte Ordnung mit Spielzeiten und den erfahrenen Mitgliedern bewahren und Änderungen wie die Gebührensenkung erst erproben.\n- **Vorhang → demokratisch-sozialistisch.** Menschenbild: Menschen können gemeinsam gestalten und sich trotzdem individuell entfalten. Aufgabe der Stadt: Gebühr senken, damit auch Arme teilnehmen können, und die Entscheidung einem gewählten Ausschuss übertragen.\n\n**b)**\n- **Parkett:** Freiheit heißt, ohne Eingriff von außen das eigene Stück wählen zu können. Gleichheit heißt gleiche Regeln für alle.\n- **Vorhang:** Freiheit heißt, auch tatsächlich die Möglichkeit zu haben, etwas aufzuführen. Gleichheit heißt nicht nur gleiches Recht, sondern auch ähnliche reale Chancen und gleiche Mitbestimmung.\n- **Gruppe ohne Geld:** Bei Parkett darf sie sich nach denselben Regeln einmieten, kann die Miete aber vielleicht nicht zahlen. Ihr Recht nützt ihr dann wenig. Vorhang will die Gebühr senken und ihr eine Stimme bei der Wahl des Ausschusses geben.\n- **Rang:** Freiheit gibt es innerhalb einer gewachsenen Ordnung, in der Pflichten (anderen Platz lassen) Raum für eigene Stücke sichern. Gleichheit heißt, dass alle Platz bekommen, aber nicht alle gleich viel zu sagen haben, weil die Erfahrenen einteilen.\n\n**c)** Der Schluss stimmt nicht. Vorhang will einen von *allen* Theatergruppen gewählten Ausschuss. Rang will, dass die *erfahrenen Mitglieder* der Vereine einteilen, die ihr Gewicht also aus Erfahrung und nicht aus einer Wahl haben. Außerdem will Vorhang die Gebühr fest senken, Rang nur erst erproben, ob das hilft. Eine ähnliche Forderung bedeutet also nicht dieselbe Begründung oder Entscheidungsordnung.\n\n**d)**\n- **Forderung:** Das Theater soll höchstens so viel Holz verbrauchen, wie im Wald nachwächst. Dafür sollte es Bühnenbilder wiederverwenden und weniger schlagen, solange sich der Bestand erholt.\n- **Folgen:** Wenn dauerhaft mehr geschlagen als nachgepflanzt wird bzw. nachwächst, schrumpft der Wald. Spätere Generationen haben dann weniger oder kein Holz und verlieren auch andere Leistungen des Waldes, z. B. Lebensraum, CO₂-Speicherung und Bodenschutz.\n- **Warum die Einigung nicht reicht:** Sie regelt nur, wer auftritt und wer entscheidet, nicht, wie viel Holz verbraucht wird. Auch ein gerecht gewählter Ausschuss kann zu viel Holz verbrauchen. Mit mehr Aufführungen könnte der Verbrauch sogar steigen. Spätere Generationen können zudem heute nicht mitwählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark gelöst: **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\nDas ist dir besonders gut gelungen:\n- **Übertragen:** Du hast alle drei Strömungen im Theaterfall erkannt und mit Menschenbild und Aufgabe der Stadt belegt.\n- **Vergleichen:** An der Gruppe ohne Geld zeigst du klar, dass gleiche Regeln noch keine gleichen Möglichkeiten schaffen.\n- **Schlüsse prüfen:** Dieselbe Forderung kann auf verschiedenen Begründungen und Entscheidungsordnungen beruhen.\n- **Ökologisch denken:** Du hast erkannt, dass auch eine faire Vergabe der Auftritte nicht begrenzt, wie viel Holz verbraucht wird.\n\nAls Nächstes ist **1 Lernkarte** zu dieser Einheit fällig. Danach geht es mit „Eine politische Position auf ihre Grundideen zurückführen“ weiter. Daran passt dein Ergebnis aus c) gut.\n\nIst es für dich in Ordnung, so weiterzumachen, oder möchtest du noch bei den Grundströmungen bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 10
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel „Politische Grundströmungen vergleichen“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Sie gilt nur 24 Stunden.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Bearbeite sie bitte in der Lernkarten-Ansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ae868cf-3b3c-5210-8bf4-747699909777"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "10b54118-b682-51eb-88ef-6629af026a02",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine politische Position auf ihre Grundideen zurückführen\n\nWir beginnen mit einem Beispiel. Im Modellland heizen viele Menschen mit Holz, und durch schlecht gedämmte Dächer geht viel Wärme verloren. Zwei Parteien wollen, dass der Staat einen Teil der Kosten für die Dämmung übernimmt. **Steckt hinter der gleichen Forderung auch die gleiche Idee?**\n\n**Liste Dachfirst:**\n> „Auch unsere Enkel sollen noch Holz aus dem Wald holen können. Deshalb wollen wir die Dämmung fördern. Geld soll es aber nur geben, wenn die Mietenden über den Umbau mitentscheiden. Wer die Häuser besitzt, darf nicht allein bestimmen, wie andere wohnen.“\n\n**Liste Innenhof:**\n> „Auch Menschen mit wenig Geld sollen selbst entscheiden können, wie sie ihr eigenes Haus warm halten. Mit einem Zuschuss eröffnen wir ihnen eine Wahl. Eine bestimmte Dämmung schreiben wir ihnen nicht vor.“\n\nWas meinst du: Welche politischen Grundströmungen erkennst du in den Begründungen, und an welchen Textstellen machst du das fest?\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ae868cf-3b3c-5210-8bf4-747699909777"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Bei Dachfirst sehe ich eine ökologische bzw. grüne Idee, weil „auch unsere Enkel“ Holz holen sollen (Nachhaltigkeit), und etwas Sozialistisches oder Basisdemokratisches, weil die Mietenden mitentscheiden sollen und die Eigentümer „nicht allein bestimmen“ dürfen. Innenhof klingt für mich liberal, wegen „selbst entscheiden“, „Wahl“ und „schreiben wir ihnen nicht vor“, mit einem sozialen Einschlag, weil es um Menschen mit wenig Geld geht.",
+   "coach": [
+    "Das ist eine gute erste Einordnung. Du hast jede Zuordnung an Wörtern aus dem Text festgemacht.\n\n**Zwei Dinge zum Schärfen:**\n- **Dachfirst:** Die Mitentscheidung der Mietenden soll ein Gegengewicht zur Macht der Eigentümer schaffen. Das ist eine Idee des demokratischen Sozialismus. „Basisdemokratisch“ beschreibt eher, *wie* entschieden wird. Beide Ideen passen zusammen, weil sie verschiedene Fragen beantworten: Die ökologische erklärt, *wozu* gefördert wird, die sozialistische, *wer mitbestimmt*.\n- **Innenhof:** Dein „liberal mit sozialem Einschlag“ heißt **sozialliberal**: Öffentliche Hilfe soll Menschen erst in die Lage versetzen, ihre Freiheit zu nutzen. Klassisch Liberale wären bei einem Zuschuss zurückhaltender, weil er aus Steuern bezahlt wird.\n\nJetzt ein neuer Fall, den du selbstständig bearbeitest.\n\n### Ein gemeinsamer freier Abend\n\nIm Modellland dürfen Geschäfte ihre Öffnungszeiten selbst festlegen. Das Parlament berät darüber, ob alle Geschäfte am Mittwochabend schließen sollen. Drei erfundene Listen veröffentlichen Stellungnahmen.\n\n**Liste Brunnenplatz:**\n> „Seit Generationen treffen sich mittwochs die Musikgruppen, Sportgemeinschaften und Nachbarschaften. Ihre Arbeit lebt davon, dass die Menschen zur selben Zeit frei haben. Wir wollen den gemeinsamen Abend durch eine feste Schließzeit erhalten.“\n\n**Liste Speicher:**\n> „Viele Angestellte können es sich nicht leisten, einen Abenddienst abzulehnen. Gemeinsam können sie ihre Interessen besser vertreten. Wir wollen die feste Schließzeit. Über Ausnahmen sollen die Beschäftigten jedes Geschäfts in einer geheimen Abstimmung entscheiden.“\n\n**Liste Lindenweg:**\n> „Die gemeinsame Zeit am Mittwoch hat sich über Generationen bewährt. Deshalb soll sie die Regel bleiben. Wer ein Geschäft allein betreibt und niemanden beschäftigt, soll aber selbst über den eigenen Abend entscheiden dürfen. Für einen Zwang sehen wir hier keinen ausreichenden Grund.“\n\n**a)** Belege an je einer Textstelle, welche Grundströmung die Forderung von Brunnenplatz und welche die von Speicher besonders gut erklärt. Erkläre den Unterschied trotz der gemeinsamen Forderung.\n\n**b)** Zeige an der Regel und der Ausnahme von Lindenweg, wie zwei Grundströmungen in einer Position zusammenwirken.\n\n**c)** In einem Bericht steht nur noch: „Die Liste befürwortet eine feste Schließzeit am Mittwoch.“ Kannst du die Liste eindeutig bestimmen? Schreibe zwei verschiedene Fortsetzungen mit „weil“, die jeweils zu einer anderen Liste passen.\n\n**d)** Eine Redakteurin behauptet: „Jetzt wissen wir auch, welche Liste am meisten für die Beschäftigten erreicht.“ Prüfe das und nenne eine konkrete Information, die ihr für einen Vergleich der Wirkungen fehlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Brunnenplatz: konservativ.** Textstelle: „Seit Generationen treffen sich mittwochs …“ und „den gemeinsamen Abend … erhalten“. Es geht darum, gewachsene Gewohnheiten und Gemeinschaften wie Vereine und Nachbarschaften zu bewahren.\n- **Speicher: demokratisch-sozialistisch** (bzw. sozialdemokratisch). Textstelle: „Viele Angestellte können es sich nicht leisten, einen Abenddienst abzulehnen. Gemeinsam können sie ihre Interessen besser vertreten.“ Es geht um ungleiche Macht zwischen Beschäftigten und Arbeitgebern, um Solidarität und Mitbestimmung (geheime Abstimmung).\n- **Unterschied:** Beide wollen die Schließzeit, aber aus verschiedenen Gründen. Brunnenplatz will ein bewährtes Gemeinschaftsleben schützen. Speicher will die Schwächeren vor Druck schützen und ihnen mehr Einfluss geben.\n\n**b)** Die **Regel** ist konservativ: Die gemeinsame Zeit „hat sich über Generationen bewährt“ und soll bleiben. Die **Ausnahme** ist liberal: Wer allein arbeitet, soll „selbst über den eigenen Abend entscheiden“, weil es keinen ausreichenden Grund für Zwang gibt. Zusammen heißt das: Die Tradition gilt als Regel, aber die individuelle Freiheit begrenzt sie dort, wo niemand anderes als Beschäftigter betroffen ist. Der Staat muss den Zwang also begründen.\n\n**c)** Nein, alle drei Listen befürworten eine feste Schließzeit, Lindenweg allerdings mit einer Ausnahme, die im Bericht fehlen könnte.\n- „… befürwortet eine feste Schließzeit am Mittwoch, **weil** Musikgruppen und Sportgemeinschaften nur bestehen können, wenn alle gleichzeitig frei haben.“ (Brunnenplatz)\n- „… befürwortet eine feste Schließzeit am Mittwoch, **weil** viele Angestellte allein einen Abenddienst nicht ablehnen können.“ (Speicher)\n\n**d)** Das kann man so nicht sagen. Die Stellungnahmen zeigen nur, was die Listen wollen und wie sie es begründen, aber nicht, was dabei tatsächlich herauskommt. Dass Speicher am meisten von Angestellten spricht, heißt noch nicht, dass sie am meisten für sie erreicht. Es fehlt zum Beispiel die Information, wie sich die Schließzeit auf den **Lohn bzw. die Arbeitsstunden** der Beschäftigten auswirkt, etwa ob Zuschläge oder Stunden am Mittwochabend wegfallen oder auf andere Abende verlegt werden. Außerdem weiß man nicht, wie viele Geschäfte bei Speicher per Abstimmung Ausnahmen beschließen würden.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Eine politische Position auf ihre Grundideen zurückführen“ ist gemeistert und gespeichert.**\n\n- **a)** Beide Zuordnungen sind passend und am Text belegt. Du trennst klar zwischen der gleichen Forderung und den verschiedenen Gründen: bewährtes Gemeinschaftsleben schützen oder die Verhandlungsmacht der Beschäftigten stärken.\n- **b)** Du zeigst, wie die konservative Regel und die liberale Ausnahme zusammenwirken. Besonders treffend ist, dass der Zwang begründet werden muss.\n- **c)** Deine beiden „weil“-Sätze zeigen, dass die Forderung allein keine Liste verrät. Gut gesehen ist auch, dass im Kurzbericht die Ausnahme von Lindenweg fehlen könnte.\n- **d)** Du unterscheidest sauber zwischen erklärtem Ziel und tatsächlicher Wirkung und nennst eine brauchbare fehlende Information.\n\nAls Nächstes käme die Prüfungsaufgabe **„Freie Fahrt im Modellland“** (12 Punkte). Sie läuft wie eine Klausur: Du bearbeitest alle Teile selbstständig und gibst einmal gesammelt ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd782cb5-644d-5a68-a821-aba23b8bab7a",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Freie Fahrt im Modellland\n\nDu kannst maximal **12 Punkte** erreichen. Bearbeite alle Teile selbstständig und gib sie einmal gesammelt ab.\n\n---\n\n### Material: Die Entscheidung im Modellland\n\nBisher bestimmen die Verkehrsunternehmen die Fahrpreise. Künftig sollen alle Bus- und Bahnfahrten aus Steuern bezahlt werden. Wer dafür wie viel mehr Steuern zahlen müsste, steht noch nicht fest. Beim Einsteigen wäre keine Fahrkarte mehr nötig.\n\nDrei erfundene Listen schreiben vor der Wahl:\n\n**Liste Torbogen:**\n> „Nein. Ob mir die Zeitersparnis gegenüber dem Fußweg den Fahrpreis wert ist, weiß ich selbst am besten. Wer eine Monatskarte kauft, soll ebenso über den Preis verhandeln dürfen wie ein Betrieb, der viele kauft. Der Staat soll beide Seiten an den vereinbarten Preis binden. Wer zu Fuß geht, sollte sein Geld für anderes ausgeben dürfen.“\n\n**Liste Mühlhof:**\n> „Nein. Wer nur auf den Lohn schaut, übersieht leicht hohe Ausgaben für Pflege. In unseren Verkehrsvereinen lernt eine Generation von der anderen, solche Härten zu erkennen. Alle dürfen dort eine Ermäßigung beantragen. Erfahrene Mitglieder sollen weiterhin darüber entscheiden. Der Staat soll die Unternehmen verpflichten, zugesagte Ermäßigungen ein Jahr lang zu gewähren. So kann man verlässlich einen Jahreskurs besuchen.“\n\n**Liste Kranich:**\n> „Ja. Welche Lehrstelle jemand annehmen kann, soll nicht vom Geld der Eltern für die tägliche Fahrt abhängen. Die Fahrtkosten können wir gemeinsam tragen. Fahrgäste und Beschäftigte wissen, welche Anschlüsse fehlen. Der Staat soll dafür sorgen, dass ihre gewählten Vertreter die Fahrpläne gemeinsam mit den Unternehmen festlegen.“\n\n### Material: Zwei örtliche Versuche mit kostenlosen Fahrten\n\nModelldaten. Ein Teil des versickerten Regens speist das Grundwasser. Im Modell ändern nur Neubildung und Entnahme den Vorrat. In beiden Orten konnten gleich viele Menschen erstmals regelmäßig zur Arbeit fahren. Die Zahl der Autofahrten sank gleich stark.\n\n| Ort | Flächen für die Busse | Grundwasser, aus dem der Ort sein Trinkwasser gewinnt |\n|---|---|---|\n| Ried | Für einen neuen Busparkplatz wurden Wiesen asphaltiert. Dort kann kein Regen mehr versickern. | Seitdem entnimmt der Ort jedes Jahr mehr Wasser, als sich neu bildet. |\n| Feld | Die vorhandenen Plätze reichten aus. | Jedes Jahr bildet sich so viel Wasser neu, wie der Ort entnimmt. |\n\nEin Beirat, der das Parlament berät, empfiehlt nur den Versuch aus Feld zur Nachahmung. Seine Begründung fehlt im Protokoll.\n\n### Material: Ein weiterer Vorschlag\n\nDie Gruppe Steinweg erklärt:\n> „Wir stimmen kostenlosen Fahrten unter zwei Bedingungen zu. Die Dorfvereine sollen die Strecken weiterhin festlegen, denn ihre über Generationen gesammelte Erfahrung lässt sich kaum ersetzen. Auf jeder Strecke sollen die Fahrgäste selbst zwischen mehreren Unternehmen wählen können. Wer ihnen diese Wahl nimmt, muss dafür gute Gründe haben.“\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche Torbogen, Mühlhof und Kranich in einer Tabelle mit den Spalten Menschenbild, Freiheit, Gleichheit und Staatsaufgaben. Arbeite die Unterschiede anhand der Texte heraus. Ordne jeder Liste die Grundströmung zu, die ihre Begründung am besten erklärt. Gib zusätzlich an, wie jede Liste zum Vorschlag steht.\n\n**B.** Rekonstruiere aus den Ergebnissen der beiden Versuche eine mögliche ökologische Begründung für die Empfehlung des Beirats. Erkläre, wie der Parkplatzbau dazu beigetragen haben könnte, dass Ried mehr Grundwasser entnimmt, als sich neu bildet. Unterscheide davon, was aus den Angaben für die Grundwasservorräte beider Orte folgt. Zeige, welche Frage der Beirat damit über die heutigen Reisemöglichkeiten hinaus stellt. Nenne außerdem ein gleiches Ergebnis beider Versuche, das die unterschiedliche Empfehlung allein nicht erklären kann.\n\n**C.** Untersuche den Vorschlag von Steinweg. Belege für jede Bedingung eine Grundströmung am Wortlaut und erkläre, warum beide Bedingungen zusammen erfüllt werden können. Beschreibe zusätzlich eine mögliche Regelung, die genau eine der beiden Bedingungen erfüllt. Gib an, welche es ist.\n\n**D.** Eine Zeitung schreibt: „Wer alle Fahrten aus Steuern bezahlen will, kann sich unmöglich auf den Liberalismus berufen.“ Prüfe diese Behauptung. Entwickle aus dem Material je einen starken liberalen Grund für und gegen den Vorschlag. Wäge beide Gründe anhand der Freiheit der Betroffenen ab und entscheide, ob das Parlament den Vorschlag aus liberaler Sicht annehmen sollte. Nenne eine konkrete Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich**\n\n| | Torbogen | Mühlhof | Kranich |\n|---|---|---|---|\n| **Grundströmung** | liberal (eher klassisch) | konservativ | demokratisch-sozialistisch |\n| **Menschenbild** | Jede Person weiß selbst am besten, was ihr nutzt („weiß ich selbst am besten“). | Einzelne übersehen leicht etwas und lernen aus der Erfahrung anderer („eine Generation von der anderen“). | Menschen sind von ihrer Lage abhängig, können aber gemeinsam mitgestalten („gewählte Vertreter“). |\n| **Freiheit** | selbst entscheiden und Verträge aushandeln, Geld frei ausgeben | verlässlich planen können, eingebettet in eine Gemeinschaft | wirklich wählen können, etwa eine Lehrstelle, unabhängig vom Geld der Eltern |\n| **Gleichheit** | gleiches Recht für alle, über den Preis zu verhandeln | Alle dürfen eine Ermäßigung beantragen, erfahrene Mitglieder entscheiden (keine gleiche Mitentscheidung). | gleiche Chancen durch gemeinsam getragene Kosten, Mitbestimmung |\n| **Staatsaufgaben** | Verträge für beide Seiten verbindlich machen | zugesagte Ermäßigungen ein Jahr lang absichern | Kosten gemeinsam tragen und Mitbestimmung bei Fahrplänen sichern |\n| **Zum Vorschlag** | Nein | Nein | Ja |\n\n**B. Die beiden Versuche**\n\n- **Mögliche ökologische Begründung:** Nachahmenswert ist nur ein Versuch, der die natürlichen Lebensgrundlagen nicht aufbraucht, damit auch spätere Generationen sie nutzen können. In Feld bleiben Neubildung und Entnahme im Gleichgewicht, in Ried nicht.\n- **Rolle des Parkplatzes:** Auf dem Asphalt versickert kein Regen mehr. Dadurch kann sich weniger Grundwasser neu bilden, und die Entnahme kann nun größer als die Neubildung sein, selbst wenn der Ort nicht mehr Wasser verbraucht. Bewiesen ist das nicht als einzige Ursache, denn auch Trockenheit oder höherer Verbrauch könnten mitwirken.\n- **Vorräte:** Neuer Vorrat = alter Vorrat + Neubildung − Entnahme. In Ried sinkt er also jedes Jahr, in Feld bleibt er gleich. Wie groß die Vorräte sind, weiß man nicht. Ried könnte heute sogar noch mehr Grundwasser haben als Feld.\n- **Frage über heute hinaus:** Können die Menschen auch künftig noch Trinkwasser gewinnen, oder wird die heutige Mobilität auf ihre Kosten bezahlt?\n- **Gleiches Ergebnis:** In beiden Orten konnten gleich viele Menschen erstmals regelmäßig zur Arbeit fahren (auch die Autofahrten sanken gleich stark). Das kann die unterschiedliche Empfehlung nicht erklären.\n\n**C. Steinweg**\n\n- **Bedingung 1 ist konservativ:** Die Dorfvereine sollen „weiterhin“ festlegen, weil sich ihre „über Generationen gesammelte Erfahrung“ kaum ersetzen lässt.\n- **Bedingung 2 ist liberal:** Die Fahrgäste sollen „selbst“ wählen, und wer ihnen die Wahl nimmt, „muss dafür gute Gründe haben“.\n- **Vereinbarkeit:** Die Bedingungen regeln Verschiedenes. Die Vereine bestimmen, *wo* gefahren wird, die Fahrgäste, *mit wem*. Der Staat könnte aus Steuern mehrere Unternehmen bezahlen, die dieselben von den Vereinen festgelegten Strecken bedienen.\n- **Nur eine erfüllt:** Die Dorfvereine legen die Strecken fest, aber für jede Strecke wird nur ein einziges Unternehmen beauftragt. Dann ist nur Bedingung 1 erfüllt, und Steinweg würde nicht zustimmen.\n\n**D. Die Behauptung der Zeitung**\n\nDie Behauptung ist so falsch. Liberalismus ist nicht nur eine Richtung: Sozialliberale können Steuern befürworten, wenn sie Menschen erst ermöglichen, ihre Freiheit zu nutzen.\n\n- **Liberaler Grund dafür:** Wer sich die Fahrt nicht leisten kann, hat die Wahl der Lehrstelle oder Arbeit nur auf dem Papier. Kostenlose Fahrten erweitern die tatsächliche Wahlfreiheit. (Kranich liefert dafür das Beispiel.)\n- **Liberaler Grund dagegen:** Nach Torbogen weiß jeder selbst, ob ihm die Fahrt den Preis wert ist. Mit der Steuer muss auch zahlen, wer zu Fuß geht, und kann dieses Geld nicht mehr für anderes ausgeben. Auch das Aushandeln von Preisen entfällt.\n- **Abwägung:** Der Einwand wiegt schwer, weil hier Zwang ausgeübt wird. Für mich wiegt aber mehr, dass jemandem ohne Fahrgeld ganze Lebenswege verschlossen sein können, während die Fußgängerin meist nur einen Teil ihres Geldes verliert. Außerdem kann auch sie die Fahrten später nutzen.\n- **Entscheidung:** Das Parlament sollte den Vorschlag aus (sozial)liberaler Sicht annehmen.\n- **Bedingung für ein anderes Urteil:** Die Steuerverteilung steht noch nicht fest. Müssten Menschen mit wenig Einkommen mehr zusätzliche Steuern zahlen, als sie an Fahrkarten sparen, etwa weil sie meist zu Fuß gehen, wäre ich dagegen. Dann würde ihre Freiheit kleiner statt größer, und ein gezielter Zuschuss nur für Bedürftige wäre besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Alle drei Zuordnungen stimmen, die Unterschiede in allen vier Spalten sind am Text erarbeitet, und die Haltungen (Nein, Nein, Ja) sind genannt. |\n| **B** | 3 / 3 | Du begründest mit den Lebensgrundlagen künftiger Generationen, erklärst die Wirkung des Asphalts vorsichtig, trennst die Entwicklung der Vorräte davon und nennst ein gleiches Ergebnis beider Versuche. |\n| **C** | 3 / 3 | Beide Strömungen sind am Wortlaut belegt. Die Unterscheidung zwischen *wo* und *mit wem* erklärt die Vereinbarkeit sehr klar. Dein Gegenbeispiel erfüllt genau Bedingung 1. |\n| **D** | 3 / 3 | Du widerlegst die Zeitung, wägst beide liberalen Gründe ab und nennst eine konkrete Bedingung für ein anderes Urteil. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Du hast zusätzlich gesehen, dass sinkende Vorräte nichts über ihre absolute Größe sagen. Ried könnte heute noch mehr Grundwasser haben als Feld.\n- **D:** Die Musterlösung lässt Zustimmung und Ablehnung gelten, wenn sie begründet sind. Sie stützt den Grund dafür zusätzlich auf die Versuche: Dort konnten Menschen erstmals regelmäßig zur Arbeit fahren. Damit hättest du dein Argument auch empirisch untermauern können.\n\nAls Nächstes käme das Thema **„Demokratie als öffentliche Verständigung beurteilen“**. Dabei geht es darum, wessen Gründe in Verfahren wie einem Bürgerrat wirklich Gehör finden.\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 18.9
+   }
+  }
+ ]
+}

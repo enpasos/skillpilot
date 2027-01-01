@@ -1,0 +1,865 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "b28b6266-3792-5e2f-b1bd-4e88270bc3d5",
+ "label": "what-makes-a-distribution-fair",
+ "title": "Wann eine Verteilung gerecht ist",
+ "taskId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+ "contentSha256": "sha256:b0557f615cb365ba5b001697ae4aa97b2e3b02dcbff040712ae987bb64ec8c51",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+   "chosenBy": "backend",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+     "completed": true,
+     "turn": 72,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 69,
+   "conversation": 13,
+   "stoppedAtGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 70,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f6636a9828399eb800b3b19e45efe499a6ebfa27b7c2b87aebe0ff3546c7cfb2",
+    "rubricRevision": "sha256:5838b4f2ac9ee38f5c106af35c688148d9129aa20201f17e5767d23752d543cf",
+    "fingerprint": "sha256:342dae73873c4d180698817deb55f44ae2790801b96c1d713f62e0af29b2e75a",
+    "passedAt": "2027-01-01T11:35:01.879961Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 74,
+   "taskCoverage": 1,
+   "handedInTurn": 75,
+   "evaluatedInTurn": 75,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 75,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 75,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f6636a9828399eb800b3b19e45efe499a6ebfa27b7c2b87aebe0ff3546c7cfb2",
+    "rubricRevision": "sha256:5838b4f2ac9ee38f5c106af35c688148d9129aa20201f17e5767d23752d543cf",
+    "fingerprint": "sha256:342dae73873c4d180698817deb55f44ae2790801b96c1d713f62e0af29b2e75a",
+    "passedAt": "2027-01-01T11:35:01.879961Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+   "toTitle": "Gründe und Folgen von Migration unterscheiden",
+   "to": {
+    "block": "why-people-leave-home",
+    "unitId": "3c28a448-218c-5e68-9b2c-77b569131c8f"
+   },
+   "turn": 75,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 75,
+   "goalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:32:47.562Z",
+   "endedAt": "2027-01-01T11:33:17.130Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:33:17.797Z",
+   "endedAt": "2027-01-01T11:35:08.457Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a6e8ae90-28b1-56f6-bb77-11617a0bee0c": "Maßstäbe der Gerechtigkeit erkennen und anwenden",
+  "595e7bd7-ddb4-5b6b-87a3-e84dce488df2": "Ein Zuschuss für drei Jugendgruppen im Sportverein",
+  "94efaa81-0265-5e71-9015-4b2be9e42b96": "Gründe und Folgen von Migration unterscheiden",
+  "99a2d8fc-cc40-5f93-8e74-546501f9732f": "Wer kann beim Jugendradio mitmachen?",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6237,
+  "learnerUsd": 0.107,
+  "totalUsd": 0.7307
+ },
+ "startedAt": "2027-01-01T11:32:47.562Z",
+ "finishedAt": "2027-01-01T11:35:08.457Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich der Haushalte**\n\n| | P | Q | R |\n|---|---|---|---|\n| Einkommen im Monat | 2 400 € | 2 688 € | 3 200 € |\n| Nettovermögen (Besitz − Schulden) | 1 900 − 1 300 = **600 €** | 7 200 − 6 900 = **300 €** | 4 300 − 1 900 = **2 400 €** |\n| Abschluss | Berufsausbildung | Hochschulabschluss | Schulabschluss, keine Berufsausbildung |\n| Wohnfläche pro Person | 54 : 2 = **27 m²** | 69 : 3 = **23 m²** | 63 : 3 = **21 m²** |\n\n- Einkommen: R vor Q vor P.\n- Nettovermögen: R vor P vor Q. Q hat den größten Besitz, aber auch die höchsten Schulden.\n- Abschluss: Q hat den höchsten, dann P, dann R.\n- Platz pro Person: P vor Q vor R.\n\nDie Behauptung der Redaktion ist **falsch**: R liegt bei Einkommen und Nettovermögen vorn, hat aber am wenigsten Platz pro Person. Dort liegt P vorn.\n\nUnterschied beim Nettovermögen: 2 400 € − 300 € = **2 100 €**\n\n**B. Armutsgefährdung**\n\nSchwelle: 0,6 · 2 800 € = **1 680 €**\n\n| | Gewichtssumme | Nettoäquivalenzeinkommen | Ergebnis |\n|---|---|---|---|\n| P | 1,0 + 0,5 = 1,5 | 2 400 : 1,5 = 1 600 € | unter 1 680 €, **armutsgefährdet** |\n| Q | 1,0 + 0,3 + 0,3 = 1,6 | 2 688 : 1,6 = 1 680 € | genau an der Schwelle, nicht darunter, also **nicht armutsgefährdet** |\n| R | 1,0 + 0,5 + 0,5 = 2,0 | 3 200 : 2,0 = 1 600 € | unter 1 680 €, **armutsgefährdet** |\n\n**Nein**, ein anderer Median allein kann nicht dazu führen, dass nur einer von P und R armutsgefährdet ist. Beide haben genau 1 600 € und werden mit derselben Schwelle verglichen. Sie liegen also immer beide darunter oder beide nicht.\n\n**C. Teilnahme und Einkommen**\n\n- „Wer mitmacht, liegt bestimmt über der Schwelle“ ist falsch: Der Jugendliche aus R nimmt teil, obwohl sein Haushalt darunter liegt. Der Onkel bezahlt den Kurs.\n- „Wer aus Geldmangel fehlt, liegt bestimmt darunter“ ist falsch: Das ältere Kind aus Q fehlt wegen des Beitrags, aber der Haushalt liegt nicht unter der Schwelle.\n\nDie Schwelle misst nur, ob das gewichtete Einkommen unter 60 % des Medians liegt, also wie es im Verhältnis zur Mitte steht. Sie sagt nichts über hohe Wohnkosten, Schulden, Ersparnisse oder Hilfe von außen. Deshalb kann man aus ihr allein nicht sicher auf die Teilnahme schließen.\n\nFrage für die Erhebung: „Würdest du beim Radiokurs mitmachen, wenn er für dich nichts kosten würde, und falls du jetzt nicht mitmachst: Liegt das am Geld, am fehlenden Interesse oder an etwas anderem?“\n\n**D. Haushalt P**\n\n- Früher: 2 850 € : 1,5 = **1 900 €**, über 1 680 €, also nicht armutsgefährdet.\n- Heute: 2 400 € : 1,5 = **1 600 €**, unter 1 680 €, also armutsgefährdet.\n\n(Dabei nehme ich an, dass Haushalt und Median gleich geblieben sind.)\n\nWeil die Nähmaschine kaputt ist, muss die Mutter Aufträge ablehnen. Dadurch fehlen 450 € im Monat, und es reicht nach den nötigen Ausgaben nicht mehr für den Kurs. Pia verliert die Möglichkeit, mit anderen Radio zu machen, Interviews zu führen und so selbst öffentlich mitzuwirken.\n\n- **Reparatur:** setzt an der Ursache an. Die Mutter kann wieder Aufträge annehmen, und mit 2 850 € läge der Haushalt wieder über der Schwelle.\n- **Kurs bezahlen:** lindert eine Folge. Pia kann ab morgen ein halbes Jahr mitmachen, am Einkommen ändert sich aber nichts.\n\n**Entscheidung:** Ich würde der **Reparatur** Vorrang geben. Sie bringt voraussichtlich dauerhaft 450 € mehr im Monat für den ganzen Haushalt, und die Aufträge sind schon zugesagt. Der Kurs ist dagegen nur 6 · 24 € = 144 € wert. Der Nachteil ist, dass Pia den Start morgen verpasst. Das erste Geld kommt erst nach einem Monat, und dann kann sie erst im nächsten Halbjahr einsteigen. Sie wartet also etwa ein halbes Jahr.\n\n**Anders entscheiden** würde ich, wenn die Reparatur auch anders und bald bezahlt werden könnte, zum Beispiel durch eine andere Hilfe. Dann sollte die Stiftung den Kurs übernehmen, damit Pia sofort dabei ist. Dasselbe gilt, wenn die Aufträge doch nicht sicher wären und Pia nur jetzt noch einsteigen könnte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung ist gespeichert.** 🎉 Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A.** Haushaltsvergleich | 3 / 3 | Alle vier Merkmale verglichen, die Rechnungen stimmen. Du widerlegst die Redaktion mit der Wohnfläche und nennst den Unterschied von 2 100 €. |\n| **B.** Armutsgefährdung | 3 / 3 | Schwelle und Gewichte stimmen, der Grenzfall Q ist richtig eingeordnet. Deine Begründung, warum P und R immer gleich eingestuft werden, trifft genau. |\n| **C.** Teilnahme und Einkommen | 3 / 3 | Beide Sätze mit R und Q widerlegt, die Aussage der Schwelle erklärt. Deine Frage trennt Geldmangel von fehlendem Interesse. |\n| **D.** Haushalt P | 3 / 3 | Vorher und nachher verglichen, Ursache und Folge getrennt, abgewogen und eine Bedingung genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **D:** Sie lässt beide Entscheidungen gelten, Reparatur oder Kurs, wenn die Abwägung begründet ist.\n- **C:** Sie schlägt eine Frage mit vorgegebenen Antworten vor: „Falls du nicht mitmachst, was ist der Grund?“ Mit den Antworten *Beitrag zu teuer*, *kein Interesse* und *anderer Grund* lässt sich eine Erhebung leichter auswerten als mit deiner längeren Doppelfrage.\n\n**Ein kleiner Tipp zu D:** Du schreibst, der Kurs sei „nur 144 € wert“. Das ist sein Preis. Für Pia zählt auch, dass sie jetzt mitmachen und mit anderen etwas gestalten kann. Diesen Nachteil hast du in deiner Abwägung aber berücksichtigt.\n\nAls Nächstes käme **„Maßstäbe der Gerechtigkeit erkennen und anwenden“**: Wer soll wie viel bekommen, und womit begründet man das?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Maßstäbe der Gerechtigkeit erkennen und anwenden\n\nWir starten mit einem erfundenen Streit:\n\nMira, Ben und Jule nehmen an einem Hörspielwettbewerb teil. Für den Schnitt kann die Schule ihren einzigen freien Computer insgesamt **12 Stunden** vergeben.\n\n| | Mira | Ben | Jule |\n|---|---|---|---|\n| Noch nötige Schnittzeit | 3 Std. | 3 Std. | 6 Std. |\n| Geeigneter Computer zu Hause | keiner | für 3 Std. nutzbar | für 3 Std. nutzbar |\n| Mitarbeit beim Aufbau des Tonstudios | einfach | doppelt so viel | einfach |\n\nJule sagt: **„Ich muss noch am meisten schneiden, also steht mir am meisten Zeit zu.“**\n\n1. Nach welcher Regel, also nach welchem Maßstab für Gerechtigkeit, argumentiert Jule?\n2. Wie würdest **du** die 12 Stunden verteilen, und warum? Du kannst Jule zustimmen oder ihr einen anderen Maßstab entgegenstellen.\n\nEine erste Idee reicht, auch in eigenen Worten ohne Fachbegriffe. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Maßstäbe. Falls du schon an diesem Ziel gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94efaa81-0265-5e71-9015-4b2be9e42b96"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Jule argumentiert nach dem Bedarf: Wer noch am meisten zu tun hat, soll am meisten Zeit bekommen. Ich würde auch nach Bedarf gehen, aber mitzählen, was man zu Hause schneiden kann: Mira braucht dann 3 Stunden vom Schulcomputer, Ben 0 und Jule 3, und die restlichen 6 könnte man als Reserve oder als Dankeschön für Bens Mehrarbeit beim Aufbau vergeben (3 + 0 + 3 = 6, 12 − 6 = 6).",
+   "coach": [
+    "**Stimmt, Jule argumentiert nach dem Bedarf.** Und deine Rechnung geht auf: Wenn man den Computer zu Hause mitzählt, braucht Mira 3 Stunden in der Schule, Jule 3 und Ben keine.\n\nStark ist, dass du Jules Maßstab übernimmst und ihn trotzdem genauer fasst: Es zählt nicht nur, wie viel noch zu tun ist, sondern auch, was jemand anderswo erledigen kann. Damit bist du nah an der **Chancengleichheit**. Mit dem Dankeschön für Ben kommt außerdem ein zweiter Maßstab ins Spiel, die **Leistung**: Mehr Einsatz wird belohnt, auch wenn Ben die Zeit für sein Hörspiel gar nicht braucht.\n\nProbier das jetzt an einem neuen Fall aus:\n\n**Essensmarken für das Schulfest**\n\nNach einem erfundenen Schulfest verteilt die Schülervertretung als Dank 96 Essensmarken. Jede Marke ist am Imbiss gleich viel wert. Alle Angaben sind Modelldaten.\n\n| Team | Personen | Arbeitszeit pro Person |\n|---|---|---|\n| Aufbau | 8 | 2 Stunden |\n| Aufräumen | 4 | 4 Stunden |\n\nNiemand hat in beiden Teams gearbeitet.\n\n**a)** Leni schlägt vor, jeder Person gleich viele Marken zu geben. Nenne ihren Maßstab. Berechne die Zahl der Marken pro Person und für jedes Team zusammen.\n\n**b)** Oskar will jede geleistete Arbeitsstunde gleich belohnen. Nenne seinen Maßstab. Berechne zuerst die Arbeitsstunden der beiden Teams. Wie viele Marken bekommt dann jede Person im jeweiligen Team?\n\n**c)** Im Protokoll steht nur, dass beide Teams insgesamt gleich viele Marken bekommen haben. Eine Schülerin meint, damit sei Lenis Vorschlag angenommen worden. Prüfe ihren Schluss mit deinen Rechnungen. Erkläre, worauf du beim Wort „gleich“ achten musst.\n\n**d)** Die Schülervertretung möchte, dass sich auch beim nächsten Fest genug Leute für die längere Arbeit beim Aufräumen melden. Entscheide dich für einen der beiden Vorschläge. Erkläre eine mögliche Wirkung auf die Bereitschaft mitzuhelfen. Wäge einen Grund für und einen gegen deine Wahl ab. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Überlegung zum Bedarf mit dem Computer zu Hause war gut.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert. Zum Weitermachen startest du auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Wenn du magst, sag dann kurz dazu, dass du den Hörspiel-Fall schon gelöst hast und die Essensmarken noch offen sind.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Maßstäbe der Gerechtigkeit erkennen und anwenden\n\nEs geht darum, bei einem Verteilungsstreit zu erkennen, **nach welcher Regel** jemand etwas „gerecht“ findet, und selbst einen Vorschlag zu begründen.\n\n**Der Fall (erfunden):** Mira, Ben und Jule nehmen an einem Hörspielwettbewerb teil, und alle drei müssen ihren Beitrag noch schneiden. Die Schule kann ihren einzigen freien Computer dafür insgesamt **12 Stunden** vergeben.\n\n| | Mira | Ben | Jule |\n|---|---|---|---|\n| braucht noch zum Fertigwerden | 3 Std. | 3 Std. | 6 Std. |\n| kann zu Hause schneiden | 0 Std. | 3 Std. | 3 Std. |\n\nAußerdem hat Ben beim Aufbau des Tonstudios doppelt so viele Stunden gearbeitet wie Mira und wie Jule.\n\n**Dein erster Versuch:** Wie würdest du die 12 Stunden auf die drei verteilen, und *warum* findest du das gerecht?\n\nEs muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung zu den Gerechtigkeitsmaßstäben möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94efaa81-0265-5e71-9015-4b2be9e42b96"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde nach dem **Bedarf** gehen, also danach, wer den Schulcomputer wirklich braucht, um fertig zu werden.\n\n**Rechnung:** benötigte Stunden minus das, was zu Hause geht:\n- Mira: 3 − 0 = 3 Std.\n- Ben: 3 − 3 = 0 Std.\n- Jule: 6 − 3 = 3 Std.\n\nZusammen sind das 6 Stunden, es bleiben also 12 − 6 = 6 Stunden übrig.\n\n**Mein Vorschlag:** Mira und Jule bekommen zuerst je 3 Stunden. Weil Ben beim Aufbau doppelt so viel gearbeitet hat, darf er von den übrigen 6 Stunden 3 haben, damit er nicht zu Hause schneiden muss. Die letzten 3 Stunden bleiben als Reserve, falls jemand länger braucht.  \nAlso Mira 3, Ben 3, Jule 3, Reserve 3 (zusammen 12).\n\nIch finde das gerecht, weil so alle fertig werden können und Bens Extraarbeit trotzdem etwas zählt. Man könnte aber auch sagen, er müsste dann mehr bekommen als die anderen, da bin ich mir nicht sicher.",
+   "coach": [
+    "**Das ist ein gut begründeter Vorschlag.** Deine Rechnung stimmt, und mit 3 / 3 / 3 können alle fertig werden. Stark ist, dass du beim Bedarf mitdenkst, wer zu Hause schneiden kann. Genau das berührt auch die **Chancengleichheit**.\n\n**Zu deinem Zweifel:** Das hängt davon ab, welche Regel *zuerst* gilt.\n- Bei dir kommt zuerst der Bedarf. Bens Arbeit zählt erst beim Rest. Dass er dort 3 Stunden bekommt und die anderen nichts Zusätzliches, ist ein Vorteil für seine Leistung.\n- Würde **nur die Leistung** zählen, bekäme Ben doppelt so viel wie jede andere Person: 6 / 3 / 3.\n\nBeides lässt sich vertreten. Du musst nur sagen, warum welche Regel Vorrang hat.\n\n**Jetzt ein neuer Fall, den du allein löst:**\n\n### Essensmarken für das Schulfest\n\nNach einem erfundenen Schulfest verteilt die Schülervertretung als Dank **96 Essensmarken**. Jede Marke ist am Imbiss gleich viel wert. Alle Angaben sind Modelldaten.\n\n| Team | Personen | Arbeitszeit pro Person |\n|---|---|---|\n| Aufbau | 8 | 2 Stunden |\n| Aufräumen | 4 | 4 Stunden |\n\nNiemand hat in beiden Teams gearbeitet.\n\n**a)** Leni schlägt vor, jeder Person gleich viele Marken zu geben. Nenne ihren Maßstab. Berechne die Zahl der Marken pro Person und für jedes Team zusammen.\n\n**b)** Oskar will jede geleistete Arbeitsstunde gleich belohnen. Nenne seinen Maßstab. Berechne zuerst die Arbeitsstunden der beiden Teams. Wie viele Marken bekommt dann jede Person im jeweiligen Team?\n\n**c)** Im Protokoll steht nur, dass beide Teams insgesamt gleich viele Marken bekommen haben. Eine Schülerin meint, damit sei Lenis Vorschlag angenommen worden. Prüfe ihren Schluss mit deinen Rechnungen. Erkläre, worauf du beim Wort „gleich“ achten musst.\n\n**d)** Die Schülervertretung möchte, dass sich auch beim nächsten Fest genug Leute für die längere Arbeit beim Aufräumen melden. Entscheide dich für einen der beiden Vorschläge. Erkläre eine mögliche Wirkung auf die Bereitschaft mitzuhelfen. Wäge einen Grund für und einen gegen deine Wahl ab. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 6
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Leni: Maßstab Gleichheit (jede Person bekommt gleich viel)**\n- Personen: 8 + 4 = 12\n- Marken pro Person: 96 : 12 = 8\n- Aufbau: 8 · 8 = 64 Marken\n- Aufräumen: 4 · 8 = 32 Marken\n- Probe: 64 + 32 = 96 ✓\n\n**b) Oskar: Maßstab Leistung (hier gemessen an der Arbeitszeit)**\n- Aufbau: 8 · 2 = 16 Stunden\n- Aufräumen: 4 · 4 = 16 Stunden\n- Zusammen 32 Stunden, also 96 : 32 = 3 Marken pro Stunde\n- Aufbau pro Person: 2 · 3 = 6 Marken (Team: 8 · 6 = 48)\n- Aufräumen pro Person: 4 · 3 = 12 Marken (Team: 4 · 12 = 48)\n- Probe: 48 + 48 = 96 ✓\n\n**c)** Der Schluss stimmt nicht. Wenn beide Teams gleich viel bekommen, sind das je 48 Marken. Bei Leni wären es aber 64 und 32. Die 48 / 48 passen zu Oskars Vorschlag. Man muss fragen, *was* gleich ist: gleich viel pro Person (Leni), pro Arbeitsstunde (Oskar) oder pro Team. Aus dem Protokoll allein kann man auch nicht sicher sagen, dass Oskars Vorschlag angenommen wurde, weil man vielleicht einfach nur nach Teams halbiert hat.\n\n**d)** Ich entscheide mich für **Oskar**.\n- **Wirkung:** Wer länger arbeitet, bekommt mehr (12 statt 8 Marken beim Aufräumen). Dadurch melden sich wahrscheinlich eher Leute für die längere Arbeit. Sicher ist das aber nicht, weil manche auch aus Spaß oder wegen Freunden helfen. Beim Aufbau könnten manche weniger Lust haben, weil sie nur noch 6 statt 8 bekommen.\n- **Dafür:** Wer doppelt so viel Zeit gibt, bekommt auch doppelt so viel. Das finde ich fair.\n- **Dagegen:** Wer wenig Zeit hat, z. B. wegen des Busses oder weil er auf Geschwister aufpassen muss, bekommt weniger, obwohl er sich genauso anstrengt. Außerdem zählt nur die Zeit und nicht, wie schwer die Arbeit ist.\n- **Bedingung:** Wenn die Aufbauschicht körperlich viel anstrengender wäre (z. B. Bühne schleppen) oder nicht alle die Möglichkeit hätten, länger zu bleiben, würde ich anders entscheiden und eher Lenis gleiche Verteilung nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, du beherrschst dieses Lernziel. Es ist jetzt gespeichert.** 🎉\n\n- **a und b:** Beide Maßstäbe und alle Zahlen stimmen, und deine Proben passen.\n- **c:** Du hast genau erkannt, dass „gleich“ sich auf Personen, Stunden oder Teams beziehen kann. Stark ist auch, dass 48 / 48 allein noch nicht beweist, dass Oskars Vorschlag angenommen wurde.\n- **d:** Du hast eine mögliche Wirkung vorsichtig formuliert, beide Seiten abgewogen und eine klare Bedingung genannt.\n\n**Ein Tipp zum Schärfen:** In deiner Bedingung stecken zwei Gründe. Bei „nicht alle können länger bleiben“ geht es um **Chancengleichheit**. Bei „Aufbau ist viel anstrengender“ könnte man auch sagen, dass die Anstrengung als Leistung zählen sollte. Dann wäre statt Lenis Vorschlag auch ein Zuschlag für den Aufbau denkbar.\n\nIn diesem Abschnitt ist außerdem **1 Karteikarte fällig**. Die würde ich zuerst mit dir üben, danach geht es mit dem nächsten Thema weiter.\n\n**Ist es okay, wenn wir so weitermachen, oder hast du noch Fragen zu diesem Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "595e7bd7-ddb4-5b6b-87a3-e84dce488df2"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Karteikarte** aus diesem Abschnitt ist fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "b28b6266-3792-5e2f-b1bd-4e88270bc3d5",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe das nächste Thema gestartet. Es ist eine Prüfung, hier ist die ganze Aufgabe.\n\nDein aktives Lernziel: Ein Zuschuss für drei Jugendgruppen im Sportverein\n\n**So läuft es:** Das funktioniert wie eine Klassenarbeit. Du bearbeitest A bis D allein und gibst alles **einmal gemeinsam** ab. Vorher prüfe oder bespreche ich keinen Teil. Maximal sind **12 Punkte** möglich.\n\n---\n\n### Ein Zuschuss für drei Jugendgruppen im Sportverein\n\nDer erfundene Sportverein Uferwiese erhält einen Zuschuss von **1 200 Euro**. Das ist Geld, das der Verein für seine Jugendarbeit bekommt. Er soll es vollständig auf seine drei Jugendgruppen verteilen. Alle Zahlen sind Modelldaten.\n\nBeim Vereinslauf haben die Gruppen an der Strecke geholfen. Alle Schichten waren gleich lang und gleich anstrengend. Für das normale Training müssen die Gruppen Geräte reparieren lassen. Bis zur Reparatur können sie diese Geräte nicht nutzen.\n\nFür ein Turnier möchten alle drei Gruppen zusätzliche Hallenzeit buchen. Für jede Gruppe sind mindestens 6 Stunden zu je 100 Euro buchbar. Die ganze Gruppe kann jeweils zusammen trainieren. Bereits gespartes Hallengeld darf nur für diese zusätzlichen Stunden ausgegeben werden.\n\n| Gruppe | Mitglieder | Geleistete Schichten | Offene Reparaturkosten | Gespartes Hallengeld |\n|---|---|---|---|---|\n| Rot | 10 | 6 | 600 Euro | 300 Euro |\n| Grün | 20 | 4 | 400 Euro | 300 Euro |\n| Blau | 50 | 2 | 200 Euro | 0 Euro |\n\nJedes Mitglied gehört nur einer Gruppe an. Der Verein darf den Zuschuss für Reparaturen, zusätzliche Hallenzeit oder andere Zwecke im Jugendsport verwenden.\n\n**Vier Stimmen aus dem Verein**\n- **Nele** sagt: „Jede Gruppe gehört genauso zum Verein wie die anderen. Jede sollte denselben Betrag erhalten.“\n- **David** sagt: „Wer beim Vereinslauf mehr Schichten übernommen hat, soll dafür entsprechend mehr bekommen.“\n- **Aylin** sagt: „Gebt jeder Gruppe so viel, wie ihr noch fehlt, um ihre Geräte wieder nutzen zu können.“\n- **Paul** sagt: „Beim Training für das Turnier sollen alle Gruppen die gleichen Möglichkeiten haben. Berücksichtigt, was sie schon für die Halle gespart haben.“\n\n**Ein Zettel aus der Sitzung**\n„Rot 600 Euro, Grün 400 Euro, Blau 200 Euro.“ Die Begründung fehlt.\n\n**A.** Ordne jeder der vier Stimmen einen Maßstab der Gerechtigkeit zu. Begründe jede Zuordnung mit der jeweiligen Forderung. Erkläre bei Nele außerdem, wer genau nach ihrem Vorschlag gleich behandelt wird.\n\n**B.** Auf dem Zettel könnte der Vorschlag von zwei verschiedenen Personen aus der Sitzung stehen. Finde beide Personen. Zeige für jede mit den Angaben aus der Tabelle, wie sie genau auf die drei Beträge kommen kann. Erkläre, warum die Beträge allein den Maßstab nicht erkennen lassen. Formuliere eine Rückfrage, mit der du die beiden Begründungen unterscheiden könntest.\n\n**C.** Ein Mitglied behauptet: „Der Zuschuss reicht insgesamt für alle Reparaturen. Wenn wir für jedes Mitglied gleich viel an seine Gruppe auszahlen, kann also jede Gruppe ihre Reparaturen bezahlen.“\nPrüfe beide Sätze mit einer Rechnung. Berechne dazu den Betrag pro Mitglied und die Auszahlung an jede Gruppe. Vergleiche die Auszahlungen mit den Reparaturkosten und erkläre deinen Befund. Gib außerdem an, wie viel Geld der Gruppe mit dem größten Fehlbetrag fehlt. Die Gruppen dürfen kein Geld untereinander weitergeben.\n\n**D.** Schlage vor, wie der Verein die gesamten 1 200 Euro verteilen und wofür er sie verwenden soll. Du darfst eine der vier Forderungen übernehmen, mehrere verbinden oder eine eigene Lösung entwickeln. Zeige mit einer Rechnung, wie viel jede Gruppe bekommt. Begründe mit den Angaben zum Verein, warum du den Maßstab einer Stimme übernimmst oder ihm einen anderen gegenüberstellst. Erkläre, was dein Vorschlag für die Gruppen bewirkt. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "595e7bd7-ddb4-5b6b-87a3-e84dce488df2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "595e7bd7-ddb4-5b6b-87a3-e84dce488df2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94efaa81-0265-5e71-9015-4b2be9e42b96"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Maßstäbe**\n- **Nele: Gleichheit.** Sie will für jede Gruppe denselben Betrag, also 1200 : 3 = 400 Euro. Gleich behandelt werden dabei die **Gruppen**, nicht die einzelnen Mitglieder. Pro Kopf wären es bei Rot 400 : 10 = 40 Euro, bei Grün 400 : 20 = 20 Euro und bei Blau 400 : 50 = 8 Euro.\n- **David: Leistung.** Wer beim Vereinslauf mehr Schichten übernommen hat, soll entsprechend mehr bekommen.\n- **Aylin: Bedarf.** Jede Gruppe soll das bekommen, was ihr fehlt, um die Geräte wieder nutzen zu können.\n- **Paul: Chancengleichheit.** Alle sollen beim Turniertraining die gleichen Möglichkeiten haben, deshalb wird das unterschiedliche Startgeld berücksichtigt.\n\n**B. Der Zettel (600 / 400 / 200)**\nEr kann von **David** oder von **Aylin** stammen.\n- David: 6 + 4 + 2 = 12 Schichten, 1200 : 12 = 100 Euro pro Schicht. Rot 6 · 100 = 600, Grün 4 · 100 = 400, Blau 2 · 100 = 200.\n- Aylin: Die offenen Reparaturkosten sind genau 600, 400 und 200 Euro, zusammen 1200 Euro.\n\nDie Beträge allein zeigen den Maßstab nicht, weil hier die Schichten und die Kosten zufällig im gleichen Verhältnis stehen (3 : 2 : 1). Dasselbe Ergebnis kann also verschiedene Gründe haben.\n\n**Rückfrage:** „Wenn die Reparatur bei Blau 500 statt 200 Euro kosten würde, die Schichten aber gleich blieben: Sollte Blau dann mehr Geld bekommen?“ Wer nach Bedarf geht, sagt ja (dann müsste man auch schauen, wie das Geld reicht). Wer nach Leistung geht, sagt nein.\n\n**C. Die Behauptung**\n- Satz 1: 600 + 400 + 200 = 1200 Euro. Das **stimmt**, der Zuschuss reicht genau.\n- Mitglieder: 10 + 20 + 50 = 80, also 1200 : 80 = 15 Euro pro Mitglied.\n\n| Gruppe | Auszahlung | Kosten | Ergebnis |\n|---|---|---|---|\n| Rot | 10 · 15 = 150 | 600 | 450 fehlen |\n| Grün | 20 · 15 = 300 | 400 | 100 fehlen |\n| Blau | 50 · 15 = 750 | 200 | 550 übrig |\n\nProbe: 150 + 300 + 750 = 1200 ✓\n\nSatz 2 ist **falsch**. Die Kosten richten sich nicht nach der Mitgliederzahl. Blau bekommt mehr als nötig, Rot und Grün zu wenig, und sie dürfen nichts weitergeben. Den größten Fehlbetrag hat **Rot mit 450 Euro**. Das gesparte Hallengeld hilft nicht, weil es nur für Hallenstunden ausgegeben werden darf.\n\n**D. Mein Vorschlag**\nIch übernehme **Aylins Bedarfsmaßstab**: **Rot 600, Grün 400, Blau 200 Euro**, alles für die Reparaturen (zusammen 1200).\n\n**Begründung:** Die Geräte braucht man für das normale Training, und bis zur Reparatur kann man sie nicht nutzen. Das ist für mich wichtiger als zusätzliche Stunden für ein Turnier. Die Beträge sind zwar dieselben wie bei David, aber mein Grund ist nicht die Zahl der Schichten, sondern das, was fehlt. Nach Neles Vorschlag (je 400) würden Rot 200 Euro fehlen, während Blau 200 Euro übrig hätte.\n\n**Wirkung:** Alle drei Gruppen können ihre Geräte wieder nutzen. Für das Turnier können Rot und Grün mit ihrem Gesparten je 3 Stunden buchen (300 : 100), Blau aber keine. Das ist ein Nachteil, vor allem weil Blau die meisten Mitglieder hat. Außerdem werden Rots viele Schichten nicht extra belohnt.\n\n**Bedingung:** Wenn die Reparaturen anders bezahlt würden, z. B. durch eine Spende, würde ich Pauls Maßstab nehmen. Dann bekämen Rot 300, Grün 300 und Blau 600 Euro. Mit dem Gesparten hätte jede Gruppe 600 Euro, also 600 : 100 = 6 Hallenstunden. Probe: 300 + 300 + 600 = 1200 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung ist gespeichert.** 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Maßstäbe | 3/3 | Alle vier Stimmen richtig zugeordnet und begründet. Du hast klar gesagt, dass Nele die Gruppen gleich behandelt und nicht die Mitglieder, und es mit den Pro-Kopf-Beträgen belegt. |\n| **B** Zettel | 3/3 | Beide Wege zu 600 / 400 / 200 vorgerechnet und erklärt, warum die Beträge den Grund offenlassen. Deine Rückfrage trennt Leistung und Bedarf. |\n| **C** Behauptung | 3/3 | Beide Sätze mit Rechnung geprüft und den größten Fehlbetrag (Rot, 450 Euro) genannt. |\n| **D** Vorschlag | 3/3 | Verteilung, Verwendung, Begründung, Wirkungen und eine Bedingung sind alle da. Du hast auch offen gesagt, was Blau dabei verliert. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort ändert die Rückfrage die Zahl der Schichten, bei dir die Reparaturkosten. Beides funktioniert.\n- **D:** Die Musterlösung gibt alles für Hallenzeit aus (300 / 300 / 600), damit jede Gruppe 6 Stunden buchen kann. Das entspricht dem Vorschlag aus deiner Bedingung. Sie nennt dein Urteil für die Reparaturen ausdrücklich als ebenso möglich.\n\nAls nächstes Thema wäre **„Gründe und Folgen von Migration unterscheiden“** dran.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 16.3
+   }
+  }
+ ]
+}

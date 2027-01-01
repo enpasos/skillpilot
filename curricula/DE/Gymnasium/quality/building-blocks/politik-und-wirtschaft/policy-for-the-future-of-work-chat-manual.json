@@ -1,0 +1,1012 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "76207c76-3f11-5d3f-91f8-1afa5fbe037a",
+ "label": "policy-for-the-future-of-work",
+ "title": "Politik für die Arbeit von morgen",
+ "taskId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+ "contentSha256": "sha256:05b5b84b3dadd5012b7eb37130d2585e9dae5e4036c98782219a8026069b5b2a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:65efa1e1012b6a2301f58505022d4aae5e3a8f30eb5cd90618489f5dde67b18d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "comparing-two-central-banks",
+   "policy-for-the-future-of-work",
+   "comparing-welfare-states",
+   "economic-stimulus-programmes-in-retrospect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 44,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q2-lk/manual/walk-manual-transcript-44.json",
+   "finalSha256": "sha256:3b84f871361fa8fa613824e065e061dc47f3e82ce70d453803f18a82a2ff721d",
+   "sha256": "sha256:a77932a1591d2e0030100e69ab22f37b4645358c4311d836cf2894262779b1e5",
+   "bytes": 173276,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 12
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+     "completed": true,
+     "turn": 15,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cf8491ea98048fdda46de4261477edfcb1adcd14057d62f42aabf2d79a3353f1",
+    "rubricRevision": "sha256:eabedc350af534aeb58d594e1495098a4fd51c341c410df54de28909094607a5",
+    "fingerprint": "sha256:87f0ad998ef230cc8c92ce52685060d3c2d5d0fd39d644426bd9088f5b3d5d84",
+    "passedAt": "2027-01-01T12:03:05.210847Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cf8491ea98048fdda46de4261477edfcb1adcd14057d62f42aabf2d79a3353f1",
+    "rubricRevision": "sha256:eabedc350af534aeb58d594e1495098a4fd51c341c410df54de28909094607a5",
+    "fingerprint": "sha256:87f0ad998ef230cc8c92ce52685060d3c2d5d0fd39d644426bd9088f5b3d5d84",
+    "passedAt": "2027-01-01T12:03:05.210847Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+   "toTitle": "Sozialstaatsmodelle vergleichen",
+   "to": {
+    "block": "comparing-welfare-states",
+    "unitId": "05a4fd50-f9b4-5c4b-b1ea-428dd4525b1b"
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 12,
+   "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:59:52.565Z",
+   "endedAt": "2027-01-01T12:01:06.316Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:01:07.283Z",
+   "endedAt": "2027-01-01T12:03:28.108Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "732f004e-bdd3-58b45-78bb-95e74f345714": "Politik für den Wandel der Arbeit beurteilen",
+  "9994346b-5096-5617d-d013-4b3c1945f891": "Die Rolle von Gewerkschaften und Betriebsräten heute beurteilen",
+  "5e04fc60-0275-5d87-add3-6a3e83bce9d3": "Neue Arbeit in der Fahrzeugprüfung und beim Kurierdienst",
+  "b1379112-8d5f-5ccd2-ee49-df646cc1745d": "Sozialstaatsmodelle vergleichen",
+  "686c7843-01eb-5706-b09f-634edcf83db3": "Krisenpolitik im historischen Vergleich beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7703,
+  "learnerUsd": 0.1282,
+  "totalUsd": 0.8985
+ },
+ "startedAt": "2027-01-01T11:59:52.565Z",
+ "finishedAt": "2027-01-01T12:03:28.108Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Politik für den Wandel der Arbeit beurteilen\n\n**Der Fall:** Nora prüft in einer Geschirrfabrik Teller auf Risse. Jetzt erkennt eine KI die Risse auf Kamerabildern, und ein Roboter nimmt verdächtige Teller vom Band. Nora könnte künftig schwierige Fälle prüfen, braucht dafür aber einen Kurs.\n\nIn der Fabrik brauchen **48 Beschäftigte** eine neue Aufgabe. Wer bis Jahresende keine findet, verliert die Stelle. Das Modellland prüft zwei Pläne (alles Modelldaten):\n\n| Plan | Beschäftigte mit neuer Aufgabe bis Jahresende | Ausgabe des Staates |\n|---|---|---|\n| Keine Hilfe | 14 | keine |\n| Kurs | 32 | 24 Kursplätze zu je 1.350 € |\n| Übergangsgeld | 14 | einmalig 900 € je Person, die ihre Stelle verliert |\n\n**Deine erste Einschätzung:**\n\n1. Was bewirkt jeder Plan gegenüber „keine Hilfe“, und was kostet er?\n2. Welchen Plan hältst du für gerechter, und warum?\n\nRechne, was dir sinnvoll erscheint. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "732f004e-bdd3-58b45-78bb-95e74f345714"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9994346b-5096-5617d-d013-4b3c1945f891"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Politik für den Wandel der Arbeit beurteilen\n\nEs geht darum, was der Staat tun soll, wenn KI und Roboter Arbeit verändern: **Was bewirkt eine Maßnahme, was kostet sie, und ist sie gerecht?**\n\n**Der Fall (Modelldaten)**\nNora prüft in einer Geschirrfabrik Teller auf Risse. Künftig erkennt eine KI die Risse auf Kamerabildern, und ein Roboter sortiert verdächtige Teller aus. 48 Beschäftigte brauchen deshalb eine neue Aufgabe. Wer bis Jahresende keine findet, verliert dort die Stelle.\n\n| Plan | Mit neuer Aufgabe bis Jahresende | Ausgabe des Staates |\n|---|---|---|\n| Keine Hilfe | 14 von 48 | keine |\n| Kurs | 32 von 48 | 24 Kursplätze zu je 1.350 € |\n| Übergangsgeld | 14 von 48 | einmalig 900 € je Person, die ihre Stelle verliert |\n\n**Dein erster Gedanke:** Welchen der beiden Hilfspläne würdest du spontan wählen, und was spricht trotzdem für den anderen?\n\nDu musst noch nicht alles durchrechnen. Wenn dir das Thema neu ist, sag „erklär mir das“, dann gehen wir den Fall zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9994346b-5096-5617d-d013-4b3c1945f891"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Spontan würde ich den Kurs wählen, weil damit 32 statt 14 von 48 eine neue Aufgabe finden. Für das Übergangsgeld spricht trotzdem, dass es die Leute direkt absichert, die ihre Stelle verlieren, auch die, für die ein Kurs nichts bringt oder die keinen der 24 Plätze bekommen.",
+   "coach": [
+    "Das ist gut abgewogen. Für den Kurs nennst du seine Wirkung, für das Übergangsgeld die Absicherung derer, bei denen der Kurs nicht hilft. Dahinter stehen zwei Maßstäbe: **Chancengerechtigkeit** (eine neue Tätigkeit lernen können) und **Bedarfsgerechtigkeit** (Hilfe dort, wo Geld fehlt).\n\nJetzt kannst du Wirkung, Kosten und Gerechtigkeit selbst an einem neuen Fall prüfen.\n\n### Wer prüft die Untertitel?\n\nIm Modellland erstellt eine KI Untertitel für die Lernfilme eines öffentlichen Archivs. Manche Menschen sind auf die Untertitel angewiesen, um den gesprochenen Text zu verstehen. Die KI verwechselt gelegentlich Wörter und verändert dadurch den Sinn.\n\nDas Parlament vergleicht zwei Regeln für die Prüfung der Filme. Alle Angaben gelten für dieselbe Woche und sind Modelldaten.\n\n| Regel | Personen für die Prüfung | Bezahlte Stunden je Person | Filme mit sinnverändernden Fehlern am Ende der Woche |\n|---|---|---|---|\n| Vollprüfung aller Filme vor Veröffentlichung | 9 | 6 | 3 |\n| Prüfung einzelner Filme und Bearbeitung von Hinweisen aus dem Publikum | 6 | 5 | 9 |\n\nOhne menschliche Prüfung hätten am Ende der Woche 24 Filme solche Fehler. Das Archiv bezahlt jede Prüfstunde mit 32 Euro aus öffentlichen Mitteln. Weitere Kosten unterscheiden sich im Modell nicht.\n\n**a)** Berechne für beide Regeln die bezahlten Arbeitsstunden und die Ausgaben. Wie viele Filme enthalten am Ende der Woche dank der Prüfung keine sinnverändernden Fehler mehr?\n\n**b)** Ein Abgeordneter sagt: „Die Vollprüfung kostet viel mehr. Deshalb ist jeder zusätzlich fehlerfreie Film bei ihr besonders teuer.“ Berechne, wie viel der Wechsel von der zweiten Regel zur Vollprüfung je zusätzlich von solchen Fehlern befreitem Film kostet. Erkläre, welche beiden Unterschiede du dafür vergleichen musst.\n\n**c)** Das Parlament will höchstens 1.500 Euro pro Woche ausgeben. Am Ende der Woche sollen höchstens 9 Filme noch sinnverändernde Fehler enthalten. Welche Regel erfüllt beide Vorgaben? Wie hoch müsste die Ausgabengrenze mindestens sein, damit auch die andere Regel infrage kommt?\n\n**d)** Beurteile, ob das Parlament die Ausgabengrenze zugunsten der Vollprüfung anheben sollte. Wäge den Zugang zu den Lernfilmen gegen eine andere mögliche Verwendung des Geldes ab. Nenne eine Bedingung, unter der sich dein Urteil ändern würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Stunden, Ausgaben, Wirkung**\n- Vollprüfung: 9 · 6 = 54 Stunden, 54 · 32 € = **1.728 €**. Dank der Prüfung sind 24 − 3 = **21 Filme** zusätzlich ohne sinnverändernde Fehler.\n- Einzelprüfung mit Hinweisen: 6 · 5 = 30 Stunden, 30 · 32 € = **960 €**. Das sind 24 − 9 = **15 Filme**.\n\n**b) Kosten je zusätzlichem Film**\n- Mehrkosten: 1.728 − 960 = 768 €\n- Mehr fehlerfreie Filme: 21 − 15 = 6 (Probe: 9 − 3 = 6)\n- 768 € : 6 = **128 € je zusätzlichem Film**\n\nMan muss den Unterschied der Kosten mit dem Unterschied der Wirkung vergleichen. Dass die Vollprüfung insgesamt viel mehr kostet, sagt allein noch nichts darüber. Im Durchschnitt kostet ein befreiter Film bei ihr 1.728 : 21 ≈ 82 €, bei der anderen Regel 960 : 15 = 64 €. Die 6 zusätzlichen Filme sind mit 128 € je Film aber doppelt so teuer wie die 15 im Durchschnitt der zweiten Regel. Ob das „besonders teuer“ ist, muss man dann noch bewerten.\n\n**c) Vorgaben**\nNur die zweite Regel erfüllt beide: 960 € ≤ 1.500 € und 9 Filme ≤ 9. Die Vollprüfung schafft das Fehlerziel, ist aber zu teuer. Die Grenze müsste mindestens **1.728 €** betragen, also 228 € mehr.\n\n**d) Urteil**\nIch würde die Grenze anheben. Wer auf Untertitel angewiesen ist, kann einen Fehler oft nicht am Ton erkennen und lernt dann etwas Falsches. Gleicher Zugang zu den Lernfilmen ist für mich deshalb wichtiger als die Ersparnis. Bei der zweiten Regel blieben 9 statt 3 Filme fehlerhaft, also dreimal so viele.\n\nDagegen spricht, dass man die 768 € Mehrausgaben pro Woche auch anders nutzen könnte, zum Beispiel um weitere Lernfilme überhaupt erst zu untertiteln oder in Gebärdensprache anzubieten. Auch die zweite Regel hält außerdem das gesetzte Fehlerziel ein.\n\nMein Urteil würde sich ändern, wenn die 9 fehlerhaften Filme durch die Hinweise aus dem Publikum sehr schnell korrigiert würden, bevor viele sie zum Lernen nutzen, und mit dem gesparten Geld sonst deutlich mehr Filme zugänglich gemacht werden könnten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig gerechnet und gut begründet. **Das Lernziel „Politik für den Wandel der Arbeit beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **Wirkung und Kosten (a, c):** Du hast beide Regeln mit dem Zustand ohne Prüfung verglichen und beide Vorgaben sauber geprüft.\n- **Zusätzliche Kosten (b):** Du hast Mehrkosten durch Mehrwirkung geteilt und die 128 € vom Durchschnitt unterschieden. Das ist der entscheidende Punkt.\n- **Urteil (d):** Du wägst den gleichen Zugang gegen eine andere Verwendung des Geldes ab, und deine Bedingung kann dein Urteil wirklich kippen.\n\n**Zum Weiterdenken:** In d) könntest du noch fragen, wer die Lasten trägt. Bleiben die Fehler stehen, trifft das vor allem die Menschen, die auf Untertitel angewiesen sind. Die Mehrausgaben zahlt dagegen die Allgemeinheit. Das würde dein Argument für die Vollprüfung noch stärken.\n\nAls Nächstes käme **„Die Rolle von Gewerkschaften und Betriebsräten heute beurteilen“**. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9994346b-5096-5617d-d013-4b3c1945f891"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle von Gewerkschaften und Betriebsräten heute beurteilen\n\nGerade ging es darum, was der Staat tun kann, wenn Technik die Arbeit verändert. Jetzt geht es darum, wie Beschäftigte selbst mitreden können, auch wenn sie kein gemeinsames Büro mehr haben.\n\n**Der Fall**\nLuis beantwortet von zu Hause aus Kundenfragen, genau wie seine 27 Kolleginnen und Kollegen. Alle 28 sind fest angestellt und haben eine gemeinsame Leitung. Eine neue Software zeigt der Chefin, wie lange jede Person für eine Antwort braucht. Luis fürchtet, dass bald nur noch das Tempo zählt.\n\n**Dein erster Gedanke:** Wer könnte Luis hier eher helfen, ein Betriebsrat oder eine Gewerkschaft, und warum?\n\nEine Vermutung reicht. Wenn du lieber zuerst die Regeln dazu kennenlernen willst, sag „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1379112-8d5f-5ccd2-ee49-df646cc1745d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ eine neue Sitzung, falls diese dann abgelaufen ist (sie gilt 24 Stunden)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle von Gewerkschaften und Betriebsräten heute beurteilen\n\nDu sollst an einem Fall und an Daten beurteilen können, **wie weit** beide Beschäftigte vertreten können, wenn sich Arbeitsorganisation oder Beschäftigungsverhältnisse ändern. Tarifautonomie und betriebliche Mitbestimmung hast du schon nachgewiesen, darauf bauen wir auf.\n\n**Der Fall (erfunden, deutsches Recht)**\n\nLuis beantwortet von zu Hause aus Kundenfragen, ebenso wie seine 27 Kolleginnen und Kollegen. Alle 28 sind fest angestellt, und eine gemeinsame Leitung entscheidet über Personal und Arbeitsbedingungen. Sie haben einen Betriebsrat gewählt. 7 von ihnen sind Gewerkschaftsmitglieder.\n\nNun soll eine neue Software kommen, die der Chefin zeigt, wie lange jede Person für eine Antwort braucht. Die Chefin sagt, sie wolle damit nur die Besetzung planen. Luis fürchtet, dass bald nur noch das Tempo zählt.\n\n**Deine erste Einschätzung:** Was kann hier der Betriebsrat für Luis erreichen, und was eine Gewerkschaft? Wo endet jeweils ihr Einfluss, und wen im Team schützt das Ergebnis?\n\nEine Vermutung mit kurzer Begründung genügt. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1379112-8d5f-5ccd2-ee49-df646cc1745d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Betriebsrat kann hier am meisten erreichen, weil eine Software, mit der man Leistung oder Verhalten überwachen kann, mitbestimmungspflichtig ist (§ 87 Abs. 1 Nr. 6 BetrVG), auch wenn die Chefin nur die Besetzung planen will. Er kann z. B. eine Betriebsvereinbarung durchsetzen (nur Teamwerte, keine Einzelauswertung), die für alle 28 gilt, kann aber die Software wohl nicht in jedem Fall ganz verhindern, weil sonst die Einigungsstelle entscheidet. Die Gewerkschaft könnte einen Tarifvertrag dazu aushandeln, der direkt aber nur für die 7 Mitglieder gilt (wenn auch der Arbeitgeber tarifgebunden ist), und mit nur 7 von 28 hat sie vermutlich wenig Druck, um das durchzusetzen.",
+   "coach": [
+    "Das trägt gut. Du begründest die Mitbestimmung damit, dass die Software überwachen *kann*, und nicht mit der Absicht der Chefin. Du siehst die Grenze (der Betriebsrat kann nicht allein bestimmen, notfalls entscheidet die Einigungsstelle) und trennst, für wen Betriebsvereinbarung und Tarifvertrag gelten.\n\nZwei Ergänzungen:\n- Regelt ein Tarifvertrag die Frage bereits, bleibt insoweit kein Raum für die Mitbestimmung nach § 87.\n- „Nur für die Mitglieder“ passt zum Beispiel beim Lohn. Tarifregeln zu **betrieblichen** Fragen können für die ganze Belegschaft gelten, wenn der Arbeitgeber tarifgebunden ist (§ 3 Abs. 2 TVG).\n\nJetzt ein neuer Fall, in dem auch das Beschäftigungsverhältnis selbst unklar ist.\n\n**Ein gemeinsamer Auftritt auf der Messe** (alle Zahlen sind Modelldaten, deutsches Recht)\n\nEine Gewerkschaft untersucht drei erfundene Betriebe, die Messestände aufbauen. Viele Beschäftigte fahren von einer Messe zur nächsten.\n\n| Betrieb | Angestellte | davon Gewerkschaftsmitglieder | Betriebsrat |\n|---|---|---|---|\n| Rundbogen | 64 | 12 | ja |\n| Lichtfeld | 16 | 8 | nein |\n| Holzlinie | 16 | 4 | nein |\n\nAlle Angestellten aus der Tabelle sind ständig beschäftigt, wahlberechtigt und wählbar. Jeder Betrieb hat eine eigene Leitung. Ein Betriebsrat wird in Betrieben mit in der Regel mindestens fünf ständigen Wahlberechtigten gewählt, von denen drei wählbar sind.\n\nBei Lichtfeld arbeiten zusätzlich **Amira und Jan** über eine App. Beide sind volljährig, beide Verträge tragen die Überschrift „Selbstständige Tätigkeit“.\n- Amira schreibt die Firma persönlich vor, wann, wo und in welcher Reihenfolge sie arbeitet. Sie muss jeden Auftrag selbst ausführen und darf keinen ablehnen.\n- Jan entscheidet selbst über Aufträge, Preise, Arbeitszeit und Ausführung. Er arbeitet auch für andere Firmen.\n\nDie Gewerkschaft will mit den drei Firmen einen Tarifvertrag über die Bezahlung von Reisezeiten verhandeln. Bei Lichtfeld wünschen sich Beschäftigte außerdem verlässlichere Anfangszeiten; Gesetz und Tarifvertrag lassen den Arbeitsbeginn offen.\n\n**a)** Was spricht bei Amira und bei Jan jeweils dafür oder dagegen, dass sie bei einer Betriebsratswahl bei Lichtfeld mitwählen dürfen? Erfüllen schon die Angestellten aus der Tabelle die Mindestvoraussetzungen für eine Wahl?\n\n**b)** Eine Gewerkschafterin sagt: „Bei Lichtfeld haben wir die besten Voraussetzungen für erfolgreiche Tarifverhandlungen, denn dort ist unser Mitgliederanteil am höchsten.“ Prüfe das mit den Zahlen und nenne eine weitere Information, die du für ein Urteil brauchst.\n\n**c)** Welchen Beitrag könnten eine Gewerkschaft und ein neu gewählter Betriebsrat zu den beiden Anliegen bei Lichtfeld leisten? Wie könnten sich die verstreut Arbeitenden verständigen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wahlrecht und Mindestvoraussetzungen**\n\n- **Amira:** Dafür spricht, dass die Firma ihr Ort, Zeit und Reihenfolge vorschreibt, sie selbst arbeiten muss und nicht ablehnen darf. Sie ist also weisungsgebunden und persönlich abhängig, damit trotz der Überschrift wahrscheinlich Arbeitnehmerin (§ 611a BGB). Es zählt, wie der Vertrag tatsächlich gelebt wird. Dann darf sie als Volljährige mitwählen.\n- **Jan:** Er entscheidet selbst über Aufträge, Preise, Zeit und Ausführung und hat auch andere Auftraggeber. Das spricht für echte Selbstständigkeit, also kein Wahlrecht.\n- **Mindestvoraussetzungen:** Ja. 16 ständige Wahlberechtigte sind mehr als 5, und 16 Wählbare sind mehr als 3. Das reicht auch ohne Amira.\n\n**b) Aussage der Gewerkschafterin**\n\n- Rundbogen: 12 : 64 = 18,75 %\n- Lichtfeld: 8 : 16 = 50 %\n- Holzlinie: 4 : 16 = 25 %\n- Zusammen: 24 : 96 = 25 %\n\nProbe: 12 + 8 + 4 = 24 und 64 + 16 + 16 = 96.\n\nDer Anteil ist bei Lichtfeld wirklich am höchsten (falls Amira Arbeitnehmerin, aber kein Mitglied ist, wären es 8 von 17, also etwa 47 %). Rundbogen hat aber mit 12 die meisten Mitglieder. Ein hoher Anteil allein heißt noch nicht, dass die Verhandlungen Erfolg haben. Ich müsste wissen, ob die Mitglieder streikbereit sind und ein Streik die Firma treffen würde, z. B. weil kurz vor einer Messe niemand ersetzt werden kann.\n\n**c) Beiträge**\n\n- **Reisezeiten:** Hier kann die Gewerkschaft einen Tarifvertrag aushandeln. Die Bezahlung gilt direkt nur für Mitglieder bei tarifgebundener Firma, also auch für Amira, wenn sie Arbeitnehmerin ist und eintritt. Jan ist davon nach meiner Einschätzung nicht erfasst. Der Betriebsrat kann Bedarf sammeln und die Einhaltung überwachen, aber die Höhe der Bezahlung nicht anstelle des Tarifvertrags regeln (§ 77 Abs. 3 BetrVG).\n- **Anfangszeiten:** Hier ist der Betriebsrat stark, weil Beginn und Ende der täglichen Arbeitszeit mitbestimmt sind (§ 87 Abs. 1 Nr. 2), und Gesetz und Tarifvertrag das offen lassen. Er kann eine Betriebsvereinbarung mit Ankündigungsfristen anstreben, notfalls über die Einigungsstelle. Sie gilt für die Arbeitnehmer des Betriebs, auch für Nichtmitglieder, aber nicht für Jan. Die Gewerkschaft kann dabei beraten und schulen.\n- **Verständigung:** Eine eigene Messengergruppe oder feste Videotermine, auf die die Chefin keinen Zugriff hat, dazu Treffen am Rand der Messen. Nach der Wahl gibt es außerdem Betriebsversammlungen und Sprechstunden, auch zu Zeiten, an denen die Reisenden teilnehmen können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war stark. **Das Lernziel „Die Rolle von Gewerkschaften und Betriebsräten heute beurteilen“ hast du nach meiner Einschätzung gemeistert, und das ist gespeichert.**\n\n- **Wahlrecht:** Du prüfst bei Amira und Jan die tatsächliche Arbeit statt der Vertragsüberschrift und begründest beide Ergebnisse.\n- **Daten:** Deine Anteile stimmen, auch die 47 % mit Amira. Du unterscheidest den höchsten Anteil von der größten Mitgliederzahl und erkennst, dass beides noch keinen Verhandlungserfolg belegt.\n- **Vertretung:** Du ordnest die Reisezeitvergütung und die Anfangszeiten den passenden Akteuren zu und nennst jeweils, wen die Regel erfasst.\n\nDrei kleine Feinheiten:\n- Es heißt **mindestens** fünf Wahlberechtigte und drei Wählbare, nicht „mehr als“. Am Ergebnis ändert das nichts.\n- Der Tarifvorrang nach § 77 Abs. 3 BetrVG greift, wenn Entgelte tariflich geregelt sind oder üblicherweise geregelt werden. Im Fall wird erst verhandelt, deshalb hängt es an dieser Üblichkeit.\n- Die Gewerkschaft kann bei Lichtfeld mehr als beraten: Ist sie im Betrieb vertreten, kann sie die Wahl eines Betriebsrats selbst mit anstoßen (§ 17 BetrVG).\n\nAls Nächstes bietet sich die Prüfungsaufgabe **„Neue Arbeit in der Fahrzeugprüfung und beim Kurierdienst“** an, die diese Einheit abschließt. Du bearbeitest sie allein und ohne Hilfen und gibst sie einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9994346b-5096-5617d-d013-4b3c1945f891",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e04fc60-0275-5d87-add3-6a3e83bce9d3"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neue Arbeit in der Fahrzeugprüfung und beim Kurierdienst\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle vier Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich weder Hinweise noch Zwischenrückmeldungen.\n\n---\n\n## Material zum Versicherer\n\nIm Modellland führt ein Roboter Kameras um beschädigte Fahrzeuge. Eine KI erkennt Dellen und entwirft Schadensberichte. Stimmen die Angaben zu den Dellen im KI-Bericht und im Bericht der Werkstatt nicht überein, markiert ein Programm den Fall als strittig. Bisher prüft eine fremde Firma strittige Berichte erst, wenn sich Versicherte über eine Entscheidung beschweren. Beim Versicherer arbeiten in der Prüfung \\(72\\) Angestellte jeweils \\(36\\) Stunden pro Woche.\n\nDas Parlament vergleicht zwei Pläne. Beim **Plan Einarbeitung** muss ein Mensch jeden strittigen KI-Bericht prüfen, bevor der Versicherer entscheidet. Der Staat bezahlt Lernplätze, damit Angestellte diese Prüfung im Betrieb übernehmen können. Beim **Plan Teilen** bleibt das bisherige Prüfverfahren bestehen. Der Versicherer verteilt die verbleibende Arbeit auf mehr Menschen. Der Staat ersetzt einen Teil des Lohnausfalls.\n\nDie Tabelle zeigt die erwartete Lage derselben Gruppe nach einem Jahr. Alle Zahlen sind Modelldaten.\n\n| Plan | Weiterbeschäftigte | Wochenstunden je weiterbeschäftigter Person | Einmalige Staatsausgabe |\n|---|---|---|---|\n| Keine Hilfe | \\(27\\) | \\(36\\) | keine |\n| Einarbeitung | \\(45\\) | \\(36\\) | \\(24\\) Lernplätze zu je \\(1\\,800\\) Euro |\n| Teilen | \\(54\\) | \\(18\\) | \\(900\\) Euro je weiterbeschäftigter Person |\n\nBeim Versicherer haben der Betriebsrat und eine Gewerkschaft mit \\(22\\) Mitgliedern unter den \\(72\\) Angestellten je eine Vereinbarung geschlossen. Im Protokoll fehlt, wer welche Vereinbarung geschlossen hat.\n\n- „Firmentarifvertrag über einen höheren Grundlohn für alle Tätigkeiten der Prüfungsabteilung unterschrieben.“\n- „Vor dem Start der KI eine Betriebsvereinbarung für die gesamte Prüfungsabteilung geschlossen. Die Anzeige nennt für jede Schicht nur die durchschnittliche Bearbeitungszeit pro Bericht.“\n\nBei \\(30\\) Nichtmitgliedern verweist der Arbeitsvertrag für den Grundlohn ausdrücklich auf den neuen Firmentarifvertrag. Über die Arbeitsverträge der übrigen Nichtmitglieder ist nichts bekannt.\n\nAus dem Dienstplan weiß die Leitung, wer in welcher Schicht gearbeitet hat. Manche Schichten übernimmt eine Person allein. In anderen prüfen mehrere Personen Berichte. Weitere Zeitangaben sieht die Leitung nicht. Sie will mit der Anzeige den Personaleinsatz planen. Gesetz und Tarifvertrag regeln die Anzeige nicht.\n\n## Material zum Kurierdienst\n\nEine Plattform beschäftigt am Hafen \\(16\\) und im Umland \\(48\\) ständig angestellte Kuriere. Alle dürfen wählen und kandidieren. Weitere \\(14\\) Personen am Hafen arbeiten tatsächlich selbstständig. Die Zentrale im Umland liegt nahe am Hafen. Sie allein entscheidet für beide Gebiete über Personal und Arbeitsbedingungen. Am Hafen gibt es einen eigenen Schichtplan, aber keine örtliche Leitung.\n\nEine Gewerkschaft erreicht über ihren Chat am Hafen \\(12\\) und im Umland \\(4\\) Angestellte. Einen Betriebsrat gibt es bisher nicht. Die Angestellten wünschen verlässlichere Anfangszeiten. Gesetz und Tarifvertrag lassen diese offen.\n\n*Im Modellland gelten für beide Fälle die deutschen Regeln aus den Lektionen zu Tarifverträgen und Betriebsräten.*\n\n---\n\n## Aufgaben\n\n**A.** Erkläre für jeden Plan, wie er trotz des Einsatzes von KI und Robotik Beschäftigung erhalten kann. Berechne gegenüber dem Zustand ohne Hilfe für jeden Plan die Zahl der zusätzlich weiterbeschäftigten Personen und die Staatsausgabe je zusätzlich weiterbeschäftigter Person. Gib auch die gesamten Staatsausgaben beider Pläne an.\n\n**B.** Eine Abgeordnete sagt: „Wer mehr Menschen im Betrieb hält, erhält auch mehr bezahlte Arbeitsstunden. Schon deshalb ist dieser Plan gerechter.“ Prüfe beide Schlüsse. Berechne dafür die gesamten bezahlten Wochenstunden bei beiden Plänen und ohne Hilfe. Entscheide, welchen der beiden Pläne das Parlament wählen sollte. Wäge zwei Gründe für verschiedene Pläne ab und berücksichtige dabei die Beschäftigungswirkung, die Staatsausgaben, den Nutzen der Prüfvorgabe für Versicherte und einen benannten Gerechtigkeitsgrundsatz. Nenne eine Bedingung, unter der dein Urteil anders ausfiele.\n\n**C.** Rekonstruiere aus den beiden Protokolleinträgen, welche Vertretung jeweils auf Beschäftigtenseite tätig wurde. Für wen gilt die Betriebsvereinbarung? Prüfe für beide Arten von Schichten, ob die Leitung aus Anzeige und Dienstplan das Arbeitstempo einer einzelnen Person erkennen kann. Begründe damit, warum sie die Anzeige trotz ihres Planungsziels nicht allein einführen durfte. Unterscheide beim höheren Grundlohn drei Gruppen. Begründe, für wen er unmittelbar und zwingend gilt, wer ihn aufgrund des Arbeitsvertrags verlangen kann und wessen Anspruch offenbleibt. Gib jeweils die Gruppengröße an. Wer würde bei einem Scheitern der Einigung über die Anzeige verbindlich entscheiden?\n\n**D.** Eine Kurierin sagt: „Am Hafen erreichen wir fast alle Angestellten. Wir sollten deshalb nur hier einen Betriebsrat wählen. Dann können wir unsere Anfangszeiten verbindlich mitbestimmen.“ Berechne den Anteil der durch den Chat erreichten Angestellten am Hafen und im gesamten Betrieb. Was sagen beide Anteile über die Zustimmung zur Wahl aus? Beurteile anhand der Organisation des Betriebs, ob der Vorschlag einer eigenen Wahl am Hafen trägt. Erkläre, wie ein gewählter Betriebsrat die Arbeit der Gewerkschaft nutzen könnte, um die Anfangszeiten mitzugestalten. Erkläre für die Selbstständigen, ob sie mitwählen dürfen und ob die so vereinbarten Anfangszeiten auch für sie gelten würden. Schlage eine konkrete Möglichkeit vor, mehr Angestellte im Umland zu erreichen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1379112-8d5f-5ccd2-ee49-df646cc1745d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Beschäftigung und Kosten**\n\n- **Einarbeitung:** Die KI übernimmt einen Teil der Arbeit, aber die Pflicht, strittige Berichte von Menschen prüfen zu lassen, schafft eine Aufgabe. Durch die Lernplätze können Angestellte sie übernehmen.\n- **Teilen:** Die Prüfpflicht ändert sich nicht, die verbleibende Arbeit wird nur auf mehr Köpfe mit weniger Stunden verteilt.\n\n| Plan | Zusätzlich gegenüber ohne Hilfe | Staatsausgabe gesamt | je zusätzlicher Person |\n|---|---|---|---|\n| Einarbeitung | 45 − 27 = 18 | 24 · 1 800 = 43 200 € | 43 200 : 18 = 2 400 € |\n| Teilen | 54 − 27 = 27 | 54 · 900 = 48 600 € | 48 600 : 27 = 1 800 € |\n\n**B. Stunden, Gerechtigkeit, Entscheidung**\n\nBezahlte Wochenstunden:\n- ohne Hilfe: 27 · 36 = 972\n- Einarbeitung: 45 · 36 = 1 620\n- Teilen: 54 · 18 = 972\n\nDer erste Schluss ist falsch: Teilen hält die meisten Menschen, hat aber nicht mehr Stunden als ohne Hilfe und 648 weniger als die Einarbeitung. Auch der zweite folgt nicht allein daraus: Ob etwas gerechter ist, hängt vom Maßstab ab, etwa davon, ob 18 Stunden mit teilweisem Lohnersatz zum Leben reichen.\n\n**Urteil: Einarbeitung.** Für Teilen spricht, dass 9 Personen mehr bleiben und jede zusätzliche Stelle den Staat weniger kostet. Nach Chancengerechtigkeit ist auch wichtig, dass möglichst viele im Beruf bleiben. Für die Einarbeitung spricht, dass ein Mensch jeden strittigen Bericht vor der Entscheidung prüft. Versicherte müssen sich also nicht erst beschweren. Außerdem sind die Ausgaben insgesamt 5 400 € niedriger, und die Bleibenden behalten 36 Stunden. Nach der Bedarfsgerechtigkeit ist das wichtig, weil sie eher davon leben können. Das wiegt für mich schwerer, auch wenn 9 Personen mehr gehen müssen. Eine Grenze: Machen KI und Werkstatt denselben Fehler, wird der Fall nicht als strittig markiert.\n\n**Anders würde ich urteilen**, wenn die Prüfvorgabe auch beim Teilen eingeführt würde und der Lohnersatz den Lebensunterhalt mit 18 Stunden sichert. Dann wäre Teilen für mich vorzuziehen.\n\n**C. Vertretung beim Versicherer**\n\n- Den **Firmentarifvertrag** hat die Gewerkschaft geschlossen, weil ein Betriebsrat keine Tarifverträge schließen kann. Die **Betriebsvereinbarung** hat der Betriebsrat geschlossen. Sie gilt unmittelbar und zwingend für alle 72 Angestellten der Prüfungsabteilung, ob Mitglied oder nicht.\n- **Schicht allein:** Der Durchschnitt ist genau der Wert dieser Person, und der Dienstplan verrät den Namen. Ihr Tempo ist erkennbar.\n- **Schicht mit mehreren:** Aus einer einzelnen Schicht sieht man nur den gemeinsamen Durchschnitt, nicht das Tempo einer Person. Über viele Schichten mit wechselnder Besetzung könnte man aber eventuell Rückschlüsse ziehen.\n- **Mitbestimmung:** Die Anzeige ist also eine technische Einrichtung, die zur Leistungsüberwachung geeignet ist (§ 87 Abs. 1 Nr. 6 BetrVG). Das Planungsziel ändert daran nichts, und weder Gesetz noch Tarifvertrag regeln sie. Deshalb braucht es die Zustimmung des Betriebsrats.\n- **Grundlohn:**\n  - 22 Mitglieder: unmittelbar und zwingend, weil beide Seiten tarifgebunden sind (§ 3 Abs. 1, § 4 Abs. 1 TVG).\n  - 30 Nichtmitglieder: Anspruch aus dem Arbeitsvertrag durch die Verweisung, nicht aus Tarifbindung.\n  - 72 − 22 − 30 = 20 Nichtmitglieder: offen, weil ihre Verträge unbekannt sind.\n- Scheitert die Einigung über die Anzeige, entscheidet die **Einigungsstelle** verbindlich.\n\n**D. Kurierdienst**\n\n- Hafen: 12 : 16 = 75 %\n- Gesamt: (12 + 4) : (16 + 48) = 16 : 64 = 25 % (Umland nur 4 : 48 ≈ 8,3 %)\n\nBeide Anteile sagen nur, wen der Chat erreicht, nicht, wer einer Wahl zustimmt.\n\n**Eigene Wahl am Hafen:** Der Vorschlag trägt nicht. Genug Wahlberechtigte wären es (16), aber ein Betriebsteil gilt nur dann als eigener Betrieb, wenn er räumlich weit vom Hauptbetrieb entfernt oder nach Aufgaben und Organisation eigenständig ist (§ 4 BetrVG). Der Hafen liegt nahe, hat keine eigene Leitung, und die Zentrale entscheidet über Personal und Arbeitsbedingungen. Ein eigener Schichtplan reicht nicht. Also wird **ein** Betriebsrat für alle 64 Angestellten gewählt.\n\n**Anfangszeiten:** Die Gewerkschaft kann über ihren Chat Wünsche und Probleme sammeln und den Betriebsrat beraten und schulen. Der Betriebsrat bestimmt beim Beginn der täglichen Arbeitszeit mit (§ 87 Abs. 1 Nr. 2) und kann eine Betriebsvereinbarung schließen, z. B. mit festen Ankündigungsfristen. Notfalls entscheidet die Einigungsstelle. Er muss dabei auch die vom Chat nicht Erreichten einbeziehen.\n\n**Selbstständige:** Die 14 dürfen nicht mitwählen, weil sie keine Arbeitnehmer sind. Die Betriebsvereinbarung gilt für sie auch nicht.\n\n**Umland erreichen:** Gewerkschaft und Beschäftigte stehen zu den Schichtwechseln an der Zentrale, mit Aushang und QR-Code zum Chat, und bieten zusätzlich einen kurzen Videotermin am Abend an. Kuriere aus dem Umland werden als Ansprechpersonen gewonnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden** (Grenze: 10). Die Prüfung ist damit nach meiner Einschätzung gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Beschäftigung und Kosten | 3/3 | Beide Wege erklärt; 18 bzw. 27 zusätzliche Personen, je 2 400 € bzw. 1 800 €, Gesamtausgaben 43 200 € und 48 600 €. |\n| **B** Stunden und Urteil | 3/3 | Den Schluss von Köpfen auf Stunden mit 972, 1 620 und 972 widerlegt, Gründe für beide Pläne wirklich abgewogen, Gerechtigkeitsgrundsätze benannt und eine Bedingung für ein anderes Urteil genannt. |\n| **C** Versicherer | 3/3 | Vertretungen richtig zugeordnet, Einzel- und Mehrpersonenschichten unterschieden, die Gruppen 22, 30 und 20 begründet, Einigungsstelle genannt. |\n| **D** Kurierdienst | 3/3 | 75 % und 25 % ohne Schluss auf Zustimmung, keine eigene Wahl am Hafen, Zusammenspiel von Betriebsrat und Gewerkschaft erklärt, Selbstständige und Umland behandelt. |\n\n**Vergleich mit der Musterlösung**\n- **Teil A:** Sie sagt ausdrücklich, dass der Zuschuss beim Teilen den Lohnausfall abfedert und so die kürzere Arbeitszeit annehmbarer macht. Bei dir wird das erst in B sichtbar. Schreib diesen Schritt beim nächsten Mal direkt in die Erklärung.\n- **Teil A:** Beim Teilen bekommen auch Personen Geld, die ohnehin geblieben wären. Deshalb wird die gesamte Ausgabe auf die 27 zusätzlichen Personen umgelegt, wie du es gerechnet hast.\n- **Teil B:** Die Musterlösung ordnet die Bedarfsgerechtigkeit dem Teilen zu (neun Menschen mehr behalten einen Teil ihres Lohns), du der Einarbeitung (von 36 Stunden kann man eher leben). Beides ist vertretbar. Entscheidend ist, *wessen* Bedarf du in den Blick nimmst, und das offen zu sagen, macht ein Urteil noch stärker.\n\nAls Nächstes schlägt SkillPilot **„Sozialstaatsmodelle vergleichen“** vor. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e04fc60-0275-5d87-add3-6a3e83bce9d3",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1379112-8d5f-5ccd2-ee49-df646cc1745d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sozialstaatsmodelle vergleichen\n\nHier beginnt eine neue Einheit. Sozialversicherung und Solidarprinzip hast du schon nachgewiesen. Jetzt geht es darum, **wer im Ernstfall wofür aufkommt** und warum Länder das verschieden regeln.\n\n**Der Einstiegsfall (erfunden)**\n\nNach einem Sturz braucht Ruth jeden Morgen Hilfe beim Waschen und Anziehen. Ihre Rente reicht für den Alltag, einen Pflegedienst kann sie davon aber kaum bezahlen. Muss ihr Sohn seine Arbeitszeit verkürzen?\n\nStell dir denselben Fall in drei Ländern vor:\n- **Land 1:** Aus Steuern wird eine einfache Pflege bezahlt, aber nur, wenn Einkommen und Ersparnisse unter bestimmten Grenzen liegen.\n- **Land 2:** Beschäftigte und Arbeitgeber zahlen Beiträge in Berufskassen. Wer versichert war, erhält einen Teil der Pflege, je nach Beruf unterschiedlich viel.\n- **Land 3:** Aus Steuern wird ein öffentlicher Pflegedienst bezahlt. Alle Einwohner mit festgestelltem Pflegebedarf erhalten die nötige Hilfe.\n\n**Deine erste Einschätzung:** Welchem Sozialstaatsmodell (liberal, konservativ, sozialdemokratisch) entspricht jedes Land am ehesten, und woran machst du das fest? Wie gewichtet jedes Eigenverantwortung und Solidarität?\n\nEin paar Sätze genügen. Wenn du die drei Modelle lieber erst erklärt haben möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "686c7843-01eb-5706-b09f-634edcf83db3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

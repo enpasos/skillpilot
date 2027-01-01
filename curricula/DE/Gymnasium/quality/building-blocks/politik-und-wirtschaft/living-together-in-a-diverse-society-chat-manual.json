@@ -1,0 +1,846 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "92d891c5-f480-55cd-bb12-525e1d7ed223",
+ "label": "living-together-in-a-diverse-society",
+ "title": "Zusammenleben in Vielfalt",
+ "taskId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+ "contentSha256": "sha256:9cd2b4ce4cab8ddbf3091ae4173935f3e0db49c4b299d17c044637cc7c358aa3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 100,
+   "firstGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 99
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+     "completed": true,
+     "turn": 105,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 102,
+   "conversation": 17,
+   "stoppedAtGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 103,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:02455c1b24b36b62fdbf8684545b6f8ef312eb306040778ec8b6702676690a95",
+    "rubricRevision": "sha256:4424ff05e5830297d4f7e84ed542edb6e68a6b4f0466d68b0fd33ae0b74a29a8",
+    "fingerprint": "sha256:a674f7d73638d94a87e247db7bf866725ba14f2d79bb960b178279cd1489eff7",
+    "passedAt": "2027-01-01T11:42:24.295134Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 106,
+   "taskCoverage": 1,
+   "handedInTurn": 107,
+   "evaluatedInTurn": 107,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 107,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 107,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:02455c1b24b36b62fdbf8684545b6f8ef312eb306040778ec8b6702676690a95",
+    "rubricRevision": "sha256:4424ff05e5830297d4f7e84ed542edb6e68a6b4f0466d68b0fd33ae0b74a29a8",
+    "fingerprint": "sha256:a674f7d73638d94a87e247db7bf866725ba14f2d79bb960b178279cd1489eff7",
+    "passedAt": "2027-01-01T11:42:24.295134Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+   "toTitle": "Seiten der Globalisierung untersuchen",
+   "to": {
+    "block": "globalisation-in-everyday-life",
+    "unitId": "df7d926b-b7f5-58c6-ac44-f6bfcab29ec2"
+   },
+   "turn": 108,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 99,
+   "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 108,
+   "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:40:34.946Z",
+   "endedAt": "2027-01-01T11:41:01.966Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:41:02.775Z",
+   "endedAt": "2027-01-01T11:42:44.815Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2b41b5a4-e16c-526b-904c-635a47e19f2d": "Teilhabe in einer vielfältigen Gesellschaft beurteilen",
+  "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693": "Wer macht Musik am Birkenkai?",
+  "da95ca7b-49e0-59d8-a85f-d33b11746e8d": "Seiten der Globalisierung untersuchen",
+  "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd": "Ziele und Ergebnisse der europäischen Einigung beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5707,
+  "learnerUsd": 0.0818,
+  "totalUsd": 0.6525
+ },
+ "startedAt": "2027-01-01T11:40:34.946Z",
+ "finishedAt": "2027-01-01T11:42:44.815Z",
+ "transcript": [
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Teilhabe in einer vielfältigen Gesellschaft beurteilen\n\nDu hast gerade geprüft, wer nach Deutschland kommen darf. Jetzt geht es darum, ob jemand, der hier ist, auch wirklich **mitmachen** kann.\n\n**Der Fall (erfunden):** Im Schulgarten soll ein Beet neu bepflanzt werden. Nika ist vor Kurzem aus einem anderen Land zugezogen und lernt noch Deutsch. Sie hat einen Plan für das Beet gezeichnet. In der Gartengruppe hat jedes Mitglied eine Stimme. Die Vorschläge werden beim Arbeiten besprochen, und alle reden schnell durcheinander. Als Nika verstanden hat, welche Pflanzen zur Wahl stehen, beginnt schon die Abstimmung. Ihren Plan kennt niemand.\n\nAnton schlägt vor: **Vor jeder Abstimmung gibt es eine Runde am Gartentisch.** Alle können ihre Ideen zeigen und Fragen stellen. Dafür bleibt weniger Zeit für die Gartenarbeit, und gerade vor den Ferien muss noch viel gepflanzt werden.\n\n**Zwei Begriffe helfen dir:**\n- **Teilhabe** heißt, dass man tatsächlich mitmachen kann, nicht nur auf dem Papier.\n- **Integration** heißt, dass Neue und schon länger Dazugehörende *gemeinsam* Wege dafür finden.\n\n**Deine erste Einschätzung:**\n1. Nika darf abstimmen. Kann sie trotzdem richtig mitentscheiden? Was fördert hier ihre Teilhabe, und was verhindert sie?\n2. Was würde Antons Runde für Nika und für die anderen in der Gruppe verändern?\n3. Würdest du die Runde einführen? Nenne, woran du das misst, und wann du anders urteilen würdest.\n\nSchreib einfach deine Gedanken auf. Wenn du lieber erst ein Beispiel für ein gut begründetes Urteil sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da95ca7b-49e0-59d8-a85f-d33b11746e8d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Teilhabe in einer vielfältigen Gesellschaft beurteilen\n\n**Teilhabe** heißt, dass man tatsächlich mitmachen kann, nicht nur auf dem Papier.\n\nEin erfundenes Beispiel: In einer Schulgarten-AG soll ein Beet neu bepflanzt werden, und jedes Mitglied hat eine Stimme. Nika ist vor Kurzem zugezogen und lernt noch Deutsch. Sie hat einen Plan für das Beet gezeichnet. Besprochen werden die Vorschläge nebenbei beim Arbeiten, und alle reden schnell durcheinander. Als Nika verstanden hat, welche Pflanzen zur Wahl stehen, beginnt schon die Abstimmung. Ihren Plan kennt niemand.\n\nAnton schlägt vor, **vor jeder Abstimmung eine Runde am Gartentisch** zu machen, in der alle ihre Ideen zeigen und Fragen stellen können. Dafür bleibt weniger Zeit für die Gartenarbeit.\n\n**Was meinst du?**\n1. Nika darf abstimmen. Kann sie deshalb auch wirklich mitentscheiden? Warum (nicht)?\n2. Was würde Antons Runde für Nika und für die anderen ändern?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, etwa was **Integration** bedeutet oder wie man so eine Maßnahme beurteilt, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da95ca7b-49e0-59d8-a85f-d33b11746e8d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nika darf zwar abstimmen, aber wirklich mitentscheiden kann sie so kaum, weil sie dem schnellen Gespräch nicht folgen kann und niemand ihren Plan kennt. Sie kann nur zwischen den Ideen der anderen wählen, nicht ihre eigene einbringen.\n\n2. Durch Antons Runde könnte Nika ihre Zeichnung zeigen und nachfragen, und auch Leisere oder Neue kämen zu Wort, sodass die anderen vielleicht bessere Ideen bekommen. Der Nachteil ist, dass weniger Zeit zum Gärtnern bleibt, ich fände das aber trotzdem sinnvoll, wenn die Runde kurz ist.",
+   "coach": [
+    "Das ist eine gute erste Einschätzung. Du trennst klar zwischen **abstimmen dürfen** und **wirklich mitentscheiden können**. Du siehst auch, was die Runde Nika und der Gruppe bringt und was sie kostet.\n\nNoch schärfer wird dein Urteil, wenn du den **Maßstab** nennst, nach dem du abwägst. Hier passt **Chancengleichheit**: Alle sollen ihre Ideen zur Wahl stellen können. Das ist dir offenbar wichtiger als etwas mehr Zeit zum Gärtnern.\n\nProbier das jetzt selbst an einem neuen Fall.\n\n### Wer kann beim Praktikumsabend Fragen stellen?\n\nEine erfundene Schule veranstaltet einen Abend über Praktikumsplätze. Bei einem Praktikum lernst du für eine begrenzte Zeit die Arbeit in einem Betrieb kennen. Früher kamen die Betriebe in die Schule. Diesmal stellen sie sich in einer Videokonferenz vor. Anschließend beantworten sie mündlich Fragen. Alle Jugendlichen haben den Link bekommen.\n\n- **Luis** wohnt weit von der Schule entfernt. Nach dem früheren Abend fuhr kein Bus mehr nach Hause. Jetzt kann er von zu Hause aus mit den Betrieben sprechen.\n- **Aylin** hat zu Hause eine langsame Internetverbindung. Kurze Texte kommen an. Bei Videos bricht die Verbindung immer wieder ab.\n- **Max** ist vor einigen Monaten zugezogen. Er versteht schon viel Deutsch. Wenn er eine Frage aufschreibt, kann er noch Wörter nachschlagen. Im Gespräch fehlt ihm dafür die Zeit.\n\nDie Schulleiterin schlägt vor, dass jeder Betrieb vorab eine kurze Beschreibung schickt. Die Jugendlichen können bis zum Vorabend schriftlich Fragen einreichen. Die Betriebe schicken die Antworten als Text an alle. Dafür müssen sie die Zeit für das direkte Gespräch am Abend halbieren. Mehr Arbeitszeit können sie der Schule nicht anbieten.\n\n**a)** Erkläre für Luis, Aylin und Max, was ihnen die Teilnahme am bisherigen Videoabend erleichtert oder erschwert. Welches Hindernis ist eine **digitale Hürde**, also ein Problem beim Zugang zu einem digitalen Angebot?\n\n**b)** Im Protokoll des Videoabends steht, dass niemand über Verbindungsprobleme geklagt hat. Ein Lehrer schließt daraus, dass alle den Abend gut verfolgen konnten. Prüfe seinen Schluss. Erkläre, wie der Eintrag trotz Aylins Schwierigkeiten zustande gekommen sein könnte.\n\n**c)** Beurteile den Vorschlag der Schulleiterin. Erkläre die möglichen Folgen für die drei Jugendlichen und die Betriebe. Wäge einen Grund dafür und einen dagegen anhand eines Maßstabs der Gerechtigkeit ab. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Antwort zum Schulgarten war ein guter Anfang. Das Lernziel habe ich noch nicht als gemeistert gespeichert, dafür fehlt noch die Anwendung auf einen neuen Fall.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. In einem neuen Chat sehe ich deine heutigen Antworten nicht. Sag mir dann kurz, was du schon bearbeitet hast.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Teilhabe in einer vielfältigen Gesellschaft beurteilen\n\n**Teilhabe** heißt, dass du wirklich mitmachen kannst: lernen, arbeiten, mitreden und mitentscheiden. Ein Recht darauf zu haben, reicht dafür nicht immer.\n\n**Ein erfundener Fall:** Im Schulgarten soll ein Beet neu bepflanzt werden, und jedes Mitglied der Gartengruppe hat eine Stimme. Nika ist vor Kurzem aus einem anderen Land zugezogen und lernt noch Deutsch. Sie hat einen Plan für das Beet gezeichnet. Die Gruppe bespricht die Vorschläge beim Arbeiten, und alle reden schnell durcheinander. Als Nika verstanden hat, welche Pflanzen zur Wahl stehen, beginnt schon die Abstimmung. Ihren Plan kennt niemand.\n\n**Deine erste Idee:** Nika darf doch abstimmen. Kann sie trotzdem richtig teilhaben? Erkläre, was sie daran hindert, und schlage etwas vor, das die Gruppe ändern könnte.\n\nDu musst noch nicht alles richtig haben. Wenn du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da95ca7b-49e0-59d8-a85f-d33b11746e8d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, richtig teilhaben kann sie so nicht, weil alle schnell durcheinanderreden und schon abgestimmt wird, bevor sie alles verstanden und ihren Plan gezeigt hat. Die Gruppe könnte die Vorschläge vorher mit Bildern oder Zeichnungen in Ruhe nacheinander vorstellen lassen, auch Nikas Plan, und erst danach abstimmen.",
+   "coach": [
+    "Genau, das trifft den Kern. Nika hat das Stimmrecht, aber weder genug Zeit zum Verstehen noch eine Gelegenheit, ihren Plan zu zeigen. Dein Vorschlag setzt an beidem an: Bilder helfen beim Verstehen, und durch das Nacheinander kommt sie selbst zu Wort.\n\nJetzt kommt ein neuer Fall, in dem eine Maßnahme nicht für alle dasselbe bewirkt.\n\n### Wer kann beim Praktikumsabend Fragen stellen?\n\nEine erfundene Schule veranstaltet einen Abend über Praktikumsplätze. Bei einem Praktikum lernst du für eine begrenzte Zeit die Arbeit in einem Betrieb kennen. Früher kamen die Betriebe in die Schule. Diesmal stellen sie sich in einer Videokonferenz vor. Anschließend beantworten sie mündlich Fragen. Alle Jugendlichen haben den Link bekommen.\n\n- **Luis** wohnt weit von der Schule entfernt. Nach dem früheren Abend fuhr kein Bus mehr nach Hause. Jetzt kann er von zu Hause aus mit den Betrieben sprechen.\n- **Aylin** hat zu Hause eine langsame Internetverbindung. Kurze Texte kommen an. Bei Videos bricht die Verbindung immer wieder ab.\n- **Max** ist vor einigen Monaten zugezogen. Er versteht schon viel Deutsch. Wenn er eine Frage aufschreibt, kann er noch Wörter nachschlagen. Im Gespräch fehlt ihm dafür die Zeit.\n\nDie Schulleiterin schlägt vor, dass jeder Betrieb vorab eine kurze Beschreibung schickt. Die Jugendlichen können bis zum Vorabend schriftlich Fragen einreichen. Die Betriebe schicken die Antworten als Text an alle. Dafür müssen sie die Zeit für das direkte Gespräch am Abend halbieren. Mehr Arbeitszeit können sie der Schule nicht anbieten.\n\n**a)** Erkläre für Luis, Aylin und Max, was ihnen die Teilnahme am bisherigen Videoabend erleichtert oder erschwert. Welches Hindernis ist eine digitale Hürde, also ein Problem beim Zugang zu einem digitalen Angebot?\n\n**b)** Im Protokoll des Videoabends steht, dass niemand über Verbindungsprobleme geklagt hat. Ein Lehrer schließt daraus, dass alle den Abend gut verfolgen konnten. Prüfe seinen Schluss. Erkläre, wie der Eintrag trotz Aylins Schwierigkeiten zustande gekommen sein könnte.\n\n**c)** Beurteile den Vorschlag der Schulleiterin. Erkläre die möglichen Folgen für die drei Jugendlichen und die Betriebe. Wäge einen Grund dafür und einen dagegen anhand eines Maßstabs der Gerechtigkeit ab. Nenne eine Bedingung, unter der du anders urteilen würdest.\n\nDu kannst in Stichpunkten antworten, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Luis:** Der Videoabend erleichtert ihm die Teilnahme. Er muss nicht zur Schule und nicht auf den Bus achten, sondern kann von zu Hause mit den Betrieben sprechen.\n- **Aylin:** Für sie ist es schwerer, weil ihre Verbindung bei Videos abbricht. Sie hat zwar den Link, kann ihn aber nicht richtig nutzen. Das ist die digitale Hürde.\n- **Max:** Für ihn ist das mündliche Gespräch schwer, weil er keine Zeit zum Nachschlagen hat. Das ist eine sprachliche Hürde und keine digitale, die gäbe es auch bei einem Abend in der Schule.\n\n**b)** Der Schluss stimmt nicht. Dass niemand geklagt hat, heißt nicht, dass niemand Probleme hatte. Aylin ist vielleicht aus der Konferenz geflogen und konnte sich dann gar nicht melden. Oder sie hat sich nicht getraut, oder niemand hat nachgefragt. Im Protokoll steht nur, was bei den anderen angekommen ist. Man müsste alle danach fragen, auf einem Weg, der auch bei schlechtem Internet geht, zum Beispiel mit einer kurzen Textnachricht oder in der Schule.\n\n**c)** Mein Maßstab ist Chancengerechtigkeit: Alle sollen wirklich die Möglichkeit haben, sich zu informieren und Fragen zu stellen, auch wenn sie dafür verschiedene Wege brauchen.\n\nFolgen:\n- **Aylin:** Beschreibungen und Antworten als Text kommen bei ihr an, und sie kann selbst Fragen stellen. Beim Live-Gespräch fehlt sie aber wahrscheinlich weiterhin.\n- **Max:** Er kann in Ruhe lesen, nachschlagen und seine Fragen aufschreiben. Im Gespräch hat er es trotzdem noch schwer, und es ist sogar kürzer.\n- **Luis:** Er kann weiter von zu Hause teilnehmen, hat aber nur halb so viel Zeit für direkte Gespräche und Nachfragen.\n- **Betriebe:** Sie müssen vorher Texte schreiben und Antworten verfassen, haben dafür weniger Gesprächszeit und keine zusätzliche Arbeitszeit.\n\n**Dafür:** Aylin und Max bekommen überhaupt erst eine echte Chance, ihre Fragen zu stellen und Antworten zu verstehen.\n**Dagegen:** Alle verlieren die Hälfte des direkten Gesprächs. Spontane Nachfragen sind dann schwerer, das trifft auch Luis.\n\n**Urteil:** Ich bin für den Vorschlag, weil es gerechter ist, wenn alle wenigstens einen funktionierenden Weg haben, als wenn manche viel Gesprächszeit haben und andere fast nichts davon. Anders würde ich urteilen, wenn Aylin und Max eine andere gleich gute Möglichkeit bekämen, zum Beispiel einen Platz mit gutem Internet in der Schule (mit gesicherter Heimfahrt) und Hilfe beim Übersetzen. Dann würde ich die volle Gesprächszeit behalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, du hast dieses Lernziel erreicht, und es ist gespeichert.**\n\n- **a)** Du hast für alle drei erklärt, was die Teilnahme leichter oder schwerer macht. Besonders gut ist, dass du Max’ sprachliche Hürde von Aylins digitaler Hürde trennst.\n- **b)** Du hast richtig erkannt, dass fehlende Klagen keine fehlenden Probleme belegen. Wer aus der Konferenz fliegt, kann sich dort auch schlecht beschweren.\n- **c)** Dein Urteil hat einen klaren Maßstab, Gründe dafür und dagegen und eine sinnvolle Bedingung. Du siehst auch, dass der Vorschlag nicht alles löst: Aylin fehlt beim Live-Gespräch wohl weiterhin, und Max hat es dort immer noch schwer.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Wer macht Musik am Birkenkai?“** vor, die diese Einheit abschließt. Darin bearbeitest du selbstständig und ohne Hilfen einen neuen Fall zur Teilhabe in einem Jugendverein.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer macht Musik am Birkenkai?\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie am Ende **einmal zusammen** ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise.\n\n---\n\nLina ist vor Kurzem aus einem anderen Land in das erfundene Stadtviertel Birkenkai gezogen.\n\n### Der Jugendverein am Birkenkai\n\nMitglieder spielen in Bands und entscheiden über Auftritte. Oskar und Nele wollen beitreten. Dafür müssen sie sich anmelden und monatlich 16 Euro Beitrag zahlen. Früher konnte man sich nur mittwochs nachmittags im Büro anmelden. Jetzt geht das jederzeit, aber nur per App auf einem eigenen geeigneten Smartphone. Alle Zahlen sind Modelldaten.\n\n| Wer? | Lage im Verein |\n|---|---|\n| Lina | Lina hat während der gesamten Bürozeit am Mittwochnachmittag Unterricht. Am Abend hat sie Zeit. Sie hat sich abends per App angemeldet und zahlt den Beitrag. Sie spielt in einer Band. Bei den schnellen Gesprächen über Auftritte versteht sie oft die Vorschläge nicht. |\n| Oskar | Er könnte den Beitrag bezahlen. Sein Handy kann die App nicht öffnen. Mittwochnachmittags hat er Zeit. |\n| Nele | Sie hat die App. Seit ihr Vater weniger bezahlte Stunden bekommt, bleiben nach den nötigen Ausgaben nur 4 Euro monatlich für den Beitrag. |\n\n### Zwei Pläne für das Viertel\n\nMonatlich stehen 12 Euro für genau einen Plan bereit.\n\n- **Sprachcafé im gemieteten Raum.** Vor jeder Sitzung können Lina und andere Mitglieder dort mit David, einem Bandmitglied, die Vorschläge in Ruhe besprechen. David würde dafür einen Teil seiner Probenzeit abgeben.\n- **Zuschuss zum Beitrag.** Das Viertel übernimmt für Nele den fehlenden Betrag.\n\n---\n\n**A.** Ein Bandmitglied sagt: „Lina spielt schon in einer Band, Oskar noch nicht. Also fühlt sich Lina dem Verein stärker zugehörig als Oskar.“ Vergleiche, welche Möglichkeit die beiden haben, im Verein Musik zu machen. An welchen Entscheidungen darf Lina als Mitglied mitwirken? Prüfe den Schluss auf ihre Gefühle. Welche Auskunft fehlt für diesen Vergleich?\n\n**B.** Stell dir nur für diesen Teil vor, dass Lina und Oskar noch keine Mitglieder sind und sich zum ersten Mal anmelden wollen. Zur Wahl stehen die App und das Büro am Mittwochnachmittag. Welchen Weg könnten Lina und Oskar jeweils nutzen? Wer könnte sich nicht anmelden, wenn die App wegfiele? Und wer, wenn stattdessen das Büro als Anmeldeweg wegfiele? Begründe beides. Nenne eine zusätzliche Bürozeit, die auch Lina nutzen könnte.\n\n**C.** Erkläre in zwei Schritten, wie die Änderung bei der Arbeit von Neles Vater ihre Teilhabe am Vereinsleben einschränkt. Eine Mitarbeiterin schlägt vor, statt des Zuschusses für Nele jedem der drei Jugendlichen den gleichen Anteil der 12 Euro für den Beitrag anzubieten. Nicht genutzte Anteile verfallen. Vergleiche beide Verteilungen anhand der Maßstäbe Gleichheit und Bedarf. Berechne jeweils, ob Nele den Beitrag zusammenbekommt. Gib außerdem an, wie viel ihr bei der gleichen Verteilung noch fehlt.\n\n**D.** Das Viertel entscheidet zwischen dem Sprachcafé und dem Zuschuss für Nele. Welche Verbesserung der Teilhabe wiegt für dich schwerer? Erkläre für beide Pläne, was sich für Lina, Oskar, Nele und David ändern würde oder unverändert bliebe. Wäge je einen Grund für die beiden Pläne gegeneinander ab. Verbinde mindestens einen Grund mit einem Wert und begründe, welcher Grund für deine Entscheidung schwerer wiegt. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da95ca7b-49e0-59d8-a85f-d33b11746e8d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Musik machen:** Lina ist Mitglied und spielt schon in einer Band. Oskar ist nicht dabei und kann sich im Moment auch nicht anmelden, weil das nur per App geht und sein Handy sie nicht öffnen kann. Zeit und Geld hätte er.\n- **Mitentscheiden:** Lina darf als Mitglied über Auftritte mitentscheiden. Weil sie bei den schnellen Gesprächen die Vorschläge oft nicht versteht, kann sie dieses Recht aber nur eingeschränkt nutzen.\n- **Gefühle:** Der Schluss ist nicht begründet. In einer Band zu spielen zeigt, dass Lina mitmacht, aber nicht, wie sie sich fühlt. Sie könnte sich bei den Gesprächen auch ausgeschlossen fühlen. Oskar könnte sich zugehörig fühlen, etwa weil er Freunde im Verein hat.\n- **Fehlende Auskunft:** Wie zugehörig sich beide selbst fühlen. Dazu müsste man sie fragen.\n\n**B.** (beide noch keine Mitglieder)\n- **Lina** kann die App nutzen (abends). Ins Büro kann sie nicht, weil sie während der ganzen Bürozeit Unterricht hat.\n- **Oskar** kann ins Büro gehen, weil er mittwochnachmittags Zeit hat. Die App öffnet sein Handy nicht.\n- **Ohne App** könnte sich Lina nicht anmelden.\n- **Ohne Büro** könnte sich Oskar nicht anmelden.\n- **Zusätzliche Bürozeit:** zum Beispiel mittwochabends, da hat Lina Zeit.\n\n**C.**\n1. Neles Vater bekommt weniger bezahlte Stunden. Dadurch hat die Familie weniger Geld, und nach den nötigen Ausgaben bleiben nur 4 Euro für den Beitrag.\n2. Der Beitrag ist 16 Euro, also kann Nele nicht beitreten. Damit kann sie im Verein nicht in einer Band spielen und nicht über Auftritte mitentscheiden.\n\n- **Gleiche Verteilung:** 12 € : 3 = 4 € für jede Person. Nele hat 4 € + 4 € = 8 €. Das reicht nicht, es fehlen 16 € − 8 € = **8 €**.\n- **Zuschuss:** Es fehlen 16 € − 4 € = 12 €. Nele bekommt die 12 € und hat 4 € + 12 € = 16 €. Das **reicht**.\n\nNach dem Maßstab Gleichheit ist die gleiche Verteilung fair, weil alle gleich viel angeboten bekommen. Nach dem Maßstab Bedarf ist der Zuschuss besser, weil das Geld dorthin geht, wo es fehlt. Bei der gleichen Verteilung bekommt Nele trotzdem keinen Zugang. Oskars Anteil würde außerdem verfallen, solange er sich nicht anmelden kann.\n\n**D.** Ich entscheide mich für den **Zuschuss für Nele**.\n\n| | Sprachcafé | Zuschuss |\n|---|---|---|\n| Lina | kann Vorschläge vorher in Ruhe besprechen und besser mitentscheiden | versteht weiterhin oft die Vorschläge nicht |\n| Oskar | bleibt draußen (App-Problem) | bleibt auch draußen, das Geld löst sein Problem nicht |\n| Nele | bleibt draußen, weil ihr 12 € fehlen | kann mit ihrer App beitreten, Musik machen und mitentscheiden |\n| David | gibt einen Teil seiner Probenzeit ab | behält seine Probenzeit |\n\n- **Für das Sprachcafé:** Lina hat als Mitglied ein Recht mitzuentscheiden, das sie bisher oft nicht richtig nutzen kann. Auch andere Mitglieder könnten dort mitmachen.\n- **Für den Zuschuss:** Nele kann ohne ihn überhaupt nicht dabei sein. Der Wert dahinter ist Chancengerechtigkeit: Ob jemand im Verein Musik machen kann, sollte nicht davon abhängen, wie viele Stunden der Vater bezahlt bekommt.\n\nFür mich wiegt Neles Grund schwerer, weil sie ganz ausgeschlossen ist, während Lina schon in einer Band spielt und nur beim Mitreden eingeschränkt ist. Linas Problem ist trotzdem wichtig. Vielleicht könnte der Verein ohne Geld etwas ändern, zum Beispiel Vorschläge vorher kurz aufschreiben.\n\n**Anders entscheiden** würde ich, wenn Neles Beitrag auf anderem Weg bezahlt würde, zum Beispiel durch eine Ermäßigung des Vereins. Dann würde ich das Sprachcafé nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Du hast die Prüfung bestanden.** Damit ist „Wer macht Musik am Birkenkai?“ in meiner Bewertung erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du trennst Mitmachen und Zugehörigkeitsgefühl, nennst Linas Mitentscheidung über Auftritte und die fehlende Auskunft. |\n| **B** | 3 / 3 | Du erklärst für beide Wege, wer ohne sie ausgeschlossen wäre, und nennst eine passende Bürozeit. |\n| **C** | 3 / 3 | Deine Wirkungskette stimmt, ebenso beide Rechnungen (8 € und 16 €) und die Lücke von 8 €. Gleichheit und Bedarf hältst du sauber auseinander. |\n| **D** | 3 / 3 | Du vergleichst beide Pläne für alle vier, wägst mit dem Wert Chancengerechtigkeit ab und nennst eine Bedingung für ein anderes Urteil. |\n\n**Vergleich mit der Musterlösung:** Sie kommt in A bis C zu denselben Ergebnissen. In D wählt sie als eine Möglichkeit ebenfalls den Zuschuss, mit einer ähnlichen Begründung wie du. Das Sprachcafé wäre genauso vertretbar, wenn man die Mitsprache aller Mitglieder höher gewichtet. Sie nennt außerdem einen Nutzen, den du noch ergänzen könntest: David könnte im Sprachcafé lernen, welche Erklärungen der Gruppe helfen.\n\nAls Nächstes schlage ich **„Seiten der Globalisierung untersuchen“** vor. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "expectedStateVersion": 66,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "da95ca7b-49e0-59d8-a85f-d33b11746e8d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Vor dem neuen Thema: In dieser Einheit sind **3 Lernkarten fällig**. Möchtest du zuerst die Karten wiederholen oder direkt mit **„Seiten der Globalisierung untersuchen“** anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.6
+   }
+  }
+ ]
+}

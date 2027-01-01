@@ -1,0 +1,948 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "d958ab8d-21a5-58e1-b39e-d2b3c777c89a",
+ "label": "how-the-eu-changes-everyday-life",
+ "title": "Was die EU im Alltag ändert",
+ "taskId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+ "contentSha256": "sha256:54a2e1cb0471448efa4a8aeaf6bbb5e24114e35f119a6107bc055f7a3e460052",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 155,
+   "firstGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 154
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+     "completed": true,
+     "turn": 161,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 157,
+   "conversation": 27,
+   "stoppedAtGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 158,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0cd7e1f9a972ffb4cd348f42fd6626e3ff3d2786c036318a105f0a65183faca9",
+    "rubricRevision": "sha256:d2daacbd645da0103c7054bd683ad6966758021fa7e03f157f698bbf888bf755",
+    "fingerprint": "sha256:8e198e95a6d4507d563b739dfcdf36a051b1a9f85cb4f33e9b914ab471f8005a",
+    "passedAt": "2027-01-01T12:01:04.563631Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 163,
+   "taskCoverage": 1,
+   "handedInTurn": 164,
+   "evaluatedInTurn": 164,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 164,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 164,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0cd7e1f9a972ffb4cd348f42fd6626e3ff3d2786c036318a105f0a65183faca9",
+    "rubricRevision": "sha256:d2daacbd645da0103c7054bd683ad6966758021fa7e03f157f698bbf888bf755",
+    "fingerprint": "sha256:8e198e95a6d4507d563b739dfcdf36a051b1a9f85cb4f33e9b914ab471f8005a",
+    "passedAt": "2027-01-01T12:01:04.563631Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "753ee844-2585-50f9b-bf60-9856c6e05cc1",
+   "toTitle": "Zukunftswege der EU beurteilen",
+   "to": {
+    "block": "choices-for-the-eu-s-future",
+    "unitId": "d240c0ba-9545-521f-891a-bfb87c82e6d8"
+   },
+   "turn": 165,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 154,
+   "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 163,
+   "goalId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 165,
+   "goalId": "753ee844-2585-50f9b-bf60-9856c6e05cc1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:58:44.600Z",
+   "endedAt": "2027-01-01T11:59:08.439Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:59:09.152Z",
+   "endedAt": "2027-01-01T12:01:24.668Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0f9d0252-0719-55f24-935a-284e55fe47d3": "Wirkungen der EU im Alltag beurteilen",
+  "b72acf8f-e4b5-518b-82cc-875c331e87ba": "Ein Arbeitstag zwischen Berufsschule und Reparaturwerkstatt",
+  "753ee844-2585-50f9b-bf60-9856c6e05cc1": "Zukunftswege der EU beurteilen",
+  "344cce5d-7972-5ec1-accf-2f80ef9d96cd": "Einen bewaffneten Konflikt untersuchen",
+  "mem_de_gym_powi_europe_integration": "Lernkarten - Europäische Union"
+ },
+ "cost": {
+  "coachUsd": 0.6581,
+  "learnerUsd": 0.111,
+  "totalUsd": 0.7691
+ },
+ "startedAt": "2027-01-01T11:58:44.600Z",
+ "finishedAt": "2027-01-01T12:01:24.668Z",
+ "transcript": [
+  {
+   "index": 154,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungen der EU im Alltag beurteilen\n\nNele fährt mit dem Schulorchester aus Deutschland zur Probe nach Frankreich. Der Bus rollt ohne Halt über die Grenze, und Nele ruft mit ihrem deutschen Handy zu Hause an. In Frankreich probt sie mit einem französischen Dirigenten. Beim Musizieren lernt sie dort einiges, und zu Hause hat sie Musik als Schulfach.\n\n**Was meinst du: Was davon ist durch EU-weite oder zwischenstaatliche gemeinsame Regeln geprägt, und was entscheidet ein Staat selbst? Warum könnte bei einem dieser Punkte eine gemeinsame Regel nötig sein?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag „Erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "344cce5d-7972-5ec1-accf-2f80ef9d96cd"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungen der EU im Alltag beurteilen\n\nEs geht darum, was die EU regelt und was ein Staat selbst entscheidet, wozu eine gemeinsame Regel gut sein kann und wem sie was bringt oder kostet.\n\n**Ein Beispiel zum Einstieg:** Nele fährt mit ihrem Schulorchester aus Deutschland zur Probe nach Frankreich. Der Bus fährt ohne Halt über die Grenze. Von dort ruft sie mit ihrem deutschen Handy zu Hause an, zum gewohnten Preis. In Frankreich lernen die Jugendlichen, mit denen sie probt, nach einem anderen Lehrplan als sie.\n\n**Was meinst du:** Was davon hat die EU geregelt, und was entscheiden die Staaten selbst? Und warum könnte bei einem dieser Punkte eine gemeinsame Regel sinnvoll sein?\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "344cce5d-7972-5ec1-accf-2f80ef9d96cd"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die EU hat geregelt, dass der Bus ohne Halt über die Grenze fahren kann (Schengen) und dass das Telefonieren in Frankreich nicht mehr kostet als zu Hause (Roaming), während jeder Staat seinen Lehrplan selbst festlegt. Eine gemeinsame Regel beim Roaming ist sinnvoll, weil ein Staat allein den Anbietern im Ausland keine Preise vorschreiben kann: Nele spart dadurch Geld, und die Mobilfunkfirmen verdienen weniger an solchen Gesprächen.",
+   "coach": [
+    "Das passt: Grenzübertritt und Roaming sind gemeinsam geregelt, den Lehrplan legt jeder Staat selbst fest, in Deutschland die Bundesländer. Auch deine Begründung trifft den Kern: Deutschland allein kann französischen Netzbetreibern keine Preise vorschreiben. Mit Neles Ersparnis und den geringeren Einnahmen der Firmen hast du außerdem schon eine wirtschaftliche Folge beschrieben.\n\nEine Ergänzung: Schengen und EU sind nicht deckungsgleich. Schau im nächsten Fall genau darauf.\n\n**Eine Radkarte für zwei Reisen**\n\nJonas wohnt in Deutschland und hat einen deutschen Mobilfunkvertrag. Für die Ferien plant er eine Radtour in Irland und eine in der Schweiz. Unterwegs will er im örtlichen Mobilfunknetz eine Radkarte auf sein Handy laden.\n\nIrland gehört zur EU und liegt außerhalb des Schengen-Raums. Die Schweiz gehört zum Schengen-Raum und liegt außerhalb der EU. Jonas hat noch keine Angaben seines Anbieters zu den Preisen in der Schweiz.\n\nDer irische Radverleih überlegt, die Karte nur noch zum Herunterladen anzubieten. Bisher bekommt jeder Gast eine gedruckte Karte. Der Verleih bezahlt den Druck und wirft am Ende der Saison viele unbenutzte Karten weg. Auf manchen Strecken gibt es keinen Empfang. Wer die Karte vorher herunterlädt, kann sie dort auch ohne Netz lesen. Einige Gäste haben kein geeignetes Handy.\n\n1. Jonas sagt: „Wenn ich an der Grenze normalerweise keinen Ausweis vorzeigen muss, gilt dort auch mein Handytarif von zu Hause.“ Prüfe seine Regel an beiden Reisezielen. Nenne eine Information, die Jonas vor der Reise in die Schweiz noch braucht.\n2. Soll der Radverleih künftig nur noch die digitale Karte anbieten? Erkläre je eine wirtschaftliche, soziale und ökologische Folge. Wäge die Folgen für den Verleih und seine Gäste ab. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungen der EU im Alltag beurteilen\n\nNele fährt mit dem Schulorchester aus Deutschland zur Probe nach Frankreich. Der Bus rollt ohne Halt über die Grenze, sie ruft mit ihrem deutschen Handy zu Hause an, und in Frankreich leitet ein französischer Dirigent die Probe.\n\nDabei geht es um drei Fragen:\n\n- **Wer entscheidet?** Was regelt die EU, und was entscheidet ein Mitgliedstaat selbst?\n- **Warum gemeinsam?** Wozu braucht man manchmal eine Regel für alle?\n- **Was folgt daraus?** Welche wirtschaftlichen, sozialen und ökologischen Folgen hat das für die Betroffenen?\n\n**Dein erster Gedanke:** Angenommen, nur Deutschland würde seinen Mobilfunkanbietern vorschreiben, dass Nele in Frankreich zum gleichen Preis telefonieren kann wie zu Hause. Würde das reichen? Warum oder warum nicht?\n\nEine Vermutung genügt. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an Neles Fahrt. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "344cce5d-7972-5ec1-accf-2f80ef9d96cd"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das würde nicht reichen, weil deutsches Recht nur für deutsche Anbieter gilt, Nele in Frankreich aber ein französisches Netz nutzt. Dessen Preise kann Deutschland nicht festlegen, dafür braucht es wohl eine gemeinsame EU-Regel für alle Länder.",
+   "coach": [
+    "Ja, deine Vermutung stimmt: Deutschland allein reicht nicht, und du hast dafür das ausländische Netz als Knackpunkt erkannt.\n\n**Eine Feinheit:** Nele bezahlt ihren *deutschen* Anbieter, und dem könnte Deutschland den Preis für sie vorschreiben. Für die Nutzung des französischen Netzes verlangt aber der französische Betreiber Geld vom deutschen Anbieter. Diesen Betrag kann Deutschland nicht begrenzen. Die EU kann beides regeln: den Preis für Nele und den Preis zwischen den Anbietern.\n\n**Kurz zum Werkzeug:**\n- **Roaming:** Du nutzt deinen Vertrag auf Reisen in einem fremden Netz. Auf Reisen in ein anderes EU-Land gilt dabei nach der EU-Regel grundsätzlich der Preis von zu Hause. Ein Anruf von zu Hause ins Ausland ist kein Roaming.\n- **Schengen:** Zwischen den Schengen-Staaten gibt es grundsätzlich keine Personenkontrollen an den Grenzen.\n\n**Jetzt du, an einem neuen Fall:**\n\nJonas wohnt in Deutschland und hat einen deutschen Mobilfunkvertrag. Für die Ferien plant er eine Radtour in Irland und eine in der Schweiz, jeweils eine Woche. Vor der Abfahrt ruft er von Deutschland aus einen irischen Radverleih an. Unterwegs will er im örtlichen Mobilfunknetz eine Radkarte auf sein Handy laden.\n\nIrland gehört zur EU, aber nicht zum Schengen-Raum. Die Schweiz gehört zum Schengen-Raum, aber nicht zur EU. Jonas hat noch keine Angaben seines Anbieters zu den Preisen in der Schweiz.\n\nDer irische Radverleih überlegt, die Karte nur noch zum Herunterladen anzubieten. Bisher bekommt jeder Gast eine gedruckte Karte. Der Verleih bezahlt den Druck und wirft am Saisonende viele unbenutzte Karten weg. Auf manchen Strecken gibt es keinen Empfang. Wer die Karte vorher herunterlädt, kann sie dort auch ohne Netz lesen. Einige Gäste haben kein geeignetes Handy.\n\n- **a)** Ordne den Anruf vor der Reise und das Laden der Karte in beiden Ländern ein. Wann nutzt Jonas Roaming? Wann kann er sich für die Karte grundsätzlich auf den Inlandspreis nach der EU-Regel berufen?\n- **b)** Jonas sagt: „Wenn ich an der Grenze normalerweise keinen Ausweis vorzeigen muss, gilt dort auch mein Handytarif von zu Hause.“ Prüfe seine Regel an beiden Reisezielen. Welche Information braucht er vor der Reise in die Schweiz noch?\n- **c)** Stell dir vor, nur Irland verlangt von den irischen Mobilfunkanbietern, ihren eigenen Kunden auf Reisen in andere EU-Länder den Inlandspreis zu berechnen. Erkläre, warum das Jonas in Irland noch keinen Inlandspreis sichert.\n- **d)** Soll der Radverleih künftig nur noch die digitale Karte anbieten? Erkläre je eine wirtschaftliche, soziale und ökologische Folge. Wäge die Folgen für den Verleih und seine Gäste ab. Nenne eine Bedingung, unter der du anders entscheiden würdest.\n\nStichpunkte sind in Ordnung, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anruf und Karte**\n- Der Anruf von Deutschland zum irischen Radverleih ist **kein Roaming**. Jonas ist zu Hause im deutschen Netz und ruft nur ins Ausland an.\n- Karte laden in Irland ist **Roaming**, weil er ein irisches Netz nutzt. Irland ist in der EU, also kann er sich grundsätzlich auf den Inlandspreis berufen.\n- Karte laden in der Schweiz ist auch **Roaming**, aber die Schweiz ist nicht in der EU. Auf den Inlandspreis nach der EU-Regel kann er sich dort nicht berufen.\n\n**b) „Keine Ausweiskontrolle, also Tarif wie zu Hause“**\nDie Regel stimmt nicht. Schengen betrifft die Personenkontrollen, der Roamingpreis hängt an der EU-Regel.\n- Irland: nicht in Schengen, also Kontrolle, aber trotzdem grundsätzlich Inlandspreis.\n- Schweiz: in Schengen, also normalerweise keine Kontrolle, aber kein Anspruch nach der EU-Regel.\n\nVor der Reise muss er bei seinem Anbieter nachfragen, was mobile Daten in der Schweiz kosten bzw. ob sein Tarif die Schweiz freiwillig einschließt.\n\n**c) Nur Irland regelt das**\nDas irische Gesetz gilt nur für irische Anbieter und ihre eigenen Kunden. Jonas ist Kunde eines deutschen Anbieters, also ändert sich für seinen Preis nichts. Auch was der irische Netzbetreiber vom deutschen Anbieter für die Netznutzung verlangt, wird durch diese Regel nicht begrenzt.\n\n**d) Nur noch digitale Karte?**\n- Wirtschaftlich: Der Verleih spart Druckkosten. Er könnte aber Gäste verlieren, die ohne passendes Handy woanders mieten.\n- Sozial: Gäste ohne geeignetes Handy sind benachteiligt. Wer die Karte nicht vorher lädt, steht auf Strecken ohne Empfang ohne Karte da.\n- Ökologisch: Es wird weniger Papier verbraucht und weniger weggeworfen. Das Herunterladen braucht zwar auch Strom, ich vermute aber, dass das bei einer einzelnen Karte wenig ist.\n\nAbwägung: Ich würde **nicht ausschließlich** auf digital umstellen. Der Verleih sollte die digitale Karte als Normalfall anbieten und nur wenige gedruckte Karten auf Nachfrage bereithalten, vielleicht als Leihkarten, die man zurückgibt. So sinken Kosten und Abfall, und niemand wird ausgeschlossen. Das ist mir wichtiger als die restliche Ersparnis.\n\nAnders würde ich entscheiden, wenn alle Gäste ein geeignetes Handy hätten (oder der Verleih ein Leihgerät mitgibt) und die Karte schon bei der Abholung im WLAN gespeichert wird. Dann wäre nur digital für mich in Ordnung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Abgabe, a) bis d) sind inhaltlich richtig begründet.\n\n- **a) und b):** Du trennst sauber zwischen Schengen (Kontrollen) und der EU-Roamingregel (Preis), und Irland und die Schweiz zeigen das in beide Richtungen.\n- **c):** Du hast beide Lücken erkannt: Jonas' deutschen Vertrag und den Preis zwischen den Netzbetreibern.\n- **d):** Du wägst wirklich ab, nennst eine Lösung und eine klare Bedingung für ein anderes Urteil.\n\nFür den Abschluss des Lernziels fehlt noch etwas. Bei der Radkarte ging es um die Entscheidung eines Verleihs, nicht um die Folgen einer EU-Regel. Außerdem hast du noch nicht gezeigt, was ein Mitgliedstaat selbst entscheidet.\n\n**Letzte Aufgabe: Schulfest**\n\nAn einer deutschen Schule wird ein Fest geplant. Dabei spielen zwei Vorgaben eine Rolle:\n\n1. Für den Imbissstand darf kein Einwegbesteck aus Plastik mehr neu in den Handel gebracht werden.\n2. Es ist festgelegt, wann die Sommerferien beginnen, und damit auch, bis wann das Fest stattfinden kann.\n\n- **a)** Welche Vorgabe stammt eher von der EU, welche entscheidet der Mitgliedstaat selbst? Begründe beide Zuordnungen.\n- **b)** Beurteile die Besteckregel: Nenne je eine wirtschaftliche, soziale und ökologische Folge für Betroffene. Wäge sie ab und komm zu einem Urteil, ob die Regel richtig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Wer entscheidet?**\n- **Besteckregel: eher EU.** Es geht um Waren, die in der ganzen EU verkauft werden. Bei nur einem nationalen Verbot gäbe es unterschiedliche Regeln für Hersteller und Händler. Außerdem macht Plastikmüll im Meer nicht an Grenzen halt.\n- **Sommerferien: Mitgliedstaat selbst.** Schule und Bildung regeln die Staaten selbst, in Deutschland die Bundesländer. Dass die Ferien in Bayern zu einer anderen Zeit liegen als in Frankreich, stört den gemeinsamen Markt kaum, dafür braucht es keine EU-Regel.\n\n**b) Besteckregel**\n\nDie Regel verbietet, neues Einwegbesteck aus Plastik in den Handel zu bringen. Betroffen sind zum Beispiel Hersteller, Händler, der Imbissstand und die Gäste.\n\n- **Wirtschaftlich:** Hersteller von Plastikbesteck verlieren Umsatz und müssen umstellen, Anbieter von Alternativen gewinnen. Der Imbissstand zahlt für Holzbesteck vermutlich mehr oder muss Mehrweg organisieren.\n- **Sozial:** Höhere Kosten können die Preise für das Essen etwas erhöhen, was Familien mit wenig Geld eher merken. Bei Mehrweg müssen Helfer außerdem spülen.\n- **Ökologisch:** Es landet weniger Plastik im Müll und in der Umwelt. Einwegbesteck aus Holz verbraucht aber auch Rohstoffe und wird weggeworfen, Mehrweg braucht Wasser und Strom zum Spülen.\n\n**Abwägung und Urteil:** Ich halte die Regel für richtig. Die Mehrkosten und der Aufwand sind eher klein, und es gibt Ersatz. Plastik in der Umwelt bleibt dagegen sehr lange erhalten. Für die Hersteller ist die Umstellung härter, deshalb ist eine Übergangszeit sinnvoll. Am meisten bringt die Regel, wenn der Stand Mehrwegbesteck nimmt und nicht nur Einwegplastik durch Einwegholz ersetzt. Anders würde ich urteilen, wenn der Ersatz insgesamt der Umwelt mehr schaden würde als das Plastik.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Wirkungen der EU im Alltag beurteilen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Wer entscheidet:** Beide Zuordnungen stimmen. Die Besteckregel kommt tatsächlich von der EU, aus der Einwegkunststoff-Richtlinie, die die Mitgliedstaaten in eigenes Recht umsetzen. Die Ferientermine legen in Deutschland die Bundesländer fest.\n- **Warum gemeinsam:** Du nennst zwei gute Gründe: einheitliche Regeln im Binnenmarkt und Umweltprobleme, die nicht an Grenzen haltmachen.\n- **Folgen und Urteil:** Du betrachtest alle drei Bereiche und mehrere Betroffene. Besonders gut ist, dass Einwegholz nicht automatisch die beste Lösung ist und dass du sagst, wann du anders urteilen würdest.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Ein Arbeitstag zwischen Berufsschule und Reparaturwerkstatt“**.\n\nWollen wir mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b72acf8f-e4b5-518b-82cc-875c331e87ba"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung für deine **1 fällige Karte** gestartet. Beantworte und bewerte sie direkt im Kartenfenster. Wenn du fertig bist, schreib mir wieder „weiter“, dann geht es mit der Abschlussaufgabe **„Ein Arbeitstag zwischen Berufsschule und Reparaturwerkstatt“** weiter.\n\nFalls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_europe_integration",
+      "practiceScopeId": "d958ab8d-21a5-58e1-b39e-d2b3c777c89a",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 96,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Arbeitstag zwischen Berufsschule und Reparaturwerkstatt\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **auf einmal** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**Ein erfundener Fall an der Grenze zwischen Deutschland und Frankreich**\n\nIda macht eine Ausbildung in einer privaten deutschen Elektrowerkstatt. Heute besucht ihre deutsche Berufsschulklasse eine Partnerschule in Frankreich. Eine zweite Klasse derselben Berufsschule fährt mit. Nur Idas Klasse bekommt für den Austausch Geld von der EU. Zu Hause soll die Reparatur von Tablets künftig im Lehrplan der Berufsschule stehen.\n\nAuf der Hinfahrt gibt es eine Grenzkontrolle. Alle Reisenden müssen der Polizei beim Grenzübertritt ihren Ausweis zeigen. Deutschland und Frankreich gehören zur EU und zum Schengen-Raum. Über Anlass und Dauer der Kontrolle erfährt Ida nichts.\n\nIn Frankreich rufen Ida und ein Schüler der zweiten Klasse jeweils eine gewöhnliche Festnetznummer in Deutschland an. Beide nutzen das französische Mobilfunknetz, haben denselben deutschen Handytarif und telefonieren gleich lange.\n\n**Zurück in der Werkstatt**\n\nDer Inhaber sucht jemanden für eine neue Reparaturstelle. Nur Camille, eine französische Technikerin aus dem Nachbarort jenseits der Grenze, hat sich beworben. Sie erfüllt alle Anforderungen. In beiden Ländern sollen Menschen aus dem jeweils anderen EU-Land bei Bewerbungen die gleichen Chancen wie Einheimische haben.\n\n**Der Plan der Werkstatt**\n\nOhne Camille kann die Werkstatt vorerst keine Tablets reparieren. Mit ihr rechnet der Inhaber nach Abzug aller zusätzlichen Kosten mit einem Überschuss von \\(170\\) Euro pro Woche. Die Zahl ist eine Modellannahme. Die Reparatur kostet die Kundschaft deutlich weniger als ein neues Gerät. Bisher ersetzen viele Familien defekte Tablets durch neue. Nach einer Reparatur könnten die Familien ihre Tablets länger nutzen. Camille würde für den Arbeitsweg jede Woche zusätzlich \\(180\\) Kilometer mit dem Auto fahren. Zu ihren Arbeitszeiten fährt kein Bus.\n\n**Aus dem Vertrag über die Arbeitsweise der Europäischen Union (AEUV)**\n\n> **Artikel 45 Absatz 1:** „Innerhalb der Union ist die Freizügigkeit der Arbeitnehmer gewährleistet.“\n>\n> **Artikel 45 Absatz 2:** „Sie umfasst die Abschaffung jeder auf der Staatsangehörigkeit beruhenden unterschiedlichen Behandlung der Arbeitnehmer der Mitgliedstaaten in Bezug auf Beschäftigung, Entlohnung und sonstige Arbeitsbedingungen.“\n>\n> **Artikel 165 Absatz 1:** „Die Union trägt zur Entwicklung einer qualitativ hoch stehenden Bildung dadurch bei, dass sie die Zusammenarbeit zwischen den Mitgliedstaaten fördert und die Tätigkeit der Mitgliedstaaten unter strikter Beachtung der Verantwortung der Mitgliedstaaten für die Lehrinhalte und die Gestaltung des Bildungssystems sowie der Vielfalt ihrer Kulturen und Sprachen erforderlichenfalls unterstützt und ergänzt.“\n\n---\n\n**A.** Der Schüler der zweiten Klasse meint: „Weil nur Idas Klasse Geld von der EU bekommt, darf die EU für ihre Klasse den Lehrplan festlegen. Dafür kostet mich mein Anruf nach Hause mehr als Ida.“ Prüfe beide Schlüsse. Achte in Artikel 165 auf die Wörter „fördert“ und „Verantwortung“. Erkläre damit, was die EU fördern darf und wer über die Aufnahme der Tabletreparatur in den Lehrplan entscheidet. Nenne auch die zuständige Ebene innerhalb Deutschlands. Erkläre, nach welchem Tarif die beiden Anrufe beim Roaming in der Regel abgerechnet werden.\n\n**B.** Ein Mitschüler meint nach der Grenzkontrolle: „Jetzt wissen wir, dass die Schengen-Regel an dieser Grenze nicht mehr gilt.“ Prüfe seinen Schluss. Erkläre die normale Regel und die Voraussetzungen für eine Ausnahme. Nenne eine konkrete Information, die Ida noch bräuchte, um zu prüfen, ob diese Kontrolle zulässig war.\n\n**C.** Der Inhaber sagt: „Für gleiche Chancen in beiden Richtungen würde es reichen, wenn Deutschland allein seinen Betrieben die Benachteiligung wegen der Staatsangehörigkeit verbietet.“ Prüfe das an Camilles Bewerbung und am umgekehrten Fall eines Deutschen, der sich bei einer privaten französischen Werkstatt bewirbt. Erkläre mit Artikel 45, was die gemeinsame Regel für beide leistet. Gib auch an, ob Camille damit einen Anspruch auf die Stelle hat.\n\n**D.** Der Inhaber sagt: „Der erwartete Überschuss zeigt schon, dass sich das neue Angebot für alle lohnt.“ Beurteile seinen Plan. Was sichert Artikel 45 Camille schon bei der Bewerbung? Hier kannst du auf deine Antwort in C verweisen. Erkläre je eine wirtschaftliche und eine soziale Folge sowie zwei gegensätzliche Umweltfolgen, die erst entstehen könnten, wenn die Werkstatt Camille einstellt und Reparaturen anbietet. Unterscheide dabei, was feststeht und was noch unsicher ist. Wäge einen Grund dafür und einen dagegen ab. Berücksichtige dabei mindestens zwei Betroffene. Begründe deine Entscheidung mit einem Wert und nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b72acf8f-e4b5-518b-82cc-875c331e87ba"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "753ee844-2585-50f9b-bf60-9856c6e05cc1"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Geld, Lehrplan und Anruf**\n\nBeide Schlüsse sind falsch.\n- **Lehrplan:** Nach Art. 165 „fördert“ die EU die Zusammenarbeit, und zwar unter Beachtung der „Verantwortung“ der Mitgliedstaaten für die Lehrinhalte. Sie darf also zum Beispiel den Austausch mit der französischen Schule bezahlen, aber durch das Geld darf sie nicht den Lehrplan festlegen. Ob die Tabletreparatur aufgenommen wird, entscheidet Deutschland. Für den Lehrplan der Berufsschule ist das jeweilige Bundesland zuständig.\n- **Anruf:** Die Förderung hat mit dem Handypreis nichts zu tun. Beide nutzen in Frankreich ein französisches Netz, also Roaming in einem EU-Land. Beide werden in der Regel nach dem Inlandstarif abgerechnet. Bei gleichem Tarif und gleicher Dauer kostet der Anruf nach der Regel für beide gleich viel.\n\n**B. Grenzkontrolle**\n\nDer Schluss ist falsch. Normalerweise gibt es an den Binnengrenzen im Schengen-Raum keine Personenkontrollen. Ein Staat darf sie aber ausnahmsweise und vorübergehend wieder einführen, wenn eine ernste Bedrohung der öffentlichen Ordnung oder inneren Sicherheit vorliegt. Die Kontrolle muss befristet, notwendig, verhältnismäßig und das letzte Mittel sein. Eine einzelne Kontrolle heißt also nicht, dass die Regel nicht mehr gilt.\nIda müsste zum Beispiel wissen, aus welchem Anlass die Kontrolle eingeführt wurde (und für welchen Zeitraum).\n\n**C. Reicht ein deutsches Verbot?**\n\nNein, für beide Richtungen reicht es nicht.\n- Camille bewirbt sich in Deutschland: Hier würde ein deutsches Verbot sie schützen.\n- Ein Deutscher bewirbt sich bei einer privaten französischen Werkstatt: Deutsches Recht bindet diesen Betrieb nicht. Er wäre durch das deutsche Verbot nicht geschützt.\n\nArt. 45 Abs. 1 und 2 gilt in allen Mitgliedstaaten und verlangt, dass Arbeitnehmer bei Beschäftigung, Lohn und Arbeitsbedingungen nicht wegen ihrer Staatsangehörigkeit unterschiedlich behandelt werden. Damit haben beide den Schutz, auch gegenüber privaten Betrieben. Camille hat damit aber **keinen Anspruch auf die Stelle**. Sie darf nur nicht benachteiligt werden, weil sie Französin ist, auch wenn sie die einzige Bewerberin ist.\n\n**D. Der Plan**\n\nDer Überschuss zeigt nicht, dass es sich für alle lohnt. Er ist nur eine Modellannahme und betrifft nur die Werkstatt.\n\nArt. 45 sichert Camille bei der Bewerbung die Gleichbehandlung (siehe C), nicht die Einstellung.\n\nFest steht nach dem Fall: Sie erfüllt die Anforderungen, ohne sie kann vorerst nicht repariert werden, und zu ihren Zeiten fährt kein Bus. Die folgenden Wirkungen treten erst ein, wenn sie eingestellt wird und repariert wird:\n- **Wirtschaftlich:** Die Werkstatt könnte etwa 170 € Überschuss pro Woche erzielen. Das ist unsicher, weil es davon abhängt, ob genug Kunden kommen.\n- **Sozial:** Familien könnten Geld sparen, weil die Reparatur deutlich billiger ist als ein neues Gerät. Dass sie billiger ist, steht im Fall. Unsicher ist, wie viele Familien das Angebot nutzen.\n- **Umwelt positiv:** Tablets könnten länger genutzt werden, dann fallen weniger Elektroschrott und weniger Rohstoffverbrauch für neue Geräte an. Das ist unsicher, weil es vom Verhalten der Familien und vom Erfolg der Reparatur abhängt.\n- **Umwelt negativ:** Camille würde 180 km pro Woche zusätzlich mit dem Auto fahren, das bedeutet mehr Abgase und CO₂. Die Strecke ist im Modell angegeben. Wie hoch der Ausstoß ist, hängt vom Auto ab. Ob die eingesparten Neugeräte das aufwiegen, weiß man nicht.\n\n**Abwägung:** Dafür spricht, dass Familien eine bezahlbare Reparatur bekommen und die Werkstatt ein neues Angebot hat. Dagegen spricht, dass Anwohner und Umwelt durch die zusätzlichen Fahrten belastet werden.\n\n**Entscheidung:** Ich würde Camille einstellen und die Reparatur anbieten, zunächst mit einer Überprüfung nach einigen Monaten. Mein Wert ist Nachhaltigkeit, zu der für mich auch gehört, dass sich Familien mit wenig Geld ein funktionierendes Gerät leisten können. Die Fahrten sollte man möglichst verringern, etwa durch eine Fahrgemeinschaft oder weniger, dafür längere Arbeitstage.\n\nAnders würde ich entscheiden, wenn sich nach der Testzeit zeigt, dass kaum Tablets repariert und dadurch weiter genutzt werden. Dann blieben vor allem die Autofahrten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\nDie Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Lehrplan und Anruf | 3 / 3 | Du trennst Förderung und Verantwortung für die Lehrinhalte, nennst das Bundesland und zeigst, dass das EU-Geld mit dem Roamingpreis nichts zu tun hat. |\n| **B** Grenzkontrolle | 3 / 3 | Normale Regel und Ausnahme sind richtig erklärt, und du nennst mit dem Anlass eine passende fehlende Information. |\n| **C** Gleiche Chancen | 3 / 3 | Du prüfst beide Richtungen und unterscheidest Gleichbehandlung vom Anspruch auf die Stelle. |\n| **D** Der Plan | 3 / 3 | Alle Folgen sind da, du trennst Sicheres von Unsicherem, wägst ab und nennst Wert und Bedingung. |\n\n**Zwei Tipps für die nächste Prüfung (ohne Punktabzug):**\n- **B:** Erwähne, dass ausnahmsweise Kontrollen nicht nur zeitlich, sondern auch **örtlich** auf das Nötige begrenzt sein müssen.\n- **D:** Sag noch deutlicher, *warum* ein Grund schwerer wiegt. „Nachhaltigkeit“ könnte auch gegen die Autofahrten sprechen. Zum Beispiel: „Die bezahlbare Reparatur wiegt für mich schwerer, weil sie Familien direkt hilft und die Fahrten sich durch Mitfahren verringern lassen.“\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt in A bis C zu denselben Ergebnissen. In D hält sie auch das Gegenteil deiner Entscheidung für gut vertretbar: erst einmal warten, weil die Autofahrten fest eingeplant sind, die eingesparten Neugeräte aber nicht. Entscheidend ist die Begründung.\n\nAls Nächstes käme **„Zukunftswege der EU beurteilen“**. Ist es für dich okay weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+      "expectedStateVersion": 98,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b72acf8f-e4b5-518b-82cc-875c331e87ba",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "753ee844-2585-50f9b-bf60-9856c6e05cc1"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zukunftswege der EU beurteilen\n\nMira zeigt im Zug ihren Schulausweis. Zu Hause bekommt sie damit eine günstigere Fahrkarte. Im Nachbarland gibt es denselben Rabatt, doch der Zugbegleiter kann nicht erkennen, wie lange ihr Ausweis gilt. Sie zahlt den vollen Preis.\n\nIn diesem erfundenen Fall bestimmt bisher jedes EU-Land selbst, wie seine Schulausweise aussehen. Drei Pläne stehen zur Wahl:\n\n1. **Alle machen mit:** Die EU legt ein einheitliches Feld für das Ablaufdatum fest. Bahnen in der ganzen EU erkennen solche Ausweise an. Alle Länder müssen neue Ausweise bezahlen.\n2. **Einige gehen voran:** Einige Länder mit viel Zugverkehr untereinander führen das Feld ein und erkennen die Ausweise gegenseitig an.\n3. **Die Länder entscheiden selbst:** Sie behalten ihre Ausweise. Ein Land kann zum Beispiel eine Übersetzung anbieten, ob die Bahn im Nachbarland sie akzeptiert, bleibt offen.\n\nBei allen drei Plänen entscheiden die Länder weiter selbst, ob es den Rabatt überhaupt gibt.\n\n**Dein erster Gedanke:** Welchen Plan würdest du wählen? Was ist dir dabei besonders wichtig, und wer hätte durch deinen Plan einen Nachteil?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "753ee844-2585-50f9b-bf60-9856c6e05cc1",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 100
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "753ee844-2585-50f9b-bf60-9856c6e05cc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "344cce5d-7972-5ec1-accf-2f80ef9d96cd"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "753ee844-2585-50f9b-bf60-9856c6e05cc1",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "753ee844-2585-50f9b-bf60-9856c6e05cc1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

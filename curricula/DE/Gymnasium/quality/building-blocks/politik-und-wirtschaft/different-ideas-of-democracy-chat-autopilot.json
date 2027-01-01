@@ -1,0 +1,780 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "451b0fa4-4ff9-5816-8b3d-3de10acd79f0",
+ "label": "different-ideas-of-democracy",
+ "title": "Welche Demokratie ist gemeint",
+ "taskId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+ "contentSha256": "sha256:ba0b5ded336d9a24f2d2e47fb495cd226fd2651f67847b2a111c306566006ace",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+   "chosenBy": "backend",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+     "completed": true,
+     "turn": 24,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+     "completed": true,
+     "turn": 28,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 5,
+   "stoppedAtGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6684773be4a3d4ab6c256d9e3d8965abe5e26f5883766f96e2880be30e79f3de",
+    "rubricRevision": "sha256:72ca5d247f34186ae3eec7a15d9190d7aa992d3f5be835f300465a1bae676a89",
+    "fingerprint": "sha256:ea540970370a460fd944cce94e3f756c10ffb12af0c0c3b960868ae0ae1ee587",
+    "passedAt": "2027-01-01T12:03:01.673622Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 29,
+   "taskCoverage": 1,
+   "handedInTurn": 30,
+   "evaluatedInTurn": 30,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 30,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 30,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6684773be4a3d4ab6c256d9e3d8965abe5e26f5883766f96e2880be30e79f3de",
+    "rubricRevision": "sha256:72ca5d247f34186ae3eec7a15d9190d7aa992d3f5be835f300465a1bae676a89",
+    "fingerprint": "sha256:ea540970370a460fd944cce94e3f756c10ffb12af0c0c3b960868ae0ae1ee587",
+    "passedAt": "2027-01-01T12:03:01.673622Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+   "toTitle": "Utopie, Dystopie und Prognose unterscheiden",
+   "to": {
+    "block": "utopias-dystopias-and-forecasts",
+    "unitId": "529dca29-b626-552a-96a5-c81c7279e992"
+   },
+   "turn": 30,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:00:33.007Z",
+   "endedAt": "2027-01-01T12:01:20.404Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:01:21.420Z",
+   "endedAt": "2027-01-01T12:03:08.477Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ae868cf-3b3c-5210-8bf4-747699909777": "Demokratie als öffentliche Verständigung beurteilen",
+  "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a": "Eine Reform mit Demokratietheorien beurteilen",
+  "d6a893be-1baf-514c-ab5a-dbad52214514": "Eine autofreie Mitte für Erlenhafen?",
+  "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c": "Utopie, Dystopie und Prognose unterscheiden",
+  "79ed615b-c1c6-5ba5-b174-6afcfd2db61f": "Freie Fahrt im Modellland"
+ },
+ "cost": {
+  "coachUsd": 0.5723,
+  "learnerUsd": 0.1412,
+  "totalUsd": 0.7135
+ },
+ "startedAt": "2027-01-01T12:00:33.007Z",
+ "finishedAt": "2027-01-01T12:03:08.477Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich**\n\n| | Torbogen | Mühlhof | Kranich |\n|---|---|---|---|\n| **Grundströmung** | liberal (eher klassisch) | konservativ | demokratisch-sozialistisch |\n| **Menschenbild** | Jede Person weiß selbst am besten, was ihr nutzt („weiß ich selbst am besten“). | Einzelne übersehen leicht etwas und lernen aus der Erfahrung anderer („eine Generation von der anderen“). | Menschen sind von ihrer Lage abhängig, können aber gemeinsam mitgestalten („gewählte Vertreter“). |\n| **Freiheit** | selbst entscheiden und Verträge aushandeln, Geld frei ausgeben | verlässlich planen können, eingebettet in eine Gemeinschaft | wirklich wählen können, etwa eine Lehrstelle, unabhängig vom Geld der Eltern |\n| **Gleichheit** | gleiches Recht für alle, über den Preis zu verhandeln | Alle dürfen eine Ermäßigung beantragen, erfahrene Mitglieder entscheiden (keine gleiche Mitentscheidung). | gleiche Chancen durch gemeinsam getragene Kosten, Mitbestimmung |\n| **Staatsaufgaben** | Verträge für beide Seiten verbindlich machen | zugesagte Ermäßigungen ein Jahr lang absichern | Kosten gemeinsam tragen und Mitbestimmung bei Fahrplänen sichern |\n| **Zum Vorschlag** | Nein | Nein | Ja |\n\n**B. Die beiden Versuche**\n\n- **Mögliche ökologische Begründung:** Nachahmenswert ist nur ein Versuch, der die natürlichen Lebensgrundlagen nicht aufbraucht, damit auch spätere Generationen sie nutzen können. In Feld bleiben Neubildung und Entnahme im Gleichgewicht, in Ried nicht.\n- **Rolle des Parkplatzes:** Auf dem Asphalt versickert kein Regen mehr. Dadurch kann sich weniger Grundwasser neu bilden, und die Entnahme kann nun größer als die Neubildung sein, selbst wenn der Ort nicht mehr Wasser verbraucht. Bewiesen ist das nicht als einzige Ursache, denn auch Trockenheit oder höherer Verbrauch könnten mitwirken.\n- **Vorräte:** Neuer Vorrat = alter Vorrat + Neubildung − Entnahme. In Ried sinkt er also jedes Jahr, in Feld bleibt er gleich. Wie groß die Vorräte sind, weiß man nicht. Ried könnte heute sogar noch mehr Grundwasser haben als Feld.\n- **Frage über heute hinaus:** Können die Menschen auch künftig noch Trinkwasser gewinnen, oder wird die heutige Mobilität auf ihre Kosten bezahlt?\n- **Gleiches Ergebnis:** In beiden Orten konnten gleich viele Menschen erstmals regelmäßig zur Arbeit fahren (auch die Autofahrten sanken gleich stark). Das kann die unterschiedliche Empfehlung nicht erklären.\n\n**C. Steinweg**\n\n- **Bedingung 1 ist konservativ:** Die Dorfvereine sollen „weiterhin“ festlegen, weil sich ihre „über Generationen gesammelte Erfahrung“ kaum ersetzen lässt.\n- **Bedingung 2 ist liberal:** Die Fahrgäste sollen „selbst“ wählen, und wer ihnen die Wahl nimmt, „muss dafür gute Gründe haben“.\n- **Vereinbarkeit:** Die Bedingungen regeln Verschiedenes. Die Vereine bestimmen, *wo* gefahren wird, die Fahrgäste, *mit wem*. Der Staat könnte aus Steuern mehrere Unternehmen bezahlen, die dieselben von den Vereinen festgelegten Strecken bedienen.\n- **Nur eine erfüllt:** Die Dorfvereine legen die Strecken fest, aber für jede Strecke wird nur ein einziges Unternehmen beauftragt. Dann ist nur Bedingung 1 erfüllt, und Steinweg würde nicht zustimmen.\n\n**D. Die Behauptung der Zeitung**\n\nDie Behauptung ist so falsch. Liberalismus ist nicht nur eine Richtung: Sozialliberale können Steuern befürworten, wenn sie Menschen erst ermöglichen, ihre Freiheit zu nutzen.\n\n- **Liberaler Grund dafür:** Wer sich die Fahrt nicht leisten kann, hat die Wahl der Lehrstelle oder Arbeit nur auf dem Papier. Kostenlose Fahrten erweitern die tatsächliche Wahlfreiheit. (Kranich liefert dafür das Beispiel.)\n- **Liberaler Grund dagegen:** Nach Torbogen weiß jeder selbst, ob ihm die Fahrt den Preis wert ist. Mit der Steuer muss auch zahlen, wer zu Fuß geht, und kann dieses Geld nicht mehr für anderes ausgeben. Auch das Aushandeln von Preisen entfällt.\n- **Abwägung:** Der Einwand wiegt schwer, weil hier Zwang ausgeübt wird. Für mich wiegt aber mehr, dass jemandem ohne Fahrgeld ganze Lebenswege verschlossen sein können, während die Fußgängerin meist nur einen Teil ihres Geldes verliert. Außerdem kann auch sie die Fahrten später nutzen.\n- **Entscheidung:** Das Parlament sollte den Vorschlag aus (sozial)liberaler Sicht annehmen.\n- **Bedingung für ein anderes Urteil:** Die Steuerverteilung steht noch nicht fest. Müssten Menschen mit wenig Einkommen mehr zusätzliche Steuern zahlen, als sie an Fahrkarten sparen, etwa weil sie meist zu Fuß gehen, wäre ich dagegen. Dann würde ihre Freiheit kleiner statt größer, und ein gezielter Zuschuss nur für Bedürftige wäre besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Alle drei Zuordnungen stimmen, die Unterschiede in allen vier Spalten sind am Text erarbeitet, und die Haltungen (Nein, Nein, Ja) sind genannt. |\n| **B** | 3 / 3 | Du begründest mit den Lebensgrundlagen künftiger Generationen, erklärst die Wirkung des Asphalts vorsichtig, trennst die Entwicklung der Vorräte davon und nennst ein gleiches Ergebnis beider Versuche. |\n| **C** | 3 / 3 | Beide Strömungen sind am Wortlaut belegt. Die Unterscheidung zwischen *wo* und *mit wem* erklärt die Vereinbarkeit sehr klar. Dein Gegenbeispiel erfüllt genau Bedingung 1. |\n| **D** | 3 / 3 | Du widerlegst die Zeitung, wägst beide liberalen Gründe ab und nennst eine konkrete Bedingung für ein anderes Urteil. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Du hast zusätzlich gesehen, dass sinkende Vorräte nichts über ihre absolute Größe sagen. Ried könnte heute noch mehr Grundwasser haben als Feld.\n- **D:** Die Musterlösung lässt Zustimmung und Ablehnung gelten, wenn sie begründet sind. Sie stützt den Grund dafür zusätzlich auf die Versuche: Dort konnten Menschen erstmals regelmäßig zur Arbeit fahren. Damit hättest du dein Argument auch empirisch untermauern können.\n\nAls Nächstes käme das Thema **„Demokratie als öffentliche Verständigung beurteilen“**. Dabei geht es darum, wessen Gründe in Verfahren wie einem Bürgerrat wirklich Gehör finden.\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79ed615b-c1c6-5ba5-b174-6afcfd2db61f",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Demokratie als öffentliche Verständigung beurteilen\n\nEs gehört zur Frage, welche Demokratie eigentlich gemeint ist. Hier geht es um eine Demokratie, in der Vorschläge öffentlich mit Gründen geprüft werden.\n\n**Ein erfundener Fall zum Einstieg**\n\nEine Gemeinde will eine alte Turnhalle als Proberaum für Bands nutzen. Geprobt werden dürfte bis spät am Abend. Ein ausgeloster Bürgerrat soll den Vorschlag beraten und dem Gemeinderat eine Empfehlung geben.\n\nIn der öffentlichen Sitzung meldet sich eine Anwohnerin, die nicht ausgelost wurde: „Wenn die Bands ihre Instrumente einladen, stehen die Autos direkt unter unseren Schlafzimmerfenstern.“ Der Sitzungsleiter bedankt sich und ruft den nächsten Beitrag auf.\n\n**Hat die Frau Gehör gefunden?** Was müsste gegebenenfalls noch passieren?\n\nAntworte einfach mit deiner ersten Vermutung, sie muss noch nicht perfekt sein. Wenn dir die Theorie dahinter, die **deliberative Demokratie**, noch neu ist, erkläre ich sie dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Gehört wurde sie zwar, aber noch nicht wirklich, weil niemand auf ihren Grund eingeht. Der Bürgerrat müsste das Lärmproblem beim Einladen prüfen und begründen, ob er deshalb etwas ändert (z. B. Ladezone woanders oder frühere Endzeit) oder warum nicht.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Sie konnte **sprechen**, aber nach dem, was wir wissen, wurde ihr **Grund nicht geprüft**. Gut ist auch, dass du nicht verlangst, dass sie sich durchsetzt: Eine begründete Ablehnung kann ebenfalls eine ernsthafte Antwort sein.\n\nGenau das prüft die deliberative Demokratietheorie („Deliberation“ heißt gemeinsames Beraten und Abwägen): Wer kommt zu Wort, und was geschieht danach mit den Gründen? Wende das jetzt auf einen neuen Fall an.\n\n**Wann muss das Mittagessen bestellt sein?**\n\nIn einem erfundenen Schulbezirk soll man das Mittagessen künftig bis zum Vorabend bestellen. Die Schulleitung bittet um Beiträge über ein Internetportal. Nur Schülerinnen und Schüler sowie Eltern haben dort einen Zugang. Die Beschäftigten der Schulküche dürfen bei der anschließenden öffentlichen Sitzung zuhören. Reden darf dort nur, wer zuvor einen Beitrag im Portal eingereicht hat.\n\nAus dem Protokoll der Sitzung:\n\n- Eine Schülerin schreibt, dass Änderungen am Stundenplan oft erst am Morgen des betroffenen Schultags bekannt werden. Die Schulleitung prüft, wann die letzten Änderungen bekannt wurden, und schlägt daraufhin vor, Bestellungen bis zum Ende der ersten Unterrichtsstunde anzunehmen.\n- Ein Vater schlägt vor, Bestellungen noch unmittelbar vor dem Essen anzunehmen. Bei so vielen Portionen bleibe bestimmt genug für einzelne späte Bestellungen übrig. Die Schulleitung lehnt den Vorschlag ab. Die Küche müsse am Vormittag die Mengen festlegen. Ob etwas übrig bleibe, wisse sie erst, wenn auch die letzten Kinder ihr Essen hätten.\n- Die Leiterin der Schulküche möchte erklären, welche Gerichte sich kurzfristig zubereiten lassen. Die Sitzungsleitung verweist auf die Rederegel.\n\nDie Schulleitung entscheidet erst in der kommenden Woche.\n\n**a)** Untersuche für alle drei Personen, wie weit ihre Gründe in die Beratung eingehen. Belege jede Einschätzung mit einer Angabe aus dem Fall.\n\n**b)** Ein Schüler sagt: „Der Vater und die Küchenleiterin sind beide gescheitert. Ihre Argumente waren offenbar gleich wenig wert.“ Prüfe diesen Schluss mit der deliberativen Demokratietheorie.\n\n**c)** Entwirf eine Änderung des Verfahrens, durch die das Wissen der Küchenleiterin noch vor der Entscheidung wirksam werden könnte. Schreib dazu eine mögliche Antwort der Schulleitung, die eine ernsthafte Prüfung erkennen lässt, auch wenn sie bei ihrem Vorschlag bleibt.\n\n**d)** Warum sollte ein solcher Austausch von Gründen eine Entscheidung besser rechtfertigen als eine bloße Abstimmung? Und was setzt die Theorie dabei über die Menschen voraus, die miteinander reden?\n\nDu kannst die Teile auch nacheinander beantworten. Wenn du bei d) unsicher bist, erkläre ich dir die Idee."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Schülerin:** Ihr Grund geht am weitesten ein. Er wird geprüft (die Schulleitung sieht nach, wann die letzten Änderungen bekannt wurden) und verändert den Vorschlag: Bestellung bis Ende der ersten Stunde.\n- **Vater:** Sein Grund wird auch geprüft, aber abgelehnt, und zwar mit einer Begründung, die auf sein Argument eingeht (Mengen müssen vormittags feststehen, Reste sind erst am Ende bekannt). Er ist also einbezogen, auch wenn er sich nicht durchsetzt.\n- **Küchenleiterin:** Ihr Grund kommt gar nicht erst in die Beratung. Sie darf wegen der Rederegel nicht sprechen, und ins Portal konnte sie nichts stellen, weil sie keinen Zugang hat.\n\n**b)** Der Schluss stimmt nicht. Beim Vater wurde das Argument abgewogen und mit Gründen verworfen. Bei der Küchenleiterin wurde es nie gehört, also kann man über seinen Wert gar nichts sagen. Das ist ein Fehler im Verfahren und kein schwaches Argument. Gerade sie weiß wahrscheinlich am besten, was in der Küche geht.\n\n**c)** Änderung: Die Küchenbeschäftigten bekommen einen Portalzugang, und vor der Entscheidung nächste Woche gibt es eine zweite kurze Runde, in der sie auch mündlich reden dürfen. Die anderen können darauf antworten.\n\nMögliche Antwort der Schulleitung: „Sie sagen, Nudelgerichte ließen sich noch kurzfristig nachkochen, die anderen Gerichte aber nicht. Wir haben geprüft, ob wir für späte Bestellungen ein Nudelgericht anbieten können. Wir bleiben trotzdem beim Ende der ersten Stunde, weil auch dafür sonst am Vormittag Personal fehlen würde. Nach drei Monaten schauen wir uns das noch einmal an.“ (Die Nudeln und das Personal habe ich mir als Beispiel ausgedacht.)\n\n**d)** Bei einer bloßen Abstimmung wird nur gezählt, wer was will, auch wenn die Leute wichtige Dinge nicht wissen. Beim Austausch von Gründen kommen Informationen und Betroffenheiten auf den Tisch, Fehler können auffallen, und die Unterlegenen können nachvollziehen, warum so entschieden wurde. Deshalb ist die Entscheidung besser gerechtfertigt, aber nicht automatisch richtig.\n\nVorausgesetzt wird, dass die Menschen sich gegenseitig als Gleiche ernst nehmen, ehrlich Gründe nennen, die andere verstehen können, zuhören und bereit sind, ihre Meinung bei einem besseren Argument zu ändern. Ich finde, das ist ziemlich viel verlangt, weil manche vielleicht nur ihr Interesse durchsetzen wollen oder sich nicht so gut ausdrücken können.",
+   "coach": [
+    "Stark gelöst. Das Lernziel **„Demokratie als öffentliche Verständigung beurteilen“** hast du nach meiner Einschätzung erreicht, und es ist gespeichert.\n\n- **a)** Du unterscheidest klar drei Stufen: Der Grund verändert den Vorschlag, er wird geprüft und verworfen, oder er kommt gar nicht in die Beratung. Jede Einschätzung ist am Fall belegt.\n- **b)** Genau richtig: Aus dem Ausschluss der Küchenleiterin folgt nichts über den Wert ihres Arguments.\n- **c)** Portalzugang und mündliche Runde vor der Entscheidung schließen die Lücke. Deine Antwort geht auf ihr Wissen ein. Noch überzeugender wäre sie, wenn die Schulleitung sagt, *was* sie geprüft hat, etwa den Personalplan am Vormittag.\n- **d)** Gut ist deine Unterscheidung „besser gerechtfertigt, aber nicht automatisch richtig“.\n\nDein Zweifel in d) ist berechtigt. Die Theorie beschreibt eher einen **Maßstab** als den Alltag: Niemand muss behaupten, dass alle offen und uneigennützig reden. Man kann aber fragen, ob ein Verfahren faires Zuhören erleichtert, zum Beispiel durch Moderation, gleiche Redezeit oder Beiträge in Alltagssprache, die ebenso geprüft werden wie Gutachten.\n\nAls Nächstes käme **„Eine Reform mit Demokratietheorien beurteilen“**. Dort vergleichst du die deliberative Sicht mit zwei weiteren Demokratietheorien. **Ist es okay weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ae868cf-3b3c-5210-8bf4-747699909777",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Ergebnis zur öffentlichen Verständigung ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Reform mit Demokratietheorien beurteilen\n\nDie Leitfrage lautet: **Wird ein Verfahren durch eine Reform demokratischer?** Das hängt davon ab, was man unter Demokratie versteht.\n\n| Theorie | Wer ist „das Volk“? | Prüffrage an eine Reform |\n|---|---|---|\n| **Identitätstheorie** (Rousseau) | die Gesamtheit der Bürger mit einem auf das gemeinsame Beste gerichteten **Gemeinwillen** | Gibt sich das Volk das Gesetz selbst, oder entscheiden Vertreter? |\n| **Pluralismustheorie** (Fraenkel) | Menschen und Gruppen mit verschiedenen berechtigten Interessen | Können alle, auch schwächere Gruppen, ihre Interessen in einen fairen Ausgleich einbringen? |\n| **Deliberative Theorie** | Menschen, die ihre Urteile im öffentlichen Austausch bilden | Werden Gründe öffentlich geprüft, und können sie etwas verändern? |\n\n**Ein Fall dazu:** Im Modellland will das Parlament ein Gesetz beschließen, nach dem Schulen Musikinstrumente kostenlos verleihen. Bisher werden Eltern- und Schulverbände öffentlich angehört. Neu soll ein **ausgeloster Bürgerrat** einen eigenen Entwurf vorlegen dürfen. Das Parlament muss über beide Entwürfe öffentlich beraten, abstimmen und seine Wahl begründen.\n\n**Deine erste Einschätzung:** Wird das Verfahren aus Sicht der **Identitätstheorie** demokratischer? Begründe in zwei oder drei Sätzen: Was ändert sich, und was bleibt gleich?\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag es einfach. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Aus Sicht der Identitätstheorie wird das Verfahren kaum demokratischer: Neu ist zwar, dass ausgeloste Bürger einen eigenen Entwurf vorlegen dürfen, aber über das Gesetz entscheidet weiterhin das Parlament, also Vertreter und nicht das Volk selbst. Außerdem ist der Bürgerrat nur ein kleiner, ausgeloster Teil und nicht die Gesamtheit der Bürger, sein Entwurf ist deshalb nicht einfach der Gemeinwille.",
+   "coach": [
+    "Das ist richtig und gut begründet. Du hast den entscheidenden Punkt getroffen: Über das Gesetz bestimmen weiterhin Vertreter. Auch deine zweite Überlegung stimmt, denn ein ausgeloster Teil ist nicht das Volk als Ganzes.\n\nJetzt ein neuer Fall, in dem du alle drei Theorien selbst anwendest.\n\n### Wer schreibt den Text für die Abstimmung?\n\nIm Modellland entscheidet das Volk in einer verbindlichen Abstimmung über die Öffnung von Geschäften an Feiertagen. Bisher verfasst die Regierung den Entwurf. Alle Betroffenen können ihn anschließend öffentlich diskutieren. Die Regierung beantwortet Einwände öffentlich und kann den Text vor der Abstimmung ändern.\n\nEine Reform soll die Vorbereitung ändern. Künftig handeln der Verband der Geschäftsinhaber und die Gewerkschaft der Beschäftigten gemeinsam den Entwurf aus. Eine Gewerkschaft vertritt die Interessen von Beschäftigten. Die Verhandlungen bleiben vertraulich. Andere Gruppen können anschließend öffentlich für oder gegen den Text werben. Niemand darf ihn mehr ändern. Das Volk entscheidet weiterhin mit Ja oder Nein.\n\nDer Verband möchte möglichst viele Öffnungstage. Die Gewerkschaft verlangt verlässliche freie Tage. Menschen, die zu Hause Angehörige versorgen, haben keinen eigenen Verband. Einige von ihnen möchten erklären, warum sie gerade an bestimmten Feiertagen Zeit zum Einkaufen hätten.\n\n**a)** Erkläre aus Sicht der Identitätstheorie, was sich durch die Reform an der Selbstbestimmung des Volkes ändert und was gleich bleibt.\n\n**b)** Beurteile die Reform aus pluralistischer und aus deliberativer Sicht. Zeige jeweils einen möglichen Gewinn oder einen bleibenden Vorteil und eine Grenze. Erkläre, warum die beiden Theorien die vertraulichen Verhandlungen aus unterschiedlichen Gründen prüfen.\n\n**c)** In einem Bericht steht: „Selbst wenn alle Gruppen ihren Anteil am Ergebnis bekommen, fehlt noch etwas. Es muss erkennbar sein, ob ein guter Einwand die Beteiligten zum Umdenken bewegen konnte.“ Erschließe die Theorie hinter diesem Urteil. Schlage eine Änderung vor, die genau diesem Einwand begegnet, ohne dem Volk die Entscheidung abzunehmen.\n\nDu kannst alles auf einmal beantworten oder mit **a)** anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Identitätstheorie**\n\nGleich bleibt, dass das Volk am Ende verbindlich mit Ja oder Nein entscheidet. Es gibt sich das Gesetz aber auch nach der Reform nicht ganz selbst, weil es den Text nicht schreibt.\n\nNeu ist, dass statt der Regierung zwei Verbände den Text festlegen, den danach niemand mehr ändern kann. Damit wird die Selbstbestimmung aus meiner Sicht nicht größer, eher kleiner: Zwei Gruppen mit Sonderinteressen bestimmen, worüber das Volk überhaupt abstimmen kann. Rousseau sieht solche Teilvereinigungen kritisch, weil ihr Kompromiss nicht dasselbe ist wie der Gemeinwille.\n\n**b) Pluralismus und Deliberation**\n\n*Pluralistisch:*\n- **Gewinn:** Zwei gegensätzliche Interessen (viele Öffnungstage und verlässliche freie Tage) werden direkt ausgehandelt, sodass ein Ausgleich entstehen kann und die Beschäftigten mehr Einfluss bekommen.\n- **Grenze:** Die pflegenden Angehörigen sind nicht organisiert und sitzen nicht am Tisch. Sie können nur noch für oder gegen den fertigen Text werben.\n\n*Deliberativ:*\n- **Bleibender Vorteil:** Vor der Abstimmung kann weiter öffentlich diskutiert werden, und die Abstimmenden können die Gründe für ihr Urteil nutzen.\n- **Grenze:** Ein guter Einwand kann den Text nicht mehr ändern, sondern höchstens das Ja oder Nein beeinflussen.\n\n*Vertraulichkeit:* Die Pluralismustheorie fragt vor allem, ob der Ausgleich fair ist, also wer Zugang hat und ob beide Seiten ähnlich stark sind. Vertraulichkeit ist dabei nicht automatisch schlecht, weil man dann vielleicht leichter nachgibt. Die deliberative Theorie fragt, ob die Gründe öffentlich geprüft werden können. Bei vertraulichen Gesprächen sieht man nicht, ob Argumente oder nur Verhandlungsmacht entschieden haben.\n\n**c) Das Urteil im Bericht**\n\nDahinter steht die deliberative Theorie. Ein Anteil für jede Gruppe reicht ihr nicht, weil es darauf ankommt, ob Gründe etwas bewirken können.\n\n**Änderung:** Die Verbände veröffentlichen zuerst nur einen vorläufigen Entwurf mit Begründung. Danach können alle, auch die pflegenden Angehörigen, in einer öffentlichen Anhörung Einwände vorbringen. Die Verbände müssen öffentlich darauf antworten und begründen, warum sie den Text ändern oder nicht ändern. Erst die überarbeitete Fassung geht zur Abstimmung, und dort entscheidet weiterhin das Volk.\n\nKurz geprüft: So kann ein Einwand noch etwas verändern, und man kann es nachvollziehen. Garantiert ist ein Umdenken damit aber nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Ich werte das Lernziel „Eine Reform mit Demokratietheorien beurteilen“ als gemeistert, und das ist gespeichert.**\n\n- **Identitätstheorie:** Du trennst sauber zwischen der Entscheidung, die beim Volk bleibt, und dem Text, den nun zwei Verbände festlegen. Auch Rousseaus Skepsis gegenüber Teilvereinigungen passt genau.\n- **Pluralismus und Deliberation:** Du nennst jeweils Stärke und Grenze. Besonders gut ist, dass die eine Theorie bei der Vertraulichkeit nach der Fairness des Ausgleichs fragt und die andere nach der Prüfbarkeit der Gründe.\n- **Bericht und Änderung:** Dein Verfahren setzt genau am Einwand an und lässt dem Volk die Entscheidung. Du sagst auch richtig, dass es ein Umdenken nicht garantiert.\n\n**Zum Weiterdenken:** Beim Pluralismus könntest du noch ergänzen, dass auch zwischen Verband und Gewerkschaft der Ausgleich nur fair ist, wenn beide ähnlich durchsetzungsstark sind. Du hast das bei der Vertraulichkeit schon angedeutet.\n\nAls Nächstes steht die Prüfungsaufgabe **„Eine autofreie Mitte für Erlenhafen?“** an (12 Punkte). Du bearbeitest sie selbstständig und gibst alles in einem Mal ab.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c132e8d-cdf9-54e4-8aff-a7f0c3ef789a",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine autofreie Mitte für Erlenhafen?\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n**Material zum erfundenen Fall Erlenhafen**\n\nDie Stadtverwaltung schlägt vor, private Autofahrten und motorisierte Lieferfahrten in der Innenstadt ganztägig zu verbieten. Rettungsfahrzeuge dürfen weiterhin fahren.\n\nIm Modell darf die Stadt für solche Verkehrsregeln eines der folgenden Verfahren wählen. Bei allen können Betroffene den Entwurf der Verwaltung vor der Entscheidung öffentlich schriftlich oder mündlich kommentieren.\n\n- **Rat.** Wie bisher verhandelt der gewählte Stadtrat öffentlich mit Verbänden und mit Menschen ohne Verband. Er kann den Entwurf ändern und entscheidet.\n- **Abstimmung.** An die Stelle der Ratsverhandlungen und des Ratsbeschlusses tritt eine verbindliche Abstimmung, an der alle Stimmberechtigten teilnehmen dürfen. Sie stimmen mit Ja oder Nein über den unveränderten Entwurf der Verwaltung ab.\n- **Bürgerrat.** Vor dem bisherigen Ratsverfahren berät zusätzlich eine ausgeloste Gruppe öffentlich. Sie empfiehlt einen Text. Der Stadtrat muss öffentlich auf die Empfehlung antworten. Das Verfahren dauert dadurch einen Monat länger.\n\nBeim Streit um die Innenstadt hat die Stadt das dritte Verfahren erprobt.\n\n**Aus dem öffentlichen Protokoll des Bürgerrats**\n\nEin Lieferfahrer berichtet, dass er schwere Kisten vom Stadtrand bis zu den Geschäften tragen müsste. Der Bürgerrat prüft die Entfernungen und empfiehlt, motorisierte Lieferfahrten am frühen Morgen zu erlauben.\n\nEine Beschäftigte eines Hotels berichtet, dass nach ihrer Spätschicht kein Bus mehr fährt. Sie bittet um eine Ausnahme für den Heimweg. Die Vorsitzende erklärt: „Ohne eine Untersuchung über die Zahl der Betroffenen behandeln wir das nicht weiter.“ Der Bürgerrat geht zum nächsten Thema über.\n\n**Aus der Stadtzeitung nach der Entscheidung**\n\nDer Stadtrat hat den empfohlenen Text unverändert beschlossen. Über die Gründe des Stadtrats berichtet die Zeitung nichts.\n\n---\n\n**Aufgaben**\n\n**A.** Erkläre mit der deliberativen Demokratietheorie, wie der öffentliche Austausch von Gründen Urteile verändern kann und warum das zur Rechtfertigung einer Entscheidung beiträgt. Beurteile an den beiden Beiträgen aus dem Protokoll, wie weit der Bürgerrat diesem Anspruch gerecht wird. Gehe auf die Chance ein, Gehör zu finden, und darauf, wie die Gründe die Beratung beeinflussen. Nenne außerdem eine Regel, die bei allen drei Verfahren den Zugang zur öffentlichen Diskussion eröffnet.\n\n**B.** Ein Zeitungsleser folgert: „Der Stadtrat hat jedes Wort übernommen. Damit ist bewiesen, dass die Argumente des Bürgerrats den Stadtrat überzeugt haben.“ Prüfe diesen Schluss rückwärts vom Ergebnis aus. Entwirf dazu zwei kurze, mit dem Bericht vereinbare Verläufe der Ratsberatung. Bei einem soll die Prüfung eines Grundes den Ausschlag geben, beim anderen ein anderer Einfluss. Nenne eine zusätzliche Quelle, mit der sich die beiden Erklärungen besser unterscheiden ließen.\n\n**C.** Beurteile den Wechsel vom bisherigen Verfahren „Rat“ zum Verfahren „Abstimmung“ jeweils aus Sicht der Identitätstheorie, der Pluralismustheorie und der deliberativen Demokratietheorie. Erkläre für jedes Urteil, wie die Theorie das Volk, die Rolle von Vertretungen und den Umgang mit unterschiedlichen Interessen versteht. Beziehe dich jeweils auf eine konkrete Änderung des Verfahrens. Nenne außerdem eine mögliche Änderung am Verkehrsvorschlag, die bei der Abstimmung nicht zur Wahl stünde und die im Protokoll noch nicht vorgeschlagen wurde.\n\n**D.** Empfiehl der Stadt eines der drei Verfahren für künftige Verkehrsregeln. Beurteile zunächst, was dein Verfahren im Streit um die Innenstadt leisten könnte und welchen Nachteil es hätte. Wäge dann anhand von zwei benannten demokratischen Maßstäben einen Grund für deine Wahl gegen je einen starken Grund für die beiden anderen Verfahren ab. Stütze alle drei Gründe auf das Material und begründe, was für dich den Ausschlag gibt. Nenne zum Schluss eine konkrete Bedingung, unter der du deine Empfehlung ändern würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Deliberative Theorie und Bürgerrat**\n\nIm öffentlichen Austausch erfährt man Tatsachen und Sichtweisen, die man vorher nicht kannte, und muss die eigene Position begründen. Gründe können geprüft und widerlegt werden, sodass sich Urteile ändern. Eine Entscheidung ist dann besser gerechtfertigt, weil sie nicht nur auf Mehrheit oder Macht beruht, sondern auf Gründen, die auch Unterlegene nachvollziehen und kritisieren können.\n\n- **Lieferfahrer:** Er wird gehört, sein Grund (lange Wege mit schweren Kisten) wird geprüft und verändert die Empfehlung. Das entspricht dem Anspruch gut.\n- **Hotelbeschäftigte:** Sie darf zwar sprechen, ihr Grund (kein Bus nach der Spätschicht) wird aber nicht geprüft. Die Forderung nach einer Untersuchung beendet die Beratung, statt sie anzustoßen. Die Zahl der Betroffenen kann wichtig sein, aber der Bürgerrat versucht nicht einmal, sie zu klären. Hier wird er dem Anspruch nicht gerecht.\n\n**Zugangsregel:** Bei allen drei Verfahren können Betroffene den Entwurf vor der Entscheidung öffentlich schriftlich oder mündlich kommentieren.\n\n**B. Der Schluss des Lesers**\n\nVom Ergebnis „Text unverändert beschlossen“ kann man nicht sicher auf die Ursache zurückschließen, weil verschiedene Wege dahin führen.\n\n- **Verlauf 1:** Im Rat wird bezweifelt, dass die Lieferausnahme nötig ist. Man prüft die Entfernungen nach, die Zweifelnden sind überzeugt, und der Rat stimmt zu.\n- **Verlauf 2:** Die Ratsmehrheit hat sich vorher abgesprochen, den Text zu übernehmen, um vor der nächsten Wahl keinen Streit mit dem Händlerverband zu bekommen. Die Argumente des Bürgerrats spielen keine Rolle.\n\n**Zusätzliche Quelle:** Das Wortprotokoll der Ratsberatungen samt der öffentlichen Antwort auf die Empfehlung. Man könnte sehen, ob Gründe geprüft wurden und sich Positionen dabei geändert haben. Beweisen würde auch das nicht alles, weil Gründe nachgeschoben sein können.\n\n**C. Wechsel von „Rat“ zu „Abstimmung“**\n\n- **Identitätstheorie:** Das Volk ist die Gesamtheit der Bürger mit einem Gemeinwillen. Vertretungen sieht sie kritisch, und Sonderinteressen sollen hinter dem gemeinsamen Besten zurückstehen. Weil statt des Ratsbeschlusses alle Stimmberechtigten selbst entscheiden, wird das Verfahren demokratischer. Grenze: Den Text schreibt die Verwaltung und niemand kann ihn ändern, und eine Mehrheit ist nicht automatisch der Gemeinwille.\n- **Pluralismustheorie:** Das Volk besteht aus Menschen und Gruppen mit verschiedenen berechtigten Interessen. Vertretungen und Verbände sind nötig, um diese einzubringen und auszugleichen. Weil die Verhandlungen mit Verbänden und Unorganisierten und die Änderbarkeit wegfallen, wird das Verfahren eher weniger demokratisch. Ein Kompromiss wie eine Lieferzeit am Morgen ist nicht mehr möglich. Zwar hat jede Person eine gleiche Stimme, aber eine kleine Gruppe kann einfach überstimmt werden.\n- **Deliberative Theorie:** Das Volk sind Menschen, die ihre Urteile im öffentlichen Austausch bilden. Vertretungen sind sinnvoll, wenn sie dort Gründe prüfen und sich rechtfertigen. Unterschiedliche Interessen sollen als Gründe vorgebracht und geprüft werden. Weil niemand den Entwurf nach Einwänden ändern kann und die Ratsverhandlungen entfallen, ist der Wechsel eher ein Verlust. Die öffentliche Debatte bleibt aber möglich und kann das Ja oder Nein beeinflussen.\n\n**Nicht wählbare Änderung:** eine Ausnahme vom Fahrverbot für ambulante Pflegedienste.\n\n**D. Empfehlung: Bürgerrat**\n\nIm Innenstadtstreit kann er Anliegen sichtbar machen und den Text verbessern, wie bei der Lieferausnahme. Nachteile: Das Verfahren dauert einen Monat länger, und die Auswahl garantiert nicht, dass jeder Einwand geprüft wird (Hotelbeschäftigte).\n\nMeine Maßstäbe sind die **öffentliche Prüfung von Gründen** und die **politische Gleichheit**.\n\n- **Für den Bürgerrat (Prüfung von Gründen):** Es gibt eine zusätzliche öffentliche Beratung, ein Grund hat dort den Text verändert, und der Rat muss öffentlich antworten. Danach kann er immer noch verhandeln und ändern.\n- **Starker Grund für „Rat“ (politische Gleichheit):** Der Rat ist von den Stimmberechtigten gewählt, der Bürgerrat nur ausgelost. Der Rat hört schon heute öffentlich auch Menschen ohne Verband an und ist schneller.\n- **Starker Grund für „Abstimmung“ (politische Gleichheit):** Alle Stimmberechtigten haben eine gleich zählende Stimme und entscheiden verbindlich.\n\n**Abwägung:** Für mich gibt den Ausschlag, dass bei einem Verkehrsverbot sehr verschiedene Alltagslagen betroffen sind und man den Text daran anpassen können muss. Das geht bei der Abstimmung nicht. Gegenüber dem Rat allein bringt der Bürgerrat eine weitere Gelegenheit, solche Gründe zu prüfen. Die gleiche Wahl bleibt erhalten, weil am Ende der gewählte Rat entscheidet. Dafür nehme ich den Monat in Kauf.\n\n**Bedingung für eine Änderung:** Wenn sich zeigt, dass der Bürgerrat wiederholt Anliegen wie das der Hotelbeschäftigten ungeprüft übergeht und der Rat nur formal antwortet, würde ich das Verfahren „Rat“ empfehlen, weil der zusätzliche Monat dann keinen Gewinn bringt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung „Eine autofreie Mitte für Erlenhafen?“ ist nach meiner Bewertung gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Deliberation** | 3 / 3 | Urteilswandel und Rechtfertigung erklärt, die ungleiche Prüfung beider Beiträge klar herausgearbeitet, Zugangsregel genannt |\n| **B. Schluss des Lesers** | 3 / 3 | Zwei vereinbare Verläufe, einmal ein geprüfter Grund, einmal Wahltaktik; passende Quelle mit ihrer Grenze |\n| **C. Drei Theorien** | 3 / 3 | Jedes Urteil mit Volk, Vertretung, Interessen und einer konkreten Änderung begründet; neue Ausnahme für Pflegedienste |\n| **D. Empfehlung** | 3 / 3 | Wirkung und Nachteil, Abwägung gegen beide Alternativen, klare Bedingung für einen Wechsel |\n\n**Vergleich mit der Musterlösung**\n- **A:** Die Musterlösung betont, dass alle ihre Gründe **gleichberechtigt** vorbringen können müssen. Du zeigst das am Beispiel, könntest das Wort aber schon in die Erklärung der Theorie aufnehmen.\n- **C:** Bei der Identitätstheorie kommt sie wie du zu dem Ergebnis, dass die Abstimmung die Selbstbestimmung stärkt. Das ist kein Widerspruch zu deiner Antwort im Feiertagsfall: Dort entschied das Volk schon vorher selbst, hier kommt die Entscheidung erst durch den Wechsel zu ihm.\n- **D:** Sie empfiehlt ebenfalls den Bürgerrat, lässt die anderen Verfahren aber bei guter Begründung genauso gelten.\n\n**Ein Tipp zum Schärfen:** In D ist dein Gegengrund „gewählt statt ausgelost“ der schwächere, denn auch beim Bürgerrat entscheidet am Ende der gewählte Rat, wie du selbst bemerkst. Stärker ist der Punkt, dass der Rat ohne zusätzlichen Monat direkt auf Einwände reagieren und den Text ändern kann.\n\nAls Nächstes käme **„Utopie, Dystopie und Prognose unterscheiden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 24.3
+   }
+  }
+ ]
+}

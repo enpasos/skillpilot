@@ -1,0 +1,856 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ee4986df-95d4-5e34-8db8-0cbfd2d45198",
+ "label": "what-a-survey-can-tell-us",
+ "title": "Was eine Umfrage aussagt",
+ "taskId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+ "contentSha256": "sha256:86778d02aa63acf5169827e68bbc8bf0cd4d1843ffcf887767a596b95d120d42",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 140,
+   "firstGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+   "chosenBy": "backend",
+   "startedInTurn": 139
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+     "completed": true,
+     "turn": 142,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+     "completed": true,
+     "turn": 147,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 143,
+   "conversation": 29,
+   "stoppedAtGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 144,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:81751d440022e7ac0b525b418d5b891b7712d261aeb4b3956e05d6c4bfaea192",
+    "rubricRevision": "sha256:4ea9e7b6ef472134ec36cd433110e8f915f7a18e94e436e94587e07c2272cd50",
+    "fingerprint": "sha256:0c0c5d895f0aa64fd87198f0084d07e88d9e003191e63d8d52d36028c9c264a7",
+    "passedAt": "2027-01-01T11:54:39.439946Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 148,
+   "taskCoverage": 1,
+   "handedInTurn": 149,
+   "evaluatedInTurn": 149,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 149,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 149,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:81751d440022e7ac0b525b418d5b891b7712d261aeb4b3956e05d6c4bfaea192",
+    "rubricRevision": "sha256:4ea9e7b6ef472134ec36cd433110e8f915f7a18e94e436e94587e07c2272cd50",
+    "fingerprint": "sha256:0c0c5d895f0aa64fd87198f0084d07e88d9e003191e63d8d52d36028c9c264a7",
+    "passedAt": "2027-01-01T11:54:39.439946Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+   "toTitle": "Eine politische Frage eingrenzen und Quellen auswählen",
+   "to": {
+    "block": "researching-a-political-question",
+    "unitId": "962ca1b4-5eab-598c-89da-98fe054cd6de"
+   },
+   "turn": 149,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 139,
+   "goalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 147,
+   "goalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 149,
+   "goalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:52:31.419Z",
+   "endedAt": "2027-01-01T11:53:14.762Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:53:15.624Z",
+   "endedAt": "2027-01-01T11:54:44.914Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "330f9d87-4df4-51f5-8482-092230699f8a": "Eine kleine Umfrage planen",
+  "ee4ace68-9d2a-585f-b9a9-66da6cf06159": "Zahlen einer Umfrage lesen und prüfen",
+  "2e940d79-00ff-55dd-bc25-f4cdb94ed907": "Eine App und längere Öffnungszeiten für die Schulmensa",
+  "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee": "Eine politische Frage eingrenzen und Quellen auswählen",
+  "df79930a-f436-5527-8f37-f2f3aa39aa7b": "Das erste Video der Schulband",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.5434,
+  "learnerUsd": 0.1116,
+  "totalUsd": 0.655
+ },
+ "startedAt": "2027-01-01T11:52:31.419Z",
+ "finishedAt": "2027-01-01T11:54:44.914Z",
+ "transcript": [
+  {
+   "index": 139,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kommentare, Cybermobbing, Verabredungen**\n\n- **K** übt sachliche Kritik: Es geht um den Ton („Das Schlagzeug übertönt den Gesang“), und K bittet um eine Änderung. Das ist eine Meinungsäußerung nach Art. 5 Abs. 1 GG.\n- **L** beleidigt Jule als Person („lächerliche Versagerin“) und sagt nichts zur Sache. Die Meinungsfreiheit findet im Recht der persönlichen Ehre eine Schranke (Art. 5 Abs. 2 GG).\n\nDer eine Kommentar am Montag ist noch kein Mobbing. Danach sehe ich aber diese Anzeichen für Cybermobbing:\n\n- Es wiederholt sich („Dienstag bis Freitag“, „täglich“).\n- Mehrere gehen gegen eine Person vor („L und mehrere andere“).\n- Sie machen weiter, obwohl Jule sie gebeten hat aufzuhören.\n- Gesperrte kommen mit neuen Konten zurück.\n- Es passiert öffentlich im Netz, und Jule ist belastet („wird mir ganz unwohl“).\n\n**Warum gibt sie die Verabredungen ab?** Jule singt weiter gern, es liegt also vermutlich nicht an der Musik. Ihr wird unwohl, sobald das Handy eine neue Nachricht anzeigt. Wer die Probe in den Kommentaren verabredet, muss dort lesen und antworten, bekommt Meldungen und könnte auf neue Angriffe stoßen. Das ist aber nur meine Vermutung.\n\n**Frage an Jule:** „Wäre es für dich anders, wenn du die Probe irgendwo verabreden könntest, wo L und die anderen nicht schreiben können, oder wären dir auch dort die Nachrichten zu viel?“\n\n**B. Handlungen**\n\n- **Schreibende** (L und die anderen): sofort aufhören und ihre Beleidigungen löschen. Dann kommen für Jule keine neuen Angriffe dazu, und die alten sind nicht mehr für alle sichtbar.\n- **Mitlesende:** nicht liken oder weiterleiten, die Beiträge melden und Jule privat oder persönlich zeigen, dass sie zu ihr stehen. Sie können auch anbieten, Screenshots als Belege zu sichern und mit ihr zu einer erwachsenen Vertrauensperson zu gehen. Dann ist Jule nicht allein und muss sich nicht selbst darum kümmern.\n- **Plattform:** die Angriffe ausblenden und die Konten sperren, auch die neuen. Die Kommentare würde ich **heute nicht ganz schließen**.\n\n**Abwägung:** Schließen schützt Jule am sichersten vor neuen Angriffen unter dem Video. Dann kann sich aber heute niemand mehr zur offenen Probe anmelden, denn eine andere öffentliche Anmeldung gibt es nicht. Jule muss die Verabredungen nicht selbst lesen, weil die Band das übernimmt. Ausblenden und Sperren kann sie deshalb vorerst ausreichend schützen. Der Nachteil ist, dass ein neuer Angriff kurz sichtbar sein kann, bevor er ausgeblendet wird.\n\n**Anders entscheiden würde ich**, wenn trotz Sperren so schnell neue Angriffe kommen, dass man sie nicht zeitnah ausblenden kann. Dann wäre Jules Schutz wichtiger, und die Kommentare sollten bis morgen zu.\n\n**C. Das Foto**\n\nDer Vorschlag reicht nicht.\n\n- **Tom:** Auch ohne Gesicht ist er durch das Namensschild mit vollem Namen erkennbar. Es bleibt also sein Bildnis. Er hat nicht zugestimmt, und keine Ausnahme greift. Nach § 22 KUG darf das Foto so nicht ins öffentliche Video.\n- **Kim:** hat dem öffentlichen Video zugestimmt, das ist in Ordnung.\n- **Fotografin:** Sie hat Bearbeiten, Kopieren und die Verwendung im öffentlichen Video erlaubt, damit sind ihre Rechte geklärt. Für Tom kann sie aber nicht zustimmen.\n\n**Zuschnitt:** Die Schule schneidet Tom komplett weg, samt Namensschild, Körper und Kleidung, sodass nur Kim zu sehen ist. Weil die beiden mit etwas Abstand stehen, sollte das gehen. Den Ausschnitt darf sie ändern, weil die Fotografin ausdrücklich das Bearbeiten erlaubt hat.\n\n**D. Die Musik**\n\nDie Behauptung stimmt nicht für die gesamte Musik.\n\n- **Lied:** Das Video ist für alle jederzeit im Netz abrufbar. Das ist öffentliche Zugänglichmachung nach § 19a UrhG, weil man es von Orten und zu Zeiten seiner Wahl ansehen kann. Der Verlag hat das erlaubt, ebenso das Kopieren und das Verbinden mit den Bildern. Der Fachbegriff für die Erlaubnis zum Verbinden ist **Filmherstellungsrecht**.\n- **Zustimmung der Band:** Sie gilt nur für die Aufnahme und Veröffentlichung ihrer eigenen Darbietung, nicht für fremde Aufnahmen.\n- **Klavieraufnahme:** Zu klären sind die Rechte der Person, die Klavier spielt (Darbietung), und die des Herstellers der Aufnahme (Tonaufnahme). Falls das gespielte Stück geschützt ist und nicht von der Verlagserlaubnis erfasst wird, auch die Rechte an der Musik. Die Erlaubnis muss das Verbinden mit den Bildern, das Kopieren und das öffentliche Zugänglichmachen umfassen.\n\n**Fassung ohne weitere Erlaubnisse:** Die Band nimmt die fremde Klavieraufnahme heraus und behält nur ihre eigene Darbietung des Liedes. Dafür liegen die Erlaubnis des Verlags und die Zustimmung aller Bandmitglieder vor.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Das erste Video der Schulband“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kommentare | 3/3 | Ks Sachkritik und Ls Beleidigung am Wortlaut getrennt, Mobbing-Anzeichen belegt, den Rückzug mit den Kommentarmeldungen erklärt und eine prüfende Frage gestellt |\n| **B** Schutz | 3/3 | Drei Handlungen mit ihrem Nutzen für Jule, echte Abwägung und eine Bedingung für das andere Urteil |\n| **C** Foto | 3/3 | Tom bleibt durch das Namensschild erkennbar, alle drei Personen geprüft, passender Zuschnitt und Bearbeitungserlaubnis begründet |\n| **D** Musik | 3/3 | § 19a angewendet, Bandzustimmung von den Rechten an der fremden Aufnahme getrennt, Filmherstellungsrecht genannt |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **B:** Die Musterlösung stellt als ein mögliches Urteil das Schließen vor, weil sich Sperren mit neuen Konten umgehen lassen. Sie nennt dein Offenlassen ausdrücklich als ebenso möglich. Entscheidend ist die Abwägung, und die hast du geliefert, sogar mit dem Nachteil deiner Lösung.\n- **A:** Die Musterlösung fragt Jule, ob sie die Verabredungen wieder übernehmen würde, wenn sie dafür keine öffentlichen Kommentare lesen müsste. Deine Frage prüft dasselbe und lässt zusätzlich die Möglichkeit offen, dass ihr schon die Nachrichten selbst zu viel sind.\n\nAls Nächstes käme **„Eine kleine Umfrage planen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 21.4
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine kleine Umfrage planen\n\nEs geht darum, wen du befragst und wie du fragst, ohne die Antworten zu lenken.\n\nAn der erfundenen Lindenhofschule schlägt eine Schülerin vor, statt des Schulgongs eine kurze Melodie erklingen zu lassen. Die Schülerzeitung will wissen, was die Schülerinnen und Schüler davon halten. Sie hat Zeit, 40 Personen zu befragen.\n\n**Reicht es, wenn die Redaktion dafür im Schulchor nachfragt? Warum oder warum nicht?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, das reicht nicht, weil im Chor vor allem Leute sind, denen Musik wichtig ist, und die finden eine Melodie vielleicht viel öfter gut als der Rest der Schule. Man sollte die 40 besser aus verschiedenen Klassenstufen mischen, auch mit Leuten, die nichts mit Musik zu tun haben, zum Beispiel per Los.",
+   "coach": [
+    "Ja, genau. Du hast das Problem erkannt: Im Chor sind Musikfreunde wahrscheinlich stärker vertreten, und das kann das Ergebnis in Richtung Melodie verschieben. Man nennt das eine **Verzerrung**. Das Los ist eine gute Lösung, vor allem wenn aus einer Liste **aller** Schülerinnen und Schüler gezogen wird. Dann hat jede Person die gleiche Chance.\n\nJetzt kannst du das auf einen neuen Fall anwenden und eine Umfrage selbst planen, einschließlich der Art, wie man fragt.\n\n### Warum bleiben die Plätze in der Theatergruppe leer?\n\nAn der erfundenen Birkenschule gibt es eine Theatergruppe. Sie probt mittwochs nach dem Unterricht. Die Leiterin will herausfinden, warum Schülerinnen und Schüler, die zurzeit nicht mitmachen, der Gruppe fernbleiben.\n\nEin Mitglied schlägt vor, nach der nächsten Probe alle Anwesenden zu fragen. Für die Umfrage hat es schon eine Frage aufgeschrieben:\n\n> „Hast du wegen der ungünstigen Probezeit und der schwierigen Texte keine Lust mitzumachen?“\n\nDie Schule kann für die Auswahl eine Liste aller Schülerinnen und Schüler und eine aktuelle Mitgliederliste nutzen. Zeit ist für höchstens 35 Befragte.\n\n**a)** Bestimme die Grundgesamtheit (die Gruppe, über die man etwas erfahren will). Erkläre, warum der Vorschlag zur Auswahl der Befragten das Ziel verfehlt.\n\n**b)** Plane, wie du die Stichprobe (die ausgewählten Befragten) auswählst und die Antworten einsammelst. Begründe beide Schritte.\n\n**c)** Stell dir vor, jemand antwortet auf die vorgeschlagene Frage mit Nein. Zeige an zwei verschiedenen möglichen Gründen für das Fernbleiben, warum die Leiterin daraus wenig erfährt. Nenne außerdem ein Wort, das die Antwort lenken kann.\n\n**d)** Schreibe eine neutrale Frage, mit der die Leiterin auch Gründe erfahren kann, an die sie bisher nicht gedacht hat. Erkläre, wie die Befragten darauf antworten sollen.\n\nDu kannst in Stichpunkten antworten. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Grundgesamtheit: alle Schülerinnen und Schüler der Birkenschule, die zurzeit **nicht** in der Theatergruppe sind.\n- Der Vorschlag verfehlt das Ziel, weil nach der Probe nur die da sind, die mitmachen. Über die Gründe fürs Fernbleiben können sie kaum etwas sagen, und gerade die Gesuchten werden gar nicht gefragt.\n\n**b)**\n- Auswahl: Ich nehme die Liste aller Schülerinnen und Schüler, streiche die Namen von der Mitgliederliste und lose aus dem Rest 35 aus. So hat jedes Nichtmitglied die gleiche Chance, und es werden nicht nur Freunde von Mitgliedern oder Theaterfans gefragt.\n- Einsammeln: Die 35 bekommen in der Klasse einen kurzen anonymen Zettel, den sie in eine geschlossene Box werfen. Anonym, weil man sich vielleicht nicht traut, der Leiterin direkt zu sagen, dass man die Gruppe langweilig findet oder Angst vor dem Auftreten hat. Außerdem würde ich eine Woche später alle 35 noch mal erinnern (ohne zu wissen, wer schon abgegeben hat), damit möglichst viele antworten.\n\n**c)**\n- Beispiel 1: Jemand hat mittwochs Fußballtraining, findet die Texte aber nicht schwierig. Dann kann er „Nein“ sagen, weil nicht beides zutrifft, obwohl die Zeit für ihn ein Problem ist.\n- Beispiel 2: Jemand traut sich nicht, vor Publikum zu spielen. Auch er sagt „Nein“, und die Leiterin erfährt diesen Grund gar nicht.\n- Sie weiß also bei einem Nein nicht, ob die Zeit, die Texte, beides oder etwas ganz anderes gemeint ist. In der Frage stecken zwei Gründe auf einmal.\n- Lenkendes Wort: „ungünstigen“ (auch „schwierigen“), weil es schon vorgibt, dass die Zeit schlecht ist.\n\n**d)**\n- Frage: „Aus welchen Gründen machst du zurzeit nicht in der Theatergruppe mit?“\n- Antwort: frei in eigenen Worten auf ein paar Zeilen, mehrere Gründe sind erlaubt. Es werden keine Antworten zum Ankreuzen vorgegeben, damit auch Gründe auftauchen können, an die die Leiterin nicht gedacht hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert.\n\n- **Wer wird befragt:** Du hast die Grundgesamtheit genau auf die Nichtmitglieder eingegrenzt und erklärt, warum die Befragung nach der Probe gerade diese verfehlt.\n- **Auswahl und Einsammeln:** Das Los aus der bereinigten Liste und die anonyme Box hast du gut begründet. Die Erinnerung an alle hilft, mehr Antworten zu bekommen, ohne die Anonymität aufzugeben.\n- **Fragen ohne Lenken:** Du hast gezeigt, dass zwei Gründe in einer Frage stecken und was ein Nein offenlässt. Deine offene Frage lässt auch unerwartete Gründe zu.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme das Thema **„Zahlen einer Umfrage lesen und prüfen“**.\n\n**Ist es okay, wenn wir so weitermachen, oder möchtest du noch Fragen zur Umfrageplanung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Lernziel „Eine kleine Umfrage planen“ ist gespeichert, du hast heute richtig gut gearbeitet.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Lerneinheit ist **1 Lernkarte** fällig. Übe sie bitte im Kartenfenster und melde dich danach, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "ee4986df-95d4-5e34-8db8-0cbfd2d45198",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 61,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zahlen einer Umfrage lesen und prüfen**\n\nAn der erfundenen Feldschule fragt die Schülerzeitung im Herbst und im Frühjahr: „Soll es auf dem Schulhof einen Ruhebereich geben?“ Beide Male wird unter allen Schülerinnen und Schülern neu ausgelost.\n\n| | Herbst | Frühjahr |\n|---|---|---|\n| ausgelost | 40 | 40 |\n| Frage beantwortet | 40 | 30 |\n| davon Ja | 16 | 18 |\n\nIm Frühjahr schreibt die Zeitung: **„Die Zustimmung ist um 20 % gestiegen.“**\n\n**Was meinst du: Stimmt dieser Satz?** Schreib einfach deine erste Idee mit deinem Rechenweg auf. Sie muss noch nicht perfekt sein. Wenn dir Prozentrechnen oder der Begriff „Prozentpunkte“ noch unklar ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Satz stimmt so nicht. Herbst: 16/40 = 40 %, Frühjahr: 18/30 = 60 %, das sind **20 Prozentpunkte** mehr, aber in Prozent ist es ein Anstieg um 20/40 = 50 %.\n\nAußerdem haben im Frühjahr 10 Ausgeloste nicht geantwortet. Wenn die alle Nein oder gar nichts sagen würden, wären es nur 18/40 = 45 %, und wenn alle Ja sagen würden 28/40 = 70 %. Man weiß also nicht sicher, wie stark die Zustimmung wirklich gestiegen ist.",
+   "coach": [
+    "Sehr gut, deine Rechnung stimmt. Du hast **Prozentpunkte** (60 − 40 = 20) und **Prozent** (20 von 40, also 50 %) sauber getrennt.\n\nAuch dein Gedanke zu den fehlenden Antworten trifft: Unter allen 40 Ausgelosten kann der Ja-Anteil im Frühjahr zwischen 45 % und 70 % liegen. Wichtig ist dabei, von wem die Rede ist: Die 60 % gelten nur für die **Antwortenden**.\n\nJetzt ein neuer Fall, bei dem es stärker darum geht, was man aus einer Umfrage schließen darf.\n\n### Wie beliebt ist der Schulpodcast?\n\nDas Team eines Podcasts an der erfundenen Hangschule möchte wissen, wie beliebt seine Sendung ist. Ein Podcast ist eine Reihe von Tonaufnahmen, die man anhören kann, wann man möchte. Das Team lädt am Ende einer Folge zur Umfrage ein. Nur dort erfährt man von der Umfrage.\n\nAlle 60 Teilnehmenden beantworten beide Fragen einmal. Die Ergebnisse sind Modelldaten.\n\n| Frage | Ja | Nein |\n|---|---|---|\n| Hast du in der vergangenen Schulwoche mindestens eine Folge gehört? | 42 | 18 |\n| Möchtest du, dass es den Podcast weiterhin gibt? | 54 | 6 |\n\n**a)** Berechne für jede Frage den Anteil der Ja-Stimmen in Prozent. Fasse jedes Ergebnis in einem Satz zusammen, der deutlich macht, auf wen es sich bezieht.\n\n**b)** Berechne den Abstand zwischen den beiden Ja-Anteilen in Prozentpunkten. Ein Teammitglied meint: „Genau so viele Prozent der Teilnehmenden haben letzte Woche nichts gehört, wollen aber, dass es weitergeht.“ Prüfe das Wort „genau“. Weißt du, wie die einzelnen Personen beide Fragen zusammen beantwortet haben?\n\n**c)** Für die Schulzeitung ist die Überschrift „Fast die ganze Schule will unseren Podcast behalten“ geplant. Prüfe sie anhand der Einladung und der Ergebnisse. Schreibe eine Überschrift, die durch die Umfrage gedeckt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Gehört: 42/60 = 0,7 = **70 %**. Von den 60 Teilnehmenden an der Umfrage haben 70 % in der vergangenen Schulwoche mindestens eine Folge gehört.\n- Weiterführen: 54/60 = 0,9 = **90 %**. Von den 60 Teilnehmenden möchten 90 %, dass es den Podcast weiterhin gibt.\n\n**b)** 90 % − 70 % = **20 Prozentpunkte**.\n\nDas Wort „genau“ stimmt so nicht, weil man nicht weiß, wie die einzelnen Personen beide Fragen zusammen beantwortet haben. 18 haben nichts gehört und 54 wollen, dass es weitergeht.\n- Mindestens: 54 + 18 − 60 = 12 Personen gehören zu beiden Gruppen, also 12/60 = 20 %.\n- Höchstens: Alle 18, die nichts gehört haben, wollen den Podcast behalten, also 18/60 = 30 %.\n\nEs sind also zwischen 20 % und 30 %. Die 20 % sind nur der kleinste mögliche Wert. Kontrolle: Bei 12 wären es 42 mit Gehört und Ja, 12 mit Nicht gehört und Ja, 6 mit Nicht gehört und Nein. Das ergibt zusammen 60.\n\n**c)** Die Überschrift ist nicht gedeckt. Von der Umfrage hat man nur am Ende einer Folge erfahren, also haben vor allem Leute mitgemacht, die den Podcast hören und wahrscheinlich mögen. Sie haben sich außerdem selbst entschieden mitzumachen. Die 60 stehen deshalb nicht für die ganze Schule. Wie viele Schüler die Schule hat, weiß ich auch nicht.\n\nNeue Überschrift: **„54 von 60 Teilnehmenden unserer Podcast-Umfrage wollen, dass es den Podcast weiterhin gibt“**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr starke Abgabe, alles stimmt.\n\n- **a)** 70 % und 90 % sind richtig, und deine Sätze sagen klar, dass es um die 60 Teilnehmenden geht.\n- **b)** 20 Prozentpunkte stimmt. Du hast sogar mehr gezeigt als verlangt: Die Gruppe „nichts gehört, aber weitermachen“ liegt zwischen 12 und 18 Personen, also zwischen 20 % und 30 %.\n- **c)** Du hast die beiden Probleme erkannt: Eingeladen wurde nur am Ende einer Folge, und alle haben selbst entschieden, ob sie mitmachen. Deine Überschrift ist gedeckt.\n\nEin kleiner Tipp: „54 von 60“ ist am stärksten, wenn Leser auch erfahren, dass nur am Ende einer Folge eingeladen wurde. Das kann zum Beispiel im ersten Satz des Artikels stehen.\n\n**„Zahlen einer Umfrage lesen und prüfen“ beherrschst du nach meiner Einschätzung, und das ist gespeichert.**\n\nAls Nächstes käme die Prüfung **„Eine App und längere Öffnungszeiten für die Schulmensa“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ee4ace68-9d2a-585f-b9a9-66da6cf06159",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine App und längere Öffnungszeiten für die Schulmensa**\n\nDas ist eine Prüfung mit **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\nAn der erfundenen Kastanienschule bestellt man das Mittagessen bisher am Tresen der Mensa. Die Schule überlegt, zusätzlich Bestellungen über eine App anzunehmen. Außerdem könnte die Mensa nach der letzten Mittagspause eine halbe Stunde länger geöffnet bleiben. Über beide Änderungen kann die Schule getrennt entscheiden.\n\n**Aus dem Bericht der Schülerzeitung**\n\n„Am Dienstag haben wir in der frühen und in der späten Mittagspause Schülerinnen und Schüler in der Schlange vor der Mensakasse angesprochen. Niemand wurde zweimal gefragt. Auf unserem Zettel stand nur eine Frage.\n‚Soll unsere Mensa endlich die praktische Bestellung per App anbieten und länger öffnen?‘\nMan konnte Ja oder Nein ankreuzen. Einige wollten den Zettel nicht ausfüllen.“\n\n| Modelldaten | frühe Pause | späte Pause |\n|---|---|---|\n| angesprochen | 36 | 64 |\n| Frage beantwortet | 28 | 45 |\n| davon Ja | 21 | 27 |\n| davon Nein | 7 | 18 |\n\n**Die geplante Überschrift**\n\n„Mehr als die Hälfte aller Schülerinnen und Schüler will beide Änderungen.“\n\nFür eine neue Umfrage möchte die Schule die Meinung ihrer gesamten Schülerschaft erfahren. Sie kann eine vollständige Schulliste für die Auswahl nutzen und höchstens 60 Personen einladen.\n\n**A.** Plane die Auswahl für die neue Umfrage. Nenne die Grundgesamtheit und beschreibe genau, wie du die Stichprobe bildest. Begründe, warum dein Verfahren die gesamte Schülerschaft fairer berücksichtigt als die Auswahl am Dienstag. Für eine fehlende ausgeloste Person meldet sich jemand freiwillig als Ersatz. Soll die Redaktion das Angebot annehmen? Begründe kurz.\n\n**B.** Auf einem abgegebenen Zettel steht Nein. Beschreibe zwei unterschiedliche Kombinationen von Meinungen zur Bestellung per App und zu den längeren Öffnungszeiten. Erkläre für jede Kombination, warum die Person Nein gesagt haben könnte. Formuliere für die neue Umfrage zwei neutrale Fragen mit passenden Antwortmöglichkeiten. Begründe, warum die Schule mit deinen Fragen die beiden Entscheidungen besser vorbereiten kann. Nenne außerdem ein Wort aus der bisherigen Frage, das die Antwort lenken kann.\n\n**C.** In welcher Pause war der Anteil der Ja-Stimmen unter den Antwortenden höher? Berechne beide Anteile in Prozent und ihren Abstand in Prozentpunkten. Fasse den Vergleich in einem Satz zusammen, der die Bezugsgruppen nennt. Gib außerdem an, in welcher Pause es insgesamt mehr Ja-Stimmen gab.\n\n**D.** Prüfe die geplante Überschrift. Behandle die abgegebenen Ja-Stimmen als Zustimmung zu beiden Änderungen. Wie viele der Personen ohne Antwort müssten mindestens dafür sein, damit mehr als die Hälfte aller am Dienstag Angesprochenen beide Änderungen will? Zeige deinen Rechenweg und erkläre, ob eine Mehrheit unter den Angesprochenen feststeht. Erkläre dann anhand des Befragungsortes, welche weitere Grenze für eine Aussage über die ganze Schule gilt. Formuliere zum Schluss eine belegbare Überschrift mit der Gesamtzahl der Ja-Stimmen und der Gesamtzahl der Antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Auswahl für die neue Umfrage**\n\n- **Grundgesamtheit:** alle Schülerinnen und Schüler der Kastanienschule.\n- **Stichprobe:** Ich nehme die vollständige Schulliste, gebe jedem Namen eine Nummer und lasse einen Zufallsgenerator 60 verschiedene Nummern ziehen. Diese 60 werden eingeladen.\n- **Warum fairer:** Jede Person hat die gleiche Chance, ausgewählt zu werden. Am Dienstag konnten nur Leute drankommen, die an diesem Tag in der Schlange vor der Mensakasse standen. Wer sein Essen mitbringt, die Mensa nicht nutzt oder nicht da war, hatte keine Chance.\n- **Freiwilliger Ersatz:** nicht annehmen. Die Person wurde nicht ausgelost, und wer sich selbst meldet, interessiert sich vielleicht besonders für das Thema. Das würde die Zufallsauswahl verzerren. Besser erinnert man die ausgeloste Person noch einmal und gibt sonst an, dass ihre Antwort fehlt.\n\n**B. Die Frage**\n\nZwei Kombinationen, die zu Nein führen können:\n1. **App ja, länger öffnen nein:** Die Person möchte per App bestellen, hält längere Zeiten aber für unnötig. Weil sie nicht beides will, kreuzt sie Nein an.\n2. **App nein, länger öffnen ja:** Die Person isst oft spät und will länger Zeit haben, möchte aber keine App, zum Beispiel weil sie kein Smartphone hat. Deshalb sagt sie Nein.\n\nNeue Fragen:\n1. „Soll die Mensa zusätzlich zur Bestellung am Tresen Bestellungen über eine App annehmen?“ Ja / Nein / Weiß nicht\n2. „Soll die Mensa nach der letzten Mittagspause eine halbe Stunde länger geöffnet bleiben?“ Ja / Nein / Weiß nicht\n\nSo sieht die Schule für jede Änderung einzeln, wie viele dafür sind, und kann getrennt entscheiden.\n\nLenkendes Wort in der alten Frage: **„endlich“**. Es klingt, als wäre die Änderung längst überfällig. Auch „praktische“ bewertet die App schon positiv.\n\n**C. Vergleich der Pausen**\n\n- Frühe Pause: 21/28 = 0,75 = **75 %**\n- Späte Pause: 27/45 = 0,6 = **60 %**\n- Abstand: 75 − 60 = **15 Prozentpunkte**\n\nIn der frühen Pause stimmten 75 % der 28 Antwortenden mit Ja, in der späten Pause 60 % der 45 Antwortenden.\n\nInsgesamt mehr Ja-Stimmen gab es in der **späten Pause** (27 gegenüber 21).\n\n**D. Die Überschrift**\n\n- Angesprochen: 36 + 64 = 100\n- Antworten: 28 + 45 = 73\n- Ja: 21 + 27 = 48, Nein: 7 + 18 = 25 (Kontrolle: 48 + 25 = 73)\n- Ohne Antwort: 100 − 73 = 27\n\nMehr als die Hälfte von 100 sind mindestens 51. Es müssten also 51 − 48 = **mindestens 3** der 27 Personen ohne Antwort für beide Änderungen sein.\n\nEine Mehrheit unter den Angesprochenen steht **nicht fest**. Sicher sind nur 48 von 100 (48 %), möglich wären bis zu 75 von 100 (75 %).\n\n**Weitere Grenze:** Befragt wurde nur in der Schlange vor der Mensakasse, und nur an einem Dienstag. Dort stehen vor allem Leute, die die Mensa nutzen. Sie haben vielleicht eine andere Meinung als Schüler, die nie dort essen. Über die ganze Schule kann man deshalb nichts Sicheres sagen.\n\n**Neue Überschrift:** „48 von 73 Antworten aus der Mensaschlange: Ja zur gemeinsamen Frage nach App und längerer Öffnung“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Auswahl | 3/3 | Du hast die Grundgesamtheit genannt und eine durchführbare Zufallsauswahl von 60 Personen beschrieben. Du hast erklärt, dass so auch Schüler eine Chance haben, die die Mensa nicht nutzen, und den freiwilligen Ersatz begründet abgelehnt. |\n| **B** Frage | 3/3 | Du hast zwei verschiedene Gründe für ein Nein erklärt, zwei getrennte neutrale Fragen formuliert und „endlich“ und „praktische“ als lenkend erkannt. |\n| **C** Vergleich | 3/3 | 75 %, 60 % und 15 Prozentpunkte sind richtig. Du hast die Bezugsgruppen genannt und Anteil und Anzahl auseinandergehalten. |\n| **D** Überschrift | 3/3 | Du hast gezeigt, dass mindestens 3 weitere Ja-Stimmen nötig wären und deren Meinung unbekannt ist. Auch die Grenze durch den Befragungsort und deine neue Überschrift stimmen. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Beim Auslosen nimmt sie Lose aus einer Schachtel, dein Zufallsgenerator ist genauso gut. Ein Gedanke daraus ergänzt D: Manche meiden die Mensa vielleicht gerade *wegen* der jetzigen Öffnungszeiten. Ihre Meinung wäre für die Entscheidung besonders wichtig.\n\n**Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.**\n\nAls Nächstes kommt das Thema **„Eine politische Frage eingrenzen und Quellen auswählen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+      "expectedStateVersion": 63,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 12.8
+   }
+  }
+ ]
+}

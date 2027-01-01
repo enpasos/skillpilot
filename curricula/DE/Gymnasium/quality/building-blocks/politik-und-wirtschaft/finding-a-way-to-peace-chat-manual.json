@@ -1,0 +1,1020 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ec01da7c-8ffb-5dd0-9a79-5f96be1dc221",
+ "label": "finding-a-way-to-peace",
+ "title": "Welcher Weg zum Frieden führt",
+ "taskId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+ "contentSha256": "sha256:4b095c2433d2f431ee991d330d51407a723b8601b18bbf50082b85593c1226c2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 210,
+   "firstGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 209
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+     "completed": true,
+     "turn": 217,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 213,
+   "conversation": 37,
+   "stoppedAtGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 38,
+   "turn": 214,
+   "newLearningSession": true,
+   "resumedAtGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e98776f0f12a334ba55b04e4b61033ea9d14128815b9274ec826d8d2243eb914",
+    "rubricRevision": "sha256:55031272a914c76c46559d3c64fd7044dcd225a8f95c7312eea11897e031bdb7",
+    "fingerprint": "sha256:d9e6a00851d88d3bab22e8bf69b5d8a4fa264573a01a1d1389bc4f4514aff4e1",
+    "passedAt": "2027-01-01T12:15:38.489879Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 219,
+   "taskCoverage": 1,
+   "handedInTurn": 220,
+   "evaluatedInTurn": 220,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 220,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 220,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e98776f0f12a334ba55b04e4b61033ea9d14128815b9274ec826d8d2243eb914",
+    "rubricRevision": "sha256:55031272a914c76c46559d3c64fd7044dcd225a8f95c7312eea11897e031bdb7",
+    "fingerprint": "sha256:d9e6a00851d88d3bab22e8bf69b5d8a4fa264573a01a1d1389bc4f4514aff4e1",
+    "passedAt": "2027-01-01T12:15:38.489879Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+   "toTitle": "Eine Tischlerei nahe der Grenze",
+   "to": {
+    "outside": true
+   },
+   "turn": 221,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 209,
+   "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 219,
+   "goalId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 221,
+   "goalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 37,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:12:41.790Z",
+   "endedAt": "2027-01-01T12:13:23.769Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 38,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:13:24.445Z",
+   "endedAt": "2027-01-01T12:16:18.822Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "154c40b7-9706-5c7d-ac09-0404291a54fa": "Wege zum Frieden vergleichen und einen Weg empfehlen",
+  "17c64049-d94d-5be4-89a1-08ccc0c93941": "Waffenstillstand am Staudamm",
+  "af5d398c-97c1-5d0c-bf28-806bf78ead39": "Eine Tischlerei nahe der Grenze",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit",
+  "c099f0ac-9983-5237-ab73-9d80b2da4aae": "Vorteile und Nachteile des Euro beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.7887,
+  "learnerUsd": 0.1559,
+  "totalUsd": 0.9446
+ },
+ "startedAt": "2027-01-01T12:12:41.790Z",
+ "finishedAt": "2027-01-01T12:16:18.822Z",
+ "transcript": [
+  {
+   "index": 209,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wege zum Frieden vergleichen und einen Weg empfehlen\n\nHier vergleichst du **Diplomatie, Sanktionen, Friedensmissionen und militärische Mittel** danach, was sie bewirken, was sie riskieren und ob sie rechtlich gerechtfertigt sind. Am Ende empfiehlst du, was Deutschland unterstützen sollte.\n\n**Der Einstiegsfall:** Zwei erfundene Staaten haben um eine Grenzbrücke gekämpft, und seitdem fährt der Schulbus nicht mehr. Beide Regierungen wollen die Gebühren für die Überfahrt kassieren. Im Moment schweigen die Waffen.\n\n**Was würdest du als Erstes versuchen, damit der Bus wieder über die Brücke kommt, und was könnte dabei schiefgehen?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung zu den vier Wegen und ihren Rechtsgrundlagen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 120
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 37,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wege zum Frieden vergleichen und einen Weg empfehlen\n\nStell dir vor: Zwei Modellstaaten haben um eine Grenzbrücke gekämpft, weil beide die Gebühren für die Überfahrt kassieren wollen. Jetzt schweigen die Waffen, aber der Schulbus fährt noch immer nicht. **Wie kommt der Bus wieder über die Brücke?**\n\nDafür gibt es vier Arten von Mitteln:\n\n- **Diplomatie:** reden und vermitteln, zum Beispiel über eine Teilung der Einnahmen\n- **Sanktionen:** Druck ohne Waffengewalt, zum Beispiel ein Lieferverbot\n- **Friedensmission:** etwa UN-Beobachter, die mit Zustimmung beider Seiten den Waffenstillstand überwachen\n- **Militärische Mittel:** zum Beispiel die Durchfahrt mit Soldaten erzwingen\n\n**Deine erste Idee:** Welches Mittel würdest du hier zuerst einsetzen? Was könnte es bewirken, und was könnte dabei schiefgehen?\n\nDu musst noch nicht alles richtig wissen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zuerst mit Diplomatie anfangen, also mit Gesprächen über eine Teilung der Brückengebühren, vielleicht mit einem neutralen Vermittler, weil damit der eigentliche Streitpunkt gelöst werden kann und der Bus dann wieder fährt. Schiefgehen könnte, dass eine Seite nicht nachgeben will oder nur zum Schein redet und der Bus so noch lange nicht fährt.",
+   "coach": [
+    "Das ist ein guter Anfang. Du setzt beim **eigentlichen Streit** an, den Gebühren, und nennst auch ein echtes Risiko: Eine Seite kann zum Schein reden und so Zeit gewinnen. Ein Vermittler hilft beiden, selbst eine Lösung zu finden, er kann sie aber nicht erzwingen.\n\nGenau da kommen die anderen Mittel ins Spiel:\n\n- **Sanktionen (Artikel 41 UN-Charta):** Hat der Sicherheitsrat eine Friedensbedrohung festgestellt (Artikel 39), kann er Maßnahmen ohne Waffengewalt beschließen, um Druck aufzubauen.\n- **Friedensmission:** Stimmen beide Seiten zu, kann sie den Waffenstillstand und die Überfahrt überwachen.\n- **Militärischer Zwang (Artikel 42):** Er ist auch gegen den Willen einer Seite möglich, wenn der Sicherheitsrat Mittel ohne Waffengewalt für unzureichend hält.\n\n**Jetzt du:** Angenommen, Staat A hält die Gespräche seit Wochen nur zum Schein hin und lässt die Schranke an der Brücke zu. Der Sicherheitsrat hat die Friedensbedrohung bereits festgestellt.\n\n1. Was könnten **Sanktionen** gegen Staat A bewirken, und wen könnten sie ungewollt treffen? Denk dir dafür ein konkretes Beispiel aus.\n2. Warum wäre es **riskant, die Brücke mit Soldaten zu öffnen**?\n3. Was würdest du als Nächstes tun, und welcher **Wert** ist dir dabei besonders wichtig?\n\nStichpunkte mit einem kurzen „weil“ reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Sanktionen, zum Beispiel ein Lieferverbot für Bauteile und Maschinen an Staat A, könnten Druck machen, weil der Streit für A dann teurer wird als das Nachgeben bei den Gebühren und A deshalb ernsthaft verhandelt. Ungewollt treffen könnte es die Bevölkerung, z. B. eine Busfirma in A, die keine Ersatzteile mehr bekommt, sodass auch dort Kinder nicht zur Schule kommen. Auch Firmen in anderen Ländern, die an A liefern, würden Geld verlieren.\n\n2. Die Brücke mit Soldaten zu öffnen ist riskant, weil A sich wehren könnte und der Waffenstillstand dann bricht. Dabei könnten Menschen sterben, die Brücke könnte zerstört werden, und der Streit um die Gebühren wäre trotzdem nicht gelöst. Außerdem ginge das nur mit einem Beschluss des Sicherheitsrats nach Art. 42, und ein ständiges Mitglied könnte ein Veto einlegen.\n\n3. Ich würde als Nächstes gezielte Sanktionen gegen A beschließen und gleichzeitig weiter Gespräche mit einem Vermittler anbieten. Die Sanktionen sollen enden, wenn A die Schranke öffnet und ernsthaft verhandelt. Wenn beide zustimmen, könnten UN-Beobachter die Überfahrt für den Schulbus überwachen. Am wichtigsten ist mir der Schutz von Menschenleben, weil ein neuer Kampf schlimmer wäre als eine längere Wartezeit. Der Nachteil ist, dass der Bus vielleicht noch eine Weile nicht fährt, deshalb würde ich eine vorläufige Ausnahme für den Schulbus aushandeln.",
+   "coach": [
+    "Das ist stark. Du erklärst bei den Sanktionen, **warum** sie wirken sollen und wen sie treffen können. Richtig ist auch, dass militärischer Zwang nach Artikel 42 am Veto eines ständigen Mitglieds scheitern kann. Deine Empfehlung hat ein klares Ziel, ein Ende der Sanktionen, einen Wert und einen ehrlich benannten Nachteil.\n\nOffen sind noch die **Friedensmission** und die Frage, was **Deutschland** nach dem Grundgesetz tun darf. Dafür bekommst du einen neuen Fall.\n\n### Medikamente für die Bergdörfer\n\nIm erfundenen Modellland T kämpfen die Regierung und eine bewaffnete Gruppe um die Bergregion. Beide haben einem Waffenstillstand und einer UN-Friedensmission zugestimmt. Trotzdem halten Kämpfer der Gruppe Lastwagen mit Medikamenten an, weil sie darin versteckte Waffen der Regierung befürchten. In den Dörfern gehen die Medikamente zur Neige.\n\nZwei Vorschläge:\n- **Gemeinsame Kontrolle:** Eine Vermittlerin vereinbart mit beiden Seiten, die Ladung gemeinsam zu prüfen.\n- **Bewaffneter Begleitschutz:** Die UN-Mission begleitet die Lastwagen. Der Sicherheitsrat hat ihr ausdrücklich erlaubt, zum Schutz unmittelbar bedrohter Menschen als letztes Mittel Waffengewalt einzusetzen. Sie muss unparteiisch handeln und darf keine Gebiete erobern.\n\nDeutschland erwägt, Soldaten für den Begleitschutz zu stellen. Der Einsatz gehört zu Deutschlands Aufgaben im Rahmen der UN und folgt deren Regeln. Für eine Entscheidung ist genug Zeit.\n\n**Rechtsauszüge**\n- **Art. 24 Abs. 2 Grundgesetz:** „Der Bund kann sich zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit einordnen […].“ Die UN sind ein solches System.\n- **§ 1 Abs. 2 und § 3 Abs. 1 Parlamentsbeteiligungsgesetz (vereinfacht):** Der Bundestag muss dem bewaffneten Auslandseinsatz vorher zustimmen. Die Bundesregierung muss die Zustimmung rechtzeitig vor Beginn beantragen.\n\n**Deine Aufgaben**\n\n**a)** Ein Offizier sagt: „Wenn unsere Mission Waffen einsetzen darf, dürfen wir auch das Hauptquartier der Gruppe erobern.“ Prüfe das. Was dürfte die Mission tun, wenn **Regierungssoldaten** das Personal der Lastwagen unmittelbar bedrohen und nichts anderes mehr hilft?\n\n**b)** Darf Deutschland sich am Begleitschutz beteiligen? Prüfe das mit Art. 24 Abs. 2 und erkläre, wer vor dem Einsatz was tun muss.\n\n**c)** Soll Deutschland vor allem die gemeinsame Kontrolle oder den Begleitschutz unterstützen? Nenne für jeden Weg eine mögliche Wirkung und ein Risiko. Entscheide dich dann mit einem Wert und sage, unter welcher Bedingung du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 37,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch nicht als gemeistert gespeichert, es fehlt noch der Fall mit den Medikamenten. Wenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“ und sag kurz, was du schon bearbeitet hast.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 38,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wege zum Frieden vergleichen und einen Weg empfehlen\n\n**Die Ausgangsfrage:** Zwei Modellstaaten haben um eine Grenzbrücke gekämpft, weil beide die Gebühren für die Überfahrt kassieren wollen. Jetzt schweigen die Waffen, aber der Schulbus fährt noch nicht. Wie kommt er wieder über die Brücke?\n\nDafür gibt es vier Wege:\n\n| Weg | Was passiert? | Beispiel an der Brücke |\n|---|---|---|\n| **Diplomatie** | Staaten verhandeln und treffen Vereinbarungen. | Deutschland vermittelt, und beide teilen sich die Gebühren. |\n| **Sanktionen** | Druck ohne Waffengewalt (Art. 41 UN-Charta) | Der Sicherheitsrat verbietet, Ersatzteile an die Firma zu liefern, die Fahrzeuge für die Sperre stellt. |\n| **Friedensmission** | Die UN überwacht mit einem Auftrag (Mandat) des Sicherheitsrats den Frieden. | Beobachter kontrollieren den Waffenstillstand, wenn beide Seiten zustimmen. |\n| **Militärische Mittel** | Zwang, auch gegen den Willen einer Seite (Art. 42) | Soldaten erzwingen die Durchfahrt. |\n\nAm Ende sollst du die Wege nach **Wirkung, Risiken und Rechtfertigung** vergleichen und begründet empfehlen, was Deutschland unterstützen sollte.\n\n**Dein erster Gedanke:** Welchen Weg würdest du an der Brücke zuerst versuchen? Nenne eine Sache, die er bewirken könnte, und eine, die dabei schiefgehen könnte.\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zuerst Diplomatie versuchen, zum Beispiel könnte Deutschland vermitteln, sodass beide Staaten sich die Gebühren teilen und der Schulbus wieder fahren kann. Schiefgehen könnte, dass eine Seite nur zum Schein verhandelt oder die Abmachung später bricht, weil niemand sie überwacht oder durchsetzt.",
+   "coach": [
+    "**Ein guter Anfang.** Du nennst eine konkrete Wirkung, nämlich dass beide durch das Teilen etwas gewinnen und der Bus wieder fährt. Und du erkennst zwei verschiedene Risiken: Scheinverhandlungen und eine gebrochene Abmachung.\n\nDein Hinweis „niemand überwacht oder setzt durch“ führt zu den anderen Mitteln:\n\n- **Überwachen** kann eine Friedensmission, wenn beide Seiten zustimmen. Unbewaffnete Beobachter melden Verstöße, können aber keine Sperre räumen.\n- **Druck machen** können Sanktionen. Sie können allerdings auch Unbeteiligte treffen.\n\nOb ein Mittel wirkt, ist aber nur die halbe Frage. Es muss auch **erlaubt** sein, und das prüfst du jetzt an einem neuen Fall. Du kannst ihn Teil für Teil bearbeiten.\n\n### Medikamente für die Bergdörfer\n\nIm erfundenen Modellland T kämpfen die Regierung und eine bewaffnete Gruppe darum, wer die Bergregion regiert. Beide haben einem Waffenstillstand und einer UN-Friedensmission zugestimmt. Trotzdem halten Kämpfer der Gruppe Lastwagen mit Medikamenten an. Sie befürchten, dass die Regierung darin Waffen versteckt. In den Dörfern gehen die Medikamente zur Neige.\n\nDrei Vorschläge liegen vor:\n\n- Eine Vermittlerin soll mit beiden Seiten vereinbaren, dass sie die Ladung gemeinsam prüfen.\n- Der Sicherheitsrat soll beschließen, dass die UN-Mitglieder die Auslandskonten der Gruppenführung sperren. Mit diesem Geld bezahlt die Führung ihre Kämpfer, aber auch die Beschäftigten einer Klinik.\n- Die UN sollen die Lastwagen begleiten. Der Sicherheitsrat hat der Mission ausdrücklich erlaubt, zum Schutz unmittelbar bedrohter Menschen als letztes Mittel Waffengewalt einzusetzen. Die Mission muss unparteiisch handeln. Sie darf keine Gebiete erobern.\n\nDie Bundesregierung erwägt, deutsche Soldaten für den bewaffneten Begleitschutz zu stellen. Der Einsatz gehört zu Deutschlands Aufgaben im Rahmen der UN und folgt deren Regeln. Es ist genug Zeit für eine Entscheidung vor Beginn.\n\n**Rechtsgrundlagen**\n\n- Der Sicherheitsrat hat nach **Artikel 39 UN-Charta** festgestellt, dass der Konflikt den Frieden bedroht. Damit ist eine Voraussetzung für Maßnahmen nach Artikel 41 erfüllt.\n- Nach **Artikel 41 UN-Charta** kann der Sicherheitsrat Maßnahmen „unter Ausschluss von Waffengewalt“ beschließen, um seinen Beschlüssen Wirkung zu verleihen.\n- **Artikel 24 Absatz 2 Grundgesetz:** „Der Bund kann sich zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit einordnen […].“ Die UN sind ein solches System.\n- **§ 1 Absatz 2 und § 3 Absatz 1 Parlamentsbeteiligungsgesetz** (vereinfacht für diesen Fall): Der Bundestag muss dem bewaffneten Auslandseinsatz vorher zustimmen. Die Bundesregierung muss die Zustimmung rechtzeitig vor Beginn beantragen.\n\n**Aufgaben**\n\n**a)** Ordne die drei Vorschläge den Mitteln der Konfliktbearbeitung zu. Erkläre jeweils eine mögliche Wirkung und ein Risiko. Zeige bei der Kontensperre mit Artikel 39 und 41 UN-Charta, warum der Sicherheitsrat dieses Mittel wählen kann.\n\n**b)** Ein Offizier sagt: „Wenn unsere Friedensmission Waffen einsetzen darf, dürfen wir auch das Hauptquartier der Gruppe erobern.“ Prüfe seine Aussage. Erkläre auch, was die Mission tun dürfte, wenn Regierungssoldaten das Personal der Lastwagen unmittelbar bedrohen und kein anderes Mittel mehr hilft.\n\n**c)** Prüfe mit Artikel 24 Absatz 2 Grundgesetz, ob Deutschland sich am bewaffneten Begleitschutz beteiligen darf. Erkläre mit § 1 Absatz 2 und § 3 Absatz 1, wer vor dem Einsatz was tun muss.\n\n**d)** Soll Deutschland jetzt vor allem die gemeinsame Kontrolle der Ladung oder den bewaffneten Begleitschutz unterstützen? Wäge anhand deiner Prüfung je einen Grund für beide Wege ab. Nenne einen Wert, der für deine Entscheidung wichtig ist, und eine Bedingung, unter der du anders entscheiden würdest.\n\nFang gern mit **a)** an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 38,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n\n- **Gemeinsame Prüfung der Ladung = Diplomatie.** Wirkung: Die Gruppe sieht selbst, dass keine Waffen dabei sind, und lässt die Medikamente durch. Risiko: Die Verhandlungen dauern zu lange oder eine Seite hält sich nicht daran, und in den Dörfern fehlen weiter Medikamente.\n- **Kontensperre = Sanktion.** Wirkung: Die Führung kann ihre Kämpfer schlechter bezahlen und gibt vielleicht nach. Risiko: Auch die Klinikbeschäftigten bekommen kein Geld mehr, das trifft Unbeteiligte und Kranke.\n  Warum erlaubt: Der Sicherheitsrat hat nach Art. 39 eine Friedensbedrohung festgestellt. Nach Art. 41 darf er dann Maßnahmen ohne Waffengewalt beschließen. Eine Kontensperre braucht keine Waffen.\n- **Begleitschutz = Friedensmission** (mit erlaubter Waffengewalt im Notfall). Wirkung: Die Lastwagen kommen sicherer an. Risiko: Es kommt zu Schüssen, Menschen werden verletzt, und die Gruppe hält die UN dann für einen Gegner.\n\n**b) Der Offizier**\n\nEr hat nicht recht. Die Mission darf Waffen nur zum Schutz unmittelbar bedrohter Menschen und als letztes Mittel einsetzen. Ein Hauptquartier zu erobern, schützt niemanden unmittelbar. Außerdem darf sie keine Gebiete erobern und muss unparteiisch sein.\nWenn Regierungssoldaten das Personal unmittelbar bedrohen und nichts anderes hilft, darf die Mission auch gegen sie Waffengewalt einsetzen, aber nur so weit, wie es zum Schutz nötig ist. Unparteiisch heißt ja, dass der Schutz unabhängig davon gilt, wer angreift.\n\n**c) Darf Deutschland mitmachen?**\n\nArt. 24 Abs. 2 GG erlaubt dem Bund, sich zur Wahrung des Friedens in ein System kollektiver Sicherheit einzuordnen. Die UN sind so ein System. Der Einsatz gehört zu den Aufgaben im Rahmen der UN, folgt deren Regeln und soll den Frieden wahren. Also darf Deutschland sich grundsätzlich beteiligen.\nAber vorher muss die Bundesregierung rechtzeitig die Zustimmung beantragen, und der Bundestag muss zustimmen. Da genug Zeit ist, dürfen die Soldaten nicht schon vorher los.\n\n**d) Empfehlung**\n\nIch würde jetzt vor allem die gemeinsame Kontrolle unterstützen.\n\n- Dafür spricht: Sie setzt direkt an der Ursache an (Verdacht auf Waffen), und niemand wird durch Waffen gefährdet.\n- Für den Begleitschutz spricht: Er ist erlaubt (wenn der Bundestag zustimmt) und kann die Medikamente auch dann schützen, wenn die Gruppe nicht kooperiert, und die Zeit drängt in den Dörfern.\n\nWichtiger Wert: Schutz von Leben. Anders entscheiden würde ich, wenn die Gruppe die Kontrolle ablehnt oder trotz Vereinbarung weiter Lastwagen stoppt und die Medikamente in wenigen Tagen ausgehen. Dann wäre ich für den Begleitschutz, mit Zustimmung des Bundestags.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das ist eine starke Lösung.**\n\n- **a)** Alle drei Vorschläge sind richtig zugeordnet, jeweils mit Wirkung und Risiko. Auch die Kontensperre begründest du sauber: erst die Feststellung nach Art. 39, dann eine Maßnahme ohne Waffengewalt nach Art. 41.\n- **b)** Besonders gut ist, dass du denselben Maßstab auch auf die Regierungssoldaten anwendest. Genau das bedeutet hier unparteiisch.\n- **c)** Du trennst zwei Fragen: Darf Deutschland grundsätzlich mitmachen (Art. 24 Abs. 2), und wer muss vorher was tun (Regierung beantragt, Bundestag stimmt zu)?\n- **d)** Du wägst beide Wege ab, nennst einen Wert und eine klare Bedingung für ein anderes Urteil.\n\nEin Punkt fehlt noch zu deinem Lernziel. Der Begleitschutz ist eine Friedensmission, der beide Seiten zugestimmt haben. **Militärischen Zwang gegen den Willen einer Seite** hast du noch nicht beurteilt.\n\n### Der Fall spitzt sich zu\n\nDie Gruppe lehnt nun jede Kontrolle ab, widerruft ihre Zustimmung zur Mission und sperrt die Bergstraße mit bewaffneten Kämpfern. Die Kontensperre wurde beschlossen, hat aber nach Wochen nichts geändert. Die Medikamente reichen nur noch wenige Tage. Nun wird vorgeschlagen, dass der Sicherheitsrat UN-Mitgliedstaaten erlaubt, **die Straße mit Streitkräften freizukämpfen**. Deutschland soll sich beteiligen.\n\n**Artikel 42 UN-Charta (gekürzt):** Hält der Sicherheitsrat Maßnahmen nach Artikel 41 für unzulänglich oder haben sie sich als unzulänglich erwiesen, kann er mit Streitkräften die Maßnahmen durchführen, die zur Wahrung oder Wiederherstellung des Weltfriedens und der internationalen Sicherheit erforderlich sind.\n\n**Soll Deutschland das unterstützen?** Begründe dein Urteil mit:\n\n1. einer möglichen Wirkung und einem Risiko,\n2. den Voraussetzungen nach der UN-Charta und für die deutsche Beteiligung,\n3. einem Vergleich mit einem anderen Weg, der jetzt noch möglich wäre.\n\nEin paar Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 38,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Mein Urteil: Deutschland sollte das noch nicht sofort unterstützen, aber parallel vorbereiten.**\n\n1. **Wirkung und Risiko:** Die Streitkräfte könnten die Straße öffnen, sodass die Medikamente in die Dörfer kommen. Es könnte aber zu schweren Kämpfen kommen, bei denen Zivilisten sterben und die Straße erst recht unpassierbar wird.\n\n2. **Voraussetzungen:** Der Sicherheitsrat hat nach Art. 39 schon eine Friedensbedrohung festgestellt. Für Art. 42 müssen die Maßnahmen ohne Waffengewalt unzulänglich sein. Das kann man hier begründen, weil die Kontensperre seit Wochen nichts geändert hat. Der Rat muss den Einsatz beschließen, dafür braucht er 9 von 15 Stimmen und kein Veto eines ständigen Mitglieds. Die Zustimmung der Gruppe ist dann nicht nötig. Deutschland kann sich nach Art. 24 Abs. 2 GG im Rahmen der UN beteiligen, aber die Bundesregierung muss das vorher beantragen und der Bundestag zustimmen. Die alte Zustimmung zum Begleitschutz, falls es sie gab, würde dafür nicht reichen, weil das ein anderer Auftrag ist.\n\n3. **Vergleich:** Noch möglich wäre Diplomatie: Eine Vermittlerin verhandelt nur über eine kurze Feuerpause für einen Medikamententransport, zum Beispiel mit einer neutralen Organisation als Fahrerin. Das ist weniger riskant als Freikämpfen, hängt aber davon ab, dass die Gruppe mitmacht, und sie hat bisher alles abgelehnt.\n\nWeil die Medikamente knapp sind, würde ich der Diplomatie nur eine sehr kurze Frist geben, etwa zwei Tage. Scheitert sie, wäre ich für die Beteiligung, wenn das Mandat auf das Öffnen der Straße begrenzt ist und der Bundestag zustimmt. Mir ist dabei der Schutz von Leben am wichtigsten, und zwar auch das der Menschen, die durch die Kämpfe gefährdet wären.",
+   "coach": [
+    "**Damit hast du das Ziel „Wege zum Frieden vergleichen und einen Weg empfehlen“ gemeistert, und es ist gespeichert.**\n\nDu hast jetzt auch den militärischen Zwang überzeugend beurteilt:\n\n- **Wirkung und Risiko** stellst du einander konkret gegenüber: Die Straße könnte frei werden, durch Kämpfe aber auch erst recht unpassierbar.\n- **Voraussetzungen:** Du begründest mit der wirkungslosen Kontensperre, warum Art. 42 in Betracht kommt. Richtig sind auch der nötige Ratsbeschluss ohne Veto und die neue Zustimmung des Bundestags für einen anderen Auftrag.\n- **Urteil:** Eine kurze Frist für Diplomatie und danach ein eng begrenztes Mandat ist gut begründet. Du berücksichtigst auch die Menschen, die durch den Einsatz selbst gefährdet wären.\n\nIn diesem Lerngebiet ist noch **1 Karteikarte fällig**. Danach käme als Nächstes die Prüfungsaufgabe **„Waffenstillstand am Staudamm“**.\n\nMöchtest du mit der Karteikarte weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "savedMastery": 1,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "17c64049-d94d-5be4-89a1-08ccc0c93941"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karteikarte ist bereit. Bearbeite und bewerte sie bitte direkt im Kartenfenster.\n\nSag danach **„weiter“**, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "ec01da7c-8ffb-5dd0-9a79-5f96be1dc221",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 121,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Waffenstillstand am Staudamm\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie zusammen in **einer vollständigen Abgabe** ab. Vorher prüfe und bespreche ich nichts davon. Du kannst dir Zeit lassen.\n\n---\n\n**Ein erfundener Konflikt**\n\nDer Fluss Ela fließt vom Modellstaat Rova durch den Modellstaat Belin. Beide gehören den UN an. Seit mehreren trockenen Jahren führt der Fluss weniger Wasser. Eine Vereinbarung über die Aufteilung gibt es nicht.\n\nRovas Regierung will mit Wasser aus dem Stausee die Obsternte sichern. Belins Regierung braucht flussabwärts genug Trinkwasser für die Städte. Als Rova die Schleusen ganz schloss, besetzten Soldaten aus Belin das Kraftwerk am Damm in Rova. Rovas Armee versuchte, es zurückzuerobern. Es kam zu Kämpfen.\n\n**Bericht nach dem Waffenstillstand**\n\nBelins Soldaten haben das Kraftwerk verlassen. Die Schleusen sind wieder teilweise offen. Blaue Pfosten markieren die vereinbarte Linie. Rovas Truppen müssen westlich der Linie bleiben, Belins Truppen östlich davon. Beide Regierungen haben einer unbewaffneten UN-Friedensmission zugestimmt. Sie darf beobachten und berichten. Gestern sah sie Soldaten aus Rova östlich der Linie. Belin kündigt an, seine Truppen wieder vorzuschicken.\n\n**Vorschläge für die nächsten Tage**\n\n- Deutschland vermittelt über eine Mindestmenge Wasser für Belin. Beide Seiten sollen gemeinsam messen, wie viel Wasser an der Grenze nach Belin fließt. Rova fürchtet Ernteausfälle.\n- Der Sicherheitsrat soll allen UN-Mitgliedern verbieten, neue Pumpen eines bestimmten Typs nach Rova zu liefern. Rova will damit mehr Wasser für die Obstgärten abpumpen. Auch die städtischen Trinkwasserwerke in Rova brauchen diesen Pumpentyp als Ersatz.\n- Eine internationale Truppe drängt Soldaten beider Seiten, die über die Pfosten vorrücken, nötigenfalls mit Waffengewalt zurück. Rovas Regierung lehnt diesen Einsatz ab. Der Sicherheitsrat hat ihn bisher nicht erlaubt.\n\n**Regeln für den Fall**\n\n- **Artikel 25 UN-Charta, vereinfacht.** Die UN-Mitglieder müssen verbindliche Beschlüsse des Sicherheitsrats befolgen.\n- **Artikel 33 UN-Charta, vereinfacht.** Gefährdet die Fortdauer eines Streits den Weltfrieden und die internationale Sicherheit, müssen sich die Parteien zunächst um eine friedliche Lösung bemühen. Dazu gehört Vermittlung. Im Fall der Ela besteht diese Gefahr.\n- **Artikel 39 UN-Charta, vereinfacht.** Bevor der Sicherheitsrat hier Maßnahmen nach Artikel 41 oder 42 ergreifen kann, muss er feststellen, dass der Frieden bedroht ist. Diese Feststellung hat er für den Konflikt an der Ela getroffen.\n- **Artikel 41 UN-Charta, vereinfacht.** Der Sicherheitsrat kann Maßnahmen ohne Waffengewalt beschließen, etwa den Handel einschränken.\n- **Artikel 42 UN-Charta:** „Ist der Sicherheitsrat der Auffassung, dass die in Art. 41 vorgesehenen Maßnahmen unzulänglich sein würden oder sich als unzulänglich erwiesen haben, so kann er mit Luft-, See- oder Landstreitkräften die zur Wahrung oder Wiederherstellung des Weltfriedens und der internationalen Sicherheit erforderlichen Maßnahmen durchführen.“\n- **Artikel 87a Absatz 2 Grundgesetz:** „Außer zur Verteidigung dürfen die Streitkräfte nur eingesetzt werden, soweit dieses Grundgesetz es ausdrücklich zuläßt.“\n- **Artikel 24 Absatz 2 Grundgesetz:** „Der Bund kann sich zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit einordnen […].“ Die UN sind ein solches System.\n- **§ 1 Absatz 2 und § 3 Absatz 1 Parlamentsbeteiligungsgesetz, vereinfacht für diesen Fall.** Der Bundestag muss dem bewaffneten Auslandseinsatz vorher zustimmen. Die Bundesregierung muss die Zustimmung rechtzeitig vor Beginn beantragen.\n\n---\n\n**A.** Das Kraftwerk ist geräumt, die Schleusen sind wieder teilweise offen. Erschließe aus den Interessen beider Regierungen und den Ursachen des Streits, warum trotzdem erneut Kämpfe drohen. Erkläre, was eine dauerhafte Vereinbarung über das Wasser deshalb regeln müsste. Nenne außerdem den unmittelbaren Auslöser für die Besetzung des Kraftwerks.\n\n**B.** Vergleiche die Vermittlung und das vorgeschlagene Lieferverbot. Erkläre für beide, wie sie Belins Wasserversorgung schützen könnten und welches Risiko besteht. Begründe die Vermittlung mit Artikel 33 und das Lieferverbot mit Artikel 39 und 41 UN-Charta. Gib außerdem an, was Deutschland tun müsste, wenn der Sicherheitsrat das Lieferverbot verbindlich beschließt, obwohl die Bundesregierung dagegen ist.\n\n**C.** Ein Mitglied des Sicherheitsrats sagt: „Wir können einfach die Beobachter losschicken, um die Soldaten zurückzudrängen. Eine andere Truppe dürfen wir gegen Rovas Willen ohnehin nie einsetzen. Außerdem müssten wir erst abwarten, bis das Lieferverbot gescheitert ist.“\nPrüfe alle drei Aussagen am Auftrag der Mission und an Artikel 39 und 42 UN-Charta. Unterscheide dabei, unter welchen Voraussetzungen der Sicherheitsrat den Einsatz der internationalen Truppe erlauben könnte und ob er ihn bereits erlaubt hat. Vergleiche, wie die bestehende Mission und die vorgeschlagene Truppe erneute Kämpfe verhindern könnten und welches Risiko jeweils bleibt oder entsteht. Formuliere außerdem einen kurzen, unparteiischen Berichtssatz über die gestrige Beobachtung.\n\n**D.** Nimm für diesen Teil an, der Sicherheitsrat erlaubt inzwischen ausdrücklich den vorgeschlagenen militärischen Einsatz. Er stellt den Mitgliedern frei, Truppen zu schicken. Der Einsatz gehört zu Deutschlands Aufgaben im Rahmen der UN und folgt deren Regeln. Es liegt kein Fall der Verteidigung vor. Für die Entscheidung ist genug Zeit.\nZur Wahl stehen vier Maßnahmen: die Vermittlung, die Beobachtermission, das Lieferverbot und die internationale Truppe. Welche davon sollte Deutschland politisch unterstützen? Entscheide auch, ob es eigene Soldaten schicken sollte. Begründe deine Empfehlung mit der UN-Charta und der Lage am Damm. Prüfe für deutsche Soldaten die Grundlage im Grundgesetz. Erkläre mit § 1 Absatz 2 und § 3 Absatz 1, wer vor dem Einsatz was tun muss. Wäge einen Grund für die Entsendung gegen einen Grund dagegen ab. Berücksichtige dabei, was die anderen Mittel leisten, und nenne den Wert, der für dein Urteil den Ausschlag gibt. Welche Änderung der Lage würde dein Urteil zur Entsendung ändern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17c64049-d94d-5be4-89a1-08ccc0c93941"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Warum trotzdem neue Kämpfe drohen**\n\nRova will das Wasser im Stausee für die Obsternte, Belin braucht es flussabwärts als Trinkwasser. Wegen der trockenen Jahre reicht es schlecht für beide, und es gibt keine Vereinbarung zur Aufteilung. Der Waffenstillstand stoppt nur das Schießen, die Ursache bleibt. Außerdem wurden Soldaten aus Rova östlich der Linie gesehen, und Belin will wieder vorrücken.\n\nEine dauerhafte Vereinbarung müsste regeln:\n- eine Mindestmenge Wasser für Belin,\n- was in besonders trockenen Jahren gilt (wie beide kürzen),\n- gemeinsames Messen an der Grenze,\n- was bei Verstößen passiert.\n\nUnmittelbarer Auslöser der Besetzung: Rova hat die Schleusen ganz geschlossen.\n\n**B. Vermittlung und Lieferverbot**\n\n*Vermittlung:* Deutschland hilft, eine Mindestmenge auszuhandeln, die gemeinsam gemessen wird. So bekäme Belin verlässlich Trinkwasser. Risiko: Rova lehnt wegen drohender Ernteausfälle ab, verzögert oder hält sich nicht daran. Nach Art. 33 müssen sich die Parteien zunächst friedlich einigen, weil der Streit den Frieden gefährdet. Vermittlung gehört ausdrücklich dazu.\n\n*Lieferverbot:* Ohne neue Pumpen kann Rova weniger Wasser abpumpen, und es bleibt mehr für Belin. Der Druck könnte Rova auch zum Verhandeln bringen. Risiko: Den Trinkwasserwerken in Rova fehlen Ersatzpumpen, das trifft Unbeteiligte. Außerdem wirkt es erst später, weil die alten Pumpen weiterlaufen. Der Rat hat nach Art. 39 die Friedensbedrohung festgestellt und darf deshalb nach Art. 41 Maßnahmen ohne Waffengewalt beschließen, etwa Handelsbeschränkungen.\n\nBeschließt der Rat das Verbot verbindlich, muss Deutschland es nach Art. 25 trotzdem befolgen und die Lieferung dieser Pumpen nach Rova verbieten.\n\n**C. Die drei Aussagen**\n\n1. *„Beobachter drängen die Soldaten zurück“:* Falsch. Die Mission ist unbewaffnet und darf nur beobachten und berichten. Beide Staaten haben auch nur dem zugestimmt.\n2. *„Gegen Rovas Willen nie“:* Falsch. Nach Art. 42 kann der Sicherheitsrat Streitkräfte auch ohne Rovas Zustimmung einsetzen lassen. Voraussetzungen: Er hat nach Art. 39 eine Friedensbedrohung festgestellt (ist geschehen), er hält Maßnahmen ohne Gewalt für unzulänglich, und er beschließt den Einsatz (9 von 15 Stimmen, kein Veto).\n3. *„Erst das Scheitern des Lieferverbots abwarten“:* Falsch. Es reicht, wenn der Rat der Auffassung ist, dass Maßnahmen nach Art. 41 unzulänglich sein **würden**.\n\nErlaubt hat der Rat den Einsatz noch **nicht**. Er könnte es, darf die Truppe aber bisher nicht losschicken.\n\n*Vergleich:* Die Mission macht Verstöße sichtbar. Das erzeugt Druck und verhindert, dass Gerüchte zu Kämpfen führen. Risiko: Sie kann niemanden aufhalten, Belin könnte trotzdem vorrücken. Die Truppe könnte Vorrückende beider Seiten wirklich zurückdrängen. Risiko: Kämpfe mit Rovas Armee, Tote und eine Ausweitung des Konflikts.\n\n*Berichtssatz:* „Gestern hat die UN-Mission Soldaten aus Rova östlich der vereinbarten Linie beobachtet.“\n\n**D. Empfehlung**\n\nDeutschland sollte vor allem die **Vermittlung** und die **Beobachtermission** unterstützen. Die Vermittlung setzt an der Ursache an, die Mission überwacht Linie und Wassermessung. Das **Lieferverbot** würde ich so nicht unterstützen, weil es auch die Trinkwasserwerke trifft. Die **internationale Truppe** würde ich politisch nur als Reserve unterstützen, falls die Linie weiter verletzt wird. **Eigene Soldaten** sollte Deutschland jetzt **nicht** schicken.\n\n*Dürfte es das?* Art. 87a Abs. 2 erlaubt Einsätze außer zur Verteidigung nur, wenn das Grundgesetz es ausdrücklich zulässt. Verteidigung liegt nicht vor. Art. 24 Abs. 2 erlaubt aber die Einordnung in die UN zur Friedenswahrung, und dazu gehört auch die Teilnahme an Einsätzen nach ihren Regeln. Der Rat hat den Einsatz erlaubt, also wäre eine Beteiligung möglich. Pflicht ist sie nicht, weil der Rat die Truppenentsendung freistellt. Vorher müsste die Bundesregierung rechtzeitig die Zustimmung beantragen (§ 3 Abs. 1), und der Bundestag müsste zustimmen (§ 1 Abs. 2).\n\n*Abwägung:*\n- Dafür: Belin will wieder vorrücken, und die unbewaffneten Beobachter können das nicht stoppen. Eine Truppe könnte neue Kämpfe am Damm verhindern.\n- Dagegen: Rova lehnt den Einsatz ab, deutsche Soldaten könnten in Kämpfe geraten. Vermittlung und Beobachter sind noch nicht ausgeschöpft.\n\nDen Ausschlag gibt für mich der **Schutz von Leben**, auch das der Soldaten und der Menschen am Damm.\n\n*Anders entscheiden würde ich*, wenn trotz Vermittlung und Beobachtern Truppen über die Linie vorrücken und wieder gekämpft wird. Dann wäre ich für die Entsendung deutscher Soldaten mit begrenztem Auftrag und Zustimmung des Bundestags.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Die Aufgabe **„Waffenstillstand am Staudamm“** ist damit nach meiner Bewertung gemeistert und gespeichert. Sehr gute Arbeit!\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Ursachen | 3/3 | Du erklärst, dass der Waffenstillstand nur das Schießen stoppt, während Wasserknappheit und fehlende Regeln bleiben. Deine Vereinbarung berücksichtigt auch trockene Jahre, und der Auslöser stimmt. |\n| **B** Vermittlung und Lieferverbot | 3/3 | Beide Wege vergleichst du mit Wirkung und Risiko, mit den Artikeln 33, 39 und 41. Auch die Pflicht nach Art. 25 erkennst du. |\n| **C** Drei Aussagen | 3/3 | Alle drei widerlegst du richtig. Du trennst sauber, was der Sicherheitsrat erlauben *könnte* und was er schon erlaubt *hat*. Dein Berichtssatz ist neutral. |\n| **D** Empfehlung | 3/3 | Du unterscheidest politische Unterstützung von eigenen Soldaten, prüfst Grundgesetz und Bundestag und wägst mit einem klaren Wert ab. |\n\n**Zwei Feinheiten ohne Punktabzug:**\n- In D schreibst du, die Mission überwache auch die Wassermessung. Laut Fall darf sie nur beobachten und berichten, und messen sollen beide Seiten gemeinsam. Ob die Mission auch das Wasser überwachen darf, geht aus ihrem Auftrag nicht hervor.\n- Die Grundlage für deutsche Soldaten wird noch klarer, wenn du ausdrücklich sagst: Der Einsatz *gehört zu Deutschlands Aufgaben in den UN* und *folgt deren Regeln*.\n\n**Zur Musterlösung:** Sie kommt in D zum selben Ergebnis bei den Soldaten, nämlich vorerst keine zu schicken. Die internationale Truppe unterstützt sie politisch etwas deutlicher als du mit deiner „Reserve“. Das Gegenteil, also Soldaten zu schicken, wäre ebenfalls vertretbar: Belin kündigt einen Vormarsch an, und die Beobachter könnten ihn nur melden.\n\nIn deinem aktuellen Lernbereich sind jetzt **alle 50 Ziele abgeschlossen**.\n\nMöchtest du als Nächstes einen neuen Lernbereich auswählen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+      "expectedStateVersion": 123,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17c64049-d94d-5be4-89a1-08ccc0c93941",
+      "savedMastery": 1,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 18
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 38,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Die beiden Feinheiten habe ich verstanden: Die Mission darf nur beobachten und berichten, und beim Grundgesetz nenne ich künftig ausdrücklich, dass der Einsatz zu den Aufgaben in den UN gehört und deren Regeln folgt.\n\nIch möchte gern weiterlernen. Wähle bitte den Lernbereich, den du als nächsten empfiehlst. Wenn du keinen empfiehlst, nehme ich den ersten, den du nennst.",
+   "coach": [
+    "Ich habe den Lernbereich gewechselt und stelle dir jetzt die erste Aufgabe. Meine Empfehlung ist **„Europa gemeinsam“**: Er steht auch an erster Stelle der Liste, und dort sind noch Prüfungen offen.\n\nDein aktives Lernziel: Eine Tischlerei nahe der Grenze\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie zusammen in **einer vollständigen Abgabe** ab. Vorher prüfe und bespreche ich nichts davon. Wenn du lieber erst mit „Vorteile und Nachteile des Euro beschreiben“ lernen möchtest, sag es mir.\n\n---\n\nAlle Betriebe, Orte, Regeln und Zahlen sind erfunden.\nFrau Holm führt eine Tischlerei in Grenzau. Der Ort liegt in Deutschland, nahe der Grenze zu den Niederlanden.\n\n**Vier Fälle**\n\n- **Fall 1:** Frau Holm bestellt Türgriffe bei einem Hersteller in den Niederlanden. Das Geld überweist sie auf sein Konto dort.\n- **Fall 2:** Femke ist Tischlerin und bei Frau Holm fest angestellt. Sie wohnt in den Niederlanden und fährt jeden Morgen über die Grenze zur Arbeit.\n- **Fall 3:** Frau Holm schleift mit ihrem Team 2 Wochen lang die Holzböden einer Schule in den Niederlanden ab. Danach fahren alle zurück nach Grenzau.\n- **Fall 4:** Eine Firma aus Belgien gibt der Tischlerei 30 000 Euro für eine neue Säge. Dafür bekommt sie jedes Jahr einen Teil des Gewinns. Gewinn ist, was nach Abzug aller Kosten übrig bleibt.\n\n**Zwei Regeln**\n\nDie Gemeinde, in der die Schule steht, plant zwei Regeln für das Abschleifen von Böden.\n\n- **Regel Staub:** Alle Betriebe müssen den Holzstaub absaugen, damit niemand ihn einatmet.\n- **Regel Gebühr:** Betriebe aus anderen EU-Ländern zahlen 300 Euro je Auftrag. Betriebe aus den Niederlanden zahlen nichts.\n\n**Zahlen der Tischlerei**\n\n| | vor 2 Jahren | heute |\n|---|---|---|\n| Preis einer einfachen Tür bei Holm | 400 Euro | 340 Euro |\n| im Jahr verkaufte einfache Türen in Grenzau, Holm und Baumarkt zusammen | 200 | 260 |\n| davon von Holm verkauft | 120 | 90 |\n| Einnahmen aus Aufträgen in den Niederlanden im Jahr | 20 000 Euro | 60 000 Euro |\n\n**Was man in Grenzau noch weiß**\n\n- Türen gab und gibt es im Ort nur bei Holm und in einem Baumarkt. Vor 2 Jahren hatte der Baumarkt nur wenige Modelle, alle aus Deutschland. Heute hat er viele Modelle, und auf den meisten Kartons stehen Hersteller aus Dänemark und Tschechien.\n- Kein Betrieb aus einem anderen Land hat in Grenzau eröffnet oder dort gearbeitet. Holz und Löhne kosten Frau Holm so viel wie vor 2 Jahren.\n- 2 Beschäftigte der Tischlerei bauen nur Türen. Für sie gibt es heute weniger Arbeit.\n- Fast alle Aufträge in den Niederlanden kommen von einem einzigen Kunden. Das Team ist dafür 14 Wochen im Jahr unterwegs.\n\n**Aufgaben**\n\n**A.** Ordne jedem der vier Fälle eine der vier Freiheiten des Binnenmarkts zu. Begründe jede Zuordnung mit einer Angabe aus dem Fall. Nenne außerdem einen Vorteil und einen Nachteil, den Fall 4 für die Tischlerei hat.\n\n**B.** Ein Kollege sagt zu Frau Holm: „Im Binnenmarkt ist der Verkehr frei. Also darf die Gemeinde keine der beiden Regeln einführen.“ Beurteile diese Behauptung für jede der beiden Regeln einzeln. Erkläre, unter welcher Bedingung die Gemeinde das Absaugen verlangen darf und was die Gebühr von der Staubregel unterscheidet. Nenne außerdem einen Vorteil für die Tischlerei, wenn beim Holzstaub in allen EU-Ländern dieselbe Regel gelten würde.\n\n**C.** Frau Holm verkauft heute weniger Türen und verlangt weniger Geld für jede Tür. Erschließe, welche Ursache das Material dafür nahelegt, und nenne die Freiheit, die dahintersteckt. Erkläre in drei Schritten, wie diese Ursache zu Holms niedrigerem Preis führen kann. Nenne eine Gruppe in Grenzau, die von der Entwicklung einen Vorteil hat, und belege ihn mit der Tabelle. Berechne aus Stückpreis und verkaufter Stückzahl, wie viel Holm vor 2 Jahren und heute im Jahr mit einfachen Türen einnahm.\n\n**D.** Wäge für die Tischlerei Holm einen Vorteil und ein Problem des Binnenmarkts gegeneinander ab. Stütze beide auf eine Angabe aus dem Material und erkläre, wie sie mit dem Binnenmarkt zusammenhängen. Begründe, welche Seite schwerer wiegt oder warum die Angaben für eine Entscheidung nicht ausreichen. Nenne eine fehlende Angabe, die für dein Urteil den Ausschlag geben könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-politics-economics:structure:445e2fe1-2413-5146-bb50-fe5565005802",
+       "composition:de-de-gym-seki-politics-economics:structure:05399b3d-d9ef-55c1-bc0d-a5d61f0269ce",
+       "composition:de-de-gym-seki-politics-economics:structure:1385c9fc-6b45-5d84-8dec-bce0832bb5ee",
+       "composition:de-de-gym-seki-politics-economics:structure:f96af0b8-3b71-5056-ab9e-34a11d411d80",
+       "composition:de-de-gym-seki-politics-economics:structure:06f558e0-69e8-5c82-a63a-7525271cd548",
+       "composition:de-de-gym-seki-politics-economics:structure:e6d55123-7bd0-5fd3-b9d3-268f6510e09e",
+       "composition:de-de-gym-seki-politics-economics:structure:c7443bda-ff56-551a-9170-e11494928e7f",
+       "composition:de-de-gym-seki-politics-economics:structure:df7d926b-b7f5-58c6-ac44-f6bfcab29ec2",
+       "composition:de-de-gym-seki-politics-economics:structure:6b132949-f260-5120-b699-3f1870aac6b3",
+       "composition:de-de-gym-seki-politics-economics:structure:ec01da7c-8ffb-5dd0-9a79-5f96be1dc221",
+       "composition:de-de-gym-seki-politics-economics:structure:fcbc8233-792b-5f6f-991c-b6c453758da5",
+       "composition:de-de-gym-seki-politics-economics:structure:e0bc61e6-1896-5ea6-a469-62576c4f5bed",
+       "composition:de-de-gym-seki-politics-economics:structure:92d891c5-f480-55cd-bb12-525e1d7ed223",
+       "composition:de-de-gym-seki-politics-economics:structure:3c28a448-218c-5e68-9b2c-77b569131c8f",
+       "composition:de-de-gym-seki-politics-economics:structure:f2fae044-5697-5f98-9da4-8cf977f30b9f",
+       "composition:de-de-gym-seki-politics-economics:structure:b28b6266-3792-5e2f-b1bd-4e88270bc3d5"
+      ],
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 125
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "af5d398c-97c1-5d0c-bf28-806bf78ead39"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 126
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c099f0ac-9983-5237-ab73-9d80b2da4aae"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 30.1,
+    "learner": 2.7
+   }
+  }
+ ]
+}

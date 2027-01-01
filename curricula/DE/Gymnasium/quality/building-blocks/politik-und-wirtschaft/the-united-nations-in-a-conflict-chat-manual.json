@@ -1,0 +1,1117 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "4e19b432-c1de-5669-96c0-283be4b2bfee",
+ "label": "the-united-nations-in-a-conflict",
+ "title": "Die Vereinten Nationen in einem Konflikt",
+ "taskId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+ "contentSha256": "sha256:c117ab01ce27268e73f3f8295f2ede1a7f0415649f1c7faa1972f8caa40f51f2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 140,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/manual/walk-manual-transcript-140.json",
+   "finalSha256": "sha256:0151064dc15c3656e8b75bf6cc9ed0b94a6d1b7612b14cc119a466f99a2338c9",
+   "sha256": "sha256:65ec4e753ec1414cc1669c4409556680eff6d7c97928d16348295cd483099974",
+   "bytes": 559132,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+     "completed": true,
+     "turn": 70,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+     "completed": true,
+     "turn": 76,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 11,
+   "stoppedAtGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b2f0ddafce40e598c552d0c9d8c65faa3a95001a5119394080b48b4448ba904",
+    "rubricRevision": "sha256:f92e1c0447262ba2305b980a78035e66393d82e186b637c92f98fb9a152697c5",
+    "fingerprint": "sha256:bf3183148ee585beb3cbf9acdd32426d0ddb384b95006e96d67546fd6b733410",
+    "passedAt": "2027-01-01T11:35:33.443325Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 78,
+   "taskCoverage": 1,
+   "handedInTurn": 79,
+   "evaluatedInTurn": 79,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 79,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 79,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b2f0ddafce40e598c552d0c9d8c65faa3a95001a5119394080b48b4448ba904",
+    "rubricRevision": "sha256:f92e1c0447262ba2305b980a78035e66393d82e186b637c92f98fb9a152697c5",
+    "fingerprint": "sha256:bf3183148ee585beb3cbf9acdd32426d0ddb384b95006e96d67546fd6b733410",
+    "passedAt": "2027-01-01T11:35:33.443325Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+   "toTitle": "Die Rolle der NATO beurteilen",
+   "to": {
+    "block": "the-roles-of-nato-and-the-eu",
+    "unitId": "706db13d-5766-5086-baba-bee7fca0d857"
+   },
+   "turn": 80,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 78,
+   "goalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:32:13.345Z",
+   "endedAt": "2027-01-01T11:33:31.511Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:33:32.326Z",
+   "endedAt": "2027-01-01T11:35:54.813Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0a4f24c6-08a5-56398-3931-1aa1f486e408": "Die Handlungsfähigkeit der Vereinten Nationen beurteilen",
+  "9305b4ed-472c-5839-9360-2ef6a8cb3304": "Mittel der Friedenssicherung beurteilen",
+  "b4733e55-c99a-5063-9ccf-666ac8ab7848": "Der Streit um die Edelsteine und der Schutz der Wahl",
+  "5e0977ed-abf7-59a0a-186a-ff5466f5da19": "Die Rolle der NATO beurteilen",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit",
+  "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe": "Die EU in der Außen- und Sicherheitspolitik beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.8189,
+  "learnerUsd": 0.141,
+  "totalUsd": 0.9599
+ },
+ "startedAt": "2027-01-01T11:32:13.345Z",
+ "finishedAt": "2027-01-01T11:35:54.813Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Handlungsfähigkeit der Vereinten Nationen beurteilen\n\nDu weißt schon, wann Gewalt erlaubt ist. Jetzt geht es darum, **wann die UN tatsächlich handeln können** und wie man das bewertet.\n\n**Der Fall:** Im Modellland Daro endet ein Bürgerkrieg. Beide Seiten stimmen einer UN-Mission zu. Polizistinnen und Polizisten sollen nachts am Hafen Streife gehen, weil dort zurückkehrende Geflüchtete bedroht wurden.\n\n**Die Regeln im Sicherheitsrat:**\n\n- Er hat **15 Mitglieder**. China, Frankreich, Russland, das Vereinigte Königreich und die USA sind ständig dabei, 10 weitere werden für zwei Jahre gewählt.\n- Für **Verfahrensfragen**, etwa die Tagesordnung, genügen **9 Ja-Stimmen**.\n- Für **Sachentscheidungen**, etwa eine Mission, braucht es **9 Ja-Stimmen** und **kein Nein eines ständigen Mitglieds** (Veto). Dessen Enthaltung oder Abwesenheit ist kein Veto.\n- Die UN haben **keine eigene ständige Polizei oder Armee**. Jeder Staat entscheidet selbst, ob er Personal schickt.\n\n**Deine erste Einschätzung:** 11 Mitglieder stimmen mit Ja, 4 enthalten sich, darunter ein ständiges Mitglied. Ist die Mission beschlossen? Und kann damit gleich in der ersten Nacht die Streife losgehen? Begründe kurz.\n\nWenn dir etwas davon neu oder unklar ist, frag einfach, dann erkläre ich es an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9305b4ed-472c-5839-9360-2ef6a8cb3304"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Handlungsfähigkeit der Vereinten Nationen beurteilen\n\nDie Frage dahinter: **Wann kann die UNO in einem Konflikt handeln, und wie gut ist das, was sie dann tut?**\n\n**Der Fall (erfunden):** Im Land Daro endet ein Bürgerkrieg. Die Regierung und die bewaffnete Gruppe stimmen einer UN-Mission zu. Am Hafen wurden Menschen bedroht, die nach ihrer Flucht zurückkehren. Deshalb soll dort nachts eine UN-Polizeistreife unterwegs sein.\n\n**Die Abstimmungsregel im Sicherheitsrat:**\n- Der Rat hat 15 Mitglieder, 5 davon ständige (China, Frankreich, Russland, Vereinigtes Königreich, USA).\n- Eine Mission ist eine Sachentscheidung. Dafür braucht es mindestens 9 Ja-Stimmen, und kein ständiges Mitglied darf mit Nein stimmen (**Veto**).\n- Enthält sich ein ständiges Mitglied, ist das kein Veto.\n\n**Die Abstimmung:** 11 Mitglieder stimmen mit Ja, 4 enthalten sich, darunter ein ständiges Mitglied.\n\n**Was denkst du: Ist die Mission beschlossen? Und kann die Nachtstreife damit sofort losgehen, oder was könnte noch fehlen?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9305b4ed-472c-5839-9360-2ef6a8cb3304"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Mission ist beschlossen, weil 11 Ja-Stimmen mehr als die nötigen 9 sind und eine Enthaltung des ständigen Mitglieds kein Veto ist. Die Nachtstreife kann aber wahrscheinlich nicht sofort losgehen, weil die UNO keine eigene Polizei hat: Erst müssen Mitgliedstaaten Personal und Ausrüstung stellen, und Geld und ein klarer Auftrag im Mandat (z. B. für den Hafen) müssen auch da sein.",
+   "coach": [
+    "**Richtig, und gut begründet.** 11 Ja-Stimmen reichen, und die Enthaltung blockiert nichts. Auch beim zweiten Punkt liegst du richtig: Die UNO hat keine eigene ständige Polizei oder Armee, und jeder Staat entscheidet selbst, ob er Kräfte schickt. In Daro ist bisher nur Personal für den **Tagdienst** zugesagt. Der Beschluss steht also, die Nachtstreife fehlt trotzdem.\n\nBeim Geld gilt: Den Haushalt beschließt nicht der Sicherheitsrat, sondern die Generalversammlung.\n\n**Noch zwei Regeln:**\n- Für Verfahrensfragen (z. B. „Kommt der Fall auf die Tagesordnung?“) genügen 9 Ja-Stimmen, ein Veto gibt es dort nicht.\n- Fehlt ein ständiges Mitglied bei der Abstimmung, zählt das wie eine Enthaltung: weder Ja noch Veto.\n\nZum Beurteilen brauchst du zwei Maßstäbe: **Wirksam** ist eine Maßnahme, soweit sie ihr Ziel erreicht. **Legitim** ist sie, soweit sich die Ausübung von Macht rechtfertigen lässt, also durch die Regeln und durch gute Gründe dafür, wer mitentscheiden darf.\n\n## Jetzt du: Eine Sitzung über die Grenze von Selan\n\nIm erfundenen Modellland Selan ist ein Streit um den Grenzverlauf in Kämpfe umgeschlagen. Die Regierungen beider beteiligten Staaten haben einer UN-Mission zur Beobachtung der Grenze zugestimmt. Keiner der beiden Staaten sitzt im Sicherheitsrat.\n\nDas Sitzungsprotokoll enthält folgende Modelldaten:\n\n| Abstimmung | Ja | Nein | Enthaltung | Abwesend |\n|---|---|---|---|---|\n| Den Streit auf die Tagesordnung setzen | 9 | 6 | 0 | 0 |\n| Die Beobachtungsmission einrichten | 8 | 3 | 3 | 1 |\n\nBei der ersten Abstimmung stimmt ein ständiges Mitglied mit Nein. Bei der zweiten stammen alle Gegenstimmen von gewählten Mitgliedern. Das abwesende Mitglied hat einen ständigen Sitz.\n\n**a)** Bestimme für beide Abstimmungen, ob der Vorschlag angenommen ist. Begründe jeweils mit der passenden Regel.\n\n**b)** Die Vorsitzende möchte den zweiten Vorschlag unverändert noch einmal zur Abstimmung stellen. Finde zwei verschiedene Möglichkeiten, wie sich das Verhalten jeweils nur eines Mitglieds ändern müsste, damit der Vorschlag angenommen wird.\n\n**c)** Ein gewähltes Mitglied sagt: „Wir sollten das Veto abschaffen. Dann hätten wir heute eine Mission beschlossen.“ Prüfe die Aussage für diese Sitzung. Wäge anschließend einen Grund für und einen Grund gegen das Vetorecht ab. Nenne eine Bedingung, unter der sich deine Gewichtung ändern würde.\n\n**d)** Angenommen, die Mission kommt später zustande. Der Haushalt ist beschlossen, alle Pflichtbeiträge sind eingegangen. Trotzdem fehlen militärische Beobachter. Erkläre den scheinbaren Widerspruch und nenne eine Entscheidung, die jetzt weiterhelfen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Beide Abstimmungen** (Kontrolle: jeweils 15 Mitglieder)\n\n- **Tagesordnung: angenommen.** Das ist eine Verfahrensfrage, dafür reichen 9 Ja-Stimmen. Es sind genau 9. Das Nein des ständigen Mitglieds ist hier kein Veto.\n- **Mission: nicht angenommen.** Das ist eine Sachentscheidung und braucht mindestens 9 Ja-Stimmen, es sind aber nur 8 (8 + 3 + 3 + 1 = 15). Ein Veto gibt es nicht, weil alle Nein-Stimmen von gewählten Mitgliedern kommen und die Abwesenheit des ständigen Mitglieds wie eine Enthaltung zählt.\n\n**b) Zwei Möglichkeiten** (jeweils ändert nur ein Mitglied sein Verhalten)\n\n1. Ein Mitglied, das sich enthalten hat, stimmt mit Ja: 8 + 1 = 9.\n2. Das abwesende ständige Mitglied kommt und stimmt mit Ja: 8 + 1 = 9.\n\nIn beiden Fällen stimmt kein ständiges Mitglied mit Nein, also ist der Vorschlag angenommen.\n\n**c) Das Veto**\n\nDie Aussage stimmt für diese Sitzung nicht. Niemand hat ein Veto eingelegt, die Mission ist an der fehlenden neunten Ja-Stimme gescheitert. Auch ohne Vetorecht wären es nur 8 gewesen, wenn die 9er-Regel bleibt.\n\n- **Für das Veto:** Die Großmächte bleiben eher in der UNO, und es wird nichts gegen sie beschlossen, was sich kaum durchsetzen ließe oder den Konflikt noch verschärfen könnte. Das spricht für die Wirksamkeit.\n- **Gegen das Veto:** Ein einziger Staat kann eine Mission verhindern, die alle anderen 14 wollen. Fünf Staaten haben also mehr Macht als der Rest, was schwer zu rechtfertigen ist (Legitimität) und Hilfe blockieren kann.\n\nIch gewichte den Grund dagegen stärker, weil das Veto auch dann greift, wenn Menschen dringend Schutz brauchen und ein ständiges Mitglied nur eigene Interessen verfolgt. Meine Gewichtung würde sich ändern, wenn sich zeigen würde, dass ohne Veto eine Großmacht wahrscheinlich austritt oder Beschlüsse gegen sie zu einer größeren Eskalation führen.\n\n**d) Geld da, Beobachter fehlen**\n\nDas ist kein echter Widerspruch. Die Pflichtbeiträge sichern die Finanzierung, aber die UNO hat keine eigenen Soldaten und kann mit dem Geld nicht einfach Personal herbeischaffen. Jeder Mitgliedstaat entscheidet selbst, ob er Leute schickt. Weiterhelfen würde, wenn die Regierung eines Mitgliedstaats (je nach Verfassung mit Zustimmung des Parlaments) beschließt, militärische Beobachter für die Mission zu stellen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen.**\n\n- **a) und b):** Du hast beide Regeln sauber angewendet. Es gäbe sogar noch einen dritten Weg: Ein Nein wird zum Ja.\n- **c):** Stark ist, dass du zuerst den Fall geprüft hast: Hier scheitert die Mission nicht am Veto. Deine Abwägung hat beide Seiten und eine klare Bedingung, unter der sie kippen würde.\n- **d):** Richtig, Geld ist noch kein Personal, und über die Entsendung entscheidet jeder Staat selbst.\n\nEines möchte ich noch von dir sehen. Bisher hast du vor allem das Veto beurteilt, jetzt geht es um ein **konkretes Handeln des Rats**.\n\n**Der Fall Tirena (erfunden):** Eine Stadt ist durch Kämpfe von der Versorgung abgeschnitten. Der Sicherheitsrat beschließt mit 10 Ja-Stimmen und 5 Enthaltungen, darunter zwei ständige Mitglieder, eine Mission. Sie soll Lebensmitteltransporte in die Stadt schützen. Beide Konfliktparteien haben zugestimmt.\n\nSechs Monate später:\n- Vorher kamen von 10 Transporten pro Woche 2 an, jetzt sind es 7.\n- Nachts wird die Straße weiter angegriffen, weil dafür Einsatzkräfte fehlen.\n- Eine der beiden Parteien hat ihre Zustimmung öffentlich in Frage gestellt, aber noch nicht zurückgezogen.\n\n**Wie wirksam und wie legitim ist das Handeln des Rats hier?** Begründe beide Urteile kurz. Ein paar Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Wirksamkeit: teilweise wirksam.** Das Ziel ist, dass die Lebensmittel in der Stadt ankommen. Vorher waren es 2 von 10 Transporten (20 %), jetzt sind es 7 von 10 (70 %), also 5 mehr pro Woche. Es fehlen aber noch 3, und nachts ist die Straße wegen fehlender Einsatzkräfte weiter unsicher. Ob die ganze Verbesserung an der Mission liegt, müsste man noch prüfen, denn vielleicht haben auch die Kämpfe nachgelassen.\n\n**Legitimität: überwiegend legitim.** Die Regeln sind eingehalten: 10 Ja-Stimmen sind mehr als 9, und die Enthaltungen der zwei ständigen Mitglieder sind kein Veto. Beide Parteien haben zugestimmt, und der Schutz der Versorgung ist ein guter Grund für den Einsatz. Einschränkend ist, dass im Rat die fünf ständigen Mitglieder Sonderrechte haben und die betroffene Bevölkerung nicht direkt mitentscheidet. Dass eine Partei ihre Zustimmung in Frage stellt, ändert noch nichts, weil sie sie nicht zurückgezogen hat. Würde sie das tun, wäre eine wichtige Grundlage der Mission weg, und auch die Wirksamkeit wäre in Gefahr.",
+   "coach": [
+    "**Das ist ein sehr gutes Urteil.** Bei der Wirksamkeit misst du am Auftrag und vergleichst vorher und nachher. Du prüfst auch, ob die Verbesserung wirklich an der Mission liegt. Bei der Legitimität trennst du die eingehaltenen Regeln von der Frage, wer mitentscheiden darf, und erkennst, was sich bei einem Rückzug der Zustimmung ändern würde.\n\n**Das Lernziel „Die Handlungsfähigkeit der Vereinten Nationen beurteilen“ ist damit aus meiner Sicht erreicht und gespeichert.** 🎉\n\nIn dieser Einheit sind **2 Karteikarten fällig**. Danach käme als nächstes Thema **„Mittel der Friedenssicherung beurteilen“**.\n\n**Möchtest du jetzt die 2 Karten üben?** Du kannst auch direkt zum nächsten Thema gehen oder noch Fragen zu den UN stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a4f24c6-08a5-56398-3931-1aa1f486e408",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9305b4ed-472c-5839-9360-2ef6a8cb3304"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittel der Friedenssicherung beurteilen\n\nEben ging es darum, **ob** die UNO handeln kann. Jetzt geht es darum, **womit** sie handeln soll und woran man erkennt, ob es etwas bringt.\n\n**Der Fall (erfunden):** Im Land Vela steht ein Zug mit Lebensmitteln vor einem gesperrten Tunnel. Die Regierung und eine bewaffnete Gruppe streiten darüber, wer die Bahnlinie kontrollieren darf.\n\nDie UNO hat vier Werkzeuge im Blick:\n- **Vermittlung:** Eine neutrale Person hilft beiden Seiten, selbst eine Lösung zu finden.\n- **Sanktionen:** z. B. ein Verbot, Waffen zu liefern.\n- **Beobachtung:** Unbewaffnete Teams prüfen und melden Vorfälle.\n- **Bewaffneter Einsatz:** Soldaten mit einem Mandat des Sicherheitsrats.\n\n**Was denkst du:** Beide Seiten sind bereit, über die Nutzung der Strecke zu reden, haben sich aber noch nicht geeinigt. Gleichzeitig beschafft die Gruppe weitere Waffen aus dem Ausland. **Welches Mittel oder welche Mittel würdest du wählen, und woran würdest du erkennen, ob sie wirken?**\n\nEine erste Idee reicht. Ich kann dir die Mittel auch zuerst genauer erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e0977ed-abf7-59a0a-186a-ff5466f5da19"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mittel der Friedenssicherung beurteilen\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Möchtest du damit anfangen? Sonst starten wir direkt mit diesem Fall:\n\n> Im Modellland Vela steht ein Zug mit Lebensmitteln vor einem gesperrten Tunnel. Die Regierung und eine bewaffnete Gruppe streiten darüber, wer die Bahnlinie kontrollieren darf. Beide Seiten sind aber bereit, über die Nutzung der Strecke zu reden.\n\nDie UN hat verschiedene Mittel, zum Beispiel Vermittlung, Sanktionen, Beobachtung und bewaffnete Einsätze.\n\n**Was ist deine erste Idee: Welches Mittel passt in dieser Lage, und woran würdest du erkennen, dass es seinen Auftrag erfüllt hat?**\n\nEine grobe Vermutung reicht. Wenn dir die Mittel noch neu sind, erkläre ich sie dir zuerst an Beispielen. Und falls du zu diesem Lernziel schon früher etwas bearbeitet hast, sag mir kurz, was: Das kann ich von hier aus nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e0977ed-abf7-59a0a-186a-ff5466f5da19"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde auf Vermittlung durch die UN setzen, weil beide Seiten noch über die Strecke reden wollen. Erfüllt wäre der Auftrag für mich, wenn es eine Einigung zur Nutzung gibt, die auch eingehalten wird, und der Lebensmittelzug tatsächlich durch den Tunnel fährt.",
+   "coach": [
+    "Das passt: Du hast die Vermittlung damit begründet, dass beide Seiten noch reden wollen. Und du misst den Erfolg nicht nur an der Unterschrift, sondern daran, ob die Einigung eingehalten wird und der Zug wirklich fährt.\n\nJetzt ein neuer Fall, in dem sich die Lage mehrmals ändert:\n\n> Im Modellland Tarin haben die Regierung und eine bewaffnete Gruppe gekämpft.\n>\n> 1. Sie vereinbaren einen Waffenstillstand. Danach wirft jede Seite der anderen vor, weiter zu schießen. Beide wären damit einverstanden, dass Außenstehende ins Land kommen.\n> 2. Später stellt sich heraus, dass die Gruppe laufend neue Waffen aus dem Ausland erhält. Der UN-Sicherheitsrat sieht den Frieden bedroht.\n> 3. Dann werden Dorfbewohner, die nicht mitkämpfen, von Bewaffneten angegriffen. Regierung und Gruppe stimmen einem Einsatz der UN zu.\n\n**a)** Welches Mittel passt jeweils zu 1, 2 und 3? Begründe kurz und sag, was der Auftrag jeweils sein sollte. Bei 3 auch: Wann dürfte dabei Gewalt angewendet werden?\n\n**b)** Angenommen, das Mittel aus Schritt 1 wurde ein halbes Jahr lang sorgfältig ausgeführt, trotzdem fallen weiter Schüsse. Eine Zeitung schreibt: „Der UN-Einsatz ist gescheitert.“ Was hältst du davon?\n\nAntworte in deinen eigenen Worten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n**1. Waffenstillstand mit gegenseitigen Vorwürfen:** Hier passt eine UN-Beobachtungsmission. Beide Seiten lassen Außenstehende ins Land, und das Problem ist, dass niemand unabhängig weiß, wer schießt. Der Auftrag wäre, den Waffenstillstand zu überwachen, Verstöße festzustellen und darüber zu berichten. Kämpfen sollen die Beobachter nicht.\n\n**2. Waffen aus dem Ausland:** Hier passen Sanktionen, vor allem ein Waffenembargo, das der Sicherheitsrat beschließen kann, weil er den Frieden bedroht sieht. Der Auftrag wäre, den Nachschub an die Gruppe zu stoppen, und das müsste auch kontrolliert werden, zum Beispiel an den Grenzen. Dafür braucht es keine Zustimmung der Gruppe. Im Sicherheitsrat darf aber keines der fünf ständigen Mitglieder ein Veto einlegen.\n\n**3. Angriffe auf Dorfbewohner:** Hier passt eine Friedenstruppe (Blauhelme) mit dem Auftrag, die Zivilbevölkerung zu schützen. Gewalt dürfte sie zur Selbstverteidigung anwenden und, wenn das Mandat es erlaubt, auch um Angriffe auf die Dorfbewohner abzuwehren. Sie soll aber nicht für eine Seite Krieg führen, und die Gewalt sollte nur so weit gehen, wie es zum Schutz nötig ist.\n\n**b)** Das Urteil „gescheitert“ finde ich so zu pauschal. Die Beobachter hatten den Auftrag, zu beobachten und zu berichten, nicht die Schüsse selbst zu verhindern. Wenn sie Verstöße zuverlässig festgestellt und gemeldet haben, haben sie ihren Auftrag erfüllt. Trotzdem ist das Ziel, also Frieden, noch nicht erreicht. Man müsste dann fragen, ob die Berichte Folgen hatten, ob die Schüsse weniger geworden sind und ob man zusätzlich ein anderes Mittel braucht, zum Beispiel neue Verhandlungen oder Sanktionen.",
+   "coach": [
+    "Das ist stark. Du hast jedes Mittel aus dem jeweiligen Problem begründet und in b) sauber getrennt: Der Auftrag kann erfüllt sein, obwohl noch kein Frieden herrscht. Eine Ergänzung zu 3: Gewalt ist bei einer solchen Friedensmission immer nur das **letzte Mittel**.\n\nEin Punkt fehlt mir noch, dann hast du das Lernziel rundherum gezeigt. In Tarin spitzt sich die Lage zu:\n\n> Die bewaffnete Gruppe zieht ihre Zustimmung zum UN-Einsatz zurück. Sie missachtet einen Beschluss des Sicherheitsrats und greift weiter Dörfer an.\n\n**Darf die UN jetzt trotzdem militärisch eingreifen? Wenn ja, unter welchen Voraussetzungen? Und was kann dabei für die Menschen in den Dörfern besser oder schlechter werden?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, die UN darf dann trotzdem militärisch eingreifen, aber nicht automatisch, nur weil die Gruppe einen Beschluss missachtet.\n\n**Voraussetzungen:**\n- Der Sicherheitsrat muss eine Bedrohung oder einen Bruch des Friedens feststellen (Kapitel VII der UN-Charta).\n- Friedlichere Mittel wie Verhandlungen oder Sanktionen reichen nicht aus oder haben nicht gereicht.\n- Der Rat muss den Einsatz ausdrücklich erlauben. Dafür braucht es mindestens 9 von 15 Stimmen und kein Veto eines ständigen Mitglieds.\n- Es müssen Staaten bereit sein, Soldaten zu stellen, weil die UN keine eigene Armee hat.\n\nDie Zustimmung der Gruppe ist dann nicht mehr nötig. Der Einsatz sollte aber einen klaren Auftrag haben, hier den Schutz der Dörfer, und verhältnismäßig sein.\n\n**Für die Menschen in den Dörfern:**\n- **Besser:** Angriffe können abgewehrt oder abgeschreckt werden, Fluchtwege und Hilfslieferungen können gesichert werden, und vielleicht können Geflüchtete zurückkehren.\n- **Schlechter:** Die Kämpfe können heftiger werden, Zivilisten können auch durch den Einsatz selbst getroffen werden, und die Gruppe könnte sich an Dörfern rächen, die als Unterstützer der UN gelten. Wenn die Truppe zu schwach ist, verlassen sich die Leute vielleicht auf einen Schutz, der dann nicht kommt.\n\nIch würde den Einsatz nur befürworten, wenn die Truppe stark genug ist, um die Dörfer wirklich zu schützen, und es daneben weiter Versuche für eine politische Lösung gibt.",
+   "coach": [
+    "**Lernziel gemeistert und gespeichert: Mittel der Friedenssicherung beurteilen.**\n\nDu kannst Vermittlung, Beobachtung, Sanktionen und bewaffnete Einsätze der jeweiligen Lage zuordnen und ihre Wirkung am Auftrag messen. Besonders gut war zuletzt:\n\n- Du hast klargestellt, dass ein missachteter Beschluss noch **nicht automatisch** militärisches Eingreifen erlaubt. Der Rat muss es nach Kapitel VII ausdrücklich gestatten.\n- Du hast Nutzen und Risiken für die Menschen in den Dörfern abgewogen, einschließlich der Gefahr eines Schutzversprechens, das eine zu schwache Truppe nicht halten kann.\n\nAls Nächstes würde ich dir die **2 fälligen Lernkarten** dieser Einheit anbieten. Danach folgt die Abschlussprüfung „Der Streit um die Edelsteine und der Schutz der Wahl“.\n\n**Ist es für dich okay, so weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9305b4ed-472c-5839-9360-2ef6a8cb3304",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b4733e55-c99a-5063-9ccf-666ac8ab7848"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir mit den **2 Lernkarten**. Ich habe die Übung geöffnet: Beantworte und bewerte die Karten direkt dort, nicht hier im Chat.\n\nWenn du fertig bist, schreib mir wieder „weiter“. Dann geht es zur Abschlussprüfung „Der Streit um die Edelsteine und der Schutz der Wahl“. Falls du keine Karten siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "4e19b432-c1de-5669-96c0-283be4b2bfee",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 53,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Streit um die Edelsteine und der Schutz der Wahl\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **auf einmal** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**Material zu zwei erfundenen Modellländern**\n\nAlle Zahlen sind Modelldaten. In beiden Ländern finanziert eine bewaffnete Gruppe ihre Kämpfe durch den Verkauf von Edelsteinen. Der Sicherheitsrat stellt jeweils eine Bedrohung des Friedens fest. Er stimmt für jedes Land getrennt über folgenden Vorschlag ab. Alle UN-Mitgliedstaaten müssen in ihrem Gebiet den Kauf von Edelsteinen aus den Minen der jeweiligen Gruppe verbieten.\n\n| Land | Ja | Nein | Enthaltung | Vermerk im Protokoll |\n|---|---|---|---|---|\n| Luma | 12 | 1 | 2 | Vorschlag abgelehnt |\n| Neris | 9 | 4 | 2 | Alle Gegenstimmen von gewählten Mitgliedern |\n\n**Neris**\n\nDie Gruppe bezahlt Waffen aus den Verkaufserlösen. Private Händler kaufen fast alle Steine in anderen UN-Mitgliedstaaten. Sie können deren Herkunft meist prüfen. Einige Händler schmuggeln Steine über die Grenze und geben eine andere Herkunft an. Viele Familien in der Bergbauregion leben allein vom Lohn der Minen.\n\nSpäter schließen beide Hauptparteien Frieden und stimmen einer bewaffneten UN-Mission zu. Am Wahltag haben alle 16 Wahllokale dieselben Öffnungszeiten. Die Mission hat den Auftrag, jedes Wahllokal während der gesamten Öffnungszeit mit einem Polizeiteam zu besetzen und die Wählenden vor Angriffen zu schützen.\n\nGeld für alle Teams steht bereit. Bis zum Wahltag sagen die Mitgliedstaaten insgesamt 11 Teams zu und entsenden sie. Jedes Team bleibt während der gesamten Öffnungszeit an einem anderen Wahllokal. Dort meldet niemand einen Angriff. An 2 der übrigen Wahllokale werden Wählende angegriffen. Weitere Angriffe werden nicht gemeldet.\n\n**Luma**\n\n- **Im Westen** streiten beide Seiten über die Höhe der Mineneinnahmen. Sie wollen die Abrechnungen unabhängig prüfen lassen, lehnen aber eine Vermittlung ab. Noch wird gekämpft.\n- **Im Osten** gilt ein Waffenstillstand. Beide Seiten wünschen eine unabhängige Prüfung angeblicher Verstöße. Sie stimmen nur unbewaffnetem Personal zu.\n- **Im Süden** missachtet die Gruppe einen späteren verbindlichen Ratsbeschluss zur Öffnung eines Wasserwerks. Sie verweigert jeder Mission die Zustimmung. Der Rat hält Mittel ohne Waffengewalt inzwischen für unzureichend. Über militärische Maßnahmen hat er noch nicht entschieden.\n\n---\n\n### Aufgaben\n\n**A.** Erschließe aus dem abgelehnten Vorschlag zu Luma, welche Art von Mitglied mit Nein gestimmt haben muss. Bestimme das Ergebnis für Neris. Begründe beide Schlüsse mit den Abstimmungsregeln und erkläre, welche Staaten bei Annahme des Vorschlags das Kaufverbot einführen müssen. Angenommen, bei der Abstimmung zu Neris wechselt ein Mitglied von Ja zur Enthaltung. Gib für diesen Wechsel die neue Zahl der Ja-Stimmen und das Abstimmungsergebnis an.\n\n**B.** Ein Ratsmitglied sagt über das geplante Kaufverbot für Neris: „Wenn wir es nach den Regeln beschließen dürfen, ist es auch gerechtfertigt und wird seinen Zweck erfüllen.“ Beurteile beide Teile dieses Schlusses. Erkläre ausgehend von den Käufen der Händler eine mögliche Wirkung auf die Kämpfe und eine Grenze dieser Wirkung. Wäge für dein Urteil über die Legitimität zwei entgegengesetzte Gründe aus dem Material anhand benannter Werte ab. Nenne eine Bedingung, unter der du dein Urteil über die Legitimität ändern würdest.\n\n**C.** Ein Ratsmitglied schlägt für den Westen Lumas eine Vermittlerin vor. Prüfe den Vorschlag und erkläre, wie die gewünschte Prüfung der Abrechnungen direkte Verhandlungen erleichtern könnte. Empfiehl für den Osten ein passendes Mittel und erkläre anhand der Lage und der Zustimmung, wie es wirken soll. Prüfe für den Süden, ob eine bewaffnete Friedensmission das Wasserwerk jetzt mit Gewalt öffnen dürfte. Erkläre, welche andere Art des Einsatzes unter welcher noch fehlenden Voraussetzung infrage käme. Nenne ein Risiko dieses Einsatzes.\n\n**D.** Die Leitung der Mission in Neris meldet: „An allen Orten mit unseren Teams blieb es ruhig. Damit haben wir unseren gesamten Wahlauftrag erfüllt.“ Prüfe die Aussage an beiden Teilen des Auftrags. Erkläre, was die Angaben über die Wirkung der Teams belegen und was offenbleibt. Schließe aus der Lücke beim Einsatz auf die fehlende Entscheidung der Mitgliedstaaten und erkläre, warum das bereitstehende Geld sie nicht ersetzt. Gib an, wie viele zusätzliche Teams nötig gewesen wären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b4733e55-c99a-5063-9ccf-666ac8ab7848"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e0977ed-abf7-59a0a-186a-ff5466f5da19"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Abstimmungen**\n\n**Luma:** 12 Ja-Stimmen reichen eigentlich, denn nötig sind mindestens 9 von 15. Wenn der Vorschlag trotzdem abgelehnt wurde, muss die eine Nein-Stimme ein Veto gewesen sein. Sie kam also von einem **ständigen Mitglied** (China, Frankreich, Russland, Großbritannien oder USA).\n\n**Neris:** Der Vorschlag ist **angenommen**. Es gibt 9 Ja-Stimmen, und alle Gegenstimmen kommen von gewählten Mitgliedern, die kein Veto haben.\n\n**Wer muss das Verbot einführen?** **Alle UN-Mitgliedstaaten**, auch die, die mit Nein gestimmt oder sich enthalten haben, und die, die gar nicht im Rat sitzen. Beschlüsse des Sicherheitsrats nach Kapitel VII sind für alle verbindlich (Art. 25 der Charta).\n\n**Wechsel von Ja zu Enthaltung:** 9 − 1 = **8 Ja-Stimmen**, dazu 4 Nein und 3 Enthaltungen (zusammen 15). Der Vorschlag ist dann **abgelehnt**, weil die 9 Stimmen fehlen.\n\n**B. Kaufverbot für Neris**\n\nDer Schluss vermischt drei Dinge. Dass der Rat das Verbot nach den Regeln beschließen darf, macht es **legal**. Daraus folgt aber nicht automatisch, dass es **gerechtfertigt (legitim)** ist, denn dafür muss man Werte und Folgen abwägen. Es folgt auch nicht, dass es **wirkt**, denn das hängt von der Umsetzung ab.\n\n**Mögliche Wirkung:** Die privaten Händler kaufen fast alle Steine und können die Herkunft meist prüfen. Dürfen sie nicht mehr kaufen, bekommt die Gruppe weniger Geld, kann weniger Waffen bezahlen, und die Kämpfe könnten nachlassen.\n\n**Grenze:** Einige Händler schmuggeln und geben eine falsche Herkunft an. So fließt weiter Geld an die Gruppe. Außerdem könnte sie noch Waffenvorräte haben.\n\n**Abwägung:**\n- Dafür spricht der Wert **Frieden und Schutz des Lebens**: Weniger Geld für Waffen kann Menschen vor Gewalt schützen.\n- Dagegen spricht die **soziale Gerechtigkeit bzw. Existenzsicherung**: Viele Familien leben allein vom Lohn der Minen. Sie verlieren vielleicht ihr Einkommen, obwohl sie nicht für den Krieg verantwortlich sind.\n\n**Urteil:** Ich halte das Verbot für legitim, weil der Schutz des Lebens hier schwerer wiegt und die meisten Verkäufe über Händler laufen, die prüfen können. Die Familien sollten aber Hilfe bekommen.\n\n**Ich würde mein Urteil ändern,** wenn sich zeigt, dass durch den Schmuggel die Einnahmen der Gruppe kaum sinken, die Familien aber ihr Einkommen verlieren und keine Ersatzhilfe erhalten.\n\n**C. Luma**\n\n**Westen:** Eine Vermittlerin passt **jetzt nicht**, weil beide Seiten eine Vermittlung ablehnen und Vermittlung ihre Zustimmung braucht. Möglich ist aber die gewünschte unabhängige Prüfung der Abrechnungen, etwa durch eine Expertenkommission. Sie schafft eine gemeinsame Zahlengrundlage. Dann muss man nicht mehr darüber streiten, wie hoch die Einnahmen sind, sondern kann eher direkt darüber verhandeln, wie man sie aufteilt. Das ist eine Chance, keine Garantie, und gekämpft wird erst einmal weiter.\n\n**Osten:** Passend ist eine **unbewaffnete Beobachtungsmission**. Es gibt einen Waffenstillstand, beide wünschen eine Prüfung der Verstöße und stimmen unbewaffnetem Personal zu. Die Beobachter prüfen die Vorwürfe und berichten unabhängig. So können falsche Beschuldigungen entkräftet werden, und wer wirklich verstößt, muss mit Druck rechnen. Das kann den Waffenstillstand stabilisieren. Selbst erzwingen können sie ihn nicht.\n\n**Süden:** Eine bewaffnete **Friedensmission** dürfte das Wasserwerk jetzt **nicht** mit Gewalt öffnen. Sie beruht auf Zustimmung, die die Gruppe verweigert, und der Rat hat über militärische Maßnahmen noch nicht entschieden. Infrage käme ein **militärischer Zwangseinsatz nach Kapitel VII (Art. 42)**. Die fehlende Voraussetzung ist ein **ausdrücklicher Beschluss des Sicherheitsrats**, der militärische Gewalt erlaubt (mindestens 9 Ja-Stimmen, kein Veto). Die Bedrohung des Friedens ist schon festgestellt, und mildere Mittel hält der Rat für unzureichend. Praktisch braucht es außerdem Staaten, die Truppen stellen.\n\n**Risiko:** Bei den Kämpfen könnten Zivilisten getroffen oder das Wasserwerk beschädigt werden, sodass die Menschen noch schlechter mit Wasser versorgt sind.\n\n**D. Wahlmission in Neris**\n\n**Auftragsteil 1 (jedes Wahllokal durchgehend mit einem Team besetzen):** **Nicht erfüllt.** Nur 11 von 16 Wahllokalen waren besetzt, also 16 − 11 = 5 ohne Team.\n\n**Auftragsteil 2 (Wählende vor Angriffen schützen):** **Nicht vollständig erfüllt**, weil an 2 Wahllokalen ohne Team Wählende angegriffen wurden. Der Auftrag gilt für alle Wählenden, nicht nur für die an Orten mit Team.\n\n**Wirkung der Teams:**\n- Mit Team: an 0 von 11 Orten ein gemeldeter Angriff.\n- Ohne Team: an 2 von 5 Orten Angriffe, an den anderen 3 keine Meldung.\n\nDas **spricht dafür**, dass die Teams abschrecken, **beweist es aber nicht**. Offen bleibt, ob die Teams vielleicht an ohnehin sichereren Orten standen, ob Angreifer nur auf unbesetzte Orte ausgewichen sind und ob alle Vorfälle gemeldet wurden. Man weiß auch nicht, ob es an den Orten mit Team ohne sie Angriffe gegeben hätte. Auch an 3 Orten ohne Team blieb es nach den Meldungen ruhig.\n\n**Fehlende Entscheidung:** Die Mitgliedstaaten haben nicht beschlossen, genügend Polizeiteams zuzusagen und zu entsenden. Die UN hat keine eigene Polizei oder Armee und ist auf dieses Personal angewiesen. Geld kann die Teams bezahlen, aber selbst kein Wahllokal bewachen, solange kein Staat Leute schickt.\n\n**Zusätzlich nötig:** 16 − 11 = **5 Teams**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung hast du „Der Streit um die Edelsteine und der Schutz der Wahl“ gemeistert, und das ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Abstimmungen** | 3 / 3 | Du hast das Veto bei Luma richtig erschlossen, die Annahme bei Neris begründet, die Bindung aller UN-Mitglieder erklärt und den Wechsel zu 8 Ja-Stimmen und Ablehnung richtig bestimmt. |\n| **B. Kaufverbot** | 3 / 3 | Du hast Erlaubnis, Rechtfertigung und Wirkung sauber getrennt, Wirkung und Grenze am Material gezeigt, zwei Werte abgewogen und eine klare Bedingung für ein anderes Urteil genannt. |\n| **C. Luma** | 3 / 3 | Du hast erkannt, dass die Zustimmung zur Prüfung noch keine Zustimmung zur Vermittlung ist. Auch beim Süden hast du Friedensmission und Zwangseinsatz richtig unterschieden. |\n| **D. Wahlmission** | 3 / 3 | Du hast beide Auftragsteile geprüft, die Aussagekraft der Zahlen begrenzt, Geld von Personal unterschieden und die 5 fehlenden Teams bestimmt. |\n\n**Im Vergleich zur Musterlösung**\n- **B:** Auch ein Nein zum Verbot wäre mit guter Begründung voll gewertet worden, etwa wenn man die Not der Familien stärker gewichtet.\n- **D:** Die Musterlösung nennt die Besetzung „teilweise erfüllt“, du „nicht erfüllt“. Beides trifft den Kern, weil der Auftrag *jedes* Wahllokal verlangt. Noch genauer wäre: Alle zugesagten Teams wurden entsandt, die Lücke entstand also schon bei den Zusagen.\n\nAls Nächstes käme **„Die Rolle der NATO beurteilen“**. **Ist es okay, dorthin weiterzugehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e0977ed-abf7-59a0a-186a-ff5466f5da19"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 22.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle der NATO beurteilen\n\nNach der UN geht es jetzt um ein Militärbündnis. Ein echter Fall zum Einstieg:\n\n> Nach den Anschlägen vom 11. September 2001 überwachten ab Oktober Frühwarnflugzeuge der NATO den Luftraum über den USA. Die USA hatten darum gebeten.\n\nDahinter steht **Artikel 5 des NATO-Vertrags**. Danach gilt ein bewaffneter Angriff auf ein Mitglied in Europa oder Nordamerika als Angriff gegen alle. Jedes Mitglied trifft dann, für sich und gemeinsam mit den anderen, die Maßnahmen, „einschließlich der Anwendung von Waffengewalt“, die **„sie für erforderlich erachtet“**.\n\n**Was denkst du: Musste damals jedes NATO-Mitglied Flugzeuge oder Soldaten schicken? Begründe deine Vermutung kurz.**\n\nDu kannst auch zuerst nachfragen oder dir erklären lassen, wie die NATO solche Entscheidungen trifft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

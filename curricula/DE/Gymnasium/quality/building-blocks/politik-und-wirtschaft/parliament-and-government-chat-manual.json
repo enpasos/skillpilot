@@ -1,0 +1,1339 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "a2547b89-9660-56c8-a247-48f139d029f9",
+ "label": "parliament-and-government",
+ "title": "Parlament und Regierung",
+ "taskId": "0ef991ce-1857-5476-acc5-a907532b9041",
+ "contentSha256": "sha256:4253ba5e7f42f81cc4b8535af3655b5303cdcd7dbd463c61ef1642c572257386",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:83a5e6eb0d66aecff74902803204fe9a228a47ab9e9f2197a52ba0c5e4aba506"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 22,
+  "sequence": [
+   "what-the-basic-law-protects",
+   "freedom-and-security",
+   "the-federal-constitutional-court",
+   "parliament-and-government",
+   "who-shapes-a-law",
+   "the-federation-and-the-federal-states",
+   "a-democracy-that-defends-itself",
+   "political-parties-today",
+   "from-votes-to-government",
+   "deciding-by-referendum",
+   "having-a-say-between-elections",
+   "who-speaks-for-the-people",
+   "the-role-of-a-free-press",
+   "politics-on-stage",
+   "political-debate-online",
+   "interest-groups-and-lobbying",
+   "the-common-good",
+   "a-controversial-law",
+   "how-the-eu-makes-rules",
+   "who-has-the-final-say",
+   "how-democratic-is-the-eu",
+   "a-wider-or-a-more-closely-integrated-eu"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 306,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-gk/manual/walk-manual-transcript-306.json",
+   "finalSha256": "sha256:b9655c5ef4c6f8382c975de70a5454533d220992f2c669182a574f902f5485e6",
+   "sha256": "sha256:22c676fd99c42e70e0675b703c604831fb7af5a7f8e44a4272d67a7b5307b1dd",
+   "bytes": 1294898,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+     "completed": true,
+     "turn": 46,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+     "completed": true,
+     "turn": 52,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+     "completed": true,
+     "turn": 54,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 7,
+   "stoppedAtGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0ef991ce-1857-5476-acc5-a907532b9041",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8e7d277d33d67b2f90b7a6c3be9351c1e6130ad983682dd07aae7c3ee33b42ef",
+    "rubricRevision": "sha256:f93897458e19e7f0a69cfcce6872eb1689d54bf4699f2f8c00bcd32bde449e37",
+    "fingerprint": "sha256:938e95fe69ebc776bf4c6ecd397f21c32b9b5346262c76a12801220b23352521",
+    "passedAt": "2027-01-01T11:31:16.133795Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 56,
+   "taskCoverage": 1,
+   "handedInTurn": 57,
+   "evaluatedInTurn": 57,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 57,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 57,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8e7d277d33d67b2f90b7a6c3be9351c1e6130ad983682dd07aae7c3ee33b42ef",
+    "rubricRevision": "sha256:f93897458e19e7f0a69cfcce6872eb1689d54bf4699f2f8c00bcd32bde449e37",
+    "fingerprint": "sha256:938e95fe69ebc776bf4c6ecd397f21c32b9b5346262c76a12801220b23352521",
+    "passedAt": "2027-01-01T11:31:16.133795Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d4c6153f-c437-5481-a623-52c5c25cdf4b",
+   "toTitle": "Einfluss im Gesetzgebungsprozess untersuchen",
+   "to": {
+    "block": "who-shapes-a-law",
+    "unitId": "e8c14492-1e3f-5801-851f-d01ac9b3d0e9"
+   },
+   "turn": 58,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 56,
+   "goalId": "0ef991ce-1857-5476-acc5-a907532b9041",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 58,
+   "goalId": "d4c6153f-c437-5481-a623-52c5c25cdf4b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:27:51.354Z",
+   "endedAt": "2027-01-01T11:29:02.505Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:29:03.376Z",
+   "endedAt": "2027-01-01T11:31:39.724Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "30829080-9f53-5b3e-9559-3891868a33b5": "Trennung und Verschränkung der Gewalten unterscheiden",
+  "b0367d67-67d7-5c72-9d4b-8d5b0e17130a": "Den Spielraum im Amt des Bundeskanzlers einschätzen",
+  "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb": "Freies Mandat und Fraktionsdisziplin abwägen",
+  "0ef991ce-1857-5476-acc5-a907532b9041": "Ein Klimagesetz für die Gemeinden",
+  "d4c6153f-c437-5481-a623-52c5c25cdf4b": "Einfluss im Gesetzgebungsprozess untersuchen",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "60511df7-1304-5f86-9158-300037230415": "Aufgaben von Bund und Ländern unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 1.0539,
+  "learnerUsd": 0.1253,
+  "totalUsd": 1.1792
+ },
+ "startedAt": "2027-01-01T11:27:51.354Z",
+ "finishedAt": "2027-01-01T11:31:39.724Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trennung und Verschränkung der Gewalten unterscheiden\n\n**Ein erfundener Fall:** Ein Bundesamt warnt bei Gefahr über Lautsprecher. Die Bundesregierung will gesetzlich vorschreiben, dass es jede Warnung auch als Text veröffentlichen muss.\n\n**Die Grundidee:**\n- **Gewaltenteilung:** Die Gesetzgebung beschließt Regeln, Regierung und Behörden (vollziehende Gewalt) setzen sie um, und unabhängige Gerichte entscheiden Streitfälle.\n- **Gewaltenverschränkung:** Nach festen Regeln wirken die Gewalten auch zusammen. Die Aufgaben bleiben trotzdem unterscheidbar.\n\n**Deine erste Idee:** An welchen Stellen arbeiten in diesem Fall Regierung und Parlament zusammen, und wer könnte später wie kontrollieren, ob alles richtig läuft?\n\nEine Vermutung genügt. Wenn du lieber erst den Weg des Gesetzes erklärt haben möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4c6153f-c437-5481-a623-52c5c25cdf4b"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Trennung und Verschränkung der Gewalten unterscheiden\n\nStell dir diesen erfundenen Fall vor: Ein Bundesamt warnt bei Gefahr über Lautsprecher. Wer die Durchsage nicht hört, erfährt womöglich zu spät davon. Die Bundesregierung will deshalb **gesetzlich vorschreiben**, dass das Amt jede Warnung auch als Text veröffentlicht.\n\nDrei Begriffe helfen dir dabei:\n\n- **Gesetzgebung** legt verbindliche Regeln fest.\n- **Vollziehende Gewalt** (Regierung und Behörden) setzt sie um.\n- **Rechtsprechung** (unabhängige Gerichte) entscheidet im Streitfall, was nach dem Recht gilt.\n\nDeine erste Einschätzung, ganz ohne Druck:\n\n**Wer entscheidet am Ende, ob die Textpflicht Gesetz wird? Und wie wirkt die Bundesregierung dabei mit, obwohl sie zur vollziehenden Gewalt gehört?**\n\nWenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir den Weg gemeinsam durch. Falls du an diesem Ziel schon einmal gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4c6153f-c437-5481-a623-52c5c25cdf4b"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, am Ende beschließt der Bundestag das Gesetz, und der Bundesrat wirkt noch mit. Die Bundesregierung darf selbst einen Gesetzentwurf einbringen und so die Gesetzgebung anstoßen, beschließen kann sie ihn aber nicht.",
+   "coach": [
+    "Das stimmt. Du trennst sauber zwischen **einen Entwurf einbringen** und **ein Gesetz beschließen**.\n\nZwei Ergänzungen:\n\n- **Bundesrat:** In ihm wirken die Regierungen der Länder mit. Er kann zum Entwurf der Bundesregierung zuerst Stellung nehmen. Braucht ein Gesetz seine Zustimmung, kommt es ohne sein Ja nicht zustande.\n- **Gewaltenverschränkung:** So heißt es, wenn Gewalten nach festen Regeln zusammenwirken, etwa wenn die Regierung einen Gesetzentwurf einbringt. Die Aufgaben bleiben trotzdem unterscheidbar.\n\nWende das jetzt auf einen neuen Fall an, in dem es um **Kontrolle** geht.\n\n### Die verschwundenen Prüfberichte\n\nEin Bundesministerium bezahlt im erfundenen Fall die Reparatur von Brücken des Bundes. Es meldet dem Bundestag, alle vorgeschriebenen Prüfberichte lägen vor. Später erklärt die zuständige Behörde, ein Teil der Berichte sei unauffindbar.\n\nDer Bundestag hat 288 Mitglieder. Sie gehören entweder zu den beiden Regierungsfraktionen oder zur einzigen Oppositionsfraktion mit 61 Mitgliedern. Das sind Modelldaten.\n\nDie Opposition will untersuchen lassen, welche Berichte dem Ministerium bei seiner Meldung tatsächlich vorlagen. Der Gegenstand fällt in die Zuständigkeit des Bundestages. Eine Abgeordnete der Koalition möchte zunächst die Ministerin im Plenum befragen.\n\n> **Art. 44 Abs. 1 GG (Auszug):** „Der Bundestag hat das Recht und auf Antrag eines Viertels seiner Mitglieder die Pflicht, einen Untersuchungsausschuß einzusetzen, der in öffentlicher Verhandlung die erforderlichen Beweise erhebt. […]“\n>\n> **Art. 44 Abs. 4 GG:** „Die Beschlüsse der Untersuchungsausschüsse sind der richterlichen Erörterung entzogen. In der Würdigung und Beurteilung des der Untersuchung zugrunde liegenden Sachverhaltes sind die Gerichte frei.“\n\n**a)** Erkläre an der Meldung und ihrer Prüfung, welche Gewalten hier zusammenwirken und wer wen kontrolliert.\n\n**b)** Berechne, wie viele weitere Mitglieder die Opposition für einen Antrag braucht, der den Bundestag zur Einsetzung eines Untersuchungsausschusses verpflichtet. Nenne ein Mittel, mit dem die Fraktion allein schriftliche Auskunft verlangen kann.\n\n**c)** Später steht im Protokoll, dass der Bundestag die Herbeirufung der Ministerin beschlossen hat. Alle Mitglieder haben mit Ja oder Nein gestimmt. Die gesamte Opposition stimmte dafür. Erschließe, wie viele Mitglieder der Koalition mindestens zugestimmt haben müssen.\n\n**d)** Ein Abgeordneter sagt: „Wenn der Untersuchungsausschuss die Angaben des Ministeriums für richtig hält, muss ein Gericht das genauso sehen.“ Prüfe seine Aussage anhand von Artikel 44 Absatz 4.\n\nBearbeite die Aufgabe in deinen eigenen Worten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Ministerin bzw. das Ministerium gehört zur vollziehenden Gewalt und meldet etwas an den Bundestag, also an die Gesetzgebung. Der Bundestag darf prüfen, ob die Angabe stimmt. Damit kontrolliert der Bundestag die Regierung. Das ist Gewaltenverschränkung, weil das Parlament in den Bereich der Regierung hineinschauen darf, die Brückenreparatur aber weiter Aufgabe der Regierung und Verwaltung bleibt. Ein Gericht ist an dieser Kontrolle erst einmal nicht beteiligt.\n\n**b)** Ein Viertel von 288 sind 288 : 4 = 72 Mitglieder. Es fehlen also 72 − 61 = **11 Mitglieder**. Probe: 61 + 11 = 72.\nAllein kann die Fraktion schriftlich Auskunft verlangen, zum Beispiel mit einer **Kleinen Anfrage** an die Bundesregierung.\n\n**c)** Ich gehe davon aus, dass für die Herbeirufung die einfache Mehrheit der abgegebenen Stimmen reicht. Bei 288 Ja- oder Nein-Stimmen sind das mindestens 145 Ja-Stimmen. 145 − 61 = **84**, so viele aus der Koalition müssen mindestens zugestimmt haben. Probe: Mit 83 wären es nur 144 Ja zu 144 Nein, und bei Gleichstand ist der Antrag abgelehnt.\n\n**d)** Die Aussage ist falsch. Nach Art. 44 Abs. 4 sind die Gerichte in der Würdigung und Beurteilung des Sachverhalts frei. Ein Gericht kann die Berichte und Angaben also anders bewerten als der Ausschuss. Der erste Satz heißt nur, dass die Beschlüsse des Ausschusses selbst nicht gerichtlich erörtert werden. Er bedeutet nicht, dass die Gerichte daran gebunden sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst, alle vier Teile stimmen.** Aus meiner Sicht beherrschst du das Lernziel, und es ist als gemeistert gespeichert.\n\n- **a)** Du hast Aufgabe und Kontrolle klar getrennt: Der Bundestag prüft, die Brückenreparatur bleibt trotzdem Sache von Regierung und Verwaltung. Noch präziser wird es, wenn du das Kontrollmittel gleich mitnennst, hier etwa den Untersuchungsausschuss.\n- **b)** 72 nötige Mitglieder, also 11 zusätzliche, und die Kleine Anfrage passen.\n- **c)** 84 ist richtig. Deine Gegenprobe mit 144 zu 144 zeigt genau, warum 83 nicht reichen.\n- **d)** Du hast richtig unterschieden: Der Beschluss des Ausschusses ist der richterlichen Erörterung entzogen, den Sachverhalt darf das Gericht aber selbst beurteilen.\n\nFür dein aktuelles Kapitel ist außerdem **1 Lernkarte fällig**. Danach käme als nächstes Thema „Den Spielraum im Amt des Bundeskanzlers einschätzen“.\n\n**Möchtest du zuerst die fällige Karte wiederholen und dann weitermachen, oder hast du noch Fragen zur Gewaltenteilung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b0367d67-67d7-5c72-9d4b-8d5b0e17130a"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Alles klar, zuerst die Wiederholung: Ich habe die Lernkarten gestartet, **1 Karte** ist fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Den Spielraum im Amt des Bundeskanzlers einschätzen“ los. Falls du keine Karte siehst oder sie überspringen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Spielraum im Amt des Bundeskanzlers einschätzen\n\nWie viel kann ein Kanzler oder eine Kanzlerin wirklich durchsetzen? Unser erfundener Fall:\n\nEine Kanzlerkandidatin will mehr Güter auf die Schiene bringen. Der Bundespräsident hält den Straßenbau für dringender, hat sie aber trotzdem zur Wahl vorgeschlagen. Im ersten Wahlgang stimmt **mehr als die Hälfte aller Mitglieder** des Bundestages für sie.\n\nZwei Auszüge aus dem Grundgesetz helfen dir:\n\n> **Art. 63 Abs. 2:** „Gewählt ist, wer die Stimmen der Mehrheit der Mitglieder des Bundestages auf sich vereinigt. Der Gewählte ist vom Bundespräsidenten zu ernennen.“\n>\n> **Art. 65 (Auszug):** „Der Bundeskanzler bestimmt die Richtlinien der Politik und trägt dafür die Verantwortung. Innerhalb dieser Richtlinien leitet jeder Bundesminister seinen Geschäftsbereich selbständig und unter eigener Verantwortung. […]“\n\nFür die neuen Bahnstrecken braucht die Kanzlerin außerdem **mehr Geld im Bundeshaushalt**, und den beschließt der Bundestag. Ihr kleinerer Koalitionspartner stimmt nur zu, wenn auch Güterbahnhöfe im ländlichen Raum ausgebaut werden. Ohne ihn fehlen ihr die Stimmen.\n\nDein erster Gedanke dazu:\n\n1. **Kann der Bundespräsident ihre Ernennung verhindern?**\n2. **Sie darf die politische Richtung vorgeben. Kann sie ihren Bahnplan damit auch durchsetzen?**\n\nBegründe kurz in eigenen Worten. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b0367d67-67d7-5c72-9d4b-8d5b0e17130a"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Spielraum im Amt des Bundeskanzlers einschätzen\n\n**Der Fall:** Eine Kandidatin für das Kanzleramt will mehr Güter auf die Schiene bringen. Der Bundespräsident hält den Straßenausbau für dringender, hat sie dem Bundestag aber trotzdem zur Wahl vorgeschlagen. Im ersten Wahlgang bekommt sie die Stimmen von mehr als der Hälfte aller Bundestagsmitglieder.\n\nFür zusätzliche Bahnstrecken braucht sie später mehr Geld im Bundeshaushalt. Ihr kleinerer Koalitionspartner stimmt nur zu, wenn auch Güterbahnhöfe im ländlichen Raum ausgebaut werden. Ohne ihn fehlt ihr die Mehrheit.\n\nZwei Auszüge aus dem Grundgesetz helfen dir:\n\n- **Art. 63 Abs. 2:** „Gewählt ist, wer die Stimmen der Mehrheit der Mitglieder des Bundestages auf sich vereinigt. Der Gewählte ist vom Bundespräsidenten zu ernennen.“\n- **Art. 65:** „Der Bundeskanzler bestimmt die Richtlinien der Politik und trägt dafür die Verantwortung. Innerhalb dieser Richtlinien leitet jeder Bundesminister seinen Geschäftsbereich selbständig und unter eigener Verantwortung. […]“\n\n**Deine erste Einschätzung:** Kann der Bundespräsident jetzt noch verhindern, dass sie die Politik der Regierung bestimmt? Und kann sie damit ihren Bahnplan auch durchsetzen? Begründe kurz in eigenen Worten.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon früher an diesem Ziel gearbeitet hast, schreib mir auch, was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, der Bundespräsident kann das nicht mehr verhindern: Sie hat die Mehrheit aller Mitglieder, also muss er sie ernennen, und dann bestimmt sie nach Art. 65 die Richtlinien. Ihren Bahnplan kann sie damit aber nicht allein durchsetzen, weil sie für das Geld im Haushalt eine Mehrheit im Bundestag braucht und deshalb dem Koalitionspartner bei den Güterbahnhöfen entgegenkommen muss.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Du trennst zwei Dinge: Bei der Ernennung hat der Bundespräsident keine Wahl. Und dass die Kanzlerin die Richtlinien bestimmt, verschafft ihr noch keine Mehrheit für den Haushalt. Sie *muss* dem Partner aber nicht entgegenkommen: Sie könnte auch in der Opposition um Stimmen werben, mit offenem Ausgang.\n\nJetzt ein neuer Fall, in dem die Wahl anders ausgeht.\n\n### Die letzte Abstimmung über das Kanzleramt\n\nNach einer erfundenen Bundestagswahl scheitert der erste Vorschlag für das Kanzleramt. Auch innerhalb der folgenden 14 Tage wählt der Bundestag niemanden mit der Mehrheit aller Mitglieder.\n\nIm unmittelbar folgenden letzten Wahlgang erhält ein Kandidat **143** Stimmen, seine Mitbewerberin **137**. Die übrigen Mitglieder enthalten sich, stimmen also weder für den Kandidaten noch für die Kandidatin. Der Bundestag hat **304** Mitglieder. Das sind Modelldaten.\n\n> **Art. 63 Abs. 4 GG:** „Kommt eine Wahl innerhalb dieser Frist nicht zustande, so findet unverzüglich ein neuer Wahlgang statt, in dem gewählt ist, wer die meisten Stimmen erhält. Vereinigt der Gewählte die Stimmen der Mehrheit der Mitglieder des Bundestages auf sich, so muß der Bundespräsident ihn binnen sieben Tagen nach der Wahl ernennen. Erreicht der Gewählte diese Mehrheit nicht, so hat der Bundespräsident binnen sieben Tagen entweder ihn zu ernennen oder den Bundestag aufzulösen.“\n\nDie Auflösung führt zu einer vorgezogenen Bundestagswahl.\n\nDer Kandidat will den Zugang zu Behörden des Bundes erleichtern. Dafür plant er ein Gesetz über längere Öffnungszeiten. Die 143 Abgeordneten, die ihn gewählt haben, unterstützen den Plan. Eine weitere Fraktion bietet 18 Jastimmen an, falls die Behörden zusätzlich Termine am Abend anbieten. Alle übrigen Mitglieder wollen gegen das Gesetz stimmen.\n\n**a)** Bestimme anhand des Wahlergebnisses, welche Möglichkeiten der Bundespräsident hat und bis wann er handeln muss.\n\n**b)** Angenommen, der Kandidat wird ernannt. Erkläre, was er nach Artikel 65 selbst vorgeben kann und was die zuständige Ministerin innerhalb dieser Vorgabe entscheiden kann. Wähle dafür eine passende Entscheidung zur Organisation der Arbeit ihres Ministeriums.\n\n**c)** Vergleiche die Aussichten des Gesetzes mit und ohne das Zugeständnis. Alle Mitglieder stimmen mit Ja oder Nein. Erkläre, wie sich der Spielraum des Kanzlers von dem des Bundespräsidenten bei der vorausgegangenen Wahl unterscheidet.\n\n**d)** Ändere nur das Ergebnis des letzten Wahlgangs. Wie viele zusätzliche Stimmen aus der Gruppe der Enthaltungen hätte der Kandidat mindestens gebraucht, damit der Bundespräsident ihn ernennen muss?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Mehrheit aller Mitglieder ist mehr als die Hälfte von 304: 304 : 2 = 152, also mindestens **153** Stimmen. Der Kandidat hat 143. Das sind mehr als die 137 seiner Mitbewerberin, damit ist er im letzten Wahlgang gewählt, aber ohne die Mehrheit aller Mitglieder.\nDer Bundespräsident kann ihn deshalb **entweder ernennen oder den Bundestag auflösen**. Er muss sich **binnen sieben Tagen nach der Wahl** entscheiden. Die Mitbewerberin kann er nicht ernennen.\n\n**b)** Der Kanzler kann als Richtlinie vorgeben: „Die Behörden des Bundes sollen für Bürgerinnen und Bürger leichter erreichbar sein, auch außerhalb der üblichen Arbeitszeiten.“\nDie zuständige Ministerin entscheidet innerhalb dieser Vorgabe selbstständig, wie sie die Arbeit in ihrem Ministerium organisiert, zum Beispiel welches Referat die Umsetzung übernimmt und wie dort die Aufgaben und Schichten für einen Bürgerservice verteilt werden. Gegen die Richtlinie darf sie nicht handeln.\n\n**c)**\n- Ohne Zugeständnis: 143 Ja, 304 − 143 = 161 Nein. Das Gesetz scheitert.\n- Mit Zugeständnis: 143 + 18 = 161 Ja, 304 − 161 = 143 Nein. Das Gesetz bekommt im Bundestag eine Mehrheit.\n\nDer Kanzler kann zwar die Richtlinien bestimmen, aber kein Gesetz allein beschließen. Er kann nur verhandeln: Entweder nimmt er die Abendtermine auf, oder er riskiert, dass das Gesetz scheitert. Der Bundespräsident hatte bei der Wahl dagegen eine echte Entscheidung mit zwei Möglichkeiten (ernennen oder auflösen). Sie betrifft aber nur, ob dieser Kandidat Kanzler wird oder neu gewählt wird, nicht den Inhalt des Gesetzes. Dieses Wahlrecht hat er auch nur, weil die Mehrheit der Mitglieder fehlte.\n\n**d)** 153 − 143 = **10** zusätzliche Stimmen. Enthalten haben sich 304 − 143 − 137 = 24, das reicht also. Probe: 143 + 10 = 153, und das ist mehr als die Hälfte von 304. Dann muss der Bundespräsident ihn binnen sieben Tagen ernennen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile stimmen.**\n\n- **a)** Du hast die Schwelle von 153 Stimmen richtig bestimmt und beide Möglichkeiten samt Siebentagefrist genannt.\n- **b)** Du trennst die politische Vorgabe des Kanzlers klar von der Organisationsentscheidung der Ministerin.\n- **c)** Die Rechnung stimmt (143 zu 161 ohne Zugeständnis, 161 zu 143 mit). Besonders gut ist dein Vergleich: Der Bundespräsident entscheidet hier, ob dieser Kandidat ins Amt kommt, aber nicht über den Inhalt des Gesetzes. Und die Wahlmöglichkeit hat er nur, weil die Mehrheit der Mitglieder fehlte.\n- **d)** Mit 10 zusätzlichen Stimmen muss er ernennen, und bei 24 Enthaltungen ist das möglich.\n\nDamit ist **„Den Spielraum im Amt des Bundeskanzlers einschätzen“** gemeistert und gespeichert.\n\nAls Nächstes käme **„Freies Mandat und Fraktionsdisziplin abwägen“**: Darf eine Abgeordnete anders abstimmen als ihre Fraktion? Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zum Kanzleramt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b0367d67-67d7-5c72-9d4b-8d5b0e17130a",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Freies Mandat und Fraktionsdisziplin abwägen\n\nEben ging es darum, dass eine Kanzlerin für ihre Vorhaben Mehrheiten braucht. Jetzt schauen wir auf die Abgeordneten, die diese Mehrheiten bilden: Wie frei sind sie dabei?\n\n**Der Fall:** Ein Abgeordneter hat mit seiner Fraktion vereinbart, längere Öffnungszeiten für die Lesesäle eines Bundesarchivs zu unterstützen. Kurz vor der Abstimmung erfährt er, dass dafür die Beratung am Vormittag entfallen soll. Gerade Menschen, die zum ersten Mal im Archiv arbeiten, brauchen diese Hilfe.\n\n> **Art. 38 Abs. 1 GG** über die Abgeordneten: „[…] Sie sind Vertreter des ganzen Volkes, an Aufträge und Weisungen nicht gebunden und nur ihrem Gewissen unterworfen.“\n\n**Deine erste Idee:**\n1. **Darf** er gegen den gemeinsamen Plan stimmen?\n2. Warum könnte es trotzdem sinnvoll sein, dass eine Fraktion eine gemeinsame Linie vereinbart und ihre Mitglieder sich daran halten? Denk an die Aufgaben des Bundestages.\n3. **Sollte** er hier mit Nein stimmen?\n\nEin paar Sätze genügen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon früher an diesem Ziel gearbeitet hast, schreib mir, was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4c6153f-c437-5481-a623-52c5c25cdf4b"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ja, er darf dagegen stimmen. Nach Art. 38 ist er an Aufträge und Weisungen nicht gebunden, also kann ihn auch die Vereinbarung mit der Fraktion nicht rechtlich zwingen.\n2. Eine gemeinsame Linie ist trotzdem sinnvoll, weil der Bundestag Gesetze beschließen, die Regierung wählen und kontrollieren soll und dafür verlässliche Mehrheiten braucht. Außerdem kann sich nicht jeder in jedes Thema einarbeiten, deshalb teilt man sich in der Fraktion die Arbeit und verlässt sich aufeinander.\n3. Ich würde nicht sofort mit Nein stimmen. Er sollte das Problem mit der Beratung erst in der Fraktion ansprechen und eine Änderung versuchen. Wenn die Beratung dann trotzdem ersatzlos wegfällt und er das nach seinem Gewissen nicht vertreten kann, halte ich ein Nein für richtig, weil sonst gerade Neulinge von den längeren Öffnungszeiten wenig haben. Er sollte es der Fraktion aber vorher sagen.",
+   "coach": [
+    "**Stark beantwortet, alle drei Punkte sitzen.**\n\n1. Du begründest sein Recht auf ein Nein richtig mit Art. 38: Die Vereinbarung bindet ihn rechtlich nicht.\n2. Du begründest die gemeinsame Linie mit den Aufgaben des Bundestages, mit verlässlichen Mehrheiten und mit der Arbeitsteilung.\n3. Dein Urteil ist abgewogen: erst in der Fraktion eine Änderung versuchen und nur dann mit Nein stimmen, wenn die Beratung ersatzlos wegfällt.\n\nNoch zwei Ergänzungen:\n- Beim Abwägen kannst du auch die Gegenseite ausdrücklich nennen: Längere Öffnungszeiten helfen allen, die tagsüber arbeiten.\n- Die Fraktion darf für ihre Linie werben (**Fraktionsdisziplin**), sie aber nicht erzwingen (**Fraktionszwang**), etwa durch die Drohung mit Ausschluss, um eine abweichende Rede zu verhindern.\n\nDamit ist **„Freies Mandat und Fraktionsdisziplin abwägen“** aus meiner Sicht gemeistert und gespeichert.\n\n**1 Lernkarte** aus dieser Einheit ist jetzt fällig. Danach käme **„Ein Klimagesetz für die Gemeinden“**, eine Prüfungsaufgabe, die du allein bearbeitest.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cd90ff63-c278-5d45-9e8f-32d9d8bcebcb",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0ef991ce-1857-5476-acc5-a907532b9041"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Lernkartenübung gestartet. Deine fällige Karte findest du im Kartenfenster: Beantworte sie erst für dich, decke sie dann auf und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Danach geht es mit der Prüfungsaufgabe **„Ein Klimagesetz für die Gemeinden“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 51,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Klimagesetz für die Gemeinden\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Rückmeldung bekommst du erst danach.\n\n---\n\n## Material zum Regierungswechsel und zum Klimagesetz\n\nDer Fall ist erfunden. Alle Zahlen zum Parlament sind Modelldaten.\n\nWährend der Wahlperiode wählt der Bundestag mit 166 von 320 Mitgliederstimmen eine Nachfolgerin für den bisherigen Kanzler. Er ersucht den Bundespräsidenten ordnungsgemäß nach Artikel 67 Grundgesetz, den Kanzler zu entlassen. Der Bundespräsident hätte ihn gern im Amt behalten.\n\nDie neue Kanzlerin will allen Gemeinden ermöglichen, mit Geld des Bundes klimafreundliche Heizungen für öffentliche Gebäude einzubauen. Zunächst will sie auf einen eigenen Beitrag der Gemeinden verzichten.\n\nDie beiden Regierungsfraktionen haben zusammen 166 Mitglieder, die Opposition hat 154. Ohne den kleineren Koalitionspartner fehlt der Kanzlerin die Mehrheit. Die Opposition lehnt beide Varianten ab. Der kleinere Partner stimmt nur zu, wenn die Gemeinden einen Teil der Kosten selbst tragen. Dann reicht das Geld des Bundes für mehr Gebäude. Gemeinden ohne eigene Mittel können sich allerdings nicht beteiligen.\n\nDie Regierung übernimmt diese Bedingung. Im Fall brauchen sowohl das Gesetz als auch eine spätere Änderung der Regel zum Eigenbeitrag die Zustimmung des Bundesrates. Ein Bundesamt soll über Förderanträge entscheiden.\n\n### Protokoll zum früheren Förderversuch\n- Alle Oppositionsmitglieder beantragten gemeinsam eine Untersuchung über widersprüchliche Angaben des Ministeriums. Der zulässige Antrag verpflichtete den Bundestag, einen Ausschuss zur Beweiserhebung einzusetzen. Niemand aus der Koalition unterschrieb.\n- Später beschloss der Bundestag, dass der Minister persönlich im Plenum erscheinen muss. Alle Mitglieder stimmten mit Ja oder Nein. Die gesamte Opposition stimmte dafür.\n\n### Vor der Abstimmung über das Gesetz\nDie Regierungsfraktionen haben sich auf ein Ja verständigt. Die Abgeordnete Mira Kern erwägt wegen der Gemeinden ohne eigene Mittel ein Nein. Von den übrigen Mitgliedern wollen 160 mit Ja und 159 mit Nein stimmen. Bei Gleichstand ist das Gesetz abgelehnt. Eine Mehrheit für einen anderen Entwurf ist derzeit nicht in Sicht.\n\n### Auszüge aus dem Grundgesetz\n> **Artikel 67 Absatz 1:** „Der Bundestag kann dem Bundeskanzler das Mißtrauen nur dadurch aussprechen, daß er mit der Mehrheit seiner Mitglieder einen Nachfolger wählt und den Bundespräsidenten ersucht, den Bundeskanzler zu entlassen. Der Bundespräsident muß dem Ersuchen entsprechen und den Gewählten ernennen.“\n\n> **Artikel 65:** „Der Bundeskanzler bestimmt die Richtlinien der Politik und trägt dafür die Verantwortung. Innerhalb dieser Richtlinien leitet jeder Bundesminister seinen Geschäftsbereich selbständig und unter eigener Verantwortung. Über Meinungsverschiedenheiten zwischen den Bundesministern entscheidet die Bundesregierung. […]“\n\n> **Artikel 38 Absatz 1:** „[…] Sie sind Vertreter des ganzen Volkes, an Aufträge und Weisungen nicht gebunden und nur ihrem Gewissen unterworfen.“\n\n---\n\n## Aufgaben\n\n**A.** Nimm nur für diesen Teil an, das Gesetz sei bereits in Kraft. Das Bundesamt lehnt den Antrag einer Gemeinde ab, weil der Eigenbeitrag fehle. Die Bürgermeisterin sagt: „Wir haben den Beitrag nachgewiesen und wollen die Ablehnung unabhängig prüfen lassen. Außerdem wollen wir erreichen, dass die Pflicht zum Eigenbeitrag künftig für alle Gemeinden entfällt.“\nErkläre für beide Anliegen, wer darüber entscheidet und worin sich die Gewaltenteilung zeigt. Zeige am zweiten Anliegen, wie die Gewalten zusammenwirken, wenn die Bundesregierung eine entsprechende Gesetzesänderung vorschlägt. Nenne zusätzlich, wer die Länder im Bundesrat vertritt.\n\n**B.** Erschließe aus den beiden Ergebnissen im Protokoll, welche Kontrollmittel eingesetzt wurden und wer jeweils wen damit kontrolliert. Erkläre anhand der erforderlichen Unterstützung, warum die Opposition beim ersten Mittel allein Erfolg hatte und beim zweiten auf Stimmen aus der Koalition angewiesen war.\nÄndere nun die zweite Abstimmung. Alle 154 Oppositionsmitglieder stimmen weiterhin mit Ja. Die Mitglieder der Koalition enthalten sich oder stimmen mit Nein. Berechne, wie viele von ihnen sich mindestens enthalten müssen, damit der Antrag angenommen wird.\n\n**C.** Vergleiche den Spielraum des Bundespräsidenten beim Regierungswechsel mit dem der Kanzlerin beim Klimagesetz. Begründe mit Artikel 67, was der Bundespräsident trotz seiner politischen Vorliebe tun musste. Zeige mit Artikel 65, welche Richtung die Kanzlerin vorgeben kann und welche Entscheidung innerhalb dieser Vorgabe dem zuständigen Minister überlassen bleiben kann. Erkläre, weshalb die Kanzlerin ihren ursprünglichen Plan politisch kaum durchsetzen kann und wie sie darauf reagiert hat. Gib zusätzlich die Mindestzahl der Stimmen für die Wahl ihrer Person an.\n\n**D.** Ein Fraktionskollege sagt zu Kern: „Nach unserer Einigung darfst du nicht mehr mit Nein stimmen.“ Prüfe diesen Satz anhand von Artikel 38. Beurteile dann, ob Kern mit Nein stimmen sollte. Stelle die Folgen beider möglichen Stimmen gegenüber. Wäge einen Grund für Fraktionsdisziplin aus der Arbeit des Parlaments gegen einen Grund für die Abweichung aus der Wirkung des Gesetzes ab. Benenne den Maßstab, der für dein Urteil den Ausschlag gibt. Nenne zum Schluss eine Änderung der Umstände, bei der dein Urteil anders ausfallen könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0ef991ce-1857-5476-acc5-a907532b9041"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0ef991ce-1857-5476-acc5-a907532b9041",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ef991ce-1857-5476-acc5-a907532b9041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4c6153f-c437-5481-a623-52c5c25cdf4b"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ef991ce-1857-5476-acc5-a907532b9041",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ablehnung und Gesetzesänderung**\n\n*Anliegen 1 (Ablehnung prüfen):* Darüber entscheidet ein unabhängiges Gericht, hier vermutlich das Verwaltungsgericht. Das Bundesamt gehört zur ausführenden Gewalt und wendet das Gesetz an. Die rechtsprechende Gewalt prüft, ob es das richtig getan hat, also ob der Eigenbeitrag wirklich nachgewiesen war. Das Amt hat damit nicht das letzte Wort.\n\n*Anliegen 2 (Pflicht abschaffen):* Das kann weder das Amt noch das Gericht im Einzelfall beschließen, denn dafür muss das Gesetz geändert werden. Das ist Sache der gesetzgebenden Gewalt.\n- Die Bundesregierung (ausführende Gewalt) bringt den Entwurf ein. Er geht zuerst an den Bundesrat zur Stellungnahme.\n- Der Bundestag berät und beschließt.\n- Der Bundesrat muss hier zustimmen.\n- Der Bundespräsident fertigt das Gesetz aus, und es wird verkündet.\n- Danach wendet das Bundesamt die neue Regel an, und Gerichte können die Anwendung prüfen. Über die Verfassungsmäßigkeit eines Gesetzes kann das Bundesverfassungsgericht entscheiden.\n\nDie Gewalten sind also getrennt, greifen aber ineinander und begrenzen sich. Im Bundesrat werden die Länder durch **Mitglieder ihrer Landesregierungen** vertreten.\n\n**B. Kontrollmittel**\n\n*Erstes Mittel:* **Untersuchungsausschuss.** Die Opposition kontrolliert damit die Regierung, hier das Ministerium. Nach Art. 44 reicht ein Viertel der Mitglieder: 320 : 4 = 80. Die Opposition hat 154 und schafft das allein.\n\n*Zweites Mittel:* **Zitierrecht** (Art. 43). Der Bundestag verlangt, dass der Minister erscheint, und kontrolliert so die Regierung. Dafür braucht es eine Mehrheit der abgegebenen Stimmen. Alle stimmten mit Ja oder Nein, also waren mindestens 161 Ja nötig. 161 − 154 = **mindestens 7 Stimmen aus der Koalition**.\n\n*Geänderte Abstimmung:* x Koalitionsmitglieder enthalten sich, 166 − x stimmen mit Nein. Für die Annahme muss gelten:\n154 > 166 − x, also x > 12.\nEs müssen sich **mindestens 13** enthalten.\nProbe: 154 Ja zu 153 Nein: angenommen. Bei 12 Enthaltungen stünde es 154 zu 154: abgelehnt.\n\n**C. Spielräume**\n\n*Bundespräsident:* Er hatte keinen Spielraum. Der Bundestag hat mit 166 Stimmen, also mehr als der Mehrheit der Mitglieder, eine Nachfolgerin gewählt. Nach Art. 67 **muss** er den bisherigen Kanzler entlassen und die Gewählte ernennen. Seine Vorliebe zählt nicht.\nDie Mindestzahl für ihre Wahl war **161** (320 : 2 = 160, also eine mehr).\n\n*Kanzlerin:* Nach Art. 65 kann sie als Richtlinie vorgeben: „Alle Gemeinden sollen mit Bundesförderung ihre öffentlichen Gebäude klimafreundlich heizen können.“ Der zuständige Minister kann innerhalb dieser Vorgabe zum Beispiel selbst entscheiden, welches Referat das Förderprogramm vorbereitet und wie die Arbeit dort verteilt wird.\n\nIhren ursprünglichen Plan ohne Eigenbeitrag kann sie politisch kaum durchsetzen: Ohne den Partner hat sie keine Mehrheit, und die Opposition lehnt beide Varianten ab. Die Richtlinienkompetenz ersetzt keinen Mehrheitsbeschluss (und auch nicht die Zustimmung des Bundesrates). Sie hat deshalb die Bedingung des Partners übernommen. Sie hat also mehr Spielraum als der Bundespräsident, weil sie verhandeln und den Inhalt ändern kann, aber nur so weit, wie sie dafür Mehrheiten findet.\n\n**D. Darf und soll Kern mit Nein stimmen?**\n\n*Der Satz des Kollegen ist falsch.* Nach Art. 38 ist Kern an Aufträge und Weisungen nicht gebunden und nur ihrem Gewissen unterworfen. Die Einigung ist eine politische Verabredung. Die Fraktion darf für ihre Linie werben, Kern aber nicht zwingen.\n\n*Folgen:*\n- Kern stimmt mit Ja: 161 zu 159, das Gesetz ist im Bundestag angenommen (der Bundesrat muss noch zustimmen). Gemeinden mit eigenen Mitteln bekommen Förderung, und es reicht für mehr Gebäude. Gemeinden ohne Mittel gehen leer aus.\n- Kern stimmt mit Nein: 160 zu 160, das Gesetz ist abgelehnt. Vorerst bekommt keine Gemeinde die Förderung, weil kein anderer Entwurf eine Mehrheit hat.\n\n*Abwägung:* Für die Fraktionsdisziplin spricht, dass Regierung und Parlament verlässliche Mehrheiten brauchen. Der Partner hat sich auf einen Kompromiss eingelassen, und wenn einzelne ausscheren, werden solche Absprachen wertlos. Für die Abweichung spricht, dass gerade finanzschwache Gemeinden ausgeschlossen werden, obwohl sie die Hilfe wohl am nötigsten hätten. Das kann die Unterschiede zwischen den Gemeinden vergrößern.\n\n*Urteil:* Kern sollte **mit Ja** stimmen. Den Ausschlag gibt für mich, ob durch ein Nein jemand tatsächlich bessergestellt wird. Das ist nicht der Fall: Die armen Gemeinden bekommen auch dann nichts, und die anderen verlieren die Förderung. Sie sollte ihre Bedenken aber offen äußern und sich für eine spätere Ausnahme für Gemeinden ohne eigene Mittel einsetzen.\n\n*Anderes Urteil:* Wenn eine Mehrheit für einen Entwurf in Sicht wäre, der finanzschwache Gemeinden vom Eigenbeitrag befreit, würde ich ein Nein für richtig halten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden mit 12 von 12 Punkten\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Gericht und Gesetzgebung | 3/3 | Du trennst die Prüfung des einzelnen Bescheids klar von der Änderung des Gesetzes, erklärst das Zusammenwirken der Gewalten und nennst die Landesregierungen. |\n| **B** Kontrollmittel | 3/3 | Untersuchungsausschuss und Herbeirufung des Ministers sind richtig erkannt. Beide Schwellen und die mindestens 13 Enthaltungen stimmen. |\n| **C** Spielräume | 3/3 | Du begründest mit Art. 67 und 65, erklärst den Kompromiss mit den Mehrheitsverhältnissen und nennst die 161 Stimmen. |\n| **D** Kerns Entscheidung | 3/3 | Freies Mandat, beide Abstimmungsfolgen, Abwägung, klarer Maßstab und eine Bedingung für ein anderes Urteil sind alle vorhanden. |\n\n**Ein kleiner Feinschliff zu A, ohne Punktabzug:** Die Bundesregierung leitet ihren Entwurf zuerst dem Bundesrat zur Stellungnahme zu und bringt ihn erst **danach** im Bundestag ein. „Einbringen“ solltest du deshalb für diesen zweiten Schritt verwenden.\n\n**Vergleich mit der Musterlösung:** Sie kommt in D auch zu einem möglichen Ja. Sie stützt es darauf, dass so eine Förderung zustande kommt, die mehr Gebäude erreicht, und dass der Klimaschutz schwerer wiegen kann. Ein Nein wäre ebenfalls begründbar gewesen, wenn man gleiche Zugangschancen für alle Gemeinden höher gewichtet. Bei A bis C stimmt deine Lösung inhaltlich mit ihr überein.\n\nDamit ist **„Ein Klimagesetz für die Gemeinden“** gemeistert und gespeichert.\n\nAls Nächstes käme **„Einfluss im Gesetzgebungsprozess untersuchen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0ef991ce-1857-5476-acc5-a907532b9041",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0ef991ce-1857-5476-acc5-a907532b9041",
+      "expectedStateVersion": 53,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0ef991ce-1857-5476-acc5-a907532b9041",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4c6153f-c437-5481-a623-52c5c25cdf4b"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfluss im Gesetzgebungsprozess untersuchen\n\nBisher ging es darum, wer entscheiden darf. Jetzt schauen wir genauer hin: **Wer prägt, was am Ende im Gesetz steht?** Dafür verfolgst du Änderungen vom ersten Entwurf bis zum Beschluss und prüfst, was die Meldungen wirklich belegen.\n\nDu kannst direkt loslegen. Wenn du den Ablauf der Gesetzgebung lieber erst erklärt haben möchtest, sag es einfach.\n\n### Ein Antrag auf Papier oder nur im Internet?\n\nIn einem erfundenen Fall plant der Bund einen Zuschuss für die Dämmung von Häusern. Die folgenden Meldungen sind durcheinandergeraten.\n\n- **K** Der Bundestag beschließt nach der dritten Lesung die Fassung aus der zweiten Lesung. Der Bundesrat stimmt dem hier nötigen Zustimmungsgesetz anschließend zu.\n- **L** Nach der Überweisung verlangt der Verband der Beratungsstellen in der öffentlichen Anhörung, dass die Behörden beim Ausfüllen helfen. Ein Verband der Hausverwaltungen verlangt dieselbe Hilfe.\n- **M** Der Bundesrat beschließt einen eigenen Entwurf. Anträge sollen nur im Internet möglich sein. Die Bundesregierung leitet den Entwurf an den Bundestag weiter.\n- **N** In der zweiten Lesung beantragt die Abgeordnete Aylin Vogt, auch Anträge auf Papier zuzulassen. Das Plenum nimmt ihren Antrag an. Die übrige Empfehlung übernimmt es unverändert.\n- **P** Nach der ersten Lesung überweist der Bundestag den Entwurf an den zuständigen Ausschuss.\n- **R** Der Ausschuss empfiehlt weiterhin nur Anträge im Internet. Er ergänzt eine Pflicht zur Hilfe beim Ausfüllen. Sein Bericht nennt dafür als Grund die Beispiele des Verbands der Beratungsstellen.\n\n**a)** Ordne die Meldungen und erkläre, warum hier die Bundesregierung einen Entwurf weiterleitet, den sie nicht selbst eingebracht hat.\n\n**b)** Beschreibe für die Hilfe beim Ausfüllen und für den Antrag auf Papier jeweils den Weg vom ersten Entwurf bis zum Beschluss. Belege, wer die Änderung durchgesetzt hat.\n\n**c)** Der Verband der Hausverwaltungen meldet seinen Mitgliedern: „Unser Auftritt hat den Ausschuss überzeugt.“ Prüfe, wie weit die Meldungen diese Aussage stützen. Formuliere eine zusätzliche Angabe, mit der sich der behauptete Einfluss belegen ließe.\n\n**d)** Ändere gedanklich nur den letzten Schritt: Der Bundesrat verweigert seine Zustimmung endgültig. Ein Abgeordneter meint, der Bundestag könne das Gesetz trotzdem mit einer besonders großen Mehrheit durchsetzen. Erkläre seinen Irrtum."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4c6153f-c437-5481-a623-52c5c25cdf4b",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4c6153f-c437-5481-a623-52c5c25cdf4b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "60511df7-1304-5f86-9158-300037230415"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4c6153f-c437-5481-a623-52c5c25cdf4b",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4c6153f-c437-5481-a623-52c5c25cdf4b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

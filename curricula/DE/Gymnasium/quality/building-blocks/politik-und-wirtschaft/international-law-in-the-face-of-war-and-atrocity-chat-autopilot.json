@@ -1,0 +1,926 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "63f5c95e-988f-57f1-8d6e-b56dc57229e3",
+ "label": "international-law-in-the-face-of-war-and-atrocity",
+ "title": "Recht gegen Krieg und Verbrechen",
+ "taskId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+ "contentSha256": "sha256:5748714bc8919af548048b3f757dcb41f49c2da542efa40f270be278a2dc6ed1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 99,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-99.json",
+   "finalSha256": "sha256:dc824a2266ea33155862629b5d7ef4941610ed5f35ecd061c78c08211b92a26d",
+   "sha256": "sha256:541049dd4b4eaa7aaf6a9f1375e07ca187f62691fcee9bcec55dfc35a565d7b5",
+   "bytes": 442771,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+     "completed": true,
+     "turn": 16,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 13,
+   "conversation": 3,
+   "stoppedAtGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 14,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f3aa268574b5a6e96c58b615df1558dafa0218d2567fb895ff0feae0087c18ad",
+    "rubricRevision": "sha256:0420c1d160ff4079fb326b7c1677b8b6f0d1708d6f483adc1e49f5600f123712",
+    "fingerprint": "sha256:06910ebe61208ff52d04adcaf2999722b1e497db8102a172a0245df2a70f4e5f",
+    "passedAt": "2027-01-01T12:00:37.113069Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 18,
+   "taskCoverage": 1,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f3aa268574b5a6e96c58b615df1558dafa0218d2567fb895ff0feae0087c18ad",
+    "rubricRevision": "sha256:0420c1d160ff4079fb326b7c1677b8b6f0d1708d6f483adc1e49f5600f123712",
+    "fingerprint": "sha256:06910ebe61208ff52d04adcaf2999722b1e497db8102a172a0245df2a70f4e5f",
+    "passedAt": "2027-01-01T12:00:37.113069Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+   "toTitle": "Hybride Maßnahmen einordnen",
+   "to": {
+    "block": "war-without-a-declaration",
+    "unitId": "9a7f1fd9-9f99-504a-b674-6ece1243c2f6"
+   },
+   "turn": 19,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 15
+  },
+  {
+   "turn": 19,
+   "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:57:34.953Z",
+   "endedAt": "2027-01-01T11:58:28.452Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:58:29.383Z",
+   "endedAt": "2027-01-01T12:00:45.627Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "09f94d7d-5fdf-5fab-9845-df83bfc7f56e": "Die Schutzverantwortung beurteilen",
+  "a99b5436-92d2-5b836-0774-bceecf9fed1b": "Den Internationalen Strafgerichtshof beurteilen",
+  "2cc5325e-e2bf-5d0a-8e44-192531e3a329": "Die Räumungszüge von Maren",
+  "782721f7-e074-594dc-20be-7d5191a12923": "Hybride Maßnahmen einordnen",
+  "69d92a30-ae3d-589f-954e-a1d0134dea43": "Der Krieg um den Bahnknoten Neral",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.798,
+  "learnerUsd": 0.1539,
+  "totalUsd": 0.9519
+ },
+ "startedAt": "2027-01-01T11:57:34.953Z",
+ "finishedAt": "2027-01-01T12:00:45.627Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Drei Erklärungen**\n\n- **Realismus:** Annahme: Staaten können sich über die Absichten des anderen nie sicher sein und sorgen selbst für ihre Sicherheit. Von Neral aus könnten Truppen aus Kelm in wenigen Stunden Darsas Hauptstadt erreichen. Nun werden lange Züge mit unbekannter Ladung gesehen, und der Verbündete ist gerade abgezogen. Darsa greift an, um einem möglichen Angriff zuvorzukommen und die günstige Gelegenheit zu nutzen.\n- **Liberalismus:** Annahme: Es kommt darauf an, welche gesellschaftlichen Interessen politischen Einfluss haben. Die Abgeordneten aus den Industriestädten hatten den Angriff wegen des Erzes verhindert. Nach dem Putsch entscheidet nur noch der Militärrat aus der Armeeführung, die Neral schon seit Jahren besetzen will. Das Gegeninteresse hat kein Vetorecht mehr.\n- **Institutionalismus:** Annahme: Einrichtungen, die Informationen liefern, machen das Verhalten des anderen überprüfbar und verringern Misstrauen. Die gemeinsamen Teams haben ihre Arbeit eingestellt. Darsa kann nicht mehr prüfen, ob die Züge Truppen befördern, rechnet mit dem Schlimmsten und greift an.\n\n**Gegenprobe (Militärrat weiß sicher, dass nur Erz fährt):**\n- **Institutionalismus:** wird am stärksten geschwächt, weil die Informationslücke, auf der die Erklärung beruht, nicht mehr da wäre.\n- **Realismus:** wird teilweise geschwächt. Die akute Angst vor diesen Zügen fällt weg. Die Lage der Strecke und der Abzug des Verbündeten bleiben aber, Darsa könnte also trotzdem die Gelegenheit nutzen.\n- **Liberalismus:** bleibt weitgehend bestehen, weil sich nichts daran ändert, wer entscheidet und was die Armeeführung will. Es wäre nur schwerer, den Krieg vor der Bevölkerung zu rechtfertigen.\n\n**Verbleibende Gefahr:** Kelm könnte auf derselben Strecke später jederzeit Truppen nach Neral bringen, die dann in wenigen Stunden an Darsas Hauptstadt wären.\n\n**B. Vom Frieden rückwärts**\n\n- **Realismus:** Rund um Neral gibt es eine breite Zone ohne Truppen, und Darsa baut seine Verteidigung vor der Hauptstadt aus. Die Sicherheit beruht darauf, dass ein Überraschungsangriff nicht mehr schnell gelingen kann und sich nicht lohnt.\n- **Institutionalismus:** Die gemeinsamen Teams arbeiten wieder, die Kostenteilung ist vertraglich fest geregelt, sie dürfen jeden Zug kontrollieren und berichten beiden Regierungen. Die Sicherheit beruht darauf, dass man nachprüfen kann, was der andere tut.\n- **Liberalismus:** Darsa bekommt wieder ein gewähltes Parlament, das über Krieg entscheidet und die Armee kontrolliert. Die Sicherheit beruht darauf, dass die Gruppen, denen ein Krieg schadet, ihn verhindern können.\n\n**Scheitern:** Die Teams könnten scheitern, wenn eine Seite in einer Krise den Zugang verweigert. Dann fehlen die Berichte genau dann, wenn man sie am dringendsten braucht.\n\n**C. Der Kommentar**\n\n- **Erster Schluss:** Er ist nicht haltbar. Der Vorsitzende des Militärrats spricht zur eigenen Bevölkerung, und zwar nach einem Putsch. Er will den Angriff vermutlich rechtfertigen und Unterstützung gewinnen. Da stellt man den Krieg lieber als Verteidigung dar. Die Sorge kann echt sein, die Rede beweist aber nicht, dass sie allein den Ausschlag gab. Außerdem will die Armee Neral schon seit Jahren besetzen.\n- **Zweiter Schluss:** Er ist auch falsch. Der Liberalismus sagt nicht, dass ein Staat immer das tut, was der Wirtschaft insgesamt nützt. Der Schaden ist ein Interesse gegen den Krieg, und er wirkt nur, wenn die Betroffenen Einfluss haben. Vorher hatten sie den über das Parlament, nach dem Putsch nicht mehr.\n- **Dokument:** das Protokoll der Sitzung des Militärrats zum Angriffsbeschluss, mit Datum und der vorgelegten Lageeinschätzung. Steht der Beschluss schon vor der Meldung über die Züge fest, können die Züge nicht der Grund gewesen sein.\n\n**D. Warum gerade in diesem Frühjahr?**\n\nIch halte den **Liberalismus** für die beste Erklärung.\n\n- **Liberalismus (am stärksten):** Beleg ist der Putsch. Die Forderung der Armee und die Lage Nerals gab es seit Jahren, angegriffen wurde trotzdem nicht, weil das Parlament nicht zustimmte. Erst der Putsch beseitigt diese Sperre.\n- **Realismus (an zweiter Stelle):** Beleg sind der Abzug des Verbündeten und die Züge. Das erklärt gut, warum es genau an diesem Tag losging. Ohne den Putsch hätte das Parlament aber vermutlich trotzdem Nein gesagt. Außerdem ist offen, ob der Beschluss nicht schon vor diesen Ereignissen fiel.\n- **Institutionalismus (am schwächsten):** Beleg ist das Ende der Teams. Es kam vor dem Putsch und erklärt, warum die Züge später nicht geprüft werden konnten. Allein führte es aber zu keinem Angriff, und die Züge waren vielleicht gar nicht entscheidend.\n\n**Meine Annahme:** Das Parlament hätte den Angriff auch nach dem Abzug des Verbündeten und der Meldung über die Züge abgelehnt.\n\n**Neuer Befund:** Das Protokoll zeigt, dass der Militärrat nach dem Putsch zuerst gegen einen Angriff war und ihn erst nach dem Abzug des Verbündeten beschloss, mit der Begründung, Neral sei jetzt ungeschützt und müsse vor Kelms Verstärkung genommen werden. Dann würde ich den Realismus vorziehen, weil der Putsch den Angriff zwar möglich gemacht, aber die veränderte Sicherheitslage die Entscheidung ausgelöst hätte.\n\n**Alte Tatsache:** Dass man von Neral aus in wenigen Stunden Darsas Hauptstadt erreichen kann, war schon lange so und erklärt allein nicht, warum gerade jetzt angegriffen wurde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Bewertung hast du die Prüfung „Der Krieg um den Bahnknoten Neral“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Erklärungen und Gegenprobe | 3/3 | Jede Theorie hat eine Annahme und einen Fallbeleg. Du begründest, wie stark jede vom Verdacht über die Züge abhängt, und nennst die verbleibende Gefahr. |\n| **B** Frieden rückwärts | 3/3 | Drei verschiedene Quellen von Sicherheit (kein schneller Überraschungsangriff, Nachprüfbarkeit, innenpolitisches Veto), dazu ein passender Fall des Scheiterns. |\n| **C** Kommentar | 3/3 | Beide Fehlschlüsse sind widerlegt, du berücksichtigst Publikum und Zweck der Rede und nennst das Protokoll als Prüfstein. |\n| **D** Zeitpunkt | 3/3 | Du wägst alle drei ab, legst deine Annahme offen und nennst einen Befund, der dein Urteil kippen würde. |\n\n**Vergleich mit der Musterlösung**\n\nDu kommst wie sie zum Liberalismus als stärkster Erklärung, andere gut begründete Urteile wären aber auch möglich. Zwei Anregungen, ohne Punktabzug:\n\n- **B, Realismus:** Die Musterlösung setzt auf Bündnispartner, die dem Angegriffenen Beistand zusagen. Deine truppenfreie Zone mit Verteidigung vor der Hauptstadt ist ein anderer tragfähiger Weg. Du könntest noch sagen, was **Kelm** Sicherheit gibt.\n- **B, Liberalismus:** Dasselbe gilt hier. Du sicherst Darsas Seite durch das Parlament ab. Die Musterlösung verlangt eine Zustimmungsregel für beide Staaten.\n\nAls Nächstes steht **„Die Schutzverantwortung beurteilen“** an. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 23.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Die Schutzverantwortung beurteilen**\n\nEs geht um eine schwierige Frage: Was dürfen und sollen andere Staaten tun, wenn Menschen in einem Land Massenverbrechen drohen?\n\n**Ein Fall aus dem Modellland Luma:** Eine bewaffnete Gruppe kündigt an, eine religiöse Gemeinschaft zu vernichten. Sie sammelt bereits Waffen vor einem Tal, in dem viele Angehörige dieser Gemeinschaft leben. Die Polizei kann die Menschen dort kaum noch schützen, und die Regierung bittet die UN um Hilfe.\n\nIm Dokument des UN-Weltgipfels von 2005 steht in Absatz 138:\n\n> „Jeder einzelne Staat hat die Verantwortung für den Schutz seiner Bevölkerung vor Völkermord, Kriegsverbrechen, ethnischer Säuberung und Verbrechen gegen die Menschlichkeit.“\n\n**Was meinst du:** Müssen andere Staaten warten, bis der Angriff beginnt? Und wer sollte in Luma jetzt was tun?\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich dir zuerst, wie die Verantwortung zwischen dem Staat und der Staatengemeinschaft verteilt ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a99b5436-92d2-5b836-0774-bceecf9fed1b"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Andere Staaten müssen nicht warten, bis der Angriff beginnt. Zuerst muss Luma selbst die Gemeinschaft schützen, und weil die Regierung das kaum noch kann und um Hilfe bittet, sollte die UN jetzt helfen, etwa mit Vermittlung und Schutztruppen. Militär ohne Zustimmung Lumas wäre erst das letzte Mittel und bräuchte wohl ein Mandat des Sicherheitsrats.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Man muss nicht warten, zuerst ist Luma selbst zuständig, und Gewalt ohne Zustimmung braucht ein Mandat des Sicherheitsrats. Zwei Dinge möchte ich ergänzen.\n\n- **Zustimmung macht einen Unterschied:** Luma bittet um Hilfe. Für Unterstützung, der die Regierung zustimmt, gilt ihre Souveränität daher nicht als Hindernis. Ohne Zustimmung sieht das anders aus.\n- **Auch mit Mandat ist noch nicht alles entschieden:** Ein Einsatz kann erlaubt sein und trotzdem wenig helfen oder missbraucht werden.\n\n**Das Werkzeug aus den UN-Texten (vereinfacht)**\n- **Absatz 138:** Jeder Staat muss seine eigene Bevölkerung vor den vier Massenverbrechen schützen, auch durch Vorbeugung.\n- **Absatz 139:** Die Staatengemeinschaft nutzt über die UN zunächst friedliche Mittel. Reichen sie nicht und versagt der Staat offenkundig beim Schutz, kann sie im Einzelfall über den Sicherheitsrat gemeinsam handeln.\n- **UN-Charta, Artikel 2:** Staaten sind souverän. Ohne Zustimmung ist Gewalt grundsätzlich verboten; Zwangsmaßnahmen des Sicherheitsrats bleiben möglich.\n- **Artikel 39 und 42:** Der Rat stellt etwa eine Friedensbedrohung fest und kann militärische Maßnahmen erlauben, wenn er andere Mittel für unzureichend hält.\n- **Artikel 27 und Abstimmungspraxis:** Nötig sind mindestens 9 Ja-Stimmen und kein Nein eines ständigen Mitglieds. Eine Enthaltung ist kein Veto.\n- **Prüfkriterien für ein Eingreifen:** Rechtmäßigkeit, Erfolgsaussichten, Missbrauchsgefahr\n\nJetzt bist du mit einem neuen Fall dran.\n\n### Eine Feuerpause für die Krankenhäuser\n\nIm erfundenen Modellland Sela kämpfen Regierungstruppen und eine bewaffnete Gruppe gegeneinander. Eine unabhängige UN-Untersuchung stellt fest, dass Einheiten der Gruppe wiederholt vorsätzlich geschützte Krankenhäuser angegriffen und damit Kriegsverbrechen begangen haben. Die Regierung hat die Krankenhäuser bewachen lassen. Ihre Kräfte können weitere Angriffe aber nicht verhindern.\n\nDie UN vermitteln eine Feuerpause. Beide Seiten stellen die Kämpfe vorübergehend ein. Seitdem erreichen Medikamente alle Krankenhäuser. Die Gruppe lehnt es jedoch ab, unabhängige Beobachter in die von ihr kontrollierten Gebiete zu lassen. Die Feuerpause endet morgen. Über eine Verlängerung wird noch verhandelt.\n\nDer Sicherheitsrat stellt eine Bedrohung des Friedens fest. Ein Vorschlag soll Mitgliedstaaten erlauben, die Krankenhäuser mit militärischen Mitteln zu schützen. Die Abstimmung unter den 15 Mitgliedern ergibt 12 Ja-Stimmen, 2 Enthaltungen und 1 Nein-Stimme eines ständigen Mitglieds (Modelldaten).\n\nEin Nachbarstaat könnte sofort Kräfte schicken. Seine Regierung hat bereits angekündigt, die Gebiete der bewaffneten Gruppe dauerhaft unter eigene Kontrolle bringen zu wollen. Sela stimmt dem Einmarsch nicht zu und beruft sich auf seine Souveränität. Ein Fall der Selbstverteidigung liegt nicht vor.\n\nNutze Absatz 138 und Absatz 139 des UN-Weltgipfeldokuments und die Regeln der UN-Charta.\n\n**a)** Unterscheide die Verantwortung der Regierung von Sela von der Verantwortung der Staatengemeinschaft. Nenne für beide je eine bereits ergriffene Maßnahme und erkläre, was sie bisher erreicht hat.\n\n**b)** Eine Abgeordnete meint: „Die Angriffe beweisen, dass alle friedlichen Mittel gescheitert sind.“ Prüfe diese Aussage. Nenne eine Beobachtung nach Ablauf der Feuerpause, die für ihre Einschätzung sprechen würde.\n\n**c)** Der Nachbarstaat will sofort einmarschieren. Prüfe, ob er das darf. Erkläre auch, welche andere Stimmabgabe des ständigen Mitglieds bei sonst gleichem Ergebnis den Beschluss ermöglicht hätte.\n\n**d)** Angenommen, der Rat erlaubt später den militärischen Schutz der Krankenhäuser. Sela lehnt fremde Truppen weiterhin ab. Beurteile, wie viel der Hinweis auf die Souveränität jetzt noch wiegt und ob gerade dieser Nachbarstaat den Auftrag übernehmen sollte. Wäge dafür auch eine Erfolgsaussicht gegen eine Missbrauchsgefahr ab. Nenne eine Bedingung, unter der sich dein Urteil ändern würde.\n\nDu kannst alles auf einmal beantworten oder mit a) anfangen. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Verantwortung**\n\n- **Regierung von Sela:** Sie ist nach Absatz 138 zuerst dafür zuständig, ihre Bevölkerung vor Kriegsverbrechen zu schützen, auch vorbeugend. Ihre Maßnahme war die Bewachung der Krankenhäuser. Weitere Angriffe kann sie damit aber nicht verhindern, der Schutz reicht also nicht aus. Was die Wachen bisher konkret bewirkt haben, sagt der Fall nicht.\n- **Staatengemeinschaft:** Nach Absatz 139 unterstützt sie über die UN zunächst mit friedlichen Mitteln. Ihre Maßnahme war die Vermittlung der Feuerpause. Dadurch ruhen die Kämpfe vorübergehend und die Medikamente erreichen alle Krankenhäuser. Unabhängige Beobachter hat sie aber nicht erreicht, und ein dauerhafter Schutz ist nicht gesichert.\n\n**b) „Alle friedlichen Mittel sind gescheitert“**\n\nDas ist so zu pauschal. Die Angriffe zeigen, dass der bisherige Schutz versagt hat. Die Feuerpause wirkt aber gerade, und über die Verlängerung wird noch verhandelt. Dagegen spricht allerdings, dass die Gruppe keine Beobachter zulässt und die Pause nur befristet ist.\nFür die Abgeordnete würde sprechen, wenn nach Ablauf der Pause die Verhandlungen scheitern und die Gruppe wieder gezielt Krankenhäuser angreift.\n\n**c) Sofortiger Einmarsch**\n\nEr darf nicht einmarschieren. Artikel 2 verbietet Gewalt ohne Zustimmung, Sela stimmt nicht zu, und Selbstverteidigung liegt nicht vor. Ein Mandat gibt es auch nicht: Für den Beschluss sind 9 Ja-Stimmen nötig, das ist mit 12 erfüllt, aber das Nein eines ständigen Mitglieds ist ein Veto (Probe: 12 + 2 + 1 = 15). Die Schutzverantwortung allein erlaubt keinem Staat, eigenmächtig zu handeln.\nHätte sich das ständige Mitglied enthalten, wäre der Beschluss mit 12 Ja, 3 Enthaltungen und 0 Nein angenommen gewesen. Auch dann dürfte der Nachbar nur im Rahmen des Mandats handeln, also zum Schutz der Krankenhäuser.\n\n**d) Nach einem Mandat**\n\nDie Souveränität wiegt dann rechtlich viel weniger, weil Zwangsmaßnahmen des Sicherheitsrats nach Artikel 42 auch ohne Zustimmung möglich sind. Sie ist aber nicht bedeutungslos: Der Einsatz muss auf den Auftrag begrenzt bleiben, und Selas Gebiet darf nicht angeeignet werden.\n\nDen Nachbarstaat halte ich für ungeeignet. Für ihn spricht die Erfolgsaussicht, weil er sofort Kräfte schicken und die Krankenhäuser schnell schützen könnte. Dagegen steht die große Missbrauchsgefahr, denn er will die Gebiete dauerhaft kontrollieren. Dann könnte der Schutz nur ein Vorwand sein, und der Konflikt könnte sich verschärfen. Für mich wiegt das schwerer, deshalb sollten andere Staaten den Auftrag übernehmen.\n\nMein Urteil würde sich ändern, wenn kein anderer Staat rechtzeitig Schutz leisten kann, neue Angriffe unmittelbar drohen und der Nachbar verbindlich auf Gebietsansprüche verzichtet, unter gemeinsamem UN-Kommando mit unabhängiger Kontrolle handelt und nach Ende des Auftrags abzieht. Eine bloße Zusage würde mir nicht reichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **„Die Schutzverantwortung beurteilen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Verantwortung:** Du hast Selas Pflicht und die der Staatengemeinschaft sauber getrennt. Gut ist auch, dass du keine Wirkung der Wachen erfunden hast, die nicht im Fall steht.\n- **Friedliche Mittel:** Du unterscheidest zwischen dem Versagen des bisherigen Schutzes und dem Scheitern aller friedlichen Mittel und nennst eine passende spätere Beobachtung.\n- **Recht:** Gewaltverbot, fehlendes Mandat und Veto sind richtig begründet. Mit der Enthaltung wäre der Beschluss tatsächlich angenommen.\n- **Urteil:** Du trennst Rechtmäßigkeit von Eignung, wägst Erfolgsaussicht gegen Missbrauchsgefahr ab und nennst klare Bedingungen.\n\n**Ein Gedanke zum Weiterdenken:** Schnell vor Ort zu sein garantiert noch keinen Schutz. Weil der Nachbar Gebietsansprüche hat, könnte die bewaffnete Gruppe sich gegen seinen Einmarsch wehren und die Krankenhäuser gerieten erst recht zwischen die Fronten. Das würde dein Urteil zusätzlich stützen.\n\nAls Nächstes käme **„Den Internationalen Strafgerichtshof beurteilen“**. Ist es für dich in Ordnung weiterzugehen, oder möchtest du noch bei Fragen zur Schutzverantwortung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Internationalen Strafgerichtshof beurteilen\n\nAm Ende kannst du mit Auszügen aus dem Römischen Statut prüfen, ob der Internationale Strafgerichtshof (IStGH) in einem Fall zuständig ist. Außerdem kannst du beurteilen, was internationale Strafjustiz leisten kann und wo ihre Grenzen liegen.\n\nSteigen wir mit einem erfundenen Fall ein:\n\n> Im Modellland **Vena** lässt die Regierung in vielen Städten planmäßig Zivilpersonen töten. Ein Polizeioffizier kennt diesen Plan und tötet selbst vorsätzlich mehrere Menschen. Vena lässt ihn unbehelligt. Vena ist dem Römischen Statut nicht beigetreten. Der Offizier ist aber Staatsangehöriger von **Olin**, und Olin ist Vertragsstaat.\n\n**Was meinst du: Kann ein internationales Gericht ihn zur Verantwortung ziehen? Was spricht dafür, und woran könnte es scheitern?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir die Regeln gemeinsam an diesem Fall durch. Falls du schon an diesem Ziel gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "782721f7-e074-594dc-20be-7d5191a12923"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, ja: Der Internationale Strafgerichtshof könnte zuständig sein, weil der Offizier aus dem Vertragsstaat Olin kommt, auch wenn die Taten in Vena passiert sind, und planmäßige Tötungen von Zivilpersonen wohl ein Verbrechen gegen die Menschlichkeit sind. Scheitern könnte es daran, dass Vena nicht mitarbeitet und den Offizier nicht ausliefert, oder daran, dass Olin selbst gegen ihn ermittelt, denn soweit ich weiß, hat dann das nationale Gericht Vorrang.",
+   "coach": [
+    "**Deine Vermutung trägt.**\n\n- **Zuständigkeit:** Die Staatsangehörigkeit eines Vertragsstaats stellt die nötige Verbindung her, auch wenn der Tatort in Vena liegt.\n- **Verbrechen:** „Planmäßig“ ist ein entscheidendes Merkmal. Dazu kommt, dass der Offizier den Plan kennt und sich die Taten gegen die Zivilbevölkerung richten.\n- **Vorrang:** Auch das stimmt, allerdings nur, wenn Olin **ernsthaft** gegen ihn wegen desselben Verhaltens vorgeht. Ein Scheinverfahren zu seinem Schutz würde nicht reichen.\n- **Durchsetzung:** Der IStGH hat keine eigene Polizei. Bleibt der Offizier in Vena und schützt ihn die Regierung, kommt das Gericht schwer an ihn heran.\n\nJetzt wendest du die Regeln selbst auf einen neuen Fall an.\n\n### Über die Grenze nach Taro\n\nIm erfundenen Modellland **Neris** führt eine Organisation einen planmäßigen Angriff auf die Zivilbevölkerung durch. Sie vertreibt Menschen aus zahlreichen Dörfern. Die Bewohnerinnen und Bewohner halten sich dort rechtmäßig auf. Das Völkerrecht erlaubt ihre Vertreibung nicht.\n\nEine örtliche Leiterin der Organisation kennt den gesamten Plan. Sie zwingt die Bevölkerung eines Dorfes durch Drohungen, die Grenze zum Modellland **Taro** zu überqueren. Die Leiterin bleibt in Neris. Sie besitzt ausschließlich dessen Staatsangehörigkeit.\n\nNeris ist kein Vertragsstaat des Römischen Statuts und hat die Zuständigkeit des IStGH nicht besonders anerkannt. Taro ist seit langem Vertragsstaat. Der Sicherheitsrat hat die Lage nicht verwiesen. Die Anklagebehörde des IStGH möchte selbst Ermittlungen einleiten.\n\nZunächst ermittelt die unabhängige Justiz von Neris ernsthaft gegen die Leiterin wegen der Vertreibung. Später bricht das Justizsystem des Landes weitgehend zusammen. Die zuständigen Stellen können weder die Leiterin festnehmen noch die nötigen Zeugenaussagen beschaffen. Kein anderer Staat ermittelt. Der Fall ist ausreichend schwer.\n\n**Material zum Römischen Statut, vereinfacht**\n\n- **Artikel 7** erfasst die erzwungene, völkerrechtlich unzulässige Entfernung rechtmäßig anwesender Menschen als Teil eines ausgedehnten oder systematischen Angriffs auf die Zivilbevölkerung in Kenntnis dieses Angriffs.\n- Für **Artikel 12** hat eine Kammer des IStGH am 6. September 2018 in einem Fall entschieden, dass bei einer erzwungenen Abschiebung der Grenzübertritt in einen Vertragsstaat als Teil der Tat für die Zuständigkeit genügt.\n- Nach **Artikel 13 und Artikel 15** kann die Anklagebehörde bei einem ausreichenden Bezug nach Artikel 12 mit richterlicher Genehmigung selbst Ermittlungen einleiten.\n- Nach **Artikel 17** haben ernsthafte Ermittlungen eines zuständigen Staates in derselben Sache Vorrang. Das gilt nicht, wenn der Staat zu solchen Ermittlungen nicht willens oder nicht in der Lage ist.\n\n**Aufgaben**\n\n- **a)** Prüfe anhand von Artikel 7, wie die Tat der Leiterin einzuordnen ist. Belege die Merkmale mit Angaben aus dem Fall.\n- **b)** Die Leiterin sagt: „Ich war nie in einem Vertragsstaat. Also ist der IStGH für mich nicht zuständig.“ Prüfe ihren Schluss und erkläre, was die Anklagebehörde noch braucht, um selbst Ermittlungen einzuleiten.\n- **c)** Erkläre, warum dieselbe Tat zunächst vor dem IStGH unzulässig sein kann und später zulässig wird. Was würde sich ändern, wenn die Justiz von Neris wieder ernsthaft in derselben Sache ermitteln könnte und dies auch täte?\n- **d)** Ändere nur das Ziel der Vertreibung so, dass die in b) untersuchte Verbindung zu einem Vertragsstaat entfällt. Beurteile, was der IStGH dann noch erreichen könnte und von welcher politischen Entscheidung dies abhinge.\n\nAntworte in deinen eigenen Worten, Stichpunkte mit Begründung reichen. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einordnung nach Artikel 7**\n\nDie Tat ist ein Verbrechen gegen die Menschlichkeit in Form der erzwungenen Vertreibung:\n- **Erzwungene Entfernung:** Die Leiterin zwingt die Dorfbevölkerung durch Drohungen über die Grenze. Dafür braucht es keine körperliche Gewalt.\n- **Rechtmäßig anwesend:** Die Menschen halten sich dort rechtmäßig auf.\n- **Völkerrechtlich unzulässig:** Laut Fall erlaubt das Völkerrecht die Vertreibung nicht.\n- **Systematischer Angriff auf Zivilbevölkerung:** Die Organisation handelt planmäßig und vertreibt Menschen aus zahlreichen Dörfern. Dass es kein Staat ist, schadet nicht, weil das Material das nicht verlangt.\n- **Kenntnis:** Sie kennt den gesamten Plan.\n\n**b) Ihr Einwand**\n\nIhr Schluss ist falsch. Es kommt nicht darauf an, ob sie selbst in einem Vertragsstaat war. Nach Artikel 12 reicht die Verbindung über den Tatort oder die Staatsangehörigkeit. Die Staatsangehörigkeit hilft hier nicht, weil Neris kein Vertragsstaat ist. Aber der Grenzübertritt nach Taro ist Teil der Tat, und das genügt laut der Entscheidung vom 6. September 2018. Dass Neris die Zuständigkeit nicht anerkannt hat, ist dann egal.\n\nWeil der Sicherheitsrat nicht verwiesen hat und die Anklagebehörde selbst ermitteln will, braucht sie nach Artikel 13 und 15 noch die **richterliche Genehmigung**. Außerdem darf der Fall nicht nach Artikel 17 unzulässig sein.\n\n**c) Erst unzulässig, dann zulässig**\n\n- Zuerst ermittelt Neris ernsthaft in derselben Sache. Das hat Vorrang, also ist der Fall vor dem IStGH unzulässig, obwohl der IStGH an sich zuständig wäre.\n- Später bricht die Justiz weitgehend zusammen. Neris kann weder die Leiterin festnehmen noch Zeugenaussagen beschaffen, ist also **nicht in der Lage**. Kein anderer Staat ermittelt und der Fall ist schwer genug, deshalb wird er zulässig.\n- Kann Neris wieder ernsthaft ermitteln und tut das auch, hat Neris wieder Vorrang. Der Fall wäre dann (wieder) unzulässig. An der Einordnung als Verbrechen ändert das nichts.\n\n**d) Anderes Ziel**\n\nAngenommen, die Bevölkerung wird stattdessen in ein Land getrieben, das kein Vertragsstaat ist (und die Zuständigkeit auch nicht anerkannt hat). Dann gibt es weder über den Tatort noch über die Staatsangehörigkeit eine Verbindung. Die Anklagebehörde kann nicht selbst ermitteln, obwohl die Tat genauso schwer bleibt.\n\nEs bräuchte eine **Verweisung durch den UN-Sicherheitsrat**. Das ist eine politische Entscheidung, und jedes der fünf ständigen Mitglieder kann sie durch ein Veto verhindern. (Neris könnte wohl auch selbst die Zuständigkeit anerkennen, aber das ist bei der Lage eher unwahrscheinlich.)\n\nMit einer Verweisung könnte der IStGH ermitteln, einen Haftbefehl erlassen und sie bei einer Festnahme anklagen, sofern Neris nicht selbst ernsthaft ermittelt. Eine Verurteilung wäre damit aber nicht sicher, weil das Gericht keine eigene Polizei hat und auf die Zusammenarbeit von Staaten angewiesen ist. Gerade bei zusammengebrochenen Strukturen sind Festnahme und Beweise schwierig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark gelöst. Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **a)** Du hast jedes Merkmal mit einer Angabe aus dem Fall belegt. Zum nichtstaatlichen Täter: Das Römische Statut nennt neben der Politik eines Staates ausdrücklich auch die einer **Organisation**.\n- **b)** Du hast den Grenzübertritt als Verbindung erkannt, die Genehmigung genannt und die Zuständigkeit sauber von der Zulässigkeit nach Artikel 17 getrennt.\n- **c)** Der Wechsel von „unzulässig“ zu „zulässig“ und zurück ist richtig begründet.\n- **d)** Deine Änderung des Falls trifft genau den Punkt, mit dem Veto als politischer Grenze. Auch die eigene Anerkennung durch Neris hast du richtig mitgedacht.\n\nZu d) noch eine Ergänzung: Bei einer Verweisung kann der Sicherheitsrat Neris in seiner Resolution auch zur Zusammenarbeit verpflichten. Das stärkt die rechtliche Position des Gerichts, garantiert aber keine Festnahme.\n\n**Fällig ist jetzt 1 Karteikarte** aus dieser Einheit. Die würde ich als Nächstes mit dir üben, danach wählst du das nächste Lernziel. Passend zum IStGH wäre zum Beispiel die Prüfungsaufgabe „Die Räumungszüge von Maren“.\n\n**Ist es okay, wenn wir so weitermachen, oder hast du noch Fragen zum Strafgerichtshof?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a99b5436-92d2-5b836-0774-bceecf9fed1b",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2cc5325e-e2bf-5d0a-8e44-192531e3a329"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Karteikarte** aus dieser Einheit fällig. Übe sie bitte im Kartenbereich und bewerte dich dort selbst. Schreib danach einfach „weiter“, dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "63f5c95e-988f-57f1-8d6e-b56dc57229e3",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das nächste Lernziel für dich gestartet. Es ist eine Prüfungsaufgabe, und hier kommt sie vollständig.\n\nDein aktives Lernziel: Die Räumungszüge von Maren\n\nBearbeite alle Teile (A–D) allein und gib sie **auf einmal** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile. Erreichbar sind **12 Punkte**.\n\n---\n\n### Material zum erfundenen Modellland Maren\n\nSchon vor den ersten Räumungen warnen Beschäftigte der Bahn die Regierung und die UN vor Sonderzügen zur Vertreibung einer ethnischen Minderheit. Die Regierung bestätigt den Plan. Alle Angehörigen der Minderheit sollen wegen ihrer ethnischen Zugehörigkeit ihre bisherigen Wohngebiete verlassen.\n\nIn zahlreichen Städten zwingen Behörden die Menschen unter Androhung von Haft in die Züge. Sie leben rechtmäßig in ihren Wohngebieten. Das Völkerrecht erlaubt die Vertreibung nicht. Alle Züge fahren zu Lagern innerhalb Marens. Der Bahninspektor kennt den staatlichen Plan und zwingt selbst Menschen in die Züge.\n\nVerhandlungen und Hilfslieferungen stoppen die Transporte nicht. Der Sicherheitsrat stellt eine Bedrohung des Friedens fest. Er hält Maßnahmen ohne Waffengewalt für unzureichend und erlaubt den Mitgliedstaaten in einem gültigen Beschluss ausschließlich, die weiteren Zwangstransporte an den Bahnhöfen nötigenfalls mit militärischer Gewalt zu verhindern.\n\nAlle Sonderzüge fahren von wenigen Bahnhöfen ab. Ein Staatenbündnis könnte sie vor der nächsten Abfahrt sichern. Die Behörden könnten danach auf Busse ausweichen, die direkt in den Wohngebieten abfahren. Die Regierung des führenden Bündnisstaats fordert öffentlich den Sturz der Regierung Marens.\n\nMaren ist kein Vertragsstaat des Römischen Statuts und hat die Zuständigkeit des IStGH nicht anerkannt. Der Inspektor besitzt ausschließlich Marens Staatsangehörigkeit. Seine gesamte Tat findet in Maren statt.\n\nMarens Justiz ermittelt ernsthaft gegen den Inspektor, allerdings ausschließlich wegen der privaten Nutzung von Bahngeldern. Wegen der Vertreibungen ermittelt kein Staat. Der Fall ist ausreichend schwer.\n\n### Material zum Schutz der Bevölkerung\n\n**UN-Weltgipfeldokument von 2005, Absatz 138:**\n„Jeder einzelne Staat hat die Verantwortung für den Schutz seiner Bevölkerung vor Völkermord, Kriegsverbrechen, ethnischer Säuberung und Verbrechen gegen die Menschlichkeit.“\n\n**Absatz 138 und Absatz 139, vereinfacht:** Staaten sollen diesen Taten vorbeugen. Die Staatengemeinschaft soll sie unterstützen und über die UN zunächst friedliche Mittel einsetzen. Reichen diese nicht aus und versagen die nationalen Behörden offenkundig beim Schutz, sind die Staaten im Einzelfall zu weitergehenden gemeinsamen Maßnahmen über den Sicherheitsrat nach der UN-Charta bereit.\n\n**UN-Charta, Artikel 39 und Artikel 42, vereinfacht:** Der Sicherheitsrat stellt eine Bedrohung oder einen Bruch des Friedens oder eine Angriffshandlung fest. Hält er Maßnahmen ohne Waffengewalt für unzureichend, kann er die zur Sicherung oder Wiederherstellung des Friedens erforderlichen militärischen Maßnahmen erlauben.\n\n### Material zum Römischen Statut des Internationalen Strafgerichtshofs\n\n**Artikel 7 Absatz 1, Auszug:**\n„Im Sinne dieses Statuts bedeutet ‚Verbrechen gegen die Menschlichkeit‘ jede der folgenden Handlungen, die im Rahmen eines ausgedehnten oder systematischen Angriffs gegen die Zivilbevölkerung und in Kenntnis des Angriffs begangen wird: […] d) Vertreibung oder zwangsweise Überführung der Bevölkerung; […]“\n\n**Artikel 7 Absatz 2, vereinfacht:** Der Angriff umfasst mehrere Taten, die der Politik eines Staates oder einer Organisation dienen. Die Vertreibung oder zwangsweise Überführung entfernt Menschen durch Zwang aus einem Gebiet, in dem sie sich rechtmäßig aufhalten, ohne dass das Völkerrecht dies erlaubt.\n\n**Artikel 12 und Artikel 13, vereinfacht:** Bei solchen Verbrechen kann ein Vertragsstaat die Lage verweisen oder die Anklagebehörde mit richterlicher Genehmigung selbst Ermittlungen einleiten. Damit der Gerichtshof auf einem dieser Wege seine Gerichtsbarkeit ausüben kann, muss grundsätzlich der Tatortstaat oder der Staat, dessen Staatsangehörigkeit die beschuldigte Person besitzt, Vertragsstaat sein oder die Zuständigkeit besonders anerkennen. Der UN-Sicherheitsrat kann eine Lage nach Kapitel VII der UN-Charta auch ohne diese Verbindung wirksam verweisen.\n\n**Artikel 17, vereinfacht:** Ernsthafte nationale Ermittlungen gegen dieselbe Person wegen desselben Verhaltens haben Vorrang. Der Fall muss für ein Verfahren vor dem IStGH ausreichend schwer sein.\n\n**Artikel 89 Absatz 1, Auszug:**\n„Die Vertragsstaaten leisten Ersuchen um Festnahme und Überstellung in Übereinstimmung mit diesem Teil und den in ihrem innerstaatlichen Recht vorgesehenen Verfahren Folge.“\n\n---\n\n### Aufgaben\n\n**A.** Ordne den Plan der Regierung einer Gefahr aus Absatz 138 zu und begründe deine Zuordnung. Erkläre anhand von Absatz 138 und Absatz 139, was Maren und die Staatengemeinschaft jeweils schon nach der Warnung hätten tun sollen. Belege dann am weiteren Verlauf, ob die beiden Bedingungen für weitergehende gemeinsame Maßnahmen über den Sicherheitsrat erfüllt sind. Nenne außerdem den rechtlichen Charakter des Gipfeldokuments.\n\n**B.** Ein Regierungsmitglied des führenden Bündnisstaats sagt: „Der Auftrag soll die Vertreibung verhindern. Deshalb dürfen wir auch die Busse in den Wohngebieten mit militärischer Gewalt stoppen.“ Prüfe diese Behauptung anhand der UN-Charta und des Beschlusses. Entscheide anschließend, ob das Bündnis den erlaubten Einsatz übernehmen sollte. Erkläre, ob die Sicherung der Bahnhöfe den Betroffenen Zeit verschaffen kann und wovon dieser Zeitgewinn beim Wechsel zu Bussen abhängt. Wäge diese Erfolgsaussicht gegen eine konkrete Missbrauchsgefahr ab. Nenne eine Maßnahme, die den Missbrauch erschweren könnte.\n\n**C.** Prüfe anhand von Artikel 7, ob das Verhalten des Inspektors die Merkmale eines Verbrechens gegen die Menschlichkeit erfüllt. In einem späteren Bericht steht, dass der IStGH seine Gerichtsbarkeit über diese Tat rechtmäßig ausüben kann. Die Angaben zu Tatort, Staatsangehörigkeit, Vertragsmitgliedschaft und Anerkennung sind unverändert. Erschließe aus Artikel 12 und Artikel 13, welcher Schritt dafür erfolgt sein muss und weshalb die anderen Wege hier nicht genügen. Erkläre auch, ob der bereits beschriebene Ratsbeschluss dafür genügt.\n\n**D.** Gehe unabhängig von deinem Ergebnis in C davon aus, dass der IStGH zuständig ist. Prüfe nach Artikel 17, welche Bedeutung die Ermittlungen in Maren für den Fall vor dem IStGH haben.\n\nSpäter erlässt der IStGH einen Haftbefehl. Der Inspektor reist in den Vertragsstaat Falen. Dort geht ein ordnungsgemäßes Ersuchen um Festnahme und Überstellung ein. Rechtliche Hindernisse bestehen nicht. Falens Regierung lehnt die Festnahme aus Rücksicht auf ihre Beziehungen zu Maren ab.\n\nBeurteile anhand von Artikel 89 und der Arbeitsweise des IStGH, wie weit internationale Strafgerichtsbarkeit in diesem Fall reichen kann. Wäge eine konkrete Chance gegen eine konkrete Grenze ab und begründe dein Gesamturteil. Nenne außerdem einen Umstand, der die Überstellung des Inspektors wahrscheinlicher macht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2cc5325e-e2bf-5d0a-8e44-192531e3a329"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2cc5325e-e2bf-5d0a-8e44-192531e3a329"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "782721f7-e074-594dc-20be-7d5191a12923"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gefahr und Schutzverantwortung**\n\n- **Zuordnung:** Der Plan ist vor allem eine **ethnische Säuberung**, weil alle Angehörigen einer ethnischen Minderheit wegen ihrer Zugehörigkeit ihre Wohngebiete verlassen sollen. Weil das planmäßig, mit Zwang und völkerrechtswidrig geschieht, droht außerdem ein Verbrechen gegen die Menschlichkeit.\n- **Maren nach der Warnung:** Maren trägt zuerst die Verantwortung für seine Bevölkerung. Die Regierung hätte den Plan aufgeben, die Sonderzüge stoppen und vorbeugend gegen Verantwortliche vorgehen müssen. Stattdessen bestätigt sie den Plan.\n- **Staatengemeinschaft nach der Warnung:** Sie sollte vorbeugen, unterstützen und über die UN friedliche Mittel einsetzen, zum Beispiel Verhandlungen, diplomatischen Druck, Beobachter oder Sanktionen.\n- **Bedingung 1, friedliche Mittel reichen nicht:** erfüllt, denn Verhandlungen und Hilfslieferungen stoppen die Transporte nicht, und der Sicherheitsrat hält nichtmilitärische Maßnahmen für unzureichend.\n- **Bedingung 2, offenkundiges Versagen beim Schutz:** erfüllt, denn die Regierung schützt nicht nur nicht, sondern organisiert die Vertreibung selbst.\n- **Rechtscharakter:** Das Gipfeldokument ist eine Resolution der Generalversammlung, also eine politische Selbstverpflichtung und **nicht rechtlich bindend**. Es erlaubt allein keine Gewalt. Dafür braucht es den Sicherheitsrat nach der Charta.\n\n**B. Busse und Einsatz**\n\n- **Behauptung:** Sie ist falsch. Der Rat hat nach Art. 39 eine Friedensbedrohung festgestellt und kann nach Art. 42 militärische Maßnahmen erlauben. Erlaubt hat er aber **ausschließlich**, die Transporte **an den Bahnhöfen** zu verhindern. Das Ziel, Vertreibung zu verhindern, erweitert den Auftrag nicht. Für Gewalt gegen Busse in den Wohngebieten bräuchte es einen neuen Beschluss.\n- **Entscheidung:** Das Bündnis sollte den Einsatz übernehmen, aber streng im Rahmen des Mandats.\n- **Zeitgewinn:** Werden die wenigen Bahnhöfe vor der nächsten Abfahrt gesichert, fallen die Züge aus. Die Betroffenen gewinnen Zeit, etwa für neue Verhandlungen oder einen weiteren Beschluss. Wie viel, hängt davon ab, wie schnell die Behörden genug Busse, Fahrer und Personal organisieren und einsetzen können. Geht das sofort, ist der Gewinn sehr klein.\n- **Missbrauchsgefahr:** Der führende Bündnisstaat fordert öffentlich den Sturz der Regierung. Er könnte den Schutzauftrag als Vorwand nutzen, um über die Bahnhöfe hinaus einen Regimewechsel zu betreiben.\n- **Abwägung:** Der Schutz ist begrenzt und wegen der Busse unsicher. Er verhindert aber eine unmittelbar bevorstehende, schwere Vertreibung. Die Missbrauchsgefahr ist ernst, lässt sich jedoch begrenzen. Deshalb bin ich für den Einsatz.\n- **Maßnahme:** Der Sicherheitsrat verlangt regelmäßige Berichte mit unabhängigen Beobachtern und befristet das Mandat, sodass es nur durch neuen Beschluss verlängert wird.\n\n**C. Der Inspektor**\n\nMerkmale nach Art. 7:\n- **Handlung:** Er zwingt selbst Menschen in die Züge, also zwangsweise Überführung. Dass die Lager in Maren liegen, schadet nicht, weil kein Grenzübertritt verlangt ist.\n- **Zwang:** Androhung von Haft.\n- **Rechtmäßiger Aufenthalt, keine völkerrechtliche Erlaubnis:** beides steht im Fall.\n- **Ausgedehnter oder systematischer Angriff auf Zivilbevölkerung:** zahlreiche Städte, viele Taten, staatlicher Plan gegen eine ganze Minderheit.\n- **Kenntnis:** Er kennt den Plan.\n\nErgebnis: Die Merkmale eines Verbrechens gegen die Menschlichkeit sind erfüllt.\n\nZuständigkeit:\n- Nötig ist eine **Verweisung durch den Sicherheitsrat** nach Kapitel VII.\n- Eine Verweisung durch einen Vertragsstaat oder eigene Ermittlungen der Anklagebehörde genügen nicht, weil dafür Tatortstaat oder Staatsangehörigkeit passen müssten. Beides ist Maren, das weder Vertragsstaat ist noch anerkannt hat. Auch eine richterliche Genehmigung ersetzt diese Verbindung nicht.\n- Der beschriebene Ratsbeschluss **genügt nicht**. Er erlaubt ausschließlich den Militäreinsatz an den Bahnhöfen und verweist die Lage nicht an den IStGH. Es braucht einen zusätzlichen Beschluss, den jedes ständige Mitglied durch ein Veto verhindern kann.\n\n**D. Art. 17 und Durchsetzung**\n\n- **Ermittlungen in Maren:** Sie sind zwar ernsthaft und richten sich gegen dieselbe Person, aber nicht wegen desselben Verhaltens. Private Nutzung von Bahngeldern ist etwas anderes als Vertreibung. Sie sperren den Fall also nicht. Er ist ausreichend schwer und wegen der Vertreibung ermittelt niemand, deshalb ist er **zulässig**.\n- **Art. 89:** Falen ist Vertragsstaat, das Ersuchen ist ordnungsgemäß und es gibt keine rechtlichen Hindernisse. Falen **muss** festnehmen und überstellen. Die Rücksicht auf Maren ist ein politischer Grund und kein Rechtfertigungsgrund. Die Weigerung verletzt die Pflicht.\n- **Chance:** Der Haftbefehl bleibt bestehen und jeder Vertragsstaat muss einem Ersuchen folgen. Der Inspektor kann deshalb schlechter reisen und muss dauerhaft mit einer Festnahme rechnen.\n- **Grenze:** Der IStGH hat keine eigene Polizei. Verweigert Falen die Festnahme, kann das Gericht ihn nicht selbst holen und in seiner Abwesenheit auch nicht den Prozess führen. Es kann die Pflichtverletzung feststellen und sie an die Versammlung der Vertragsstaaten bzw. bei einer Ratsverweisung an den Sicherheitsrat weitergeben. Ob daraus Druck entsteht, ist eine politische Frage.\n- **Gesamturteil:** Die internationale Strafjustiz reicht rechtlich weit, praktisch aber nur so weit, wie Staaten mitmachen. In diesem Fall bleibt der Inspektor vorerst unbestraft. Wirkungslos ist das Verfahren trotzdem nicht, weil der Vorwurf offiziell bestehen bleibt und er später noch festgenommen werden kann.\n- **Umstand, der die Überstellung wahrscheinlicher macht:** Ein Regierungswechsel in Falen oder in Maren, durch den die Rücksicht wegfällt. Auch deutlicher Druck anderer Vertragsstaaten auf Falen würde helfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Die Prüfung ist aus meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Schutzverantwortung | 3/3 | Du ordnest ethnische Säuberung begründet zu und trennst Marens Pflicht von der Rolle der Staatengemeinschaft. Beide Bedingungen sind am Fall belegt, und der nicht bindende Charakter des Gipfeldokuments ist genannt. |\n| **B** Mandat und Einsatz | 3/3 | Du hältst die räumliche Grenze des Mandats ein, erkennst, dass der Zeitgewinn vom Wechsel zu Bussen abhängt, und wägst ihn gegen die Gefahr eines Regimewechsels ab. Deine Maßnahme ist konkret. |\n| **C** Inspektor und Zuständigkeit | 3/3 | Alle Merkmale von Artikel 7 sind belegt. Du erschließt die Ratsverweisung, begründest, warum die anderen Wege ausscheiden, und trennst sie vom Militärbeschluss. |\n| **D** Vorrang und Durchsetzung | 3/3 | Du unterscheidest „dieselbe Person“ von „demselben Verhalten“, stellst den Verstoß gegen Artikel 89 fest und wägst Chance und Grenze ab. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Auch das Nein zum Einsatz wäre vertretbar gewesen. Wenn die Behörden sofort alles auf Busse verlagern können, gibt es keinen Aufschub, und die Missbrauchsgefahr wiegt schwerer. Als Schutzmaßnahme nennt die Musterlösung eine unabhängige Leitung, die Einsätze außerhalb der Bahnhöfe untersagt.\n- **D:** Als Chance hebt sie auch hervor, dass der IStGH die Vertreibung verfolgen kann, **obwohl Marens Justiz es nicht tut**. Das ist ein gutes zusätzliches Argument für dein Gesamturteil.\n\nAls Nächstes käme **„Hybride Maßnahmen einordnen“**: Wie erkennt man, ob hinter Druck, Täuschung und Angriffen derselbe Akteur steckt, und wann ist das ein bewaffneter Konflikt?\n\n**Ist es okay, dorthin weiterzugehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 20.3
+   }
+  }
+ ]
+}

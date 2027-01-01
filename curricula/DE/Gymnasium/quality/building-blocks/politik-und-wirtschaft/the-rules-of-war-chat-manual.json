@@ -1,0 +1,1043 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "6bdc34b4-0790-59a0-8cdf-6d30530d719a",
+ "label": "the-rules-of-war",
+ "title": "Regeln im Krieg",
+ "taskId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+ "contentSha256": "sha256:ccabda3262af6c7a127e226a11534c7df7696bf2521e38c7e27be5dbccee83ac",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 150,
+   "firstGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 149
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+     "completed": true,
+     "turn": 152,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+     "completed": true,
+     "turn": 159,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 154,
+   "conversation": 27,
+   "stoppedAtGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 155,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d4374c85a4945976c25752b3195ceb89ee79863ff05e70d9478aa4ae4f375140",
+    "rubricRevision": "sha256:aaf1cb73727233ddeb779cc0baf1b0b18ab02b75fb05925eab50da199ada0268",
+    "fingerprint": "sha256:d4eee357dd7ea3c9e6fd5fa501e3304e4eb8956b83fc3288611c57e936923b81",
+    "passedAt": "2027-01-01T12:57:50.203803Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 160,
+   "taskCoverage": 1,
+   "handedInTurn": 161,
+   "evaluatedInTurn": 161,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 161,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 161,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d4374c85a4945976c25752b3195ceb89ee79863ff05e70d9478aa4ae4f375140",
+    "rubricRevision": "sha256:aaf1cb73727233ddeb779cc0baf1b0b18ab02b75fb05925eab50da199ada0268",
+    "fingerprint": "sha256:d4eee357dd7ea3c9e6fd5fa501e3304e4eb8956b83fc3288611c57e936923b81",
+    "passedAt": "2027-01-01T12:57:50.203803Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+   "toTitle": "Den Aufbau eines Staates untersuchen",
+   "to": {
+    "block": "promoting-democracy",
+    "unitId": "b3924a3e-9ff7-5915-ac9d-f9d02a5f943c"
+   },
+   "turn": 162,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 149,
+   "goalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 153,
+   "goalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 160,
+   "goalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 162,
+   "goalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:54:31.025Z",
+   "endedAt": "2027-01-01T12:55:31.435Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:55:32.395Z",
+   "endedAt": "2027-01-01T12:58:11.123Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2db09361-d9b5-57560-4db3-75fc7830ac8e": "Regeln des humanitären Völkerrechts anwenden",
+  "ca96b90d-9732-588bb-5868-dc93ac9439f2": "Den Schutz von Kindern in Kriegen beurteilen",
+  "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff": "Die Kinder am Flusshafen",
+  "7d9ed677-fafa-53a60-4165-54242bb8afa7": "Den Aufbau eines Staates untersuchen",
+  "191a099e-8f35-5b2c0-f4c7-0965baa83185": "Innere und äußere Wege der Demokratisierung unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.7838,
+  "learnerUsd": 0.1552,
+  "totalUsd": 0.939
+ },
+ "startedAt": "2027-01-01T12:54:31.025Z",
+ "finishedAt": "2027-01-01T12:58:11.123Z",
+ "transcript": [
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regeln des humanitären Völkerrechts anwenden\n\nGerade ging es darum, wer für Gewalt verantwortlich ist. Jetzt geht es darum, was im bewaffneten Konflikt selbst erlaubt ist und wer geschützt wird.\n\n**Der Fall:** In einem erfundenen Modellland kämpft die Armee gegen eine bewaffnete Gruppe. Die Gruppe steht unter fester Führung und kontrolliert mehrere Täler, in denen sie anhaltende Einsätze organisieren und die Regeln durchsetzen kann. Das Land ist an die Genfer Abkommen und das Zusatzprotokoll II gebunden.\n\nNach einem Gefecht bringt die Armee zwei Verwundete zu einer Ärztin: einen eigenen Soldaten, der ohne Gefahr warten kann, und eine Kämpferin der Gruppe, die sich ergeben hat und sofort Hilfe braucht. Der Hauptmann befiehlt, zuerst den Soldaten zu versorgen.\n\n**Auszüge:**\n- **Gemeinsamer Artikel 3 der Genfer Abkommen** (für innerstaatliche bewaffnete Konflikte): Wer nicht direkt mitkämpft, auch weil er sich ergeben hat oder verwundet ist, ist „unter allen Umständen mit Menschlichkeit“ zu behandeln. „Die Verwundeten und Kranken sollen geborgen und gepflegt werden.“\n- **Artikel 7 des Zusatzprotokolls II** (Versorgung der Verwundeten): „Aus anderen als medizinischen Gründen darf kein Unterschied zwischen ihnen gemacht werden.“\n\n**Deine erste Einschätzung:** Darf der Hauptmann das befehlen? Begründe mit der Lage der Kämpferin und den Auszügen.\n\nWenn dir das Thema neu ist, sag Bescheid, dann erkläre ich dir zuerst die Grundlagen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9ed677-fafa-53a60-4165-54242bb8afa7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regeln des humanitären Völkerrechts anwenden\n\nEs geht darum, an einem Fall zu klären, **wer in einem bewaffneten Konflikt geschützt ist, was verboten ist und welche Regel das sagt.** Dazu ein Einstieg:\n\n> Im erfundenen Modellland kämpft die Armee gegen eine bewaffnete Gruppe. Nach einem Gefecht bringt die Armee zwei Verwundete zu einer Ärztin: einen eigenen Soldaten, der ohne Gefahr warten kann, und eine Kämpferin der Gruppe, die sich ergeben hat und sofort Hilfe braucht.\n>\n> Der Hauptmann befiehlt der Ärztin, zuerst den Soldaten zu versorgen.\n\n**Darf er das? Was vermutest du, und warum?**\n\nEine erste Idee genügt, du musst noch keine Artikel kennen. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“. Dann gehe ich mit dir durch, was die Genfer Abkommen und das Zusatzprotokoll II dazu regeln."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9ed677-fafa-53a60-4165-54242bb8afa7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, er darf das nicht: Verwundete müssen ohne Unterschied versorgt werden, egal auf welcher Seite sie gekämpft haben, und nur medizinische Gründe dürfen über die Reihenfolge entscheiden. Da die Kämpferin sich ergeben hat und sofort Hilfe braucht, muss die Ärztin sie zuerst behandeln.",
+   "coach": [
+    "**Ja, das stimmt, und deine Begründung trägt.** Der Befehl verstößt gegen Artikel 7 des Zusatzprotokolls II: Alle Verwundeten sind geschützt, und unterschieden werden darf nur aus medizinischen Gründen. Auch der gemeinsame Artikel 3 der Genfer Abkommen verlangt, Verwundete zu bergen und zu pflegen.\n\nDie beiden Verträge greifen aber nicht unter denselben Bedingungen:\n\n- **Artikel 3** gilt in innerstaatlichen bewaffneten Konflikten auf dem Gebiet eines Vertragsstaats und bindet alle Konfliktparteien, auch bewaffnete Gruppen. Wer nicht (mehr) direkt mitkämpft, etwa Zivilpersonen oder wer sich ergeben hat, verwundet oder gefangen ist, muss unter allen Umständen menschlich behandelt werden.\n- **Das Zusatzprotokoll II** verlangt mehr: Die Streitkräfte eines Vertragsstaats kämpfen auf dessen Gebiet gegen abtrünnige Streitkräfte oder eine organisierte bewaffnete Gruppe. Diese steht unter verantwortlicher Führung und kontrolliert so viel Gebiet, dass sie anhaltende, abgestimmte Kämpfe führen und das Protokoll anwenden kann.\n\nJetzt ein neuer Fall, in dem es um **verbotenes Verhalten** geht:\n\n> **Die Gefangenen im alten Bahnhof**\n> In einem Modellland herrscht ein innerstaatlicher bewaffneter Konflikt. Das Land ist an die Genfer Abkommen und das Zusatzprotokoll II gebunden. Eine organisierte bewaffnete Gruppe kämpft gegen die Armee. Unter verantwortlicher Führung kontrolliert sie ein Gebiet, in dem sie anhaltende gemeinsame Kampfeinsätze organisieren und die Regeln des Protokolls anwenden kann.\n>\n> Die Gruppe hält in einem alten Bahnhof einen Bäcker fest. Er ist Zivilperson und hat sich nie an den Kämpfen beteiligt. Die Anführerin erklärt der Regierung, der Bäcker bleibe eingesperrt, bis die Regierung zwei gefangene Mitglieder der Gruppe freilasse.\n>\n> Am selben Ort hält die Gruppe eine Funkerin der Armee gefangen. Sie hat sich ergeben. Die Wachen zwingen sie, vor laufender Kamera auf den Knien um Verzeihung zu bitten. Sie wollen sie vor ihrem ganzen Heimatort lächerlich machen.\n\n**Auszug aus Artikel 4 Absatz 2 Zusatzprotokoll II:** Verboten sind unter anderem „[…] c) Geiselnahme; […] e) Beeinträchtigung der persönlichen Würde, insbesondere entwürdigende und erniedrigende Behandlung […]“. Beides verbietet auch Artikel 3.\n\n**a)** Erkläre für beide Personen getrennt, warum sie geschützt sind. Ordne jeder Handlung ein Verbot zu und begründe das mit einer Angabe aus dem Fall.\n\n**b)** Eine Wache sagt über die Funkerin: „Wir haben sie nicht verletzt. Damit haben wir alle Regeln eingehalten.“ Prüfe den Schluss. Erkläre auch, ob die Auszüge schon die Gefangennahme der Funkerin als solche verbieten.\n\n**c)** Ändere nur *eine* Angabe des Falls so, dass das Zusatzprotokoll II an einer Voraussetzung scheitert, der Schutz vor beiden Handlungen aber bestehen bleibt. Begründe beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Bäcker:** Er ist Zivilperson und hat sich nie an den Kämpfen beteiligt, deshalb ist er geschützt. Die Handlung ist **Geiselnahme** (Art. 4 Abs. 2 c ZP II, auch Art. 3): Die Gruppe hält ihn fest und macht seine Freilassung davon abhängig, dass die Regierung zwei Mitglieder freilässt. Er dient also als Druckmittel.\n- **Funkerin:** Sie gehörte zur Armee, hat sich aber ergeben und kämpft nicht mehr mit, deshalb ist sie jetzt geschützt. Dass die Wachen sie auf den Knien vor der Kamera um Verzeihung bitten lassen, um sie vor ihrem Heimatort lächerlich zu machen, ist **entwürdigende und erniedrigende Behandlung** (Art. 4 Abs. 2 e ZP II, auch Art. 3).\n\n**b)** Der Schluss ist falsch. Dass sie nicht körperlich verletzt wurde, heißt nur, dass gegen *diesen* Punkt nicht verstoßen wurde. Die persönliche Würde ist eigens geschützt, und die wird hier verletzt.\n\nDie Gefangennahme als solche verbieten die Auszüge nicht. Sie verbieten Geiselnahme und Erniedrigung, nicht das Festhalten einer gegnerischen Soldatin, die sich ergeben hat. Anders wäre es, wenn die Gruppe auch an ihre Freilassung Forderungen knüpfen würde, dann wäre es Geiselnahme.\n\n**c)** Meine Änderung: Die Gruppe kontrolliert **kein Gebiet**, sondern versteckt sich an wechselnden Orten und nutzt den Bahnhof nur kurz. Alles andere bleibt gleich, auch dass sie organisiert ist und heftig gegen die Armee kämpft.\n\n- ZP II scheitert, weil es verlangt, dass die Gruppe so viel Gebiet kontrolliert, dass sie anhaltende, abgestimmte Kämpfe führen und das Protokoll anwenden kann.\n- Der Schutz bleibt, weil Art. 3 diese Gebietskontrolle nicht verlangt. Es ist weiterhin ein innerstaatlicher bewaffneter Konflikt, Art. 3 bindet auch die Gruppe, und er verbietet sowohl Geiselnahme als auch entwürdigende Behandlung. Bäcker und Funkerin nehmen weiterhin nicht an den Kämpfen teil.",
+   "coach": [
+    "**Richtig gelöst. Das Lernziel „Regeln des humanitären Völkerrechts anwenden“ ist gemeistert und gespeichert.**\n\n- **a)** Du hast den Schutz beider aus ihrer jeweiligen Lage begründet und jede Handlung mit einem Beleg aus dem Fall dem passenden Verbot zugeordnet.\n- **b)** Du hast sauber getrennt: Unverletzt heißt noch nicht regelkonform, und das Verbot der Erniedrigung besagt nichts gegen das Festhalten selbst. Dein Hinweis, dass Forderungen für ihre Freilassung daraus eine Geiselnahme machen würden, geht über die Frage hinaus und trifft zu.\n- **c)** Du hast genau eine Angabe geändert, die Gebietskontrolle, und gezeigt, dass Artikel 3 weiter reicht als das Zusatzprotokoll II.\n\nAls Nächstes bietet sich **„Den Schutz von Kindern in Kriegen beurteilen“** an. Damit geht es in derselben Einheit „Regeln im Krieg“ weiter.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2db09361-d9b5-57560-4db3-75fc7830ac8e",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ca96b90d-9732-588bb-5868-dc93ac9439f2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Schutz von Kindern in Kriegen beurteilen\n\nDu klärst dabei, wodurch Kinder im Krieg gefährdet sind, und beurteilst, was sie schützt und ihnen zurück in den Alltag hilft. Dazu ein Fall:\n\n> Im Modellland herrscht ein innerstaatlicher bewaffneter Konflikt, es gilt das Zusatzprotokoll II. Der Anführer einer bewaffneten Gruppe schickt die 13-jährige Nela als Späherin los. Sie soll melden, wann sich die Armee einer Brücke nähert, damit die Gruppe den Zeitpunkt ihres Angriffs festlegen kann. Eine Waffe trägt Nela nicht.\n>\n> Nach ihrer Flucht möchte sie zu ihrem Vater. In seinem Dorf sucht die Gruppe aber weiter nach Kindern.\n\n**Was meinst du: Durfte der Anführer Nela so einsetzen, und sollte sie jetzt direkt zu ihrem Vater zurück? Warum?**\n\nEine erste Einschätzung genügt. Wenn dir die Regeln dazu oder die Hilfen für betroffene Kinder neu sind, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9ed677-fafa-53a60-4165-54242bb8afa7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest und diese Sitzung abgelaufen ist, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Schutz von Kindern in Kriegen beurteilen\n\nAm Ende kannst du an einem Fall erklären, was ein Kind im bewaffneten Konflikt gefährdet. Außerdem kannst du beurteilen, was es schützt und ihm den Weg zurück in einen zivilen Alltag erleichtert.\n\n**Der Fall (erfundenes Modellland, innerstaatlicher bewaffneter Konflikt):**\nDer Anführer einer bewaffneten Gruppe schickt die 13-jährige Nela als Späherin los. Sie soll melden, wann sich die Armee einer Brücke nähert, damit die Gruppe den Zeitpunkt ihres Angriffs festlegen kann. Nela trägt keine Waffe. Später flieht sie und möchte zu ihrem Vater. In seinem Dorf sucht die Gruppe aber weiter nach Kindern.\n\nJemand sagt dazu: *„Nela hatte keine Waffe, also war das kein Kampfeinsatz. Und jetzt ist sie geflohen, also ist das Problem erledigt.“*\n\n**Was würdest du darauf antworten?** Nimm dir eine der beiden Behauptungen vor oder beide, eine erste Vermutung reicht. Wenn dir das Thema neu ist oder du schon einmal daran gearbeitet hast, sag es mir. Dann erkläre ich dir zuerst die Regeln, oder wir knüpfen an deinen Stand an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9ed677-fafa-53a60-4165-54242bb8afa7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, beides stimmt nicht: Auch ohne Waffe ist Nela Teil des Kampfgeschehens, weil ihre Meldungen den Angriff steuern und sie dadurch selbst zum Ziel werden kann, und nach der Flucht ist sie nicht sicher, solange die Gruppe im Dorf ihres Vaters nach Kindern sucht. Das Thema ist mir aber ziemlich neu, kannst du mir zuerst die Regeln dazu erklären?",
+   "coach": [
+    "Deine Vermutung stimmt in beiden Punkten. Du hast richtig erkannt, dass ihre Meldung den Angriff steuert und dass Flucht noch keine Sicherheit bedeutet.\n\n**1. Was ist verboten?**\nNach dem Zusatzprotokoll II (Artikel 4 Absatz 3), das in Nelas Fall gilt, dürfen Kinder unter 15 Jahren\n- weder in Streitkräfte oder bewaffnete Gruppen **eingegliedert** werden, also z. B. als Mitglied aufgenommen,\n- noch an **Feindseligkeiten**, also Kampfhandlungen, teilnehmen.\n\nDas sind zwei getrennte Verbote. Schon eines davon reicht für einen Verstoß.\n\n**2. Wer kann bestraft werden?**\nNach § 8 Absatz 1 Nummer 5 des Völkerstrafgesetzbuchs (vereinfacht) macht sich strafbar, wer im Zusammenhang mit einem bewaffneten Konflikt Kinder unter 15 zum Dienst in Streitkräften zwingt, sie in Streitkräfte oder bewaffnete Gruppen eingliedert oder sie aktiv an Kämpfen teilnehmen lässt. Geprüft wird also das Verhalten des Anführers, nicht das des Kindes.\n\nAuch ohne Waffe kann eine Hilfsaufgabe aktive Teilnahme sein. Entscheidend ist, wie eng sie mit den Kämpfen verbunden ist. Dass Nela dadurch zum Ziel werden kann, ist ein mögliches Indiz, aber keine Voraussetzung.\n\n**3. Was schützt das Kind danach?**\nArtikel 39 der Kinderrechtskonvention verlangt, die körperliche und seelische Erholung und die **Wiedereingliederung** zu fördern. Die Pariser Grundsätze empfehlen unter anderem: Freilassung ohne Bedingungen, rasche Übergabe an unabhängige zivile Betreuungspersonen, vertrauliches Anhören und Suche nach Angehörigen.\n\n**4. Wie urteilst du?**\nIm **Sachurteil** prüfst du, was eine Maßnahme bewirken kann und wo ihre Grenzen liegen. Im **Werturteil** begründest du, was für das Kindeswohl schwerer wiegt. Bei Nela wäre das etwa Schutz vor der Gruppe gegenüber der Nähe zum Vater.\n\n---\n\n**Jetzt ein neuer Fall für dich**\n\nIn einem erfundenen Modellland herrscht ein innerstaatlicher bewaffneter Konflikt. Das Zusatzprotokoll II gilt. Jorin ist 14 Jahre alt, als eine bewaffnete Gruppe ihn als festes Mitglied aufnimmt. Er stimmt zu, weil die Gruppe ihm täglich Essen verspricht.\n\nDie Gruppe zeigt ihn in einem öffentlichen Film. Darin soll er andere Kinder zum Beitritt bewegen. Über einen Zusammenhang des Films mit einem bestimmten Kampfeinsatz ist nichts bekannt. Jorin hat nie eine Waffe bekommen.\n\nNach seiner Freilassung lebt er sicher bei seiner Mutter. In der Schule erkennen ihn andere Kinder aus dem Film. Einige beschimpfen ihn als Anwerber. Er bleibt immer häufiger zu Hause. Außerdem hat er viel Unterricht versäumt.\n\n**a)** Prüfe getrennt die Aufnahme in die Gruppe und den Einsatz im Film nach § 8 Absatz 1 Nummer 5 des Völkerstrafgesetzbuchs. Erkläre, welche Bedeutung Jorins Zustimmung hat und welche Angabe dir für ein sicheres Urteil über den Film fehlt.\n\n**b)** Erkläre zwei verschiedene Wege, auf denen die Zeit bei der Gruppe Jorins Schulbesuch erschwert haben kann.\n\nStichworte genügen nicht ganz, ein paar Sätze pro Teil sind gut. Danach schauen wir uns an, was die Schule tun sollte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Aufnahme in die Gruppe:** Jorin ist 14, also unter 15, und die Gruppe nimmt ihn im innerstaatlichen Konflikt als festes Mitglied auf. Damit ist er in eine bewaffnete Gruppe eingegliedert, und wer ihn aufgenommen hat, erfüllt § 8 Absatz 1 Nummer 5 VStGB. Dass er keine Waffe hatte, ändert daran nichts, weil schon die Eingliederung reicht.\n\n**Zustimmung:** Sie entlastet die Verantwortlichen nicht. Das Verbot soll Kinder unter 15 gerade auch dann schützen, wenn sie \"ja\" sagen, und Jorin stimmt hier wegen des Essens zu, also aus einer Notlage heraus.\n\n**Einsatz im Film:** Hier geht es um die andere Variante, ob man ihn aktiv an Kämpfen hat teilnehmen lassen. Das kann ich nach den Angaben nicht bejahen, weil kein Zusammenhang mit einem Kampfeinsatz bekannt ist. Für andere Kinder zu werben ist nicht automatisch eine Teilnahme an Kämpfen. Für ein sicheres Urteil müsste ich wissen, ob und wie eng der Film mit bestimmten Kampfhandlungen verbunden war, zum Beispiel ob er gezielt Kämpfer für einen bevorstehenden Angriff gewinnen sollte. Der Verstoß durch die Aufnahme bleibt davon unberührt.\n\n**b) Erster Weg:** Durch den Film ist Jorin öffentlich mit der Gruppe verbunden. Mitschüler erkennen ihn und beschimpfen ihn als Anwerber, deshalb schämt er sich oder hat Angst und bleibt zu Hause.\n\n**Zweiter Weg:** In der Zeit bei der Gruppe hat er viel Unterricht versäumt. Dadurch fehlt ihm Stoff, er kommt vermutlich schwerer mit und verliert vielleicht die Motivation, auch wenn ihn niemand beschimpfen würde.",
+   "coach": [
+    "Das ist sehr gut gelöst. Bei **a)** hast du Eingliederung und aktive Teilnahme sauber getrennt, die Zustimmung richtig eingeordnet und die offene Angabe zum Film genau benannt. Nichts behauptet, was der Fall nicht hergibt. Bei **b)** sind es wirklich zwei verschiedene Wege, und du hast gesehen, dass die Lernlücke auch ohne Beschimpfungen wirken würde.\n\nJetzt geht es darum, was Jorin hilft.\n\n**Die Lage:** Der Schulleiter will mit Jorins Zustimmung und ohne persönliche Angaben mit der ganzen Klasse besprechen, wie bewaffnete Gruppen Kinder unter Druck setzen. Eine Lehrerin schlägt zunächst Einzelunterricht bei einer vertrauten Lehrkraft vor. Dort könnte Jorin in Ruhe Stoff nachholen. Für den ersten Monat kann die Schule nur eines der beiden Angebote einrichten. Eine Vertrauenslehrerin kümmert sich in jedem Fall sofort um die Beschimpfungen.\n\n**c)** Beurteile, welches Angebot die Schule zuerst einrichten sollte. Erkläre für **beide** Angebote jeweils eine mögliche Wirkung und eine Grenze. Begründe, welches Ziel für Jorins Wohl zunächst schwerer wiegt.\n\n**d)** Nach einem Monat besucht Jorin wieder regelmäßig die Schule. Der Schulleiter sagt: „Damit ist bewiesen, dass unser Angebot gewirkt hat.“ Nenne eine andere mögliche Erklärung und eine Information, die helfen würde, die Erklärungen zu unterscheiden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Ich würde zuerst den **Einzelunterricht** einrichten.\n\n**Einzelunterricht:**\n- *Mögliche Wirkung:* Jorin kann bei einer vertrauten Person ohne Angst vor Blicken Stoff nachholen, erlebt wieder Lernerfolge und kommt eher regelmäßig in die Schule.\n- *Grenze:* An der Haltung der Mitschüler ändert sich dadurch nichts. Außerdem ist er von der Klasse getrennt, und die Sonderbehandlung kann ihn noch mehr zum Außenseiter machen, wenn sie zu lange dauert.\n\n**Klassengespräch:**\n- *Mögliche Wirkung:* Die Mitschüler verstehen, dass Kinder unter Druck und aus Not in solche Gruppen geraten. Dann sehen sie Jorin vielleicht weniger als Täter, und die Beschimpfungen nehmen ab.\n- *Grenze:* Auch ohne persönliche Angaben wissen alle, um wen es geht, weil sie den Film kennen. Er könnte dadurch erst recht im Mittelpunkt stehen. Ein Gespräch garantiert auch nicht, dass sich das Verhalten ändert, und den versäumten Stoff holt er damit nicht nach.\n\n**Abwägung:** Zunächst wiegt für mich schwerer, dass Jorin einen geschützten Zugang zum Lernen hat und nicht ganz aus der Schule herausfällt. Die Zugehörigkeit zur Klasse ist auch wichtig, aber gegen die Beschimpfungen geht die Vertrauenslehrerin ja sofort vor. Der Einzelunterricht sollte aber befristet sein, mit dem Ziel, dass er in die Klasse zurückkehrt, und man sollte Jorin selbst fragen, was er möchte. Wenn er sich vor allem ausgeschlossen fühlt und weniger wegen des Stoffs fehlt, könnte man auch anders entscheiden.\n\n**d)** Eine andere Erklärung wäre, dass die Vertrauenslehrerin die Beschimpfungen gestoppt hat und Jorin deshalb wieder kommt, nicht wegen des zusätzlichen Angebots. Helfen würde es, Jorin vertraulich zu fragen, warum er wieder kommt, und nachzusehen, wann die Beschimpfungen aufgehört haben und ab wann er wieder regelmäßig da war. War er schon vor Beginn des Angebots wieder regelmäßig da, spricht das gegen die Erklärung des Schulleiters. Ein sicherer Beweis wäre das aber auch nicht, weil mehrere Dinge zusammen gewirkt haben können.",
+   "coach": [
+    "Auch das ist überzeugend. Bei **c)** hast du beide Angebote mit Wirkung und Grenze geprüft, dein Werturteil begründet und gesagt, wann du anders entscheiden würdest. Bei **d)** passen Alternativerklärung und Prüfweg zusammen, und du hast auch bedacht, dass mehrere Ursachen zusammenwirken können.\n\nEines fehlt noch. Jorin war bereits in Sicherheit, deshalb ging es vor allem um seine Rückkehr in den Alltag. Zum Lernziel gehört aber auch zu beurteilen, was ein Kind **während des Konflikts schützt**. Dazu noch ein kurzer Fall:\n\n**Mira** ist 12 und lebt mit ihrer Mutter in einem Dorf im erfundenen Modellland. Sie war nie bei einer bewaffneten Gruppe. Die Familie hat oft zu wenig zu essen. Seit einigen Wochen sprechen Mitglieder einer Gruppe Kinder auf dem Schulweg an und versprechen ihnen Mahlzeiten.\n\nZwei Maßnahmen werden vorgeschlagen:\n- **A:** Erwachsene aus dem Dorf, ohne Waffen, begleiten die Kinder gemeinsam auf dem Schulweg.\n- **B:** Die Schule gibt jedem Kind täglich eine warme Mahlzeit und Essen für zu Hause mit.\n\n**Wodurch ist Mira gefährdet, und welche Maßnahme schützt sie besser?** Nenne für jede eine Wirkung und eine Grenze und begründe dein Urteil. Ein paar Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gefährdung:** Mira ist 12 und oft hungrig, und genau das nutzt die Gruppe aus, indem sie auf dem Schulweg Mahlzeiten verspricht. Es kommen also Not und direkter Kontakt zu den Anwerbern zusammen.\n\n**A, Begleitung:**\n- *Wirkung:* Die Kinder sind auf dem Weg nicht allein, und die Gruppe kann sie schwerer ansprechen oder unter Druck setzen.\n- *Grenze:* Der Hunger bleibt, und die Anwerber können Mira anderswo ansprechen. Unbewaffnete Erwachsene können eine bewaffnete Gruppe auch nicht sicher aufhalten und geraten vielleicht selbst in Gefahr.\n\n**B, Essen:**\n- *Wirkung:* Das Versprechen der Gruppe verliert an Reiz, weil Mira in der Schule und zu Hause etwas zu essen hat.\n- *Grenze:* Gegen Zwang oder Entführung hilft Essen nicht, und Mira begegnet den Anwerbern weiter auf dem Schulweg. Außerdem wirkt es nur, solange die Lieferungen ankommen und die Gruppe sie nicht wegnimmt.\n\n**Urteil:** Ich halte **B** für den besseren Schutz, weil es an der Ursache ansetzt, mit der die Gruppe bisher lockt. Von Drohungen oder Gewalt ist im Fall nichts bekannt. Wenn die Gruppe Kinder aber bedroht oder mitnimmt, wäre A dringender, weil dann auch satte Kinder gefährdet sind. Am besten wäre beides zusammen.",
+   "coach": [
+    "Das war stark. Du hast Miras Gefährdung aus dem Zusammentreffen von Not und Kontakt zu den Anwerbern erklärt, beide Maßnahmen mit Wirkung und Grenze geprüft und klar gesagt, wann dein Urteil kippen würde. Dass unbewaffnete Begleiter selbst in Gefahr geraten können, ist ein wichtiger Punkt.\n\n**Das Lernziel „Den Schutz von Kindern in Kriegen beurteilen“ hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\nAls Nächstes bietet sich die Prüfung **„Die Kinder am Flusshafen“** an, die diese Einheit abschließt. Darin geht es um gefangene und freigelassene Kinder und ihren Weg zurück. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ca96b90d-9732-588bb-5868-dc93ac9439f2",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Kinder am Flusshafen\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle vier Aufgaben selbstständig und gib sie **auf einmal** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teile.\n\n---\n\n## Material aus dem Bericht einer Hilfsorganisation\n\nIm erfundenen Modellland kämpft die Armee in einem innerstaatlichen bewaffneten Konflikt gegen eine organisierte bewaffnete Gruppe. Das Land ist an die Genfer Abkommen, das Zusatzprotokoll II und das Übereinkommen über die Rechte des Kindes gebunden. Unter verantwortlicher Führung kontrolliert die Gruppe das Flussufer. Dort kann sie dauerhaft gemeinsame Kampfeinsätze organisieren und die Regeln des Protokolls anwenden.\n\n**Im Gefangenenlager**\nDaro ist 14 Jahre alt und hat für die Gruppe gekämpft. Die Armee hat ihn und weitere Kinder gefangen genommen. Nachdem ein erwachsener Gefangener zu fliehen versucht hat, verbietet die Lagerleitung allen gefangenen Kindern zur Strafe, ihren Familien zu schreiben. Keines der Kinder war am Fluchtversuch beteiligt.\n\n**Auf dem Fluss**\nAls Iva 14 Jahre alt war, schickte die Anführerin der Gruppe sie einmal mit einem Boot über den Fluss. Sie brachte einer Einheit während eines Gefechts den Befehl, den Angriff abzubrechen. Iva war unbewaffnet und kein Mitglied der Gruppe. Erst nach ihrem 15. Geburtstag nahm die Anführerin sie als Mitglied auf.\n\n**Nach der Freilassung**\nEinige Kinder aus sicheren Gastfamilien in der Hafenstadt fehlen besonders dann in der Schule, wenn am Hafen bezahlte Arbeit angeboten wird. Zwei Kinder berichten vertraulich, ihnen fehle Geld für Schulmaterial. Am Hafen bietet auch die bewaffnete Gruppe Kindern Geld für Botengänge. Die Hilfsorganisation weiß nicht, wo die fehlenden Kinder sind.\n\n**Die Kinder von der Insel**\nAndere Kinder leben sicher in Gastfamilien in der Stadt. Sie möchten zu ihren Familien auf die inzwischen sichere Insel zurück. Die dortige Schule hat bis zum nächsten Halbjahr keine Plätze. Die Hilfsorganisation kann bis dahin einen von zwei Plänen finanzieren.\n- **Insel:** Die Kinder ziehen zu ihren Familien. Die Hilfsorganisation bezahlt eine Übergangsklasse außerhalb der Schule. Eine Lehrerin unterrichtet dort alle Altersgruppen gemeinsam. Für einzelne Lernlücken bleibt wenig Zeit.\n- **Stadt:** Die Kinder bleiben in ihren Gastfamilien. Sie besuchen ihre vertrauten Klassen und bekommen gezielten Nachholunterricht. Jedes Wochenende werden sie zu ihren Familien und zurück begleitet.\n\n## Rechtsgrundlagen für die Aufgabe\n\n**Genfer Abkommen IV, Artikel 3, Auszug**\n„Personen, die nicht direkt an den Feindseligkeiten teilnehmen, einschließlich der Mitglieder der bewaffneten Streitkräfte, welche die Waffen gestreckt haben, und der Personen, die infolge Krankheit, Verwundung, Gefangennahme oder irgendeiner anderen Ursache außer Kampf gesetzt wurden, sollen unter allen Umständen mit Menschlichkeit behandelt werden […]“\n\n**Zusatzprotokoll II, Artikel 1 Absatz 1, vereinfacht**\nIn einem innerstaatlichen bewaffneten Konflikt müssen die Streitkräfte eines Vertragsstaats auf dessen Gebiet gegen abtrünnige Streitkräfte oder organisierte bewaffnete Gruppen kämpfen. Diese müssen unter verantwortlicher Führung so viel Gebiet kontrollieren, dass sie anhaltende, koordinierte Kampfhandlungen durchführen und das Protokoll anwenden können.\n\n**Zusatzprotokoll II, Artikel 4, Auszüge**\n„Alle Personen, die nicht unmittelbar oder nicht mehr an Feindseligkeiten teilnehmen, haben, gleichviel ob ihnen die Freiheit entzogen ist oder nicht, Anspruch auf Achtung ihrer Person, ihrer Ehre, ihrer Überzeugungen und ihrer religiösen Gepflogenheiten. […]“\n\nAbsatz 2 verbietet Handlungen gegen diese Personen, darunter „[…] b) Kollektivstrafen; […]“.\n\nAbsatz 3 beginnt mit den Worten „Kindern wird die Pflege und Hilfe zuteil, deren sie bedürfen […]“. Im Einzelnen heißt es dort:\n„[…] b) werden alle geeigneten Maßnahmen getroffen, um die Zusammenführung von vorübergehend getrennten Familien zu erleichtern;\nc) dürfen Kinder unter fünfzehn Jahren weder in Streitkräfte oder bewaffnete Gruppen eingegliedert werden noch darf ihnen die Teilnahme an Feindseligkeiten erlaubt werden;\nd) gilt der in diesem Artikel für Kinder unter fünfzehn Jahren vorgesehene besondere Schutz auch dann für sie, wenn sie trotz der Bestimmungen des Bst. c unmittelbar an Feindseligkeiten teilnehmen und gefangengenommen werden; […]“\n\n**Deutsches Völkerstrafgesetzbuch, § 8 Absatz 1 Nummer 5, vereinfacht**\nEin Kriegsverbrechen begeht, wer im Zusammenhang mit einem internationalen oder innerstaatlichen bewaffneten Konflikt Kinder unter 15 Jahren für Streitkräfte zwangsverpflichtet, in Streitkräfte oder bewaffnete Gruppen eingliedert oder zur aktiven Teilnahme an Feindseligkeiten einsetzt.\n\n**Übereinkommen über die Rechte des Kindes, Artikel 39, vereinfacht**\nVertragsstaaten müssen die körperliche und seelische Erholung und die Wiedereingliederung von Kindern fördern, die Opfer bewaffneter Konflikte geworden sind. Die Umgebung muss ihre Gesundheit, Selbstachtung und Würde fördern.\n\n---\n\n## Aufgaben\n\n**A.** Prüfe mit Artikel 3 des Genfer Abkommens IV und Artikel 4 des Zusatzprotokolls II, welchen Schutz Daro trotz seiner früheren Kämpfe genießt und ob die Lagerleitung das Schreibverbot als Strafe verhängen darf. Begründe jede Zuordnung mit dem Bericht. Nenne zusätzlich die beiden Fähigkeiten, die die Gebietskontrolle der Gruppe nach Artikel 1 des Zusatzprotokolls II ermöglichen muss.\n\n**B.** Ein Mitarbeiter der Gruppe sagt „Bei der Bootsfahrt war Iva weder bewaffnet noch Mitglied. Erst mit der Aufnahme in die Gruppe könnte die Anführerin ein Kriegsverbrechen nach § 8 Absatz 1 Nummer 5 begangen haben.“ Prüfe, welchen rechtlichen Schluss der Mitarbeiter aus den zutreffenden Angaben zur Bootsfahrt zieht. Beurteile dann die spätere Aufnahme nach derselben Vorschrift. Erkläre zusätzlich, ob für dein Urteil über die Bootsfahrt nachgewiesen sein muss, dass Iva selbst in Gefahr geriet.\n\n**C.** Geh von den beobachteten Fehlzeiten in der Hafenstadt aus. Entwickle eine mögliche Erklärung, die Geldmangel, das Angebot der Gruppe und eine erneute Gefährdung der Kinder verbindet. Erkläre, wie eine konkrete Hilfe diese Entwicklung unterbrechen könnte. Nenne eine andere Erklärung für die Fehlzeiten und begründe, warum der Bericht keine sichere Entscheidung zwischen beiden erlaubt. Formuliere zusätzlich eine Frage, mit der eine Betreuungsperson ein Kind vertraulich zu einem Fehltag befragen kann, ohne einen Grund vorzugeben.\n\n**D.** Empfiehl für die Kinder von der Insel einen der beiden Pläne. Vergleiche zunächst die voraussichtlichen Folgen beider Pläne für das Familienleben und den Anschluss an die Schule. Wäge dann den stärksten Grund für jeden Plan am Maßstab des Kindeswohls ab. Beziehe dabei den Wunsch der Kinder und mindestens eine der angegebenen Regeln zur Rückkehr in Familie oder Gemeinschaft ein. Nenne zum Schluss eine konkrete Änderung der Umstände, bei der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9ed677-fafa-53a60-4165-54242bb8afa7"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Daro**\n\n**Schutz trotz früherer Kämpfe:** Daro ist gefangen genommen worden und nimmt damit nicht mehr an den Feindseligkeiten teil.\n- Nach Art. 3 GA IV ist er durch die Gefangennahme außer Kampf gesetzt und muss unter allen Umständen menschlich behandelt werden.\n- Nach Art. 4 ZP II hat er als jemand, der nicht mehr teilnimmt, auch bei Freiheitsentzug Anspruch auf Achtung seiner Person, Ehre und Überzeugungen.\n- Er ist 14, hat gekämpft und wurde gefangen. Nach Art. 4 Abs. 3 d gilt deshalb der besondere Schutz für Kinder unter 15 weiter. Dass er trotz des Verbots gekämpft hat, nimmt ihm diesen Schutz nicht.\n\n**Schreibverbot:** Es ist als Strafe verboten. Bestraft werden alle gefangenen Kinder für den Fluchtversuch eines Erwachsenen, obwohl laut Bericht keines beteiligt war. Das ist eine Kollektivstrafe (Art. 4 Abs. 2 b). Außerdem läuft es dem Gedanken von Abs. 3 zuwider, dass Kinder die nötige Pflege und Hilfe bekommen und getrennte Familien zusammengeführt werden sollen.\n\n**Gebietskontrolle:** Sie muss die Gruppe befähigen, (1) anhaltende, koordinierte Kampfhandlungen durchzuführen und (2) das Protokoll anzuwenden.\n\n**B. Iva**\n\n**Bootsfahrt:** Die Angaben stimmen, Iva war unbewaffnet und kein Mitglied. Der Mitarbeiter schließt daraus aber, dass deshalb noch kein Kriegsverbrechen vorliegen konnte. Das ist falsch. § 8 Abs. 1 Nr. 5 nennt neben Zwangsverpflichtung und Eingliederung auch den Einsatz zur aktiven Teilnahme an Feindseligkeiten, und dafür braucht es weder Waffe noch Mitgliedschaft. Iva war 14 und hat während eines Gefechts einer Einheit den Befehl gebracht, den Angriff abzubrechen. Damit hat sie unmittelbar in die Führung der Kämpfe eingegriffen. Dass der Befehl den Angriff beendet, ändert daran nichts, denn es ist trotzdem eine militärische Befehlsübermittlung. Auch der einmalige Einsatz genügt nach dem Wortlaut. Der Zusammenhang mit dem innerstaatlichen Konflikt ist gegeben. Die Anführerin hat den Tatbestand also schon bei der Bootsfahrt erfüllt.\n\n**Spätere Aufnahme:** Iva wurde erst nach ihrem 15. Geburtstag Mitglied. Die Eingliederung eines Kindes unter 15 liegt damit nicht vor, die Aufnahme ist kein Verbrechen nach dieser Vorschrift. Das macht die frühere Bootsfahrt aber nicht ungeschehen.\n\n**Gefahr:** Sie muss nicht nachgewiesen sein. Die Vorschrift stellt auf den Einsatz zur aktiven Teilnahme ab, nicht auf eine Verletzung oder Gefährdung. Eine Gefahr könnte höchstens ein Hinweis darauf sein, wie nah der Einsatz an den Kämpfen war.\n\n**C. Fehlzeiten in der Hafenstadt**\n\n**Mögliche Erklärung:** Den Kindern fehlt Geld für Schulmaterial. Deshalb nehmen sie an Tagen mit bezahlter Arbeit diese an, statt zur Schule zu gehen, darunter vielleicht die Botengänge der Gruppe. So verpassen sie Unterricht, haben regelmäßig Kontakt zur Gruppe und werden vom Geld abhängig. Aus Botengängen könnten Aufgaben für die Kämpfe oder eine erneute Aufnahme werden.\n\n**Hilfe:** Die Hilfsorganisation stellt das Schulmaterial kostenlos und unterstützt bei Bedarf die Gastfamilien. Dann fällt ein Grund weg, Geld verdienen zu müssen, und das Angebot der Gruppe verliert an Reiz. Dazu sollte eine vertraute Betreuungsperson Fehltage früh nachfragen. Gegen Druck durch die Gruppe hilft Material allein aber nicht.\n\n**Andere Erklärung:** Die Kinder machen am Hafen andere bezahlte Arbeit ohne Verbindung zur Gruppe, z. B. Lasten tragen, um ihre Familien zu unterstützen.\n\n**Warum nicht entscheidbar:** Der Bericht zeigt nur, dass Fehlzeiten und Arbeitsangebote zeitlich zusammenfallen. Wo die Kinder sind und für wen sie gegebenenfalls arbeiten, ist unbekannt. Der Geldmangel wird nur von zwei Kindern berichtet.\n\n**Frage:** „Magst du mir erzählen, wie dein Tag am Dienstag war, vom Aufstehen bis zum Abend?“ (Dienstag steht für den jeweiligen Fehltag.)\n\n**D. Kinder von der Insel**\n\n**Vergleich:**\n\n| | Insel | Stadt |\n|---|---|---|\n| Familienleben | täglich bei der Familie | nur am Wochenende, mit Hin- und Rückweg und wiederholtem Abschied |\n| Schule | Übergangsklasse außerhalb der Schule, alle Altersgruppen zusammen, Lücken bleiben eher; die vertraute Klasse fällt weg | vertraute Klassen und gezielter Nachholunterricht; später trotzdem Wechsel auf die Inselschule, falls sie dann zurückgehen |\n\n**Stärkster Grund für die Insel:** Die Kinder wollen zu ihren Familien, und die Insel ist inzwischen sicher. Art. 4 Abs. 3 b ZP II verlangt geeignete Maßnahmen, um die Zusammenführung vorübergehend getrennter Familien zu erleichtern.\n\n**Stärkster Grund für die Stadt:** Die Kinder behalten einen verlässlichen Schulalltag und können Lücken schließen. Das stärkt die Selbstachtung und die Wiedereingliederung, die Art. 39 der Kinderrechtskonvention fördern will.\n\n**Empfehlung: Insel.** Für das Kindeswohl wiegt für mich das tägliche Leben in der Familie schwerer, weil die Kinder es wollen, es dort sicher ist und sie zur Erholung verlässliche Bezugspersonen brauchen. Der Anschluss an die Schule geht nicht ganz verloren, weil es die Übergangsklasse gibt und bis zum nächsten Halbjahr befristet ist, dass sie keinen Schulplatz haben. Der Nachteil bei den Lernlücken bleibt aber echt. Man sollte ihn beim Start in der Inselschule mit Förderung angehen und jedes Kind einzeln nach seinem Wunsch fragen.\n\n**Anders entscheiden würde ich,** wenn die Insel wieder unsicher würde, etwa weil die bewaffnete Gruppe dort auftaucht und Kinder anwirbt. Dann wäre der Plan Stadt richtig, und die Familienkontakte müssten so organisiert werden, dass die Begleitung niemanden gefährdet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten – bestanden\n\nDie Prüfung **„Die Kinder am Flusshafen“** hast du aus meiner Sicht gemeistert, und das ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Daro** | 3 / 3 | Menschliche Behandlung und besonderer Schutz trotz Kampfteilnahme sind begründet. Die Kollektivstrafe hast du daran festgemacht, dass die Kinder für die Tat eines anderen bestraft werden. Beide Fähigkeiten sind genannt. |\n| **B. Iva** | 3 / 3 | Du hast beide Handlungen getrennt geprüft, den Fehlschluss des Mitarbeiters aufgedeckt und richtig erklärt, warum keine konkrete Gefahr nachgewiesen sein muss. |\n| **C. Fehlzeiten** | 3 / 3 | Die Kette ist schlüssig, die Hilfe setzt an ihr an, du nennst eine Alternative samt fehlenden Informationen, und deine Frage gibt keinen Grund vor. |\n| **D. Insel oder Stadt** | 3 / 3 | Du hast Folgen verglichen, beide Gründe am Kindeswohl abgewogen, Wunsch und Regeln einbezogen und eine Bedingung für das Umentscheiden genannt. |\n\n**Zum Vergleich mit der Musterlösung** (ohne Punktabzug):\n- **C:** Offen ist auch, ob gerade die beiden Kinder mit Geldmangel an diesen Tagen fehlen. Bei der Gefährdung kannst du noch konkreter werden: Wer Nachrichten an kämpfende Einheiten bringt, kann selbst ins Gefecht geraten.\n- **D:** Die Musterlösung entscheidet sich ebenfalls für die Insel, hält die Stadt aber für genauso vertretbar. Als Kipppunkt nennt sie, dass der Unterricht auf der Insel ganz ausfällt. Dein Sicherheitsargument ist ebenso gültig.\n\nDamit ist die Einheit zu Kindern im Krieg abgeschlossen. Als Nächstes schlage ich **„Den Aufbau eines Staates untersuchen“** vor.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+      "expectedStateVersion": 95,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7d9ed677-fafa-53a60-4165-54242bb8afa7"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 24.4
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Aufbau eines Staates untersuchen\n\nAm Ende kannst du an einem Fall untersuchen, was eine neue staatliche Einrichtung zum Funktionieren braucht, was die Beteiligten mit ihr erreichen wollen und ob das Land dadurch demokratischer wird.\n\n**Der Fall (erfundenes Land Mera):**\nDie Regierung bezahlt den Bau neuer Schulen. Eine Abgeordnete der Opposition entdeckt, dass für ein Dorf zweimal Geld für dasselbe Dach ausgegeben wurde. Der Minister sagt, seine Mitarbeiter hätten alle Rechnungen geprüft.\n\nDas Parlament will deshalb einen **Rechnungshof** gründen, also eine Behörde, die untersucht, wie der Staat mit öffentlichem Geld umgeht. Solche Einrichtungen aufzubauen und dauerhaft arbeitsfähig zu machen, nennt man **Staatsaufbau**.\n\n**Deine erste Idee:** Was bräuchte dieser Rechnungshof, damit er den Vorwurf wirklich prüfen kann und nicht nur auf dem Papier existiert?\n\nNenne, was dir einfällt. Wenn du lieber erst die Erklärung möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "191a099e-8f35-5b2c0-f4c7-0965baa83185"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.6
+   }
+  }
+ ]
+}

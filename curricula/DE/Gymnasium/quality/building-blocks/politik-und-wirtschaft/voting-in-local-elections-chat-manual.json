@@ -1,0 +1,867 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "cbe66ba3-b7d5-59e0-b788-26352b087c15",
+ "label": "voting-in-local-elections",
+ "title": "Wählen vor der Haustür",
+ "taskId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+ "contentSha256": "sha256:23deda97d67f53893b17d99923ca67ea694fdd94fc4bdc897207a6c921071481",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 96,
+   "firstGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 95
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+     "completed": true,
+     "turn": 102,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 98,
+   "conversation": 17,
+   "stoppedAtGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 99,
+   "newLearningSession": true,
+   "resumedAtGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3eee9ac847437a712495b541d1f7327648d78c8d94a4348dc127f5137968c48b",
+    "rubricRevision": "sha256:ca1a56bfa149e61b021314f6a02c8fd789fb2b4b834bdca166c1b4df75a8925d",
+    "fingerprint": "sha256:fb1c90e857e994b9204df24bde4c783b1ebb9a3713df6faaed64ded74aa50a96",
+    "passedAt": "2027-01-01T11:41:05.628515Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 103,
+   "taskCoverage": 1,
+   "handedInTurn": 104,
+   "evaluatedInTurn": 104,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 104,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 104,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3eee9ac847437a712495b541d1f7327648d78c8d94a4348dc127f5137968c48b",
+    "rubricRevision": "sha256:ca1a56bfa149e61b021314f6a02c8fd789fb2b4b834bdca166c1b4df75a8925d",
+    "fingerprint": "sha256:fb1c90e857e994b9204df24bde4c783b1ebb9a3713df6faaed64ded74aa50a96",
+    "passedAt": "2027-01-01T11:41:05.628515Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+   "toTitle": "Wege der Beteiligung vor Ort vergleichen",
+   "to": {
+    "block": "taking-action-on-a-local-issue",
+    "unitId": "f0388ea6-12e0-581c-9c9a-e9aad83ca52a"
+   },
+   "turn": 105,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 95,
+   "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 105,
+   "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:38:37.963Z",
+   "endedAt": "2027-01-01T11:39:11.764Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:39:13.045Z",
+   "endedAt": "2027-01-01T11:41:26.999Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "be9a5a5c-8fd3-511a-98f4-5c0a003b03df": "Stimmen bei einer Kommunalwahl verteilen",
+  "d8993c76-e2b0-5a88-af8c-969e027bde4f": "Die Wahl in Gleisfeld und die alte Bahnhofshalle",
+  "022c620f-fdb3-5814-a9b7-f18614130793": "Wege der Beteiligung vor Ort vergleichen",
+  "21575a88-37f1-5b45-bca9-9c7bac3057be": "Die Auswahl von Nachrichten erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6345,
+  "learnerUsd": 0.1116,
+  "totalUsd": 0.7461
+ },
+ "startedAt": "2027-01-01T11:38:37.963Z",
+ "finishedAt": "2027-01-01T11:41:26.999Z",
+ "transcript": [
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Stimmen bei einer Kommunalwahl verteilen**\n\nIn der erfundenen Gemeinde Gleisfeld will Pia, dass abends noch ein Bus vom Sportplatz fährt. Malik möchte sie in den **Gemeinderat** wählen, der später darüber entscheidet. Auf der Liste Ufer steht sie aber erst an dritter Stelle. Kann er ihr nach vorn helfen?\n\n| Liste Ufer | Liste Hügel |\n|---|---|\n| Lotte | Nils |\n| Cem | Jule |\n| Pia | David |\n| Tom | Ronja |\n\n**Die Regeln** (Modell nach hessischem Recht, Stand Dezember 2026; jedes Bundesland regelt das selbst):\n- Man hat **so viele Stimmen, wie es Sitze gibt**, hier 7. Man darf welche übrig lassen.\n- **Kumulieren:** einer Person bis zu 3 Stimmen geben.\n- **Panaschieren:** Personen aus verschiedenen Listen wählen.\n- **Listenkreuz:** Übrige Stimmen gehen von oben nach unten an die Personen der angekreuzten Liste, je eine pro Durchgang. Gestrichene Namen und Personen mit schon 3 Stimmen werden übersprungen. Bleiben Stimmen übrig, geht es wieder oben los. Kann niemand mehr eine bekommen, verfallen sie.\n- **Gültigkeit:** Wer auf mehreren Listen insgesamt zu viele Personenstimmen verteilt, dessen Zettel zählt nicht. Mehrere Listenkreuze allein sind ungültig. Gibt es daneben zulässige Personenstimmen, zählen nur diese.\n- **Sitze:** Jede Personenstimme zählt auch für ihre Liste. Ein größerer Stimmenanteil verbessert die Chancen der Liste auf Sitze. Innerhalb der Liste kommen die Personen mit den meisten Stimmen zum Zug, bei Gleichstand nach Listenplatz.\n\n**Beispiel:** Malik gibt Pia 3 und Nils 2 Stimmen und kreuzt die Liste Ufer an. Die übrigen 2 Stimmen gehen an Lotte und Cem.\n\n**Jetzt du: Schafft es Luis in den Rat?**\n\nIn der erfundenen Gemeinde Apfelried wird der Gemeinderat gewählt. Für **8 Sitze** treten diese Personen in dieser Reihenfolge an:\n\n| Liste Bogen | Liste Linde |\n|---|---|\n| Alina | Finn |\n| Karim | Selma |\n| Vera | Paul |\n| Luis | Daria |\n| | Jakob |\n\nEine Wählerin gibt Alina 3 Stimmen und Finn eine Stimme. Sie kreuzt die Liste Bogen an und streicht Vera auf dieser Liste.\n\n**a)** Ist der Stimmzettel gültig? Zeige für jeden Durchgang, wer die übrigen Stimmen bekommt. Gib die Stimmenzahl jeder Person und jeder Liste an.\n\n**b)** Was würde zählen, wenn sie zusätzlich die Liste Linde ankreuzte? Und was würde passieren, wenn sie nur die beiden Listen ankreuzte und sonst nichts auf dem Zettel markierte?\n\nWenn dir an den Regeln etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "022c620f-fdb3-5814-a9b7-f18614130793"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Stimmen bei einer Kommunalwahl verteilen**\n\nFalls du daran schon gearbeitet hast: Was hast du bereits selbst gelöst? Sonst starte einfach hier.\n\n**Die Frage**\nIn der erfundenen Gemeinde Gleisfeld will Pia, dass abends noch ein Bus vom Sportplatz fährt. Malik möchte sie wählen, aber sie steht auf ihrer Liste erst an dritter Stelle. Kann er ihr nach vorn helfen?\n\nMalik wählt den **Gemeinderat**, der später über den Bus entscheidet. Es sind 7 Sitze zu vergeben, also hat er **7 Stimmen**. Unser Modell folgt den hessischen Regeln (Stand Dezember 2026). Andere Bundesländer können es anders regeln.\n\n| Liste Ufer | Liste Hügel |\n|---|---|\n| Lotte | Nils |\n| Cem | Jule |\n| Pia | David |\n| Tom | Ronja |\n\n**Seine Möglichkeiten**\n- **Kumulieren:** einer Person mehrere Stimmen geben, höchstens 3.\n- **Panaschieren:** Personen aus verschiedenen Listen wählen.\n- **Listenkreuz:** eine Liste ankreuzen. Die übrigen Stimmen gehen dann von oben nach unten an deren Personen, je eine pro Durchgang. Gestrichene Namen und Personen mit schon 3 Stimmen werden übersprungen.\n\n**Beispiel:** Malik gibt Pia 3 und Nils 2 Stimmen und kreuzt Ufer an. Die restlichen 2 Stimmen gehen an Lotte und Cem. Ufer hat damit 5 Stimmen, Hügel 2.\n\n**Was bewirkt das?**\n- Jede Stimme für eine Person zählt auch für ihre Liste. Ein größerer Stimmenanteil verbessert die Chancen der Liste auf Sitze.\n- Innerhalb der Liste bekommen die Personen mit den meisten Stimmen die Sitze. Pia kann also an Lotte vorbeiziehen. Bei Gleichstand zählt der frühere Listenplatz.\n\n**Gültigkeit**\n- Stimmen übrig zu lassen ist erlaubt.\n- Verteilst du auf mehrere Listen insgesamt zu viele Personenstimmen, ist der ganze Zettel ungültig.\n- Mehrere Listenkreuze ohne Personenstimmen sind ungültig. Mit zulässigen Personenstimmen zählen nur diese.\n\n**Jetzt du**\nEine Wählerin in Gleisfeld gibt **Jule 3 Stimmen** und **Pia 2 Stimmen**, kreuzt **Liste Hügel** an und **streicht David**.\n\n1. Ist der Zettel gültig, und warum?\n2. Wie viele Stimmen bekommt jede Person und jede Liste?\n\nWenn dir etwas unklar ist, frag einfach zuerst nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "022c620f-fdb3-5814-a9b7-f18614130793"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gültig?** Ja. Sie hat 3 + 2 = 5 Personenstimmen vergeben, also nicht mehr als 7. Jule hat genau 3, das ist noch erlaubt. Panaschieren, ein Listenkreuz und das Streichen sind auch in Ordnung.\n\n**2. Stimmen**\nFür das Listenkreuz bleiben 7 − 5 = 2 Stimmen. Sie gehen in Liste Hügel von oben nach unten:\n- Nils bekommt 1.\n- Jule wird übersprungen, weil sie schon 3 hat.\n- David wird übersprungen, weil er gestrichen ist.\n- Ronja bekommt 1.\n\n| Liste Ufer | Stimmen | Liste Hügel | Stimmen |\n|---|---|---|---|\n| Lotte | 0 | Nils | 1 |\n| Cem | 0 | Jule | 3 |\n| Pia | 2 | David | 0 |\n| Tom | 0 | Ronja | 1 |\n| **Summe** | **2** | **Summe** | **5** |\n\nProbe: 2 + 5 = 7, alle Stimmen sind verteilt.",
+   "coach": [
+    "**Alles richtig.** Du hast die Gültigkeit begründet, Jule und David beim Listenkreuz korrekt übersprungen und mit der Probe geprüft.\n\n**Nächste Aufgabe: Jetzt planst du selbst**\n\nIn Gleisfeld bekommt Emre am Wahltag zwei Zettel:\n- **Zettel A:** zwei Namen für das Bürgermeisteramt\n- **Zettel B:** die Listen Ufer und Hügel von oben\n\nEr möchte beeinflussen, wer **im Gemeinderat** über den Abendbus abstimmt. Er will:\n- David (Liste Hügel, Platz 3) möglichst weit nach vorn bringen,\n- auch jemanden von der Liste Ufer unterstützen,\n- der Liste Hügel mehr Stimmen geben als der Liste Ufer,\n- alle 7 Stimmen nutzen.\n\n1. Welchen Zettel braucht er dafür?\n2. Schlage eine Verteilung **ohne Listenkreuz** vor, und sag, wo du kumulierst und wo du panaschierst.\n3. Erkläre, was dein Kumulieren und dein Panaschieren für die Chancen von David und die der beiden Listen bewirken. Hat David damit seinen Sitz sicher?\n4. Sein Freund gibt Pia, Lotte und Nils je 3 Stimmen, ohne Listenkreuz. Was zählt von diesem Zettel?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine letzte Lösung war richtig. Das Lernziel ist aber noch nicht abgeschlossen.\n\nWenn du weitermachst, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stimmen bei einer Kommunalwahl verteilen\n\n**Worum geht's?** In der erfundenen Gemeinde Gleisfeld will Pia, dass abends noch ein Bus vom Sportplatz fährt. Malik möchte sie wählen, aber sie steht auf ihrer Liste nur auf Platz 3. Kann er ihr nach vorn helfen?\n\nBei dieser Kommunalwahl wählt Malik den **Gemeinderat**, und der entscheidet später auch über den Bus. Wir rechnen nach den hessischen Regeln (Stand Dezember 2026). In anderen Bundesländern kann es anders sein.\n\n| Platz | Liste Ufer | Liste Hügel |\n|---|---|---|\n| 1 | Lotte | Nils |\n| 2 | Cem | Jule |\n| 3 | **Pia** | David |\n| 4 | Tom | Ronja |\n\nDer Rat hat 7 Sitze, deshalb hat Malik **7 Stimmen**. Er hat zwei besondere Möglichkeiten:\n\n- **Kumulieren:** Er gibt einer Person mehrere Stimmen, höchstens 3.\n- **Panaschieren:** Er wählt Personen aus verschiedenen Listen.\n\nJede Stimme für eine Person zählt auch für ihre Liste. Der Stimmenanteil der Liste beeinflusst, wie viele Sitze sie bekommt. Die persönlichen Stimmen entscheiden, **wer** auf diesen Sitzen landet.\n\n**Probier es selbst:** Malik will Pia so stark wie möglich helfen, und auch Nils von der Liste Hügel soll etwas bekommen. Wie könnte er seine 7 Stimmen verteilen? Und was bewirkt dein Vorschlag für Pia und für die beiden Listen?\n\nEine erste Idee reicht, und du kannst jederzeit nachfragen. Danach schauen wir uns an, was ein Kreuz bei einer ganzen Liste bewirkt und wann ein Stimmzettel ungültig ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "022c620f-fdb3-5814-a9b7-f18614130793"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Malik gibt Pia 3 Stimmen (mehr geht beim Kumulieren nicht), Nils 2 und verteilt die restlichen 2 auf Lotte und Cem von der Liste Ufer, also 3 + 2 + 1 + 1 = 7.\n\nDamit bekommt die Liste Ufer 5 Stimmen und die Liste Hügel 2. Pia hat mit 3 Stimmen eine bessere Chance, an Lotte und Cem vorbeizuziehen. Weil Lotte und Cem aber auch je 1 Stimme bekommen, wäre es für Pia vielleicht besser, diese 2 Stimmen an Tom oder an niemanden Höheren auf der Liste zu geben. Sicher ist ihr Sitz auch nicht, weil es darauf ankommt, wie die anderen wählen und wie viele Sitze Ufer bekommt.",
+   "coach": [
+    "**Gute erste Idee, deine Rechnung stimmt.** Du hast kumuliert und panaschiert, die Höchstzahl beachtet und die Listenstimmen richtig gezählt.\n\nAuch deine Verbesserung trifft den Punkt: Stimmen für Lotte und Cem helfen ihnen, vor Pia zu bleiben. Gibt Malik die 2 Stimmen an Tom, behält Ufer trotzdem 5 Stimmen. Lässt er sie dagegen ungenutzt, bekommt Ufer nur 3. Du hast auch recht, dass Pias Sitz nicht sicher ist.\n\n**Neu: das Listenkreuz.** Malik kann zusätzlich eine ganze Liste ankreuzen. Dann werden seine **übrigen** Stimmen auf dieser Liste von oben nach unten verteilt, je eine pro Durchgang. Gestrichene Personen und Personen mit schon 3 Stimmen werden übersprungen. Bleiben Stimmen übrig, geht es wieder oben los.\n\n**Wann zählt was?**\n- Stimmen übrig zu lassen ist erlaubt.\n- Wer auf mehreren Listen insgesamt zu viele Personenstimmen verteilt, macht den Zettel ungültig.\n- Mehrere Listenkreuze allein sind ungültig. Stehen daneben zulässige Personenstimmen, zählen nur diese.\n\n**Jetzt du.** Es gelten dieselben Listen und 7 Stimmen. Prüfe bei jedem Zettel, ob er gültig ist und wer wie viele Stimmen bekommt:\n\n- **Zettel A:** Pia 3 Stimmen, Lotte gestrichen, Listenkreuz bei Ufer.\n- **Zettel B:** Pia 3, Nils 3, Jule 2.\n- **Zettel C:** Listenkreuz bei Ufer und bei Hügel, dazu David 2.\n\n**Und noch eine Frage:** Am selben Tag bekommt Malik einen zweiten Zettel mit zwei Namen für das Amt an der Spitze des Rathauses, und er hat dort eine Stimme. Welches Gemeindeorgan wählt er mit welchem Zettel?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zettel A: gültig**\n\nPia hat 3 Stimmen, also bleiben 7 − 3 = 4 für das Listenkreuz. Lotte ist gestrichen und Pia schon bei 3, beide werden übersprungen.\n\n- 1. Durchgang: Cem 1, Tom 1\n- 2. Durchgang: Cem 1, Tom 1\n\nErgebnis: Lotte 0, Cem 2, Pia 3, Tom 2. Probe: 2 + 3 + 2 = 7, alle für die Liste Ufer.\n\n**Zettel B: ungültig**\n\n3 + 3 + 2 = 8 Stimmen auf zwei Listen, erlaubt sind nur 7. Keine Person und keine Liste bekommt etwas.\n\n**Zettel C: gültig**\n\nDie zwei Listenkreuze zählen nicht, weil daneben eine zulässige Personenstimme steht. Es zählen nur die 2 Stimmen für David, also auch 2 für die Liste Hügel. Die anderen 5 Stimmen verfallen.\n\n**Welches Organ?**\n\nMit dem ersten Zettel (7 Stimmen) wählt Malik den Gemeinderat, der die Beschlüsse fasst, zum Beispiel über den Bus. Mit dem zweiten Zettel (1 Stimme) wählt er die Bürgermeisterin oder den Bürgermeister, also die Spitze der Verwaltung, die die Beschlüsse ausführt. Ich glaube, in Hessen heißt der Gemeinderat eigentlich Gemeindevertretung, stimmt das?",
+   "coach": [
+    "**Alles richtig.** Bei A hast du beide Durchgänge sauber verteilt, und bei B und C stimmt die Gültigkeit samt Folgen. Auch die beiden Organe hast du richtig zugeordnet.\n\n**Zu deiner Frage:** Ja, in Hessen heißt das gewählte Gremium **Gemeindevertretung**, in Städten Stadtverordnetenversammlung. „Gemeinderat“ ist die vereinfachte Bezeichnung aus unserem Modell, und in anderen Bundesländern heißt das Gremium tatsächlich oft so.\n\n**Ein letzter Punkt fehlt noch**, nämlich wie sich deine Stimmen auf die Chancen der *Listen* auswirken.\n\nSara möchte unbedingt, dass Pia in den Rat kommt. Zuerst plant sie: Pia 3, Tom 3, Cem 1. Dann gibt sie Toms 3 Stimmen doch lieber Nils von der Liste Hügel und sagt:\n\n> „Für Pia ändert das nichts, sie bekommt ja weiter ihre 3 Stimmen.“\n\n**Hat Sara recht?** Erkläre, was sich durch den Wechsel für Pia, für Nils und für die beiden Listen ändert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 7
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Sara hat nur zum Teil recht.** Für Pias persönliche Stimmen ändert sich nichts, für ihre Chance auf einen Sitz aber schon.\n\n| | vorher | nachher |\n|---|---|---|\n| Pia | 3 | 3 |\n| Cem | 1 | 1 |\n| Tom | 3 | 0 |\n| Nils | 0 | 3 |\n| **Liste Ufer** | **7** | **4** |\n| **Liste Hügel** | **0** | **3** |\n\nProbe: vorher 3 + 3 + 1 = 7, nachher 4 + 3 = 7.\n\n- **Pia:** Sie behält 3 Stimmen. Aber ihre Liste bekommt 3 Stimmen weniger, und der Listenanteil beeinflusst, wie viele Sitze Ufer bekommt. Gibt es für Ufer weniger Sitze, kann es sein, dass Pia nicht mehr reinkommt.\n- **Nils:** Er bekommt 3 Stimmen mehr und steigt damit in seiner Liste eher nach vorn oder bleibt vorn.\n- **Listen:** Hügel gewinnt genau die 3 Stimmen, die Ufer verliert.\n\nEinen kleinen Vorteil hat Pia allerdings: Tom ist auf derselben Liste und bekommt von Sara jetzt nichts mehr, also kann er Pia durch Saras Stimmen nicht mehr so leicht überholen. Wenn Sara Pia unbedingt im Rat haben will, sollte sie die 3 Stimmen trotzdem lieber bei Ufer lassen und an jemanden geben, der Pia kaum gefährlich wird. Ob eine einzelne Wählerin am Ende wirklich einen Sitz verschiebt, hängt davon ab, wie alle anderen wählen.",
+   "coach": [
+    "**Du hast Saras Irrtum genau erkannt.** Pia behält ihre 3 persönlichen Stimmen, aber Ufer verliert 3 Stimmen an Hügel. Damit sinken womöglich Ufers Sitzchancen und so auch Pias Chance. Dass du „kann“ schreibst und nicht „wird“, ist richtig.\n\nEine kleine Ergänzung zu Tom: Bei Gleichstand liegt Pia ohnehin vor ihm, weil sie weiter oben auf der Liste steht. Er überholt sie nur, wenn er insgesamt mehr Stimmen hat als sie.\n\n**Das Lernziel „Stimmen bei einer Kommunalwahl verteilen“ ist nach meiner Einschätzung erreicht und gespeichert.** Du hast mit beiden Verfahren Stimmen verteilt, die Gültigkeit geprüft, die Organe zugeordnet und die Wirkung auf Personen und Listen erklärt.\n\nAls Nächstes passt die Prüfung **„Die Wahl in Gleisfeld und die alte Bahnhofshalle“**, die diese Einheit abschließt. Dort arbeitest du allein, ohne Hinweise, und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d8993c76-e2b0-5a88-af8c-969e027bde4f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Wahl in Gleisfeld und die alte Bahnhofshalle\n\nDas ist eine **Prüfung mit höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal zusammen** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts. Schreiben oder sprechen kannst du, wie du magst.\n\n---\n\nIn einem zweiten Wahlmodell für Gleisfeld soll die alte Bahnhofshalle entweder Proberäume für Bands oder ruhige Lernplätze bekommen. Für beides zusammen reicht der Platz nicht. Nach der Kommunalwahl entscheidet der neue Gemeinderat über die Nutzung. Die Bürgermeisterin wird gesondert gewählt.\n\n**Die Wahl in Gleisfeld**\n\nAlle Zahlen sind Modelldaten. Für 6 Sitze treten zwei Listen an. Die Namen stehen in dieser Reihenfolge auf dem Stimmzettel.\n\n| Liste Rampe | Liste Garten |\n|---|---|\n| Mira | Olin |\n| Jo | Sara |\n| Rika | Deniz |\n| Ben | Kira |\n\nJede wahlberechtigte Person hat 6 Stimmen und darf einer Person höchstens 3 geben. Es gelten die Regeln aus der Lektion für mehrere Listen.\n\n**Drei Stimmzettel bei der Auszählung**\n\n- Auf **Zettel I** ist die Liste Rampe angekreuzt. Mira, Jo und Rika sind gestrichen. Sonst ist nichts markiert.\n- Auf **Zettel II** stehen 3 Stimmen für Mira, 2 für Ben und 2 für Sara. Es gibt kein Listenkreuz.\n- Auf **Zettel III** sind beide Listen angekreuzt. Die Personenstimmen vergibst du selbst in Teil B.\n\n**Ein weiterer Stimmzettel**\n\nDieser gültige Zettel enthält 3 direkte Stimmen für Jo und eine für Kira. Außerdem hat die Wählerin genau eine Liste angekreuzt und dort einen Namen ohne direkte Stimmen gestrichen. Nach der Auszählung dieses Zettels haben Mira und Ben je eine Stimme erhalten, Jo 3 und Kira eine. Alle anderen haben daraus keine Stimme erhalten.\n\n**Zwei mögliche Pläne für die letzte Stimme, die noch zu vergeben ist**\n\nEine Wählerin hat schon 3 Stimmen für Mira und 2 für Ben vorgesehen. Die letzte Stimme soll entweder Jo bekommen, wie in **Plan X**, oder Ben, wie in **Plan Y**. Sie setzt kein Listenkreuz.\n\nVor diesem letzten Zettel hat Mira 54 Stimmen, Jo 46, Rika 32 und Ben 30. Die Liste Rampe erhält bei beiden Plänen drei Sitze. Rika setzt sich für Lernplätze ein, Ben für Proberäume.\n\n---\n\n**A.** Welches Organ wählen die Menschen in Gleisfeld mit diesem Stimmzettel? Vergleiche zwei Möglichkeiten für eine Wählerin. Sie gibt Mira eine Stimme und eine weitere entweder Jo oder Sara. Sonst markiert sie nichts. Alle anderen Stimmzettel bleiben gleich. Erkläre für beide Möglichkeiten, welche Liste im Vergleich zur anderen Möglichkeit einen höheren Stimmenanteil und bessere Aussichten auf einen weiteren Sitz hat. Erkläre auch, warum eine zusätzliche Stimme für eine Liste keinen weiteren Sitz garantiert.\n\n**B.** Vergib auf Zettel III selbst Personenstimmen. Gib einer Person mehrere Stimmen und wähle Personen beider Listen. Prüfe deine Verteilung an den Grenzen pro Person und für den ganzen Zettel. Erkläre für I, II und III mit den Wahlregeln, welche Stimmen zählen und wie viele jede Liste erhält. Nenne die beiden Fachbegriffe für deine Stimmvergabe auf III.\n\n**C.** Rekonstruiere beim weiteren Stimmzettel aus dem Ergebnis, welche Liste die Wählerin angekreuzt und welchen Namen sie gestrichen hat. Erkläre dazu Schritt für Schritt, wie die übrigen Stimmen verteilt wurden. Begründe auch, warum ein Kreuz bei der anderen Liste nicht zum Ergebnis passt. Gib zum Schluss die Stimmenzahl beider Listen auf diesem Zettel an.\n\n**D.** Ein Jugendlicher behauptet über die beiden Pläne: „Rampe erhält mit beiden Plänen gleich viele Stimmen und Sitze. Also ist es auch für die Zukunft der Halle egal, wer die letzte Stimme bekommt.“ Prüfe beide Sätze. Berechne für jeden Plan die endgültigen Stimmenzahlen der vier Personen auf der Liste Rampe und begründe, wer jeweils die drei Sitze bekommt. Erkläre, wie die letzte Stimme die Unterstützung der beiden Vorschläge im Rat beeinflussen kann und ob damit die Nutzung der Halle feststeht. Nenne eine Information, die dir über die Abstimmung im Rat fehlt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "022c620f-fdb3-5814-a9b7-f18614130793"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nMit diesem Stimmzettel wählen die Menschen den **Gemeinderat** (in Hessen Gemeindevertretung). Die Bürgermeisterin wird extra gewählt.\n\n| Möglichkeit | Rampe | Garten |\n|---|---|---|\n| 1: Mira + Jo | 2 | 0 |\n| 2: Mira + Sara | 1 | 1 |\n\nBeide Zettel sind gültig (2 von 6 Stimmen, die übrigen 4 verfallen).\n\n- **Möglichkeit 1:** Im Vergleich zu 2 hat **Rampe** einen höheren Stimmenanteil und damit bessere Aussichten auf einen weiteren Sitz.\n- **Möglichkeit 2:** Im Vergleich zu 1 hat **Garten** einen höheren Anteil und bessere Aussichten.\n\nDas lässt sich direkt vergleichen, weil die Gesamtzahl der Stimmen gleich ist und alle anderen Zettel gleich bleiben.\n\nEin Sitz ist trotzdem nicht garantiert: Die 6 Sitze werden nach den Anteilen an allen Stimmen verteilt, und es gibt nur ganze Sitze. Eine Stimme mehr ändert den Anteil oft so wenig, dass die Sitzverteilung gleich bleibt.\n\n**Teil B**\n\n**Zettel III, meine Verteilung:** Mira 3, Olin 2, Sara 1.\n\n- Pro Person höchstens 3: Mira 3, Olin 2, Sara 1, passt.\n- Ganzer Zettel: 3 + 2 + 1 = 6, passt.\n\nEr ist gültig. Die zwei Listenkreuze zählen nicht, weil daneben zulässige Personenstimmen stehen. **Rampe 3, Garten 3.**\n\nFachbegriffe: **Kumulieren** (mehrere Stimmen für eine Person) und **Panaschieren** (Personen aus verschiedenen Listen).\n\n**Zettel I:** gültig. Das Listenkreuz verteilt die Stimmen von oben nach unten. Mira, Jo und Rika sind gestrichen, also bleibt nur Ben. Er bekommt in drei Durchgängen je 1 Stimme. Dann hat er 3 und wird übersprungen. Niemand ist mehr übrig, deshalb verfallen 3 Stimmen. **Rampe 3, Garten 0.**\n\n**Zettel II:** 3 + 2 + 2 = 7, erlaubt sind 6. Bei Stimmen auf mehreren Listen ist der Zettel damit **ungültig. Rampe 0, Garten 0.**\n\n**Teil C**\n\n1. Direkt vergeben sind Jo 3 und Kira 1, zusammen 4. Es bleiben 6 − 4 = 2 Stimmen für das Listenkreuz.\n2. Mira und Ben haben je 1 Stimme, ohne direkte Stimmen bekommen zu haben. Sie stehen auf Rampe, also war **Rampe angekreuzt**.\n3. Verteilung von oben: Mira bekommt 1. Jo hat schon 3 und wird übersprungen. Rika bekommt nichts. Ben bekommt 1. Damit sind beide Stimmen verteilt.\n4. Rika hat keine direkten Stimmen und hätte vor Ben eine Stimme bekommen müssen. Also war **Rika gestrichen**.\n\nEin Kreuz bei **Garten** passt nicht: Dann wären die 2 übrigen Stimmen nur an Personen aus Garten gegangen. Mira und Ben hätten 0, sie haben aber je 1.\n\n**Auf diesem Zettel:** Rampe 1 + 3 + 0 + 1 = **5**, Garten **1**. Probe: 5 + 1 = 6.\n\n**Teil D**\n\n| Rampe | vorher | Plan X (Mira +3, Ben +2, Jo +1) | Plan Y (Mira +3, Ben +3) |\n|---|---|---|---|\n| Mira | 54 | **57** | **57** |\n| Jo | 46 | **47** | **46** |\n| Rika | 32 | **32** | 32 |\n| Ben | 30 | 32 | **33** |\n\n- **Plan X:** Mira, Jo und **Rika** bekommen die Sitze. Rika und Ben haben beide 32, bei Gleichstand liegt Rika vorn, weil sie weiter oben auf der Liste steht.\n- **Plan Y:** Mira, Jo und **Ben** bekommen die Sitze, weil Ben mit 33 mehr Stimmen hat als Rika mit 32.\n\n**Satz 1** (\"gleich viele Stimmen und Sitze\") stimmt: Beide Pläne geben Rampe 6 Stimmen von diesem Zettel, und Rampe hat jeweils 3 Sitze.\n\n**Satz 2** (\"egal für die Halle\") stimmt so nicht. Die letzte Stimme entscheidet, ob Rika (Lernplätze) oder Ben (Proberäume) im Rat sitzt. Bei X bekommen die Lernplätze eine Unterstützung im Rat, bei Y die Proberäume. Bei knappen Mehrheiten kann dieser eine Sitz den Ausschlag geben.\n\nFest steht die Nutzung damit aber **nicht**, denn darüber stimmt der ganze Rat mit 6 Sitzen ab. Mir fehlt zum Beispiel die Information, wie Mira, Jo und die drei Gewählten von Garten zur Halle stehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Die Wahl in Gleisfeld und die alte Bahnhofshalle“** ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A: Organ und Sitzchancen** | 3 / 3 | Du hast den Gemeinderat genannt, beide Listen im Vergleich bewertet und erklärt, warum ein höherer Anteil noch keinen ganzen Sitz bringt. |\n| **B: Drei Stimmzettel** | 3 / 3 | Alle drei sind richtig geprüft und gezählt. Deine Verteilung auf III ist gültig, und beide Fachbegriffe stimmen. |\n| **C: Rekonstruktion** | 3 / 3 | Du hast Rampe und Rika schlüssig hergeleitet und Garten begründet ausgeschlossen. |\n| **D: Die letzte Stimme** | 3 / 3 | Alle Endstände stimmen, du hast den Gleichstand richtig aufgelöst und Sitzverteilung und Hallenentscheidung sauber getrennt. |\n\n**Zum Vergleich mit der Musterlösung:** Dort gehen auf Zettel III 2 Stimmen an Rika und 3 an Deniz, eine bleibt ungenutzt. Deine Verteilung mit 3, 2 und 1 ist genauso richtig.\n\nDer Kern von D lohnt sich zu merken: Gleich viele Sitze für eine Liste heißt noch nicht, dass dieselben Personen in den Rat kommen.\n\nAls Nächstes würde **„Wege der Beteiligung vor Ort vergleichen“** passen. Dabei geht es darum, wie man außerhalb von Wahlen mitreden kann, etwa im Jugendparlament oder mit einem Bürgerbegehren.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+      "expectedStateVersion": 65,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8993c76-e2b0-5a88-af8c-969e027bde4f",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "022c620f-fdb3-5814-a9b7-f18614130793"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wege der Beteiligung vor Ort vergleichen\n\n**Worum geht's?** In der erfundenen hessischen Stadt Lindenhafen möchte Mira (15) eine Werkstatt, in der alle ihre Fahrräder reparieren können. Wie kann sie mitreden, und wer kann die Stadt zum Handeln verpflichten?\n\n| Weg | Wer darf mitmachen? | Was muss die Stadt? |\n|---|---|---|\n| **Bürgerinitiative** (Gruppe für ein Anliegen) | alle Interessierten, auch Mira | Gesammelte Unterschriften zeigen Unterstützung, verpflichten aber nicht zum Bauen. |\n| **Jugendparlament** (gewählte Vertretung junger Menschen) | in Lindenhafen: Wahl und Kandidatur von 13 bis 19 Jahren mit Wohnsitz dort | Es kann dem Rat etwas empfehlen. Der Rat darf ablehnen. |\n| **Bürgerbegehren** (Antrag auf eine Abstimmung) | unterschreiben dürfen nur Wahlberechtigte, also frühestens ab 18 | Ist es zulässig, kommt es zum **Bürgerentscheid**, außer der Rat beschließt das Verlangte selbst. |\n\nZulässig heißt unter anderem: eine Ja-Nein-Frage, eine Begründung, ein Vorschlag zur Finanzierung und genug gültige Unterschriften.\n\n**Der Bürgerentscheid:** Hier stimmen die Stimmberechtigten selbst ab. Lindenhafen hat 26 000 Einwohner, und für diese Ortsgröße gilt in Hessen (Stand Dezember 2026): Die Mehrheit muss zugleich mindestens 25 % aller Stimmberechtigten ausmachen. Dann wirkt der Entscheid wie ein endgültiger Ratsbeschluss, den der Rat frühestens nach drei Jahren ändern kann. Wird die Grenze nicht erreicht, entscheidet der Rat.\n\n**Beteiligung** kann außerdem Geld und Material sparen: Wer selbst repariert, weiß, welches Werkzeug wirklich fehlt. Eine gute Entscheidung garantiert das aber nicht.\n\n**Jetzt du:** In Lindenhafen sind 16 000 Menschen stimmberechtigt. Miras Freund sagt:\n\n> „Wir haben 3 000 Unterschriften, und das Jugendparlament ist auch dafür. Damit muss die Stadt die Werkstatt bauen.“\n\nWas würdest du ihm antworten? Und angenommen, es kommt zum Bürgerentscheid mit 3 500 Ja- und 2 000 Nein-Stimmen: Was folgt daraus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2
+   }
+  }
+ ]
+}

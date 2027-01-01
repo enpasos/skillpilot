@@ -122,7 +122,7 @@ CI recomputes the award on every change. A change that would cost a course its M
 
 **Länder.** A Land selects from the canonical course. The review of a block remains valid there as long as the block is unchanged. For the Land, the check covers whether its selection is complete and its order works. Each course receives its level on its own.
 
-**School courses.** Mathematics, Physics, Chemistry, Biology and Economics each have three courses without a Land: the grades of the lower stage, the Grundkurs and the Leistungskurs, which contains the Grundkurs. The rule holds for them with three definitions:
+**School courses.** Mathematics, Physics, Chemistry, Biology, Economics, and Politics and Economics each have three courses without a Land: the grades of the lower stage, the Grundkurs and the Leistungskurs, which contains the Grundkurs. The rule holds for them with three definitions:
 
 - *Complete* is measured against the educational standards of the KMK. Economics has none. There the examination requirements (EPA) and recommendations of the KMK, the Hessian core curriculum and every topic that at least half of the Länder require take their place. A list of the requirements lies beside the course. Each entry names where it stands in the document and the learning goals that carry it, or the reason why it does not belong to the course. Somebody who did not write the list compares it with the document.
 - The last block of a folder is *connecting* when its goals or its closing task need at least two other blocks of the folder, directly or through other goals. In a folder of only two blocks the other one is enough.

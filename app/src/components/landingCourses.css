@@ -9,9 +9,18 @@
 .dark .landing-courses-all > svg { color: #fbbf24; }
 .landing-courses-all:hover { border-color: var(--lum-node-hover); background: var(--lum-surface); }
 .landing-courses-all:focus-visible { outline: 2px solid #b45309; outline-offset: 3px; }
+/* The last box fills its row, however many courses there are. */
+@media (min-width: 600px) and (max-width: 859px) {
+  .landing-courses > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing-courses > ul > :last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (min-width: 860px) and (max-width: 1159px) {
+  .landing-courses > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .landing-courses > ul > :last-child:nth-child(3n + 1) { grid-column: span 3; }
+  .landing-courses > ul > :last-child:nth-child(3n + 2) { grid-column: span 2; }
+}
 @media (min-width: 1160px) {
   .landing-courses > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  /* The last box fills its row, however many courses there are. */
   .landing-courses > ul > :last-child:nth-child(4n + 1) { grid-column: span 4; }
   .landing-courses > ul > :last-child:nth-child(4n + 2) { grid-column: span 3; }
   .landing-courses > ul > :last-child:nth-child(4n + 3) { grid-column: span 2; }

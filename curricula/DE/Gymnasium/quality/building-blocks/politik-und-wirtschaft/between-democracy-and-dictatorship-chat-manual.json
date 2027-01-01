@@ -1,0 +1,1235 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "32da8526-67ad-56b3-be1e-bdbbe1d01e2d",
+ "label": "between-democracy-and-dictatorship",
+ "title": "Zwischen Demokratie und Diktatur",
+ "taskId": "5701f882-0012-573b-8e81-ad3866b75b61",
+ "contentSha256": "sha256:b20035754c044453f1ab0f95d4a194265b041bd7fb221898787c01d710e7b472",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 184,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/manual/walk-manual-transcript-184.json",
+   "finalSha256": "sha256:b6c3b7e7c1f1de3f3466adcfda6992aa82c815ed2ffdd3b915a6211c37c35b0d",
+   "sha256": "sha256:e2cceaea791eaa7321bb6dfbb9ab95b7f57a072bfbf71f7a676bdd15f839d581",
+   "bytes": 818288,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 84,
+   "firstGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 83
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+     "completed": true,
+     "turn": 86,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+     "completed": true,
+     "turn": 92,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+     "completed": true,
+     "turn": 96,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 88,
+   "conversation": 15,
+   "stoppedAtGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 89,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5701f882-0012-573b-8e81-ad3866b75b61",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da760e843a4a5768849b1253ac8b33aee01c3a9723598c2929f542d1cf51408b",
+    "rubricRevision": "sha256:95aa3ee4c6d4ce37b5712fb42f481d9f5a04e659e6c02629e6ce18e80270833d",
+    "fingerprint": "sha256:360bf64b3f80fb903fc9964c793ad14165c5ffaf9f8ec9a867e80e15406abd73",
+    "passedAt": "2027-01-01T12:22:35.833296Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 97,
+   "taskCoverage": 1,
+   "handedInTurn": 98,
+   "evaluatedInTurn": 98,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 98,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 98,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da760e843a4a5768849b1253ac8b33aee01c3a9723598c2929f542d1cf51408b",
+    "rubricRevision": "sha256:95aa3ee4c6d4ce37b5712fb42f481d9f5a04e659e6c02629e6ce18e80270833d",
+    "fingerprint": "sha256:360bf64b3f80fb903fc9964c793ad14165c5ffaf9f8ec9a867e80e15406abd73",
+    "passedAt": "2027-01-01T12:22:35.833296Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+   "toTitle": "Den Abbau einer Demokratie erkennen",
+   "to": {
+    "block": "how-democracies-break-down-or-endure",
+    "unitId": "6a1048db-03b0-5ce7-b263-4471107328ea"
+   },
+   "turn": 99,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 83,
+   "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 87,
+   "goalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 99,
+   "goalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:18:42.868Z",
+   "endedAt": "2027-01-01T12:19:36.427Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:19:37.328Z",
+   "endedAt": "2027-01-01T12:22:56.887Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7198ab33-5d2d-5916e-530b-350e4e1b1f2b": "Politische Systeme nach Merkmalen der Herrschaft einordnen",
+  "bc79f917-39ca-56522-7183-d10f244806a5": "Demokratieindizes prüfen",
+  "76e452b3-78ef-51a7e-b74e-841f03b2f3cc": "Mischformen und Systemwandel erklären",
+  "5701f882-0012-573b-8e81-ad3866b75b61": "Drei Länder wählen ihr Parlament",
+  "3222a5ef-a297-55ca1-c91b-9d35e278c1c6": "Den Abbau einer Demokratie erkennen",
+  "4c6c89c9-4933-536d-8824-8c1e19f2cea6": "Parteitypen und den Wandel eines Parteiensystems erklären"
+ },
+ "cost": {
+  "coachUsd": 0.9773,
+  "learnerUsd": 0.1908,
+  "totalUsd": 1.1681
+ },
+ "startedAt": "2027-01-01T12:18:42.868Z",
+ "finishedAt": "2027-01-01T12:22:56.887Z",
+ "transcript": [
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Politische Systeme nach Merkmalen der Herrschaft einordnen\n\nDemokratie und Diktatur kannst du schon unterscheiden. Jetzt begründest du genauer, ob eine Herrschaft demokratisch, autoritär oder totalitär ist. Drei Fragen helfen dabei:\n- **Zugang zur Macht:** Wer kann an die Macht kommen?\n- **Machtkontrolle:** Wer kann die Regierung aufhalten?\n- **Reichweite:** Welche Teile des Lebens will die Führung bestimmen?\n\n**Der Fall Lurien** (erfunden):\n- Die Menschen wählen ein Parlament, das die Regierung bestimmt. Nur die Regierungspartei darf aber Personen zur Wahl stellen.\n- Eine Theaterleiterin will ein Stück über die Regierung aufführen. Ein Beamter verbietet es.\n- Sie klagt dagegen. Der Minister darf den Richter entlassen, wenn ihm das Urteil missfällt. Auch im Parlament darf niemand das Verbot untersuchen.\n- Politische Kritik wird unterdrückt. Glauben, Sport und Kindererziehung bleiben den Menschen weitgehend selbst überlassen.\n\n**Deine erste Einschätzung:** Wie würdest du Lurien einordnen? Begründe das mit den drei Fragen und sag, was sich ändern müsste, damit du zu einer anderen Einordnung kämst.\n\nWenn du lieber zuerst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Politische Systeme nach Merkmalen der Herrschaft einordnen\n\nEs geht darum, woran man erkennt, ob ein Land demokratisch, autoritär oder totalitär regiert wird. Dazu ein erfundener Fall:\n\n> Im Land **Lurien** will eine Theaterleiterin ein Stück über die Regierung aufführen. Darin verliert ein Minister die Wahl und weigert sich, sein Büro zu räumen. Ein Beamter verbietet die Aufführung.\n\n**Kannst du daran schon erkennen, wie Lurien regiert wird? Und was würdest du noch wissen wollen, um dir sicher zu sein?**\n\nSchreib einfach deine erste Idee, sie muss nicht fertig sein. Wenn dir das Thema neu ist, erkläre ich dir zuerst die drei Merkmale Zugang zur Macht, Machtkontrolle und Reichweite der Herrschaft am Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Lurien wirkt eher autoritär, weil ein Beamter das Theaterstück verbietet und damit Kritik an der Regierung unterdrückt wird. Sicher bin ich aber nicht, denn ich müsste noch wissen, ob es freie Wahlen gibt (der Minister im Stück ist ja nur erfunden), ob man gegen das Verbot vor unabhängigen Gerichten klagen kann und ob der Staat auch das Privatleben und Denken der Menschen steuern will.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du gehst vom Verbot der Kritik aus, ziehst daraus aber noch kein sicheres Urteil. Und du trennst sauber zwischen Bühne und Wirklichkeit: Der abgewählte Minister kommt nur im Stück vor und sagt nichts über echte Wahlen in Lurien. Deine drei offenen Fragen treffen genau die drei Merkmale **Zugang zur Macht**, **Machtkontrolle** und **Reichweite der Herrschaft**.\n\nWende sie jetzt selbst auf einen neuen Fall an.\n\n### Wem gehört der Sportplatz?\n\nIn den erfundenen Ländern Miran und Torva haben Sportvereine der Regierung vorgeworfen, öffentliche Sportplätze vor allem an ihre Anhänger zu vergeben.\n\n**Miran:** Die Sportministerin schließt daraufhin einen kritischen Verein von allen öffentlichen Sportplätzen aus. Ein unabhängiges Gericht hebt die Entscheidung auf. Die Ministerin gibt die Plätze wieder frei. Im Parlament untersucht ein Ausschuss den Vorgang. Ein Ausschuss ist eine kleinere Gruppe von Abgeordneten, die sich mit einer bestimmten Frage beschäftigt. Mehrere Parteien können frei um die Regierung werben. Bei der letzten Wahl hat die bisherige Regierung ihre Mehrheit verloren und die Macht abgegeben. Die Vereine wählen ihre Leitungen selbst.\n\n**Torva:** Der Regierungschef lässt die Leitung des kritischen Vereins festnehmen. Kein Gericht darf das überprüfen. Bei der Wahl treten nur Personen an, die der Regierungschef zugelassen hat. Er schließt alle aus, die ihn ablösen wollen. Über das übrige Vereinsleben und den privaten Alltag ist zunächst nichts bekannt.\n\n**a)** Ordne Miran anhand der drei Merkmale der Herrschaft ein. Erkläre dabei, was die Entscheidung der Ministerin und was ihre spätere Reaktion zeigen.\n\n**b)** Ein Reporter schreibt über Torva: „Die Festnahme ist so hart, dass das Land totalitär sein muss.“ Prüfe seinen Schluss. Was kannst du schon sagen, und welche Frage bleibt offen?\n\n**c)** Schreibe zwei kurze mögliche Fortsetzungen des Berichts über Torva. Eine soll für eine autoritäre, die andere für eine totalitäre Herrschaft sprechen. Lass die bisherigen Angaben unverändert und begründe den Unterschied.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Miran: eher demokratisch**\n- **Zugang zur Macht:** Mehrere Parteien konkurrieren frei, und die alte Regierung hat nach der Wahlniederlage die Macht abgegeben. Der Wechsel funktioniert also wirklich.\n- **Machtkontrolle:** Ein unabhängiges Gericht hebt die Entscheidung auf, die Ministerin hält sich daran, und der Ausschuss untersucht den Vorgang.\n- **Reichweite:** Die Vereine wählen ihre Leitungen selbst, der Staat steuert sie also nicht.\n- Der Ausschluss zeigt, dass auch in einer Demokratie Macht missbraucht werden kann, hier um Kritiker zu benachteiligen. Ihre Reaktion zeigt, dass die Kontrolle wirkt und die Regierung an das Recht gebunden ist. Ein einzelner Verstoß macht das Land deshalb noch nicht autoritär.\n\n**b) Torva**\nDer Schluss des Reporters ist so nicht richtig. Wie hart eine Maßnahme ist, sagt allein noch nicht, ob das Land totalitär ist. Sicher sagen kann ich, dass Torva nicht demokratisch ist: Es gibt keine offene Wahl, weil der Regierungschef seine Gegner ausschließt, und keine gerichtliche Kontrolle. Offen ist, wie weit die Herrschaft reicht: Will der Staat nur seine Macht sichern und Gegner ausschalten, oder will er auch das Vereinsleben, den Alltag und das Denken der Menschen nach einer Ideologie formen?\n\n**c) Fortsetzungen**\n- **Autoritär:** „Die übrigen Vereine trainieren weiter, wie sie wollen, und wählen ihre Vorstände selbst. Was die Leute privat denken oder tun, interessiert den Staat kaum, solange niemand den Regierungschef angreift.“ Hier gibt es noch unpolitische Freiräume.\n- **Totalitär:** „Alle Vereine werden in einen Staatsverband eingegliedert. Jugendliche müssen dort mitmachen, im Training wird die Weltanschauung der Regierung gelehrt, und Nachbarn sollen melden, was in Familien geredet wird.“ Hier will der Staat alle Lebensbereiche erfassen und die Menschen auch innerlich auf seine Linie bringen.\n\nDer Unterschied liegt also in der Reichweite der Herrschaft. Zugang zur Macht und fehlende Kontrolle sind in beiden Fällen gleich.",
+   "coach": [
+    "Sehr stark gelöst. Meiner Einschätzung nach beherrschst du **„Politische Systeme nach Merkmalen der Herrschaft einordnen“**, und das ist jetzt gespeichert.\n\n- **Miran:** Du hast alle drei Merkmale mit passenden Angaben aus dem Fall belegt. Besonders gut ist, dass du den Missbrauch (Ausschluss) von der wirksamen Korrektur unterscheidest.\n- **Torva:** Du hast die Härte eines Eingriffs klar von der Reichweite der Herrschaft getrennt. Du sagst, was feststeht (nicht demokratisch), und lässt offen, was noch unbekannt ist.\n- **Fortsetzungen:** Beide lassen die bisherigen Angaben unverändert und unterscheiden sich genau in der Reichweite. Bei der totalitären Variante hast du auch den Anspruch auf die innere Zustimmung der Menschen erfasst.\n\nEine kleine Ergänzung zu Miran: Dass die Vereine ihre Leitungen selbst wählen, zeigt einen Freiraum. Es zeigt aber nicht für sich allein, wie weit die Herrschaft in allen Lebensbereichen reicht.\n\nAls Nächstes käme **„Demokratieindizes prüfen“**: Wie misst man eigentlich, wie demokratisch ein Land ist, und warum kommen verschiedene Messungen zu unterschiedlichen Ergebnissen?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bc79f917-39ca-56522-7183-d10f244806a5"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Demokratieindizes prüfen\n\nDu kannst schon begründen, ob ein System demokratisch ist. Jetzt geht es darum, was passiert, wenn man das in Zahlen messen will. Ein **Demokratieindex** fasst mehrere Merkmale der Demokratie zu einer Zahl zusammen.\n\n### Zwei Forschende, dieselben Daten\n\nEine Redaktion vergleicht zwei erfundene Länder. Fachleute haben Wahlberichte und Gerichtsentscheidungen ausgewertet und für jedes Merkmal 0 bis 12 Punkte vergeben. Mehr Punkte bedeuten besseren Schutz. Alle Zahlen sind Modelldaten für dasselbe Jahr.\n\n| Land | Fairer Wettbewerb um die Regierung | Unabhängige Kontrolle der Regierung |\n|---|---|---|\n| Belan | 12 | 4 |\n| Noria | 8 | 8 |\n\nDie Forscherin sagt: „Beide Länder liegen gleichauf.“ Ihr Kollege sagt: „In Noria ist die Demokratie deutlich besser gesichert.“\n\n**Wie kommen die beiden wohl zu ihren Urteilen? Rechne nach, wenn du magst, und sag, welche Sichtweise dir mehr einleuchtet und was dabei jeweils verloren geht.**\n\nEine erste Vermutung reicht. Wenn dir das Rechnen mit Indizes neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "76e452b3-78ef-51a7e-b74e-841f03b2f3cc"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Ziel „Politische Systeme nach Merkmalen der Herrschaft einordnen“ ist als gemeistert gespeichert. „Demokratieindizes prüfen“ haben wir erst begonnen.\n\nWenn du wiederkommst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Demokratieindizes prüfen\n\nEs geht darum, was hinter Demokratie-Ranglisten steckt: Was messen sie, warum bewerten sie dasselbe Land manchmal verschieden und was können sie nicht zeigen?\n\nZum Einstieg ein erfundener Fall. Fachleute vergeben für zwei Länder Punkte von 0 bis 12. Mehr Punkte bedeuten besseren Schutz.\n\n| Land | Fairer Wettbewerb um die Regierung | Unabhängige Kontrolle der Regierung |\n|---|---|---|\n| Belan | 12 | 4 |\n| Noria | 8 | 8 |\n\nEine Forscherin sagt: „Beide Länder stehen gleich gut da.“ Ihr Kollege sagt: „In Noria ist die Demokratie deutlich besser gesichert.“ Beide verwenden dieselben Zahlen.\n\n**Wie könnten die beiden jeweils gerechnet haben, und was steckt hinter ihrer Rechnung für eine Vorstellung von Demokratie?**\n\nEine erste Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir auch gern zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "76e452b3-78ef-51a7e-b74e-841f03b2f3cc"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Forscherin hat addiert (Belan 12 + 4 = 16, Noria 8 + 8 = 16), also kann bei ihr ein starker Wettbewerb eine schwache Kontrolle ausgleichen. Der Kollege hat vielleicht den schwächsten Wert genommen (Belan 4, Noria 8) oder multipliziert (48 gegen 64), weil für ihn Demokratie beides braucht und eine Lücke nicht durch Stärke an anderer Stelle wettgemacht werden kann.",
+   "coach": [
+    "**Das trifft den Kern.** Du hast erklärt, warum dieselben Zahlen zu verschiedenen Urteilen führen: Es hängt davon ab, ob Stärken Schwächen ausgleichen dürfen.\n\n- **Addieren** führt hier zum selben Vergleich wie der Mittelwert: 16 zu 16 entspricht 8 zu 8.\n- **Der niedrigste Wert** lässt keinen Ausgleich zu. Dafür verschwindet Belans Stärke beim Wettbewerb aus dem Ergebnis.\n- **Multiplizieren** bestraft Ungleichgewicht, erlaubt aber noch etwas Ausgleich: Bei 12 und 6 käme 72 heraus, also mehr als Norias 64.\n\nJetzt wendest du das auf echte Indizes an. Du kannst die Teile auch nacheinander beantworten.\n\n### Welche Zahl gehört in den Länderbericht?\n\nEine Redaktion untersucht Dänemark und Ungarn im Jahr 2024. Sie nutzt den Demokratiebericht 2025 von V-Dem, Tabelle A2, und die Länderberichte 2025 von Freedom House zu beiden Ländern. Die Angaben wurden Ende 2026 geprüft.\n\n**V-Dem** erfasst im *Wahlindex* fünf Merkmale: Wahlrecht, Besetzung von Ämtern durch Wahlen, freie und faire Wahlen, Vereinigungsfreiheit sowie Meinungsfreiheit samt alternativen Informationsquellen. Der *liberale Demokratieindex* berücksichtigt zusätzlich die Gleichheit vor dem Gesetz, persönliche Freiheit und die Kontrolle der Regierung durch Gerichte und Parlament. „Liberal“ bezeichnet hier den Schutz der Freiheit und die Begrenzung staatlicher Macht. Beide Indizes reichen von 0 bis 1. Höhere Werte stehen für stärker ausgeprägte demokratische Merkmale.\n\n**Freedom House** prüft, welche politischen Rechte und bürgerlichen Freiheiten Menschen tatsächlich ausüben können. Bürgerliche Freiheiten schützen etwa die eigene Meinung und die selbstständige Gestaltung des Lebens. Fachleute werten unter anderem Forschung und Medienberichte aus. Für jede Einzelfrage vergeben sie bis zu 4 Punkte. Mehr Punkte bedeuten mehr Freiheit.\n\n| Bewertung für 2024 | Dänemark | Ungarn |\n|---|---|---|\n| V-Dem, Wahlindex | 0,92 | 0,44 |\n| V-Dem, liberaler Demokratieindex | 0,88 | 0,32 |\n| Freedom House, freie und faire Wahl der Parlamentsabgeordneten | 4 | 2 |\n| Freedom House, unabhängige Medien | 4 | 2 |\n| Freedom House, Gesamtwert (höchstens 100) | 97 | 65 |\n\nIm Länderbericht zu Ungarn verweist Freedom House auf Wahlregeln zugunsten des Regierungsbündnisses und das Übergewicht regierungsnaher Medien.\n\n**a)** Vergleiche die Länder mit beiden Indizes von V-Dem. Berechne jeweils den Abstand. Erkläre, welche zusätzliche Frage der liberale Demokratieindex aufgreift.\n\n**b)** Die Redaktion will wissen, in welchem Land die Medien 2024 unabhängiger arbeiten konnten. Wähle aus der Tabelle die am besten passende Bewertung, begründe die Wahl und beantworte die Frage. Nenne eine Grenze dieser Methode.\n\n**c)** Ein Redakteur kennt nur die beiden V-Dem-Werte für Ungarn. Er behauptet: „Aus dem Abstand kann ich genau ablesen, wie viele Indexpunkte Ungarn wegen der Gerichte fehlen.“ Prüfe den Schluss. Welche weitere Angabe würdest du suchen, um die Rolle der Gerichte zu untersuchen?\n\n**d)** Eine erfundene Stiftung fördert Projekte für faire Parlamentswahlen und unabhängige Medien. In jedem Bereich will sie mehr Geld für das Land ausgeben, das dort bei Freedom House für 2024 schlechter abschneidet. Ihr Finanzplan (Modelldaten):\n\n| Förderbereich | Dänemark | Ungarn |\n|---|---|---|\n| Faire Parlamentswahlen | 30 000 Euro | 20 000 Euro |\n| Unabhängige Medien | 15 000 Euro | 35 000 Euro |\n\nFormuliere eine eigene wirtschaftliche Frage zur Verteilung der Fördermittel im Hinblick auf das Ziel der Stiftung. Wähle eine passende Bewertung aus der Ländertabelle und eine Methode zum Vergleich der Beträge. Begründe deine Wahl, beantworte deine Frage und nenne eine Grenze deiner Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Wahlindex: 0,92 − 0,44 = **0,48**\n- Liberaler Demokratieindex: 0,88 − 0,32 = **0,56**\n\nDänemark liegt bei beiden deutlich vorn, beim liberalen Index ist der Abstand um 0,08 größer. Der Wahlindex fragt vor allem, ob die Regierenden in freien und fairen Wahlen bestimmt werden. Der liberale Index fragt zusätzlich, ob die Macht auch zwischen den Wahlen begrenzt ist (Gerichte, Parlament) und ob Freiheit und Gleichheit vor dem Gesetz geschützt sind.\n\n**b)** Ich nehme die Freedom-House-Bewertung „unabhängige Medien“, weil sie genau danach fragt. Die V-Dem-Indizes und der Gesamtwert mischen viele andere Dinge mit hinein. Dänemark hat 4 und Ungarn 2 Punkte, also konnten die Medien 2024 in **Dänemark** unabhängiger arbeiten. Dazu passt der Hinweis auf das Übergewicht regierungsnaher Medien in Ungarn.\nGrenze: Es ist eine Einschätzung von Fachleuten auf einer groben Skala von 0 bis 4. 4 gegen 2 heißt nicht „doppelt so unabhängig“ und zeigt auch nichts über einzelne Sender oder Zeitungen.\n\n**c)** Der Abstand ist 0,44 − 0,32 = 0,12. Der Schluss stimmt nicht, weil im liberalen Index neben den Gerichten auch das Parlament, die Gleichheit vor dem Gesetz und die persönliche Freiheit stecken. Die 0,12 lassen sich also nicht den Gerichten allein zuordnen. Ich weiß auch nicht, ob die Teile überhaupt einfach addiert oder abgezogen werden.\nSuchen würde ich bei V-Dem den Einzelwert zur Kontrolle der Regierung durch die Gerichte für Ungarn 2024, am besten im Vergleich mit früheren Jahren und mit den Werten der anderen Teile.\n\n**d)** Meine Frage: Welcher Anteil der knappen Fördermittel geht in jedem Bereich an das dort schlechter bewertete Land, und passt das zum Ziel der Stiftung?\n\nIch nehme die beiden Einzelbewertungen und nicht den Gesamtwert, weil die Stiftung nach Bereichen entscheiden will. In beiden Bereichen steht Ungarn schlechter da (2 statt 4). Als Methode vergleiche ich pro Bereich die Euro-Differenz und den Anteil.\n\n- Wahlen: 30 000 + 20 000 = 50 000 Euro. Ungarn bekommt 20 000 / 50 000 = 40 %, also 10 000 Euro **weniger** als Dänemark.\n- Medien: 15 000 + 35 000 = 50 000 Euro. Ungarn bekommt 35 000 / 50 000 = 70 %, also 20 000 Euro **mehr**.\n\nDer Plan erfüllt das Ziel nur bei den Medien, bei den Wahlen nicht. Insgesamt bekommt Ungarn zwar 55 000 von 100 000 Euro (55 %), aber diese Summe verdeckt den Fehler bei den Wahlen. Bei gleichem Budget müsste man dort mehr als 5 000 Euro von Dänemark nach Ungarn verschieben, damit Ungarn über 25 000 Euro liegt.\n\nGrenze: Der Vergleich zeigt nur, ob die Verteilung zur Regel der Stiftung passt. Er zeigt nicht, ob das Geld wirkt, was die Projekte in den Ländern kosten oder ob sie in Ungarn überhaupt gut durchführbar sind.",
+   "coach": [
+    "**Alle vier Teile sind stimmig gelöst.** Besonders stark ist, dass du in c) den Abstand nicht den Gerichten allein zuschreibst und in d) bemerkst, dass die Gesamtsumme den Fehler bei den Wahlen verdeckt. Auch deine Zahlen stimmen.\n\nZwei Werkzeuge fehlen noch.\n\n- **Gewichteter Mittelwert:** Jedes Merkmal bekommt ein Gewicht, das festlegt, wie stark es zählt. Geteilt wird durch die Summe der Gewichte.\n- **Unsicherheitsintervall:** V-Dem gibt neben dem geschätzten Wert einen Bereich an, dem das Rechenmodell eine bestimmte Wahrscheinlichkeit zuweist.\n\nAlle Daten sind erfunden. Bei a) und b) gibt es pro Merkmal 0 bis 12 Punkte, und der Wettbewerb zählt doppelt, die Kontrolle einfach.\n\n**a)** Cento hat beim Wettbewerb 10 und bei der Kontrolle 4 Punkte, Dora hat bei beiden 7. Vergleiche die Länder mit dem einfachen und mit dem gewichteten Mittelwert. Was folgt daraus für eine Rangliste?\n\n**b)** Von Elva kennst du nur zwei Angaben: Der gewichtete Mittelwert ist 9, der niedrigere der beiden Teilwerte ist 5. Welche Punktzahl hat Elva beim Wettbewerb und welche bei der Kontrolle? Begründe, ob auch die umgekehrte Zuordnung möglich wäre.\n\n**c)** Auf einer Skala von 0 bis 1 erhält Land F den Schätzwert 0,61 (Intervall 0,54 bis 0,68) und Land G den Schätzwert 0,65 (Intervall 0,58 bis 0,72). Eine Zeitung titelt: „G ist eindeutig demokratischer als F.“ Prüfe die Schlagzeile."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Einfacher Mittelwert: Cento (10 + 4) / 2 = **7**, Dora (7 + 7) / 2 = **7**, also Gleichstand.\n- Gewichtet (Wettbewerb doppelt): Cento (2 · 10 + 4) / 3 = **8**, Dora (2 · 7 + 7) / 3 = **7**, also liegt Cento vorn.\n\nFür eine Rangliste heißt das: Die Reihenfolge hängt nicht nur von den Daten ab, sondern auch von der Gewichtung. Wer eine Rangliste liest, sollte deshalb wissen, wie gewichtet wurde und warum.\n\n**b)** Aus dem Mittelwert folgt (2 · W + K) / 3 = 9, also 2W + K = 27.\n- Ist die Kontrolle der niedrigere Wert (K = 5): 2W = 22, also **W = 11**. Probe: (22 + 5) / 3 = 9.\n- Umgekehrt (W = 5): K = 27 − 10 = 17. Das geht nicht, weil höchstens 12 Punkte möglich sind.\n\nElva hat also 11 Punkte beim Wettbewerb und 5 bei der Kontrolle.\n\n**c)** Nach dem Schätzwert liegt G um 0,65 − 0,61 = 0,04 vorn. Die Intervalle überschneiden sich aber deutlich, nämlich von 0,58 bis 0,68. Es ist also gut möglich, dass beide ungefähr gleich liegen oder F sogar etwas höher. „Eindeutig“ ist deshalb nicht gedeckt. Die Überschneidung beweist aber auch nicht, dass beide gleich demokratisch sind. Besser wäre: „G hat den etwas höheren Schätzwert, der Unterschied ist aber unsicher.“ Genauer ginge es, wenn man wüsste, mit welcher Wahrscheinlichkeit G laut Modell über F liegt.",
+   "coach": [
+    "**Alle drei Aufgaben sind richtig, und das Lernziel „Demokratieindizes prüfen“ hast du damit nach meiner Einschätzung erreicht. Es ist gespeichert.**\n\n- **a)** Du hast gezeigt, dass die Gewichtung aus einem Gleichstand eine Rangfolge machen kann, obwohl die Daten gleich bleiben.\n- **b)** Du hast richtig zurückgerechnet und die umgekehrte Zuordnung sauber ausgeschlossen. Anders als beim einfachen Mittelwert ist wegen der Gewichte nicht egal, welcher Wert wozu gehört.\n- **c)** Du hast beide Fehlschlüsse vermieden: Aus der Überschneidung folgt weder „G ist eindeutig besser“ noch „beide sind gleich“.\n\nAls Nächstes käme **„Mischformen und Systemwandel erklären“**: Anhand einer Fallchronik untersuchst du, wie sich ein politisches System verändert und wann man von einer Mischform sprechen kann.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Indizes?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc79f917-39ca-56522-7183-d10f244806a5",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "76e452b3-78ef-51a7e-b74e-841f03b2f3cc"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mischformen und Systemwandel erklären\n\nEs geht um eine Frage, die sich nicht immer mit „Demokratie“ oder „Diktatur“ beantworten lässt. Dazu eine Chronik aus dem erfundenen Land Orin:\n\n- **2010:** Ein Rat aus hohen Beamten bestimmt die Regierung. Die Menschen dürfen über örtliche Bauvorhaben abstimmen, den Rat aber weder wählen noch absetzen. Wer gegen ihn demonstriert, muss mit Strafe rechnen.\n- **2016:** Der Rat gibt die Auswahl der Regierung an ein frei gewähltes Parlament ab. Mehrere Parteien dürfen antreten, unabhängige Stellen zählen die Stimmen aus.\n- **2018:** Die Opposition gewinnt die Mehrheit und übernimmt die Regierung.\n- **2019:** Der alte Rat, der weiterhin die Aufsicht über öffentliche Versammlungen hat, erlaubt in vielen Städten nur den ihm nahestehenden Parteien Wahlversammlungen. Gerichte dürfen das nicht prüfen. Zeitungen berichten weiterhin frei über alle Parteien.\n\n**Ist Orin 2019 eine Demokratie, eine Diktatur oder etwas dazwischen? Und was hat sich seit 2010 wirklich verändert?**\n\nBegründe deine erste Einschätzung mit Merkmalen aus der Chronik. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Einschätzung: Orin ist 2019 **etwas dazwischen**, also eine Mischform.\n\n**Für Demokratie spricht:** Das Parlament, das die Regierung auswählt, ist frei gewählt, mehrere Parteien dürfen antreten und unabhängige Stellen zählen aus. 2018 hat die Opposition tatsächlich die Regierung übernommen. Außerdem berichten die Zeitungen 2019 frei über alle Parteien.\n\n**Dagegen spricht:** Der alte Rat, den niemand wählen oder absetzen kann, erlaubt in vielen Städten nur seinen nahestehenden Parteien Wahlversammlungen, und Gerichte dürfen das nicht prüfen. Damit ist der Wettbewerb bei künftigen Wahlen nicht fair, und ein Teil der Macht wird nicht kontrolliert.\n\n**Seit 2010 verändert:** Damals konnten die Menschen nur über Bauvorhaben abstimmen, aber nicht darüber, wer regiert, und Protest wurde bestraft. Jetzt kann die Regierung durch Wahlen wechseln. Der Rat ist aber nicht verschwunden, sondern behält mit der Aufsicht über Versammlungen einen wichtigen Hebel. Ob Demonstrieren gegen ihn inzwischen straffrei ist, steht nicht in der Chronik.\n\nUnsicher bin ich, wo genau die Grenze zwischen „Demokratie mit Mängeln“ und „Mischform“ liegt. Gibt es dafür ein festes Kriterium?",
+   "coach": [
+    "**Deine Einschätzung ist gut begründet.** Du wägst beide Seiten ab, beschreibst die Veränderung seit 2010 und erfindest nichts zum Demonstrationsrecht, wo die Chronik schweigt.\n\n**Zu deiner Frage:** Eine feste, allgemein anerkannte Grenze gibt es nicht. Forschende und Indizes ziehen sie je nach Demokratiebegriff und Messweise verschieden. Für eine Mischform spricht, wenn **beides zugleich wirksam** ist: Demokratische Verfahren haben echte Folgen, und dauerhafte autoritäre Eingriffe verzerren den Wettbewerb oder schwächen die Machtkontrolle erheblich. Dabei helfen diese Prüffragen:\n\n- **Dauer:** Ist es ein einmaliger Vorfall oder ein festes Muster?\n- **Gewicht:** Wie viele trifft es, und wie stark verändert es die Chancen auf Macht?\n- **Korrektur:** Kann ein Gericht oder eine andere Stelle den Eingriff stoppen?\n\nEin einzelner, rasch korrigierter Verstoß spricht eher für eine Demokratie mit Mängeln. Hat die Opposition gar keine Aussicht auf Macht, ist es keine Mischform mehr, auch wenn gewählt wird.\n\nProbier das jetzt an einem echten Fall aus.\n\n### Wann konnte die Regierung abgelöst werden?\n**Spanien auf dem Weg zur parlamentarischen Demokratie**\n\nDie Chronik beruht auf Angaben des spanischen Abgeordnetenkongresses und des spanischen Gesetzblatts. Sie wurde Ende 2026 geprüft.\n\n- 1975 stirbt der Diktator. 1976 ernennt der König den Regierungschef.\n- Am 15. Dezember 1976 stimmt die Bevölkerung einem Reformgesetz für ein Parlament mit zwei Kammern zu. Die beiden Kammern sind die beiden Teile des Parlaments.\n- Nach der Zulassung von Oppositionsparteien finden am 15. Juni 1977 freie Parlamentswahlen statt.\n- Am 29. Dezember 1978 tritt eine neue Verfassung in Kraft. Eine Verfassung legt die grundlegenden Regeln eines Staates fest. Sie schützt die Freiheit, Meinungen zu äußern, sich zu versammeln und Vereinigungen zu gründen. Die Regierung unterliegt der Kontrolle des Parlaments. Der Regierungschef braucht das Vertrauen des Abgeordnetenhauses, einer der beiden Kammern. Es kann ihn ablösen, indem es einen Nachfolger wählt. Ein Verfassungsgericht darf Gesetze prüfen und über Beschwerden wegen verletzter Grundrechte entscheiden.\n- 1981 scheitert ein Putschversuch. Bei einem Putsch versucht eine Gruppe, die Staatsmacht außerhalb der geltenden Regeln an sich zu reißen.\n- Die Wahl vom 28. Oktober 1982 führt zu einem Regierungswechsel von der Zentrumsunion UCD zur sozialistischen PSOE.\n\n**a)** Erkläre an den Schritten von 1976 bis 1978, wie sich der Zugang zur Macht und die Kontrolle der Regierung verändern.\n\n**b)** Geh vom Regierungswechsel 1982 rückwärts. Welche zwei früheren Änderungen erklären, warum eine andere Partei durch eine Parlamentswahl an die Regierung gelangen konnte? Was belegt der Wechsel zusätzlich zu den geschriebenen Regeln?\n\n**c)** Ein Schüler nennt Spanien für Dezember 1976 eine Mischform. Er verweist auf die Ernennung des Regierungschefs durch den König und die Volksabstimmung. Prüfe, wie weit diese Begründung trägt. Nenne eine Angabe, die für ein sichereres Urteil fehlt.\n\n**d)** Erkläre, warum der gescheiterte Putschversuch für die Beurteilung des Wandels wichtig ist und warum er allein keine Rückkehr zur Diktatur belegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Zugang zur Macht:** 1976 ernennt der König den Regierungschef, die Bevölkerung wählt ihn also nicht. Die Volksabstimmung macht den Weg zu einem Parlament mit zwei Kammern frei. 1977 dürfen nach Zulassung der Oppositionsparteien mehrere Seiten um Sitze konkurrieren. Seit 1978 braucht der Regierungschef das Vertrauen des Abgeordnetenhauses und hängt damit indirekt vom Wahlergebnis ab.\n- **Kontrolle:** Seit 1978 kontrolliert das Parlament die Regierung und kann den Regierungschef ablösen, indem es einen Nachfolger wählt. Das Verfassungsgericht prüft Gesetze und Beschwerden wegen verletzter Grundrechte. Dazu kommen Meinungs-, Versammlungs- und Vereinigungsfreiheit.\n\n**b)** Rückwärts von 1982:\n1. Die Verfassung von 1978 bindet die Regierung an das Vertrauen des Abgeordnetenhauses. Neue Mehrheiten können also eine neue Regierung bringen.\n2. 1977 wurden Oppositionsparteien zugelassen und es gab freie Wahlen. Dadurch konnte eine Partei wie die PSOE überhaupt antreten und Stimmen gewinnen.\n\nDer Wechsel belegt zusätzlich, dass die Regeln auch praktisch wirken: Die bisherige Regierungspartei hat die Macht tatsächlich abgegeben, und das nach dem Putschversuch von 1981.\n\n**c)** Die Begründung trägt nur teilweise. Die Ernennung durch den König zeigt, dass der Zugang zur Macht noch nicht demokratisch war. Die Volksabstimmung zeigt eine Öffnung und hat echte Folgen. Für eine Mischform müsste aber beides zugleich wirksam sein, und einen Wettbewerb um die Regierung gibt es im Dezember 1976 laut Chronik noch nicht. Ich würde eher von einem autoritären System im Übergang sprechen.\n\nFür ein sichereres Urteil fehlt mir, ob Gegner des Reformgesetzes vor der Abstimmung frei werben, sich versammeln und in den Medien äußern konnten.\n\n**d)** Der Putschversuch zeigt, dass der Wandel 1981 noch nicht sicher war, weil manche die neuen Regeln nicht akzeptierten und Gewalt oder Druck einsetzen wollten. Eine Rückkehr zur Diktatur belegt er allein nicht, weil er gescheitert ist und die Macht also nicht übernommen wurde. Die Wahl und der Regierungswechsel 1982 zeigen, dass die Verfassungsordnung weiter funktioniert hat.",
+   "coach": [
+    "**Das ist sehr sicher gelöst.**\n\n- **a)** Du trennst Zugang zur Macht und Kontrolle sauber.\n- **b)** Du führst den Wechsel auf die richtigen zwei Änderungen zurück und unterscheidest die geschriebene Regel von ihrer tatsächlichen Wirkung.\n- **c)** Dein Urteil passt: Ein Wettbewerb um die Regierung ist für Dezember 1976 noch nicht belegt. Mit der fehlenden Angabe zu den Bedingungen vor der Abstimmung benennst du eine echte Lücke.\n- **d)** Du unterscheidest zwischen Gefährdung und Beseitigung der neuen Ordnung.\n\nEine Sache möchte ich noch von dir sehen. Bisher ging es um Öffnungen, jetzt um die **Gegenrichtung**. Die Chronik zum Land Tavia ist erfunden.\n\n- **2018:** Die Regierung wird in freien und fairen Wahlen bestimmt. Gerichte und Medien sind unabhängig.\n- **2019:** Die Polizei verbietet eine Kundgebung der Opposition. Ein Gericht hebt das Verbot am nächsten Tag auf, und die Kundgebung findet statt.\n- **2021:** Die Regierungsmehrheit schickt die Verfassungsrichter vorzeitig in den Ruhestand und ersetzt sie durch eigene Leute.\n- **2022:** Die Wahlbehörde wird mit Anhängern der Regierung besetzt. Mehrere kritische Sender verlieren ihre Lizenz, und die neuen Richter weisen die Klagen dagegen ab.\n- **2023:** Die Opposition darf weiter antreten und gewinnt in mehreren großen Städten die Bürgermeisterwahlen.\n\n**Erkläre, wie sich das System verändert. Begründe dann für 2019 und für 2023 jeweils, ob du von einer Mischform sprechen würdest.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Veränderung:** Tavia ist 2018 nach den Angaben eine Demokratie. 2021 und 2022 baut die Regierungsmehrheit die Kontrolle und den fairen Wettbewerb Schritt für Schritt ab: Erst besetzt sie das Verfassungsgericht mit eigenen Leuten, dann die Wahlbehörde, und kritische Sender verlieren ihre Lizenz. Die neuen Richter weisen die Klagen dagegen ab, also fällt die Korrektur aus. Der Wandel geht in Richtung Autoritarismus, und zwar ohne Putsch, durch Eingriffe einer gewählten Mehrheit.\n\n**2019: keine Mischform.**\n- Dauer: Nach der Chronik ist das Verbot ein einzelner Vorfall.\n- Gewicht: Es betrifft eine Kundgebung, die am Ende doch stattfindet.\n- Korrektur: Das Gericht hebt das Verbot schon am nächsten Tag auf.\n\nIch würde Tavia weiter als Demokratie einordnen, mit einem Verstoß, den die Kontrolle aufgefangen hat.\n\n**2023: Mischform.**\n- Demokratische Verfahren haben noch echte Folgen, denn die Opposition darf antreten und gewinnt in mehreren großen Städten.\n- Gleichzeitig sind die Eingriffe dauerhaft und schwer: Gericht und Wahlbehörde sind regierungsnah besetzt, kritische Sender fehlen, und die Klagen dagegen hatten keinen Erfolg.\n\nDie Wahlsiege zeigen also, dass der Wettbewerb nicht ausgeschaltet ist, aber nicht, dass er fair ist.\n\n**Grenze meines Urteils:** Die Siege betreffen nur Bürgermeisterämter. Ob die Opposition auch die nationale Regierung noch ablösen könnte und ob die gewählten Bürgermeister ihr Amt ungehindert ausüben können, steht nicht in der Chronik. Wenn es für die nationale Macht gar keine Aussicht mehr gäbe, wäre es nach deinem Kriterium keine Mischform mehr.",
+   "coach": [
+    "**Stark gelöst, und damit ist „Mischformen und Systemwandel erklären“ nach meiner Einschätzung erreicht. Es ist gespeichert.**\n\n- Du erklärst den Abbau als schrittweisen Prozess, bei dem auch die Korrektur durch Gerichte ausfällt.\n- Für 2019 und 2023 urteilst du getrennt und trennst den korrigierten Einzelfall vom dauerhaften Eingriff.\n- Du benennst selbst, was dein Urteil noch offenlässt. Dass Wahlsiege in Städten keinen fairen Wettbewerb belegen, ist genau richtig gesehen.\n\n**1 Karteikarte** aus dieser Einheit ist fällig. Danach wäre die Prüfung **„Drei Länder wählen ihr Parlament“** an der Reihe, die die Einheit abschließt.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch noch Fragen zum letzten Thema stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "76e452b3-78ef-51a7e-b74e-841f03b2f3cc",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5701f882-0012-573b-8e81-ad3866b75b61"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Länder wählen ihr Parlament\n\nDas ist die Prüfung zum Abschluss der Einheit, mit höchstens **12 Punkten**. Du arbeitest allein und gibst alle Teile A bis D zusammen ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n## Material zum Länderbericht\n\nAlle Länder und Ereignisse sind erfunden. Die Zahlen sind Modelldaten.\n\n### Rovina und Taris im Jahr 2024\n\nIn beiden Ländern wählt das Parlament die Regierung. Nur die Regierungspartei darf Parlamentskandidaten aufstellen. Sie kann Richter jederzeit entlassen und verbietet parlamentarische Untersuchungen gegen die Regierung.\n\nIn Rovina wird öffentliche Regierungskritik bestraft. Glauben, Familienleben und unpolitische Vereine gestalten die Menschen selbst.\n\nIn Taris sollen alle nach einer staatlichen Lehre leben. Die Verfassung garantiert den Vereinen, ihre Ziele frei zu wählen. Doch ohne Treueerklärung zu dieser Lehre dürfen sie weder Räume nutzen noch Mitglieder aufnehmen. Schulen und Betriebe veranstalten verpflichtende Treuefeiern. Beauftragte kontrollieren auch zu Hause, ob Eltern die Lehre vermitteln.\n\n### Chronik von Salen\n\n- **2012** konkurrieren Parteien unter fairen Bedingungen. Eine Parlamentsmehrheit kann die Regierung ablösen. Unabhängige Gerichte schützen persönliche Freiheiten und die freie Berichterstattung.\n- **2018** erhält die Regierung allein das Recht, jährlich über Sendegenehmigungen für Radiosender zu entscheiden. Gerichte dürfen diese Entscheidungen nicht überprüfen.\n- **Seit 2019** verlieren alle Sender, die die Regierung kritisieren, ihre Genehmigung. In vielen Dörfern ist das Radio die wichtigste politische Informationsquelle.\n- **2024** kann die Opposition weiterhin frei Zeitungen herausgeben, öffentliche Veranstaltungen abhalten und eine Regierungsmehrheit gewinnen. Die Wahl ist geheim. Unabhängige Stellen zählen korrekt aus. Die Regeln für das Radio bestehen fort.\n\n### Zwei Forschungsteams\n\nFachleute bewerten für 2024 den Wettbewerb um die Regierung *W*, die unabhängige Machtkontrolle *K* und die Freiheit im Privatleben *P*. Jeder Teilwert reicht von 0 bis 12. Höher bedeutet stärker ausgeprägt.\n\n| Land | W | K | P |\n|---|---|---|---|\n| Rovina | 0 | 0 | 12 |\n| Taris | 0 | 0 | 0 |\n| Salen | 9 | 6 | 12 |\n\n**Team West** berechnet (2 · W + K + P) / 4.\n**Team Ost** nimmt den niedrigsten der drei Teilwerte.\n\n---\n\n## Aufgaben\n\n**A.** Ordne Rovina und Taris für 2024 sowie Salen für 2012 als demokratisch, autoritär oder totalitär ein. Begründe die Einordnungen mit Zugang zur Macht, Machtkontrolle und Reichweite der Herrschaft. Arbeite heraus, welches Merkmal den entscheidenden Unterschied zwischen Rovina und Taris erklärt. Beurteile dabei, was die Garantie für Vereine in Taris für die Einordnung tatsächlich belegt. Nenne beide Folgen für Vereine, die die Treueerklärung verweigern.\n\n**B.** Erkläre anhand der Beschreibungen, welche Vorstellung von Demokratie in der Rechenregel jedes Teams steckt. Berechne beide Indizes für alle drei Länder und vergleiche die Reihenfolgen einschließlich möglicher Gleichstände. Erkläre aus den Rechenregeln, warum die Teams Salen unterschiedlich bewerten und warum sie beim Vergleich von Rovina und Taris zu verschiedenen Ergebnissen kommen. Gib zusätzlich für Salen den Abstand zwischen den beiden Indexwerten an.\n\n**C.** Für 2025 sind von Salen nur die beiden Gesamtwerte erhalten. Jedes Team meldet denselben Wert wie für 2024. Die Rechenregeln blieben gleich. Eine Redakteurin schreibt: „Dann ist die unabhängige Machtkontrolle in Salen unverändert geblieben.“ Prüfe diesen Schluss rückwärts. Gib zwei verschiedene mögliche Kombinationen von *W*, *K* und *P* für 2025 an, die zur Meldung passen und sich bei *K* unterscheiden. Zeige jeweils mit beiden Rechenregeln, dass die Kombination passt. Erkläre, ob der Teilwert *K* auch gesunken sein kann und was über die Kontrolle in der Praxis offenbleibt. Welchen konkreten Vorgang aus dem Jahr 2025 würdest du prüfen?\n\n**D.** Ein Wahlbeobachter erklärt: „Solange die Opposition die Regierung ablösen kann, ist Salen weiterhin eine uneingeschränkte Demokratie.“ Beurteile diese Aussage für 2024. Erkläre anhand der Chronik, in welche Richtung sich das System seit 2012 verändert hat und wie die Entscheidung von 2018 die Chancen im Wahlkampf beeinflussen kann. Wäge je einen starken Beleg für demokratische und für autoritäre Herrschaft gegeneinander ab. Begründe, ob die Bezeichnung Mischform für 2024 trägt. Nenne zum Schluss eine mögliche künftige Änderung, die deine Einordnung ändern würde, und gib die Richtung an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3222a5ef-a297-55ca1-c91b-9d35e278c1c6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einordnung**\n\n**Rovina 2024: autoritär**\n- Zugang zur Macht: Nur die Regierungspartei darf Kandidaten aufstellen, also gibt es keinen Wettbewerb um die Regierung.\n- Kontrolle: Richter sind jederzeit entlassbar, Untersuchungen des Parlaments sind verboten, Regierungskritik wird bestraft.\n- Reichweite: begrenzt. Glauben, Familienleben und unpolitische Vereine bleiben den Menschen überlassen.\n\n**Taris 2024: totalitär**\n- Zugang zur Macht und Kontrolle: wie in Rovina ausgeschaltet.\n- Reichweite: umfassend. Alle sollen nach einer Staatslehre leben, Treuefeiern sind Pflicht, und Beauftragte kontrollieren auch die Erziehung zu Hause.\n\nDer entscheidende Unterschied ist die **Reichweite der Herrschaft**. Rovina verlangt vor allem, dass man sich nicht kritisch einmischt. Taris will auch das Denken und das Privatleben bestimmen.\n\nDie Vereinsgarantie belegt nur, was in der Verfassung steht, aber keine tatsächliche Freiheit. Wer die Treueerklärung verweigert, darf **keine Räume nutzen** und **keine Mitglieder aufnehmen**. Das freie Wählen der Ziele ist damit praktisch wertlos, und die Garantie spricht nicht gegen die Einordnung als totalitär.\n\n**Salen 2012: demokratisch**\n- Zugang: fairer Parteienwettbewerb, die Parlamentsmehrheit kann die Regierung ablösen.\n- Kontrolle: unabhängige Gerichte.\n- Reichweite: begrenzt, persönliche Freiheiten und freie Berichterstattung sind geschützt.\n\n**B. Die beiden Rechenregeln**\n\n- **Team West** zählt den Wettbewerb doppelt. Wahlen und Wettbewerb gelten als Kern der Demokratie, und Stärken in einem Bereich können Schwächen in einem anderen ausgleichen.\n- **Team Ost** nimmt den niedrigsten Wert. Alle drei Merkmale sind unverzichtbar, ein Ausgleich ist nicht möglich.\n\n| Land | West: (2W + K + P) / 4 | Ost: Minimum |\n|---|---|---|\n| Rovina | (0 + 0 + 12) / 4 = **3** | **0** |\n| Taris | (0 + 0 + 0) / 4 = **0** | **0** |\n| Salen | (18 + 6 + 12) / 4 = **9** | **6** |\n\n- West: Salen > Rovina > Taris\n- Ost: Salen > Rovina = Taris\n\nBei **Salen** beträgt der Abstand 9 − 6 = **3**. West gleicht die schwächere Kontrolle (6) mit den hohen Werten bei W und P aus. Ost sieht nur die 6.\n\nBei **Rovina und Taris** zählt West die private Freiheit mit (12 gegen 0). Ost setzt beide auf 0, weil schon W und K bei 0 liegen. Der Unterschied im Privatleben verschwindet dadurch.\n\n**C. Rückwärtsprüfung für 2025**\n\nDie Meldung heißt: 2W + K + P = 36, und der kleinste Teilwert ist 6.\n\n| Kombination (W, K, P) | West | Ost |\n|---|---|---|\n| (9, 6, 12) | (18 + 6 + 12) / 4 = 9 | min = 6 |\n| (6, 12, 12) | (12 + 12 + 12) / 4 = 9 | min = 6 |\n\nBeide passen, aber K ist einmal 6 und einmal 12. Der Schluss „unverändert“ folgt also nicht.\n\n**Gesunken sein kann K nicht:** 2024 lag K bei 6. Läge es 2025 darunter, wäre auch das Minimum unter 6, und Team Ost müsste weniger melden. K ist also gleich geblieben oder gestiegen.\n\nOffen bleibt, wie die Kontrolle in der Praxis funktioniert. Auch ein gleicher Wert von K könnte verdecken, dass sich einzelne Dinge verschoben haben. Ich würde prüfen, ob 2025 ein Gericht die Entscheidung über die Genehmigung eines kritischen Radiosenders überprüfen konnte und ob die Regierung das Urteil befolgt hat.\n\n**D. Salen 2024**\n\nDie Aussage ist **falsch**. Dass die Opposition die Regierung ablösen kann, ist notwendig, reicht aber nicht für eine uneingeschränkte Demokratie.\n\n**Richtung seit 2012:** von der Demokratie in Richtung autoritärer Herrschaft. Seit 2018 entscheidet allein die Regierung jedes Jahr über die Sendegenehmigungen, ohne gerichtliche Prüfung. Seit 2019 verlieren alle kritischen Sender ihre Genehmigung. In vielen Dörfern ist das Radio die wichtigste Quelle. Die Menschen hören dort also Kritik an der Regierung und Angebote der Opposition seltener, was deren Chancen im Wahlkampf verschlechtern kann. Wegen der jährlichen Entscheidung könnten sich Sender auch vorsorglich mit Kritik zurückhalten. Das ist aber eine Vermutung und steht nicht in der Chronik.\n\n**Abwägung:**\n- Stärkster Beleg für Demokratie: Die Opposition kann eine Regierungsmehrheit gewinnen, bei geheimer Wahl und korrekter Auszählung. Zeitungen und Veranstaltungen stehen ihr offen.\n- Stärkster Beleg für autoritäre Herrschaft: Die Regierung schaltet kritische Radiosender dauerhaft aus, und niemand kann das gerichtlich korrigieren.\n\n**Mischform:** Die Bezeichnung trägt. Die Wahlen können noch echte Folgen haben, zugleich ist der Eingriff dauerhaft (seit 2019), gewichtig (alle kritischen Sender) und nicht korrigierbar. Man könnte auch von einer Demokratie mit schweren Mängeln sprechen, weil die Grenze nicht fest ist. Ich halte das aber für zu mild, weil der faire Wettbewerb selbst betroffen ist.\n\n**Künftige Änderung:** Wenn Gerichte die Genehmigungen überprüfen dürften und kritische Sender tatsächlich wieder senden könnten, würde sich die Einordnung **in Richtung Demokratie** ändern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\n**Die Prüfung ist damit nach meiner Bewertung bestanden und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Du ordnest alle drei Fälle richtig ein und machst die Reichweite der Herrschaft als entscheidenden Unterschied aus. Du zeigst, warum die Vereinsgarantie praktisch wertlos ist, und nennst beide Folgen der Weigerung. |\n| **B** | 3 / 3 | Alle Werte, Rangfolgen und der Abstand von 3 Punkten stimmen. Du erklärst die Unterschiede aus den Rechenregeln: Ausgleich bei West, schwächstes Merkmal bei Ost. |\n| **C** | 3 / 3 | Deine zwei Kombinationen passen zu beiden Regeln und unterscheiden sich bei *K*. Du begründest, warum *K* nicht gesunken sein kann, und nennst einen konkreten Prüfvorgang. |\n| **D** | 3 / 3 | Du wägst beide Belege ab, begründest die Mischform mit Dauer, Gewicht und fehlender Korrektur und gibst eine Änderung samt Richtung an. Die Selbstzensur kennzeichnest du richtig als Vermutung. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt zu denselben Urteilen.\n- In C nimmt sie als Beispiele (9, 6, 12) und (9, 12, 6). Deine Kombination (6, 12, 12) ist genauso gültig.\n- In D lässt sie auch „Demokratie mit schweren Mängeln“ gelten, wenn man begründet, warum die verbleibenden Möglichkeiten die Eingriffe ausreichend begrenzen. Du hast diese Alternative selbst erwogen und begründet verworfen.\n\n**1 Karteikarte** aus dieser Einheit ist fällig. Danach ginge es mit **„Den Abbau einer Demokratie erkennen“** weiter.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch noch Fragen zur Prüfung stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3222a5ef-a297-55ca1-c91b-9d35e278c1c6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 21.2
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Abbau einer Demokratie erkennen\n\nDemokratien enden nicht immer durch einen Putsch. Manchmal geschieht es Schritt für Schritt und durch Mehrheitsbeschlüsse. Dazu eine Chronik aus dem erfundenen Land Savenien:\n\n- **Beginn:** Die Liste Flussufer gewinnt eine freie Wahl. Richterinnen und Richter dürfen gegen ihren Willen nur nach einem Urteil wegen eines schweren Dienstvergehens versetzt werden.\n- **Im ersten Jahr:** Die Parlamentsmehrheit erlaubt dem Justizminister, sie ohne Begründung an weit entfernte Gerichte zu versetzen. Er versetzt eine Richterin, die ein Kundgebungsverbot aufgehoben hat.\n- **Im vierten Jahr:** Nachrichtensendungen brauchen nun jährlich eine Erlaubnis der Regierung. Zwei Sender verlieren sie, nachdem sie über die Versetzung berichtet haben. Ihre Klagen bleiben erfolglos. Andere Sender streichen aus Sorge Berichte über die Regierung.\n- **Danach:** Die Zeitungen berichten noch frei, und die nächste Wahl steht bevor.\n\n**Was kann nach jedem Schritt niemand mehr so gut gegen die Regierung unternehmen wie vorher? Und was müsste noch geschehen, damit man von einer Diktatur sprechen kann?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,1079 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "e6d55123-7bd0-5fd3-b9d3-268f6510e09e",
+ "label": "when-democracy-comes-under-attack",
+ "title": "Wenn die Demokratie angegriffen wird",
+ "taskId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+ "contentSha256": "sha256:67fcf8504b92c6b6cff6523cbfb4fd6b4628bcac9f4bf0548a111c27577ace4e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 39,
+   "firstGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 38
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+     "completed": true,
+     "turn": 41,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+     "completed": true,
+     "turn": 46,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 7,
+   "stoppedAtGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0d2b55cdad442aedf3b105417b47df563b49d64df26376ff49c6199262fc4160",
+    "rubricRevision": "sha256:006ea29799af14f8890ffde4b3b2d84a3bd95f3da24f645ca9008a6d0280fe8a",
+    "fingerprint": "sha256:bf9e89758d0eea947ef3e69f390120441971eba603defe9fb4e5dda9963123ab",
+    "passedAt": "2027-01-01T11:27:38.971942Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 48,
+   "taskCoverage": 1,
+   "handedInTurn": 49,
+   "evaluatedInTurn": 49,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 49,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 49,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0d2b55cdad442aedf3b105417b47df563b49d64df26376ff49c6199262fc4160",
+    "rubricRevision": "sha256:006ea29799af14f8890ffde4b3b2d84a3bd95f3da24f645ca9008a6d0280fe8a",
+    "fingerprint": "sha256:bf9e89758d0eea947ef3e69f390120441971eba603defe9fb4e5dda9963123ab",
+    "passedAt": "2027-01-01T11:27:38.971942Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+   "toTitle": "Ein politisches Urteil begründen",
+   "to": {
+    "block": "how-to-reach-a-political-judgement",
+    "unitId": "6b132949-f260-5120-b699-3f1870aac6b3"
+   },
+   "turn": 50,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 38,
+   "goalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 48,
+   "goalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 50,
+   "goalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:25:02.451Z",
+   "endedAt": "2027-01-01T11:25:56.889Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:25:58.011Z",
+   "endedAt": "2027-01-01T11:28:00.885Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7ba29a66-3441-553a-a6c1-fa7d4e08ce62": "Extremismus an Merkmalen erkennen",
+  "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7": "Den Schutz der Demokratie begründen",
+  "0dc8216e-d76f-5261-aee1-319d27d95ae8": "Eine Bühne für alle vor der Wahl in Windhafen",
+  "71298797-aec5-5477-99c8-52d659d50bcc": "Ein politisches Urteil begründen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "6111bcf4-4417-5fbf8-162d-167a8eb6d729": "In einer Debatte auf Einwände antworten"
+ },
+ "cost": {
+  "coachUsd": 0.7986,
+  "learnerUsd": 0.105,
+  "totalUsd": 0.9036
+ },
+ "startedAt": "2027-01-01T11:25:02.451Z",
+ "finishedAt": "2027-01-01T11:28:00.885Z",
+ "transcript": [
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Extremismus an Merkmalen erkennen\n\nStell dir vor, in der erfundenen Stadt Farnwinkel soll das Jugendhaus abgerissen werden. Darüber gibt es Streit:\n\n- **Eine Rednerin** ruft vor dem Rathaus: „Dieser Rat hat völlig versagt. Bei der nächsten Wahl sollen alle ihre Sitze verlieren!“\n- **Eine Gruppe** versperrt am Wahltag denen den Weg ins Wahllokal, die für den Abriss sind. Auf ihrem Schild steht: „Nur unsere Stimmen sollen zählen.“\n\n**Was meinst du:** Greift eine der beiden die Demokratie an, oder beide, oder keine? Schau dabei nicht darauf, wie laut oder scharf jemand ist, sondern darauf, **was mit den Rechten der anderen geschehen soll**. Welche Vorstellung von den Andersdenkenden steckt jeweils dahinter?\n\nSchreib einfach deine erste Einschätzung auf. Wenn du lieber erst die wichtigsten Begriffe erklärt haben möchtest, sag das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71298797-aec5-5477-99c8-52d659d50bcc"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Extremismus an Merkmalen erkennen\n\nWer heftig über die Politik schimpft, greift damit noch nicht unbedingt die Demokratie an. Wo die Grenze verläuft, schauen wir uns an einem erfundenen Fall an.\n\n**In Farnwinkel soll das Jugendhaus abgerissen werden.**\n\n- **Eine Rednerin** sagt vor dem Rathaus: „Dieser Rat hat völlig versagt. Bei der nächsten Wahl sollen alle ihre Sitze verlieren!“\n- **Eine Gruppe** versperrt am Wahltag den Befürwortern des Abrisses den Weg ins Wahllokal. Auf ihrem Schild steht: „Nur unsere Stimmen sollen zählen.“\n\n**Was meinst du: Worin unterscheiden sich die beiden?** Überlege, was sie jeweils erreichen wollen und welche Rechte sie Menschen mit anderer Meinung zugestehen.\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71298797-aec5-5477-99c8-52d659d50bcc"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Rednerin kritisiert den Rat hart, will ihn aber durch Wahlen ablösen und lässt den anderen ihr Recht zu wählen. Die Gruppe will dagegen Andersdenkende vom Wählen abhalten, spricht ihnen also gleiche Rechte ab und greift damit die Demokratie selbst an.",
+   "coach": [
+    "Deine Unterscheidung stimmt. Du hast nicht auf die Schärfe der Worte geschaut, sondern darauf, was mit den Rechten der anderen geschehen soll: Die Rednerin überlässt die Entscheidung der Wahl. Die Gruppe will vorab bestimmen, wer überhaupt mitentscheiden darf.\n\nProbier das jetzt an neuen Aussagen aus. In der erfundenen Stadt Erlenbach wird über ein neues Schwimmbad gestritten:\n\n- **A:** „Die Bürgermeisterin hat uns belogen. Sie ist die schlechteste, die wir je hatten! Wir sammeln Unterschriften und ziehen vor Gericht.“\n- **B:** „Wer aus dem Nachbarland zugezogen ist, ist von Natur aus faul und nur auf unser Geld aus. Solche Leute haben im Schwimmbad nichts verloren.“\n- **C:** „Wenn wir die Mehrheit haben, gelten Gerichtsurteile gegen unsere Beschlüsse nicht mehr. Wir sind schließlich das Volk!“\n\n**Ordne jede Aussage ein:** Ist sie scharfe Kritik, wertet sie Menschen als Gruppe ab, oder richtet sie sich gegen Grundregeln der Demokratie? Begründe jeweils, welches Ziel dahintersteht und welches Bild von anderen Menschen oder ihren Rechten du darin erkennst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Scharfe Kritik.**\nDas Ziel ist, gegen die Entscheidung zum Schwimmbad und gegen die Bürgermeisterin vorzugehen. Die Worte sind hart, und ob „belogen“ stimmt, müsste man prüfen. Die Mittel (Unterschriften sammeln, vor Gericht ziehen) sind aber erlaubt. Die Person erkennt also an, dass andere mitentscheiden und dass am Ende Regeln und Gerichte gelten.\n\n**B: Abwertung einer Gruppe.**\nDas Ziel ist, Zugezogene aus dem Schwimmbad auszuschließen. Dahinter steht das Bild, dass alle Menschen aus dem Nachbarland „von Natur aus“ faul und weniger wert sind. Beurteilt wird nicht, was jemand tut, sondern nur die Herkunft. Das widerspricht der Menschenwürde und der Gleichheit, also auch Grundlagen der Demokratie.\n\n**C: Gegen Grundregeln der Demokratie.**\nDas Ziel ist, die eigenen Beschlüsse ohne jede Grenze durchzusetzen. Wenn Urteile nicht mehr gelten, gibt es keine unabhängige Kontrolle durch Gerichte, und die Minderheit kann ihre Rechte nicht mehr schützen. „Wir sind das Volk“ tut so, als ob nur die Mehrheit zum Volk gehört.\n\nKurz geprüft: Entscheidend war bei mir nicht, wie laut oder grob etwas ist, sondern ob die Rechte anderer und die Regeln für alle anerkannt werden.",
+   "coach": [
+    "Sehr gut, alle drei Einordnungen sind richtig und sauber begründet.\n\n- **A:** Du hast die harten Worte von den erlaubten Mitteln getrennt. Auch dein Vorbehalt passt: Ob „belogen“ stimmt, ist eine eigene Frage.\n- **B:** Du hast den Kern getroffen: Menschen werden allein nach ihrer Herkunft abgewertet, nicht nach dem, was sie tun.\n- **C:** Du hast erkannt, dass ohne bindende Urteile der Schutz der Minderheit wegfällt. Der Fachbegriff für diesen verletzten Grundsatz ist **Rechtsstaat**.\n\nDamit hast du **„Extremismus an Merkmalen erkennen“** gemeistert, und das ist gespeichert.\n\nBevor es weitergeht, ist in dieser Einheit **1 Lernkarte fällig**. Danach wäre als nächstes Thema **„Den Schutz der Demokratie begründen“** dran: Was können Staat und Bürger tun, wenn die Demokratie angegriffen wird?\n\n**Möchtest du jetzt die Lernkarte machen, oder hast du noch Fragen zum bisherigen Thema?** Du kannst die Karte auch überspringen und direkt zum neuen Thema gehen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Schutz der Demokratie begründen\n\nBisher hast du erkannt, *wann* etwas die Demokratie angreift. Jetzt geht es darum, was man dagegen tun kann und wie weit man dabei gehen darf.\n\n**Ein erfundener Fall:** Der Verein „Eine Stimme“ will, dass Gerichte nur noch nach Anweisung der Regierung urteilen. Seit Monaten organisiert sein Vorstand in mehreren Bundesländern Drohaktionen vor den Wohnungen von Richterinnen und Richtern. Der Verein bezahlt die Fahrten und verteilt die Adressen.\n\n**Deine erste Idee:**\n\n1. Was könnten **Bürgerinnen und Bürger** tun, und was der **Staat**?\n2. Such dir eines dieser Mittel aus: Würde es **wirken**? Und darf man das in einem **Rechtsstaat**, in dem sich auch der Staat an Recht und Gesetz halten muss?\n\nDu musst noch keine Gesetze kennen, eine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71298797-aec5-5477-99c8-52d659d50bcc"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein nächstes Mal beginnt bei „Den Schutz der Demokratie begründen“. Starte dafür auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Schutz der Demokratie begründen\n\nVorab: **1 Lernkarte dieser Einheit ist fällig.** Wenn du magst, starten wir damit.\n\nOder wir steigen gleich mit diesem erfundenen Fall ein:\n\n> Der Verein „Eine Stimme“ will, dass Gerichte nur noch nach Anweisung der Regierung urteilen. Seit Monaten organisiert sein Vorstand in mehreren Bundesländern Drohaktionen vor den Wohnungen von Richterinnen und Richtern. Der Verein bezahlt die Fahrten und verteilt die Adressen.\n\n**Was denkst du: Wie kann sich die Demokratie dagegen schützen?** Nenne eine Sache, die Bürger tun können, und eine, die der Staat tun kann.\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst. Falls du schon einmal daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71298797-aec5-5477-99c8-52d659d50bcc"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Bürger können zum Beispiel gegen die Drohaktionen demonstrieren, die betroffenen Richter öffentlich unterstützen oder Drohungen bei der Polizei melden. Der Staat kann die Richter schützen, die Täter strafrechtlich verfolgen und den Verein vielleicht sogar verbieten, weil er mit Drohungen gegen die Unabhängigkeit der Gerichte arbeitet.",
+   "coach": [
+    "Das ist ein guter Start. Du nennst Wege für Bürger und Staat und hast auch den entscheidenden Punkt für ein Verbot erkannt: Die Drohungen richten sich gegen unabhängige Gerichte. Dein „vielleicht“ ist berechtigt, denn ein Mittel muss zwei Prüfungen bestehen:\n\n1. **Wirkt es?** Ein Verbot löst den Verein auf, und er kann die Fahrten nicht mehr organisieren. Einzelne könnten aber trotzdem weiter drohen, deshalb braucht es auch Schutz und Strafverfolgung.\n2. **Darf der Staat das?** Auch beim Schutz der Demokratie ist er an das Recht gebunden. Er braucht eine gesetzliche Grundlage, deren Voraussetzungen erfüllt sind. Außerdem darf es kein milderes Mittel geben, das genauso gut wirkt.\n\nEin Verein ist auch nicht automatisch verboten: Die zuständige Behörde muss das Verbot anordnen, und Gerichte können es überprüfen.\n\nWende das jetzt selbst auf einen neuen Fall an:\n\n### Wer kommt bei der Bürgerversammlung zu Wort?\n\nDie erfundene Stadt Lindenfurt lädt zu einer öffentlichen Versammlung über einen neuen Busbahnhof ein. Die Stadt überträgt die Redebeiträge im Internet. Jede angemeldete Person darf nach denselben Regeln sprechen.\n\nEine Rednerin sagt: „Die Planung ist eine Katastrophe. Der Bürgermeister sollte zurücktreten.“ Sie hält sich an ihre Redezeit.\n\nDanach ruft eine Gruppe so laut dazwischen, dass ein anderer Redner kaum zu hören ist. Die Leiterin der Versammlung fordert die Gruppe zweimal auf, damit aufzuhören. Auch nach der zweiten Warnung übertönt die Gruppe den nächsten Redebeitrag.\n\n**Grundgesetz, Artikel 5 Absatz 1:** „Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten […].“\n\n**Grundgesetz, Artikel 5 Absatz 2:** „Diese Rechte finden ihre Schranken in den Vorschriften der allgemeinen Gesetze, den gesetzlichen Bestimmungen zum Schutze der Jugend und in dem Recht der persönlichen Ehre.“\n\n**Vereinfachte gesetzliche Regel für diesen erfundenen Fall:** Die Leiterin darf Personen nach erfolgloser Warnung für den Rest der Versammlung ausschließen, wenn sie andere weiterhin am Sprechen hindern. Ein gleich wirksames milderes Mittel hat Vorrang. Die Stadt darf die Versammlung nur beenden, wenn sie anders keinen geordneten Verlauf sichern kann. Der Ordnungsdienst kann die störende Gruppe einzeln hinausbegleiten.\n\n**a)** Erkläre mit Artikel 5, warum die Leiterin zwischen der ersten Rednerin und der störenden Gruppe unterscheiden muss.\n\n**b)** Zwei Vorschläge stehen zur Wahl. Die Leiterin könnte die störende Gruppe ausschließen. Die Stadt könnte die Versammlung beenden. Prüfe für beide Vorschläge die Wirkung und die gesetzliche Regel. Wäge den Schutz der Redefreiheit gegen die Einschränkungen ab und entscheide.\n\n**c)** Angenommen, die Gruppe wird nach der zweiten Warnung ruhig. Was ändert sich an deiner Prüfung? Begründe deine Antwort mit einem Merkmal der Regel.\n\n**d)** Ein Zuhörer will helfen, ohne selbst jemanden hinauszudrängen. Nenne eine konkrete Handlung während der Versammlung und eine danach. Erkläre jeweils, wie sie die demokratische Auseinandersetzung schützt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Artikel 5 Absatz 1 schützt das Recht jeder Person, ihre Meinung frei zu sagen. Dazu gehört auch scharfe Kritik. Die erste Rednerin sagt ihre Meinung („Katastrophe“, Bürgermeister soll zurücktreten) und hält sich an die Regeln. Ich sehe darin auch keine Beleidigung, die die persönliche Ehre verletzt. Deshalb darf die Leiterin sie nicht stoppen, nur weil die Kritik unbequem ist.\n\nDie Gruppe darf auch eine Meinung haben und sie sagen. Sie übertönt aber andere, sodass diese ihr Recht nicht nutzen können. Die Regel zum Ausschluss ist ein allgemeines Gesetz nach Absatz 2, weil sie nicht eine bestimmte Meinung verbietet, sondern für jede Störung gilt. Entscheidend ist also nicht, *was* die Gruppe meint, sondern dass sie andere am Sprechen hindert.\n\n**b) Vorschlag 1: Gruppe ausschließen**\n- Wirkung: Der Ordnungsdienst begleitet die Störer hinaus, dann können die anderen weiterreden.\n- Regel: Es gab zwei Warnungen, beide ohne Erfolg, und die Gruppe hindert weiter andere am Sprechen. Die Voraussetzungen sind erfüllt.\n- Milderes Mittel: Noch eine Warnung wäre milder, aber wahrscheinlich nicht gleich wirksam, weil schon zwei nichts gebracht haben.\n\n**Vorschlag 2: Versammlung beenden**\n- Wirkung: Der Lärm hört auf, aber niemand kann mehr sprechen. Die Störer hätten sogar erreicht, dass die anderen nicht zu Wort kommen.\n- Regel: Beenden geht nur, wenn man anders keinen geordneten Verlauf sichern kann. Hier kann man die Gruppe einzeln hinausbegleiten, also ist das nicht erfüllt.\n\n**Abwägung und Entscheidung:** Der Ausschluss schränkt die Gruppe ein, weil sie für den Rest der Versammlung nicht mehr mitreden kann. Das trifft aber nur die, die stören, und schützt die Redefreiheit aller anderen. Das Beenden würde alle einschränken, auch Unbeteiligte. Ich entscheide mich für den Ausschluss. Er gilt aber nur für die Personen, die wirklich selbst gestört haben, nicht für jeden, der dieselbe Meinung hat oder daneben sitzt.\n\n**c)** Dann darf die Leiterin die Gruppe nicht ausschließen. Die Regel verlangt, dass die Personen nach der Warnung andere *weiterhin* am Sprechen hindern. Wenn sie ruhig sind, war die Warnung erfolgreich und war selbst das mildere Mittel. Die Gruppe darf bleiben und sich nach denselben Regeln zu Wort melden. Erst recht darf die Versammlung nicht beendet werden.\n\n**d)**\n- Während der Versammlung: Der Zuhörer kann sich melden und ruhig beantragen, dass der übertönte Redner seinen Beitrag wiederholen darf und die verlorene Zeit bekommt. So wird dessen Meinung doch noch gehört, ohne dass jemand angefasst wird.\n- Danach: Er kann einen sachlichen Leserbrief schreiben oder zu einer moderierten Gesprächsrunde über den Busbahnhof einladen, auch die Leute aus der Gruppe. Dort kann man Argumente austauschen, statt sich niederzuschreien. Das zeigt, dass Streit erlaubt ist, aber nach Regeln, die für alle gelten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Den Schutz der Demokratie begründen“ ist geschafft und gespeichert.** 🎉\n\nBesonders stark war:\n- **Meinung und Störung getrennt:** Es kommt darauf an, dass die Gruppe andere am Sprechen hindert, nicht darauf, was sie meint.\n- **Beide Mittel geprüft:** Du hast Wirkung, Voraussetzungen und Einschränkungen verglichen. Dein Hinweis, dass das Beenden den Störern sogar nützen würde, trifft den Punkt.\n- **Genau begrenzt:** Ausgeschlossen werden nur die, die selbst gestört haben.\n- **Bürger einbezogen:** Deine beiden Handlungen schützen den Austausch, ohne dass der Zuhörer selbst jemanden hinausdrängt.\n\nBevor es weitergeht: **1 Lernkarte dieser Einheit ist fällig.** Danach wäre die Prüfungsaufgabe „Eine Bühne für alle vor der Wahl in Windhafen“ an der Reihe.\n\nIst es für dich in Ordnung, mit der Lernkarte weiterzumachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5fe19fe0-cca6-58d4c-9464-2717f76ba8c7",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0dc8216e-d76f-5261-aee1-319d27d95ae8"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Bearbeite sie direkt in der Kartenansicht und schreib mir danach „weiter“. Dann geht es mit der Prüfungsaufgabe „Eine Bühne für alle vor der Wahl in Windhafen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "e6d55123-7bd0-5fd3-b9d3-268f6510e09e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Bühne für alle vor der Wahl in Windhafen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Sie läuft wie eine Klassenarbeit: Bearbeite A bis D selbstständig und gib alles zusammen einmal ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nIn der erfundenen Stadt Windhafen lädt der Verein „Offene Bühne“ vor der Wahl alle kandidierenden Listen zu einem öffentlichen Gespräch ein. Der Verein ist nur in einem Bundesland organisiert und tätig. Alle eingereichten Fragen aus dem Publikum kommen in eine Trommel. Eine Schülerin zieht sie vor den Augen des Publikums.\n\nIm öffentlichen Forum zur Veranstaltung stehen vier Beiträge.\n\n- **K.** „Die Kosten für die Konzerthalle sind ein Skandal. Wir sammeln Unterschriften für einen Baustopp!“\n- **L.** „Alle anständigen Leute wollen den Baustopp. Nur wir vertreten sie. Die ganze Stadtspitze steckt mit den Baufirmen unter einer Decke.“\n- **M.** „Wahlberechtigte mit dunkler Hautfarbe sollen ihr Wahlrecht verlieren.“\n- **N.** „Jüdinnen und Juden bestimmen heimlich, welche Fragen auf die Bühne kommen.“\n\nBei der letzten Wahl verlor die Gruppe hinter L. Sie verlangte eine öffentliche Nachzählung der Stimmen. Als diese ihre Niederlage bestätigte, erkannte sie das Ergebnis an.\n\nEin Vereinsmitglied ruft über sein privates Konto dazu auf, einer Kandidatin den Zugang zur Bühne zu versperren, weil sie Jüdin ist. Mehrere Personen kündigen an, sich daran zu beteiligen. Der Vorstand widerspricht sofort, erklärt öffentlich das Losverfahren und bittet die Polizei um Hilfe. Weitere Hinweise auf ähnliche Aktivitäten im Verein gibt es nicht.\n\nTrotz der öffentlichen Erklärung sagt die Kandidatin: „Ich bleibe bei der Wahl dabei. Aber zu dieser Veranstaltung komme ich unter diesen Umständen nicht.“\n\nDie Polizei darf in diesem Fall den Zugang gegen die angekündigte Blockade sichern. Sie kann die Kandidatin bis zur Bühne begleiten, ohne andere Gäste auszuschließen.\n\n**Rechtsgrundlagen**\n\nGrundgesetz, Artikel 9 Absatz 1: „Alle Deutschen haben das Recht, Vereine und Gesellschaften zu bilden.“\n\nGrundgesetz, Artikel 9 Absatz 2: „Vereinigungen, […] die sich gegen die verfassungsmäßige Ordnung […] richten, sind verboten.“\n\n§ 3 Vereinsgesetz, vereinfacht: Erst wenn die zuständige Behörde das Verbot förmlich angeordnet hat, darf der Verein als verboten behandelt werden. Das Verbot löst den Verein auf. Für einen Verein, dessen Organisation und Tätigkeit auf ein Bundesland beschränkt sind, entscheidet die zuständige Landesbehörde.\n\n---\n\n**A.** Erkläre an K, warum die scharfe Kritik der Gruppe und die Art, wie sie ihr Ziel verfolgt, demokratisch sind. Zeige an L, für wen die Gruppe als Einzige zu sprechen beansprucht und wie sie die Stadtspitze darstellt. Ein Leser meint: „L und die Forderung nach einer Nachzählung beweisen zusammen, dass die Gruppe ein extremistisches Ziel verfolgt.“ Prüfe seine Behauptung. Erkläre außerdem, was die Reaktion der Gruppe auf das geprüfte Wahlergebnis zeigt.\n\n**B.** Untersuche M und N. Benenne jeweils die Form der Abwertung und erkläre, welches Menschenbild darin sichtbar wird. Zeige an M, welches demokratische Grundprinzip die Forderung angreift. Erkläre, warum das Vereinsmitglied gerade diese Kandidatin ausschließen will und wie die Blockade ihre politische Beteiligung behindern soll. Nenne außerdem die Angabe aus dem Material, mit der sich die Behauptung N über die Auswahl der Fragen überprüfen lässt.\n\n**C.** Gehe von der Absage der Kandidatin aus. Formuliere als Vermutung, welche Sorge ihre Absage erklären könnte. Stütze dich auf eine Angabe aus dem Fall und erkläre, weshalb die öffentliche Erklärung des Vorstands allein diese Sorge möglicherweise nicht ausräumt. Formuliere dann als Bürgerin oder Bürger eine kurze öffentliche Antwort auf N. Nutze eine überprüfbare Angabe und widersprich der pauschalen Abwertung. Schlage außerdem eine konkrete Hilfe vor, die Menschen aus dem Publikum der Kandidatin vor der Veranstaltung anbieten könnten, und erkläre ihre mögliche Wirkung.\n\n**D.** Zwei staatliche Maßnahmen werden vorgeschlagen. Die Polizei soll den Zugang zur Bühne sichern. Ein anderer Vorschlag lautet: „Ein Vereinsmitglied greift die Demokratie an. Deshalb muss der ganze Verein wegen eines Angriffs auf die Verfassungsordnung verboten werden.“\nPrüfe für beide Maßnahmen, wie sie gegen die angekündigte Blockade wirken könnten und ob sie mit dem Rechtsstaat vereinbar sind. Berücksichtige beim Verbot, wessen Handeln belegt ist. Wäge den Schutz der politischen Beteiligung gegen die Einschränkung von Rechten ab und entscheide, welche Maßnahme nach den vorliegenden Angaben vertretbar ist. Nenne außerdem die für ein Vereinsverbot zuständige Behörde in diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0dc8216e-d76f-5261-aee1-319d27d95ae8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71298797-aec5-5477-99c8-52d659d50bcc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nK kritisiert die Kosten scharf („Skandal“) und will Unterschriften für einen Baustopp sammeln. Das ist demokratisch: Kritik ist von der Meinungsfreiheit gedeckt, und Unterschriften sind ein friedlicher, offener Weg, um andere zu überzeugen und Einfluss zu nehmen. Wer nicht unterschreiben will, muss es nicht.\n\nL beansprucht, als Einzige für „alle anständigen Leute“ zu sprechen. Wer keinen Baustopp will, gilt damit als unanständig. Die ganze Stadtspitze wird pauschal und ohne Beleg als korrupt und verschworen dargestellt. Das ist ein populistisches Muster: „das anständige Volk“ gegen „die da oben“.\n\nDie Behauptung des Lesers stimmt so nicht. L ist ein Warnzeichen, weil Andersdenkenden die Berechtigung abgesprochen wird. L allein zeigt aber nicht, dass die Gruppe die Demokratie, Grundrechte oder Wahlen abschaffen will. Eine öffentliche Nachzählung zu verlangen ist ein erlaubtes Mittel der Kontrolle. Dass die Gruppe die bestätigte Niederlage anerkannt hat, zeigt, dass sie hier das Wahlverfahren und den Machtverlust akzeptiert hat. Das spricht gegen ein extremistisches Ziel, beweist aber auch nicht, dass alles an ihr unproblematisch ist.\n\n**B.**\nM ist eine rassistische Abwertung: Menschen werden nach der Hautfarbe eingeteilt und als weniger berechtigt behandelt. Das Menschenbild dahinter ist, dass Menschen nicht gleich viel wert sind. Angegriffen wird die Gleichheit der Wahl (allgemeines und gleiches Wahlrecht) und damit auch die Menschenwürde.\n\nN ist Antisemitismus in Form einer Verschwörungserzählung: Jüdinnen und Juden werden als geschlossene Gruppe dargestellt, die heimlich lenkt. Das Menschenbild: Der einzelne Mensch zählt nicht, alle sind angeblich gleich, hinterlistig und eine Gefahr.\n\nDas Vereinsmitglied will die Kandidatin laut Fall ausschließen, „weil sie Jüdin ist“, also nicht wegen ihres Programms oder Verhaltens. Das ist antisemitisch. Die Blockade soll verhindern, dass sie auf die Bühne kommt. Dann kann sie nicht für sich werben und nicht auf Fragen antworten, und die Wählerinnen und Wähler können sie nicht vergleichen.\n\nÜberprüfen lässt sich N am Losverfahren: Alle Fragen kommen in eine Trommel, und eine Schülerin zieht sie vor den Augen des Publikums.\n\n**C.**\nVermutung: Die Kandidatin hat vermutlich Angst, auf dem Weg oder bei der Veranstaltung bedrängt oder angegriffen zu werden. Dafür spricht, dass mehrere Personen angekündigt haben, bei der Blockade mitzumachen. Die Erklärung des Vorstands widerspricht zwar dem Aufruf, hält aber diese Personen nicht körperlich auf. Ob sie trotzdem kommen, ist offen.\n\nÖffentliche Antwort auf N: „Die Fragen werden nicht heimlich bestimmt. Alle kommen in eine Trommel, und eine Schülerin zieht sie vor unseren Augen. Jede und jeder kann zusehen. Jüdinnen und Juden pauschal eine geheime Steuerung vorzuwerfen, ist antisemitisch. Dem widerspreche ich. Unsere jüdischen Mitbürgerinnen und Mitbürger gehören genauso dazu wie alle anderen.“\n\nHilfe: Einige Leute aus dem Publikum bieten der Kandidatin an, sich mit ihr an einem Treffpunkt zu verabreden, gemeinsam zur Halle zu gehen und in ihrer Nähe zu sitzen. Nur wenn sie das will, und in Absprache mit der Polizei, ohne sich selbst mit den Blockierern anzulegen. So ist sie nicht allein, fühlt sich vielleicht sicherer und kommt eventuell doch.\n\n**D.**\n*Polizei sichert den Zugang:*\nWirkung: Sie kann die Blockade verhindern und die Kandidatin bis zur Bühne begleiten. Das wirkt direkt und rechtzeitig. Ob die Kandidatin dann kommt, ist trotzdem ihre Entscheidung.\nRechtsstaat: Laut Fall darf die Polizei das. Andere Gäste werden nicht ausgeschlossen. Eingeschränkt werden nur die, die blockieren wollen, und es gibt kein Recht, jemandem den Zugang zu versperren.\n\n*Verbot des Vereins:*\nWirkung: Ein Verbot löst den Verein auf. Die Leute, die blockieren wollen, könnten aber trotzdem kommen. Außerdem würde wohl die Veranstaltung wegfallen, die der Verein organisiert, und damit die Bühne für alle Listen.\nRechtsstaat: Nach Art. 9 Abs. 2 muss sich die *Vereinigung* gegen die verfassungsmäßige Ordnung richten. Belegt ist nur, dass ein Mitglied über sein privates Konto aufruft und mehrere Personen mitmachen wollen (ob sie Mitglieder sind, steht nicht da). Der Vorstand widerspricht sofort, erklärt das Losverfahren und holt die Polizei. Weitere Hinweise gibt es nicht. Das Handeln kann man also nicht dem Verein zurechnen. Die Voraussetzungen sind nach diesen Angaben nicht erfüllt. Außerdem würde das Verbot die Vereinigungsfreiheit aller anderen Mitglieder treffen, und es gibt ein milderes Mittel.\n\n*Abwägung und Entscheidung:* Die politische Beteiligung der Kandidatin und die Information der Wählerschaft sind sehr wichtig und müssen geschützt werden. Die Polizeisicherung tut das und schränkt nur wenig ein. Das Verbot greift stark in die Rechte vieler Unbeteiligter ein und hilft gegen die Blockade kaum. Vertretbar ist deshalb die Sicherung durch die Polizei, das Vereinsverbot nicht.\n\nZuständig für ein Vereinsverbot wäre hier die **Landesbehörde**, weil der Verein nur in einem Bundesland organisiert und tätig ist. Erst nach ihrer förmlichen Anordnung dürfte er als verboten behandelt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden mit 12 von 12 Punkten 🎉\n\nDie Prüfungsaufgabe „Eine Bühne für alle vor der Wahl in Windhafen“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kritik, Populismus, Extremismus | 3 / 3 | Du hast Ks friedlichen Weg und Ls Alleinvertretungsanspruch erklärt. Du hast begründet, warum das noch kein extremistisches Ziel belegt, und die anerkannte Niederlage eingeordnet. |\n| **B** Abwertungen und Beteiligung | 3 / 3 | Du hast Rassismus und Antisemitismus mit ihrem Menschenbild erklärt, die gleiche Wahl genannt, die Folgen der Blockade gezeigt und das Losverfahren als Prüfmöglichkeit angegeben. |\n| **C** Sorge, Antwort, Hilfe | 3 / 3 | Deine Sorge ist als Vermutung gekennzeichnet und mit dem Fall belegt. Deine Antwort ist überprüfbar und weist die Pauschalisierung zurück, und die Hilfe lässt der Kandidatin die Entscheidung. |\n| **D** Polizeischutz oder Verbot | 3 / 3 | Du hast beide Mittel nach Wirkung und Recht geprüft, das Handeln Einzelner vom Verein getrennt, abgewogen und die Landesbehörde genannt. |\n\n**Vergleich mit der Musterlösung:** Im Ergebnis stimmt ihr überein. Sie sagt zusätzlich ausdrücklich, dass **M ein extremistisches Ziel** verfolgt, weil Menschen gleiche politische Rechte genommen werden sollen. Das war nicht verlangt, ist aber ein guter Gegensatz zu L: Dort gibt es scharfe, populistische Töne, aber keinen belegten Angriff auf gleiche Rechte.\n\nAls Nächstes käme **„Ein politisches Urteil begründen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "71298797-aec5-5477-99c8-52d659d50bcc"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 15.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein politisches Urteil begründen\n\nEin politisches Urteil hat zwei Seiten. Das **Sachurteil** fragt, was eine Maßnahme nach den Tatsachen bewirkt. Das **Werturteil** fragt, was dir wichtiger ist, und legt dafür einen Maßstab offen, zum Beispiel Freiheit oder Teilhabe. Wenn du dazu erst ein Beispiel möchtest, sag Bescheid. Sonst probier es direkt an diesem Fall:\n\n### Wem hilft der letzte Bus?\n\nIn der erfundenen Gemeinde Lindenort fährt der letzte Bus vom Bahnhof in die Dörfer um 20:10 Uhr. Der Gemeinderat kann diese Fahrt auf 21:10 Uhr verschieben. Für eine zusätzliche Fahrt fehlt das Geld.\n\nDie Gemeinde hat die spätere Abfahrt eine Woche lang erprobt. Das Busunternehmen hat in beiden Wochen von Montag bis Freitag alle Fahrgäste der jeweils letzten Fahrt gezählt. Wer an mehreren Tagen mitfuhr, wurde jedes Mal gezählt.\n\n| Modelldaten | Fahrten einzelner Fahrgäste in der Woche |\n|---|---|\n| Bisherige Abfahrt | 86 |\n| Spätere Abfahrt | 121 |\n\nIn der Versuchswoche fand abends ein Filmfest am Bahnhof statt. Es endete täglich um 21:00 Uhr.\n\nEine Auszubildende schreibt dem Rat: „Mein Zug kommt um 20:05 Uhr an. Mit dem späteren Bus warte ich über eine Stunde statt weniger Minuten.“ Ein Jugendtrainer schreibt: „Unser Training endet um 20:45 Uhr direkt am Bahnhof. Mit dem späteren Bus kommen Jugendliche aus den Dörfern auch ohne Abholung nach Hause.“\n\n**a)** Berechne den Unterschied zwischen den beiden Wochen. Erkläre, warum du daraus nicht ablesen kannst, wie viele verschiedene Menschen den Bus zusätzlich genutzt haben.\n\n**b)** Ein Ratsmitglied sagt: „Wir wissen jetzt, dass die spätere Abfahrt auch im übrigen Jahr mehr Fahrgäste bringt.“ Prüfe die Aussage. Beschreibe einen Vergleich, der darüber besser Auskunft gäbe.\n\n**c)** Soll der Rat die Fahrt verschieben? Formuliere ein Sachurteil zu den Folgen für beide Gruppen. Nenne dann deinen Maßstab, wäge einen Grund dafür und einen dagegen ab und entscheide. Gib an, welches neue Ergebnis dein Urteil ändern könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6111bcf4-4417-5fbf8-162d-167a8eb6d729"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.9
+   }
+  }
+ ]
+}

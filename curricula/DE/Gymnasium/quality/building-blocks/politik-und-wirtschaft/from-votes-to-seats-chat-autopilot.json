@@ -1,0 +1,1081 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "e9b1240d-224c-5a81-91ae-ae830de89d44",
+ "label": "from-votes-to-seats",
+ "title": "Aus Stimmen werden Sitze",
+ "taskId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+ "contentSha256": "sha256:65706f1bfde904e5da50dfdcfab51ccb4421de6a7d0e25db5139f270127106cf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:07b04866c5d646cc8c52d8a1c36cd6ae02c2195c81bac175f94d36b2aa040754",
+   "sha256": "sha256:d04802245b20574e0e72d468736332820ac83e38eb76d4694bd31377fe738a4a",
+   "bytes": 484908,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 57,
+   "firstGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+   "chosenBy": "backend",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+     "completed": true,
+     "turn": 59,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+     "completed": true,
+     "turn": 65,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+     "completed": true,
+     "turn": 69,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 60,
+   "conversation": 11,
+   "stoppedAtGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 61,
+   "newLearningSession": true,
+   "resumedAtGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1c35bd6e71698f762295b9be88dc32d71b4feb3361924aa5d8722138d39d034f",
+    "rubricRevision": "sha256:4b597df9d7146d967edb6195d19b5fab6752148ffc70b78a168fb4023f4ead96",
+    "fingerprint": "sha256:d5a7751b36f4dc1998b9c06a1427d7ad34cfe576e814e23b77b5c2422c484301",
+    "passedAt": "2027-01-01T11:32:07.714923Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 70,
+   "taskCoverage": 1,
+   "handedInTurn": 71,
+   "evaluatedInTurn": 71,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 71,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 71,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1c35bd6e71698f762295b9be88dc32d71b4feb3361924aa5d8722138d39d034f",
+    "rubricRevision": "sha256:4b597df9d7146d967edb6195d19b5fab6752148ffc70b78a168fb4023f4ead96",
+    "fingerprint": "sha256:d5a7751b36f4dc1998b9c06a1427d7ad34cfe576e814e23b77b5c2422c484301",
+    "passedAt": "2027-01-01T11:32:07.714923Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+   "toTitle": "Aufgaben und Programme von Parteien untersuchen",
+   "to": {
+    "block": "what-parties-do",
+    "unitId": "46b93ae8-0d0d-59c7-b134-096e9891db3d"
+   },
+   "turn": 71,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 65,
+   "goalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:28:56.949Z",
+   "endedAt": "2027-01-01T11:29:40.245Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:29:40.950Z",
+   "endedAt": "2027-01-01T11:32:12.711Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d9954223-eba2-5c99-900c-e9764f7b13ff": "Die Wahlgrundsätze anwenden",
+  "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e": "Aus Zweitstimmen Sitze bestimmen",
+  "7ac25b35-b72b-54c2-9e42-da979d703682": "Die Bedeutung einer Wahl beurteilen",
+  "ec212e90-41f6-557e-aa94-a00c1b01ede7": "Wahlabend im Studio der Schülerzeitung",
+  "9506d0f7-7626-5b96-a46e-56473d3a752c": "Aufgaben und Programme von Parteien untersuchen",
+  "90409099-d00d-5c79-a3e0-cd9a10f996f1": "Zwei Inselstaaten und der Streit um die Fähren",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.7525,
+  "learnerUsd": 0.1564,
+  "totalUsd": 0.9089
+ },
+ "startedAt": "2027-01-01T11:28:56.949Z",
+ "finishedAt": "2027-01-01T11:32:12.711Z",
+ "transcript": [
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sind beide Staaten Demokratien?**\n\nNein, die Behauptung stimmt nicht. Mehrere Parteien auf dem Stimmzettel reichen nicht.\n\n| | Westhafen | Ostkap |\n|---|---|---|\n| Regierungswechsel | möglich: freie, geheime Wahl, die Mehrheit bestimmt die Regierung | praktisch unmöglich: die Regierungspartei legt die Sitze vorher fest und behält immer die Mehrheit |\n| Opposition | darf antreten und Kundgebungen veranstalten | Kundgebungen sind verboten |\n| Medien | Sender entscheiden selbst | nur genehmigte Berichte |\n| Gerichte | unabhängig, können die Regierung stoppen | Regierung schreibt Urteile vor |\n\n**Urteil:** Westhafen wird nach diesen Merkmalen demokratisch regiert, Ostkap ist eine Diktatur. Dort kann das Volk die Regierung nicht abwählen, und niemand kann sie wirksam kritisieren oder kontrollieren.\n\nDie lange Regierungszeit allein sagt nichts aus. Eine Partei kann in freien Wahlen immer wieder gewinnen. Entscheidend ist, ob man sie abwählen *könnte*.\n\n**B. Die Fähren von Ostkap**\n\n- **Entscheidung:** Die Regierung hat allen Fährbetrieben, die die Forderung nach niedrigeren Preisen unterstützt haben, die Betriebsgenehmigung entzogen. Übrig bleibt nur der Betrieb der Parteiführung.\n- **Wirtschaftlicher Nutzen:** Er nützt der Parteiführung, weil nur ihr Betrieb Tickets verkaufen darf und sie ohne Konkurrenz daran verdient.\n- **Rechtfertigung:** Nur die Partei könne die Versorgung sichern, und wer die Preise kritisiert, helfe den Feinden der Insel.\n- **Auftrag der Bevölkerung:** Das Versprechen belegt keinen. Etwas zu behaupten ist keine Zustimmung. Ein Auftrag käme aus freien Wahlen, und die gibt es in Ostkap nicht.\n- **Verletztes Recht:** Die Gruppe hat sich friedlich getroffen und wurde nur wegen ihrer Forderung aufgelöst. Verletzt sind die Versammlungsfreiheit und die Meinungsfreiheit.\n- **Politischer Nutzen:** Andere werden abgeschreckt, selbst Kritik zu äußern. Außerdem sehen weniger Leute, dass viele unzufrieden sind, und die Kritiker können sich schlechter zusammenschließen. So bleibt die Partei leichter an der Macht.\n- **Ohne Beleg:** Dass nur die Partei die Versorgung sichern könne. Über die tatsächliche Versorgungslage gibt es keine Angaben. Auch dass die Kritiker Feinden helfen, wird nicht belegt.\n\n**C. Die Abstimmung in Westhafen**\n\nDie Aussage stimmt nur für den ersten Beschluss.\n\n- **Fahrplan:** 31 + 24 = 55 Stimmen, und 31 ist mehr als die Hälfte. Jeder hat eine Stimme, beide Pläne kosten gleich viel und nur einer ist möglich. Die Mehrheitsregel sorgt dafür, dass trotz Streit eine Entscheidung zustande kommt und alle Stimmen gleich zählen. Also mehr Abendfahrten.\n- **Ermäßigung:** Dieser Beschluss ist nicht in Ordnung. Wer für Morgenfahrten geworben hat, hat seine Meinungsfreiheit genutzt. Diese Personen erfüllen alle Bedingungen und werden nur wegen ihrer Meinung benachteiligt. Das verletzt die Meinungsfreiheit und die Gleichbehandlung (niemand darf wegen seiner politischen Anschauungen benachteiligt werden). Auch die Mehrheit muss die Rechte der Minderheit achten. Die unabhängigen Gerichte können so eine Entscheidung prüfen.\n- **Folge:** Bei der nächsten Debatte trauen sich vielleicht weniger Leute, eine andere Meinung zu sagen, aus Angst vor Nachteilen. Dann fehlen Argumente, und die Minderheit kann schwerer zur Mehrheit werden.\n\n**D. Miras Zuschuss**\n\n**Nein, das Amt darf den Zuschuss mit dieser Begründung nicht streichen.**\n\n- **Demokratie:** Der Landtag ist von der Bevölkerung gewählt und hat daher seinen Auftrag, Gesetze zu beschließen. Abs. 2: „Alle Staatsgewalt geht vom Volke aus“, Abs. 1: „demokratischer“.\n- **Bundesstaat:** Die Länder dürfen hier selbst regeln, wie der Schulweg ermöglicht wird. Deshalb kann das Nachbarland Schulboote anbieten und Miras Land einen Zuschuss zahlen oder das ändern. Abs. 1: „Bundesstaat“.\n- **Sozialstaat:** Zuschuss und kostenlose Boote können beide dafür sorgen, dass Jugendliche auch dann zur Schule kommen, wenn ihre Familie die Fähre nicht bezahlen kann. Abs. 1: „sozialer“. Artikel 20 schreibt aber nicht vor, welche der beiden Lösungen es sein muss.\n- **Rechtsstaat:** Das Amt ist vollziehende Gewalt und an das geltende Gesetz gebunden. Abs. 3: „an Gesetz und Recht gebunden“. Eine Beratung ist noch kein Gesetz. Der Landtag hat nicht abgestimmt, also gilt das alte Landesgesetz weiter. Mira erfüllt alle Bedingungen und hat deshalb auch diesen Monat Anspruch. Sie kann Widerspruch einlegen oder klagen.\n\nDie Höhe des Zuschusses kann Mira in der **Tabelle im Landesgesetz** nachlesen, nicht in Artikel 20.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Zwei Inselstaaten und der Streit um die Fähren“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Demokratie oder Diktatur | 3 / 3 | Du vergleichst alle vier Merkmale und entscheidest für beide Staaten begründet. Dass es auf die *Möglichkeit* der Abwahl ankommt, erklärt auch die lange Regierungszeit. |\n| **B** Fähren von Ostkap | 3 / 3 | Du erschließt den Entzug der Genehmigungen, trennst wirtschaftlichen und politischen Nutzen und erkennst, dass ein Versprechen kein Auftrag ist. |\n| **C** Abstimmung | 3 / 3 | Du trennst sauber zwischen dem zulässigen Mehrheitsbeschluss und der Benachteiligung der Minderheit und nennst eine Folge für die Debatte. |\n| **D** Miras Zuschuss | 3 / 3 | Alle vier Grundsätze sind am Fall angewendet und belegt. Entscheidend: Eine Beratung ändert das geltende Gesetz nicht. |\n\n**Vergleich mit der Musterlösung:** Deine Antworten treffen in allen Teilen den Kern. In B stützt sie sich vor allem auf die Versammlungsfreiheit, du hast zusätzlich die Meinungsfreiheit genannt. In C nennt sie als Folge, dass Menschen aus Angst vor höheren Fahrpreisen schweigen könnten. Deine Fassung meint dasselbe und führt den Gedanken noch weiter: Die Minderheit kann dann schwerer zur Mehrheit werden.\n\nAls Nächstes käme **„Die Wahlgrundsätze anwenden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Wahlgrundsätze anwenden\n\nBisher hast du Demokratie und Diktatur unterschieden. Jetzt prüfst du an Beispielen, ob eine Wahl fair abläuft, und erklärst, wovor die Regeln die Wählenden schützen.\n\n**Der Fall:** Eine Schule macht eine Probewahl zum Bundestag. Alle sollen ihren Namen auf den Stimmzettel schreiben, damit niemand zweimal wählt. Die Lehrerin verspricht, die Namen für sich zu behalten.\n\n**Der Maßstab:** Nach Artikel 38 Absatz 1 des Grundgesetzes werden die Abgeordneten des Bundestages „in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt“. Für die Probewahl nehmen wir dieselben fünf Grundsätze.\n\n**Deine erste Einschätzung:** Reicht das Versprechen der Lehrerin? Welcher Grundsatz ist betroffen, und wovor soll er die Wählenden schützen?\n\nEine Vermutung genügt. Wenn dir die fünf Grundsätze noch neu sind, sag einfach „erklär mir das“, dann gehen wir sie zuerst an Beispielen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac25b35-b72b-54c2-9e42-da979d703682"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, das Versprechen reicht nicht. Betroffen ist die geheime Wahl: Mit Namen auf dem Zettel kann zumindest die Lehrerin sehen, wer was gewählt hat, und das soll ja gerade schützen, damit niemand aus Angst vor Ärger oder Druck anders wählt, als er eigentlich will. Doppeltes Wählen könnte man auch verhindern, indem man Namen auf einer Liste abhakt und die Zettel ohne Namen einwirft.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast den Grundsatz benannt und den Schutz erklärt: Schon dass die Lehrerin die Wahl zuordnen kann, verletzt das Wahlgeheimnis, auch wenn sie nichts weitersagt. Dein Vorschlag mit der Namensliste und den namenlosen Zetteln verhindert doppeltes Wählen, ohne das Geheimnis zu verletzen.\n\nJetzt kommen alle fünf Grundsätze an einem neuen Fall zusammen.\n\n**Wer wählt das Jugendparlament?**\n\nDas Jugendparlament der erfundenen Stadt Lindenhafen soll die Interessen der Jugendlichen vertreten. Für die nächste Wahl liegt dieser Plan vor:\n\n- Alle Jugendlichen der Stadt dürfen kandidieren. Wählen darf nur, wer Mitglied in einem Verein ist.\n- Wer in mehreren Vereinen ist, bekommt für jeden Verein eine Stimme.\n- Die Jugendlichen wählen zunächst eine Gruppe von Wahlleuten. Diese entscheiden danach selbst, wer ins Jugendparlament kommt.\n- Eine Kandidatin verteilt vor der Wahl Flugblätter mit Gründen für einen neuen Musikraum. Niemand droht den Jugendlichen oder setzt sie unter Druck.\n- Alle kreuzen allein in einer Kabine an. Die Zettel tragen keine Namen oder sonstigen Kennzeichen und werden vor dem Auszählen gemischt.\n\n**a)** Unterscheide aktives und passives Wahlrecht. Welches der beiden Rechte schränkt der Plan durch die Vereinsmitgliedschaft ein?\n\n**b)** Prüfe alle fünf Wahlgrundsätze am Plan. Erkläre bei jedem Verstoß, wovor der Grundsatz schützen soll.\n\n**c)** Ein Jugendlicher sagt: „Damit die Wahl frei ist, müssen wir die Flugblätter verbieten.“ Prüfe seinen Einwand.\n\n**d)** Ändere den Plan so, dass die verletzten Grundsätze eingehalten werden. Behalte dabei eine Aufgabe für die bisher vorgesehenen Wahlleute bei.\n\nDu kannst in Stichpunkten antworten. Falls dir Begriffe noch unklar sind, frag einfach, dann erkläre ich sie dir zuerst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Aktives Wahlrecht heißt, dass man wählen darf. Passives Wahlrecht heißt, dass man sich wählen lassen kann.\n- Die Vereinsmitgliedschaft schränkt nur das **aktive** Wahlrecht ein, denn kandidieren dürfen alle Jugendlichen.\n\n**b)**\n- **Allgemein: verletzt.** Wer in keinem Verein ist, darf nicht wählen. Der Grundsatz soll davor schützen, dass ganze Gruppen ausgeschlossen werden und ihre Interessen dann niemanden kümmern.\n- **Gleich: verletzt.** Wer in drei Vereinen ist, hat drei Stimmen, andere nur eine. Jede Stimme soll gleich viel zählen, damit nicht manche mehr Einfluss bekommen als andere.\n- **Unmittelbar: verletzt.** Die Wahlleute entscheiden selbst, wer ins Jugendparlament kommt. Der Grundsatz soll verhindern, dass sich jemand dazwischenschaltet und anders entscheidet, als die Wählenden es wollen.\n- **Frei: eingehalten.** Niemand wird bedroht oder unter Druck gesetzt.\n- **Geheim: eingehalten.** Alle kreuzen allein in der Kabine an, die Zettel haben keine Kennzeichen und werden gemischt.\n\n**c)**\nDer Einwand stimmt nicht. Frei heißt nicht, dass niemand versuchen darf, mich zu überzeugen, sondern dass ich ohne Zwang und Druck entscheiden kann. Das Flugblatt nennt nur Gründe, und ich kann trotzdem wählen, wen ich will. Ein Verbot wäre sogar schlecht, weil man dann weniger darüber weiß, wofür die Kandidierenden stehen. Anders wäre es, wenn die Kandidatin drohen oder Geld für die Stimme anbieten würde.\n\n**d)**\n- Alle Jugendlichen der Stadt dürfen wählen, egal ob sie in einem Verein sind (allgemein).\n- Jede Person hat genau eine Stimme, auch wenn sie in mehreren Vereinen ist (gleich). Beim Wählen wird der Name auf einer Liste abgehakt, der Zettel bleibt ohne Namen.\n- Die Jugendlichen wählen die Kandidierenden für das Jugendparlament direkt (unmittelbar).\n- Die bisherigen Wahlleute werden ein Wahlteam: Sie haken die Namen ab und zählen öffentlich die Stimmen aus. Sie dürfen aber nicht entscheiden, wer ins Parlament kommt. Wer selbst kandidiert, darf nicht ins Wahlteam.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Dieses Lernziel hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n- **Wahlrecht:** Du hast aktives und passives Wahlrecht richtig unterschieden und erkannt, dass die Vereinsregel nur das aktive einschränkt.\n- **Fünf Grundsätze:** Alle Urteile stimmen, und bei jedem Verstoß hast du erklärt, wovor der Grundsatz schützt. Zusammen mit deiner Antwort zum Namen auf dem Stimmzettel hast du auch beim Wahlgeheimnis den Schutz gezeigt.\n- **Flugblätter:** Du hast Werben mit Gründen klar von Drohen oder Stimmenkauf getrennt.\n- **Neuer Plan:** Er behebt alle drei Verstöße, und die Wahlleute behalten eine Aufgabe, ohne über die Sitze zu entscheiden.\n\nAls Nächstes ist **eine Lernkarte** zu „Grundrechte, Rechtsstaat und Verfassung“ fällig. Danach käme das Thema **„Aus Zweitstimmen Sitze bestimmen“**.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei den Wahlgrundsätzen bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Ziel „Die Wahlgrundsätze anwenden“ ist gespeichert, du hast heute gute Arbeit geleistet.\n\nWenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zu dieser Lerneinheit ist **1 Lernkarte** fällig. Übe sie bitte in der Kartenansicht und schreib mir danach kurz „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac25b35-b72b-54c2-9e42-da979d703682"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "e9b1240d-224c-5a81-91ae-ae830de89d44",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aus Zweitstimmen Sitze bestimmen\n\nBei einer erfundenen Bundestagswahl liegt eine Kandidatin in ihrem Wahlkreis vorn. **Trotzdem bekommt sie keinen Sitz.** Wie kann das sein?\n\nZur Erinnerung: Bei der Bundestagswahl hast du zwei Stimmen.\n- Mit der **Erststimme** wählst du eine Person in deinem Wahlkreis.\n- Mit der **Zweitstimme** wählst du die Landesliste einer Partei.\n\nWas vermutest du: Welche der beiden Stimmen bestimmt vor allem, wie viele Sitze eine Partei bekommt, und was könnte das für die Kandidatin bedeuten? Raten ist ausdrücklich erlaubt. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ac25b35-b72b-54c2-9e42-da979d703682"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass vor allem die Zweitstimme bestimmt, wie viele Sitze eine Partei bekommt. Wenn ihre Partei in dem Land mehr Wahlkreise gewonnen hat, als ihr nach den Zweitstimmen Sitze zustehen, könnte die Kandidatin leer ausgehen, vielleicht weil ihr Vorsprung eher knapp war.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Die **Zweitstimmen** bestimmen vor allem, wie viele Sitze eine Partei bekommt. Gewinnen in einem Land mehr ihrer Leute einen Wahlkreis, als ihr dort Sitze zustehen, gehen einige leer aus. Das nennt man **Zweitstimmendeckung**.\n\nEine Sache ist genauer: Entscheidend ist nicht, wie knapp der Vorsprung vor den anderen war. Die Wahlkreissieger einer Partei werden nach ihrem **Anteil an den gültigen Erststimmen** gereiht, und der höhere Anteil geht vor. Wer zum Beispiel mit 32 % gewonnen hat, steht hinter jemandem mit 38 %, auch wenn der eigene Vorsprung größer war.\n\n**Die Regeln auf einen Blick** (Stand Dezember 2026, vereinfacht):\n- An der Sitzverteilung nimmt eine Partei grundsätzlich nur teil, wenn sie mindestens 5 % aller bundesweit gültigen Zweitstimmen hat.\n- Ausnahmen: Parteien nationaler Minderheiten sowie, bis zu einer Neuregelung, Parteien mit mindestens drei gewonnenen Wahlkreisen.\n- Die Sitze werden im Verhältnis der Zweitstimmen auf die teilnehmenden Parteien verteilt.\n- Sitze, die in einem Land nicht an Wahlkreissieger gehen, werden in der Reihenfolge der Landesliste an noch nicht Gewählte vergeben.\n\nJetzt bist du dran.\n\n### Drei Wahlkreise für die Liste Kieselgrund\n\nEine Klasse spielt eine Bundestagswahl mit **25 Sitzen** durch. Alle Zahlen sind Modelldaten. Es treten nur Parteien an. Keine ist eine Partei einer nationalen Minderheit. Die Übergangsregel für Parteien mit mindestens drei Wahlkreissiegen gilt.\n\n| Partei | Gültige Zweitstimmen bundesweit | Gewonnene Wahlkreise bundesweit |\n|---|---|---|\n| Liste Rosenkai | 880 | 8 |\n| Liste Waldsteg | 640 | 5 |\n| Liste Apfelhof | 400 | 2 |\n| Liste Kieselgrund | 80 | 3 |\n\nIn einem Bundesland stehen der Liste Waldsteg nach Zweitstimmen drei Sitze zu. Dort hat nur eine Person der Partei einen Wahlkreis gewonnen, nämlich Lasse. Auf der Landesliste stehen der Reihe nach Selin, Lasse, Anton und Mira.\n\n**a)** Berechne, wie viele Zweitstimmen im Modell für 5 % nötig sind. Entscheide für jede Partei, ob sie an der Sitzverteilung teilnimmt. Begründe den Sonderfall.\n\n**b)** Berechne die Sitze aller Parteien. Prüfe, ob du insgesamt auf die vorgesehene Sitzzahl kommst.\n\n**c)** Wer bekommt die drei Sitze von Waldsteg in dem genannten Bundesland? Erkläre, wie Erststimmen und Listenreihenfolge zusammenwirken.\n\n**d)** Stell dir vor, Kieselgrund hätte bei denselben Zweitstimmen nur zwei Wahlkreise gewonnen. Welche Zweitstimmen wären dann bei der Verteilung noch zu berücksichtigen? Erkläre, warum sich auch für die anderen Parteien die Rechnung ändert. Eine neue Sitzverteilung musst du nicht berechnen.\n\nSchreib deine Rechenwege kurz mit auf. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Gültige Zweitstimmen zusammen: 880 + 640 + 400 + 80 = 2000. Davon 5 %: 2000 · 0,05 = **100 Stimmen**.\n- Rosenkai (880), Waldsteg (640) und Apfelhof (400) liegen über 100 und nehmen teil.\n- Kieselgrund hat nur 80 Stimmen, also 4 %, und liegt unter der Hürde. Die Partei nimmt **trotzdem teil**, weil sie 3 Wahlkreise gewonnen hat und die Übergangsregel dafür mindestens drei verlangt.\n\n**b)** Sitze = Stimmen der Partei : 2000 · 25, also 1 Sitz je 80 Stimmen.\n- Rosenkai: 880 : 80 = **11**\n- Waldsteg: 640 : 80 = **8**\n- Apfelhof: 400 : 80 = **5**\n- Kieselgrund: 80 : 80 = **1**\n\nProbe: 11 + 8 + 5 + 1 = 25, das passt. Mir fällt auf, dass Kieselgrund 3 Wahlkreise gewonnen hat, aber nur 1 Sitz bekommt. Also können dort zwei Wahlkreissieger nicht einziehen.\n\n**c)** Die drei Sitze bekommen **Lasse, Selin und Anton**.\nZuerst zählt der Wahlkreissieg: Lasse hat mit den Erststimmen gewonnen, und sein Sitz ist durch die Zweitstimmen gedeckt (1 Wahlkreissieger bei 3 Sitzen). Die übrigen 2 Sitze gehen der Reihe nach über die Landesliste an Selin und Anton. Lasse wird auf der Liste übersprungen, weil er schon einen Sitz hat. Mira geht leer aus.\n\n**d)** Mit nur 2 Wahlkreisen und 4 % würde Kieselgrund weder die 5 % noch die Ausnahme erfüllen. Die 80 Stimmen fallen bei der Verteilung weg. Berücksichtigt werden dann 880 + 640 + 400 = **1920 Stimmen**.\nFür die anderen ändert sich die Rechnung, weil alle 25 Sitze nur noch unter ihnen verteilt werden. Ihr Anteil wird an 1920 statt an 2000 gemessen und ist dadurch größer, zum Beispiel bei Rosenkai etwa 45,8 % statt 44 %. Für einen Sitz braucht man rechnerisch nur noch 1920 : 25 = 76,8 Stimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Arbeit, alle vier Teile stimmen.\n\n- **a)** Hürde, Entscheidungen und die Begründung der Ausnahme für Kieselgrund sind richtig.\n- **b)** Die Sitze stimmen und die Probe geht auf. Gut gesehen: Kieselgrund hat nur einen Sitz, also kann höchstens einer der drei Wahlkreissieger einziehen.\n- **c)** Richtig: zuerst Lasse, dann Selin und Anton über die Liste.\n- **d)** Du hast richtig erkannt, dass sich die Anteile jetzt auf 1920 Stimmen beziehen. Auch deine Beispielwerte passen.\n\nEines möchte ich noch von dir selbst sehen, nämlich den Fall, bei dem du anfangs an den Vorsprung gedacht hattest.\n\n**Kurze Zusatzaufgabe:** In einem Bundesland stehen der Liste Rosenkai **zwei Sitze** zu. Drei ihrer Leute haben ihren Wahlkreis gewonnen:\n\n| Person | Anteil an den gültigen Erststimmen | Vorsprung vor Platz 2 |\n|---|---|---|\n| Nora | 41 % | 1 Prozentpunkt |\n| Ben | 36 % | 9 Prozentpunkte |\n| Ida | 39 % | 3 Prozentpunkte |\n\nAuf der Landesliste stehen der Reihe nach Ben, Karim, Nora und Ida.\n\n1. Wer bekommt die zwei Sitze, und warum?\n2. Wer säße im Bundestag, wenn der Liste dort **vier** Sitze zustünden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die zwei Sitze bekommen **Nora und Ida**. Die Wahlkreissieger werden nach ihrem Erststimmenanteil gereiht: Nora 41 % > Ida 39 % > Ben 36 %. Bei nur 2 Sitzen geht Ben leer aus, obwohl er den größten Vorsprung hat und auf Listenplatz 1 steht. Der Vorsprung zählt nicht, und der Listenplatz ändert an der Reihung der Wahlkreissieger nichts.\n\n**2.** Bei vier Sitzen sind zuerst alle drei Wahlkreissieger gedeckt: **Nora, Ida und Ben**. Der vierte Sitz geht über die Landesliste. Ben steht zwar oben, hat aber schon einen Sitz, also bekommt ihn **Karim**.\n\nProbe: 3 Wahlkreissitze + 1 Listensitz = 4. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "Beides stimmt. Nora und Ida bekommen die zwei Sitze, weil allein der Erststimmenanteil die Reihenfolge festlegt. Bei vier Sitzen kommt Ben dazu, und der Listensitz geht an Karim.\n\n**Das Lernziel „Aus Zweitstimmen Sitze bestimmen“ hast du gemeistert, und es ist gespeichert.** Du hast die Sitze richtig berechnet, die Fünf-Prozent-Hürde samt Ausnahme angewendet und gezeigt, wie Erststimmen und Landesliste die Sitze besetzen.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach folgt „Die Bedeutung einer Wahl beurteilen“. Wollen wir weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90f8cde4-3d26-56f1-bde2-b9fe7c1cd75e",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "e9b1240d-224c-5a81-91ae-ae830de89d44",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "7ac25b35-b72b-54c2-9e42-da979d703682",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung einer Wahl beurteilen\n\nDu weißt jetzt, wie aus Stimmen Sitze werden. Nun geht es darum, was so ein Ergebnis über den Willen der Menschen aussagt.\n\nIm erfundenen Modellland Seeland wird ein Parlament mit **10 Sitzen** gewählt. Jede Person hat eine Parteistimme, alle abgegebenen Stimmen sind gültig, und die Sitze werden genau im Verhältnis zu den Stimmen verteilt.\n\n| Modelldaten | Küste | Binnenland | Zusammen |\n|---|---|---|---|\n| Wahlberechtigte | 750 | 750 | 1500 |\n| Wählende | 420 | 180 | 600 |\n| Stimmen für Liste Strandweg | 300 | 60 | 360 |\n| Stimmen für Liste Landring | 120 | 120 | 240 |\n\nStrandweg bekommt **6 von 10 Sitzen**. Eine Schülerin fragt im Schulradio: **„Steht jetzt die Mehrheit aller Wahlberechtigten hinter Strandweg?“**\n\nWas würdest du ihr antworten, und mit welcher Zahl würdest du es begründen? Eine erste Einschätzung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9506d0f7-7626-5b96-a46e-56473d3a752c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde ihr antworten: Nein, das kann man aus dem Ergebnis nicht ablesen. Für Strandweg haben nur 360 von 1500 Wahlberechtigten gestimmt, also 360 : 1500 = 24 %. Die 60 % (360 von 600) beziehen sich nur auf die Wählenden, und was die 900 Nichtwählenden wollen, wissen wir nicht.",
+   "coach": [
+    "Genau richtig. Du hast die 24 % aller Wahlberechtigten von den 60 % der Wählenden unterschieden. Und du hast nicht so getan, als wüsstest du, was die 900 Nichtwählenden wollen. Auch ein Nein zu Strandweg lässt sich daraus nämlich nicht ablesen.\n\nJetzt kannst du das an einem neuen Fall selbst durchspielen.\n\n### Gleiche Sitze, gleicher Rückhalt?\n\nIm erfundenen Modellland Tannenfels haben bei zwei aufeinanderfolgenden Parlamentswahlen dieselben beiden Parteien kandidiert. Alle Wahlberechtigten konnten frei wählen. Jede Person hatte eine Parteistimme. Alle abgegebenen Stimmen waren gültig. Die **20 Sitze** wurden genau im Verhältnis zu den Stimmen verteilt.\n\n| Modelldaten | Frühere Wahl | Spätere Wahl |\n|---|---|---|\n| Wahlberechtigte | 4000 | 4000 |\n| Wählende | 3200 | 1200 |\n| Stimmen für Liste Höhenrain | 1760 | 660 |\n| Stimmen für Liste Talgrund | 1440 | 540 |\n\n**a)** Berechne für beide Wahlen die Wahlbeteiligung und den Anteil von Höhenrain an den abgegebenen Stimmen. Wie viele Sitze erhält Höhenrain jeweils?\n\n**b)** Berechne für beide Wahlen, welcher Anteil aller Wahlberechtigten Höhenrain gewählt hat. Erkläre rückwärts von der gleichen Sitzzahl aus, wie sie trotz der gesunkenen Stimmenzahl möglich ist.\n\n**c)** Ein Reporter sagt: „Die fehlenden Stimmen für Höhenrain sind alle zu Talgrund gewechselt.“ Prüfe, was die Tabelle darüber verrät. Nenne eine andere mögliche Erklärung für den Rückgang.\n\n**d)** Beurteile, wie überzeugend die spätere Wahl den politischen Willen aller Wahlberechtigten zeigt. Wäge den gleich gebliebenen Stimmenanteil von Höhenrain gegen die gesunkene Wahlbeteiligung ab. Nenne eine zusätzliche Information, die dein Urteil ändern könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wahlbeteiligung, Stimmenanteil, Sitze**\n- Frühere Wahl: Beteiligung 3200 : 4000 = **80 %**. Höhenrain 1760 : 3200 = **55 %**, also 0,55 · 20 = **11 Sitze**.\n- Spätere Wahl: Beteiligung 1200 : 4000 = **30 %**. Höhenrain 660 : 1200 = **55 %**, also wieder **11 Sitze**.\n- Probe: Talgrund hat jeweils 45 % und 9 Sitze, 11 + 9 = 20.\n\n**b) Anteil an allen Wahlberechtigten**\n- Früher: 1760 : 4000 = **44 %**\n- Später: 660 : 4000 = **16,5 %**\n\nRückwärts gedacht: 11 von 20 Sitzen sind 55 %. Dafür braucht Höhenrain 55 % der **abgegebenen** Stimmen, nicht eine feste Stimmenzahl. Bei 3200 Wählenden sind das 1760 Stimmen, bei 1200 Wählenden nur 660. Höhenrain hat 1100 Stimmen weniger, aber auch insgesamt wurden 2000 weniger abgegeben, und das Verhältnis ist gleich geblieben.\n\n**c) Aussage des Reporters**\nDie Tabelle zeigt das nicht, und als Erklärung für alle fehlenden Stimmen passt es auch nicht zu den Zahlen. Talgrund hat selbst 900 Stimmen verloren (1440 auf 540). Insgesamt haben beide Parteien weniger Stimmen, und es gibt 2000 Nichtwählende mehr (800 auf 2800). Einzelne Wechsel in beide Richtungen kann man aber nicht ausschließen, weil die Tabelle nur Summen zeigt und nicht, wer wie gewählt hat.\nEine andere mögliche Erklärung: Viele frühere Höhenrain-Wählende sind diesmal nicht zur Wahl gegangen, zum Beispiel weil sie unzufrieden waren oder den Ausgang schon für sicher hielten. Das ist aber nur eine Vermutung.\n\n**d) Urteil**\nIch finde, die spätere Wahl zeigt den Willen aller Wahlberechtigten nur wenig überzeugend. Dafür, dass sie etwas aussagt, spricht: Alle konnten frei wählen, die Sitze entsprechen genau den Stimmen, und Höhenrain hat wieder 55 % der Wählenden. Die 11 Sitze sind also nach den Regeln zustande gekommen und gültig.\nDagegen spricht aber, dass nur 30 % gewählt haben und nur 16,5 % aller Wahlberechtigten für Höhenrain gestimmt haben. Von 70 % wissen wir nicht, was sie wollen. Der gleiche Anteil heißt deshalb nicht, dass der Rückhalt gleich geblieben ist. Das wiegt für mich schwerer.\nMein Urteil könnte sich durch eine repräsentative Befragung der Nichtwählenden ändern. Wenn sie zeigt, dass sie die Parteien auch ungefähr im Verhältnis 55 : 45 bevorzugen, würde ich das Ergebnis für deutlich aussagekräftiger halten. Wenn die meisten Talgrund oder keine der beiden wollen, noch weniger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind gelungen.**\n\n- **a) und b)** Deine Werte stimmen. Du hast klar erklärt, dass für die Sitze der Anteil an den abgegebenen Stimmen zählt und nicht die Stimmenzahl.\n- **c)** Gut geprüft: Auch Talgrund hat Stimmen verloren, und Summen zeigen keine Wählerwanderung. Deine Alternative hast du richtig als Vermutung gekennzeichnet.\n- **d)** Du hast beide Seiten abgewogen und eine passende Zusatzinformation genannt. Wer die gleichen Chancen zur Teilnahme stärker gewichtet, könnte begründet auch anders urteilen.\n\n**Das Lernziel „Die Bedeutung einer Wahl beurteilen“ hast du gemeistert, und es ist gespeichert.**\n\nAls Nächstes kommt die Prüfung **„Wahlabend im Studio der Schülerzeitung“** mit höchstens 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst sie einmal zusammen ab. Möchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ac25b35-b72b-54c2-9e42-da979d703682",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wahlabend im Studio der Schülerzeitung\n\n**Prüfung, höchstens 12 Punkte.** Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\nDie Schülerzeitung berichtet über eine nachgespielte Bundestagswahl. Alle Zahlen sind Modelldaten.\n\n**Aus der Vorbereitung.** Die Redaktion hat drei Vorschläge gesammelt. Sie sollen unabhängig voneinander geprüft werden. Für die eigentliche Modellwahl wurden sie verworfen.\n\n- I. Alle Wahlberechtigten dürfen abstimmen. Wer kandidieren möchte, muss zusätzlich ein Grundstück besitzen.\n- II. Alle haben gleich viele Stimmen mit gleichem Gewicht. Die Stimmen bestimmen eine Gruppe von Wahlleuten. Diese dürfen danach selbst entscheiden, wer ins Parlament kommt.\n- III. Niemand kann erkennen, wie einzelne Beschäftigte eines Betriebs wählen. Der Betriebsleiter droht jedoch allen mit dem Verlust ihrer freien Samstage, falls seine bevorzugte Partei im Ort verliert.\n\n**Das Ergebnis der Modellwahl.** Alle 28 000 Wahlberechtigten konnten frei und unter gleichen Bedingungen wählen. 7 000 nahmen teil. Jede teilnehmende Person gab eine gültige Zweitstimme ab. Es gibt 38 Sitze. Alle Bewerber gehören Parteien an. Keine Ausnahme von der Fünf-Prozent-Hürde greift. Die Sitzrechnung geht ohne Runden auf.\n\n| Partei | Gültige Zweitstimmen bundesweit |\n|---|---|\n| Liste Hafenbogen | 3 500 |\n| Liste Windtor | 1 750 |\n| Liste Kiesweg | 1 050 |\n| Liste Uferlicht | 350 |\n| Liste Deichblick | 210 |\n| Liste Werftplatz | 140 |\n\n**Eine Meldung aus einem Bundesland.** Nur zwei Personen von Kiesweg haben dort ihren Wahlkreis gewonnen.\n\n| Person | Eigene Erststimmen | Alle gültigen Erststimmen im jeweiligen Wahlkreis | Sitz erhalten |\n|---|---|---|---|\n| Jasmin | 168 | 480 | ja |\n| Oskar | 186 | 600 | nein |\n\nDie Meldung ist richtig. Die erste Person auf der Landesliste von Kiesweg ist Nele. Sie hat keinen Wahlkreis gewonnen.\n\n**A.** Prüfe bei Vorschlag I den Grundsatz der allgemeinen Wahl, bei II die unmittelbare und die gleiche Wahl und bei III die freie und die geheime Wahl. Begründe für jeden Grundsatz, ob er eingehalten wird. Erkläre bei jedem Verstoß, wovor der verletzte Grundsatz schützt. Benenne außerdem das in I eingeschränkte Wahlrecht mit dem Fachbegriff.\n\n**B.** Berechne, wie viele Zweitstimmen für die Hürde nötig sind. Entscheide für jede Partei, ob sie an der Sitzverteilung teilnimmt. Deichblick und Werftplatz haben zusammen so viele Stimmen wie Uferlicht. Erkläre, ob ihre Stimmen gültig bleiben und wie sie bei der Berechnung der Hürde und bei der Sitzverteilung zählen. Berechne mit Rechenweg die Sitze aller Parteien. Gib außerdem an, wie viele Sitze eine Partei für mehr als die Hälfte der Sitze mindestens braucht.\n\n**C.** Rekonstruiere aus der Meldung, wie viele Sitze Kiesweg in diesem Bundesland durch Zweitstimmen erhalten haben muss. Erkläre dazu die Aufgabe der Erststimme und berechne die Erststimmenanteile beider Personen. Begründe, warum Oskar trotz seiner höheren Stimmenzahl keinen Sitz bekommen hat. Wer bekäme den dritten Sitz, wenn Kiesweg im selben Land bei unveränderten Wahlkreisergebnissen drei Sitze zustünden?\n\n**D.** Die Redaktion diskutiert die Meldung „Hafenbogen hat eine Sitzmehrheit. Also hat mehr als die Hälfte aller Wahlberechtigten Hafenbogen gewählt.“ Prüfe den ersten Satz mit B. Erkläre dabei, wie sich die Hürde für Hafenbogen auswirkt, obwohl die Partei genau die Hälfte aller gültigen Zweitstimmen hat. Prüfe den zweiten Satz, indem du den Anteil aller Wahlberechtigten berechnest, die Hafenbogen ihre Zweitstimme gegeben haben.\n\nBerechne die Wahlbeteiligung und die Zahl der Menschen, die nicht gewählt haben. Lässt das Ergebnis erkennen, ob eine Mehrheit aller Wahlberechtigten Hafenbogen bevorzugt? Begründe dein Urteil mit den Zahlen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die drei Vorschläge**\n\n**I. Allgemeine Wahl:** verletzt. Alle dürfen zwar wählen, aber kandidieren darf nur, wer ein Grundstück besitzt. Eingeschränkt ist das **passive Wahlrecht**. Der Grundsatz schützt davor, dass ganze Gruppen, hier Menschen ohne Grundbesitz, vom Wählen oder Gewähltwerden ausgeschlossen werden.\n\n**II. Unmittelbare Wahl:** verletzt. Zwischen die Wählenden und das Parlament treten Wahlleute, die frei entscheiden dürfen. Der Grundsatz schützt davor, dass andere das Wählervotum verändern oder übergehen.\n**Gleiche Wahl:** nach der Beschreibung eingehalten, weil alle gleich viele Stimmen mit gleichem Gewicht haben.\n\n**III. Freie Wahl:** verletzt. Der Betriebsleiter droht mit einem Nachteil und übt so Druck auf die Entscheidung aus. Der Grundsatz schützt davor, durch Zwang oder Drohungen zu einer bestimmten Wahl gedrängt zu werden.\n**Geheime Wahl:** eingehalten, weil niemand erkennen kann, wie die Einzelnen wählen. Die Drohung wirkt trotzdem, weil sie alle gemeinsam trifft.\n\n**B. Hürde und Sitze**\n\nGültige Zweitstimmen: 3500 + 1750 + 1050 + 350 + 210 + 140 = 7000. Davon 5 %: **350**.\n\n- Es nehmen teil: Hafenbogen, Windtor, Kiesweg und Uferlicht (genau 350, also „mindestens 5 %“ erfüllt).\n- Es nehmen nicht teil: Deichblick (210 = 3 %) und Werftplatz (140 = 2 %).\n\nDeichblick und Werftplatz haben zusammen zwar 350 Stimmen, aber die Hürde gilt für jede Partei einzeln. Ihre Stimmen bleiben **gültig** und zählen bei den 7000 für die Berechnung der Hürde mit. Bei der Sitzverteilung werden sie nicht berücksichtigt.\n\nFür die Verteilung: 7000 − 350 = 6650 Stimmen, und 6650 : 38 = 175 Stimmen je Sitz.\n- Hafenbogen: 3500 : 175 = **20**\n- Windtor: 1750 : 175 = **10**\n- Kiesweg: 1050 : 175 = **6**\n- Uferlicht: 350 : 175 = **2**\n\nProbe: 20 + 10 + 6 + 2 = 38. Für mehr als die Hälfte braucht man mindestens **20 Sitze** (die Hälfte sind 19).\n\n**C. Die Meldung**\n\nMit der Erststimme wählt man eine Person im Wahlkreis. Wie viele Sitze die Partei bekommt, richtet sich aber nach den Zweitstimmen. Wahlkreissieger brauchen diese Deckung und werden nach ihrem Erststimmenanteil gereiht.\n\n- Jasmin: 168 : 480 = **35 %**\n- Oskar: 186 : 600 = **31 %**\n\nKiesweg muss in diesem Land durch Zweitstimmen **genau 1 Sitz** haben. Bei 0 Sitzen hätte auch Jasmin keinen bekommen, bei 2 oder mehr wäre auch Oskar eingezogen. Oskar hat zwar mehr Stimmen, aber den kleineren Anteil, deshalb steht er hinter Jasmin.\n\nBei drei Sitzen bekämen zuerst Jasmin und Oskar einen. Den **dritten** bekäme **Nele** als Erste auf der Landesliste.\n\n**D. Die Schlagzeile**\n\n**Erster Satz:** Er stimmt, denn Hafenbogen hat 20 von 38 Sitzen. Die Partei hat 3500 : 7000 = 50 % aller gültigen Zweitstimmen. Weil die 350 Stimmen von Deichblick und Werftplatz bei der Verteilung wegfallen, ist ihr Anteil dort 3500 : 6650 ≈ 52,6 %. Daraus werden 20 Sitze. Ohne die Hürde wären es bei 50 % nur 19 gewesen, also keine Mehrheit.\n\n**Zweiter Satz:** Er stimmt nicht. 3500 : 28 000 = **12,5 %** aller Wahlberechtigten haben Hafenbogen ihre Zweitstimme gegeben.\n\nWahlbeteiligung: 7000 : 28 000 = **25 %**. Nicht gewählt haben 28 000 − 7000 = **21 000** Menschen.\n\nOb eine Mehrheit aller Wahlberechtigten Hafenbogen bevorzugt, lässt sich daraus **nicht erkennen**. Dafür wären mehr als 14 000 Menschen nötig. Belegt sind nur 3500 Stimmen, und was die 21 000 Nichtwählenden wollen, wissen wir nicht. Es wäre also auch falsch zu behaupten, die Mehrheit sei gegen Hafenbogen. Die Sitzmehrheit ist nach den Regeln gültig zustande gekommen, sagt aber wenig über den Rückhalt bei allen Wahlberechtigten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Wahlgrundsätze | 3 / 3 | Alle fünf Grundsätze richtig geprüft, Schutzzwecke erklärt, passives Wahlrecht benannt |\n| **B** Hürde und Sitze | 3 / 3 | Hürde je Partei angewendet, ausgeschiedene Stimmen richtig behandelt, Sitze und Mehrheit korrekt |\n| **C** Wahlkreis | 3 / 3 | Anteile statt Stimmenzahlen verglichen, genau 1 gedeckten Sitz erschlossen, Nele genannt |\n| **D** Schlagzeile | 3 / 3 | Wirkung der Hürde erklärt, 12,5 %, 25 % und 21 000 berechnet, vorsichtig geurteilt |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösung stimmt damit im Ergebnis überein. Bei D zeigt die Musterlösung zusätzlich die beiden Extremfälle, mit denen man „weder belegt noch ausgeschlossen“ beweisen kann:\n- Würden alle 21 000 Nichtwählenden Hafenbogen bevorzugen, wäre das schon mehr als die Hälfte aller 28 000 Wahlberechtigten.\n- Würde niemand von ihnen die Partei bevorzugen, kämen höchstens die 7 000 Wählenden infrage.\n\nAls Nächstes steht **„Aufgaben und Programme von Parteien untersuchen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 16.2
+   }
+  }
+ ]
+}

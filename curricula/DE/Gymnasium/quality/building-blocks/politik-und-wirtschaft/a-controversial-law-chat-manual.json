@@ -1,0 +1,1205 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "68386f5d-4240-5166-b3cc-872e77624784",
+ "label": "a-controversial-law",
+ "title": "Ein Gesetz im Streit",
+ "taskId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+ "contentSha256": "sha256:dff83f98726ae4b06e9e57aa97c7622276e6934c37e7bc0b3b4b9138e2456f36",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbd6598b2093b4b9ded7c181f0152965fee5dc007afeb0639ff516bfd7c23783"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0f433701",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "a-controversial-law",
+   "how-political-parties-change",
+   "who-young-people-follow"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 40,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-blocks-0f433701/manual/walk-manual-transcript-40.json",
+   "finalSha256": "sha256:a6c3cb44a8d958407ae55b1241e9aebc46c3597776d1a13721a5cf81055ebd59",
+   "sha256": "sha256:808ef08b9fcc231a5aa1b65ab11300b5b0da678da8e98ab71db9da49b191dda1",
+   "bytes": 176247,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:86f244a48b053e735b026101697e14f4db4b496f2eb97ddad508a80e3c9fcea6",
+    "rubricRevision": "sha256:e8e9ee18ffe1856a08b7dec65d1efd8f0b25333bf558ace4c3ee379ed5d76b77",
+    "fingerprint": "sha256:2d86c7a7935ae6e131c95478f39efd202259b094ce10faee09bdefa0d722168b",
+    "passedAt": "2027-01-01T12:49:18.615792Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:86f244a48b053e735b026101697e14f4db4b496f2eb97ddad508a80e3c9fcea6",
+    "rubricRevision": "sha256:e8e9ee18ffe1856a08b7dec65d1efd8f0b25333bf558ace4c3ee379ed5d76b77",
+    "fingerprint": "sha256:2d86c7a7935ae6e131c95478f39efd202259b094ce10faee09bdefa0d722168b",
+    "passedAt": "2027-01-01T12:49:18.615792Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+   "toTitle": "Parteitypen und den Wandel eines Parteiensystems erklären",
+   "to": {
+    "block": "how-political-parties-change",
+    "unitId": "95f3fd19-2ac8-5056-9e05-0952988cddbb"
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 12,
+   "goalId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 14,
+   "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:45:08.378Z",
+   "endedAt": "2027-01-01T12:46:18.214Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:46:19.085Z",
+   "endedAt": "2027-01-01T12:49:44.080Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "36ce46a9-06ea-50c8-9f88-1ee666ec015f": "Form, Prozess und Inhalt der Politik unterscheiden",
+  "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4": "Einen politischen Konflikt untersuchen",
+  "dd368f6a-cb78-52b6-8092-4ff9da71105b": "Einen politischen Beitrag schreiben",
+  "f8f48c06-5a52-5824-8685-600674d04ddc": "Ein Zuschlag zum Schulanfang",
+  "4c6c89c9-4933-536d-8824-8c1e19f2cea6": "Parteitypen und den Wandel eines Parteiensystems erklären",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "9f1081da-e332-5a2a-a0a3-a892ef06e71a": "Parteien zwischen Gemeinwohl und Klientel beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.9553,
+  "learnerUsd": 0.1517,
+  "totalUsd": 1.107
+ },
+ "startedAt": "2027-01-01T12:45:08.378Z",
+ "finishedAt": "2027-01-01T12:49:44.080Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe deinen Lernstand geladen, wir steigen direkt ein.\n\nDein aktives Lernziel: Form, Prozess und Inhalt der Politik unterscheiden\n\nDu hast schon untersucht, wie Einfluss im Gesetzgebungsprozess wirkt. Jetzt geht es darum, einen solchen Streit zu sortieren.\n\n**Der Fall (erfundenes Modellland):** Die Regierung will nächtliche Lieferungen in Wohngebieten ganz verbieten.\n\n- Parlament und Länderkammer müssen beide zustimmen. In der Länderkammer sitzen die Landesregierungen.\n- Ein Anwohnerverband legt Berichte über nächtlichen Lärm vor, und das Parlament stimmt dem Verbot zu.\n- Mehrere Landesregierungen fürchten Lieferstaus am Morgen. Sie haben zusammen genug Stimmen, um das Gesetz aufzuhalten, und kündigen das an.\n- Ein Händlerverband führt Abgeordneten und Ländervertretern vor, wie man hinter geschlossenen Toren entlädt.\n- Am Ende gilt das Verbot nur für das Entladen im Freien. Beide Kammern stimmen zu.\n\n**Wie kam die Ausnahme ins Gesetz?** Dafür helfen drei Fragen:\n\n| Frage | Fachbegriff |\n|---|---|\n| Wer darf was entscheiden? (Regeln, Institutionen) | **Polity** (Form) |\n| Wer setzt sich wofür ein? (Interessen, Einfluss, Mehrheiten) | **Politics** (Prozess) |\n| Was soll gelten? (Ziel, Maßnahme, Lösung) | **Policy** (Inhalt) |\n\n**Probier es selbst:** Wie kam die Ausnahme zustande? Erkläre es mit allen drei Seiten und vor allem damit, wie sie **aufeinander wirken**. Eine erste Idee in eigenen Worten reicht.\n\nWenn dir das noch zu neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Weil die Länderkammer zustimmen muss (Polity), konnten die Landesregierungen mit ihren Stimmen drohen, und so hatten ihre Sorge vor Lieferstaus und die Vorführung der Händler Gewicht gegen die Lärmberichte der Anwohner (Politics). Um trotzdem eine Mehrheit in beiden Kammern zu bekommen, wurde der Inhalt vom Totalverbot auf ein Verbot nur fürs Entladen im Freien geändert (Policy), weil hinter geschlossenen Toren weiter geliefert werden kann.",
+   "coach": [
+    "**Das sitzt. Ich habe das Lernziel als gemeistert gespeichert.**\n\n- **Sauber getrennt:** Die Zustimmungspflicht ist Polity, der Streit mit Drohung, Berichten und Vorführung ist Politics, die geänderte Regel ist Policy.\n- **Gut verknüpft:** Erst die Regel macht die Drohung der Landesregierungen zum Machtmittel.\n- **Zum Schärfen:** Die Wirkung läuft auch rückwärts. Der neue Inhalt verändert den Streit, denn erst mit der Ausnahme finden sich in beiden Kammern Mehrheiten. Das hast du mit „um trotzdem eine Mehrheit zu bekommen“ schon angelegt.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach käme „Einen politischen Konflikt untersuchen“.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zu diesem Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist in der Kartenansicht bereit. Beantworte und bewerte sie dort, und schreib mir danach wieder „weiter“. Dann geht es mit „Einen politischen Konflikt untersuchen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "68386f5d-4240-5166-b3cc-872e77624784",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen politischen Konflikt untersuchen\n\nEben hast du erklärt, wie eine Ausnahme ins Gesetz kam. Jetzt untersuchst du einen Konflikt gründlicher und beurteilst auch sein Ergebnis.\n\n**Der Fall (erfunden, Modelldaten):** Eine Fähre verbindet eine Insel im Modellland mit dem Festland eines Nachbarstaats.\n\n- Möglich sind Fahrten (hin und zurück) morgens, mittags und abends. Der Inselrat beschließt **morgens und abends**.\n- Auszubildende brauchen morgens und abends die Fähre. Sie sagen: Wer auf der Insel lebt, soll dieselben Berufe lernen können wie andere. Sie haben Betriebe als Unterstützer gewonnen, die belegen, dass ohne Abendtermin die Ausbildung ausfallen müsste.\n- Ein Patientenverband will den Mittagstermin, sonst müsste man nach einer Behandlung bis abends warten. Er legt Wartezeiten vor.\n- Gesetzlich müssen immer zwei ausgebildete Kräfte an Bord sein.\n- Jeder Termin kostet 640 Euro, der Rat hat täglich 960 Euro.\n- Der Nachbarstaat zahlt täglich 320 Euro dazu, wenn die Fähre morgens fährt. Seine Betriebe brauchen die Auszubildenden.\n- Die Ratsmehrheit begründet ihre Wahl damit, dass sonst die Ausbildung ausfiele.\n\n**Worauf du schaust:**\n1. **Beteiligte:** Was ist ihr *Interesse* (welcher Vorteil oder Nachteil) und was ihr *Wert* (was grundsätzlich zählen soll)?\n2. **Machtmittel:** Womit beeinflusst jemand die Entscheidung?\n3. **Bedingungen:** Was setzen Recht, Geld und internationale Lage für Grenzen?\n4. **Gemeinwohl:** Welche Folgen hat der Beschluss, und wie bewertest du sie?\n\n**Deine Aufgabe:** Warum ging der Streit so aus, und dient das Ergebnis dem Gemeinwohl? Geh die vier Punkte in eigenen Worten durch. Du kannst auch erst mit einem Teil anfangen, oder ich erkläre dir zuerst ein Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen politischen Konflikt untersuchen\n\nDie Leitfrage lautet: **Warum geht ein Streit gerade so aus, und ist das Ergebnis gut für die Allgemeinheit?** Dazu ein erfundener Fall, alle Beträge sind Modelldaten.\n\n**Die Fähre zur Insel**\n\nEine Fähre verbindet eine Insel im Modellland mit dem Festland eines Nachbarstaats. Möglich sind drei Termine am Tag: morgens, mittags und abends. Bei jedem Termin fährt sie einmal hin und zurück, und Fahrgäste können Hin- und Rückweg auf verschiedene Termine legen.\n\n- **Auszubildende** brauchen die Fähre morgens zur Arbeit und abends zurück. Sie sagen, wer auf der Insel lebt, soll dieselben Berufe lernen können wie andere.\n- **Ein Patientenverband** fordert den Mittagstermin, weil man nach einer Behandlung am Morgen sonst bis zum Abend warten müsste.\n- **Das Gesetz** schreibt zwei ausgebildete Kräfte an Bord vor.\n- **Das Geld:** Jeder Termin kostet 640 Euro. Der Inselrat hat dafür 960 Euro am Tag.\n- **Der Nachbarstaat** zahlt täglich 320 Euro dazu, wenn die Fähre morgens fährt, denn seine Betriebe brauchen die Auszubildenden.\n\n**Deine erste Idee:** Welche Möglichkeiten hat der Inselrat überhaupt, und was steht sich bei seiner Wahl gegenüber?\n\nDu darfst einfach drauflos denken. Wenn du lieber zuerst eine Erklärung möchtest, zum Beispiel zum Unterschied zwischen *Interesse* und *Wert*, sag es. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ohne den Morgentermin kann sich der Rat nur eine Fahrt leisten (960 € reichen nicht für 2 × 640 €), mit ihm kommen 320 € dazu und es gehen genau zwei: 960 + 320 = 1280 €, also morgens + abends oder morgens + mittags. Damit stehen vor allem die Auszubildenden, die morgens und abends brauchen (gleiche Berufschancen), gegen den Patientenverband, der mittags nicht bis zum Abend warten lassen will.",
+   "coach": [
+    "**Das stimmt.** Du hast richtig gerechnet und den Spielraum sauber bestimmt: Mit dem Beitrag sind genau zwei Termine bezahlbar, und offen ist nur, ob der zweite mittags oder abends liegt. Auch den Konflikt triffst du.\n\nEine Ergänzung: Neben dem Geld und dem Nachbarstaat setzt auch das Recht eine Grenze. Wegen der vorgeschriebenen zwei Kräfte darf der Rat die Fähre nicht mit nur einer Person billiger fahren lassen.\n\nNun zum Ausgang:\n\n- Der Patientenverband legt dem Rat Wartezeiten vor.\n- Die Auszubildenden gewinnen Betriebe als Unterstützer. Diese belegen, dass die Ausbildung ohne Abendtermin ausfallen müsste.\n- Der Rat wählt **morgens und abends**, und die Mehrheit nennt genau diesen Ausfall der Ausbildung als Grund.\n\n**Womit haben die beiden Seiten versucht, den Rat zu beeinflussen, und warum haben sich die Auszubildenden durchgesetzt?** Sag auch, woran man ihren Einfluss erkennen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beide Seiten haben vor allem mit Informationen und Argumenten versucht, den Rat zu beeinflussen: Der Patientenverband hat Wartezeiten vorgelegt, die Auszubildenden haben sich Betriebe als Verbündete geholt, die belegen, dass ohne Abendfahrt die Ausbildung ausfällt.\n\nDurchgesetzt haben sich die Auszubildenden, glaube ich, aus zwei Gründen. Erstens war ihr Schaden größer: Beim Patientenverband geht es um langes Warten, bei ihnen um den ganzen Ausbildungsplatz, und die Betriebe haben das gestützt. Zweitens hatten sie schon durch das Geld einen Vorteil, weil der Nachbarstaat nur für die Morgenfahrt zahlt und seine Betriebe die Azubis brauchen. Der Morgen allein hilft ihnen aber nichts, sie brauchen auch den Abend für den Rückweg.\n\nIhren Einfluss erkennt man daran, dass die Mehrheit genau den Ausbildungsausfall als Grund nennt, also das Argument, das sie eingebracht haben. Ein sicherer Beweis ist das aber nicht, denn vielleicht hätte der Rat auch ohne sie so entschieden. Dafür müsste man wissen, was er vorher vorhatte.",
+   "coach": [
+    "**Sehr gut erklärt.** Du trennst den Grund, den die Mehrheit nennt, von einem Beweis, dass er wirklich den Ausschlag gab. Auch dass der Morgen allein den Auszubildenden nichts nützt, ist genau beobachtet.\n\nZwei Dinge würde ich schärfen:\n\n- **Machtmittel:** Die Auszubildenden haben nicht nur argumentiert, sondern mit den Betrieben auch **Verbündete** gewonnen. Unterstützung zu organisieren ist ein eigenes Machtmittel.\n- **Nachbarstaat:** Sein Geld hängt nur an der Morgenfahrt. Zwischen Mittag und Abend legt es den Rat nicht fest.\n\nJetzt ein neuer Fall, in dem du alles selbst zusammenführst, auch die Frage nach dem Gemeinwohl.\n\n**Wohin mit der Apfelernte?**\n\nIn einer erfundenen Region des Modelllands entscheidet das Regionalparlament über eine einmalige Hilfe für Obstbetriebe. Alle Beträge sind Modelldaten.\n\nEin Gesetz des Modelllands erlaubt der Region, gemeinsame Anlagen zu bezahlen. Direkte Zahlungen an einzelne Betriebe sind ausgeschlossen. Die Region kann 96 000 Euro ausgeben. Ein gemeinsames Kühlhaus kostet 88 000 Euro, eine Anlage zum Trocknen von Äpfeln 78 000 Euro. Die Region kann keine weiteren Mittel beschaffen.\n\nEin **Verband der Obstbetriebe** verlangt das Kühlhaus. Damit könnte er frische Äpfel länger lagern und zu verschiedenen Zeiten verkaufen. Er legt dem Parlament Verträge mit Käufern im Nachbarstaat vor. Diese nehmen die frischen Äpfel nur ab, wenn sie bis zur Lieferung gekühlt bleiben. Der Verband verweist auf die Sicherheit der Arbeitsplätze.\n\nEin **Verein gegen Lebensmittelverschwendung** wirbt mit einer öffentlichen Ausstellung für die Trockenanlage. Sie könnte auch Äpfel mit Druckstellen verarbeiten, die sich für den Verkauf als frisches Obst nicht eignen. Der Verein will mit den Früchten und dem Wasser, das beim Anbau nötig war, sparsam umgehen.\n\nDas Parlament beschließt das Kühlhaus. Sein Bericht nennt die vorgelegten Verträge als ausschlaggebend. Wie viele Arbeitsplätze von diesen Verträgen abhängen und wie viele Äpfel bisher verderben, ist unbekannt.\n\n**a)** Vergleiche Verband und Verein nach Interesse, Wert und Machtmittel. Erkläre, für wessen Einfluss es einen Beleg gibt.\n\n**b)** Arbeite die rechtliche, die wirtschaftliche und die internationale Bedingung heraus. Erkläre mit einer Rechnung, welche Möglichkeiten das Parlament hatte.\n\n**c)** Eine Zeitung schreibt: „Die Käufer im Nachbarstaat haben der Region das Kühlhaus vorgeschrieben.“ Prüfe die Aussage. Erkläre, was der Wegfall der Kühlbedingung für die Kaufverträge ändert und welche Wahl das Parlament weiterhin hat.\n\n**d)** Beurteile, ob der Beschluss dem Gemeinwohl dient. Trenne die erwarteten Wirkungen von ihrer Bewertung. Wäge die stärksten Gründe beider Seiten ab und nenne eine fehlende Angabe, die dein Urteil ändern könnte.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten, Stichpunkte mit Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Verband und Verein**\n\n- **Verband der Obstbetriebe:** Sein Interesse ist, frische Äpfel länger zu lagern, sie zu verschiedenen Zeiten zu verkaufen und die Verträge zu erfüllen. Als Wert führt er die Sicherheit der Arbeitsplätze an. Sein Machtmittel sind Informationen, nämlich die vorgelegten Verträge, die zeigen, dass wirtschaftlich etwas davon abhängt.\n- **Verein gegen Lebensmittelverschwendung:** Sein Interesse ist, dass die Trockenanlage gebaut wird und auch Äpfel mit Druckstellen genutzt werden. Sein Wert ist Nachhaltigkeit, also sparsam mit Früchten und Wasser umzugehen. Sein Machtmittel ist Öffentlichkeit durch die Ausstellung.\n- **Beleg für Einfluss:** Einen Beleg gibt es nur beim Verband, weil der Bericht seine Verträge als ausschlaggebend nennt. Das ist aber die Darstellung des Parlaments und kein sicherer Beweis. Beim Verein wissen wir nicht, ob die Ausstellung etwas bewirkt hat. Dass er verloren hat, heißt nicht, dass er gar keinen Einfluss hatte.\n\n**b) Bedingungen**\n\n- **Rechtlich:** Nur gemeinsame Anlagen sind erlaubt, keine Zahlungen an einzelne Betriebe.\n- **Wirtschaftlich:** Es gibt 96 000 € und keine weiteren Mittel.\n- **International:** Die Käufer im Nachbarstaat nehmen die frischen Äpfel nur gekühlt ab.\n\nRechnung: 88 000 + 78 000 = 166 000 € > 96 000 €, es fehlen 70 000 €. Beides geht also nicht.\nNur Kühlhaus: 96 000 − 88 000 = 8 000 € Rest. Nur Trocknung: 96 000 − 78 000 = 18 000 € Rest.\nDas Parlament konnte also das Kühlhaus bauen, die Trockenanlage bauen oder keine von beiden.\n\n**c) Zeitungsaussage**\n\nDie Aussage stimmt so nicht. Die Käufer stellen nur eine Bedingung für ihren eigenen Kauf und können dem Parlament nichts vorschreiben. Sie machen das Kühlhaus aber attraktiver, weil ohne Kühlung die Verträge nicht erfüllt werden können. Das ist Druck, kein Zwang.\nFällt die Kühlbedingung weg, könnten die Äpfel auch ungekühlt an die Käufer geliefert werden, und die Verträge hingen nicht mehr am Kühlhaus. Das Parlament hätte weiterhin dieselbe Wahl: Kühlhaus, Trocknung oder nichts. Das Kühlhaus könnte trotzdem sinnvoll sein, um zu verschiedenen Zeiten zu verkaufen.\n\n**d) Gemeinwohl**\n\n- **Erwartete Wirkungen:** Mit Kühlhaus können die Verträge erfüllt werden, die Einnahmen und vielleicht Arbeitsplätze sichern. Äpfel mit Druckstellen bleiben aber vermutlich weiter ungenutzt. Mit der Trocknung wäre es umgekehrt: weniger Verschwendung, aber die Frischapfelverträge wären ohne Kühlung gefährdet.\n- **Bewertung:** Ich halte den Beschluss vorläufig für vertretbar. Der stärkste Grund dafür sind die konkreten Verträge, von denen Einkommen in der Region abhängt, und die Anlage ist gemeinschaftlich. Der stärkste Grund dagegen ist, dass Früchte und Wasser verschwendet werden, was über die Obstbetriebe hinaus alle betrifft. Ich gewichte die Verträge höher, weil der Nutzen belegt ist, während wir nicht wissen, wie viel überhaupt verdirbt. Ein Nachteil ist, dass vor allem die Betriebe profitieren, die an diese Käufer liefern.\n- **Fehlende Angabe:** die Menge der Äpfel, die bisher verderben. Wenn zum Beispiel ein großer Teil der Ernte wegen Druckstellen weggeworfen wird und nur wenige Arbeitsplätze an den Verträgen hängen, würde ich eher für die Trockenanlage stimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Starke Abgabe.** Nach meiner Einschätzung beherrschst du das Lernziel „Einen politischen Konflikt untersuchen“, und das ist gespeichert.\n\nBesonders gut gelungen:\n- **Einfluss:** Du unterscheidest, was der Bericht nennt, von dem, was bewiesen ist, und schließt beim Verein nicht aus der Niederlage auf fehlenden Einfluss.\n- **Spielraum:** Deine Rechnung stimmt, und du hast auch „keine von beiden“ als Möglichkeit gesehen.\n- **Zeitung:** Du trennst die Kaufbedingung der Käufer von der Entscheidung des Parlaments.\n- **Urteil:** Du trennst Wirkungen und Bewertung, sagst, was du höher gewichtest, und nennst, was dein Urteil kippen würde.\n\nEin Tipp zum Schärfen: Du schreibst, der Nutzen des Kühlhauses sei belegt. Belegt ist, dass die Verträge an der Kühlung hängen. **Wie groß** der Nutzen ist, bleibt offen, weil die Zahl der abhängigen Arbeitsplätze unbekannt ist. Auch diese Angabe könnte dein Urteil ändern.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema **„Einen politischen Beitrag schreiben“** dran, also ein Kommentar oder eine Rede zu einer Streitfrage.\n\n**Möchtest du jetzt die Karte machen, oder hast du noch Fragen zum Fall?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd368f6a-cb78-52b6-8092-4ff9da71105b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen politischen Beitrag schreiben\n\nBeim Fährenfall hast du einen Streit untersucht. Jetzt beziehst du selbst Position und versuchst, andere zu erreichen.\n\n**Vier Dinge machen einen guten Beitrag aus**\n\n1. **Publikum:** Wer hört oder liest das, und was muss diese Person wissen?\n2. **Beleg:** eine nachprüfbare Angabe, mit einer Erklärung, *warum* sie für deine Forderung spricht.\n3. **Stärkstes Gegenargument:** nicht der bequemste Einwand, sondern der, der dir am meisten zu schaffen macht.\n4. **Form:** Eine **Rede** muss beim Zuhören sofort verständlich sein, mit kurzen Sätzen und direkter Ansprache. Ein **Kommentar** wird gelesen, muss in den Streit einführen und kann genauer vergleichen.\n\n**Probier es an diesem erfundenen Fall**\n\nEin leer stehendes Postgebäude soll der Jugend zugutekommen. Die Mehrheit im Rat will dort einen Proberaum für Bands, eine kleinere Gruppe einen ruhigen Lernraum. Für beides ist das Gebäude zu klein. In der Nähe gibt es keinen öffentlich zugänglichen Lernraum. Im Jugendhaus können Bands an einem Abend pro Woche proben, und alle Termine sind belegt.\n\nDu sollst in der öffentlichen Ratssitzung **für den Lernraum** sprechen. Es hören Ratsmitglieder und Jugendliche zu.\n\n**Was ist der stärkste Einwand gegen dich, und wie würdest du ihm antworten?** Ein paar Sätze in deinen eigenen Worten reichen, die ganze Rede kommt später."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der stärkste Einwand ist: „Die Bands können jetzt nur an einem Abend pro Woche proben, und alles ist belegt. Zum Lernen braucht man dagegen nur Ruhe, und die hat man auch zu Hause.“ Ich würde antworten, dass nicht alle zu Hause einen ruhigen Platz haben, zum Beispiel wer sich das Zimmer mit Geschwistern teilt, und dass es in der Nähe gar keinen öffentlichen Lernraum gibt, während die Bands wenigstens einen Abend haben. Ihren Mangel gebe ich aber zu, und ich weiß nicht, wie viele Jugendliche den Lernraum wirklich nutzen würden.",
+   "coach": [
+    "**Das ist ein guter Kern.** Du nimmst den Mangel der Bands ernst, statt ihn kleinzureden, und deine Antwort mit den geteilten Zimmern zeigt, *wem* ohne Lernraum etwas fehlt. Dass du die unbekannte Nachfrage offen benennst, ist redlich.\n\nEin Tipp: Sprich deinen **Maßstab** aus, etwa: „Wo es noch gar kein Angebot gibt, ist die Lücke dringender als dort, wo es ein knappes gibt.“ Dann wird aus dem Vergleich ein Argument.\n\nJetzt schreibst du selbst, mit einem neuen Fall.\n\n**Ein Dach für den Skateplatz?**\n\nIn einer erfundenen Gemeinde reicht das Geld entweder für ein Dach über dem Skateplatz oder für eine Beleuchtung des Fußwegs dorthin. Der Gemeinderat entscheidet nächste Woche.\n\nDas Jugendbüro hat im vergangenen Herbst die Nutzung beobachtet. An Regentagen blieb der Platz wegen der rutschigen Fläche geschlossen. An trockenen Tagen war er bis in den Abend geöffnet. Der einzige Fußweg zum Platz ist unbeleuchtet. Bei einer Befragung vor Ort berichteten Jugendliche, dass sie bei Dunkelheit früher nach Hause gehen, weil sie auf dem Weg die Stufen schlecht erkennen. Wie viele Jugendliche deshalb gar nicht erst kommen, wurde nicht erhoben.\n\nDie Jugendvertretung fordert mehrheitlich ein Dach. In der öffentlichen Sitzung des Gemeinderats soll ein Mitglied **für die Beleuchtung** sprechen.\n\n**a)** Formuliere den stärksten Grund für das Dach in einem Satz. Erkläre, warum die Aussage „Die anderen wollen beim Skaten bloß nicht nass werden“ den Grund verfehlt.\n\n**b)** Schreibe für das Mitglied eine kurze Rede an den Gemeinderat. Begründe die Beleuchtung mit einem Befund, antworte auf den stärksten Einwand und schließe mit einer konkreten Bitte.\n\n**c)** Begründe an zwei Stellen deiner Rede, wie du die Zuhörenden erreichen willst. Gib jeweils das sprachliche Mittel und die beabsichtigte Wirkung an.\n\n**d)** Das Mitglied möchte auch die Haushalte erreichen, die nicht zur Sitzung kommen. Wähle dafür selbst eine Form, zum Beispiel einen Kommentar in der Gemeindezeitung, einen Aushang am Fußweg oder einen kurzen Beitrag für das Lokalradio. Schreibe eine Überschrift oder Ansage und einen Einstieg aus zwei Sätzen. Begründe Form und Einstieg mit Blick auf dieses Publikum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Stärkster Grund für das Dach**\n\nMit Dach wäre der Platz wahrscheinlich auch an Regentagen nutzbar, an denen er laut Jugendbüro wegen der Rutschgefahr geschlossen bleibt, sodass an diesen Tagen überhaupt erst gefahren werden könnte.\n\n„Die anderen wollen bloß nicht nass werden“ verfehlt das, weil es nicht um Bequemlichkeit geht. Der nasse Platz ist rutschig und deshalb ganz zu, auch für Leute, denen Nässe egal ist.\n\n**b) Rede**\n\n„Sehr geehrte Ratsmitglieder, liebe Jugendliche,\nstellt euch den Heimweg vom Skateplatz vor. Es ist dunkel. Vor euch sind Stufen, und ihr seht sie schlecht.\nGenau das haben Jugendliche bei der Befragung vor Ort berichtet. Deshalb gehen sie früher nach Hause, obwohl der Platz noch offen ist. Es ist der einzige Weg dorthin, niemand kann ausweichen.\nViele von euch sagen: Bei Regen ist der Platz ganz zu, mit Dach könnten wir fahren. Das stimmt, und das wiegt schwer. Aber der Regen sperrt den Platz nur an nassen Tagen. Der dunkle Weg betrifft alle, die nach Einbruch der Dunkelheit kommen oder gehen, auch an trockenen Tagen. Und ein geschlossener Platz ist ärgerlich, eine übersehene Stufe kann zu einem Sturz führen. Sicherheit geht für mich vor.\nDeshalb meine Bitte: Beschließen Sie nächste Woche die Beleuchtung des Fußwegs.“\n\nKurz geprüft: Ich behaupte nicht, dass mit Licht mehr Jugendliche neu kommen, weil das nicht erhoben wurde. Wie oft es regnet, weiß ich auch nicht.\n\n**c) Sprachliche Mittel**\n\n1. „Stellt euch den Heimweg vor. Es ist dunkel.“ Direkte Ansprache und kurze Sätze: Die Zuhörenden sollen sich die Lage vorstellen und sofort verstehen, wo das Problem liegt, auch die, die selbst nie dort waren.\n2. „Ein geschlossener Platz ist ärgerlich, eine übersehene Stufe kann zu einem Sturz führen.“ Gegenüberstellung: Sie soll den Maßstab deutlich machen, nämlich dass Sicherheit mehr zählt als zusätzliche Fahrtage, ohne den Wunsch nach dem Dach lächerlich zu machen.\n\n**d) Aushang am Fußweg**\n\nÜberschrift: **„Sehen Sie diese Stufen auch im Dunkeln?“**\n\nEinstieg: „Jugendliche berichten, dass sie den Skateplatz früher verlassen, weil sie die Stufen auf diesem Weg schlecht erkennen. Nächste Woche entscheidet der Gemeinderat, ob das Geld in eine Beleuchtung oder in ein Dach für den Skateplatz fließt.“\n\nBegründung: Der Aushang erreicht Haushalte, die den Weg nutzen oder in der Nähe wohnen, und zwar genau an der Stelle, um die es geht. Dass er alle Haushalte erreicht, glaube ich aber nicht, dafür wäre die Gemeindezeitung besser. Im Einstieg steht die Frage, weil Vorbeigehende nur kurz hinschauen und es selbst überprüfen können. Danach folgen der Befund und die anstehende Entscheidung mit beiden Möglichkeiten, weil diese Leute den Streit vielleicht noch gar nicht kennen. Die Ansprache mit „Sie“ passt, weil hier vor allem Erwachsene aus den Haushalten gemeint sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Gut gemacht.** Nach meiner Einschätzung beherrschst du auch das Lernziel „Einen politischen Beitrag schreiben“, und das ist gespeichert.\n\nBesonders gelungen:\n- **Stärkster Grund:** Du triffst den Kern, denn es geht darum, ob der Platz überhaupt offen ist, nicht um Bequemlichkeit.\n- **Rede:** Befund, ernst genommener Einwand, Maßstab und eine klare Bitte greifen ineinander.\n- **Redlichkeit:** Du behauptest nichts über neue Besucher oder die Zahl der Regentage.\n- **Aushang:** Du passt Einstieg und Anrede an die Lesenden an und benennst auch, wen du damit nicht erreichst.\n\nZwei Tipps:\n- **Anrede:** Die Rede geht an den Gemeinderat, spricht aber meist die Jugendlichen mit „ihr“ an und erst am Schluss den Rat mit „Sie“. Sprich vor allem den Rat an, etwa: „Stellen Sie sich den Heimweg vor.“\n- **Reichweite:** „Der dunkle Weg betrifft alle, die im Dunkeln kommen oder gehen“ ist gut begründet. Wie viele das sind, bleibt aber offen und könnte ein Gegenargument sein.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach käme die **Prüfung „Ein Zuschlag zum Schulanfang“**. Darin arbeitest du allein, ohne Hilfen, und gibst einmal alles zusammen ab.\n\n**Möchtest du zuerst die Karte machen, direkt mit der Prüfung weitermachen oder noch Fragen stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd368f6a-cb78-52b6-8092-4ff9da71105b",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f8f48c06-5a52-5824-8685-600674d04ddc"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Zuschlag zum Schulanfang\n\nDas ist eine **Prüfung** mit höchstens **12 Punkten**. Du arbeitest allein und gibst alle Teile A bis D zusammen einmal ab. Vorher prüfe und kommentiere ich nichts und gebe keine Hinweise.\n\n---\n\n### Material zum Gesetz\n\nDer Fall ist erfunden. Alle Zahlen sind Modelldaten.\n\nIm Modellland soll ein einmaliger Zuschlag Familien mit wenig Geld helfen, das vorgeschriebene Schulmaterial zu kaufen. Die Tabelle zeigt, was jeder Familie nach ihrem eigenen Beitrag noch fehlt.\n\n| Einkommensgruppe | Familien | Fehlbetrag je Familie |\n|---|---|---|\n| Untere Gruppe | 12 000 | 126 Euro |\n| Obere Gruppe | 24 000 | 84 Euro |\n\nDie Verfassung verlangt, dass vor dem Gesetzesbeschluss die gesamte Finanzierung gesichert ist. Im Staatshaushalt sind 1 512 000 Euro verfügbar. Ein gemeinsamer Fonds mehrerer Staaten, also eine gemeinsame Geldkasse, gibt weitere 1 512 000 Euro dazu, falls jede Familie beider Gruppen mindestens 72 Euro erhält. Weitere Mittel gibt es nicht.\n\nDie Regierung schlägt 84 Euro für jede Familie vor.\n\nNur der Schulausschuss darf den Entwurf vor der Schlussabstimmung ändern. Beide Verbände können ihm vor der Änderung ihre Gründe vortragen.\n\n- Der **Verband Schulbedarf** legt Kaufbelege und Berechnungen zu den Fehlbeträgen vor. „Gebt allein der unteren Gruppe die vollen 126 Euro. Die größte Not geht vor.“\n- Der **Familienbund** überreicht eine öffentliche Unterschriftensammlung für den Regierungsentwurf. „Für alle derselbe Betrag. Damit können alle 24 000 Familien der oberen Gruppe das gesamte Material kaufen.“\n\nDer Ausschuss berichtet anschließend: „Die Unterlagen von Schulbedarf haben uns überzeugt, die untere Gruppe stärker zu unterstützen. Beide Gruppen sollen aber Geld erhalten.“\n\nEr setzt für die untere Gruppe 108 Euro und für die obere 72 Euro fest. Das Parlament kann die geänderte Fassung nur insgesamt annehmen oder ablehnen. Die Mehrheit nimmt sie an. Eine Minderheit hält am Regierungsentwurf fest.\n\n### Aufgaben\n\n**A.** Erkläre den Weg vom Regierungsentwurf zum Gesetz mit den Begriffen Polity, Politics und Policy. Vergleiche dabei die beiden Verbände nach Interesse, Wert und Machtmittel. Prüfe für beide Verbände, ob ihr Einfluss auf die Änderung belegt ist, und erkläre, wie der belegte Einfluss mit den Befugnissen des Ausschusses zusammenwirkte. Nenne außerdem die Möglichkeit, die dem Parlament neben der Annahme blieb.\n\n**B.** Gehe vom beschlossenen Zuschlag von 108 Euro rückwärts. Berechne, wie viel Geld nach der Zahlung an die untere Gruppe für jede Familie der oberen Gruppe bleibt, wenn der Fonds mitzahlt. Erkläre daran, wie die rechtliche, die wirtschaftliche und die internationale Bedingung zusammenwirken. Erzwangen sie gerade die beschlossene Verteilung? Prüfe dazu mit einer Rechnung, ob auch der Regierungsentwurf die Bedingung des Fonds erfüllte und vollständig finanziert war. Berechne außerdem, wie viel der Staat bei der ursprünglichen Forderung von Schulbedarf aus eigenen Mitteln hätte zahlen müssen.\n\n**C.** Ein Abgeordneter sagt: „Die Mehrheit hat zugestimmt. Schon deshalb dient der beschlossene Zuschlag dem Gemeinwohl.“ Prüfe diesen Schluss mit einem weiteren Beleg zum Verfahren. Ermittle für beide Gruppen, welcher Fehlbetrag je Familie nach dem Beschluss und nach dem Regierungsentwurf bleibt. Beurteile den beschlossenen Zuschlag im Vergleich zum Regierungsentwurf anhand von zwei konkurrierenden Maßstäben des Gemeinwohls. Trenne Sachurteil und Werturteil und begründe, welcher Maßstab schwerer wiegt. Nenne eine Veränderung der Lage, die dein Urteil ändern könnte.\n\n**D.** Die Elternzeitung des Modelllands sucht einen Kommentar aus Sicht der parlamentarischen Minderheit. Die meisten Lesenden unterstützen das beschlossene Gesetz. Schreibe für sie einen Kommentar, der für den ursprünglichen Regierungsentwurf eintritt. Gib ihm eine zum Streit passende Überschrift. Begründe diese Position mit zwei Angaben aus dem Material und ihrem Zusammenhang. Gib den stärksten Einwand gegen deine Position fair wieder und antworte darauf. Begründe anschließend außerhalb des Kommentars an einer Stelle deines Textes, warum sich ein Zeitungskommentar für diese Leserschaft eignet und was du damit bei ihr erreichen willst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vom Regierungsentwurf zum Gesetz**\n\n- **Polity (Regeln und Institutionen):** Die Verfassung verlangt eine gesicherte Finanzierung vor dem Beschluss. Nur der Schulausschuss darf den Entwurf ändern, das Parlament kann nur im Ganzen annehmen oder ablehnen.\n- **Politics (der Streit und sein Ablauf):** Die Regierung legt den Entwurf vor, die Verbände werben für ihre Positionen, der Ausschuss ändert, und die Mehrheit beschließt gegen eine Minderheit.\n- **Policy (der Inhalt):** der Zuschlag, erst 84 € für alle, am Ende 108 € für die untere und 72 € für die obere Gruppe.\n\n| | Schulbedarf | Familienbund |\n|---|---|---|\n| Interesse | 126 € allein für die untere Gruppe | Regierungsentwurf, auch die obere Gruppe soll alles kaufen können |\n| Wert | Bedarfsgerechtigkeit: größte Not zuerst | Gleichbehandlung: für alle derselbe Betrag |\n| Machtmittel | Information: Kaufbelege und Berechnungen | öffentliche Unterstützung: Unterschriften |\n\n**Einfluss:** Für Schulbedarf gibt es einen Beleg, weil der Ausschuss sagt, die Unterlagen hätten ihn überzeugt. Das ist seine eigene Darstellung. Durchgesetzt hat sich der Verband nur teilweise, denn auch die obere Gruppe bekommt Geld. Für den Familienbund ist kein Einfluss auf die Änderung belegt. Dass die obere Gruppe weiter Geld bekommt, beweist ihn nicht, ausschließen kann man ihn aber auch nicht.\n\n**Zusammenwirken:** Die Unterlagen konnten wirken, weil der Ausschuss als einzige Stelle ändern durfte und der Verband ihm vor der Änderung seine Gründe vortragen konnte. Das Parlament hätte statt der Annahme nur das ganze Gesetz ablehnen können.\n\n**B. Rechnung und Bedingungen**\n\n- Mit Fonds: 1 512 000 + 1 512 000 = 3 024 000 €\n- Untere Gruppe: 12 000 · 108 = 1 296 000 €\n- Rest: 3 024 000 − 1 296 000 = 1 728 000 €\n- Je obere Familie: 1 728 000 : 24 000 = **72 €**\n\n**Zusammenwirken:** Rechtlich muss alles vor dem Beschluss finanziert sein. Wirtschaftlich hat der Staat nur 1 512 000 €. International gibt der Fonds seine 1 512 000 € nur, wenn jede Familie mindestens 72 € bekommt. Wer 108 € an die untere Gruppe zahlen will, braucht also den Fonds, und dann muss die obere Gruppe mindestens 72 € erhalten. Das geht genau auf.\n\n**Kein Zwang zu dieser Verteilung:** Regierungsentwurf: 36 000 · 84 = 3 024 000 €. 84 € liegt über 72 €, der Fonds zahlt also mit, und alles ist finanziert.\n\n**Ursprüngliche Forderung:** 12 000 · 126 = 1 512 000 €. Die obere Gruppe bekäme nichts, der Fonds zahlt also nicht. Der Staat müsste die **1 512 000 € ganz selbst** tragen. Das wäre gerade noch finanzierbar, aber der Fondsbeitrag ginge verloren.\n\n**C. Gemeinwohl**\n\n**Der Schluss stimmt so nicht.** Die Mehrheit zeigt, dass das Gesetz beschlossen ist, nicht dass es gut für die Allgemeinheit ist. Zum Verfahren: Beide Verbände konnten ihre Gründe vortragen, was für das Verfahren spricht. Das Parlament konnte aber nichts mehr ändern, ein Ja kann also auch heißen „besser als gar nichts“. Außerdem bleibt eine Minderheit beim Entwurf.\n\n| Fehlbetrag je Familie | Beschluss | Regierungsentwurf |\n|---|---|---|\n| Untere Gruppe | 126 − 108 = 18 € | 126 − 84 = 42 € |\n| Obere Gruppe | 84 − 72 = 12 € | 84 − 84 = 0 € |\n\nProbe: Insgesamt fehlen beim Beschluss 216 000 + 288 000 = 504 000 €, beim Entwurf 12 000 · 42 = 504 000 €. Die Summe ist gleich, nur anders verteilt.\n\n- **Sachurteil:** Der Beschluss senkt die größte Lücke von 42 auf 18 €. Dafür hat durch den Zuschlag keine Familie mehr alles beisammen, beim Entwurf wären es 24 000 von 36 000.\n- **Maßstab 1, größte Not zuerst:** spricht für den Beschluss.\n- **Maßstab 2, möglichst viele Familien können das ganze Pflichtmaterial kaufen:** spricht für den Entwurf.\n- **Werturteil:** Ich halte den Beschluss für besser. Maßstab 1 wiegt für mich schwerer, weil 42 € für Familien mit wenig Geld eine viel höhere Hürde sind als 18 € oder 12 €.\n- **Was mein Urteil ändern könnte:** Wenn die Familien auch kleine Restbeträge nicht aufbringen können, die untere Gruppe aber zum Beispiel durch eine Schule oder Spenden die 42 € ersetzt bekäme, wäre ich für den Entwurf.\n\n**D. Kommentar**\n\n**Gleiches Geld, und 24 000 Familien hätten alles beisammen**\n\nBald beginnt die Schule, und der Zuschlag ist beschlossen: 108 Euro für die einen, 72 Euro für die anderen. Viele von Ihnen finden das gerecht. Ich bitte Sie, noch einmal nachzurechnen.\n\nAuch die Familien der oberen Gruppe haben wenig Geld. Ihnen fehlen 84 Euro für Material, das vorgeschrieben ist. Der Regierungsentwurf hätte ihnen genau diese 84 Euro gegeben, 24 000 Familien hätten alles kaufen können. Und er wäre nicht teurer gewesen: Er kostet dieselben 3 024 000 Euro, und der Fonds hätte genauso mitgezahlt. Jetzt fehlt jeder Familie etwas.\n\nDer stärkste Einwand lautet: Die untere Gruppe braucht mehr, und beim Entwurf hätten ihr 42 statt 18 Euro gefehlt. Das stimmt, und es ist für diese Familien viel Geld. Doch auch mit 108 Euro können sie nicht alles kaufen. Der Beschluss verkleinert ihre Lücke, schließt sie aber nicht, und er reißt dafür bei doppelt so vielen Familien eine neue auf. Bei einem Pflichtmaterial zählt für mich, wie viele Kinder vollständig ausgestattet in die Schule kommen können. Für die restlichen 42 Euro der unteren Gruppe bräuchte es eine eigene Lösung, die allerdings noch nicht finanziert ist.\n\n**Begründung zur Form:** Der Satz „Viele von Ihnen finden das gerecht. Ich bitte Sie, noch einmal nachzurechnen.“ spricht die Lesenden direkt an, ohne ihnen etwas vorzuwerfen. Ein Zeitungskommentar passt, weil Eltern ihn in Ruhe lesen, die Zahlen vergleichen und nachprüfen können. Ich will nicht unbedingt alle umstimmen, sondern erreichen, dass sie die Minderheit als begründete Position sehen und auch auf die Lücke der oberen Gruppe achten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nNach meiner Einschätzung ist die Prüfung „Ein Zuschlag zum Schulanfang“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Weg zum Gesetz** | 3 / 3 | Polity, Politics und Policy sind richtig zugeordnet und die Verbände sauber verglichen. Den Einfluss von Schulbedarf belegst du, den des Familienbunds lässt du offen. Auch die Ablehnung als Alternative ist genannt. |\n| **B. Rechnung und Bedingungen** | 3 / 3 | Rückrechnung auf 72 € und Nachweis, dass auch der Entwurf finanziert war, also kein Zwang. Der Eigenanteil von 1 512 000 € stimmt. |\n| **C. Gemeinwohl** | 3 / 3 | Mehrheit und Gemeinwohl sind getrennt, die Restbeträge stimmen, zwei Maßstäbe sind gewogen. Deine Probe mit 504 000 € auf beiden Seiten ist besonders stark. |\n| **D. Kommentar** | 3 / 3 | Passende Überschrift, zwei verknüpfte Angaben, der stärkste Einwand fair beantwortet und die Form begründet. |\n\n**Eine Ungenauigkeit in B**, ohne Punktabzug: Du schreibst, wer der unteren Gruppe 108 € zahlen will, brauche den Fonds. Das allein kostet nur 1 296 000 € und ginge aus dem Staatshaushalt. Den Fonds braucht man erst, weil **zusätzlich** die obere Gruppe Geld bekommen soll.\n\n**Zum Vergleich mit der Musterlösung**\n- Sie hält beide Werturteile für begründbar, für den Beschluss wie für den Entwurf.\n- Deine Veränderung der Lage in C ist etwas verschachtelt. Klarer ist das Beispiel der Musterlösung: Die Schulen verleihen fehlendes Material bis 18 € je Familie kostenlos. Das würde selbst jemanden, der die vollständige Ausstattung für entscheidend hält, zum Beschluss führen.\n\nIn der vorherigen Einheit ist noch **1 Lernkarte fällig**. Danach wäre als nächstes Thema **„Parteitypen und den Wandel eines Parteiensystems erklären“** dran.\n\n**Möchtest du weitermachen, mit der Karte oder direkt mit dem neuen Thema, oder noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f8f48c06-5a52-5824-8685-600674d04ddc",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.7,
+    "learner": 26.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parteitypen und den Wandel eines Parteiensystems erklären\n\nDie Leitfrage: **Warum stehen gerade diese Parteien zur Wahl, und warum verändern sie sich?**\n\n**Drei Parteitypen**\n\nEin Parteityp ist ein Modell. Du prüfst ihn an drei Fragen:\n\n| Typ | Mitglieder | Zielgruppe | Organisation |\n|---|---|---|---|\n| **Honoratiorenpartei** | wenige angesehene Personen | wen diese persönlich erreichen | lockere Klubs, aktiv vor allem vor Wahlen |\n| **Massenpartei** | viele aus einem bestimmten Milieu | vor allem dieses Milieu | Beiträge, dauerhafte Ortsgruppen, feste Verwaltung |\n| **Volkspartei** | viele aus unterschiedlichen Gruppen | breite Teile der Bevölkerung | Führung bestimmt den Kurs stärker |\n\nParteien können auch Merkmale mehrerer Typen verbinden.\n\n**Konfliktlinie**\n\nSo heißt ein **dauerhafter** Gegensatz zwischen Gruppen, die sich ihrer Interessen bewusst sind und dafür Organisationen bilden. Nach Lipset und Rokkan kann er ein Parteiensystem über Generationen prägen.\n\n**Ein erfundenes Beispiel**\n\nIm Modellland streiten Bauernhöfe und städtische Fabriken seit Jahrzehnten darum, wer in trockenen Sommern zuerst Wasser bekommt. 1985 gibt es zwei Parteien:\n\n- **Bund Auenland:** viele Mitglieder aus der Landwirtschaft. Ihre Beiträge tragen Ortsgruppen und ein Büro. Er wirbt bei den Bauernfamilien. Das ist eine **Massenpartei**.\n- **Liste Stadttor:** wenige angesehene Städter in lockeren Klubs, die vor Wahlen über persönliche Kontakte vor allem Kaufleute gewinnen. Das ist eine **Honoratiorenpartei**.\n\nBis 2015 verwenden die Fabriken ihr Kühlwasser mehrfach. Der Streit verliert an Schärfe, und immer weniger Bauernfamilien fühlen sich dem Bund verbunden.\n\n**Deine Idee:** Was könnte der Bund jetzt tun? Nenne eine Möglichkeit und sag, wie sich dabei Mitglieder, Zielgruppe und Organisation ändern oder gleich bleiben würden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f1081da-e332-5a2a-a0a3-a892ef06e71a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.8
+   }
+  }
+ ]
+}

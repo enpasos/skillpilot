@@ -1,0 +1,880 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "406814ba-e1e3-5d97-a411-cdaeb3efb134",
+ "label": "how-constitutions-change",
+ "title": "Wenn sich die Verfassung ändert",
+ "taskId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+ "contentSha256": "sha256:36153d585b3cd21c79e214a56e4a2389614447eb5022cc4f53d80da731d90743",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 184,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/manual/walk-manual-transcript-184.json",
+   "finalSha256": "sha256:b6c3b7e7c1f1de3f3466adcfda6992aa82c815ed2ffdd3b915a6211c37c35b0d",
+   "sha256": "sha256:e2cceaea791eaa7321bb6dfbb9ab95b7f57a072bfbf71f7a676bdd15f839d581",
+   "bytes": 818288,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+     "completed": true,
+     "turn": 58,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 9,
+   "stoppedAtGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12b738032021f8f7743f1f361be5a1e8a0d3d35c3717043823520f2abe67d1fc",
+    "rubricRevision": "sha256:80abd9e70259a272aceb4f38a6706a1c8e88da37e4d64851eebddff5b5f97510",
+    "fingerprint": "sha256:71754860e62057e84c9c557b394ab04f46a97abff9818a1fd080541a1419b31a",
+    "passedAt": "2027-01-01T12:12:26.939633Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 59,
+   "taskCoverage": 1,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12b738032021f8f7743f1f361be5a1e8a0d3d35c3717043823520f2abe67d1fc",
+    "rubricRevision": "sha256:80abd9e70259a272aceb4f38a6706a1c8e88da37e4d64851eebddff5b5f97510",
+    "fingerprint": "sha256:71754860e62057e84c9c557b394ab04f46a97abff9818a1fd080541a1419b31a",
+    "passedAt": "2027-01-01T12:12:26.939633Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+   "toTitle": "Kontrolle im Mehrebenensystem beurteilen",
+   "to": {
+    "block": "sharing-power-across-levels-of-government",
+    "unitId": "58f880a1-2824-52e1-a509-1f504917cb01"
+   },
+   "turn": 61,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:09:58.294Z",
+   "endedAt": "2027-01-01T12:10:26.964Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:10:27.866Z",
+   "endedAt": "2027-01-01T12:12:50.200Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e49d7463-2b4b-5f2d-a445-99e356a08e02": "Verfassungswandel an einem Beispiel beurteilen",
+  "0936681b-6f76-51e0-ac7a-0033f91c8b4a": "Gleichberechtigung im Beruf und Schutz vor heimlichen Zugriffen auf Computer",
+  "c80102f5-6d82-532c-be38-cc9656c9d35b": "Kontrolle im Mehrebenensystem beurteilen",
+  "3deee591-ec78-53fdb-db04-5477e7afc259": "Regierungssysteme vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.7024,
+  "learnerUsd": 0.125,
+  "totalUsd": 0.8274
+ },
+ "startedAt": "2027-01-01T12:09:58.294Z",
+ "finishedAt": "2027-01-01T12:12:50.200Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verfassungswandel an einem Beispiel beurteilen\n\nDie Leitfrage: Wie weit darf ein Gericht aus einem Verfassungssatz konkrete Vorgaben machen, und was muss das Parlament selbst entscheiden?\n\n**Der Wandel.** Bis 1994 stand in Artikel 3 Absatz 2 GG nur:\n\n> Männer und Frauen sind gleichberechtigt.\n\nTrotz gleicher Rechte blieben Nachteile: Frauen konnten Beruf und Familie schwer vereinbaren und bekamen nach Erziehungspausen oft weniger Rente. Die deutsche Einheit machte die unterschiedlichen Bedingungen für Familien in Ost und West zu einem gemeinsamen Thema. Die Gemeinsame Verfassungskommission empfahl deshalb einen Förderauftrag, und 1994 kam dieser Satz hinzu:\n\n> Der Staat fördert die tatsächliche Durchsetzung der Gleichberechtigung von Frauen und Männern und wirkt auf die Beseitigung bestehender Nachteile hin.\n\n**Die Auslegung.** Ein Gericht klärt, was der Satz im konkreten Fall bedeutet. Dafür schaut es auf den Wortlaut, das Ziel der Änderung und den Spielraum, der dem Parlament bleibt.\n\n**Ein erfundener Fall:** Eine Beamtin braucht für eine Leitungsstelle einen Kurs. Ein Landesgesetz erlaubt nur Abendkurse. Unter den angemeldeten Eltern fällt wegen des Termins bei den Müttern ein deutlich größerer Anteil aus als bei den Vätern. Möglich wären Vormittagskurse oder eine vom Land bezahlte Kinderbetreuung.\n\n**Deine erste Einschätzung:** Darf das Bundesverfassungsgericht dem Land die bezahlte Kinderbetreuung vorschreiben? Begründe kurz mit dem neuen Wortlaut und dem Spielraum des Parlaments.\n\nWenn dir etwas unklar ist, etwa was „dem Parlament vorgreifen“ genau heißt, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c80102f5-6d82-532c-be38-cc9656c9d35b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Verfassungswandel an einem Beispiel beurteilen**\n\nDie Leitfrage ist: Wie weit darf das Bundesverfassungsgericht gehen, wenn es eine geänderte Verfassungsvorschrift auslegt, und was muss es dem Parlament überlassen?\n\n**Ein erfundener Fall:** Eine Beamtin braucht für eine Leitungsstelle einen Kurs. Ein Landesgesetz erlaubt nur Abendkurse. Eine Untersuchung der angemeldeten Eltern zeigt, dass wegen des Abendtermins bei den Müttern ein deutlich größerer Anteil ausfällt als bei den Vätern. Der Landtag erwägt **Vormittagskurse** oder eine **vom Land bezahlte Kinderbetreuung**.\n\nSeit 1994 steht in Art. 3 Abs. 2 GG nach „Männer und Frauen sind gleichberechtigt.“ zusätzlich:\n\n> Der Staat fördert die tatsächliche Durchsetzung der Gleichberechtigung von Frauen und Männern und wirkt auf die Beseitigung bestehender Nachteile hin.\n\n**Deine erste Einschätzung:** Darf das Bundesverfassungsgericht dem Land die bezahlte Kinderbetreuung vorschreiben? Begründe kurz mit dem Wortlaut. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir, was du bereits gelöst hast; frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c80102f5-6d82-532c-be38-cc9656c9d35b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute nein: Im Wortlaut steht, dass „der Staat“ die Durchsetzung fördert und auf den Abbau von Nachteilen hinwirkt, also ein Ziel, aber kein bestimmtes Mittel wie bezahlte Kinderbetreuung. Das Gericht könnte wohl prüfen, ob das Land überhaupt genug gegen den Nachteil tut, die Wahl zwischen Vormittagskursen und Betreuung müsste aber beim Landtag bleiben.",
+   "coach": [
+    "**Ja, das trägt.** Du trennst richtig zwischen Ziel und Mittel: Das Gericht kann prüfen, ob der Staat genug tut, ohne deshalb schon die Lösung vorzugeben. „Nein“ gilt aber vor allem, solange es wirklich mehrere wirksame Wege gibt.\n\nJetzt fehlt noch, **warum** der Satz ins Grundgesetz kam, und ob dein Urteil auch unter anderen Umständen hält.\n\n**Material zur Vorgeschichte:**\n- In Ost und West verbanden Eltern Beruf und Familie unter unterschiedlichen Bedingungen. Mit der Einheit galt für beide ein gemeinsamer Gesetzgeber.\n- Der Einigungsvertrag gab ihm den Auftrag, Beruf und Familie besser vereinbar zu machen.\n- 1993 stellte die Gemeinsame Verfassungskommission fest, dass Frauen beides schwer vereinbaren konnten. Wer für die Kindererziehung die Erwerbsarbeit unterbrach, bekam später oft weniger Rente.\n\n**Deine zwei Aufgaben:**\n\n1. Erkläre, wie dieser Wandel zur Ergänzung führte. Warum reichte der alte Satz „Männer und Frauen sind gleichberechtigt“ offenbar nicht, und was sollte der neue erreichen?\n2. Ändere den Fall: Der nächste Kurs beginnt in drei Monaten und ist für die Beförderung nötig. Vormittagskurse lassen sich frühestens in zwei Jahren einrichten, eine bezahlte Betreuung sofort. Darf das Gericht sie jetzt vorschreiben? Nenne, was dafür und was dagegen spricht, und entscheide dich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch nicht abgeschlossen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Frühere Gespräche kann ich dann nicht sehen, sag mir also kurz, was du schon bearbeitet hast.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verfassungswandel an einem Beispiel beurteilen\n\nEs geht um eine Frage: **Wie weit darf das Bundesverfassungsgericht eine Vorschrift durch Auslegung weiterentwickeln, ohne dem Parlament vorzugreifen?**\n\n**Ein erfundener Fall**\n\nEine Beamtin braucht für eine Leitungsstelle einen Kurs. Ein Landesgesetz erlaubt nur Abendkurse. Eine Untersuchung vergleicht die angemeldeten Eltern: Wegen des Abendtermins fällt bei den Müttern ein deutlich größerer Anteil aus als bei den Vätern.\n\nDer Landtag erwägt **Vormittagskurse** oder eine **vom Land bezahlte Kinderbetreuung**.\n\n**Das Grundgesetz, Artikel 3 Absatz 2**\n\nBis zum 14. November 1994 stand dort nur:\n\n> Männer und Frauen sind gleichberechtigt.\n\nSeit dem 15. November 1994 folgt ein zweiter Satz:\n\n> Der Staat fördert die tatsächliche Durchsetzung der Gleichberechtigung von Frauen und Männern und wirkt auf die Beseitigung bestehender Nachteile hin.\n\n**Deine erste Einschätzung**\n\nDarf das Bundesverfassungsgericht dem Land die **Kinderbetreuung** vorschreiben? Begründe kurz mit dem neuen Satz. Eine vorläufige Vermutung reicht völlig.\n\nWenn dir das Thema noch neu ist, erkläre ich dir zuerst, warum der Satz ergänzt wurde und wie man ihn auslegt. Falls du an diesem Lernziel schon gearbeitet hast, sag mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c80102f5-6d82-532c-be38-cc9656c9d35b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine vorläufige Vermutung: Nein, das Gericht darf die Kinderbetreuung nicht vorschreiben. Der neue Satz verpflichtet den Staat zwar, die tatsächliche Gleichberechtigung zu fördern, sagt aber nicht, mit welchem Mittel. Deshalb darf der Landtag wählen, zum Beispiel zwischen Vormittagskursen und bezahlter Betreuung.",
+   "coach": [
+    "**Ein guter Ansatz.** Du trennst das **Ziel**, das der Satz vorgibt, vom **Mittel**, das er offenlässt. Das spricht dafür, dem Landtag die Wahl zu lassen.\n\nZwei Dinge fehlen noch. „Fördert“ und „wirkt hin“ sind verbindliche Aufträge: Die Wahl des Mittels heißt nicht, dass der Landtag untätig bleiben darf. Und aus deinem „Nein“ wird erst ein Urteil, wenn du sagst, **unter welchen Umständen** es gilt.\n\n**Warum der Satz dazukam**\n\n- Mit der deutschen Einheit trafen unterschiedliche Bedingungen in Ost und West aufeinander, Beruf und Familie zu verbinden. Der Einigungsvertrag gab dem Gesetzgeber den Auftrag, die Vereinbarkeit zu verbessern.\n- Die Gemeinsame Verfassungskommission stellte 1993 fest: Frauen konnten Beruf und Familie schwer vereinbaren, und Unterbrechungen für die Kindererziehung führten oft zu weniger Rente.\n- Trotz gleicher Rechte gab es also tatsächliche Nachteile. Deshalb wurde der Förderauftrag ergänzt.\n\n**Jetzt ändere ich den Fall**\n\nDer Kurs beginnt wieder in zwei Monaten, und die betroffenen Mütter brauchen ihn jetzt für ihre Bewerbung. Vormittagskurse könnte das Land aber erst in zwei Jahren anbieten. Eine bezahlte Kinderbetreuung wäre sofort möglich.\n\n**Bleibst du bei deinem Nein?** Begründe mit dem Ziel der Änderung und damit, welche Entscheidungen dem Parlament dann noch bleiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde mein Nein **einschränken**. Der neue Satz will, dass Gleichberechtigung *tatsächlich* durchgesetzt wird. Vormittagskurse in zwei Jahren helfen den Müttern nicht, die sich jetzt bewerben müssen, deshalb darf das Land nicht einfach darauf warten.\n\n- **Wenn die Betreuung das einzige Mittel ist, das rechtzeitig wirkt:** Dann darf das Gericht sie meiner Meinung nach als **Übergangslösung** für diesen Kurs verlangen, bis das Parlament selbst geregelt hat.\n- **Wenn es noch andere sofort wirksame Wege gibt** (z. B. einen Online-Kurs oder einen zusätzlichen Vormittagstermin bei einem anderen Anbieter): Dann darf das Gericht nur verlangen, dass der Nachteil rechtzeitig beseitigt wird, aber nicht, womit.\n- **Dem Parlament bleibt,** wie es dauerhaft regelt: Vormittagskurse, Betreuung oder beides, und auch, wie es das finanziert und ausgestaltet.\n\nUnsicher bin ich, ob aus Art. 3 Abs. 2 wirklich ein Anspruch der einzelnen Beamtin auf eine bestimmte Leistung folgt oder nur ein Auftrag an den Staat. Kannst du das kurz erklären?",
+   "coach": [
+    "**Stark, das ist ein differenziertes Urteil.** Du knüpfst an das Wort „tatsächlich“ an, machst dein Ergebnis davon abhängig, ob es eine rechtzeitige Alternative gibt, und lässt dem Parlament die dauerhafte Regelung.\n\n**Zu deiner Frage: Anspruch oder Auftrag?**\n\n- **Satz 2 ist vor allem ein verbindlicher Auftrag an den Staat.** Aus ihm allein folgt in der Regel kein Anspruch der einzelnen Beamtin auf eine bestimmte Leistung wie bezahlte Betreuung.\n- **Satz 1 ist dagegen ein Grundrecht.** Gegen eine Regel, die Frauen benachteiligt, kann sie sich wehren. Das kann auch eine neutral klingende Regel wie „nur Abendkurse“ sein, wenn sie Frauen deutlich stärker trifft und nicht ausreichend gerechtfertigt ist.\n- **Abwehren heißt noch nicht Auswählen.** Dass die Benachteiligung enden muss, legt noch nicht fest, wie. Eine bestimmte Übergangslösung käme vor allem in Betracht, wenn sonst der Schutz zu spät käme. Dein „als Übergang“ ist deshalb eine wichtige Einschränkung.\n\n**Jetzt ein neuer Fall, den du selbstständig löst**\n\n> **Wer darf aus dem Parlament berichten?**\n>\n> In einem Modellland stand früher in der Verfassung:\n>\n> „Die Freiheit, Zeitungen herauszugeben, ist gewährleistet.“\n>\n> Immer mehr Menschen hörten täglich kurze Nachrichten im Internet. Viele kleine Redaktionen stellten ihre gedruckten Zeitungen ein. Eine Kommission des Parlaments erklärte, die Regierung dürfe die öffentliche Berichterstattung auch dann nicht kontrollieren, wenn sich die Art der Veröffentlichung ändere.\n>\n> Das Parlament ergänzte die Verfassung um folgenden Satz:\n>\n> „Der Staat schützt die freie Berichterstattung für die Öffentlichkeit unabhängig von der technischen Form der Veröffentlichung.“\n>\n> Eine Redaktion veröffentlicht ausschließlich Tonberichte. Die Regierung verlangt, jeden Bericht über eine Parlamentssitzung vor der Veröffentlichung zur Genehmigung zu erhalten. Andere Redaktionen müssen das nicht.\n>\n> Das Verfassungsgericht des Modelllandes entscheidet:\n>\n> „Die Redaktion darf ihre Berichte ohne vorherige Genehmigung veröffentlichen. Das Parlament muss ihr außerdem auf Kosten des Staates ein Aufnahmestudio im Parlamentsgebäude einrichten.“\n>\n> Die Redaktion kann bereits mit eigenen Geräten von der Besuchertribüne aus gut verständliche Aufnahmen machen. Für ein Studio spricht, dass dort auch vertrauliche Gespräche mit Abgeordneten möglich wären. Dafür stehen bisher keine geeigneten Räume im Gebäude zur Verfügung.\n\n**a)** Erkläre in zwei Schritten, wie der gesellschaftliche Wandel zur Ergänzung der Verfassung führte. Nenne den Ausdruck im neuen Satz, der besonders deutlich auf den Wandel antwortet.\n\n**b)** Untersuche beide Vorgaben des Gerichts. Erkläre jeweils, was sich aus Wortlaut und Änderungsziel ableiten lässt und welche zusätzliche Annahme das Gericht gegebenenfalls braucht.\n\n**c)** Beurteile, ob das Gericht mit der zweiten Vorgabe dem Parlament vorgreift. Wäge den stärksten Grund für das Studio gegen einen Grund für die Entscheidungsfreiheit des Parlaments ab.\n\n**d)** Gehe rückwärts vor. Angenommen, das Gericht hätte nur die erste Vorgabe gemacht und der alte Verfassungstext wäre unverändert geblieben. Erkläre, wie es seinen Schutz der Tonberichte hätte begründen können. Nenne eine Schwierigkeit dieser Auslegung.\n\nStichpunkte reichen, solange deine Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Vom Wandel zur Ergänzung**\n\n1. Die Gesellschaft ändert sich: Immer mehr Menschen hören kurze Nachrichten im Internet, viele kleine Redaktionen stellen ihre gedruckten Zeitungen ein.\n2. Der alte Text schützt ausdrücklich nur die Freiheit, „Zeitungen herauszugeben“. Dadurch entsteht eine mögliche Schutzlücke. Die Kommission erklärt, dass es auch bei neuen Veröffentlichungsformen keine Regierungskontrolle geben darf, und das Parlament ergänzt die Verfassung.\n\nDer entscheidende Ausdruck ist „**unabhängig von der technischen Form der Veröffentlichung**“.\n\n**b) Die beiden Vorgaben**\n\n*Veröffentlichung ohne Genehmigung:*\n- Aus dem Wortlaut: Tonberichte über das Parlament sind Berichterstattung für die Öffentlichkeit, die Form ist egal. Der Staat muss sie als „freie“ Berichterstattung schützen.\n- Aus dem Änderungsziel: Die Regierung soll auch neue Formen nicht kontrollieren. Eine Genehmigung vor der Veröffentlichung ist genau so eine Kontrolle, und sie trifft nur diese Redaktion.\n- Zusätzliche Annahme: kaum eine nötig, höchstens dass kein gewichtiger Rechtfertigungsgrund vorliegt. Im Fall wird keiner genannt.\n\n*Studio auf Staatskosten:*\n- Aus dem Wortlaut: „Schützt“ kann auch heißen, dass der Staat aktiv etwas tun muss. Von einem Studio oder Geld steht dort aber nichts.\n- Aus dem Änderungsziel: Es geht vor allem darum, Kontrolle zu verhindern, unabhängig von der Technik. Eine Ausstattung folgt daraus nicht direkt.\n- Zusätzliche Annahmen: Ohne Studio wäre freie Berichterstattung nicht wirksam möglich, vertrauliche Gespräche gehören zum notwendigen Schutz und es gibt kein anderes geeignetes Mittel.\n\n**c) Urteil zur zweiten Vorgabe**\n\n- Stärkster Grund für das Studio: Gute Berichterstattung lebt auch von vertraulichen Gesprächen mit Abgeordneten, und dafür gibt es bisher keine geeigneten Räume.\n- Grund für das Parlament: Die Redaktion kann schon jetzt von der Tribüne verständlich aufnehmen. Für vertrauliche Gespräche gibt es verschiedene Lösungen (gemeinsamer Gesprächsraum, Zeitfenster für alle Redaktionen). Über Räume und Geld sollte das Parlament entscheiden. Ein Studio nur für diese Redaktion könnte außerdem andere benachteiligen.\n\nMein Urteil: Ja, mit der zweiten Vorgabe greift das Gericht dem Parlament vor. Die Berichterstattung ist auch ohne Studio möglich. Anders als bei meinem Betreuungsfall droht der Schutz nicht zu spät zu kommen. Das wäre anders, wenn die Redaktion ohne einen Raum gar nicht berichten könnte. Selbst dann müsste das Gericht eher nur den Zugang verlangen und die Art dem Parlament überlassen.\n\n**d) Rückwärts: Schutz mit dem alten Text**\n\n- Das Gericht könnte nach dem Zweck auslegen: „Zeitungen herausgeben“ soll sichern, dass die Öffentlichkeit ohne Regierungskontrolle informiert wird. Tonberichte erfüllen heute dieselbe Aufgabe, also wird „Zeitung“ weit verstanden und auch ein Nachrichtenangebot zum Hören erfasst. Die Genehmigungspflicht wäre dann unzulässig.\n- Schwierigkeit: Der Wortlaut ist eine Grenze. Ein Tonbericht ist im normalen Sprachgebrauch keine Zeitung. Das Gericht könnte damit die Verfassung selbst ändern, obwohl dafür das verfassungsändernde Parlament zuständig ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du beherrschst dieses Lernziel, und es ist gespeichert.** ✅\n\n- **Wandel und Ergänzung:** Du hast die Nachrichtennutzung, die Schutzlücke und den entscheidenden Ausdruck zur technischen Form schlüssig verbunden.\n- **Reichweite der Auslegung:** Du trennst klar zwischen dem Schutz vor Kontrolle, der sich gut begründen lässt, und dem Studio, das weitere Annahmen braucht.\n- **Urteil:** Du wägst beide Seiten ab und sagst, unter welcher Bedingung du anders urteilen würdest.\n- **Ohne Textänderung:** Du argumentierst mit dem Zweck und erkennst den Wortlaut als Problem.\n\n**Ein Feinschliff für d):** Du könntest die Gegenposition noch beantworten: Warum wäre die weite Lesart von „Zeitung“ trotzdem vertretbar, oder warum nicht? Dann wird aus der benannten Schwierigkeit ein eigenes Urteil.\n\nAls Nächstes ist die Prüfungsaufgabe **„Gleichberechtigung im Beruf und Schutz vor heimlichen Zugriffen auf Computer“** vorgeschlagen, die diese Einheit abschließt. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0936681b-6f76-51e0-ac7a-0033f91c8b4a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gleichberechtigung im Beruf und Schutz vor heimlichen Zugriffen auf Computer\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teilantworten.\n\n---\n\n## Material I. Gleichberechtigung\n\nEltern in Ost und West verbanden Beruf und Familie unter unterschiedlichen Bedingungen. Mit der deutschen Einheit musste ein gemeinsamer Gesetzgeber diese Unterschiede berücksichtigen. Der Einigungsvertrag gab ihm den Auftrag, Beruf und Familie besser vereinbar zu machen. Die Gemeinsame Verfassungskommission knüpfte daran an. Sie berichtete 1993, dass Frauen in einflussreichen Positionen der Wirtschaft und des öffentlichen Dienstes selten vertreten waren. Sie empfahl einen verbindlichen staatlichen Förderauftrag. Der Bundestag beschloss die Ergänzung mit Zustimmung des Bundesrates.\n\nArtikel 3 Absatz 2 GG lautet seit dem 15. November 1994:\n\n> Männer und Frauen sind gleichberechtigt. Der Staat fördert die tatsächliche Durchsetzung der Gleichberechtigung von Frauen und Männern und wirkt auf die Beseitigung bestehender Nachteile hin.\n\nBis dahin galt nur der erste Satz.\n\n**Erfundener Streit im öffentlichen Dienst**\n\nIn einem Land werden Frauen bei gleicher Eignung seit Jahren deutlich seltener als Männer für Leitungsstellen ausgewählt. Das ist durch eine Untersuchung belegt. Die Ursachen sind ungeklärt.\n\nDas Landesparlament will die Auswahl nach vorab veröffentlichten Kriterien unabhängig kontrollieren lassen. Das Bundesverfassungsgericht entscheidet im erfundenen Fall:\n\n> Das Land muss den belegten Nachteil wirksam bekämpfen. Bis zur nächsten Überprüfung der Auswahlpraxis muss es bei gleicher Eignung Frauen den Vorrang geben.\n\nIn der Verfassungskommission hielt ein Teil der Mitglieder einen solchen Vorrang zum Abbau der geringen Vertretung von Frauen für zulässig. Andere sahen den Auftrag auf gleiche Ausgangschancen begrenzt.\n\n## Material II. Heimlicher Zugriff auf einen Computer\n\nAm 27. Februar 2008 entschied das Bundesverfassungsgericht auf Grundlage von Artikel 2 Absatz 1 in Verbindung mit Artikel 1 Absatz 1 GG. Hier ist ein Teil der Entscheidung vereinfacht wiedergegeben:\n\n> Geschützt sind die Vertraulichkeit der Daten und die Integrität des persönlich genutzten Computers. Die Integrität ist schon gefährdet, wenn jemand heimlich in das System eindringt und dadurch Funktionen des Computers nutzen oder gespeicherte Inhalte abrufen kann. Die Inhalte müssen dabei nicht verändert werden.\n>\n> Ein Gesetz darf heimliche Zugriffe zur Gefahrenabwehr nur unter strengen Voraussetzungen erlauben. Grundsätzlich muss vorher ein Gericht zustimmen.\n\nAuf einem solchen Computer können private Nachrichten, Tagebücher, berufliche Unterlagen und Angaben zu politischen Aktivitäten zusammenkommen.\n\n**Erfundener Vorschlag zur Ergänzung des Grundgesetzes nach dem Urteil**\n\n> Jeder Mensch hat das Recht auf Schutz der Vertraulichkeit und Integrität seiner persönlich genutzten digitalen Geräte.\n\nBei der Abstimmung hat der Bundestag gesetzlich 644 Mitglieder. Es stimmen 431 mit Ja. Im Bundesrat gibt es insgesamt 72 Stimmen. Laut Protokoll fehlt dort genau eine Ja-Stimme zur erforderlichen Mehrheit. Alle Abstimmungszahlen sind Modelldaten.\n\nFür die Abstimmung gilt Artikel 79 GG, hier vereinfacht. Das Gesetz muss den Wortlaut ausdrücklich ändern oder ergänzen. Nötig sind zwei Drittel aller Mitglieder des Bundestages und zwei Drittel aller Stimmen des Bundesrates. Die Gliederung in Länder, ihre grundsätzliche Mitwirkung an der Gesetzgebung und die Grundsätze der Artikel 1 und 20 GG bleiben geschützt.\n\n---\n\n## Aufgaben\n\n**A.** Ein erfundener Gegenentwurf von 1994 sieht als einzigen Zusatz zu Artikel 3 Absatz 2 GG vor: „Der Staat veröffentlicht regelmäßig einen Bericht über bestehende Nachteile.“\nErkläre, welche gemeinsame Aufgabe sich mit der deutschen Einheit für die Gleichstellungspolitik ergab. Zeige am Befund zu einflussreichen Stellen, warum die Kommission einen Förderauftrag empfahl und wie er ins Grundgesetz kam. Beurteile am Befund, was die erfundene Berichtspflicht bewirken könnte und was der beschlossene Förderauftrag zusätzlich verlangt. Lässt sich aus den hier genannten Angaben für 1993 erkennen, ob die Nachteile zunahmen? Begründe kurz.\n\n**B.** Beurteile für den erfundenen Streit allein anhand von Artikel 3 Absatz 2 GG und dem Ziel der Ergänzung, wie weit das Gericht die Vorschrift fortentwickelt und ob es dem Landesparlament vorgreift. Unterscheide die beiden Vorgaben. Wäge für die zweite einen Grund aus dem belegten Nachteil gegen einen Grund für den Vorschlag des Parlaments ab. Nenne eine zusätzliche Erkenntnis über die Auswahlpraxis, die dein Urteil ändern könnte.\n\n**C.** Rekonstruiere die Abstimmung über den Schutz digitaler Geräte. Berechne die beiden erforderlichen Mehrheiten und erschließe die Zahl der Ja-Stimmen im Bundesrat. Entscheide mit Begründung, ob der Vorschlag nach Artikel 79 GG die Anforderungen an Wortlaut, Mehrheiten und geschützte Grundsätze erfüllt. Gib zusätzlich an, wie viele Ja-Stimmen der Bundestag mehr als nötig erreicht hat.\n\n**D.** Ein Ausschussmitglied sagt: „Weil das Grundgesetz Computer nicht ausdrücklich nannte, musste das Gericht 2008 selbst die Verfassung um einen Satz ergänzen. Wir sollten den Vorschlag trotzdem weiterverfolgen.“\nPrüfe den ersten Satz. Erschließe dazu aus dem Schutz des ganzen Computers, wie ein heimlicher Zugriff die freie Entfaltung der Persönlichkeit gefährden kann, selbst wenn alle gespeicherten Inhalte unverändert bleiben. Beurteile dann den zweiten Satz. Vergleiche beide Wege nach ihrer demokratischen Grundlage und ihrer Fähigkeit, auf neue technische Entwicklungen zu reagieren. Begründe, welcher Gesichtspunkt für deine Empfehlung schwerer wiegt. Nenne zusätzlich eine im Material genannte Voraussetzung für einen heimlichen Zugriff."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c80102f5-6d82-532c-be38-cc9656c9d35b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einheit, Förderauftrag, Berichtspflicht**\n\n- **Gemeinsame Aufgabe:** In Ost und West wurden Beruf und Familie unter unterschiedlichen Bedingungen verbunden. Mit der Einheit musste ein gemeinsamer Gesetzgeber das berücksichtigen und laut Einigungsvertrag die Vereinbarkeit verbessern.\n- **Warum ein Förderauftrag:** Die Kommission stellte 1993 fest, dass Frauen in einflussreichen Positionen in Wirtschaft und öffentlichem Dienst selten waren, obwohl Satz 1 schon gleiche Rechte garantierte. Gleiches Recht allein hatte also keine tatsächliche Gleichstellung gebracht.\n- **Weg ins Grundgesetz:** Die Kommission empfahl den Auftrag, der Bundestag beschloss die Ergänzung mit Zustimmung des Bundesrates. Seit dem 15. November 1994 gilt sie.\n- **Berichtspflicht:** Ein Bericht könnte Nachteile sichtbar machen und öffentlichen Druck erzeugen. Er verpflichtet aber zu keiner Abhilfe. Der beschlossene Satz verlangt zusätzlich, dass der Staat die Durchsetzung fördert und auf die Beseitigung der Nachteile hinwirkt, also handelt.\n- **Zunahme bis 1993?** Nicht erkennbar. „Selten vertreten“ beschreibt nur einen Zustand. Dafür bräuchte man Vergleichswerte aus früheren Jahren.\n\n**B. Der Streit im öffentlichen Dienst**\n\n*Vorgabe 1 (Nachteil wirksam bekämpfen):* Das folgt aus „fördert“, „tatsächliche Durchsetzung“ und „wirkt auf die Beseitigung … hin“ und passt zum Ziel der Ergänzung. Das Gericht konkretisiert hier nur den Auftrag. Das Mittel bleibt offen, deshalb greift es dem Parlament nicht vor.\n\n*Vorgabe 2 (Vorrang bei gleicher Eignung):*\n- **Dafür:** Der Nachteil ist belegt, besteht seit Jahren, und bis eine Kontrolle wirkt, werden weiter Stellen besetzt. Ein Teil der Kommission hielt einen solchen Vorrang auch für zulässig.\n- **Dagegen:** Der Wortlaut nennt keinen Vorrang, und in der Kommission war er umstritten (andere: nur gleiche Ausgangschancen). Die Ursachen sind ungeklärt. Das Parlament hat mit vorab veröffentlichten Kriterien und unabhängiger Kontrolle einen eigenen Weg, der an der Auswahl selbst ansetzt.\n\n**Urteil:** Mit der zweiten Vorgabe greift das Gericht vor, auch wenn sie befristet ist. Solange die Ursachen unklar sind und nicht feststeht, dass die Kontrolle versagt, sollte das Parlament das Mittel wählen. Das Gericht kann eine Überprüfung der Wirkung verlangen.\n\n**Was mein Urteil ändern könnte:** Wenn sich zeigt, dass Frauen trotz veröffentlichter Kriterien und Kontrolle bei gleicher Eignung weiter übergangen werden und es kein anderes rechtzeitig wirkendes Mittel gibt, käme ein befristeter Vorrang als Übergang eher in Betracht.\n\n**C. Abstimmung**\n\n- Bundestag: 2/3 · 644 = 429,33, also mindestens **430** Ja-Stimmen. Erreicht sind 431, das ist **1 mehr als nötig**.\n- Bundesrat: 2/3 · 72 = **48** nötig. Genau eine fehlt, also 48 − 1 = **47** Ja-Stimmen.\n- Probe: 431 ≥ 430 erfüllt, 47 < 48 nicht erfüllt.\n- Wortlaut: Der Vorschlag fügt ausdrücklich einen Satz hinzu, erfüllt (sofern er so im Änderungsgesetz steht).\n- Geschützte Grundsätze: Er berührt weder die Länder noch ihre Mitwirkung und schränkt Art. 1 und 20 nicht ein, sondern erweitert den Schutz. Erfüllt.\n\n**Ergebnis:** Der Vorschlag ist **nicht angenommen**, weil im Bundesrat eine Stimme fehlt.\n\n**D. Auslegung oder Ergänzung**\n\n**Satz 1 ist falsch.** Das Gericht hat keinen Satz in die Verfassung geschrieben. Es hat Art. 2 Abs. 1 in Verbindung mit Art. 1 Abs. 1 ausgelegt. Den Wortlaut ändern kann nur der Gesetzgeber mit den Mehrheiten nach Art. 79.\n\n**Gefahr auch ohne Veränderung:** Auf dem Computer liegen private Nachrichten, Tagebücher, berufliche Unterlagen und politische Aktivitäten, zusammen ergibt das ein sehr genaues Bild einer Person. Wer heimlich eindringt, kann alles abrufen oder Funktionen nutzen. Wer damit rechnen muss, schreibt vielleicht nicht mehr offen Tagebuch oder engagiert sich politisch vorsichtiger. Dadurch ist die freie Entfaltung eingeschränkt.\n\n**Satz 2, Vergleich:**\n- **Demokratische Grundlage:** Die Ergänzung ist stärker, weil sie von zwei Dritteln in Bundestag und Bundesrat beschlossen und öffentlich debattiert wird. Die Auslegung stützt sich auf bestehende Grundrechte, wird aber von Richterinnen und Richtern vorgenommen.\n- **Neue Technik:** Die Auslegung ist flexibler, weil das Gericht vom Zweck her neue Fälle erfassen kann, allerdings erst, wenn jemand klagt. Der Vorschlag nennt nur „persönlich genutzte digitale Geräte“. Bei Daten auf fremden Servern (Cloud) könnte das zu eng sein, und eine Änderung braucht wieder zwei Drittel.\n\n**Empfehlung:** Ich würde den Vorschlag weiterverfolgen, aber nachbessern, sodass auch informationstechnische Systeme und Dienste erfasst sind. Für mich wiegt die demokratische Grundlage schwerer, weil ein ausdrückliches Recht klar sichtbar ist und vom Parlament getragen wird. Die Auslegung schützt bis dahin weiter. Der Vorschlag müsste neu abgestimmt werden und die Mehrheit im Bundesrat erreichen.\n\n**Voraussetzung für einen heimlichen Zugriff:** Grundsätzlich muss vorher ein Gericht zustimmen (außerdem braucht es ein Gesetz mit strengen Voraussetzungen).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** 🎉 Das Lernziel ist nach meiner Bewertung erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Die gemeinsame Aufgabe, der Grund für den Förderauftrag und der Weg ins Grundgesetz stimmen. Du grenzt Berichten klar vom Handeln ab und erkennst, dass für eine Zunahme Vergleichswerte fehlen. |\n| **B** | 3 / 3 | Du trennst die Pflicht zur Abhilfe von der Pflicht zum Vorrang, wägst beide Seiten ab und nennst eine Erkenntnis, die dein Urteil ändern könnte. |\n| **C** | 3 / 3 | Die Schwellen 430 und 48, die 47 Ja-Stimmen, der Wortlaut, die geschützten Grundsätze und das Scheitern im Bundesrat sind richtig, ebenso die eine Stimme Überschuss im Bundestag. |\n| **D** | 3 / 3 | Du widerlegst den ersten Satz, erklärst die Gefahr auch ohne Datenänderung, vergleichst beide Wege, gewichtest begründet und nennst die richterliche Zustimmung. |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Sie hebt einen Gedanken hervor, der dein Urteil noch schärfer macht: *Selbst wenn ein Vorrang zulässig ist, folgt daraus noch keine Pflicht dazu.* Die Meinung eines Teils der Kommission spricht also eher dafür, dass das Parlament einen Vorrang wählen **darf**, als dass das Gericht ihn verlangen **muss**.\n- **D, demokratische Grundlage:** Auch die Auslegung ist demokratisch verankert, weil das geltende Grundgesetz dem Gericht die Aufgabe gibt, über die Verfassung zu wachen. Du hattest vor allem den Unterschied zum Parlamentsbeschluss betont.\n- **D, Empfehlung:** Die Gegenposition wäre ebenso zulässig, nämlich den Vorschlag nicht weiterzuverfolgen, weil die Auslegung anpassungsfähiger ist. Anders als du hält die Musterlösung „digitale Geräte“ für offen genug für neue Technik. Dein Einwand mit der Cloud ist aber ein gutes Argument dagegen.\n\nAls Nächstes ist **„Kontrolle im Mehrebenensystem beurteilen“** vorgeschlagen. **Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0936681b-6f76-51e0-ac7a-0033f91c8b4a",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c80102f5-6d82-532c-be38-cc9656c9d35b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 18
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kontrolle im Mehrebenensystem beurteilen\n\nHier geht es darum, was es bewirkt, wenn mehrere Ebenen gemeinsam entscheiden: Wird Macht dadurch begrenzt? Und weiß die Öffentlichkeit noch, wer verantwortlich ist?\n\n**Ein erfundener Fall aus dem Modellland**\n\nViele Dörfer einer Gemeinde liegen weit von der nächsten Bibliothek entfernt. Die Gemeinde möchte deshalb einen **Bücherbus** kaufen.\n\n- Das **Parlament des Gesamtstaats** hat Geld für Bibliotheken bereitgestellt.\n- Nach seinem Gesetz legen die **Regierung des Gesamtstaats und alle Regionalregierungen gemeinsam** fest, wofür es vergeben wird. Jede muss zustimmen. Bisher gibt es nur Geld für Gebäude.\n- Die Gemeinde beantragt, auch Bücherbusse zu fördern. Die Regierung des Gesamtstaats übernimmt den Vorschlag.\n- **Eine Region** mit vielen alten Bibliotheken lehnt ab, weil sie weniger Geld für Reparaturen befürchtet.\n- Die alte Regel gilt weiter, und das **Amt** muss den Antrag ablehnen.\n- Ein **unabhängiges Gericht** kann auf Klage der Gemeinde prüfen, ob das Amt die Regel richtig angewandt hat.\n\nWenn Entscheidungen so über mehrere Ebenen zusammenhängen, spricht man von einem **Mehrebenensystem**.\n\n**Dein erster Gedanke**\n\nEine Bewohnerin sagt: „Das Amt hat abgelehnt, also hat das Amt entschieden, dass Gebäude wichtiger sind.“\n\n**Hat sie recht? Wer kann hier wen aufhalten, und wer muss den Menschen in den Dörfern das Ergebnis erklären?**\n\nEine vorläufige Antwort reicht. Wenn dir Gewaltenteilung im Mehrebenensystem noch unklar ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3deee591-ec78-53fdb-db04-5477e7afc259"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,824 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "c9f1d80b-38b4-5e55-baf4-07daa1927bfe",
+ "label": "a-new-world-order",
+ "title": "Eine neue Weltordnung",
+ "taskId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+ "contentSha256": "sha256:288d353b1c2fd7f1b5fbc72830b71c3da6c2b8012d4270764efa01e4aede50ab",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:4bd9eec6195e3334728a2a99128d1302647af3848823552eea6fb7cedbd4bb62",
+   "sha256": "sha256:a40ecba5ff7768688665c1456ed5e3519e3ce52b7f4a62145cdf0888811dabc9",
+   "bytes": 530235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 45,
+   "firstGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+     "completed": true,
+     "turn": 50,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 47,
+   "conversation": 9,
+   "stoppedAtGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 48,
+   "newLearningSession": true,
+   "resumedAtGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:765d622e4d9ed59a4c3df17aefb4df84d8e0f5d051a694b9b697584a81751603",
+    "rubricRevision": "sha256:41703e5b31f8a384150f3d9bc86ea11725b58d520b20f689f9c454b9e6136b30",
+    "fingerprint": "sha256:b63d526f07bbc7342272d87adcf429a5dcb33383c624421cf2871cc0ec3ebb0a",
+    "passedAt": "2027-01-01T12:09:36.959598Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 51,
+   "taskCoverage": 1,
+   "handedInTurn": 52,
+   "evaluatedInTurn": 52,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 52,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 52,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:765d622e4d9ed59a4c3df17aefb4df84d8e0f5d051a694b9b697584a81751603",
+    "rubricRevision": "sha256:41703e5b31f8a384150f3d9bc86ea11725b58d520b20f689f9c454b9e6136b30",
+    "fingerprint": "sha256:b63d526f07bbc7342272d87adcf429a5dcb33383c624421cf2871cc0ec3ebb0a",
+    "passedAt": "2027-01-01T12:09:36.959598Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+   "toTitle": "Zivile Konfliktbearbeitung erklären",
+   "to": {
+    "block": "building-peace-from-below",
+    "unitId": "091a415c-66ea-55e4-af15-3c9598f9884a"
+   },
+   "turn": 53,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:07:27.464Z",
+   "endedAt": "2027-01-01T12:07:57.723Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:07:58.631Z",
+   "endedAt": "2027-01-01T12:09:54.121Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "63616179-fd77-5e2f-8a07-add8ec91f744": "Eine Weltordnung beschreiben und beurteilen",
+  "7135617d-666a-5a44-aed3-15103d1c75bf": "Der Streit um die Durchfahrt zur Talinsee",
+  "5e665935-2762-57493-0fc0-228fd40271f0": "Zivile Konfliktbearbeitung erklären",
+  "9a47fd86-7937-5c14e-14e7-19453dce02c9": "Ein Friedensprojekt beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6101,
+  "learnerUsd": 0.0962,
+  "totalUsd": 0.7063
+ },
+ "startedAt": "2027-01-01T12:07:27.464Z",
+ "finishedAt": "2027-01-01T12:09:54.121Z",
+ "transcript": [
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Weltordnung beschreiben und beurteilen\n\n**Die Leitfrage:** Die Philippinen und China streiten darüber, wer im Südchinesischen Meer Rohstoffe nutzen darf. Kann China seine Ansprüche heute leichter durchsetzen, weil sich die Macht zwischen den Staaten verschoben hat?\n\n### Das Werkzeug\n- **Macht** heißt hier, andere Staaten zu etwas bewegen zu können, was sie sonst nicht täten.\n- **Unipolar** ist eine Ordnung mit einem vorherrschenden Machtzentrum, **bipolar** eine mit zwei, **multipolar** eine mit mehreren.\n- Zur **Weltordnung** gehören die Verteilung der Macht und die Regeln, die viele Staaten anerkennen.\n\n### Die Belege\n**Wirtschaft** (Anteil am Welt-BIP, nominal)\n\n| Staat | 1995 | 2010 | 2024 |\n|---|---|---|---|\n| USA | 24,38 % | 22,50 % | 26,18 % |\n| China | 2,36 % | 9,26 % | 16,73 % |\n\n**Militär** (Anteil an den weltweiten Militärausgaben 2024, SIPRI): USA rund 37 %, China rund 12 %.\n\n**Bündnisse:** Im Kalten Krieg standen sich zwei feste Blöcke gegenüber. Der Warschauer Pakt löste sich 1991 auf. Die NATO hatte 1989 16 Mitglieder und 2024 32.\n\n**Regeln:** 2016 entschied ein Schiedsgericht nach dem Seerechtsübereinkommen, dass China innerhalb der sogenannten Neun-Striche-Linie keine historischen Rechte an Rohstoffen geltend machen kann, die über den Vertrag hinausgehen. China hält das Gericht für unzuständig, der Spruch ist trotzdem bindend.\n\n*Stand Dezember 2026*\n\n### Dein erster Schritt\n1. **Beschreibe**, wie sich die Macht seit dem Kalten Krieg verschoben hat. Nutze je einen Beleg aus Wirtschaft, Militär und Bündnissen. Berechne dabei, wie sich der Abstand zwischen den USA und China beim BIP-Anteil von 1995 bis 2024 verändert hat.\n2. **Vermute:** Läuft es eher auf eine unipolare, bipolare oder multipolare Ordnung hinaus?\n\nDeine Vermutung darf vorläufig sein. Was sie für Frieden und Regeln bedeutet, nehmen wir danach in den Blick. Wenn du vorher etwas erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e665935-2762-57493-0fc0-228fd40271f0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Weltordnung beschreiben und beurteilen\n\nDu lernst, mit Belegen zu Wirtschaft, Militär und Bündnissen zu beschreiben, wie sich die Macht zwischen Staaten verschoben hat. Dann beurteilst du, welche Weltordnung wahrscheinlich ist und was das für Frieden und Regeln bedeutet.\n\n**Der Fall:** Die Philippinen und China streiten darüber, wer im Südchinesischen Meer Rohstoffe nutzen darf. 2016 entschied ein Schiedsgericht nach dem Seerechtsübereinkommen, dass China dort keine historischen Rechte an Rohstoffen geltend machen kann, die über den Vertrag hinausgehen. Chinas Regierung hält das Gericht für unzuständig.\n\nSeitdem und schon davor hat sich wirtschaftlich viel verändert:\n\n| Anteil am Welt-BIP (nominal) | 1995 | 2010 | 2024 |\n|---|---|---|---|\n| USA | 24,38 % | 22,50 % | 26,18 % |\n| China | 2,36 % | 9,26 % | 16,73 % |\n\n**Deine erste Einschätzung:** Kann China seine Ansprüche heute leichter durchsetzen, weil es wirtschaftlich aufgeholt hat? Nutze die Zahlen und sag, was man aus ihnen allein *nicht* schließen kann.\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Grundbegriffe am Fall. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e665935-2762-57493-0fc0-228fd40271f0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute ja: Chinas Anteil am Welt-BIP ist von 2,36 % auf 16,73 % gestiegen (etwa das Siebenfache), und der Abstand zu den USA ist von rund 22 auf 9,5 Prozentpunkte geschrumpft, deshalb hat China wahrscheinlich mehr Druckmittel. Aus den Zahlen allein kann man aber nicht schließen, dass China militärisch stärker ist, wie sich Verbündete der Philippinen wie die USA verhalten oder ob China seine Ansprüche tatsächlich durchsetzt, und rechtmäßig werden sie durch Wirtschaftsmacht auch nicht.",
+   "coach": [
+    "**Gute Einschätzung.** Du hast den Aufholprozess richtig belegt (der Anteil ist etwa siebenmal so groß, der Abstand schrumpfte von 22,02 auf 9,45 Prozentpunkte). Du trennst auch sauber zwischen Macht und Recht.\n\nErgänzen würde ich, *warum* Wirtschaftskraft Druck erzeugen kann: Ein großer Markt hilft vor allem dann, wenn der andere darauf angewiesen ist und nicht leicht ausweichen kann.\n\nJetzt kommen Militär, Bündnisse und die Frage nach der künftigen Ordnung dazu, an einem neuen Fall.\n\n### Wer organisiert die Hilfsflüge?\n\nIn einer erfundenen Staatenwelt sind Luro, Mavin und Tesa die größten Mächte (Modelldaten). Die Tabelle nennt den Anteil am Welt-BIP und die Zahl der einsatzbereiten militärischen Transportflugzeuge für weite Strecken.\n\n| Staat | 2002 | 2022 |\n|---|---|---|\n| Luro | 31 % und 120 | 27 % und 135 |\n| Mavin | 26 % und 110 | 21 % und 125 |\n| Tesa | 6 % und 15 | 19 % und 95 |\n\n- Luro und Mavin führen seit 2002 je ein Militärbündnis mit kleineren Staaten. Tesa gehört keinem von beiden an.\n- Seit 2022 baut Tesa die einzigen Motoren, die als Ersatz für die Motoren der Transportflugzeuge beider Bündnisse taugen. Beide haben Ersatz für mehrere Jahre auf Lager.\n- In einem anderen Land herrscht Krieg, und Luro und Mavin wollen Hilfsgüter dorthin fliegen. Tesa hat den einzigen geeigneten Flughafen in der Nähe. Es bietet beiden die Nutzung an, wenn eine gemeinsame Stelle die Ladungen prüft, damit keine Seite Waffenlieferungen der anderen befürchten muss. Beide nehmen an.\n\n**Deine Aufgaben:**\n\n**a)** Beschreibe, wie sich Tesas Stellung wirtschaftlich und militärisch verändert hat. Berechne für beide Jahre den Abstand zu Mavin beim Anteil am Welt-BIP. Nenne eine Grenze der Flugzeugdaten.\n\n**b)** Ein Minister behauptet, Tesa könne mit einem sofortigen Lieferstopp für Motoren schon morgen jedes Zugeständnis erzwingen. Welche Annahme über die beiden Bündnisse macht er dabei? Prüfe sie am Material.\n\n**c)** Erkläre aus Sicht des Institutionalismus, warum beide Bündnisse der Kontrolle zustimmen könnten. Beurteile dann, ob die Hilfsflüge eher für zwei feste Blöcke oder für mehrere eigenständige Machtzentren sprechen. Wäge einen Beleg für jede Deutung ab. Nenne eine Beobachtung, die dein Urteil ändern würde. Was würde deine Deutung für Frieden und gemeinsame Regeln bedeuten?\n\nDu kannst in Stichpunkten antworten, auch Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel habe ich noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Weltordnung beschreiben und beurteilen\n\n**Worum geht es?** Die Philippinen und China streiten darüber, wer im Südchinesischen Meer Rohstoffe nutzen darf. Kann China seine Ansprüche heute leichter durchsetzen, weil es wirtschaftlich aufgeholt hat? Am Ende sollst du mit Belegen beschreiben können, wie sich die Macht zwischen Staaten verschoben hat, und beurteilen, wohin sich die Weltordnung wahrscheinlich entwickelt und was das für Frieden und Regeln bedeutet.\n\n**Erste Belege**\n\n| Anteil am Welt-BIP (nominal) | 1995 | 2010 | 2024 |\n|---|---|---|---|\n| USA | 24,38 % | 22,50 % | 26,18 % |\n| China | 2,36 % | 9,26 % | 16,73 % |\n\n- **Militärausgaben 2024** (SIPRI): USA rund 37 % der weltweiten Ausgaben, China rund 12 %.\n- **Bündnisse:** Der Warschauer Pakt löste sich 1991 auf. Die NATO wuchs von 16 Mitgliedern (1989) auf 32 (2024).\n- **Regeln:** 2016 entschied ein Schiedsgericht nach dem Seerechtsübereinkommen, dass China innerhalb der sogenannten Neun-Striche-Linie keine historischen Rechte an Rohstoffen geltend machen kann, die über den Vertrag hinausgehen. China hält das Gericht für unzuständig.\n\n**Deine erste Einschätzung:** Wie hat sich das Machtverhältnis zwischen den USA und China seit 1995 verändert? Und reicht das, damit China im Streit mit den Philippinen einfach bestimmen kann, was gilt? Begründe kurz mit ein oder zwei Belegen.\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung zu Begriffen wie *unipolar*, *bipolar* und *multipolar* möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e665935-2762-57493-0fc0-228fd40271f0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "China hat stark aufgeholt (Welt-BIP-Anteil von 2,36 % auf 16,73 %), aber die USA liegen mit 26,18 % und etwa 37 % der Militärausgaben (China 12 %) noch klar vorn. China kann deshalb nicht einfach bestimmen, was gilt, denn das Schiedsgericht hat 2016 gegen seine Ansprüche entschieden, auch wenn es sich vermutlich nicht daran hält, weil niemand das Urteil richtig durchsetzen kann.",
+   "coach": [
+    "**Gut gelöst.** Du belegst Chinas Aufholen und sagst klar, warum die USA trotzdem vorn liegen. Stark ist auch deine Trennung: Das Urteil **gilt**, auch wenn es sich schwer **durchsetzen** lässt.\n\nZwei Ergänzungen:\n- Der Abstand beim BIP-Anteil sank von 22,02 auf 9,45 Prozentpunkte, obwohl der US-Anteil gestiegen ist.\n- Die Militärzahlen stammen nur aus 2024. Sie zeigen den Vorsprung der USA, aber nicht, wie er sich verändert hat.\n\n**Jetzt der Blick nach vorn**\n\nDrei Begriffe dafür:\n- **unipolar:** ein vorherrschendes Machtzentrum\n- **bipolar:** zwei Machtzentren\n- **multipolar:** mehrere Machtzentren\n\nZu den Bündnissen: Im Kalten Krieg standen sich NATO und Warschauer Pakt als feste Blöcke gegenüber. 1991 löste sich der Warschauer Pakt auf. Die NATO wuchs von 16 Mitgliedern (1989) auf 32 (2024).\n\n**Deine Aufgabe:**\n1. Wie hat sich die Machtverteilung seit dem Kalten Krieg verändert? Nutze dabei die Bündnisse als Beleg.\n2. Welche Weltordnung hältst du künftig für am wahrscheinlichsten? Begründe das und nenne auch etwas, das **gegen** deine Prognose spricht.\n3. Was würde diese Ordnung für den **Frieden** und für die **Einhaltung von Regeln** bedeuten, etwa im Südchinesischen Meer?\n\nEin paar Sätze pro Punkt reichen. Es gibt hier nicht die eine richtige Prognose, entscheidend ist deine Begründung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Veränderung seit dem Kalten Krieg:** Damals war die Welt bipolar, mit zwei festen Blöcken (NATO und Warschauer Pakt). Nach 1991 fiel ein Block weg und die NATO wuchs von 16 auf 32 Mitglieder, also wurde die Ordnung eher unipolar mit den USA an der Spitze. Seitdem hat China wirtschaftlich stark aufgeholt (2,36 % auf 16,73 %), sodass die reine Vorherrschaft der USA schwächer wird. Die NATO allein zeigt aber nur die Seite der USA und sagt nichts über China.\n\n**2. Prognose:** Ich halte eine bipolare Ordnung zwischen den USA und China für am wahrscheinlichsten, weil beide bei Wirtschaft und Militärausgaben weit vorne liegen (BIP 26 % und 17 %, Militär 37 % und 12 %). Dagegen spricht, dass China militärisch noch deutlich zurückliegt und keinen so festen Bündnisblock hat wie die NATO (soweit ich weiß). Außerdem könnten andere wie die EU oder Indien stärker werden, dann wäre es eher multipolar.\n\n**3. Folgen:** Für den Frieden könnte das bedeuten, dass sich beide gegenseitig abschrecken und einen großen Krieg eher vermeiden. Gleichzeitig steigt aber das Risiko von Zwischenfällen, zum Beispiel zwischen chinesischen und philippinischen Schiffen, in die dann auch die USA als Verbündete der Philippinen hineingezogen werden könnten. Regeln würden vermutlich schlechter eingehalten, wenn die Großmächte selbst entscheiden, welche Urteile sie anerkennen, wie China beim Urteil von 2016. Kleinere Staaten können sich trotzdem auf das Recht berufen, durchsetzen hängt aber stark davon ab, wer sie unterstützt.",
+   "coach": [
+    "**Das Lernziel „Eine Weltordnung beschreiben und beurteilen“ hast du nach meiner Einschätzung gemeistert, und das ist gespeichert.** 🎉\n\n**Was gut war**\n- Du hast den Wandel von bipolar über eher unipolar bis zum Aufholen Chinas mit Bündnissen und Wirtschaftsdaten belegt.\n- Du hast erkannt, dass die NATO nur etwas über die Seite der USA aussagt.\n- Deine Prognose hat echte Gegenargumente, und bei den Folgen wägst du Abschreckung gegen das Risiko von Zwischenfällen ab.\n\n**Zum Schärfen**\n- Nenne eine Beobachtung, die dein Urteil kippen würde. Zum Beispiel: Wenn Indien oder die EU in Konflikten eigenständig handeln, statt sich an die USA oder China anzulehnen, spräche das eher für Multipolarität.\n- „Gegenseitige Abschreckung“ setzt voraus, dass beide die Zusagen und roten Linien des anderen richtig einschätzen. Das ist keineswegs sicher.\n\nAls Nächstes bietet sich die Prüfungsaufgabe **„Der Streit um die Durchfahrt zur Talinsee“** an, die diese Einheit abschließt. Dort arbeitest du allein und gibst einmal vollständig ab. Hinweise gibt es erst nach der Bewertung.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Weltordnung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7135617d-666a-5a44-aed3-15103d1c75bf"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Streit um die Durchfahrt zur Talinsee\n\nDas ist eine Prüfungsaufgabe mit **höchstens 12 Punkten**. Bearbeite sie allein und gib alle Teile **auf einmal** ab. Rückmeldung bekommst du erst nach der vollständigen Abgabe.\n\n---\n\n**Material zur Staatenwelt**\n\nErfundener Fall. Alle Zahlen sind Modelldaten. Ein Forschungsinstitut vergleicht die vier Großmächte. Jede Zelle nennt zuerst den Anteil am nominalen Welt-BIP und dann den Anteil an den weltweiten Militärausgaben. Die übrigen Anteile entfallen auf kleinere Staaten.\n\n| Staat | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Alden | 36 % und 46 % | 30 % und 38 % | 25 % und 30 % |\n| Belan | 8 % und 7 % | 16 % und 15 % | 23 % und 26 % |\n| Corin | 9 % und 8 % | 12 % und 12 % | 16 % und 17 % |\n| Doran | 6 % und 5 % | 10 % und 9 % | 14 % und 13 % |\n\n2005 waren Alden, Corin und Doran verbündet. Belan stand allein. Seit 2020 versprechen sich Alden und Corin sowie Belan und Doran jeweils militärische Hilfe bei einem Angriff. Alden und Belan leiten die gemeinsamen Flottenübungen ihres jeweiligen Bündnisses.\n\n**Material zum Streit im Jahr 2025**\n\nEin bindender Vertrag der vier Staaten garantiert gebührenfreie Durchfahrt zur Talinsee. Änderungen erfordern die Zustimmung aller vier. Belan erhebt ohne Zustimmung der anderen an beiden Zufahrten Gebühren. Die Reedereien zahlen.\n\nAlden lässt an beiden Zufahrten Kriegsschiffe patrouillieren, um überraschende Sperren rechtzeitig zu erkennen. Belan verdoppelt daraufhin an beiden Zufahrten seine zuvor jeweils gleich starke Flotte. Nur im Norden richten Corin und Doran gemeinsam eine Station ein. Sie meldet allen vier Staaten sofort, wenn Belans Schiffe auslaufen. Alden hätte dann noch genügend Zeit, Schiffe zu entsenden. Alden beendet die ständigen Patrouillen nur im Norden.\n\nCorin und Doran liefern zusammen sämtliche Ersatzmotoren für Belans Patrouillenboote. Belans Vorräte reichen wenige Monate.\n\n**Material zum Gericht**\n\nArtikel 5 Absatz 1 des Römischen Statuts des Internationalen Strafgerichtshofs lautet auszugsweise:\n\n> „Die Gerichtsbarkeit des Gerichtshofs erstreckt sich in Übereinstimmung mit diesem Statut auf folgende Verbrechen:\n> a) das Verbrechen des Völkermords;\n> b) Verbrechen gegen die Menschlichkeit;\n> c) Kriegsverbrechen;\n> d) das Verbrechen der Aggression.“\n\nIm Modellfall steht fest, dass die Erhebung der Gebühren unter keine dieser vier Arten von Verbrechen fällt.\n\n---\n\n**Aufgaben**\n\n**A.** Beschreibe mit Belegen aus allen drei Jahren, wie sich die Macht zwischen den vier Staaten wirtschaftlich und militärisch verschoben hat. Beziehe den Wandel der Bündnisse ein. Ordne die Ausgangslage einem Modell der Weltordnung zu und erkläre, warum die heutige Lage weniger eindeutig ist. Berechne zusätzlich, um wie viele Prozentpunkte sich der Abstand zwischen Alden und Belan beim Anteil am Welt-BIP von 2005 bis 2025 verändert hat.\n\n**B.** Gehe von Aldens Entscheidung aus, die ständigen Patrouillen im Norden zu beenden. Erkläre diesen Schritt einmal aus Sicht des Realismus und einmal aus Sicht des Institutionalismus. Beurteile durch den Vergleich der beiden Zufahrten, welche Erklärung den Unterschied zwischen Norden und Süden besser trifft. Nenne eine zusätzliche Beobachtung, die die andere Erklärung stärken würde.\n\n**C.** Belans Regierung erklärt öffentlich: „Die Reedereien zahlen. Der Internationale Strafgerichtshof kann wegen dieser Gebühren niemanden verurteilen. Damit haben wir die Regel für die Durchfahrt wirksam geändert.“ Prüfe beide Gründe und den Schluss anhand von Vertrag und Artikel 5. Erkläre anschließend in zwei Schritten, wie Corin und Doran mit einem wirtschaftlichen Mittel auf die Einhaltung des Vertrags hinwirken könnten. Nenne eine Bedingung, unter der dieses Mittel wirkungslos bliebe.\n\n**D.** Welche Entwicklung ist im kommenden Jahrzehnt wahrscheinlicher, zwei feste Blöcke unter der Führung Aldens und Belans oder mehrere eigenständige Machtzentren mit wechselnder Zusammenarbeit? Begründe jedes Zukunftsbild mit einem eigenen Beleg aus dem Material. Erkläre für jedes Bild je eine mögliche Folge für den Frieden und für die Einhaltung gemeinsamer Regeln. Wäge ab, warum ein Bild wahrscheinlicher ist. Nenne eine künftige Beobachtung, die dein Urteil ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e665935-2762-57493-0fc0-228fd40271f0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Machtverschiebung**\n\n| Staat | Welt-BIP 2005 → 2015 → 2025 | Militär 2005 → 2015 → 2025 |\n|---|---|---|\n| Alden | 36 → 30 → 25 % | 46 → 38 → 30 % |\n| Belan | 8 → 16 → 23 % | 7 → 15 → 26 % |\n| Corin | 9 → 12 → 16 % | 8 → 12 → 17 % |\n| Doran | 6 → 10 → 14 % | 5 → 9 → 13 % |\n\nAlden verliert wirtschaftlich und militärisch stetig, die drei anderen gewinnen, am stärksten Belan.\n\n**Abstand Alden–Belan beim BIP:** 2005 waren es 36 − 8 = 28 Punkte, 2025 sind es 25 − 23 = 2 Punkte. Der Abstand ist also um **26 Prozentpunkte** gesunken (Probe: Alden −11, Belan +15, zusammen 26).\n\n**Bündnisse:** 2005 waren Alden, Corin und Doran zusammen (51 % BIP, 59 % Militär) und Belan stand allein (8 % und 7 %). Seit 2020 stehen Alden und Corin (41 % und 47 %) gegen Belan und Doran (37 % und 39 %). Doran hat also die Seite gewechselt.\n\n**Modell:** 2005 war die Ordnung unipolar, mit Alden als klarer Führungsmacht. Heute wirkt sie bipolar (zwei Bündnisse, Alden und Belan führen die Flottenübungen). Eindeutig ist das aber nicht, weil Corin und Doran selbst deutlich gewachsen sind und auch über die Bündnisgrenze hinweg zusammenarbeiten. Das spricht für Ansätze von Multipolarität.\n\n**B. Ende der Patrouillen im Norden**\n\n**Realismus:** Staaten misstrauen einander und achten auf Macht und eigene Sicherheit. Alden verzichtet auf die Patrouillen, weil es sich auch so schützen kann: Nach einer Meldung bleibt genug Zeit, eigene Schiffe zu schicken. So spart es Kräfte und senkt das Risiko eines Zusammenstoßes, ohne seine Machtmittel aufzugeben.\n\n**Institutionalismus:** Gemeinsame Einrichtungen liefern Informationen und senken die Unsicherheit. Die Station meldet allen vier sofort, wenn Belans Schiffe auslaufen. Alden muss deshalb nicht mehr ständig selbst nachsehen.\n\n**Vergleich:** An beiden Zufahrten hat Belan seine gleich starke Flotte verdoppelt. Der genannte Unterschied ist die Station im Norden, und nur dort enden die Patrouillen. Deshalb trifft der **Institutionalismus** den Unterschied besser. Die Machtzahlen allein erklären nicht, warum Alden im Norden anders handelt als im Süden. Die Station löst aber nicht alles, denn die Gebühren bleiben.\n\n**Beobachtung für den Realismus:** Wenn sich zeigt, dass die Nordzufahrt für Alden militärisch viel weniger wichtig ist oder dort viel schneller eigene Verstärkung bereitsteht als im Süden, und Alden die Schiffe deshalb abzieht.\n\n**C. Belans Erklärung**\n\n**Grund 1, „Die Reedereien zahlen“:** Das stimmt, hilft Belan aber nicht. Der Vertrag garantiert gebührenfreie Durchfahrt. Wer die Gebühr bezahlt, ändert nichts daran, dass sie dagegen verstößt.\n\n**Grund 2, „Der IStGH kann niemanden verurteilen“:** Das stimmt im Modellfall, weil die Gebühren weder Völkermord noch Verbrechen gegen die Menschlichkeit, Kriegsverbrechen oder Aggression sind (Art. 5 Abs. 1). Daraus folgt aber nur, dass dieses Gericht nicht zuständig ist, nicht dass die Gebühren erlaubt sind.\n\n**Schluss:** Er ist falsch. Eine Änderung braucht die Zustimmung aller vier, und die fehlt. Belan verletzt die Regel, hat sie aber nicht geändert.\n\n**Wirtschaftliches Mittel:**\n1. Corin und Doran kündigen gemeinsam an, keine Ersatzmotoren mehr zu liefern, solange Belan Gebühren erhebt, und tun das auch, wenn Belan nicht einlenkt.\n2. Belans Vorräte reichen nur wenige Monate. Danach fallen Patrouillenboote aus. Weil Belan diesen Verlust vermeiden will, könnte es die Gebühren streichen und die Lieferungen zurückbekommen.\n\n**Wirkungslos** bliebe das, wenn Belan rechtzeitig gleichwertige Motoren selbst bauen oder anderswo kaufen kann. Es würde auch scheitern, wenn Doran als Belans Verbündeter weiterliefert und das den Bedarf deckt.\n\n**D. Das kommende Jahrzehnt**\n\n**Bild 1: zwei feste Blöcke**\n- Beleg: Seit 2020 gibt es zwei Beistandsbündnisse, deren Flottenübungen Alden und Belan leiten.\n- Frieden: Gegenseitige Abschreckung kann einen Angriff verhindern. Ein Zwischenfall an der Talinsee könnte aber durch die Beistandsversprechen alle vier hineinziehen.\n- Regeln: Jeder Block würde eher die eigene Führungsmacht decken. Änderungen, die alle vier brauchen, wären kaum möglich, und Verstöße wie Belans Gebühren blieben eher bestehen.\n\n**Bild 2: mehrere eigenständige Machtzentren**\n- Beleg: Corin und Doran betreiben trotz gegnerischer Bündnisse gemeinsam die Station im Norden.\n- Frieden: Verbindungen über die Bündnisgrenzen können Spannungen dämpfen. Wechselnde Partner machen das Verhalten aber auch schwerer berechenbar, sodass Fehleinschätzungen möglich sind.\n- Regeln: Corin und Doran könnten gemeinsam Druck auf einen Regelbrecher ausüben. Ohne feste Führung kann die Durchsetzung aber auch daran scheitern, dass sich nicht genug Staaten einigen.\n\n**Abwägung:** Ich halte **Bild 2** für wahrscheinlicher. Corin und Doran sind stetig gewachsen (BIP zusammen von 15 auf 30 %, Militär von 13 auf 30 %), Doran hat schon einmal die Seite gewechselt, und beide kooperieren heute über die Bündnisse hinweg. Dagegen sprechen die festen Beistandsversprechen, und dass Alden und Belan noch deutlich vorn liegen. Sicher ist die Prognose also nicht.\n\n**Das würde mein Urteil ändern:** Wenn Corin und Doran die gemeinsame Station schließen und sich im Gebührenstreit jeweils geschlossen hinter ihre Führungsmacht stellen, würde ich zwei feste Blöcke für wahrscheinlicher halten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\n**Die Prüfungsaufgabe „Der Streit um die Durchfahrt zur Talinsee“ hast du nach meiner Bewertung gemeistert, und das ist gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Machtverschiebung | 3/3 | Alle drei Jahre belegt, Bündniswandel einbezogen, unipolar und die heutige Uneindeutigkeit begründet, Abstand richtig berechnet (28 auf 2, also 26 Punkte) |\n| **B** Patrouillen | 3/3 | Beide Theorien angewendet, sauberer Vergleich von Norden und Süden, gezielte Gegenbeobachtung |\n| **C** Erklärung Belans | 3/3 | Zahlung, Gerichtszuständigkeit und Vertragsgeltung klar getrennt, Wirkung des Lieferstopps in zwei Schritten, Bedingung für sein Scheitern |\n| **D** Zukunftsbilder | 3/3 | Je Bild Beleg, Friedens- und Regelfolge, begründete Abwägung, Beobachtung zum Umdenken |\n\n**Vergleich mit der Musterlösung: Wo du noch schärfer werden kannst**\n- **B, Realismus:** Die Musterlösung setzt beim Risiko an. Belans größere Flotte macht es wahrscheinlicher, dass Alden bei einer Begegnung Schiffe verliert, deshalb schont es seine Kräfte. Deine Erklärung stützt sich auch auf die Meldung der Station und rückt damit nah an den Institutionalismus.\n- **C, Bedingung:** Selbst bauen hilft Belan vor allem dann, wenn es rechtzeitig, in ausreichender Menge und nicht teurer als der bisherige Einkauf gelingt.\n- **D, Abwägung:** Die Station regelt nur eine begrenzte Frage. Im Ernstfall könnten die Beistandszusagen mehr zählen. Auch das Gegenurteil „zwei Blöcke“ wäre gut begründbar.\n\nAls Nächstes ist **„Zivile Konfliktbearbeitung erklären“** vorgeschlagen.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e665935-2762-57493-0fc0-228fd40271f0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 24.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bevor wir mit dem nächsten Thema beginnen: In dieser Einheit sind **15 Lernkarten fällig**.\n\nMöchtest du **zuerst die Karten** machen oder **direkt mit „Zivile Konfliktbearbeitung erklären“** starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 15,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a47fd86-7937-5c14e-14e7-19453dce02c9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  }
+ ]
+}

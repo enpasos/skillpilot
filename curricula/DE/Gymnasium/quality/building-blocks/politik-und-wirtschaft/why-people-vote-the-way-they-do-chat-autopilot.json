@@ -1,0 +1,710 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "a327bdde-5e39-55ae-81c9-4261a3a2a8fd",
+ "label": "why-people-vote-the-way-they-do",
+ "title": "Warum Menschen wählen, wie sie wählen",
+ "taskId": "8239f467-581a-595b-b260-c87948ab4078",
+ "contentSha256": "sha256:4b5573b365bb16156b4e2054e8a071acfbf320bbdc63ba3e649024e4b5227c05",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 102,
+   "firstGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+   "chosenBy": "backend",
+   "startedInTurn": 101
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+     "completed": true,
+     "turn": 107,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 104,
+   "conversation": 21,
+   "stoppedAtGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 105,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8239f467-581a-595b-b260-c87948ab4078",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8ac419e01dec801616a4a5af394cea28f42670d946b158acc4bf911f6fb9e4a3",
+    "rubricRevision": "sha256:fe643b6ca42e16f0c5e6504c1b76d719598859323a50e090214d281e0380f1c4",
+    "fingerprint": "sha256:6a5db8efc76c8de1bf90fd5718091ff42dc2d90678717f1ddb40b3edb3d7bf49",
+    "passedAt": "2027-01-01T12:25:18.741011Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 108,
+   "taskCoverage": 1,
+   "handedInTurn": 109,
+   "evaluatedInTurn": 109,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 109,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 109,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8ac419e01dec801616a4a5af394cea28f42670d946b158acc4bf911f6fb9e4a3",
+    "rubricRevision": "sha256:fe643b6ca42e16f0c5e6504c1b76d719598859323a50e090214d281e0380f1c4",
+    "fingerprint": "sha256:6a5db8efc76c8de1bf90fd5718091ff42dc2d90678717f1ddb40b3edb3d7bf49",
+    "passedAt": "2027-01-01T12:25:18.741011Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+   "toTitle": "Demokratie als Wettbewerb um Stimmen beurteilen",
+   "to": {
+    "block": "competition-for-votes",
+    "unitId": "30b1248a-c47c-5416-995f-ea0221013382"
+   },
+   "turn": 109,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 101,
+   "goalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 107,
+   "goalId": "8239f467-581a-595b-b260-c87948ab4078",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 109,
+   "goalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:23:13.448Z",
+   "endedAt": "2027-01-01T12:23:42.704Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:23:43.590Z",
+   "endedAt": "2027-01-01T12:25:26.036Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4e39faca-2dfa-5dde-b52a-05362398e187": "Wahlverhalten mit Modellen erklären",
+  "8239f467-581a-595b-b260-c87948ab4078": "Der Nachtbus und die Wahl im Bezirk Schieferhang",
+  "ea5fa847-c453-590d-831a-dc34952c1dda": "Demokratie als Wettbewerb um Stimmen beurteilen",
+  "05ed3d49-4552-5721-b042-69e6b67f5873": "Eine neue Stimme im Westen und die Zukunft der Zeitungen"
+ },
+ "cost": {
+  "coachUsd": 0.5053,
+  "learnerUsd": 0.1161,
+  "totalUsd": 0.6214
+ },
+ "startedAt": "2027-01-01T12:23:13.448Z",
+ "finishedAt": "2027-01-01T12:25:26.036Z",
+ "transcript": [
+  {
+   "index": 101,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Parteitypen**\n\n| Partei | 1994 | 2024 |\n|---|---|---|\n| Bund Werkhof | Massenpartei | Volkspartei |\n| Liste Brunnen | Honoratiorenpartei | Honoratiorenpartei |\n| Forum Weite | Volkspartei | Volkspartei |\n| Bund Saatfeld | Massenpartei | Massenpartei |\n| Stimme West | noch nicht gegründet | Massenpartei |\n\nDie Behauptung stimmt nur zur Hälfte.\n- **Werkhof:** 1994 viele Fabrikbeschäftigte, Werbung vor allem bei der Arbeiterschaft, Beiträge tragen Ortsgruppen und Verwaltung. 2024 Mitglieder aus verschiedenen Berufen, Werbung in allen Gruppen, die Führung bestimmt zunehmend das Programm. Das spricht für eine Volkspartei und nicht mehr für eine Massenpartei.\n- **Saatfeld:** 1994 und 2024 unverändert viele Bauernfamilien als Mitglieder, Werbung vor allem in der Landwirtschaft, feste beitragsfinanzierte Organisation. Es ist weiterhin eine Massenpartei.\n\n„Viele Mitglieder“ reicht als Begründung nicht, denn die hat auch das Forum Weite als Volkspartei.\n\n**B. Konfliktlinien**\n- **Werkhof (Arbeit gegen Kapital):** Früher war der Lohnstreit ein Grund, Werkhof zu wählen und gezielt um Arbeiter zu werben. Durch die landesweiten Vereinbarungen verliert er an Gewicht, und die Bindung der Beschäftigten sinkt. Damit hat Werkhof einen Grund, auch in anderen Gruppen zu werben, um Stimmen zu halten.\n- **Stimme West (Zentrum gegen Peripherie):** Die Regierung will überall nur die Landessprache im Unterricht, die Sprachvereine im Westen wollen die regionale Sprache. Weil keine Partei die Forderung übernimmt, haben die Vereine einen Grund, selbst eine Partei zu gründen.\n- **Nicht zwingend:** Eine Konfliktlinie legt nicht fest, wie eine Partei reagiert. Werkhof hätte auch bei seiner Stammgruppe bleiben und dort neue Anliegen aufgreifen können, etwa Arbeitsbedingungen. Die Öffnung war eine Entscheidung.\n- **Konkurrenz:** Werkhof wirbt 2024 stärker mit dem **Forum Weite** um dieselben Zielgruppen.\n\n**C. Klientelismus**\n- **Steuerermäßigung:** Die Aussage ist falsch. Bedingung ist nur die wöchentliche Seite in der regionalen Sprache. Wahlhilfe wird nicht verlangt, auch scharfe Kritiker erhalten die Ermäßigung. Dass die eigene Sprachgemeinschaft profitiert, ist Interessenvertretung. Man müsste höchstens prüfen, ob die Regel auch so angewandt wird.\n- **Räume:** Die Aussage ist auch falsch. Die Redaktion bekommt die Räume nur, wenn sie zur Wahl aufruft. Das ist ein Tausch von Vorteil gegen politische Unterstützung, also ein klientelistisches Angebot, auch wenn die Redaktion es ablehnt. Wem die Räume gehören, spielt dafür keine Rolle.\n- **Ohne Wahlaufruf:** Dann wäre mein Urteil anders, weil die Bedingung und damit der Tausch fehlen. Klientelismus wäre nicht belegt. Bedenklich bliebe, dass die Redaktion von der Partei abhängig werden könnte.\n- **Einnahmeausfall:** 27 × 7 500 € = **202 500 € pro Jahr** (Probe: 202 500 : 27 = 7 500).\n\n**D. Urteil**\n\n*Sachurteil:* Direkt profitieren die 27 Zeitungen. Indirekt profitieren die Leser der regionalen Sprache, die Redakteure und möglicherweise Stimme West durch Zustimmung in ihrer Gemeinschaft. Gegenüber dem Zustand ohne Hilfe bleiben 9 Seiten zusätzlich erhalten (27 statt 18), neue entstehen nicht. 18 Zeitungen bekämen das Geld, obwohl sie die Seite auch so behalten hätten: 18 × 7 500 € = 135 000 €.\n\n*Werturteil:* Meine Maßstäbe sind eine vielfältige, unabhängige politische Berichterstattung und die möglichst breite Erreichbarkeit bei sparsamem Mitteleinsatz.\n- Für die Ermäßigung: Sie sichert 9 Seiten, auf denen unabhängige und auch kritische Redaktionen berichten.\n- Für die Zusammenfassung: Sie erreicht jeden Haushalt kostenlos, auch Leute ohne Zeitung, und es gibt keine Mitnahme durch Zeitungen, die das Geld nicht brauchen.\n\nIch entscheide mich für die **Ermäßigung**. Die Vielfalt wiegt für mich schwerer, weil eine Zusammenfassung der Debatten das Einordnen und Kritisieren durch verschiedene Redaktionen nicht ersetzt. Dafür nehme ich die hohen Mitnahmekosten und die geringere Reichweite in Kauf.\n\n*Andere Annahme:* Würden ohne Hilfe nur 1 statt 9 Zeitungen die Seite einstellen, würde ich die Zusammenfassung wählen. Dann gingen 26 × 7 500 € = 195 000 € an Zeitungen, die die Seite ohnehin behalten, und der Gewinn für die Vielfalt wäre sehr klein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Bestehensgrenze lag bei 10 Punkten. Nach meiner Bewertung ist die Prüfung damit bestanden, und sie ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Parteitypen | 3 / 3 | Alle Zuordnungen stimmen. Du hast Werkhof und Saatfeld verglichen und gezeigt, warum viele Mitglieder allein nichts über den Typ sagen. |\n| **B** Konfliktlinien | 3 / 3 | Du hast zwei verschiedene Konflikte mit einem jeweiligen Handlungsgrund erklärt, die Öffnung als Entscheidung beschrieben und Forum Weite genannt. |\n| **C** Klientelismus | 3 / 3 | Beide Aussagen hast du an der Bedingung geprüft, den Fall ohne Wahlaufruf begründet und die 202 500 € richtig berechnet. |\n| **D** Urteil | 3 / 3 | Direkte und indirekte Vorteile, 27 statt 18 Seiten, je ein starker Grund, klare Gewichtung und eine passende Gegenannahme. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Sie nennt zusätzlich, dass Werkhof nun auch mit Saatfeld stärker um Stimmen aus der Landwirtschaft konkurriert. Dein Forum Weite reicht vollkommen.\n- **D:** Sie kehrt die Entscheidung um, wenn *alle* Zeitungen ihre Seite auch ohne Hilfe behielten. Deine Annahme mit nur einer gefährdeten Seite ist ebenso gültig.\n- **D, Gegenurteil:** Auch die Zusammenfassung wäre gut vertretbar gewesen, wenn man den gleichen Zugang höher gewichtet als die Vielfalt.\n\n**Für die nächste Klausur (ohne Punktabzug)**\n- „Breite Erreichbarkeit bei sparsamem Mitteleinsatz“ sind eigentlich zwei Maßstäbe. Nenne sie getrennt, dann wird die Abwägung klarer.\n- Du schreibst von „unabhängigen und auch kritischen Redaktionen“ auf den 9 gesicherten Seiten. Das Material sagt nur, dass auch Kritiker die Ermäßigung erhielten, nicht, wer diese 9 Zeitungen sind.\n\nAls Nächstes käme das Lernziel **„Wahlverhalten mit Modellen erklären“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Wahlverhalten mit Modellen erklären**\n\nWarum wählt jemand plötzlich anders als früher? Dazu ein Fall mit Modelldaten:\n\nAuf einem alten Güterbahnhof soll entweder ein Park entstehen (Liste Lindenweg) oder Wohnungen (Liste Torbogen). Edda hat früher Lindenweg gewählt, diesmal wählt sie Torbogen. Sie ist Mitglied in einem Mieterverein.\n\nEine Zeitung befragt frühere Lindenweg-Wählerinnen und -Wähler:\n\n| Befragte | davon jetzt für Torbogen |\n|---|---|\n| 25 Mitglieder eines Mietervereins | 11 (44 %) |\n| 25 Nichtmitglieder | 6 (24 %) |\n\nDrei Modelle stellen an diesen Fall verschiedene Fragen:\n\n1. **Soziologisches Modell:** In welcher sozialen Lage ist Edda, zu welchen Gruppen gehört sie, und was hört sie dort?\n2. **Sozialpsychologisches Modell:** Welcher Partei fühlt sie sich längerfristig verbunden, und wie beurteilt sie aktuell Themen und Kandidierende?\n3. **Modell der rationalen Wahl:** Von welcher Liste erwartet sie den größeren Nutzen für ihre eigenen Ziele?\n\n**Dein erster Versuch:** Jemand sagt: *„Die Zahlen beweisen, dass der Mieterverein seine Mitglieder umgestimmt hat.“* Was meinst du dazu? Und welches der drei Modelle stützt die Tabelle am ehesten?\n\nEine Vermutung in eigenen Worten reicht. Wenn dir die Modelle noch neu sind, erkläre ich sie dir zuerst an Eddas Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ea5fa847-c453-590d-831a-dc34952c1dda"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: „Beweisen“ ist zu stark, denn die Tabelle zeigt nur einen Zusammenhang (11/25 = 44 % gegen 6/25 = 24 %, also 20 Prozentpunkte Unterschied). Vielleicht sind Leute erst in den Mieterverein eingetreten, weil sie ohnehin eine Wohnung brauchen, und auch 24 % der Nichtmitglieder sind gewechselt. Am ehesten stützt die Tabelle wohl das soziologische Modell, weil es um Gruppenzugehörigkeit geht.",
+   "coach": [
+    "Gut begründet. Du hast richtig gerechnet (20 **Prozentpunkte**) und den Zusammenhang vom Beweis getrennt. Dein Einwand trifft: Vielleicht sind gerade die in den Verein eingetreten, denen Wohnungen ohnehin wichtig waren. Auch das soziologische Modell passt, denn die Tabelle unterscheidet nach Gruppenzugehörigkeit. Dass 24 % der Nichtmitglieder ebenfalls gewechselt sind, zeigt zudem, dass die Mitgliedschaft nicht der einzige Weg zum Wechsel ist.\n\nJetzt kommen die beiden anderen Modelle dazu, an einem neuen Fall:\n\nIm Modellland will die **Liste Ufer** das Freibad sanieren, die **Liste Markt** will mehr Busse fahren lassen. Befragt werden Menschen, die früher Ufer gewählt haben (Modelldaten):\n\n| Befragte | davon jetzt für Markt |\n|---|---|\n| 40, die sich Ufer verbunden fühlen | 6 (15 %) |\n| 40 ohne Parteibindung | 18 (45 %) |\n\nJonas fühlt sich Ufer verbunden und wählt trotzdem Markt. Er sagt: *„Ich pendle jeden Tag. Den Busplan halte ich für machbar, und mehr Busse bringen mir mehr als ein neues Freibad.“* In seiner Fahrgemeinschaft wird oft über die schlechte Busverbindung gesprochen.\n\n1. Erkläre das Muster in der Tabelle mit dem **sozialpsychologischen Modell**. Wie passt Jonas dazu?\n2. Erkläre Jonas' Wahl mit dem **Modell der rationalen Wahl**.\n3. Wie würde das **soziologische Modell** seine Wahl erklären?\n4. Was lässt das sozialpsychologische und was das Modell der rationalen Wahl **offen**? Und was das soziologische bei Jonas?\n\nStichpunkte in eigenen Worten genügen. Wenn dir ein Modell unklar ist, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel ist noch offen, ich habe es nicht als beherrscht gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wahlverhalten mit Modellen erklären\n\n**Der Fall:** Im Modellland soll auf einem alten Güterbahnhof entweder ein Park (Liste Lindenweg) oder Wohnungen (Liste Torbogen) entstehen. Edda hat früher Lindenweg gewählt, diesmal wählt sie Torbogen. Warum?\n\nNach der Wahl befragt eine Zeitung frühere Lindenweg-Wähler (Modelldaten):\n\n| Befragte | davon jetzt für Torbogen |\n|---|---|\n| 25 Mitglieder eines Mietervereins | 11, also 44 % |\n| 25 Nichtmitglieder | 6, also 24 % |\n\nDrei Modelle schauen mit unterschiedlichen Fragen auf so eine Entscheidung:\n\n- **Soziologisches Modell:** In welcher sozialen Lage ist jemand, zu welchen Gruppen gehört er, und was wird dort erwartet?\n- **Sozialpsychologisches Modell:** Welcher Partei fühlt sich jemand längerfristig verbunden (Parteibindung), und wie beurteilt er aktuell Kandidierende und Streitfragen?\n- **Modell der rationalen Wahl:** Von welcher Liste erwartet jemand den größeren Nutzen für die eigenen Ziele?\n\n**Dein erster Versuch:** Jemand sagt: „Die Tabelle beweist, dass der Mieterverein seine Mitglieder zum Wechsel überredet hat.“\n\nWelches Modell passt am ehesten zu dem Unterschied in der Tabelle, und warum ist „beweist“ trotzdem zu viel? Nenne dafür eine andere mögliche Erklärung.\n\nAntworte ruhig in deinen eigenen Worten, auch wenn du noch unsicher bist. Wenn dir die Modelle neu sind, erkläre ich sie dir zuerst an Edda."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ea5fa847-c453-590d-831a-dc34952c1dda"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Am ehesten passt das soziologische Modell, weil sich die Befragten nach der Gruppenzugehörigkeit unterscheiden: Im Mieterverein wird vielleicht mehr über Wohnungsnot geredet und erwartet, dass man für Wohnungen ist, und deshalb wechseln dort 44 % statt 24 % (11/25 gegen 6/25, also 20 Prozentpunkte mehr).\n\n„Beweist“ ist trotzdem zu viel, weil die Tabelle nur einen Zusammenhang zeigt. Es könnte auch umgekehrt oder über etwas Drittes laufen: Wer selbst eine Wohnung sucht oder hohe Miete zahlt, tritt eher in den Mieterverein ein und wählt auch aus eigenem Nutzen eher Torbogen, ganz ohne überredet worden zu sein. Außerdem sind es nur 25 Leute pro Gruppe.",
+   "coach": [
+    "Das ist stark. Du ordnest den Unterschied richtig dem **soziologischen Modell** zu und nennst eine gute Gegenerklärung: Vielleicht treten gerade die in den Verein ein, die ohnehin von der Wohnungsfrage betroffen sind. Dann käme der Unterschied durch die Auswahl der Mitglieder zustande und nicht durch Überzeugungsarbeit. Dass es nur um 11 gegenüber 6 Personen geht, mahnt zusätzlich zur Vorsicht.\n\nDein Hinweis auf den eigenen Nutzen führt schon zur rationalen Wahl. Nimm jetzt die anderen beiden Modelle an einem neuen Fall unter die Lupe.\n\n**Ein Vorschlag für die Musikschule**\n\nIm Modellland will die Liste Sonnenhof die Musikschule auch am Wochenende öffnen. Vor der Wahl legt eine Forscherin den Mitgliedern mehrerer Chöre den Vorschlag zunächst **ohne** den Namen der Liste vor. Eine Woche später lesen dieselben Menschen denselben Text **mit** dem Namen. Alle antworten beide Male. Dazwischen haben die Chorleitungen bei den Proben für den Vorschlag geworben. Nach der Parteibindung hatte die Forscherin schon vor der ersten Befragung gefragt (Modelldaten):\n\n| Befragte | Zustimmung ohne Namen | Zustimmung mit Namen |\n|---|---|---|\n| an Sonnenhof gebunden | 36 % | 72 % |\n| an keine Liste gebunden | 36 % | 54 % |\n\nEin Chormitglied, Milan, sagt: „Am liebsten hätte ich Unterricht am Wochenende. Aber Sonnenhof hat noch keine Lehrkräfte dafür gefunden. Die Liste Wiesenplatz hat für zusätzliche Abendstunden schon feste Zusagen. Mir ist wichtig, dass es bald mehr Unterricht gibt.“\n\n**a)** Berechne für beide Gruppen die Änderung der Zustimmung in Prozentpunkten. Erkläre mit dem sozialpsychologischen Modell, warum sie sich unterschiedlich entwickelt haben könnte.\n\n**b)** Die Forscherin sagt: „Jetzt kenne ich die Wirkung des Listennamens genau.“ Prüfe das mit einer Erklärung aus dem soziologischen Modell. Stützen die unterschiedlich starken Anstiege eine der beiden Erklärungen stärker, oder bleibt das offen? Begründe.\n\n**c)** Unter den Befragten, denen zusätzliche Unterrichtsstunden schon bald wichtig sind, bevorzugen viele Wiesenplatz. Wie könnte Milans Überlegung dieses Muster im Modell der rationalen Wahl erklären? Unter welcher Annahme könntest du umgekehrt aus ihrer Vorliebe für Wiesenplatz schließen, dass sie dort mit einem früheren Beginn rechnen?\n\n**d)** Was lassen das sozialpsychologische Modell und das Modell der rationalen Wahl in diesem Fall jeweils offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- An Sonnenhof gebunden: 72 % − 36 % = **+36 Prozentpunkte**\n- An keine Liste gebunden: 54 % − 36 % = **+18 Prozentpunkte**\n\nOhne Namen waren beide Gruppen gleich (36 %), mit Namen liegen 18 Punkte dazwischen. Sozialpsychologisch könnte man sagen: Wer sich Sonnenhof längerfristig verbunden fühlt, nimmt den Namen als Zeichen, dass der Vorschlag von „seiner“ Liste kommt, und bewertet denselben Inhalt dann positiver.\n\n**b)** Die Forscherin kennt die Wirkung des Namens nicht genau. Zwischen den beiden Befragungen kam nicht nur der Name dazu, die Chorleitungen haben auch geworben. Soziologisch gesehen kann im Chor die Erwartung entstanden sein, dass man den Vorschlag gut findet. Dafür spricht, dass auch die Ungebundenen um 18 Punkte gestiegen sind, obwohl sie keine Bindung an Sonnenhof haben. Allerdings könnte der Name auch auf sie irgendwie wirken.\n\nDer *stärkere* Anstieg bei den Gebundenen passt eher zur Parteibindung, wenn die Werbung beide Gruppen gleich erreicht und gleich beeinflusst hat. Das wissen wir aber nicht. Vielleicht singen die Gebundenen öfter in Chören, wo mehr geworben wurde, oder sie hören dort eher zu. Deshalb bleibt es für mich offen. Besser wäre eine Vergleichsgruppe, die beim zweiten Mal den Text wieder ohne Namen bekommt, am besten zufällig zugeteilt.\n\n**c)** Milans Ziel ist, dass es bald mehr Unterricht gibt. Wochenendunterricht wäre ihm zwar lieber, aber bei Sonnenhof fehlen die Lehrkräfte, während Wiesenplatz feste Zusagen hat. Der erwartete Nutzen ist dann bei Wiesenplatz größer: Nutzen hängt davon ab, wie gut mir etwas gefällt und wie wahrscheinlich bzw. wie bald es kommt. Wenn viele so denken, entsteht das Muster.\n\nUmgekehrt darf ich aus der Vorliebe nur dann auf die Erwartung schließen, wenn ich annehme, dass sie nach ihrem Nutzen wählen, dass ihnen vor allem der frühe Beginn wichtig ist und die Listen sich für sie sonst nicht wesentlich unterscheiden. Sonst könnten sie Wiesenplatz auch aus anderen Gründen mögen, z. B. weil ihnen Abendstunden besser passen.\n\n**d)**\n- Das sozialpsychologische Modell lässt hier offen, woher die Bindung an Sonnenhof kommt und was passiert, wenn Bindung und Sachfrage auseinandergehen (z. B. bei einem Gebundenen, der wie Milan an den Lehrkräften zweifelt).\n- Das Modell der rationalen Wahl lässt offen, warum Milan gerade „bald“ wichtiger ist als „Wochenende“ und woher er seine Informationen und Erwartungen hat. Die Ziele werden einfach vorausgesetzt.",
+   "coach": [
+    "**Ja, das sitzt. Nach meiner Einschätzung beherrschst du „Wahlverhalten mit Modellen erklären“, und das Lernziel ist gespeichert.**\n\n- **Parteibindung:** Du hast beide Anstiege richtig berechnet (+36 und +18 Prozentpunkte) und den Unterschied schlüssig erklärt.\n- **Werbung und Name:** Du hast erkannt, dass sich beides überlagert und die Daten die Erklärungen nicht sauber trennen. Deine zufällig zugeteilte Vergleichsgruppe ohne Namen ist eine sehr gute Idee. Weil auch sie die Werbung erlebt, lässt sich so die Wirkung des Namens abtrennen.\n- **Rationale Wahl:** Du hast Milans Abwägung klar erklärt und die nötigen Annahmen für den Rückschluss genannt.\n- **Grenzen der Modelle:** Herkunft der Bindung und Herkunft der Ziele sind genau die offenen Punkte.\n\nAls Nächstes steht die Prüfungsaufgabe **„Der Nachtbus und die Wahl im Bezirk Schieferhang“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Wahlmodellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e39faca-2dfa-5dde-b52a-05362398e187",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8239f467-581a-595b-b260-c87948ab4078",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8239f467-581a-595b-b260-c87948ab4078",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Nachtbus und die Wahl im Bezirk Schieferhang\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n**Material zur Bezirkswahl im Modellland**\n\nIm Bezirk Schieferhang treten zwei Listen an. Weidenbogen will den ersten Bus am Morgen behalten. Kranichplatz will mit demselben Geld einen Nachtbus nach Ende der Spätschicht bezahlen. Beides zusammen ist ausgeschlossen.\n\nEine Forschungsgruppe befragte dieselben Menschen nach der vorigen Wahl, kurz vor der jetzigen und danach. Vor der jetzigen Wahl erfragte sie Arbeitszeiten und langjährige gefühlsmäßige Parteibindung.\n\nDie Tabelle umfasst alle Befragten, die früher Weidenbogen gewählt und diesmal wieder abgestimmt haben. Jeder Eintrag nennt zuerst die Wechsel zu Kranichplatz und dann die Zahl aller Befragten im jeweiligen Feld. Alle Zahlen sind Modelldaten.\n\n| Arbeitszeit | an Weidenbogen gebunden | an keine Liste gebunden |\n|---|---|---|\n| mit Spätschichten | 21 von 75 | 39 von 75 |\n| nur tagsüber | 15 von 125 | 45 von 125 |\n\n**Aus gesonderten Gesprächen**\n\nDrei weitere Personen wechselten von Weidenbogen zu Kranichplatz.\n\n- **Gesa:** „Für mich selbst wären beide Busse gleich gut. Erst im Gespräch mit meinen Kolleginnen habe ich erfahren, dass sie nach der Spätschicht keinen Bus nach Hause haben. Da wurde mir klar, wie wichtig der Nachtbus für sie ist.“\n- **Ole:** „Weidenbogen ist immer noch meine politische Heimat. Aber nur die Bewerberin von Kranichplatz hat in der Debatte eigene Planungsfehler eingeräumt. Ihr traue ich die Leitung des Bezirks zu.“\n- **Rika:** „Ich fahre Rad. Mir ist wichtig, dass möglichst viele nach Dienstschluss heimkommen. Nach den Dienstplänen, die ich kenne, hilft der Nachtbus dabei mehr als der Frühbus.“\n\n---\n\n**Aufgaben**\n\n**A.** Berechne für jedes Tabellenfeld den Anteil der Wechsel in Prozent. Vergleiche die Arbeitszeiten bei gleicher Parteibindung und die Parteibindungen bei gleicher Arbeitszeit. Gib für jeden dieser beiden Vergleiche die Abstände in Prozentpunkten an. Ermittle außerdem die Gesamtzahl der Wechsel in der Tabelle.\n\n**B.** Nutze Gesas Aussage, um den Abstand nach Arbeitszeit mit dem soziologischen Modell zu erklären. Nutze Oles Aussage, um den Abstand nach Parteibindung mit dem sozialpsychologischen Modell zu erklären. Was lässt jede Erklärung über die Befragten in der Tabelle offen? Formuliere zu einer dieser Lücken eine neutrale Frage für ein weiteres Gespräch.\n\n**C.** Arbeite rückwärts. Nimm an, alle Befragten in der Tabelle hätten die Liste gewählt, deren Busplan aus ihrer Sicht die besseren Folgen hat. In welcher Arbeitszeitgruppe müsste dann bei gleicher Parteibindung ein größerer Anteil den Nachtbus für die bessere Wahl halten? Begründe mit dem Modell der rationalen Wahl. Was belegt die Tabelle über die tatsächlichen Erwartungen? Erklärt das Modell, woher die Ziele der Befragten kommen? Nenne anhand von Rikas Aussage einen möglichen Nutzen des Nachtbusses.\n\n**D.** Eine Redakteurin schreibt: „Die Tabelle beweist, dass die Beschäftigten mit Spätschichten wegen ihres eigenen Vorteils beim Busfahren gewechselt haben.“ Beurteile diesen Schluss. Vergleiche dann zwei der drei Modelle als Erklärungen für den Wechsel in der befragten Gruppe. Wäge dazu je einen Grund für jedes Modell ab. Stütze beide auf die Tabelle und gegebenenfalls auf die Buspläne. Begründe, ob die Befunde eines der verglichenen Modelle stärker stützen oder die Entscheidung offenlassen. Nenne zum Schluss einen möglichen neuen Befund, der dein Urteil ändern würde. Bei einem offenen Urteil soll der Befund helfen, zwischen den beiden Modellen zu entscheiden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8239f467-581a-595b-b260-c87948ab4078",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anteile der Wechsel**\n\n| Arbeitszeit | gebunden | ungebunden |\n|---|---|---|\n| Spätschichten | 21/75 = 28 % | 39/75 = 52 % |\n| nur tagsüber | 15/125 = 12 % | 45/125 = 36 % |\n\n- Arbeitszeit bei gleicher Bindung: gebunden 28 − 12 = **16 Prozentpunkte**, ungebunden 52 − 36 = **16 Prozentpunkte** mehr mit Spätschichten.\n- Bindung bei gleicher Arbeitszeit: Spätschicht 52 − 28 = **24 Prozentpunkte**, tagsüber 36 − 12 = **24 Prozentpunkte** mehr bei den Ungebundenen.\n- Wechsel insgesamt: 21 + 39 + 15 + 45 = **120** von 400 Befragten (30 %).\n\n**B. Soziologisches und sozialpsychologisches Modell**\n\n*Arbeitszeit (Gesa):* Wer Spätschichten hat, gehört eher zu einem Kreis von Kolleginnen und Kollegen, in dem das Heimkommen ein Thema ist. Gesa hat erst durch diese Gespräche erkannt, wie wichtig der Nachtbus ist, obwohl sie selbst keinen Vorteil hat. So könnten in dieser Gruppe gemeinsame Anliegen und Erwartungen den Wechsel fördern. Offen bleibt, ob die Befragten in der Tabelle überhaupt solche Gespräche geführt haben und was in ihrem Umfeld erwartet wird.\n\n*Parteibindung (Ole):* Die Bindung wirkt längerfristig zugunsten von Weidenbogen, deshalb wechseln Gebundene seltener. Ole zeigt aber, dass eine aktuelle Bewertung der Kandidatin trotz Bindung zum Wechsel führen kann. Offen bleibt, wie die Befragten in der Tabelle die Kandidierenden und die Busfrage beurteilt haben. Ole ist nur ein Einzelfall außerhalb der Tabelle.\n\n*Neutrale Frage:* „Mit wem haben Sie vor der Wahl über die Buspläne gesprochen, und worum ging es dabei?“\n\n**C. Rationale Wahl, rückwärts**\n\nEs gibt nur zwei Listen, und alle in der Tabelle haben abgestimmt. Wenn alle nach den besseren Folgen wählen, ist der Anteil der Wechsel gleich dem Anteil derer, die den Nachtbus für die bessere Wahl halten. Dieser Anteil müsste dann bei den Beschäftigten mit Spätschichten größer sein: 28 % statt 12 % bei den Gebundenen und 52 % statt 36 % bei den Ungebundenen.\n\nDie Tabelle belegt die tatsächlichen Erwartungen aber nicht. Sie zeigt nur das Wahlverhalten, und der Schluss hängt ganz an der Annahme. Woher die Ziele kommen, erklärt das Modell nicht, es setzt sie voraus.\n\nNutzen bei Rika: Sie fährt Rad, ihr Ziel ist aber, dass möglichst viele nach Dienstschluss heimkommen. Der Nachtbus bringt ihr also einen Nutzen, weil er dieses Ziel besser erfüllt. Nutzen muss kein eigener Fahrvorteil sein.\n\n**D. Urteil**\n\n*Der Schluss der Redakteurin:* Er geht zu weit. Die Tabelle zeigt einen Zusammenhang zwischen Arbeitszeit und Wechsel, aber keine Gründe. Es wurde auch nicht erfasst, wer den Bus selbst nutzen würde. Gesa und Rika zeigen außerdem, dass man ohne eigenen Fahrvorteil wechseln kann. Dazu kommt, dass auch mit Spätschichten viele nicht gewechselt haben (bei den Gebundenen 72 %, bei den Ungebundenen 48 %).\n\n*Vergleich soziologisches Modell und rationale Wahl:*\n- Für die rationale Wahl spricht: Der Nachtbus fährt nach Ende der Spätschicht und nützt damit gerade dieser Gruppe. Dazu passt, dass sie bei beiden Bindungen 16 Punkte häufiger wechselt.\n- Für das soziologische Modell spricht: Dieselben 16 Punkte lassen sich damit erklären, dass die Arbeitszeit eine soziale Lage mit gemeinsamen Erfahrungen und Erwartungen unter Kollegen ist. Dazu passt auch, dass nicht alle mit Spätschicht gleich handeln, je nachdem, in welchem Umfeld sie sind. Das ist aber nur eine Vermutung.\n\n*Urteil:* Die Entscheidung bleibt offen. Beide Modelle sagen hier denselben Unterschied nach Arbeitszeit voraus. Der Abstand nach Parteibindung hilft nicht, zwischen diesen beiden zu entscheiden. Die Modelle schließen sich auch nicht aus.\n\n*Neuer Befund:* Man erfasst bei den Befragten mit Spätschicht, ob sie den Bus selbst brauchen und ob sie mit betroffenen Kollegen Kontakt haben. Wechseln auch die, die ihn nicht brauchen (z. B. mit eigenem Auto), deutlich häufiger, wenn sie viel Kontakt haben, würde ich das soziologische Modell für stärker halten. Wechseln fast nur die, die ihn selbst brauchen, unabhängig vom Kontakt, spräche das für die rationale Wahl. Ganz sauber wäre auch das nicht, weil durch den Kontakt das Ziel entstehen kann, anderen zu helfen, und die rationale Wahl das mit einbeziehen könnte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). Nach meiner Einschätzung beherrschst du die Aufgabe, und sie ist gespeichert.\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** | 3/3 | Alle vier Anteile, beide Abstände (16 und 24 Prozentpunkte) und die 120 Wechsel stimmen. |\n| **B** | 3/3 | Du hast Gesa und Ole passend mit den Modellen verbunden, für beide die offene Frage benannt und neutral nachgefragt. |\n| **C** | 3/3 | Dein Rückschluss ist richtig, und du hast klar gesagt, dass er an der Annahme hängt und keine Erwartungen belegt. |\n| **D** | 3/3 | Du hast den „Beweis“ zurückgewiesen, zwei Modelle abgewogen, ein offenes Urteil begründet und einen unterscheidenden Befund genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Andere Urteile:** Dein offenes Urteil ist dort ausdrücklich vorgesehen. Möglich wäre auch gewesen, das sozialpsychologische Modell vorzuziehen, weil die Parteibindung direkt erfragt wurde. Bei der Nutzenerwartung ist das nicht so.\n- **Schärferer Test:** Man vergleicht Befragte mit gleicher Arbeitszeit, Bindung und Nutzenerwartung. Wechseln dann die häufiger, die im Betrieb gute Gründe für den Nachtbus gehört haben, spricht das für das soziologische Modell. Das löst das Problem, das du bei deinem eigenen Befund schon selbst gesehen hast.\n- **Kleine Feinheit in D:** Dass viele mit Spätschicht nicht gewechselt haben, widerlegt den Eigennutz allein noch nicht. Sie könnten andere Ziele haben oder den Frühbus brauchen.\n\nAls Nächstes käme **„Demokratie als Wettbewerb um Stimmen beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8239f467-581a-595b-b260-c87948ab4078",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8239f467-581a-595b-b260-c87948ab4078",
+      "expectedStateVersion": 45,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8239f467-581a-595b-b260-c87948ab4078",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 18.6
+   }
+  }
+ ]
+}

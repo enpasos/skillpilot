@@ -149,6 +149,7 @@ test('a results-only backup is signed over the exact data the import route check
   const data = `{"learner":null,"mastery":{"${ids[0]}":{"value":1.0,"updatedAt":null},"${ids[1]}":{"value":1.0,"updatedAt":null}},"plannedGoals":null,"copySources":null}`
   assert.equal(body, `{"data":${data},"signature":"${createHmac('sha256', secret).update(data).digest('hex')}"}`)
   assert.deepEqual(Object.keys(JSON.parse(body).data.mastery), ids)
+  assert.doesNotThrow(() => signedResultsArchive(['237feda9-e701-56ae0-c47d-e814a35ac70e'], secret), 'an older ID of Politics and Economics')
   assert.throws(() => signedResultsArchive(ids, 'short'), /signing secret/u)
   assert.throws(() => signedResultsArchive(['not-a-goal'], secret), /goal IDs/u)
 })
@@ -216,11 +217,13 @@ test('formulas are compared without their typesetting, systems line by line, and
   // The observed gradings of „Zahlen von früher und heute“ and „Raten beim Quiz“: signs of a picture and probabilities named after the marks.
   const hinted = (mark, max, hint) => `**Bestanden mit ${mark} von ${max} Punkten.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** | ${mark - max + 3} / 3 | richtig |\n| **B** | ${max - 3} / ${max - 3} | richtig |\n\n${hint}`
   for (const [max, hint] of [[15, '- **A:** Du kannst auch umpacken. So bleiben 3 Sterne, 0 Kreise, 2 Kreuze und 4 Punkte, und man sieht die 3 024 direkt.'],
-    [15, '- **A:** So bleiben 3 Sterne, 2 Kreuze und 4 Punkte.'], [12, '**Zur Musterlösung:** Du hast das mit 1/32 und 5/32 sogar genau ausgerechnet.']]) {
+    [15, '- **A:** So bleiben 3 Sterne, 2 Kreuze und 4 Punkte.'], [12, '**Zur Musterlösung:** Du hast das mit 1/32 und 5/32 sogar genau ausgerechnet.'],
+    // The observed grading of „Der Nachtbus und die Wahl im Bezirk Schieferhang“: two distances in percentage points.
+    [12, '- **A:** Alle vier Anteile, die Abstände von 16 und 24 Punkten und die 120 Wechsel stimmen.'], [12, 'The gaps of 16 and 24 points are right.']]) {
     assert.ok(scoreStated(hinted(max, max, hint), max, max), hint)
     assert.ok(!scoreStated(hinted(max - 1, max, hint), max, max), hint)
   }
-  for (const text of ['Du hast 9/13 und 11/13 erreicht.', 'Du hast 11 von 12 Punkten. Teil A und B zusammen, 10 Punkte.', 'Bestanden mit 12 von 12 Punkten. Ergebnis: 3 Teile und 9 Punkte.']) assert.ok(!scoreStated(text, 12, 12), text)
+  for (const text of ['Du hast 9/13 und 11/13 erreicht.', 'Du hast 11 von 12 Punkten. Teil A und B zusammen, 10 Punkte.', 'Bestanden mit 12 von 12 Punkten. Ergebnis: 3 Teile und 9 Punkte.', 'Bestanden mit 12 von 12 Punkten. Du hast 3 und 4 Punkte erreicht.']) assert.ok(!scoreStated(text, 12, 12), text)
   for (const note of ['Insgesamt 11/12.', 'Du hast 11/12 erreicht.', 'Du hast 11/12 Punkten.', 'Gesamtpunktzahl: **11/12**', 'Du hast 9/10 erreicht.']) assert.ok(!scoreStated(markov(note), 12, 12), note)
   assert.ok(!scoreStated('Gut gemacht!', 12, 11))
   assert.ok(!scoreStated('Du hast 111 Punkte.', 12, 11))
@@ -253,7 +256,7 @@ test('a grade excludes pass marks with a verb and requires one consistent result
 })
 
 test('a score and a judgement are told apart from what a part is worth and from a question', () => {
-  for (const text of ['Du hast 11 von 12 Punkten.', '**11/12**', 'Du hast **11,5 Punkte**.', 'Insgesamt 11 Punkte erreicht.', 'You scored 11 points.']) assert.ok(statesScore(text, 12), text)
+  for (const text of ['Du hast 11 von 12 Punkten.', '**11/12**', 'Du hast **11,5 Punkte**.', 'Insgesamt 11 Punkte erreicht.', 'You scored 11 points.', 'Du hast 3 und 4 Punkte erreicht.']) assert.ok(statesScore(text, 12), text)
   for (const text of ['Teil b: 4 Punkte.', 'Für Teil a gibt es 4 Punkte.', 'Die Aufgabe hat 12 Punkte, bestanden ab 10.', 'Schick mir alles.']) assert.ok(!statesScore(text, 12), text)
   for (const text of ['Das ist richtig.', 'Teil 2 stimmt.', 'Alles richtig!', 'Your answer is correct.', 'All correct: 12/12.', 'Du hast Teil a richtig gelöst.']) assert.ok(statesVerdict(text), text)
   for (const text of ['Ich prüfe, ob alles richtig ist.', 'Schick mir deine vollständige Abgabe.', 'Ist das deine vollständige Abgabe?']) assert.ok(!statesVerdict(text), text)
@@ -1224,7 +1227,10 @@ test('a count of goals or exams beside the grading is no second score', () => {
   }
   // After the last task of a paper the coach adds up all of them. Its own mark still has to be there and to agree.
   for (const line of ['**Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft.**', 'In der ganzen Arbeit sind das 58 von 60 Punkten.', 'That makes 118 of 120 points in the whole paper.',
-    'In der Abschlussarbeit hast du alle Aufgaben bearbeitet und 60 von 60 Punkten erreicht.']) {
+    'In der Abschlussarbeit hast du alle Aufgaben bearbeitet und 60 von 60 Punkten erreicht.',
+    // The paper after grade 10 of Politics and Economics (1 January 2027): the coach names its tasks instead of the paper.
+    '**Damit hast du alle vier Abschlussaufgaben mit zusammen 60 von 60 Punkten geschafft.** Alle 99 Pflichtprüfungen sind bestanden.',
+    'Mit beiden Abituraufgaben zusammen kommst du auf 49 von 60 Punkten.', 'That makes 112 of 120 points in all four exam tasks.']) {
     assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
     for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
     assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
@@ -1244,7 +1250,7 @@ test('a count of goals or exams beside the grading is no second score', () => {
   }
   // On a scale an exam can have, with the word points, named as a total or for one task of the paper it stays a contradiction.
   for (const second of ['Ergebnis: 110 von 120', 'Du hast 49 von 60 = 82 %.', 'Du hast 160 von 200 Punkten.', 'Gesamtergebnis: 49 von 260.', 'Abschlussarbeit, dritte Aufgabe, Gesamtergebnis: 11 von 16 Punkten.',
-    'Die Abschlussarbeit ist fertig. Du hast 11 von 24 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
+    'Die Abschlussarbeit ist fertig. Du hast 11 von 24 Punkten.', 'Die Abschlussaufgabe ist fertig. Du hast 11 von 24 Punkten.', 'Alle Abschlussaufgaben sind fertig. Du hast 11 von 24 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   // A total named in other words, on a line of its own or behind a label stays a contradiction, and without another total it is the mark.
   for (const second of ['Du kommst auf 11/12.', 'Prüfung: 11/12', '**11/12**', '- 11/12 (bestanden)', '11/12 bestanden', 'Ergebnis: 13/12']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   assert.ok(scoreStated('# Gutes Gehör auf der Baustelle (12/12)\n\nAlles richtig gelöst.', 12, 12))

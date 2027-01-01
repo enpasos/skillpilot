@@ -1,0 +1,1014 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "9a7f1fd9-9f99-504a-b674-6ece1243c2f6",
+ "label": "war-without-a-declaration",
+ "title": "Krieg ohne Kriegserklärung",
+ "taskId": "447b7379-796b-558e-9987-4b896e505322",
+ "contentSha256": "sha256:2520c605e59a59da05200f0945dca4fcf2745d42cc9ef91e3ed4f55415cedc82",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:4bd9eec6195e3334728a2a99128d1302647af3848823552eea6fb7cedbd4bb62",
+   "sha256": "sha256:a40ecba5ff7768688665c1456ed5e3519e3ce52b7f4a62145cdf0888811dabc9",
+   "bytes": 530235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+     "completed": true,
+     "turn": 25,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+     "completed": true,
+     "turn": 30,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "447b7379-796b-558e-9987-4b896e505322",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f64038dec160f673c59ea9079b724c48e948cdaf2bb3fce0044f1c5cf38cf7a6",
+    "rubricRevision": "sha256:a8749cb111eff54bc279a9b4780c5c4d0d7cdacc55143014be017f214bdfb696",
+    "fingerprint": "sha256:4dd67bdd6579ff7c6d477d686a023ea55cd92618ff6029b0a4f4a8fc4820ba15",
+    "passedAt": "2027-01-01T12:03:45.078339Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f64038dec160f673c59ea9079b724c48e948cdaf2bb3fce0044f1c5cf38cf7a6",
+    "rubricRevision": "sha256:a8749cb111eff54bc279a9b4780c5c4d0d7cdacc55143014be017f214bdfb696",
+    "fingerprint": "sha256:4dd67bdd6579ff7c6d477d686a023ea55cd92618ff6029b0a4f4a8fc4820ba15",
+    "passedAt": "2027-01-01T12:03:45.078339Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+   "toTitle": "Verfassungstext und Wirklichkeit vergleichen",
+   "to": {
+    "block": "human-rights-and-cultural-diversity",
+    "unitId": "1c7c4186-3e35-5551-9c3d-0d7aa9617490"
+   },
+   "turn": 33,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "447b7379-796b-558e-9987-4b896e505322",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:00:53.521Z",
+   "endedAt": "2027-01-01T12:02:01.837Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:02:02.840Z",
+   "endedAt": "2027-01-01T12:04:06.134Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "782721f7-e074-594dc-20be-7d5191a12923": "Hybride Maßnahmen einordnen",
+  "72597e90-ee5c-5f89f-1c56-032ff8c00a62": "Widerstandskraft und vernetzte Sicherheit beurteilen",
+  "447b7379-796b-558e-9987-4b896e505322": "Ein Tag am Inselhafen",
+  "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf": "Verfassungstext und Wirklichkeit vergleichen",
+  "1c2a4b6b-6fbf-5534-9643-209e7eca1004": "Kulturrelativistische Einwände zu Menschenrechten prüfen"
+ },
+ "cost": {
+  "coachUsd": 0.7702,
+  "learnerUsd": 0.1274,
+  "totalUsd": 0.8976
+ },
+ "startedAt": "2027-01-01T12:00:53.521Z",
+ "finishedAt": "2027-01-01T12:04:06.134Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hybride Maßnahmen einordnen\n\nDie Leitfrage lautet: **Wie erkennt man, ob hinter verschiedenen Nadelstichen derselbe Akteur steckt, und ist das dann schon Krieg?**\n\n**Ein erfundener Fall:** Im Modellland soll eine Brücke über den Grenzfluss gebaut werden. Kurz vor der Abstimmung im Parlament geschieht zweierlei:\n\n- Ein Baustoffhändler kündigt an, keinen Zement mehr zu liefern, falls das Parlament zustimmt.\n- Ein gefälschtes Gutachten verbreitet sich, nach dem die Brücke beim ersten Hochwasser einstürzen würde.\n\nVon **hybriden Maßnahmen** spricht man hier, wenn jemand verschiedene Mittel aufeinander abstimmt, etwa wirtschaftlichen Druck und gezielte Täuschung, um die Entscheidung zu beeinflussen.\n\n**Dein erster Gedanke:**\n1. Was ist bei den beiden Vorfällen jeweils die Maßnahme, und was ihre mögliche Wirkung?\n2. Reicht die zeitliche Nähe, um auf denselben Urheber zu schließen? Welcher Fund würde dich eher überzeugen?\n\nEine Vermutung genügt. Wenn dir das Thema neu ist, sag „erklär mal“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72597e90-ee5c-5f89f-1c56-032ff8c00a62"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hybride Maßnahmen einordnen\n\nIm Abschnitt „Krieg ohne Kriegserklärung“ geht es darum, wie man Druck auf einen Staat erkennt und einordnet, auch wenn niemand offen einen Krieg ausruft. Am Ende kannst du an einem Fall drei Dinge:\n\n1. Maßnahmen von ihren Wirkungen unterscheiden\n2. Belege gewichten, ob derselbe Akteur dahintersteckt\n3. begründen, ob die Angaben reichen, um auf einen bewaffneten Konflikt zu schließen\n\n**Unser Fall:** Im Modellland soll eine Brücke über den Grenzfluss gebaut werden. Kurz vor der Abstimmung im Parlament passiert zweierlei:\n\n- Ein Baustoffhändler kündigt an, keinen Zement mehr zu liefern, falls das Parlament zustimmt.\n- Ein gefälschtes Gutachten macht die Runde. Darin heißt es, die Brücke werde beim ersten Hochwasser einstürzen.\n\n**Deine erste Einschätzung:** Was ist bei den beiden Vorfällen jeweils die Maßnahme, und welche Wirkung könnte sie haben? Und reicht der gleiche Zeitpunkt aus, um zu sagen, dass derselbe Akteur dahintersteckt?\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72597e90-ee5c-5f89f-1c56-032ff8c00a62"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Beim Händler ist die Maßnahme die angekündigte Lieferverweigerung; sie könnte den Bau verzögern oder verteuern und das Parlament unter Druck setzen. Beim Gutachten ist es das Verbreiten der Fälschung, was Angst und Zweifel säen und die Abstimmung kippen könnte; der gleiche Zeitpunkt allein reicht aber nicht für denselben Akteur, weil beide auch unabhängig voneinander auf die Abstimmung reagiert haben können.",
+   "coach": [
+    "Das passt. Du trennst bei beiden Vorfällen sauber zwischen dem, was jemand **tut** (Lieferstopp ankündigen, Fälschung verbreiten), und dem, was daraus **folgen kann** (Verzögerung, Druck, Angst, Zweifel). Auch beim Zeitpunkt hast du recht: Er passt zu einem gemeinsamen Plan, aber ebenso dazu, dass beide unabhängig auf dieselbe Abstimmung reagieren.\n\nEin Begriff dazu: Stimmt jemand solche Mittel gezielt aufeinander ab, etwa wirtschaftlichen Druck und Desinformation, spricht man von **hybriden Maßnahmen**. Ob das hier so ist, hängt also an den Belegen.\n\n**Jetzt kommen neue Informationen dazu:**\n\n- **A:** Die Datei des gefälschten Gutachtens lag auf einem Rechner im Nachbarstaat.\n- **B:** Es taucht ein nachweislich echter Auftrag einer privaten Firma an den Händler und an die Verfasserin des Gutachtens auf. Er beschreibt beide Maßnahmen, bevor sie stattfanden.\n- **C:** Ein Regierungssprecher des Nachbarstaats sagt öffentlich, er halte die Brücke für keine gute Idee.\n\n**Deine Aufgabe:**\n\n1. Ordne A, B und C danach, wie stark sie dafür sprechen, dass **derselbe Akteur** hinter beiden Maßnahmen steht, und begründe das.\n2. Darf man daraus schließen, dass der **Nachbarstaat** dahintersteckt? Was müsste man dafür noch herausfinden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihenfolge: B, dann mit großem Abstand A, dann C**\n\n- **B** spricht klar am stärksten für denselben Akteur. Der Auftrag ist echt, älter als die Vorfälle, beschreibt beide Maßnahmen und ging an beide Beteiligten. Damit ist die private Firma die gemeinsame Verbindung, und Zufall ist kaum noch plausibel.\n- **A** ist schwach. Es betrifft nur das Gutachten und nicht den Lieferstopp, verbindet die beiden also nicht. Außerdem heißt ein Speicherort nicht, dass der Besitzer des Rechners die Datei erstellt hat. Sie kann weitergeleitet oder absichtlich dort abgelegt worden sein, und der Rechner kann einer Privatperson gehören.\n- **C** ist am schwächsten. Eine offen geäußerte Meinung zur Brücke zeigt höchstens ein mögliches Interesse, aber keine Beteiligung an einer der beiden Maßnahmen.\n\n**2. Nachbarstaat**\n\nNein, das darf man noch nicht schließen. B führt nur zu der privaten Firma, A und C liefern höchstens einen Verdacht. Auch zusammen fehlt die Verbindung zwischen der Firma und der Regierung des Nachbarstaats.\n\nHerausfinden müsste man:\n- Wer hat die Firma beauftragt und bezahlt?\n- Gibt es Anweisungen, Verträge oder Geldflüsse von staatlichen Stellen des Nachbarstaats, oder steuert er die Firma?\n- Wem gehört der Rechner, und wer hat die Datei dort erstellt oder gespeichert?\n\nMan sollte auch prüfen, ob andere ein Interesse haben, zum Beispiel ein konkurrierendes Unternehmen, etwa ein Fährbetreiber, der durch die Brücke Kunden verlieren würde.",
+   "coach": [
+    "Sehr gut gewichtet. Du begründest B damit, dass der Auftrag beide Maßnahmen verbindet, und erkennst, dass A und C diese Verbindung nicht leisten. Auch die zwei Schritte hältst du sauber auseinander: **Derselbe Akteur** heißt noch nicht **ein Staat**. Dafür bräuchte es etwa eine Weisung für genau diese Handlungen oder eine wirksame Kontrolle durch den Staat.\n\nBleibt die dritte Frage: **Wann ist das ein bewaffneter Konflikt?** Eine Kriegserklärung braucht es dafür nicht. Nach dem Internationalen Komitee vom Roten Kreuz (IKRK) gibt es zwei Formen:\n\n- **International** (Staat gegen Staat): Er beginnt schon, wenn ein Staat bewaffnete Gewalt gegen einen anderen einsetzt. Manche Fachleute verlangen allerdings ein Mindestmaß an Gewalt.\n- **Nichtinternational** (etwa Armee gegen bewaffnete Gruppe): Die Gruppe muss ausreichend **organisiert** sein, zum Beispiel mit einer Führung, die Befehle durchsetzt. Außerdem muss die Gewalt eine gewisse **Intensität** erreichen, gemessen etwa an Schwere und Dauer der Kämpfe.\n\n**Jetzt du:** Beurteile die drei Lagen getrennt. Reichen die Angaben, um auf einen bewaffneten Konflikt zu schließen, und wenn ja, auf welchen?\n\n- **Lage 1:** Es bleibt beim Lieferstopp und beim gefälschten Gutachten. Nun ist sogar belegt, dass die Regierung des Nachbarstaats beides angeordnet hat.\n- **Lage 2:** Eine Gruppe von Brückengegnern feuert an einem Abend einige Schüsse auf die Baustelle ab und verschwindet. Eine Führung oder Befehlsstruktur ist nicht erkennbar.\n- **Lage 3:** Soldaten des Nachbarstaats besetzen auf Befehl ihrer Regierung die Baustelle auf dem Gebiet des Modelllands. Bei einem kurzen Schusswechsel nehmen sie einen Soldaten des Modelllands gefangen. Nach einem Tag ziehen sie ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lage 1: kein bewaffneter Konflikt.** Auch wenn belegt ist, dass der Nachbarstaat beides angeordnet hat, setzt er keine bewaffnete Gewalt ein. Lieferstopp und Fälschung sind wirtschaftlicher Druck und Desinformation. Das kann eine hybride Maßnahme und rechtlich problematisch sein, aber der Nachweis des Urhebers macht daraus keinen Konflikt mit Waffen.\n\n**Lage 2: kein bewaffneter Konflikt.** In Frage käme nur ein nichtinternationaler, und dafür fehlen beide Voraussetzungen. Eine Führung oder Befehlsstruktur ist nicht erkennbar, also ist die Gruppe nicht ausreichend organisiert. Einige Schüsse an einem Abend sind auch nicht intensiv genug. Es bleibt ein Fall für Polizei und Strafrecht.\n\n**Lage 3: internationaler bewaffneter Konflikt.** Soldaten setzen auf Befehl ihrer Regierung bewaffnete Gewalt gegen den anderen Staat ein: Sie besetzen ein Stück seines Gebiets, schießen und nehmen einen Soldaten gefangen. Dass es nur einen Tag dauert und keine Kriegserklärung gibt, ändert daran nach dem IKRK nichts. Wer ein Mindestmaß an Gewalt verlangt, könnte wegen der Kürze zweifeln. Ich würde es hier trotzdem bejahen, weil Besetzung, Schusswechsel und Gefangennahme zusammenkommen. Der gefangene Soldat wäre dann Kriegsgefangener.",
+   "coach": [
+    "**Dieses Lernziel hast du gemeistert, und das ist gespeichert:** „Hybride Maßnahmen einordnen“.\n\nAlle drei Lagen hast du richtig eingeordnet:\n\n- **Lage 1:** Du trennst klar zwischen der Frage, **wer** dahintersteckt, und der Frage, **ob Waffengewalt** eingesetzt wird. Auch ein belegter staatlicher Urheber macht aus Lieferstopp und Fälschung keinen bewaffneten Konflikt.\n- **Lage 2:** Du prüfst Organisation und Intensität einzeln und begründest beides mit den Angaben.\n- **Lage 3:** Du erkennst den internationalen Konflikt, auch ohne Kriegserklärung und trotz der kurzen Dauer. Den möglichen Einwand mit dem Mindestmaß an Gewalt hast du selbst mitbedacht.\n\nAls Nächstes würde ich **„Widerstandskraft und vernetzte Sicherheit beurteilen“** vorschlagen. Dabei geht es darum, wie gut die zuständigen Stellen eine Gefahr erkennen und wie weit Staat und Gesellschaft ihre Folgen auffangen können.\n\nIst es okay, wenn wir dort weitermachen, oder hast du noch Fragen zu den hybriden Maßnahmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "72597e90-ee5c-5f89f-1c56-032ff8c00a62"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Widerstandskraft und vernetzte Sicherheit beurteilen\n\nNach der Frage, wer Druck ausübt, geht es jetzt darum, wie gut eine Gesellschaft mit einer Gefahr zurechtkommt. Du beurteilst an einem Fall, ob die beteiligten Stellen gemeinsam die Gefahr und ihre Folgen erkennen und wie weit Staat und Gesellschaft diese Folgen auffangen können.\n\n**Unser Fall:** In einer erfundenen Stadt fällt im Winter das Heizwerk aus. Die Reparatur soll bis zum Morgen dauern. Die Stadt hat nur mit dem Heizwerk gesprochen und eine beheizte Sporthalle geöffnet. Am Abend sind dort noch viele Plätze frei, und die Stadtverwaltung sagt: „Die Hilfe reicht.“\n\nAußerdem gibt es in der Stadt:\n- einen **Pflegedienst**, der Menschen betreut, die ohne Hilfe keine Treppen steigen können,\n- einen **städtischen Fahrdienst** mit verschiedenen Fahrzeugen,\n- **Hausgemeinschaften**, also Nachbarn.\n\n**Deine erste Einschätzung:**\n1. Warum können freie Plätze in der Halle täuschen? Welches Wissen fehlt der Stadt, und wer könnte es liefern?\n2. Was könnten Staat und Gesellschaft tun, um die Folgen aufzufangen, und wo könnte ihre Hilfe an Grenzen stoßen?\n\nSchreib einfach, was dir einfällt. Wenn du lieber erst die Begriffe **vernetzte Sicherheit** und **Resilienz** erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Hybride Maßnahmen einordnen“ ist als gemeistert gespeichert. Bei „Widerstandskraft und vernetzte Sicherheit beurteilen“ haben wir gerade erst angefangen.\n\nWenn du weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/), denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Widerstandskraft und vernetzte Sicherheit beurteilen**\n\nEs gehört zum Abschnitt „Krieg ohne Kriegserklärung“. Im Kern geht es um zwei Fragen: Erkennen die zuständigen Stellen eine Gefahr gemeinsam rechtzeitig? Und wie gut können Staat und Gesellschaft die Folgen auffangen?\n\nSteigen wir mit einem erfundenen Fall ein:\n\n> Im Winter fällt in einer Stadt das Heizwerk aus. Der Leiter des Heizwerks rechnet damit, dass die Reparatur bis zum nächsten Morgen dauert. Die Stadt öffnet eine beheizte Sporthalle. Am Abend sind dort noch viele Plätze frei. Bisher hat die Stadt nur mit dem Heizwerk gesprochen.\n\n**Was meinst du: Heißen die freien Plätze, dass alle, die Hilfe brauchen, im Warmen sind? Wen sollte die Stadt noch fragen, und was könnte sie dort erfahren?**\n\nEine erste Vermutung in eigenen Worten reicht. Wenn du lieber erst die Begriffe „vernetzte Sicherheit“ und „Resilienz“ erklärt haben möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, freie Plätze heißen nicht, dass alle im Warmen sind, denn manche wissen vielleicht nichts von der Halle, kommen nicht hin (z. B. alte oder kranke Menschen) oder frieren lieber zu Hause. Die Stadt sollte zum Beispiel Pflegedienste, Rettungsdienst und Nachbarschaftshilfen fragen, um zu erfahren, wer allein in einer kalten Wohnung sitzt und Hilfe oder einen Transport braucht.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du nennst verschiedene Gründe, warum Menschen trotz freier Plätze frieren können, und Stellen, deren Wissen der Stadt fehlt.\n\nDazu zwei Ergänzungen:\n\n- **Gemeinsame Lagebewertung** heißt mehr als nachfragen. Die Stellen legen ihr Wissen zusammen und schätzen ab, wem welcher Schaden droht, wie wahrscheinlich er ist und wie schnell Hilfe nötig wird. Auch dann bleiben Lücken: Ein Pflegedienst kennt zum Beispiel nur die Menschen, die er betreut.\n- **Resilienz** ist die Fähigkeit, sich auf Störungen vorzubereiten, wichtige Aufgaben währenddessen weiter zu erfüllen und sich danach zu erholen. Nachbarn können etwa an Türen klopfen, aber kein fehlendes Spezialfahrzeug ersetzen.\n\nJetzt kannst du das auf einen neuen Fall anwenden.\n\n### Zwei Ausgabestellen für Trinkwasser\n\nIn einer erfundenen Gemeinde ist das Leitungswasser vorübergehend ungenießbar. Alle Zahlen sind Modelldaten.\n\nDas Wasserwerk erwartet, dass die Störung zwei Tage dauert. Die Gemeinde braucht für die betroffenen Menschen täglich 1 800 Liter Trinkwasser. Ihr Lager enthält 2 400 Liter. Die Feuerwehr kann täglich 1 200 Liter an einer Schule ausgeben. Ein Sportverein kann täglich 900 Liter am Sportplatz verteilen. Beide holen das Wasser aus demselben Lager. Alle Betroffenen können beide Ausgabestellen erreichen.\n\nDie Bürgermeisterin kennt den Tagesbedarf und die Angaben der Feuerwehr und des Vereins. Sie meldet: „Wir können jeden Tag mehr Wasser ausgeben, als wir brauchen.“ Das Wasserwerk hat seine Schätzung zur Dauer bisher nur der Lagerleiterin mitgeteilt.\n\nEin Betrieb kann am Morgen des zweiten Tages einmalig 1 200 Liter liefern. Die Gemeinde muss die Lieferung am ersten Tag bestellen. Der Verein bietet außerdem an, in den Wohnstraßen über die Ausgabestellen zu informieren.\n\n**a)** Berechne, wie viel Wasser beide Stellen zusammen täglich ausgeben könnten. Prüfe die Meldung der Bürgermeisterin für die gesamte Dauer der Störung.\n\n**b)** Gehe vom drohenden Engpass aus rückwärts. Welche Angaben hätten welche Stellen vor der Meldung zusammenführen müssen? Erkläre, welche Entscheidung dadurch rechtzeitig möglich wird.\n\n**c)** Beurteile, wie weit die Gemeinde und der Verein gemeinsam die Versorgung sichern können, wenn der Betrieb wie vereinbart liefert. Erkläre den eigenen Beitrag des Vereins und nenne eine Grenze, falls die Störung länger dauert.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Ausgabekapazität: 1 200 l + 900 l = **2 100 l pro Tag**, Bedarf 1 800 l pro Tag.\n- Bedarf für zwei Tage: 2 · 1 800 l = 3 600 l. Im Lager sind nur 2 400 l, es fehlen **1 200 l**.\n- Tag 1: 2 400 − 1 800 = 600 l Rest. Tag 2: nur 600 l für 1 800 l Bedarf.\n\nDie Meldung stimmt also nicht für die gesamte Dauer. Die Stellen *könnten* zwar genug ausgeben, aber am zweiten Tag ist nicht genug Wasser da. Die Bürgermeisterin hat Ausgabekapazität und Vorrat verwechselt.\n\n**b)** Rückwärts gedacht:\n- Am Tag 2 fehlen 1 200 l.\n- Um das vorher zu erkennen, braucht man zusammen: den Tagesbedarf (Bürgermeisterin/Gemeinde), die Dauer von zwei Tagen (Wasserwerk, bisher nur der Lagerleiterin mitgeteilt), den Lagerbestand von 2 400 l (Lager) und die Ausgabemengen (Feuerwehr, Verein).\n- Dazu kommt das Angebot des Betriebs mit Liefermenge und Bestellfrist.\n\nDann kann die Gemeinde **noch am Tag 1 die 1 200 l bestellen**. Erst am Tag 2 zu reagieren, wäre zu spät.\n\n**c)**\n- Mit Lieferung: Am Tag 2 sind 600 + 1 200 = 1 800 l da, genau der Bedarf. Probe: 2 400 + 1 200 = 3 600 l.\n- Die Feuerwehr schafft allein nur 1 200 l am Tag. Der Verein muss also mindestens 600 l ausgeben, sonst reicht es trotz vollem Bestand nicht.\n- Mit seinen Informationen in den Wohnstraßen sorgt er außerdem dafür, dass die Leute wissen, wo und wann es Wasser gibt. Das schafft aber kein zusätzliches Wasser.\n- Grenzen: Es gibt keine Reserve. Dauert die Störung einen dritten Tag, ist das Lager leer, und es fehlen 1 800 l, weil die Lieferung nur einmalig ist. Dann helfen auch die zwei Ausgabestellen nicht. Die Gemeinde sollte deshalb beim Wasserwerk nachfragen, wie sicher die Schätzung ist, und früh eine weitere Quelle suchen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das hast du sehr gut gelöst. Aus meiner Sicht beherrschst du das Lernziel, und es ist so gespeichert.**\n\n- **a)** Deine Rechnung stimmt. Du hast sauber getrennt, was die Stellen ausgeben *könnten* und was tatsächlich *vorhanden* ist. Genau daran scheitert die Meldung der Bürgermeisterin.\n- **b)** Du hast die verstreuten Angaben den Stellen zugeordnet und mit der Entscheidung verbunden, noch am ersten Tag zu bestellen.\n- **c)** Dein Urteil zeigt den Beitrag des Vereins (mindestens 600 Liter ausgeben und informieren) und die Grenzen: keine Reserve, und am dritten Tag fehlen 1 800 Liter.\n\nEin Tipp für Klausuren: Setz in c) ein ausdrückliches Gesamturteil an den Anfang, etwa: „Für zwei Tage ist die Versorgung gesichert, aber nur ohne jeden Puffer und wenn die Lieferung eintrifft.“\n\nAls Nächstes bietet sich **„Ein Tag am Inselhafen“** an. Das ist eine Prüfungsaufgabe, die diese Einheit abschließt. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "447b7379-796b-558e-9987-4b896e505322"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Tag am Inselhafen**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich weder Hinweise noch Rückmeldungen zu einzelnen Teilen.\n\n---\n\n**Material zum erfundenen Küstenstaat**\n\nAlle Zahlen sind Modelldaten.\n\nMorgen entscheidet das Parlament, ob die Marine den Inselhafen mitnutzen darf. Heute stellt ein Eingriff ins Rechnernetz der Bahn die Signale auf Halt. Kein Zug fährt zum Festland. Eine gefälschte Meldung im Namen des Fährbetriebs verkündet, alle Fähren fielen aus. Viele Reisende meiden den Anleger. Gleichzeitig durchtrennt ein Frachter mit seinem Anker ein Datenkabel. Auf der Insel fällt der Mobilfunk aus.\n\nZwei private Teams bestätigen, einen nachweislich echten Auftrag desselben Büros ausgeführt zu haben. Er nennt den Signalstopp, den genauen Wortlaut der Fälschung und das Ziel, die Zustimmung im Parlament zu verhindern. Beide Teams nutzten Rechner, die im Nachbarstaat standen. Der Kapitän meldet einen technischen Defekt am Anker. Die Untersuchung läuft.\n\nUnbekannte ohne Abzeichen beschießen kurz einen Armeeposten des Küstenstaats an der Grenze. Weitere Kämpfe gibt es nicht.\n\n**Protokoll des städtischen Krisenstabs**\n\nDer Krisenstab und der Fährbetrieb kennen den Zugausfall. Am Anleger zählen sie 36 Wartende für 120 freie Plätze der nächsten Fähre. Sie erwarten freie Plätze bei der Abfahrt.\n\nDie Bahn zählt gleichzeitig am Bahnhof weitere 156 Reisende, die diese Fähre nehmen wollen, sie aber für gestrichen halten. Zu Fuß könnten sie die Fähre noch erreichen. Der Krisenstab hat die Bahn bisher nicht befragt.\n\n**Zwei Pläne für den Bahnhof**\n\nDie Reisenden warten auf dem Bahnhofsvorplatz und in der Wartehalle. Sie müssen spätestens in einer halben Stunde aufbrechen, um die Fähre zu erreichen. Die Stadt kann sofort einen der beiden Pläne umsetzen.\n\n- **Lautsprecher:** Ein städtisches Fahrzeug gibt die Berichtigung binnen Minuten auf dem ganzen Vorplatz durch. In der Wartehalle ist die Durchsage kaum zu hören.\n- **Persönliche Ansprache:** Die Stadt gibt die geprüfte Berichtigung an einen Inselverein. Seine Mitglieder können innerhalb einer Stunde alle Wartenden auf dem Vorplatz und in der Halle persönlich ansprechen und Fragen beantworten.\n\n---\n\n### Aufgaben\n\n**A.** Beurteile, wie weit die drei Störungen am Hafen als gemeinsame hybride Aktion des Nachbarstaats gelten können. Unterscheide beim Signalstopp und bei der Fälschung jeweils Maßnahme und unmittelbare Wirkung. Erkläre, wie beide dem politischen Ziel dienen könnten. Gewichte die Belege für eine gemeinsame Steuerung der drei Störungen und für einen staatlichen Auftrag. Nenne zum Kabel eine andere Erklärung, die noch geprüft werden muss.\n\n**B.** Ein Abgeordneter sagt zum Beschuss: „Ohne Kriegserklärung und nach einem so kurzen Vorfall kann hier in keinem Fall ein bewaffneter Konflikt vorliegen.“ Prüfe seine Aussage anhand der Auffassung des Internationalen Komitees vom Roten Kreuz (IKRK) und der Kriterien für einen nichtinternationalen bewaffneten Konflikt. Begründe, was sich bisher feststellen lässt. Welcher einzelne Befund über die Schützen würde nach Auffassung des IKRK einen internationalen bewaffneten Konflikt belegen? Nenne auch den fachlichen Einwand gegen diese Auffassung bei einem kurzen Grenzzwischenfall.\n\n**C.** Gehe von der Erwartung freier Plätze rückwärts. Erkläre, was der Krisenstab und der Fährbetrieb zutreffend erfasst haben und welche Annahme über die Nachfrage ihre Einschätzung unsicher macht. Beurteile, wie gut beide die Gefahr für die Reisenden erkennen. Zeige, welche Informationen sie vor der Abfahrt zusammenführen sollten und wie sich ihre Einschätzung dadurch ändern müsste. Berechne, wie viele Plätze fehlen würden, wenn alle genannten Reisenden rechtzeitig zum Anleger kämen.\n\n**D.** Welchen Plan soll die Stadt am Bahnhof umsetzen? Beurteile im Sachurteil, wie weit jeder Plan verhindern kann, dass Reisende aus den in C ermittelten Gründen zurückbleiben. Nutze dazu je eine Stärke und eine Grenze aus dem Material. Wäge im Werturteil zwei Gründe für verschiedene Pläne gegeneinander ab. Benenne den jeweiligen Wert und begründe deine Entscheidung. Nenne zum Schluss eine konkrete Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "447b7379-796b-558e-9987-4b896e505322",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "447b7379-796b-558e-9987-4b896e505322",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "447b7379-796b-558e-9987-4b896e505322",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A. Gemeinsame hybride Aktion?**\n- **Signalstopp:** Die Maßnahme ist der Eingriff ins Rechnernetz der Bahn. Die unmittelbare Wirkung: Die Signale stehen auf Halt, kein Zug fährt zum Festland.\n- **Fälschung:** Die Maßnahme ist die falsche Meldung im Namen des Fährbetriebs. Die unmittelbare Wirkung: Viele Reisende meiden den Anleger.\n- **Politisches Ziel:** Beides kann Verunsicherung und Druck erzeugen, weil die Insel abgeschnitten wirkt. Abgeordnete und Bevölkerung könnten befürchten, dass eine Zustimmung zur Marine noch mehr Störungen bringt.\n- **Gemeinsame Steuerung:** Für Signalstopp und Fälschung ist der Beleg stark. Zwei Teams bestätigen einen echten Auftrag desselben Büros, der beides und das Ziel nennt. Für das Kabel gibt es keinen solchen Beleg. Dass es gleichzeitig passiert ist, reicht nicht.\n- **Staatlicher Auftrag:** Das ist bisher nicht belegt. Die Rechner im Nachbarstaat sind nur ein schwaches Indiz, weil auch Private oder Dritte sie nutzen können. Wem das Büro gehört, ist offen.\n- **Andere Erklärung zum Kabel:** Ein Unfall durch einen technischen Defekt am Anker, wie der Kapitän sagt. Das muss die Untersuchung prüfen.\n- **Urteil:** Zwei Störungen sind gemeinsam gesteuert. Dass alle drei eine Aktion des Nachbarstaats sind, lässt sich noch nicht sagen.\n\n**B. Beschuss**\n- Nach Auffassung des IKRK liegt ein internationaler bewaffneter Konflikt vor, wenn zwischen Staaten Waffengewalt eingesetzt wird. Eine Kriegserklärung ist nicht nötig, und auch eine Mindestdauer oder Mindeststärke nicht. „In keinem Fall“ ist deshalb falsch.\n- Ein nichtinternationaler bewaffneter Konflikt verlangt eine ausreichend organisierte bewaffnete Gruppe und eine Mindestintensität der Gewalt. Hier ist keine Organisation erkennbar, und ein kurzer Beschuss ohne weitere Kämpfe reicht nicht.\n- **Bisher:** Ein bewaffneter Konflikt ist nicht feststellbar, weil man nicht weiß, wer geschossen hat.\n- **Entscheidender Befund:** Die Schützen sind Soldaten des Nachbarstaats (oder handeln unter seiner Kontrolle) und haben absichtlich auf den Posten geschossen.\n- **Einwand:** Manche Fachleute verlangen auch zwischen Staaten eine gewisse Intensität. Sonst würde jeder kurze Grenzzwischenfall schon das Recht des bewaffneten Konflikts auslösen.\n\n**C. Fähre**\n- **Richtig erfasst:** Die Züge fallen aus, 36 Personen warten am Anleger, die Fähre hat 120 Plätze. Daraus ergäben sich 120 − 36 = 84 freie Plätze.\n- **Unsichere Annahme:** Dass kaum noch Nachfrage dazukommt, also die Wartenden am Anleger ungefähr alle sind.\n- **Beurteilung:** Die Gefahr wird nur teilweise erkannt. Der Zugausfall ist bekannt, aber nicht, wie viele am Bahnhof auf die Fähre wollen und sie für gestrichen halten.\n- **Zusammenführen (Krisenstab, Fährbetrieb, Bahn):** die 156 Reisenden am Bahnhof, ihren Glauben an den Ausfall, den spätesten Aufbruch in einer halben Stunde, die 36 Wartenden und die 120 Plätze. Der Fährbetrieb muss außerdem bestätigen, dass die Meldung falsch ist.\n- **Rechnung:** 36 + 156 = 192 Personen; 192 − 120 = **72 fehlende Plätze**. Probe: 156 − 84 = 72.\n- **Neue Einschätzung:** Statt freier Plätze droht Überfüllung. Es gibt zwei Gefahren: Leute bleiben wegen der Fälschung weg, und selbst wenn alle kommen, reicht der Platz nicht. Nötig sind die Berichtigung und eine Zusatzfahrt oder ein Ersatz.\n\n**D. Plan für den Bahnhof**\n\n**Sachurteil**\n- **Lautsprecher:** Die Stärke ist, dass er den ganzen Vorplatz binnen Minuten erreicht, also rechtzeitig. Die Grenze ist, dass in der Wartehalle kaum etwas zu hören ist.\n- **Persönliche Ansprache:** Die Stärke ist, dass sie auch die Halle erreicht und Fragen beantwortet. Die Grenze ist, dass sie bis zu eine Stunde dauert, aufgebrochen werden muss aber in einer halben. Manche würden es zu spät erfahren.\n- Keiner der Pläne schafft zusätzliche Plätze. Gegen die fehlenden 72 hilft also keiner.\n\n**Werturteil**\n- Für den Lautsprecher spricht die **Wirksamkeit durch Schnelligkeit**: Die Information nützt nur, wenn sie vor dem Aufbruch ankommt.\n- Für die Ansprache spricht die **Gleichbehandlung**: Alle sollen die Chance auf die Information haben, auch die in der Halle und Menschen mit Rückfragen.\n- **Entscheidung: Lautsprecher.** Die Schnelligkeit wiegt hier schwerer, weil eine zu späte Information für die Fähre wertlos ist. Der Nachteil für die Halle bleibt. Wenn möglich, sollte dort zusätzlich jemand Bescheid sagen. Die Durchsage sollte auch ehrlich sagen, dass die Plätze nicht für alle reichen.\n- **Anders entscheiden** würde ich, wenn die Fähre mindestens eine Stunde später abfahren könnte, sodass auch die zuletzt Angesprochenen sie noch erreichen. Dann nähme ich die persönliche Ansprache.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\nEine starke Arbeit. Die Prüfung „Ein Tag am Inselhafen“ ist aus meiner Sicht gemeistert und so gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Hybride Aktion** | 3 / 3 | Du trennst Maßnahme und Wirkung und gewichtest die Belege richtig: Der Auftrag verbindet Signalstopp und Fälschung. Die Gleichzeitigkeit belegt beim Kabel nichts, und der Rechnerstandort beweist keinen staatlichen Auftrag. Den Ankerdefekt nennst du als Alternative. |\n| **B. Beschuss** | 3 / 3 | Beide Konfliktformen sind sauber geprüft, der entscheidende Befund über die Schützen und der Intensitätseinwand sind genannt. |\n| **C. Fähre** | 3 / 3 | Du legst die unsichere Annahme über die Nachfrage offen, führst die Informationen zusammen und berechnest die 72 fehlenden Plätze. |\n| **D. Plan** | 3 / 3 | Je Plan eine Stärke und eine Grenze, zwei abgewogene Werte, eine klare Entscheidung und eine Bedingung für das Gegenteil. Richtig erkannt: Kein Plan schafft zusätzliche Plätze. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Beim politischen Ziel argumentiert sie etwas gezielter: Der Hafen wirkt störanfällig, deshalb könnten Abgeordnete zweifeln, ob er sich für die Marine eignet. Deine Erklärung über Verunsicherung und Furcht vor weiteren Störungen trägt auch. Für eine Klausur lohnt sich dieser direkte Bezug zum Gegenstand der Abstimmung. Auch den Begriff „hybrid“ solltest du in deinem Urteil ausdrücklich verwenden.\n- **D:** Die Musterlösung wählt ebenfalls den Lautsprecher, hält aber die persönliche Ansprache für genauso vertretbar. Entscheidend ist die Begründung.\n\nAls Nächstes wäre **„Verfassungstext und Wirklichkeit vergleichen“** an der Reihe.\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "447b7379-796b-558e-9987-4b896e505322",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "447b7379-796b-558e-9987-4b896e505322",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "447b7379-796b-558e-9987-4b896e505322",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 22.7
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Verfassungstext und Wirklichkeit vergleichen**\n\nEine Verfassung kann Rechte versprechen. Ob sie im Alltag gelten, ist eine zweite Frage. Dazu wieder ein erfundener Fall:\n\n> Im Modellland Selva will die Journalistin Rika wissen, was die Regierung für den Bau einer Straße bezahlt hat. Das Ministerium verweigert die Auskunft, weil es Kritik an den hohen Kosten fürchtet.\n>\n> **Verfassung von Selva (vereinfacht)**\n> - **Art. 16:** „Jeder Mensch darf die Ausgaben des Staates einsehen. Angaben über das Privatleben einzelner Menschen sind zuvor unkenntlich zu machen.“\n> - **Art. 28:** „Wer keine Einsicht erhält, kann ein Gericht anrufen. Die Behörden müssen dessen Entscheidungen befolgen.“\n>\n> Rika klagt. Das Gericht ordnet die Herausgabe an, und das Ministerium legt die Abrechnung mit geschwärzten Privatanschriften vor.\n\n**Was meinst du: Wurde Rikas Recht hier geachtet? Und darf man daraus schon schließen, dass Selva eine Demokratie ist?**\n\nEine erste Einschätzung in eigenen Worten reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1c2a4b6b-6fbf-5534-9643-209e7eca1004"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

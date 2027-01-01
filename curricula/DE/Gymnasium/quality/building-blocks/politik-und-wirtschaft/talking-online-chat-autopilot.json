@@ -1,0 +1,813 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "7381126f-bf00-5c21-bdf7-b1eb05e68b33",
+ "label": "talking-online",
+ "title": "Reden im Netz",
+ "taskId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+ "contentSha256": "sha256:306791a00ab4413c89d324a4a14d19040399974625a9fb43f32f95e5bcdc5672",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 129,
+   "firstGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+   "chosenBy": "backend",
+   "startedInTurn": 128
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+     "completed": true,
+     "turn": 131,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+     "completed": true,
+     "turn": 137,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 132,
+   "conversation": 27,
+   "stoppedAtGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 133,
+   "newLearningSession": true,
+   "resumedAtGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:221170ee54c905192388b598b0370b744015deff2baf7d399038cd2454e938de",
+    "rubricRevision": "sha256:0f738044df434e28db6f9d4a8bb1fe3ebab347e386f00a78e4bb12b37eac06a7",
+    "fingerprint": "sha256:a17ac81e19c0324e4c0135be8d1fccf546f2d475c51f90eaa39d78ad24f67086",
+    "passedAt": "2027-01-01T11:49:52.695423Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 138,
+   "taskCoverage": 1,
+   "handedInTurn": 139,
+   "evaluatedInTurn": 139,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 139,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 139,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:221170ee54c905192388b598b0370b744015deff2baf7d399038cd2454e938de",
+    "rubricRevision": "sha256:0f738044df434e28db6f9d4a8bb1fe3ebab347e386f00a78e4bb12b37eac06a7",
+    "fingerprint": "sha256:a17ac81e19c0324e4c0135be8d1fccf546f2d475c51f90eaa39d78ad24f67086",
+    "passedAt": "2027-01-01T11:49:52.695423Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+   "toTitle": "Eine kleine Umfrage planen",
+   "to": {
+    "block": "what-a-survey-can-tell-us",
+    "unitId": "ee4986df-95d4-5e34-8db8-0cbfd2d45198"
+   },
+   "turn": 139,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 128,
+   "goalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 131,
+   "goalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 137,
+   "goalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:47:05.043Z",
+   "endedAt": "2027-01-01T11:47:49.150Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:47:50.716Z",
+   "endedAt": "2027-01-01T11:49:58.675Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "46a478a7-268f-59b1-99d3-52608238d2e5": "Kritik, Beleidigung und Cybermobbing unterscheiden",
+  "30157b81-78ff-5396-97d7-998e7c3cc49a": "Rechte an Bildern und Werken beachten",
+  "df79930a-f436-5527-8f37-f2f3aa39aa7b": "Das erste Video der Schulband",
+  "330f9d87-4df4-51f5-8482-092230699f8a": "Eine kleine Umfrage planen",
+  "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8": "Eine neue Straße für Dornau?"
+ },
+ "cost": {
+  "coachUsd": 0.5533,
+  "learnerUsd": 0.1404,
+  "totalUsd": 0.6937
+ },
+ "startedAt": "2027-01-01T11:47:05.043Z",
+ "finishedAt": "2027-01-01T11:49:58.675Z",
+ "transcript": [
+  {
+   "index": 128,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Persönliche Angabe über Ben:** Er hilft samstags in der Bäckerei am Markt.\n- **Wie man die Person findet:** Ben nennt zwar keinen Namen, sagt aber, dass es die *einzige* Bäckerei am Markt ist und er von der Inhaberin spricht. Wer in Dornau wohnt, weiß oder sieht schnell, wem der Laden gehört. Bens voller Name und sein Samstagsjob passen auch dazu.\n- **Welche Ansicht man erfährt:** Die Inhaberin ist gegen die Umgehungsstraße. Das hatte sie Ben im Vertrauen erzählt.\n- **Wer direkt mitliest:** nur Bens Klasse. Weitergeleitet oder abfotografiert werden kann die Nachricht aber trotzdem.\n\n**B.**\nBeitrag: „Eine Umgehungsstraße könnte dazu führen, dass weniger Menschen auf der Durchfahrt in Dornau anhalten. Dann hätten manche Geschäfte in der Innenstadt vielleicht weniger Kundschaft. Das sollte vor der Entscheidung geprüft werden.“\n\n- **Schutz:** Aus „die einzige Bäckerei am Markt“ wird „manche Geschäfte in der Innenstadt“. So kann man nicht mehr auf eine bestimmte Person schließen. Ich habe auch den Samstagsjob und das vertrauliche Gespräch weggelassen.\n- **Wie sicher:** Die Folge ist nicht sicher. Im Material steht nur die Befürchtung einer einzelnen Person, keine Zählung von Kunden oder Verkehr. Es könnte auch anders kommen, zum Beispiel dass mehr Leute in die Innenstadt gehen, weil es dort ruhiger ist. Deshalb schreibe ich „könnte“ und „vielleicht“.\n\n**C.**\n- **Alina bekommt Zettel Blau.** Datenspur: Sie hat viele Beiträge über Verkehr auf Schulwegen lange offen. Auswahl: Das Programm erwartet bei ähnlichen Beiträgen wieder eine lange Betrachtungszeit und setzt die Filme von „Ruhige Innenstadt“ mit Lastwagen vor der Schule nach oben. Eindruck: Die Straße wirkt dringend nötig, damit Kinder sicher sind. Die Folgen für die Wiesen fallen ihr kaum auf.\n- **Cem bekommt Zettel Grün.** Datenspur: Er hat viele Beiträge über Tiere auf den Bachwiesen lange offen. Auswahl: Oben stehen die Beiträge von „Wiesen am Bach“. Eindruck: Die Straße wirkt vor allem als Zerstörung der Natur und deshalb schlecht.\n- **Warum es sich lohnt:** Wenn oben Beiträge stehen, die man lange anschaut, bleibt man länger und blättert weiter. Dabei wird immer wieder Werbung eingeblendet, und für jede Anzeige bekommt die Plattform Geld.\n- **Ist lange Öffnungszeit Zustimmung?** Nein. Cem könnte zum Beispiel einen Beitrag *für* die Straße lange offen haben, weil er sich darüber ärgert und jedes Argument genau liest. Oder er hat das Handy einfach liegen lassen. Die Plattform speichert nur die Dauer, nicht was er davon hält.\n\n**D.**\nDer Vorschlag taugt nicht.\n1. Alinas Feed ist nach ihrem bisherigen Verhalten ausgewählt. Das Programm zeigt, was sie vermutlich lange anschaut, und nicht, was in der Stadt wie oft vertreten wird. Bei Cem käme beim Zählen wahrscheinlich das Gegenteil heraus.\n2. Viele Filme stammen von einer Gruppe, nämlich „Ruhige Innenstadt“. Viele Beiträge heißen also nicht viele Menschen. Außerdem posten längst nicht alle Leute aus Dornau etwas.\n\n**Weg:** Die Redaktion geht direkt auf die Website der Stadt unter „Straßenplanung“ und liest dort die Stellungnahme der Gruppe „Wiesen am Bach“, falls diese bei der Sitzung gesprochen hat. Wenn nicht, sucht sie dort nach einer anderen Stellungnahme gegen den Bau.\n\n**Warum das passt:** Die Seite wird nicht danach ausgewählt, was Alina lange angeschaut hat. Dort stehen die Gruppen, die bei der öffentlichen Sitzung gesprochen haben. Man findet die Position also mit ihrer Begründung. Wie viele in der Stadt so denken, erfährt man dadurch aber auch nicht.\n\n**Frage:** „Welche Wiesen und Tiere am Bach wären von der geplanten Strecke betroffen, und woher wissen Sie das?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, damit hast du die Prüfung bestanden.** Nach meiner Bewertung ist das Lernziel erreicht, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du hast gezeigt, dass die Angabe „die einzige Bäckerei am Markt“ die Inhaberin erkennbar macht, auch ohne Namen. Ansicht und direkte Leserschaft stimmen. |\n| **B** | 3 / 3 | Dein Beitrag hat drei Sätze, erklärt die mögliche Folge und lässt keine Spur zur Person. Die Vorsicht mit „könnte“ hast du richtig begründet. |\n| **C** | 3 / 3 | Beide Zettel sind richtig zugeordnet. Der Weg von der Datenspur zum Eindruck und der Werbenutzen sind vollständig, dazu hast du ein passendes Gegenbeispiel zur Zustimmung. |\n| **D** | 3 / 3 | Du hast zwei tragfähige Gründe, einen begründeten Weg außerhalb von Alinas Feed und eine passende Frage. |\n\n**Vergleich mit der Musterlösung**\n- **A und B:** Die Musterlösung nennt zusätzlich die Sorge um die Kundschaft als Ansicht der Inhaberin. Deine Antwort, dass sie gegen die Straße ist, reicht aber.\n- **D:** Falls „Wiesen am Bach“ nicht auf der Website der Stadt steht, schlägt die Musterlösung vor, die Gruppe direkt über ihr Konto aus Cems Feed aufzurufen. So bekommt man dieselbe Position auch dann, wenn sie bei der Sitzung nicht gesprochen hat.\n\nAls Nächstes käme **„Kritik, Beleidigung und Cybermobbing unterscheiden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kritik, Beleidigung und Cybermobbing unterscheiden\n\nIm Netz wird oft heftig gestritten. Aber wann ist etwas nur deutliche Kritik, wann geht es zu weit, und was kann man dann tun?\n\nSteig gern mit deiner eigenen Idee ein. In einem Schulforum schlägt Nora vor, das Mittagessen nur noch per App zu bestellen. Darauf kommen zwei Antworten:\n\n1. „Der Plan ist völlig daneben. Ohne Smartphone kann ich dann kein Essen bestellen.“\n2. „Nora, du bist einfach zu blöd, irgendetwas zu planen.“\n\n**Worin unterscheiden sich die beiden Antworten? Und was müsste noch passieren, damit man von Cybermobbing sprechen würde?**\n\nSchreib einfach, was du denkst, es muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag „Erklär es mir“, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30157b81-78ff-5396-97d7-998e7c3cc49a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die erste Antwort kritisiert den Plan und nennt einen Grund, nämlich dass man ohne Smartphone kein Essen bestellen kann. Die zweite greift Nora als Person an und ist eine Beleidigung; Cybermobbing wäre es, glaube ich, erst, wenn sie über längere Zeit immer wieder absichtlich fertiggemacht wird, vielleicht auch von mehreren, und sich schlecht dagegen wehren kann.",
+   "coach": [
+    "Ja, das passt. Du hast Kritik am **Plan** und den Angriff auf die **Person** sauber getrennt und den Grund in der ersten Antwort erkannt. Auch deine Merkmale für Cybermobbing treffen zu: wiederholt, absichtlich, oft von mehreren, und man kann sich schlecht wehren.\n\nJetzt kannst du das an einem neuen Fall anwenden, auch mit den Folgen und der Frage, wer wie reagieren sollte.\n\n### Wer spielt beim Turnier mit?\n\nEin Jugendtreff plant ein Turnier in einem Computerspiel. Der Termin soll im Netz besprochen werden. Malik schlägt den Freitagnachmittag vor.\n\n- Pia schreibt: „Freitag ist eine schlechte Wahl. Dann haben viele noch Unterricht. Nehmt doch Samstag.“\n- Ben schreibt: „Malik, du bist ein Vollidiot.“\n- Am nächsten Tag schreibt Ben: „Wenn du zum Turnier kommst, schlage ich dich.“\n\nUnter Pias Beitrag sammeln sich viele weitere Gründe für den Samstag. Malik schreibt der Leiterin des Jugendtreffs, dass er sich nicht mehr zum Turnier traut. Über frühere Angriffe ist nichts bekannt.\n\n**a)** Unterscheide Pias Beitrag, Bens ersten Beitrag und seine letzte Nachricht. Was kommt bei der letzten Nachricht hinzu? Erkläre, weshalb Malik dem Turnier fernbleiben könnte.\n\n**b)** Jemand behauptet: „Die vielen Antworten gegen Freitag sind eindeutig Cybermobbing. Bens erste Nachricht allein wäre dagegen harmlos.“ Prüfe beide Aussagen.\n\n**c)** Schreibe als jemand, der mitliest, eine kurze öffentliche Antwort zum Termin und zum Umgang mit Malik. Was würdest du außerhalb der Diskussion wegen der Drohung tun? Erkläre mit Blick auf Maliks Angst, wie ihm deine Antwort und dein weiterer Schritt helfen könnten.\n\n**d)** Die Leiterin will auch Jugendliche erreichen, die selten in den Jugendtreff kommen. Schlage vor, wie sie im Netz einen gemeinsamen Termin finden und Jugendliche für die Vorbereitung zusammenbringen kann. Wie sollte die Plattform auf eine Meldung zu Ben reagieren? Begründe das mit den Folgen für Malik.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Pia kritisiert nur den Termin und begründet das (viele haben noch Unterricht). Sie macht auch einen Gegenvorschlag, Samstag. Bens erste Nachricht ist eine Beleidigung: Sie sagt nichts zum Termin, sondern greift Malik als Person an. Bei der letzten Nachricht kommt eine Drohung dazu, also die Ankündigung von Gewalt, falls Malik kommt. Malik könnte wegbleiben, weil er Angst hat, beim Turnier wirklich geschlagen zu werden. Außerdem ist es ihm vielleicht peinlich, weil alle die Beleidigung lesen konnten.\n\n**b)** Beide Aussagen stimmen nicht. Viele Antworten gegen Freitag sind noch kein Cybermobbing, solange es um den Termin geht und Malik nicht als Person fertiggemacht wird. Die Anzahl allein reicht also nicht. Bens erste Nachricht ist auch nicht harmlos, denn sie ist eine Beleidigung und verletzt, auch wenn sie nur einmal kommt. Ob das Ganze schon Cybermobbing ist, würde ich offenlassen: Es sind zwei Angriffe an zwei Tagen, aber von früheren weiß man nichts. Schlimm ist die Drohung trotzdem, und man muss sofort reagieren.\n\n**c)** Meine Antwort: „Ich wäre auch für Samstag, dann können mehr mitmachen. Malik, danke für deinen Vorschlag. Ben, Beleidigen und Drohen geht gar nicht, hör auf damit.“\nAußerhalb der Diskussion würde ich einen Screenshot machen, die Nachricht melden und der Leiterin Bescheid sagen. Malik würde ich privat schreiben, ob er will, dass wir zusammen hingehen. Meine Antwort zeigt ihm, dass er nicht allein ist und nicht alle so denken wie Ben. Die Leiterin kann dafür sorgen, dass er beim Turnier sicher ist, z. B. indem sie mit Ben redet oder ihn ausschließt. Wenn die Drohung ernst ist, sollten auch die Eltern informiert werden und eventuell die Polizei.\n\n**d)** Die Leiterin könnte eine Online-Abstimmung zum Termin machen, deren Link man ohne Anmeldung im Jugendtreff öffnen kann, und ihn auch über Schulen, Vereine und Social Media teilen, damit ihn auch die sehen, die selten kommen. Für die Vorbereitung könnte es eine moderierte Gruppe geben, in der man sich für Aufgaben eintragen kann (Technik, Essen, Spielplan), mit klaren Regeln gegen Beleidigungen. Die Plattform sollte die Meldung schnell prüfen, die Nachrichten löschen oder verbergen und Ben verwarnen oder sperren. Den Beweis sollte sie vorher sichern. Begründung: Solange die Drohung stehen bleibt, hat Malik weiter Angst, andere könnten mitmachen und er bleibt dem Turnier fern. Die Löschung allein reicht aber nicht, weil Ben trotzdem beim Turnier auftauchen könnte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **„Kritik, Beleidigung und Cybermobbing unterscheiden“ ist nach meiner Einschätzung geschafft und gespeichert.**\n\n- **Unterscheiden:** Du hast Kritik, Beleidigung und Drohung klar getrennt und erkannt, dass bei der Drohung die angekündigte Gewalt hinzukommt.\n- **Cybermobbing prüfen:** Die Zahl der Antworten reicht nicht, und Bens erste Nachricht ist trotzdem nicht harmlos. Dass du das Gesamturteil offenlässt, ist gut begründet.\n- **Folgen und Reaktionen:** Du hast Maliks Angst und mögliche Scham erklärt und daraus passende Schritte abgeleitet, öffentlich, privat und über die Leiterin. Richtig ist auch, dass Löschen allein ihn beim Turnier noch nicht schützt.\n\nEine kleine Ergänzung zu d): Pias sachliche Kritik und die anderen Gründe zum Termin sollten stehen bleiben. Entfernt werden nur die Angriffe.\n\nAls Nächstes käme **„Rechte an Bildern und Werken beachten“**: Wann darfst du ein Foto oder eine Zeichnung ins Netz stellen? Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Erfolg beim letzten Thema ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechte an Bildern und Werken beachten\n\nDu lernst, zu prüfen, ob ein Onlinebeitrag Rechte verletzt, und eine Fassung vorzuschlagen, die sie wahrt.\n\n**Ein Fall zum Einstieg**\n\nFelix dreht einen kurzen Film über ein Tierheim, den alle im Netz sehen sollen. Am Anfang zeigt er ein Foto der Tierpflegerin Dana mit einem Hund.\n\n- Der Fotograf hat erlaubt, das Foto in den Film einzubauen und den Film für alle ins Netz zu stellen.\n- Dana hat nur zugestimmt, dass das Foto an einem Aushang im Tierheim hängt.\n\n**Zwei Gesetzesauszüge**\n\n> **§ 22 Kunsturhebergesetz:** „Bildnisse dürfen nur mit Einwilligung des Abgebildeten verbreitet oder öffentlich zur Schau gestellt werden.“\n\n> **§ 19a Urheberrechtsgesetz** beschreibt das Recht, ein Werk so öffentlich zugänglich zu machen, „dass es Mitgliedern der Öffentlichkeit von Orten und zu Zeiten ihrer Wahl zugänglich ist“.\n\nEin *Bildnis* ist ein Bild, auf dem man eine Person erkennen kann. *Einwilligung* heißt, dass sie der jeweiligen Nutzung zustimmt.\n\n**Was meinst du: Darf Felix den Film so veröffentlichen?** Überlege, wessen Rechte betroffen sind und was er ändern oder einholen müsste.\n\nEine erste Vermutung reicht, und wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "330f9d87-4df4-51f5-8482-092230699f8a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Nein, so darf Felix den Film noch nicht veröffentlichen. Der Fotograf hat zwar erlaubt, das Foto in den Film einzubauen und online zu stellen (sein Urheberrecht, § 19a UrhG, ist damit geklärt). Aber Dana hat nur dem Aushang im Tierheim zugestimmt, nicht dem Netz (§ 22 KUG, Recht am eigenen Bild), und sie ist auf dem Foto erkennbar.\n\nFelix müsste also Dana fragen, ob sie auch mit der Veröffentlichung im Film im Internet einverstanden ist. Wenn sie Nein sagt, müsste er das Foto weglassen oder durch ein anderes ersetzen, zum Beispiel eins nur vom Hund, für das der Fotograf auch die Erlaubnis gibt.",
+   "coach": [
+    "**Das stimmt, und du hast es sauber getrennt.** Die Erlaubnis des Fotografen deckt nur seine Rechte ab, nicht die von Dana. Ihr Ja zum Aushang gilt nicht für das Netz. Auch dein Ersatzvorschlag passt, weil du an die Erlaubnis für das neue Foto gedacht hast.\n\nJetzt ein neuer Fall, in dem es etwas kniffliger wird.\n\n**Eine Karte mit Lieblingsorten**\n\nEine Klasse erstellt eine Karte mit Ausflugszielen, die alle im Netz öffnen können. Für den Eintrag „Am Fluss“ hat sie zwei Bilder ausgewählt:\n\n- **Flussfoto:** Auf einem eigenen Foto der Lehrerin ist eine weite Flusslandschaft zu sehen. Ganz am Rand ist ein Spaziergänger erkennbar. Ohne ihn wäre das Bild praktisch dasselbe. Er hat der Veröffentlichung nicht zugestimmt. Es gibt keinen Hinweis darauf, dass das Bild seine berechtigten Interessen verletzt. Die Lehrerin erlaubt der Klasse, ihr Foto zu kopieren und öffentlich ins Netz zu stellen.\n- **Eisvogel:** Eine Zeichnerin hat für ihre eigene Internetseite einen bunten Eisvogel gezeichnet. Die Klasse kopiert die geschützte Zeichnung als Schmuck neben die Wegbeschreibung und nennt die Zeichnerin. Sie hat der Klasse keine Nutzung erlaubt. Für die Zeichnung gilt hier keine Ausnahme.\n\nNeben § 22 KUG und § 19a UrhG von oben brauchst du diesmal:\n\n> **§ 23 Absatz 1 KUG:** „Ohne die nach § 22 erforderliche Einwilligung dürfen verbreitet und zur Schau gestellt werden: […] Bilder, auf denen die Personen nur als Beiwerk neben einer Landschaft oder sonstigen Örtlichkeit erscheinen […]“.\n\n> **§ 23 Absatz 2 KUG:** „Die Befugnis erstreckt sich jedoch nicht auf eine Verbreitung und Schaustellung, durch die ein berechtigtes Interesse des Abgebildeten […] verletzt wird.“\n\n**a)** Was hat die Lehrerin der Klasse erlaubt? Prüfe beim Spaziergänger nur, ob die Klasse nach §§ 22 und 23 seine Einwilligung für das Flussfoto auf der Karte braucht. Weitere Anforderungen des Datenschutzes bleiben hier außen vor.\n\n**b)** Ein Schüler sagt: „Der Eisvogel steht schon öffentlich im Netz. Außerdem haben wir den Namen dazugeschrieben.“ Prüfe mit § 19a, ob die Klasse die Zeichnung auf ihrer eigenen Karte zeigen darf. Gehe auf beide Gründe ein und schlage eine Fassung des Eintrags vor, die die geprüften Rechte wahrt.\n\nDanach folgen noch zwei kurze Teile zu diesem Fall."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Die Lehrerin hat der Klasse erlaubt, ihr Foto zu kopieren und öffentlich ins Netz zu stellen. Damit ist ihr Recht als Fotografin geklärt.\n\nBeim Spaziergänger: Er ist erkennbar, deshalb bräuchte man nach § 22 KUG eigentlich seine Einwilligung. Er ist aber nur ganz am Rand zu sehen, und ohne ihn wäre das Bild praktisch dasselbe. Er ist also nur Beiwerk neben der Landschaft (§ 23 Abs. 1). Es gibt auch keinen Hinweis, dass ein berechtigtes Interesse verletzt wird (§ 23 Abs. 2). Die Klasse braucht seine Einwilligung nach §§ 22 und 23 also nicht.\n\nb) Nein, die Klasse darf den Eisvogel so nicht zeigen. Wenn sie die Zeichnung kopiert und auf ihre Karte setzt, die alle öffnen können, macht sie das Werk selbst öffentlich zugänglich (§ 19a). Dieses Recht liegt bei der Zeichnerin, sie hat nichts erlaubt, und eine Ausnahme gilt hier nicht.\n\n- „Steht schon öffentlich im Netz“: Das heißt nur, dass man die Zeichnung dort ansehen kann. Die Zeichnerin hat sie für ihre eigene Seite gemacht und damit nicht erlaubt, dass andere sie kopieren und neu hochladen.\n- „Name dazugeschrieben“: Die Namensnennung ersetzt keine Erlaubnis.\n\nMeine Fassung: Der Eintrag „Am Fluss“ bekommt die Wegbeschreibung und das Flussfoto der Lehrerin, die Eisvogel-Zeichnung kommt raus. Wenn die Klasse Schmuck will, zeichnet eine Schülerin selbst einen Eisvogel (ohne die Vorlage abzuzeichnen) und ist mit der Veröffentlichung einverstanden. Oder die Klasse fragt die Zeichnerin und nimmt die Zeichnung erst, wenn sie Ja sagt.",
+   "coach": [
+    "**Beides ist richtig und gut begründet.** Beim Spaziergänger hast du beide Absätze von § 23 geprüft, und beim Eisvogel hast du beide Einwände des Schülers entkräftet.\n\nHier die letzten zwei Teile:\n\n**c)** Nun soll aus dem Flussfoto ein kleiner Ausschnitt mit dem Gesicht des Spaziergängers als Hauptmotiv auf die Startseite. Die Lehrerin erlaubt auch diese Nutzung. Erkläre, warum sich das Ergebnis trotzdem ändert. Eine andere Ausnahme kommt nicht infrage.\n\n**d)** Auf der fertigen Karte ist der Eisvogel unverändert zu sehen. Die Zeichnerin bestätigt, dass nun alles in Ordnung ist. Welche Erlaubnis könnte die Klasse inzwischen eingeholt haben? Formuliere sie aus Sicht der Zeichnerin so genau, dass die geplante Nutzung erfasst ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Bei dem Ausschnitt ist das Gesicht des Spaziergängers das Hauptmotiv. Er ist also nicht mehr nur Beiwerk neben der Landschaft, denn ohne ihn bliebe vom Bild praktisch nichts übrig. Damit greift die Ausnahme aus § 23 Abs. 1 nicht mehr, und weil keine andere Ausnahme infrage kommt, gilt wieder § 22: Die Klasse braucht seine Einwilligung, bevor der Ausschnitt auf die Startseite darf.\n\nDie Erlaubnis der Lehrerin ändert daran nichts. Sie kann nur über ihr Recht am Foto entscheiden, nicht über das Recht des Spaziergängers an seinem Bild.\n\n**d)** Die Zeichnerin könnte Folgendes erlaubt haben:\n\n„Ich erlaube eurer Klasse, meine Eisvogel-Zeichnung zu kopieren und sie unverändert neben der Wegbeschreibung zum Eintrag ‚Am Fluss‘ auf eurer Karte zu zeigen. Ihr dürft die Karte mit der Zeichnung ins Internet stellen, sodass alle sie öffnen können, wann und wo sie wollen.“\n\nDamit sind das Kopieren und das öffentliche Zugänglichmachen (§ 19a) auf genau dieser Karte erfasst. Für andere Zwecke, zum Beispiel einen Flyer oder eine bearbeitete Version, würde diese Erlaubnis nicht reichen.",
+   "coach": [
+    "**c) und d) stimmen.** Du hast gezeigt, dass sich mit dem Motiv auch die rechtliche Bewertung ändert, und deine Erlaubnis erfasst das Kopieren und den öffentlichen Abruf.\n\nBei d) eine kleine Ergänzung: „Mit Namensnennung“ wäre eine übliche Zugabe, denn Urheber dürfen verlangen, genannt zu werden.\n\nEine Art von Fall fehlt noch, nämlich **Musik**. Dafür brauchst du dieses Handwerkszeug:\n\n- **Lied (Musik und Text):** Wer es mit Filmbildern verbinden will, braucht dafür eine Erlaubnis, das *Filmherstellungsrecht*. Auch das Kopieren und der öffentliche Abruf müssen erlaubt sein.\n- **Darbietung:** Wer singt oder spielt, hat Rechte daran, ob die Darbietung aufgenommen und veröffentlicht wird.\n- **Tonaufnahme:** Auch der Hersteller der Aufnahme, etwa ein Label, hat Rechte daran.\n\nErlauben kann jeweils nur, wer das Recht hat oder dazu bevollmächtigt ist.\n\n**Dein Fall:** Eure Klasse dreht ein Video über den Schulgarten, das alle im Netz abrufen können. Darunter soll ein aktuelles, geschütztes Lied einer Band laufen. Mira sagt: „Ich habe den Song gekauft und wir schreiben die Band in den Abspann, also passt das.“\n\n1. Hat Mira recht? Prüfe, was die Klasse klären muss, wenn sie die gekaufte Aufnahme verwendet.\n2. Jonas schlägt vor: „Dann singe ich das Lied eben selbst.“ Was muss dann noch geklärt werden, und was nicht mehr?\n3. Schlage eine Fassung vor, mit der die Klasse das Video ohne fremde Erlaubnisse veröffentlichen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nein, Mira hat nicht recht.** Mit dem Kauf darf sie den Song anhören, aber nicht unter ein Video legen und ins Netz stellen. Bei der gekauften Aufnahme muss die Klasse klären:\n\n- **Lied (Musik und Text):** die Erlaubnis, es mit den Filmbildern zu verbinden (Filmherstellungsrecht), es zu kopieren und öffentlich abrufbar zu machen (§ 19a)\n- **Darbietung:** die Rechte der Band, die singt und spielt\n- **Tonaufnahme:** die Rechte des Herstellers, zum Beispiel des Labels\n\nFragen muss die Klasse jeweils den, der das Recht hat oder dazu bevollmächtigt ist. Die Band im Abspann zu nennen ersetzt keine Erlaubnis.\n\n**2. Wenn Jonas selbst singt**, wird die Aufnahme der Band nicht mehr benutzt. Deren Rechte an der Darbietung und die Rechte des Labels an der Tonaufnahme muss man dann nicht mehr klären. Das gilt aber nur, wenn Jonas auch nicht zum Original oder zu dessen Instrumentalspur singt.\n\nDie Rechte am Lied selbst bleiben: Für Musik und Text braucht die Klasse weiter das Filmherstellungsrecht und die Erlaubnis zum Kopieren und öffentlichen Abrufen. Außerdem muss Jonas einverstanden sein, dass sein Gesang aufgenommen und veröffentlicht wird.\n\n**3. Meine Fassung:** Die Klasse nimmt das fremde Lied ganz raus. Stattdessen macht sie selbst eine kleine Melodie (nicht von einem bekannten Song abgeschaut) oder nimmt Geräusche aus dem Schulgarten auf, etwa Vögel und die Gießkanne. Wer komponiert oder spielt, gehört zur Klasse und ist mit der Veröffentlichung einverstanden. Die Bilder filmt die Klasse selbst und zeigt nur Pflanzen und Beete, keine erkennbaren Personen. So braucht sie von niemandem außerhalb eine Erlaubnis.",
+   "coach": [
+    "**Alle drei Punkte stimmen.** „Rechte an Bildern und Werken beachten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Mira:** Du hast Lied, Darbietung und Tonaufnahme getrennt geprüft und erklärt, dass Kauf und Namensnennung keine Erlaubnis ersetzen.\n- **Jonas:** Du hast richtig unterschieden, was wegfällt und was bleibt. Auch den Haken mit der Instrumentalspur hast du bemerkt.\n- **Deine Fassung:** Mit eigener Melodie oder eigenen Geräuschen, Einverständnis der Beteiligten und selbst gefilmten Bildern ohne erkennbare Personen kommt sie ohne fremde Erlaubnisse aus.\n\nAls Nächstes käme die Prüfungsaufgabe **„Das erste Video der Schulband“** (12 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab, ohne Hilfen zwischendurch.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zu Bild- und Werkrechten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "30157b81-78ff-5396-97d7-998e7c3cc49a",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das erste Video der Schulband\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\n**Ein erfundener Fall**\n\nEine Schule stellt ein Video ihrer Band für alle jederzeit im Netz bereit. Bis heute Abend können sich Jugendliche in den Kommentaren für eine offene Probe verabreden.\n\n**Unter dem Video**\n\n- Montag, K: „Der Ton ist furchtbar. Das Schlagzeug übertönt den Gesang. Könnt ihr das ändern?“\n- Montag, L: „Jule, du bist eine lächerliche Versagerin.“\n- Dienstag bis Freitag: L und mehrere andere machen Jule täglich unter ihren Antworten als Sängerin und als Person schlecht. Sie machen auch weiter, nachdem Jule sie gebeten hat aufzuhören. Zwei gesperrte Personen kommen mit neuen Konten zurück.\n\nAm Freitag schreibt Jule der Band: „Singen macht mir immer noch Spaß. Aber sobald mein Handy eine neue Nachricht anzeigt, wird mir ganz unwohl. Die Verabredungen für die Probe müsst ihr ohne mich übernehmen.“\n\nDie Plattform kann einzelne Beiträge ausblenden, Konten sperren oder die Kommentare für alle bis morgen schließen. Die Band kann heute keine andere öffentliche Anmeldung einrichten.\n\n**Im Video**\n\nDas Video beginnt mit einem Foto, auf dem die erwachsenen Bühnenhelfer Kim und Tom mit etwas Abstand nebeneinander stehen. Die Fotografin erlaubt der Schule, das Foto zu bearbeiten, zu kopieren und im öffentlichen Video zu verwenden. Kim hat dem öffentlichen Video zugestimmt, Tom nicht. Keine Ausnahme von der Pflicht zur Einwilligung greift.\n\nDie Band spielt ein geschütztes fremdes Lied. Der zuständige Musikverlag erlaubt der Schule, das Lied mit den Bildern zu verbinden, das Video zu kopieren und öffentlich ins Netz zu stellen. Alle Bandmitglieder haben der Aufnahme und Veröffentlichung ihrer Darbietung zugestimmt. Zusätzlich läuft eine fremde Klavieraufnahme. Für sie liegt keinerlei Erlaubnis vor. Weitere Erlaubnisse oder Ausnahmen gibt es nicht.\n\n**Gesetzesauszüge**\n\n> **Artikel 5 Absatz 1 Grundgesetz:** „Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten […].“\n\n> **Artikel 5 Absatz 2 Grundgesetz:** „Diese Rechte finden ihre Schranken in den Vorschriften der allgemeinen Gesetze, den gesetzlichen Bestimmungen zum Schutze der Jugend und in dem Recht der persönlichen Ehre.“\n\n> **§ 22 Kunsturhebergesetz:** „Bildnisse dürfen nur mit Einwilligung des Abgebildeten verbreitet oder öffentlich zur Schau gestellt werden.“\n\n> **§ 19a Urheberrechtsgesetz:** „Das Recht der öffentlichen Zugänglichmachung ist das Recht, das Werk drahtgebunden oder drahtlos der Öffentlichkeit in einer Weise zugänglich zu machen, dass es Mitgliedern der Öffentlichkeit von Orten und zu Zeiten ihrer Wahl zugänglich ist.“\n\n---\n\n**A.** Wie ordnest du Ks und Ls Kommentare vom Montag ein? Woran erkennst du im weiteren Verlauf Anzeichen für Cybermobbing? Belege beides am Text. Warum könnte Jule gerade die Verabredungen in den öffentlichen Kommentaren der Band überlassen, obwohl sie weiter gern singt? Nutze ihre Nachricht für deine Erklärung. Welche Frage an Jule könnte deine Erklärung prüfen?\n\n**B.** Die Band schlägt vor: „Schließt die Kommentare bis morgen für alle. So schützen wir Jule am besten.“ Nenne je eine Handlung für Schreibende, Mitlesende und die Plattform. Begründe jeweils mit den Folgen für Jule, wie die Handlung ihr helfen könnte. Entscheide bei der Plattform, ob sie die Kommentare schließen sollte. Wäge dafür den Schutz vor weiteren persönlichen Angriffen gegen die Möglichkeit ab, sich heute zur Probe anzumelden. Nenne eine Bedingung, unter der du anders entscheiden würdest.\n\n**C.** Die Band will Toms Gesicht verdecken. Auf seiner Jacke bleibt sein Namensschild mit dem vollständigen Namen gut lesbar. Ein Bandmitglied meint: „So dürfen wir das Foto zeigen.“ Prüfe den Vorschlag mit § 22 und der Erlaubnis der Fotografin. Gehe auf alle drei Personen ein. Wie kann die Schule das Foto so zuschneiden, dass Kim im Bild bleibt und niemand mehr gefragt werden muss? Erkläre auch, warum die Schule den Bildausschnitt ändern darf.\n\n**D.** Der Videoanfang aus C ist bereits geklärt. Die Band möchte die fremde Klavieraufnahme behalten. Ein Mitglied meint: „Wir spielen das Lied doch selbst und haben die Erlaubnis des Verlags. Das reicht für die gesamte Musik.“ Prüfe die Behauptung. Welche Nutzung des Liedes im Video beschreibt § 19a, und hat der Verlag sie der Schule erlaubt? Erkläre auch, wofür die Zustimmung der Band gilt und welche Rechte für die Klavieraufnahme noch zu klären sind. Wie kann die Band das Lied ohne weitere Erlaubnisse im Video behalten? Nenne außerdem den Fachbegriff für die Erlaubnis, das Lied mit den Bildern zu verbinden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kommentare, Cybermobbing, Verabredungen**\n\n- **K** übt sachliche Kritik: Es geht um den Ton („Das Schlagzeug übertönt den Gesang“), und K bittet um eine Änderung. Das ist eine Meinungsäußerung nach Art. 5 Abs. 1 GG.\n- **L** beleidigt Jule als Person („lächerliche Versagerin“) und sagt nichts zur Sache. Die Meinungsfreiheit findet im Recht der persönlichen Ehre eine Schranke (Art. 5 Abs. 2 GG).\n\nDer eine Kommentar am Montag ist noch kein Mobbing. Danach sehe ich aber diese Anzeichen für Cybermobbing:\n\n- Es wiederholt sich („Dienstag bis Freitag“, „täglich“).\n- Mehrere gehen gegen eine Person vor („L und mehrere andere“).\n- Sie machen weiter, obwohl Jule sie gebeten hat aufzuhören.\n- Gesperrte kommen mit neuen Konten zurück.\n- Es passiert öffentlich im Netz, und Jule ist belastet („wird mir ganz unwohl“).\n\n**Warum gibt sie die Verabredungen ab?** Jule singt weiter gern, es liegt also vermutlich nicht an der Musik. Ihr wird unwohl, sobald das Handy eine neue Nachricht anzeigt. Wer die Probe in den Kommentaren verabredet, muss dort lesen und antworten, bekommt Meldungen und könnte auf neue Angriffe stoßen. Das ist aber nur meine Vermutung.\n\n**Frage an Jule:** „Wäre es für dich anders, wenn du die Probe irgendwo verabreden könntest, wo L und die anderen nicht schreiben können, oder wären dir auch dort die Nachrichten zu viel?“\n\n**B. Handlungen**\n\n- **Schreibende** (L und die anderen): sofort aufhören und ihre Beleidigungen löschen. Dann kommen für Jule keine neuen Angriffe dazu, und die alten sind nicht mehr für alle sichtbar.\n- **Mitlesende:** nicht liken oder weiterleiten, die Beiträge melden und Jule privat oder persönlich zeigen, dass sie zu ihr stehen. Sie können auch anbieten, Screenshots als Belege zu sichern und mit ihr zu einer erwachsenen Vertrauensperson zu gehen. Dann ist Jule nicht allein und muss sich nicht selbst darum kümmern.\n- **Plattform:** die Angriffe ausblenden und die Konten sperren, auch die neuen. Die Kommentare würde ich **heute nicht ganz schließen**.\n\n**Abwägung:** Schließen schützt Jule am sichersten vor neuen Angriffen unter dem Video. Dann kann sich aber heute niemand mehr zur offenen Probe anmelden, denn eine andere öffentliche Anmeldung gibt es nicht. Jule muss die Verabredungen nicht selbst lesen, weil die Band das übernimmt. Ausblenden und Sperren kann sie deshalb vorerst ausreichend schützen. Der Nachteil ist, dass ein neuer Angriff kurz sichtbar sein kann, bevor er ausgeblendet wird.\n\n**Anders entscheiden würde ich**, wenn trotz Sperren so schnell neue Angriffe kommen, dass man sie nicht zeitnah ausblenden kann. Dann wäre Jules Schutz wichtiger, und die Kommentare sollten bis morgen zu.\n\n**C. Das Foto**\n\nDer Vorschlag reicht nicht.\n\n- **Tom:** Auch ohne Gesicht ist er durch das Namensschild mit vollem Namen erkennbar. Es bleibt also sein Bildnis. Er hat nicht zugestimmt, und keine Ausnahme greift. Nach § 22 KUG darf das Foto so nicht ins öffentliche Video.\n- **Kim:** hat dem öffentlichen Video zugestimmt, das ist in Ordnung.\n- **Fotografin:** Sie hat Bearbeiten, Kopieren und die Verwendung im öffentlichen Video erlaubt, damit sind ihre Rechte geklärt. Für Tom kann sie aber nicht zustimmen.\n\n**Zuschnitt:** Die Schule schneidet Tom komplett weg, samt Namensschild, Körper und Kleidung, sodass nur Kim zu sehen ist. Weil die beiden mit etwas Abstand stehen, sollte das gehen. Den Ausschnitt darf sie ändern, weil die Fotografin ausdrücklich das Bearbeiten erlaubt hat.\n\n**D. Die Musik**\n\nDie Behauptung stimmt nicht für die gesamte Musik.\n\n- **Lied:** Das Video ist für alle jederzeit im Netz abrufbar. Das ist öffentliche Zugänglichmachung nach § 19a UrhG, weil man es von Orten und zu Zeiten seiner Wahl ansehen kann. Der Verlag hat das erlaubt, ebenso das Kopieren und das Verbinden mit den Bildern. Der Fachbegriff für die Erlaubnis zum Verbinden ist **Filmherstellungsrecht**.\n- **Zustimmung der Band:** Sie gilt nur für die Aufnahme und Veröffentlichung ihrer eigenen Darbietung, nicht für fremde Aufnahmen.\n- **Klavieraufnahme:** Zu klären sind die Rechte der Person, die Klavier spielt (Darbietung), und die des Herstellers der Aufnahme (Tonaufnahme). Falls das gespielte Stück geschützt ist und nicht von der Verlagserlaubnis erfasst wird, auch die Rechte an der Musik. Die Erlaubnis muss das Verbinden mit den Bildern, das Kopieren und das öffentliche Zugänglichmachen umfassen.\n\n**Fassung ohne weitere Erlaubnisse:** Die Band nimmt die fremde Klavieraufnahme heraus und behält nur ihre eigene Darbietung des Liedes. Dafür liegen die Erlaubnis des Verlags und die Zustimmung aller Bandmitglieder vor.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Das erste Video der Schulband“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kommentare | 3/3 | Ks Sachkritik und Ls Beleidigung am Wortlaut getrennt, Mobbing-Anzeichen belegt, den Rückzug mit den Kommentarmeldungen erklärt und eine prüfende Frage gestellt |\n| **B** Schutz | 3/3 | Drei Handlungen mit ihrem Nutzen für Jule, echte Abwägung und eine Bedingung für das andere Urteil |\n| **C** Foto | 3/3 | Tom bleibt durch das Namensschild erkennbar, alle drei Personen geprüft, passender Zuschnitt und Bearbeitungserlaubnis begründet |\n| **D** Musik | 3/3 | § 19a angewendet, Bandzustimmung von den Rechten an der fremden Aufnahme getrennt, Filmherstellungsrecht genannt |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **B:** Die Musterlösung stellt als ein mögliches Urteil das Schließen vor, weil sich Sperren mit neuen Konten umgehen lassen. Sie nennt dein Offenlassen ausdrücklich als ebenso möglich. Entscheidend ist die Abwägung, und die hast du geliefert, sogar mit dem Nachteil deiner Lösung.\n- **A:** Die Musterlösung fragt Jule, ob sie die Verabredungen wieder übernehmen würde, wenn sie dafür keine öffentlichen Kommentare lesen müsste. Deine Frage prüft dasselbe und lässt zusätzlich die Möglichkeit offen, dass ihr schon die Nachrichten selbst zu viel sind.\n\nAls Nächstes käme **„Eine kleine Umfrage planen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df79930a-f436-5527-8f37-f2f3aa39aa7b",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "330f9d87-4df4-51f5-8482-092230699f8a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 21.4
+   }
+  }
+ ]
+}

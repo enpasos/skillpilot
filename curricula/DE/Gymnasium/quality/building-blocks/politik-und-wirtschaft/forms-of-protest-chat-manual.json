@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "71563901-7d1c-5ce1-9350-55627d28a911",
+ "label": "forms-of-protest",
+ "title": "Mittel des Protests",
+ "taskId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+ "contentSha256": "sha256:9768ece2d797bb1c7f0b392bacad472211ff990515bb7de659316af496977bd5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback forms-of-protest: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fdb2d7af75a68ae3a27022e0a45fd3c5e71ad6372523272e351dcd38ede2ac1d",
+    "rubricRevision": "sha256:f1c1224052915a9e6ff22d72bcc1895f3959acfc252d150bda6db60ce539f37b",
+    "fingerprint": "sha256:f70ae5a7e25b835e8912224a9ff0e1bb7f302ca5e96379bf57e49e33ddf20c5f",
+    "passedAt": "2027-01-01T12:18:56.604233Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fdb2d7af75a68ae3a27022e0a45fd3c5e71ad6372523272e351dcd38ede2ac1d",
+    "rubricRevision": "sha256:f1c1224052915a9e6ff22d72bcc1895f3959acfc252d150bda6db60ce539f37b",
+    "fingerprint": "sha256:f70ae5a7e25b835e8912224a9ff0e1bb7f302ca5e96379bf57e49e33ddf20c5f",
+    "passedAt": "2027-01-01T12:18:56.604233Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+   "toTitle": "Regeln des Jugendmedienschutzes beurteilen",
+   "to": {
+    "block": "protecting-young-people-in-the-media",
+    "unitId": "1b1bc6cf-5ff7-5767-b405-1735bdefafd4"
+   },
+   "turn": 30,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:16:28.035Z",
+   "endedAt": "2027-01-01T12:16:53.302Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:16:54.407Z",
+   "endedAt": "2027-01-01T12:19:18.995Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "da3fb01b-d93d-5226-8806-a5393efe07c5": "Mittel des politischen Protests beurteilen",
+  "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01": "Ein sicherer Radweg zur Fähre",
+  "ff1a42a1-506f-5f95-aae5-203af2eed1eb": "Regeln des Jugendmedienschutzes beurteilen",
+  "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1": "Kriegsberichterstattung beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7001,
+  "learnerUsd": 0.1248,
+  "totalUsd": 0.8249
+ },
+ "startedAt": "2027-01-01T12:16:28.035Z",
+ "finishedAt": "2027-01-01T12:19:18.995Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittel des politischen Protests beurteilen\n\nDu beurteilst Protestmittel danach, ob sie rechtmäßig und gewaltfrei sind, was sie bewirken und wie sie die Rechte anderer treffen.\n\n**Ein erfundener Fall:** Die Stadt will den Eintritt ins Freibad verteuern. Deutsche Jugendliche wehren sich auf drei Arten:\n\n1. Sie ziehen mit Schildern für den bisherigen Preis zum Bad.\n2. Sie rufen dazu auf, am städtischen Kiosk nichts mehr zu kaufen.\n3. Schließlich setzen sie sich still auf die Zufahrt zum Parkplatz, sodass Autos nicht durchkommen.\n\n**Dein erster Eindruck:** Welches dieser Mittel lässt sich am ehesten rechtfertigen, und bei welchem siehst du Probleme? Begründe kurz. Du musst noch nicht alles juristisch sauber haben.\n\nWenn du lieber erst eine Erklärung zu den Begriffen oder zum Recht möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mittel des politischen Protests beurteilen\n\nDazu ein erfundener Fall: Die Stadt will den Eintritt ins Freibad verteuern. Jugendliche wehren sich auf drei Arten:\n\n1. **Demonstration:** Sie ziehen mit Schildern für den bisherigen Preis zum Bad.\n2. **Boykott:** Sie rufen dazu auf, am städtischen Kiosk nichts mehr zu kaufen.\n3. **Blockade:** Sie setzen sich auf die Zufahrt zum Parkplatz.\n\nAm Ende wirst du beurteilen, welches Mittel sich rechtfertigen lässt. Dabei zählen Recht, Gewaltfreiheit, Wirkung und die Rechte anderer.\n\n**Was ist dein erster Eindruck: Welches der drei Mittel ist am ehesten problematisch, und warum?** Du darfst einfach vermuten. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Blockade ist am problematischsten, weil sie andere direkt daran hindert, auf den Parkplatz zu kommen, und damit in ihre Rechte eingreift. Demonstration und Boykott wirken auf mich eher erlaubt, weil dabei niemand zu etwas gezwungen wird.",
+   "coach": [
+    "Du triffst einen zentralen Punkt: Die Blockade versperrt anderen den Weg. Beim Boykott entsteht zwar auch Druck, weil der Stadt Einnahmen fehlen, aber jede Person entscheidet selbst, ob sie mitmacht.\n\n„Greift in Rechte ein“ heißt allerdings noch nicht automatisch „verboten“. Dafür lohnt sich ein genauer Blick:\n\n- **Versammlungsfreiheit:** Art. 8 Grundgesetz schützt das Recht der Deutschen, sich friedlich und ohne Waffen zu versammeln. Auch stilles Sitzen kann darunter fallen, und die gewollte Behinderung allein macht es nicht unfriedlich.\n- **Gewaltfrei im politischen Sinn:** Die Gruppe greift niemanden an und beschädigt nichts.\n- **Nötigung (§ 240 Strafgesetzbuch):** Rechtlich kann trotzdem Gewalt vorliegen. Hält das erste Auto an, um niemanden zu verletzen, und steht dadurch dem zweiten im Weg, kann das nach der Rechtsprechung Gewalt gegen dessen Fahrer sein. Manche Fachleute sehen das anders.\n- **Strafbarkeit:** Selbst dann muss der Einsatz der Gewalt gemessen am Zweck „verwerflich“ sein, also besonders zu missbilligen. Das Gericht wägt ab.\n\nNun bist du dran. Nimm an, die Sperre ist **verboten**: Die Jugendlichen wissen das und bleiben trotzdem friedlich sitzen, um gegen den höheren Eintritt zu protestieren.\n\n**Lässt sich das politisch rechtfertigen? Wäge ab, was die Sperre gegenüber der Demonstration zusätzlich bewirken könnte und was sie den aufgehaltenen Badegästen zumutet. Nenne auch eine Bedingung, unter der du anders urteilen würdest.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Für das nächste Mal wählst du auf [skillpilot.com](https://skillpilot.com/) am besten wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mittel des politischen Protests beurteilen\n\nAm Ende kannst du an einem Fall Protestmittel unterscheiden und beurteilen: Sind sie erlaubt und gewaltfrei, was bewirken sie, und wessen Rechte berühren sie?\n\n**Der Fall (erfunden):** Eine Stadt will den Eintritt ins Freibad verteuern. Deutsche Jugendliche wehren sich auf drei Arten:\n\n1. Sie ziehen mit Schildern für den alten Preis zum Bad.\n2. Sie rufen dazu auf, am städtischen Kiosk nichts mehr zu kaufen.\n3. Sie setzen sich still auf die Zufahrt zum Parkplatz, sodass Autos nicht durchkommen.\n\n**Deine erste Einschätzung:** Welches dieser Mittel hältst du für gerechtfertigt, welches nicht, und warum? Überlege dabei, wie jedes Mittel Druck erzeugt und wen es trifft.\n\nDu darfst einfach vermuten. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Der Zug mit Schildern (1) und der Kaufboykott (2) sind gerechtfertigt, weil sie gewaltfrei sind und Druck nur über öffentliche Aufmerksamkeit bzw. entgangene Einnahmen bei der Stadt erzeugen. Die Sitzblockade (3) eher nicht, weil sie vor allem unbeteiligte Autofahrer trifft und deren Bewegungsfreiheit einschränkt, auch wenn niemand geschlagen wird.",
+   "coach": [
+    "Ein guter Start: Du unterscheidest die Mittel danach, **wie** sie Druck erzeugen und **wen** er trifft. Auch dein Einwand gegen die Blockade ist stark. Vier Dinge schärfen dein Urteil:\n\n- **Gewaltfrei ist nicht dasselbe wie erlaubt.** Das stille Sitzen ist politisch gewaltfrei und kann als Versammlung geschützt sein (Art. 8 GG). Rechtlich kann es trotzdem als Gewalt im Sinne der Nötigung (§ 240 StGB) gelten, etwa wenn das erste angehaltene Auto bewusst als Sperre für das nächste dient. Strafbar ist das aber erst, wenn der Einsatz der Gewalt gemessen am Zweck auch verwerflich ist.\n- **Ziviler Ungehorsam** heißt, bewusst ein Gesetz zu brechen, in der Regel öffentlich und gewaltfrei, um ein empfundenes Unrecht politisch zu ändern. Ob etwas **legal** ist (dem Recht entspricht), ist eine andere Frage als die, ob es **legitim** ist (politisch und moralisch zu rechtfertigen).\n- **Druck ist noch kein Erfolg.** Aufmerksamkeit ist keine Zustimmung. Und gleicht die Stadt die Verluste am Kiosk über den Eintritt aus, wird der Besuch sogar teurer.\n- **Betroffenheit:** Die Autofahrer wollen zum Bad und zahlen dort selbst Eintritt. Ganz unbeteiligt sind sie also nicht. Ihre Rechte zählen trotzdem.\n\nWende das jetzt selbst auf einen neuen Fall an.\n\n### Ein Protest auf der Besuchertribüne\n\nIm erfundenen Modellland überträgt das Parlament seine Sitzungen ohne Untertitel. Eine Initiative fordert Untertitel, damit auch Menschen, die das Gesprochene nicht hören können, den Beratungen folgen können.\n\nFür diesen Fall gelten im Modellland folgende Regeln, vereinfacht wiedergegeben. Alle dürfen ihre Meinung öffentlich äußern und sich friedlich versammeln. Während einer Sitzung ist es auf der Besuchertribüne gesetzlich verboten, Schilder hochzuhalten. Die Regel soll allen Gästen freie Sicht sichern.\n\nDie Initiative demonstriert zunächst vor dem Parlament. Die Übertragung zeigt nur den Sitzungssaal. Bei der nächsten Sitzung halten Mitglieder der Initiative auf der Tribüne trotz des ihnen bekannten Verbots schweigend Schilder mit ihrer Forderung hoch. Sie greifen niemanden an und beschädigen nichts. Eine Schulklasse hinter ihnen kann während der entscheidenden Abstimmung nichts sehen. Für die Klasse ist es der einzige Besuch.\n\nDie Übertragung zeigt die Schilder. Schon vor der Aktion hatte das Parlament beschlossen, Untertitel für aufgezeichnete Reden zu erproben. Nach der Aktion lädt die Parlamentspräsidentin die Initiative ein. Sie schreibt, sie lade die Gruppe ein, weil die Schilder ihr gezeigt hätten, wie wichtig Untertitel gerade bei laufenden Beratungen seien.\n\n**a)** Unterscheide die beiden Protestaktionen. Begründe, welche du als zivilen Ungehorsam einordnen kannst. Prüfe dabei Recht und Gewaltfreiheit getrennt.\n\n**b)** Ein Mitglied der Initiative sagt: „Wegen unserer Schilder auf der Tribüne hat das Parlament beschlossen, Untertitel zu erproben. Wegen der Schilder hat uns die Präsidentin auch zum Gespräch eingeladen.“ Prüfe beide Aussagen anhand des zeitlichen Ablaufs und der Einladung.\n\n**c)** Beurteile die Aktion auf der Tribüne. Wäge die Möglichkeit, gehört zu werden, gegen das Interesse der Schulklasse an freier Sicht ab. Berücksichtige die Wirkung der ersten Demonstration. Nenne eine Änderung des Ablaufs, die dein Urteil verändern könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die erste Aktion ist die Demonstration vor dem Parlament, die zweite das Hochhalten der Schilder auf der Tribüne.\n\n- **Recht:** Die Demonstration ist von Meinungsfreiheit und friedlicher Versammlung gedeckt, also legal. Die Schilder auf der Tribüne während der Sitzung verstoßen gegen ein ausdrückliches gesetzliches Verbot, und die Mitglieder kennen es.\n- **Gewaltfreiheit:** Beide Aktionen sind gewaltfrei, weil niemand angegriffen und nichts beschädigt wird. Die versperrte Sicht ist eine Beeinträchtigung, aber ich sehe darin keine Gewalt.\n\nNur die Tribünenaktion ist ziviler Ungehorsam: Sie ist ein bewusster, öffentlicher und gewaltfreier Regelbruch mit einem politischen Ziel. Die Demonstration ist normaler legaler Protest, weil kein Gesetz gebrochen wird.\n\n**b)**\n- „Wegen der Schilder wurde die Erprobung beschlossen“: Das stimmt nicht. Der Beschluss kam schon vor der Aktion, und eine Ursache kann nicht nach ihrer Wirkung liegen. Ob die erste Demonstration dazu beigetragen hat, weiß man aus dem Fall auch nicht.\n- „Wegen der Schilder wurden wir eingeladen“: Das ist belegt, weil die Einladung nach der Aktion kam und die Präsidentin selbst die Schilder als Grund nennt. Eine Einladung ist aber noch keine Zusage, dass auch laufende Sitzungen Untertitel bekommen.\n\n**c)** Für die Aktion spricht, dass das Anliegen wichtig ist: Menschen, die nicht hören können, sollen den Beratungen folgen können. Außerdem zeigt die Übertragung nur den Saal, sodass die Demonstration draußen dort nicht zu sehen war. Durch die Schilder wurde die Forderung sichtbar und führte zur Einladung.\n\nDagegen spricht, dass die Schulklasse bei ihrem einzigen Besuch gerade die entscheidende Abstimmung nicht sehen kann. Sie kann das nicht nachholen und kann auch nichts für die fehlenden Untertitel. Die Initiative durfte sich außerdem schon legal äußern, und die Erprobung war bereits beschlossen, wenn auch nur für aufgezeichnete Reden.\n\n**Mein Urteil:** So wie sie ablief, halte ich die Aktion für nicht gerechtfertigt. Das Ziel ist gut, aber der Nachteil trifft Unbeteiligte endgültig, und es gab noch andere Wege, etwa Briefe, eine Petition oder eine Gesprächsanfrage. Dass sie Erfolg hatte, macht sie weder legal noch automatisch legitim.\n\n**Änderung:** Hätten sie die Schilder nur kurz vor der Abstimmung gezeigt oder sich in die letzte Reihe gestellt, sodass niemandem die Sicht genommen wird, und hätten frühere Gesprächsanfragen nichts gebracht, würde ich die Aktion eher für legitim halten. Verboten bliebe sie trotzdem.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Mittel des politischen Protests beurteilen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du hast Recht und Gewaltfreiheit sauber getrennt und den zivilen Ungehorsam richtig begründet: bewusster, öffentlicher, gewaltfreier Regelbruch mit politischem Ziel.\n- **b)** Beide Aussagen hast du treffend geprüft. Gut war auch die Grenze, die du gezogen hast: Eine Einladung ist noch keine Zusage.\n- **c)** Dein Urteil wägt beide Seiten ab und hält fest, dass Erfolg weder Legalität noch Legitimität beweist.\n\n**Ein Tipp für die Prüfung:** Deine Änderung enthält zwei Bedingungen auf einmal, nämlich freie Sicht und erfolglose frühere Anfragen. Sag dazu, welche für dein Urteil den Ausschlag gibt. So wird dein Maßstab deutlicher.\n\nAls Nächstes wird die Prüfung **„Ein sicherer Radweg zur Fähre“** vorgeschlagen, in der es um Protestmittel und eine Straßenblockade geht. Du bearbeitest sie allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein sicherer Radweg zur Fähre\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alle Aufgaben allein und gib sie einmal vollständig in einer Nachricht ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n## Material zum erfundenen Fall\n\nAuf der einzigen Zufahrt zur Fähre teilen sich Fahrräder und Autos eine enge Spur. Die Initiative „Sicher ans Ufer“ fordert, eine Reihe des städtischen Parkplatzes in einen Radweg umzuwandeln. Alle Mitglieder der Initiative sind Deutsche. Zeitangaben sind Modelldaten.\n\nSchon vor dem ersten Protest beschließt der Rat, die Unfallgefahr untersuchen zu lassen.\n\nMitglieder der Initiative stehen mit Schildern am Straßenrand. Die örtliche Zeitung berichtet über ihre Forderung. Die Gruppe ruft dazu auf, den gesamten Parkplatz zu meiden, bis der Rat dem Radweg zustimmt.\n\nDer Betreiber behält die Parkgebühren. Er zahlt der Stadt eine feste Pacht, also einen Betrag, der von der Belegung unabhängig ist. Bisher sind zu den Abfahrtszeiten der Fähre alle Reihen voll. Jede Reihe bringt ihm nach Abzug der Kosten einen Gewinn. Auch nach dem Bau des Radwegs würde er die übrigen Reihen betreiben. Der Rat will vor seiner Entscheidung den Betreiber anhören.\n\nSpäter setzen sich Mitglieder der Initiative unangekündigt für 12 Minuten still und unbewaffnet auf die Fahrbahn. Sie zeigen ihre Schilder. Niemand wird angegriffen, nichts beschädigt. Eine Sprecherin erklärt: „Für eine gerechtere Aufteilung der Straße sind wir auch bereit, ein Gesetz zu brechen.“\n\nEin Auto und ein Kleinbus halten hintereinander. Wer vorn fährt, hält allein aus Sorge um die Sitzenden. Die Gruppe setzt das vordere Fahrzeug bewusst als Sperre für das hintere ein. Niemand kann vorbeifahren oder wenden. Die Autofahrerin will zum Parkplatz. Der Kleinbus mit Auszubildenden verpasst wegen der Sperre die Fähre zur Lehrwerkstatt. Die nächste fährt 75 Minuten später.\n\nEin juristischer Prüfvermerk hält Gewalt nach § 240 Absatz 1 StGB gegenüber dem Kleinbusfahrer für möglich. Gegenüber der Autofahrerin genüge der Grund ihres Anhaltens dafür nicht.\n\nNach der Blockade beschließt der Rat eine öffentliche Anhörung. Laut Protokoll gab der Streit über die Blockade dafür den Ausschlag. Bei seiner nächsten Sitzung will der Rat nach der Anhörung über den Radweg abstimmen.\n\n### Zwei Stimmen aus der Initiative vor der Abstimmung\n\n**Mira:** „Der Rat kannte unsere Forderung. Sogar in der Zeitung stand sie. Trotzdem blieb es bei der Untersuchung. Erst als auf der Zufahrt nichts mehr ging, bekamen wir eine öffentliche Anhörung. Jetzt kommt es darauf an, dass der Rat den Radweg tatsächlich beschließt. Gerade vor der Abstimmung gehören wir wieder auf die Fahrbahn.“\n\n**Jonas:** „Wir verlangen, dass der Rat bei der Aufteilung der Straße auch an Menschen denkt, die dort bisher zu kurz kommen. Ausgerechnet die Auszubildenden haben wegen uns ihre Fähre verpasst. Vor der Abstimmung sollten wir auf eine weitere Sperre verzichten. Laden wir die Auszubildenden ein, mit uns am Straßenrand zu stehen. Ein gemeinsames Bild in der Zeitung wäre unser stärkstes Argument.“\n\n## Gesetzestexte\n\n**Artikel 2 Absatz 1 Grundgesetz (GG)**\n„Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit, soweit er nicht die Rechte anderer verletzt und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstößt.“\n\n**Artikel 8 Grundgesetz (GG)**\n„(1) Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln.\n(2) Für Versammlungen unter freiem Himmel kann dieses Recht durch Gesetz oder auf Grund eines Gesetzes beschränkt werden.“\n\n**§ 240 Strafgesetzbuch (StGB), Nötigung**\n„(1) Wer einen Menschen rechtswidrig mit Gewalt oder durch Drohung mit einem empfindlichen Übel zu einer Handlung, Duldung oder Unterlassung nötigt, […]\n(2) Rechtswidrig ist die Tat, wenn die Anwendung der Gewalt oder die Androhung des Übels zu dem angestrebten Zweck als verwerflich anzusehen ist.“\n\n---\n\n## Aufgaben\n\n**A.** Unterscheide die drei Protestmittel danach, wie sie Druck erzeugen sollen. Angenommen, viele meiden den Parkplatz. Erkläre zwei entgegengesetzte Folgen: Wie könnte das den Betreiber bei der Anhörung zu stärkerem Einsatz für den Radweg bewegen, und wie zu stärkerem Einsatz gegen ihn? Ist schon belegt, dass jemand dem Aufruf folgt?\n\n**B.** Rekonstruiere aus dem Prüfvermerk die Reihenfolge der Fahrzeuge. Erkläre anhand der jeweiligen Hindernisse, wie die Rechtsprechung die unterschiedlichen Einschätzungen begründet. Prüfe dann, ob du die Reihenfolge auch aus den Ergebnissen eines Vermerks erschließen könntest, der der Gegenauffassung aus der Lektion folgt. Begründe deine Antwort.\n\n**C.** Ein Ratsmitglied behauptet: „Sobald gegenüber einem Fahrer Gewalt im Sinne des Strafrechts vorliegt, ist die Versammlung unfriedlich und die Nötigung strafbar.“ Prüfe beide Schlüsse. Unterstelle für § 240 Absatz 2 StGB Gewalt gegenüber dem Kleinbusfahrer. Als möglicher Gesetzesbruch zählt hier nur § 240 StGB. Wäge die betroffenen Rechte am Fall ab und entscheide begründet, ob der Einsatz der Gewalt verwerflich ist. Nenne die politische Frage, die das Gericht ausklammern muss. Erkläre dann, was dein Urteil zur Verwerflichkeit dafür bedeutet, ob die Gruppe bewusst ein Gesetz gebrochen hat und ob die Blockade ziviler Ungehorsam ist. Reicht dafür schon die Aussage der Sprecherin?\n\n**D.** Erschließe aus den Aussagen von Mira und Jonas je eine unausgesprochene Annahme darüber, wie sich im Rat eine Mehrheit gewinnen lässt. Prüfe jede Annahme an einer passenden Angabe aus dem Fall. Erkläre, was diese Angabe zeigt und was sie offenlässt. Nenne eine zusätzliche Beobachtung, mit der sich eine der Annahmen prüfen ließe.\n\nEntwickle und begründe einen eigenen Maßstab mit zwei Bedingungen dafür, wann sich eine Blockade politisch rechtfertigen lässt. Prüfe ihn an einer Gegenprobe. Eine Initiative für den Erhalt der Parkplätze blockiert unter sonst gleichen Umständen dieselbe Zufahrt auf dieselbe Weise.\n\nEmpfiehl „Sicher ans Ufer“ auf dieser Grundlage ein Vorgehen für die nächste Ratssitzung. Verbinde dabei mindestens drei Angaben aus dem Fall, die für unterschiedliche Entscheidungen sprechen. Beantworte den stärksten Einwand gegen deine Empfehlung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wie die Mittel Druck erzeugen**\n\n- **Schilder am Straßenrand:** Sie wirken über Öffentlichkeit. Zeitung, Bürger und Rat sollen die Forderung wahrnehmen und sich überzeugen lassen.\n- **Parkboykott:** Er wirkt wirtschaftlich. Wegen der festen Pacht trifft er direkt den Betreiber, nicht die Stadtkasse. Der Rat wird höchstens indirekt erreicht, etwa wenn der Betreiber sich bei der Anhörung äußert.\n- **Blockade:** Sie wirkt über eine körperliche Störung des Verkehrs und den Streit und die Aufmerksamkeit, die daraus entstehen.\n\nWenn viele den Parkplatz meiden:\n- **Für den Radweg:** Der Betreiber verliert Einnahmen in allen Reihen. Da der Aufruf bis zur Zustimmung gilt, könnte er lieber eine Reihe opfern, damit die übrigen wieder voll werden.\n- **Gegen den Radweg:** Der Radweg nimmt ihm dauerhaft eine gewinnbringende Reihe. Verärgert über den Boykott und wegen der schon erlittenen Verluste könnte er umso stärker dagegen argumentieren und den Rat drängen, dem Druck nicht nachzugeben.\n\nDass jemand dem Aufruf folgt, ist **nicht belegt**. Der Fall nennt nur den Aufruf.\n\n**B. Reihenfolge**\n\nDie Autofahrerin steht **vorn**, der Kleinbus **hinten**.\n- Vorn: Das einzige Hindernis sind die sitzenden Menschen. Körperlich könnte man weiterfahren, man hält aus Rücksicht. Dieser nur psychische Zwang reicht nach der Rechtsprechung nicht als Gewalt.\n- Hinten: Das vordere Auto ist ein körperliches Hindernis. Weil die Gruppe es bewusst als Sperre einsetzt, wird ihr das als Gewalt zugerechnet (Zweite-Reihe-Rechtsprechung).\n\n**Gegenauffassung:** Ich verstehe sie so, dass sie diese Zurechnung ablehnt: Auch das vordere Auto steht nur wegen des psychischen Zwangs, also liege gegenüber beiden keine Gewalt vor. Dann wäre das Ergebnis für beide Fahrzeuge gleich, und **aus den Ergebnissen ließe sich keine Reihenfolge erschließen**. Man bräuchte dafür die Sachverhaltsangaben.\n\n**C. Die Behauptung des Ratsmitglieds**\n\n**Schluss 1 (unfriedlich): falsch.** Der Gewaltbegriff in § 240 ist nicht derselbe Maßstab wie „friedlich“ in Art. 8. Unfriedlich wird eine Versammlung erst durch Ausschreitungen wie Angriffe oder erhebliche Sachbeschädigung. Stilles, unbewaffnetes Sitzen ist das nicht. Die Versammlung bleibt im Schutzbereich von Art. 8, kann aber unter freiem Himmel durch Gesetz beschränkt werden.\n\n**Schluss 2 (strafbar): falsch als Automatik.** Nach § 240 Abs. 2 muss zusätzlich die Verwerflichkeit geprüft werden.\n\nAbwägung:\n- Für die Gruppe: Versammlungs- und Meinungsfreiheit, nur 12 Minuten, friedlich, und der Protestort hat einen direkten Bezug zum Thema.\n- Gegen die Gruppe: unangekündigt, einzige Zufahrt, kein Vorbeifahren oder Wenden. Die Auszubildenden verlieren ihre Fortbewegungsfreiheit (Art. 2 Abs. 1), verpassen die Fähre zur Lehrwerkstatt und müssen 75 Minuten warten. Über den Radweg entscheiden sie nicht.\n\n**Mein Ergebnis: verwerflich.** Die Sperre dauert zwar kurz, die Folge aber viel länger, trifft die Ausbildung und ließ sich nicht vermeiden. Man kann das wegen der kurzen Dauer auch anders sehen.\n\n**Ausklammern** muss das Gericht die politische Frage, ob der Radweg richtig ist, also ob die Straße so gerechter aufgeteilt wäre.\n\n**Folge:** Nach meinem Urteil ist die Nötigung rechtswidrig, es liegt also ein Gesetzesbruch vor (Vorsatz unterstellt). Die Sprecherin allein reicht dafür nicht: Bereit zu sein, ein Gesetz zu brechen, beweist weder, dass eines gebrochen wurde, noch was die Sitzenden wussten. Dafür spricht aber zusätzlich, dass sie das Auto bewusst als Sperre nutzen. Wenn sie den Rechtsbruch mindestens in Kauf nahmen, ist die Blockade **ziviler Ungehorsam**: bewusst, öffentlich, politisch begründet und im politischen Sinn gewaltfrei, auch wenn strafrechtlich Gewalt vorliegen kann. Wäre die Tat nicht verwerflich, fehlte der Gesetzesbruch.\n\n**D. Annahmen**\n\n- **Mira** nimmt an: Eine Mehrheit entsteht durch Druck; was die Anhörung brachte, bringt auch die Zustimmung. Passende Angabe: Laut Protokoll gab der Streit über die Blockade den Ausschlag für die Anhörung. Das zeigt eine Wirkung auf diesen Beschluss. Offen bleibt, wie eine neue Blockade auf die Abstimmung wirkt; sie könnte Ratsmitglieder auch abschrecken. Dass es vorher „bei der Untersuchung blieb“, sagt wenig, denn die wurde schon vor dem ersten Protest beschlossen.\n- **Jonas** nimmt an: Eine Mehrheit gewinnt man durch öffentliche Sympathie und ein Bündnis mit Betroffenen. Passende Angabe: Die Zeitung berichtete schon über die Forderung. Das zeigt, dass die Gruppe so Öffentlichkeit erreichen kann. Offen bleibt, ob das eine Stimme im Rat ändert und ob die Auszubildenden überhaupt mitmachen.\n- **Zusätzliche Beobachtung** (zu Mira): Ratsmitglieder vor der Abstimmung fragen, wie sie stimmen wollen und ob eine weitere Blockade daran etwas ändern würde.\n\n**Mein Maßstab für eine Blockade**\n1. Legale Wege wurden ernsthaft versucht, und ohne Blockade wird das Anliegen vor der Entscheidung nicht gehört.\n2. Die Last für Dritte bleibt begrenzt und vermeidbar: angekündigt, mit Ausweichmöglichkeit, und niemand verpasst etwas Wichtiges.\n\nDen Ausschlag gibt für mich Bedingung 2: Auch wenn 1 erfüllt ist, rechtfertigt das keine Blockade, die 2 verletzt. Unsere Blockade erfüllt 2 nicht, und 1 auch nicht überzeugend, weil der Rat schon untersuchen ließ und noch andere Wege offen waren.\n\n**Gegenprobe:** Blockiert die Parkplatz-Initiative genauso, komme ich zum selben Urteil: nicht gerechtfertigt. Der Maßstab hängt also nicht davon ab, ob mir das Ziel gefällt.\n\n**Empfehlung: keine neue Blockade.**\n- Die Anhörung kam wegen des Blockadestreits zustande. Das spräche für weiteren Druck, aber jetzt hat die Gruppe Gehör und sollte es nutzen.\n- Die Auszubildenden haben ihre Fähre verpasst. Das spricht gegen eine Wiederholung.\n- Die Unfallgefahr wird untersucht. Die Gruppe sollte verlangen, dass die Ergebnisse vor der Abstimmung vorliegen, und damit argumentieren.\n- Der Betreiber wird angehört, und jede Reihe bringt ihm Gewinn. Deshalb würde ich den Boykottaufruf aussetzen und mit ihm über Ausgleich oder eine andere Aufteilung reden.\n\nDazu eine angekündigte Kundgebung am Straßenrand, zu der die Auszubildenden eingeladen sind, ohne sie als Werbebild zu benutzen.\n\n**Stärkster Einwand:** „Ohne Blockade wären wir nie angehört worden, und ohne neuen Druck lehnt der Rat ab.“ Antwort: Das Erste kann für die Anhörung stimmen, beweist aber nichts über die Abstimmung. Außerdem macht ein Erfolg die Blockade nicht gerechtfertigt. Das Risiko, dass der Rat trotzdem ablehnt, bleibt. Dann kann die Gruppe legal weitermachen, statt die Kosten erneut Unbeteiligten aufzuladen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 11,5 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung **„Ein sicherer Radweg zur Fähre“** ist gespeichert.\n\n| Aufgabe | Punkte |\n|---|---|\n| A: Protestmittel und Folgen des Boykotts | 3 / 3 |\n| B: Reihenfolge der Fahrzeuge | 2,5 / 3 |\n| C: Versammlung, Verwerflichkeit, ziviler Ungehorsam | 3 / 3 |\n| D: Annahmen, Maßstab, Empfehlung | 3 / 3 |\n\n**A:** Die drei Druckwege stimmen, ebenso beide Richtungen beim Betreiber und der Hinweis, dass ein Befolgen des Aufrufs nicht belegt ist. Ergänzen könntest du: Parken statt der Boykottierenden andere dort, fällt der Verlust kleiner aus oder ganz weg.\n\n**B:** Reihenfolge, Begründung der Rechtsprechung und dein Schluss zur Gegenauffassung sind richtig. Der halbe Punkt fehlt beim Grund: Die Gegenauffassung verlangt eine **Einwirkung auf den Körper** des Fahrers, und die fehlt auch beim Kleinbusfahrer. Dass auch er nur unter psychischem Zwang stehe, trifft es nicht, denn vor ihm steht mit dem Auto ein echtes Hindernis.\n\n**C:** Du hast beide Schlüsse des Ratsmitglieds widerlegt, nachvollziehbar abgewogen und folgerichtig weitergedacht. Auch das gegenteilige Ergebnis („nicht verwerflich“) wäre mit passender Begründung möglich gewesen. Dann läge weder ein Gesetzesbruch noch ziviler Ungehorsam vor. Dein Vorbehalt „wenn sie den Rechtsbruch in Kauf nahmen“ ist hier kaum nötig, weil die Gruppe das Auto laut Fall bewusst als Sperre einsetzt.\n\n**D:** Stark waren die Prüfung beider Annahmen, die Gegenprobe und die Antwort auf den Einwand. Noch klarer würde es, wenn du direkt bei den zwei Bedingungen sagst, *warum* genau sie eine Blockade rechtfertigen. Die Musterlösung begründet das so: Man soll öffentlich Einfluss nehmen können, ohne anderen vermeidbare schwere Nachteile aufzubürden. Sie lässt auch eine erneute Blockade als Empfehlung zu, sofern derselbe Maßstab dann auch für die Parkplatz-Initiative gilt.\n\nAls Nächstes wird **„Regeln des Jugendmedienschutzes beurteilen“** vorgeschlagen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+      "expectedStateVersion": 24,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.7,
+    "learner": 35.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regeln des Jugendmedienschutzes beurteilen\n\nAm Ende kannst du an einem Fall mit Rechtsauszügen erklären, wovor die Regeln Jugendliche schützen, und beurteilen, ob sie angemessen und praktisch durchsetzbar sind.\n\n**Der Fall (erfunden):** Den Krimi „Die Nachtwache“ gibt es als Film, freigegeben ab 12 Jahren, und als Onlinespiel, freigegeben erst ab 16. Geschichte und Bilder sind gleich. Im Spiel muss die Gruppe aber auch nachts Wache halten. Wer sich nicht rechtzeitig anmeldet, verliert den Fortschritt der ganzen Gruppe.\n\n**Dazu § 14 Absatz 1 Jugendschutzgesetz:**\n„Filme und Spielprogramme dürfen nicht für Kinder und Jugendliche freigegeben werden, wenn sie für Kinder und Jugendliche in der jeweiligen Altersstufe entwicklungsbeeinträchtigend sind.“\n\n**Deine erste Idee:** Warum könnte das Spiel eine höhere Altersfreigabe bekommen als der Film? Wovor soll sie hier schützen?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

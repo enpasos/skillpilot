@@ -1,0 +1,856 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "3c273a9b-de48-5dd9-9bf6-ca7cc26dad19",
+ "label": "resolving-disputes-peacefully",
+ "title": "Einen Streit friedlich lösen",
+ "taskId": "80f4c454-783d-540c-a96a-921500a5e524",
+ "contentSha256": "sha256:4bd520eb9494d6b1ed4f786d8a7cd18df714f7d1160d9dcdc88064d3f0ca324c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+   "chosenBy": "backend",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+     "completed": true,
+     "turn": 54,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+     "completed": true,
+     "turn": 59,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 11,
+   "stoppedAtGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "80f4c454-783d-540c-a96a-921500a5e524",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d72b51494fb17390505ef167423b55efb5d81d96caf5b5536a9641a00cb38513",
+    "rubricRevision": "sha256:287644179dfcdf1f41a06e739e3e5c6c1efbc72ffc8b34796ba04ee9c9ef465f",
+    "fingerprint": "sha256:cfdd45340e662584d5aa3a8ca0dfaf51acb21bdf745fad7c4549d86a3d61251c",
+    "passedAt": "2027-01-01T11:29:12.527386Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d72b51494fb17390505ef167423b55efb5d81d96caf5b5536a9641a00cb38513",
+    "rubricRevision": "sha256:287644179dfcdf1f41a06e739e3e5c6c1efbc72ffc8b34796ba04ee9c9ef465f",
+    "fingerprint": "sha256:cfdd45340e662584d5aa3a8ca0dfaf51acb21bdf745fad7c4549d86a3d61251c",
+    "passedAt": "2027-01-01T11:29:12.527386Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+   "toTitle": "Rechte der Mitbestimmung unterscheiden",
+   "to": {
+    "block": "having-a-say-at-school",
+    "unitId": "853bfd39-b2e7-5748-8a2d-8a538244f237"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "80f4c454-783d-540c-a96a-921500a5e524",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:27:04.055Z",
+   "endedAt": "2027-01-01T11:27:43.900Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:27:44.607Z",
+   "endedAt": "2027-01-01T11:29:18.592Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "54774c59-82ea-5f4f-a498-90b7502bd707": "Einen Konflikt untersuchen und friedlich regeln",
+  "b2d76b0d-cdb3-5f35-893f-896903d673db": "Einen Kompromiss entwickeln und beurteilen",
+  "80f4c454-783d-540c-a96a-921500a5e524": "Zwei Mannschaften und eine Sporthalle",
+  "f750d9a2-b238-5a66-814d-42bd1f045255": "Rechte der Mitbestimmung unterscheiden",
+  "7a05e6f6-b68b-5504-918d-8e92f647d946": "Der Aufnahmeabend im Jugendzentrum",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.5722,
+  "learnerUsd": 0.1025,
+  "totalUsd": 0.6747
+ },
+ "startedAt": "2027-01-01T11:27:04.055Z",
+ "finishedAt": "2027-01-01T11:29:18.592Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Szene am Eingang**\n\nDas **Vorurteil** ist Janas Satz „Von denen kommt immer Ärger“. Sie urteilt über alle vom Treff am Kanal, ohne den Einzelnen zu prüfen. Die **Diskriminierung** ist, dass sie Malik deshalb den Eintritt verweigert, während die anderen angemeldeten Gäste hineindürfen.\n\nMalik, der Unterschied ist: Ein Vorurteil ist eine vorschnelle Meinung im Kopf oder in Worten. Diskriminierung ist eine Handlung, durch die jemand wegen seiner Gruppe benachteiligt wird. Du hast dich angemeldet und alle Regeln eingehalten, also hattest du das gleiche Recht auf Teilnahme.\n\nDer Vorfall mit den Kabeln rechtfertigt die Abweisung nicht. Es waren einige Gäste vom Treff, nicht alle, und Malik war damals nicht dabei.\n\nPrüfen können hätte Jana das zum Beispiel mit der Teilnehmerliste vom letzten Aufnahmeabend: Steht Maliks Name darauf oder nicht?\n\n**B. Folgen für Malik**\n\nEine unmittelbare Folge ist, dass er seinen fertigen Text nicht aufnehmen konnte und wieder nach Hause musste. Aus seiner Sicht: „Ich stand vor allen da, als hätte ich etwas angestellt, obwohl ich nichts gemacht habe.“ Er hat sich also bloßgestellt und zu Unrecht verdächtigt gefühlt.\n\nMöglicher Weg zum fehlenden Namen:\n1. Malik wurde vor allen abgewiesen und hat sich bloßgestellt gefühlt.\n2. Deshalb befürchtet er, dass ihm das wieder passiert, und meldet sich nicht mehr an.\n\nSicher ist das nicht, weil das Team den Grund nicht kennt und Malik in seiner Nachricht nichts darüber schreibt, ob er wiederkommen will. Eine andere Erklärung wäre, dass er an dem Abend schon etwas anderes vorhat, zum Beispiel Training.\n\n**C. Die zwei Vorschläge**\n\n**Rot:** Wenn die Treffs nicht auf der Liste stehen, kann das Team Gäste nicht so leicht nach ihrem Treff einsortieren. Die Schwäche ist, dass das Team manche Gäste und ihre Treffs persönlich kennt. Das Vorurteil kann dann trotzdem wirken.\n\n**Blau:** Eine zweite Person kann sofort nachfragen, welche Regel der Gast denn verletzt hat, und die Abweisung stoppen, bevor er gehen muss. Die Schwäche ist, dass sie dieselbe Liste sieht und nur die Begründung der ersten Person hört. Wenn sie dasselbe Vorurteil hat oder einfach der Kollegin glaubt, bestätigt sie den Fehler.\n\n**Entscheidung: Zuerst Blau.** Rot hilft bei bekannten Gästen gar nicht, und gerade dann bleibt die Abweisung ungeprüft. Blau greift bei jeder Abweisung. Dieser Vorteil wiegt für mich schwerer als die Gefahr, dass die zweite Person einfach zustimmt. Bei Malik wäre die Begründung nur der Treff gewesen, und das kann man als Regelverstoß schlecht verteidigen.\n\n**Hilfe für Malik:** Weil er seinen Text nicht aufnehmen konnte, sollte die Leitung ihm einen eigenen, festen Studiotermin anbieten und ihn persönlich einladen. So kann er die Aufnahme nachholen und merkt, dass er willkommen ist.\n\n**D. Der Protest**\n\nDie Aussage stimmt nicht. Man muss nicht beide Formen hinnehmen.\n\n**Schilder:** Damit können die Jugendlichen zeigen, dass sie die Abweisung falsch finden, Aufmerksamkeit bekommen und vielleicht ein Gespräch erreichen. Wichtig ist das Recht aller, die Arbeit des Teams zu kritisieren. Das muss man tolerieren, auch wenn das Eingangsteam die Forderung unfair findet.\n\n**Ausgang versperren:** Damit können sie ein Gespräch erzwingen, und sie haben ja auch eines versprochen bekommen. Wichtig ist hier das Recht der Leiterin, den Raum jederzeit zu verlassen.\n\nDer stärkste Grund für das Versperren ist, dass die Leitung bisher kein Gespräch angeboten hat und sich so eine Diskriminierung wiederholen könnte. Das ist ein ernstes Anliegen. Trotzdem wiegt das Recht der Leiterin hier schwerer: Sie wird gegen ihren Willen festgehalten, obwohl sie darum bittet, gehen zu dürfen. Ein gutes Ziel erlaubt nicht, anderen ihr Recht zu nehmen, und es gibt noch andere Wege. Die Grenze der Toleranz liegt also dort, wo der Protest nicht mehr nur Meinung zeigt, sondern andere zu etwas zwingt und ihre Rechte verletzt.\n\n**Weiter Druck machen** können sie zum Beispiel mit einer Unterschriftenliste, in der sie ein Gespräch mit einem Terminvorschlag fordern, und sie der Leitung übergeben. Dabei bleiben alle frei zu gehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Der Aufnahmeabend im Jugendzentrum“ ist nach meiner Einschätzung gemeistert und gespeichert. Sehr starke Arbeit!\n\n**A. Die Szene am Eingang (3/3)**\nDu trennst Janas pauschales Urteil klar von der Handlung, Malik abzuweisen. Du zeigst auch, warum die Kabel das nicht rechtfertigen: Es waren nur einige Gäste, und Malik war nicht dabei. Die Liste vom letzten Abend ist ein passender Weg zur Prüfung. Die Musterlösung nennt außerdem die Nachfrage beim damaligen Team.\n\n**B. Folgen für Malik (3/3)**\nDu nennst die unmittelbare Folge, belegst sein Erleben und erklärst den Weg zum fehlenden Namen in zwei Schritten. Du lässt offen, ob es wirklich so war, und nennst eine andere Erklärung. In der Musterlösung kommt noch hinzu, dass die Behandlung Malik in seiner **Würde** treffen kann, also in seinem Anspruch, genauso viel wert zu sein wie alle anderen.\n\n**C. Die zwei Vorschläge (3/3)**\nBeide Vorschläge haben bei dir Nutzen und Schwäche, deine Wahl ist abgewogen, und der Ersatztermin passt genau zu Maliks Folge. Auch **Rot zuerst** wäre vertretbar gewesen: Bei unbekannten Gästen wird der Treff dann gar nicht erst sichtbar, während sich zwei Personen mit derselben Liste in ihrem Vorurteil bestärken könnten.\n\n**D. Der Protest (3/3)**\nDu unterscheidest sauber zwischen Kritik, die man aushalten muss, und Zwang, der die Rechte der Leiterin verletzt. Besonders gut: Du nimmst das Anliegen der Jugendlichen ernst, bevor du es abwägst. Dein Vorschlag mit der Unterschriftenliste lässt allen die Freiheit zu gehen.\n\nAls Nächstes käme **„Einen Konflikt untersuchen und friedlich regeln“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Konflikt untersuchen und friedlich regeln\n\nDabei geht es darum, was die Beteiligten fordern, was ihnen eigentlich wichtig ist und wie man den Streit fair regelt, auch wenn einer mehr Macht hat.\n\n**Ein Fall aus dem Schulradio:** Nika hat auf dem Pausenhof ein Gespräch aufgenommen. Man hört Rufe und einen Ball, der gegen die Wand prallt. Nika verlangt: „Schneid die Geräusche alle raus.“ Leo sitzt am Computer und sagt: „Die bleiben alle drin.“\n\n**Deine erste Idee:** Was könnte Nika und Leo jeweils *eigentlich* wichtig sein, und wie könnten die beiden damit weiterkommen?\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist, sag „erklär mal“, dann gehen wir es zusammen am Beispiel durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f750d9a2-b238-5a66-814d-42bd1f045255"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Nika möchte, dass man die Stimmen im Gespräch gut versteht, und Leo möchte, dass man hört, dass es wirklich auf dem Pausenhof aufgenommen wurde. Dann könnten sie die Geräusche leiser machen oder nur die störenden (z. B. den Ballknall mitten im Satz) rausschneiden und am Anfang ein bisschen Hofatmosphäre stehen lassen.",
+   "coach": [
+    "Das trifft es gut. Du hast hinter den Forderungen („alle raus“, „alle drin“) die **Interessen** gesehen: Wörter verstehen und den Pausenhof erkennen. Die Forderungen schließen sich aus, die Interessen nicht. Dein Vorschlag versucht, beiden gerecht zu werden. Ob er Leo und Nika reicht, müssten die zwei selbst sagen.\n\nSchwieriger wird es, wenn eine Seite mehr **Macht** hat, sich also leichter gegen die andere durchsetzen kann. Probier das an einem neuen Fall:\n\n### Licht aus auf der Klassenfahrt?\n\nAuf einer erfundenen Klassenfahrt teilen sich Ben, Aras, Luis und Finn ein Zimmer. Über jedem Bett hängt eine kleine Leselampe. Die große Deckenlampe beleuchtet das ganze Zimmer.\n\nBen sagt: „Macht sofort alle Lampen aus. Morgen leite ich die Wanderung. Wenn mir Licht ins Gesicht scheint, kann ich nicht einschlafen.“\n\nAras, Luis und Finn wollen die Deckenlampe noch eine Weile brennen lassen. Aras erklärt: „Wir müssen noch die Strecke für morgen auf der großen Karte markieren. Die kleinen Lampen reichen dafür nicht.“ Im Aufenthaltsraum stehen ein großer Tisch und eine helle Lampe. Der Raum ist noch geöffnet.\n\nLuis sagt zu Ben: „Wenn du dich bei der Lehrerin beschwerst, nehmen wir dich morgen nicht mit an unseren Frühstückstisch.“ Die anderen beiden nicken. Ben zieht die Decke über den Kopf.\n\n**a)** Halte für beide Seiten jeweils die Forderung und das Interesse fest. Belege die Interessen mit Angaben aus dem Fall.\n\n**b)** Erkläre, wodurch die drei Jungen Druck auf Ben ausüben können. Was lässt sich aus Bens letzter Reaktion schließen, und was bleibt offen?\n\n**c)** Finn schlägt vor, im Zimmer sofort abzustimmen. Ben überlegt, die Lehrerin um Hilfe zu bitten. Wähle ein Vorgehen und begründe, wie Ben ohne Angst widersprechen kann und wie beide Seiten zu Wort kommen.\n\n**d)** Wechsle den Blickwinkel. Formuliere für Aras einen Satz, der Bens Interesse wiedergibt, und einen Vorschlag, über den alle sprechen könnten.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Forderung und Interesse**\n\n- **Ben:** Er fordert, dass sofort alle Lampen ausgehen. Ihm ist wichtig, schlafen zu können und für morgen ausgeruht zu sein. Beleg: Er leitet die Wanderung und kann mit Licht im Gesicht nicht einschlafen.\n- **Aras, Luis, Finn:** Sie fordern, dass die Deckenlampe noch eine Weile anbleibt. Ihnen ist wichtig, die Strecke gut sehen und markieren zu können. Beleg: Aras sagt, dass die kleinen Lampen für die große Karte nicht reichen.\n\n**b) Druck**\n\nDie drei sind in der Überzahl und halten zusammen (die anderen nicken). Außerdem drohen sie, Ben vom Frühstückstisch auszuschließen, wenn er sich beschwert. Dann wäre er allein, und davor hat man wahrscheinlich Angst.\n\nDass Ben die Decke über den Kopf zieht, zeigt, dass er sich zurückzieht und nicht mehr widerspricht. Vielleicht will er auch nur das Licht abschirmen. Offen bleibt, ob er Angst hat oder zustimmt. Eine Zustimmung ist es auf jeden Fall nicht.\n\n**c) Vorgehen**\n\nIch würde die Lehrerin um Hilfe bitten. Eine Abstimmung im Zimmer ginge wahrscheinlich 3 zu 1 aus, und Ben stünde noch unter der Drohung. Er könnte allein mit ihr sprechen und auch von der Drohung erzählen. Sie sollte zuerst klarstellen, dass niemand wegen einer Beschwerde ausgeschlossen wird. Dann sagt erst Ben, was er braucht, ohne unterbrochen zu werden, danach erklären die drei ihr Anliegen. Am Ende suchen alle zusammen eine Lösung. Ganz sicher ohne Angst ist Ben damit aber nicht, deshalb sollte die Lehrerin am nächsten Morgen beim Frühstück darauf achten.\n\n**d) Aus Aras' Sicht**\n\n- Bens Interesse: „Du willst jetzt schlafen können, weil du morgen die Wanderung leitest und fit sein musst.“\n- Vorschlag: „Wir drei markieren die Karte am großen Tisch im Aufenthaltsraum, der noch offen ist, machen hier die Deckenlampe aus und kommen dann leise zurück. Passt das für alle?“",
+   "coach": [
+    "**Stark gelöst.** Nach meiner Einschätzung beherrschst du das Lernziel „Einen Konflikt untersuchen und friedlich regeln“, und es ist **gespeichert**.\n\n- **a)** Du trennst Forderung und Interesse sauber und belegst beides mit dem Fall.\n- **b)** Du erkennst Überzahl und Drohung als Druckmittel. Besonders gut: Du liest aus Bens Reaktion keine Zustimmung heraus und lässt offen, was sie bedeutet.\n- **c)** Du begründest, warum eine Abstimmung unter Drohung nicht fair wäre, schützt Ben und gibst beiden Seiten das Wort. Auch deine Einschränkung stimmt: Ein Gespräch allein nimmt ihm die Angst nicht sicher.\n- **d)** Dein Vorschlag mit dem Aufenthaltsraum sichert beide Interessen, und „Passt das für alle?“ lässt Widerspruch zu. Achten müsste man nur darauf, dass Ben trotz der Drohung wirklich Nein sagen kann.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Thema „Einen Kompromiss entwickeln und beurteilen“.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Konflikt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie kurz in der Kartenansicht. Wenn du fertig bist, schreib mir **„weiter“**, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f750d9a2-b238-5a66-814d-42bd1f045255"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "3c273a9b-de48-5dd9-9bf6-ca7cc26dad19",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Kompromiss entwickeln und beurteilen**\n\nBeim Schulfest soll es eine Schatzsuche geben:\n\n- **Leni** will nur richtig schwere Rätsel, damit auch geübte Kinder lange knobeln können.\n- **Oskar** will nur leichte Rätsel, damit niemand schon an der ersten Station aufgibt.\n\nBei einem **Kompromiss** rücken beide von ihrer Forderung ab, damit jede Seite etwas Wichtiges erreicht.\n\n**Deine erste Idee:** Wie könnten die beiden sich einigen? Schreib kurz auf:\n\n1. Was soll für Leni und was für Oskar unbedingt möglich bleiben?\n2. Welche Lösung schlägst du vor?\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f750d9a2-b238-5a66-814d-42bd1f045255"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Für Leni muss es mindestens ein paar richtig schwere Rätsel geben, und für Oskar muss jedes Kind die ersten Stationen schaffen können, ohne aufzugeben. Ich würde leicht anfangen und es dann steigern, oder an jeder Station eine leichte Pflichtaufgabe und eine schwere Zusatzaufgabe für alle anbieten, die weiterknobeln wollen.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast bei beiden nicht nur die Forderung gesehen, sondern auch, **worum es ihnen eigentlich geht**. Deine zwei Vorschläge wirken dabei unterschiedlich:\n\n- **Leicht anfangen, dann steigern:** Der Einstieg gelingt leichter. Geübte Kinder müssen aber auf die Knobelei warten, und schwächere könnten später doch noch hängen bleiben.\n- **Leichte Pflicht und schwere Zusatzaufgabe:** An jeder Station ist für beide Gruppen etwas dabei, und niemand muss am Schweren scheitern, um weiterzukommen. Oskar gibt „nur leicht“ auf, Leni „alle schwer“.\n\nZu einem Kompromiss gehören noch zwei Fragen: **Durften beide wirklich mitreden**, bevor etwas feststand? Und **können beide die Lösung mittragen?** Probier das an einem neuen Fall aus.\n\n### Stoffbeutel für einen guten Zweck\n\nIn einem erfundenen Schulgartenprojekt haben Jugendliche 64 Stoffbeutel bedruckt. Die Beutel und die Farbe waren eine Spende. Alle Zahlen sind Modelldaten.\n\nDie eine Hälfte des Teams will beim Schulfest alle Beutel für je 4 Euro verkaufen. Sie möchte mit dem Geld für 112 Euro Nistkästen für den Schulgarten kaufen. Für 28 Beutel gibt es feste Bestellungen zu diesem Preis. Ob sich weitere Käufer finden, ist offen.\n\nDie andere Hälfte will alle Beutel verschenken. Sie möchte, dass jedes der 32 Kinder, die den Garten neu bepflanzt haben, einen Beutel als Dank bekommt. Keines dieser Kinder gehört zu den Personen, die einen Beutel bestellt haben.\n\nDie Projektleiterin schlägt vor: „Wir verkaufen die Hälfte und verschenken die Hälfte. Ich habe das schon auf das Plakat geschrieben. Ihr dürft noch entscheiden, wo wir den Stand aufbauen.“\n\n**a)** Prüfe mit einer Rechnung, ob der Vorschlag beide Interessen sichern kann. Unterscheide feste Bestellungen von erhofften Verkäufen.\n\n**b)** Beurteile die Mitsprache beider Seiten. Erkläre, was die Projektleiterin vor dem Aushang ändern sollte.\n\n**c)** Entwickle einen anderen Kompromiss, der ohne weitere Käufer auskommt. Verteile alle Beutel und zeige, was jede Seite aufgibt und was sie erreicht.\n\n**d)** Angenommen, nach dem Fest wurden alle Nistkästen bezahlt und jedes der Kinder hat einen Beutel bekommen. Jemand sagt: „Damit ist bewiesen, dass alle im Team die Vereinbarung gut fanden.“ Prüfe den Schluss. Formuliere eine Frage, mit der die Leiterin vor dem Fest herausfinden könnte, ob noch etwas gegen die Vereinbarung spricht.\n\nBearbeite die Aufgabe in deinen eigenen Worten, Stichpunkte mit Begründung reichen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Rechnung**\n- Nistkästen: 112 € : 4 € = 28 verkaufte Beutel nötig. Genau 28 sind fest bestellt (28 · 4 € = 112 €).\n- Dank: 32 Kinder, also 32 Beutel.\n- Zusammen: 28 + 32 = 60 ≤ 64. Die Bestellenden sind keine der Kinder, also zählt niemand doppelt.\n- Vorschlag „halb und halb“: 32 verschenken reicht für alle Kinder. Von den 32 Verkaufsbeuteln sind 28 fest bestellt (112 €). Die restlichen 4 (16 €) sind nur erhofft.\n\nDer Vorschlag kann also beide wichtigen Interessen sichern, auch ohne weitere Käufer, falls die Besteller wirklich zahlen. Es könnten aber 4 Beutel übrig bleiben.\n\n**b) Mitsprache**\nBeide Seiten durften nicht richtig mitreden. Die Aufteilung stand schon auf dem Plakat, und nur noch der Standort war offen, also nicht das, worum gestritten wurde. Dass der Vorschlag rechnerisch passt, ersetzt das nicht. Die Leiterin sollte ihn vor dem Aushang nur als Vorschlag vorstellen, beide Seiten ihre Interessen erklären lassen und Änderungen oder Gegenvorschläge zulassen.\n\n**c) Anderer Kompromiss**\n28 Beutel an die Besteller verkaufen und 36 verschenken: 32 an die Kinder und 4 an andere Helfende beim Schulfest. 28 + 36 = 64, alle sind verteilt.\n- Verkaufsseite: gibt auf, alle zu verkaufen (bis zu 256 € wären nur mit weiteren Käufern möglich gewesen). Sie erreicht die 112 € für die Nistkästen.\n- Schenkseite: gibt auf, alle zu verschenken. Sie erreicht, dass jedes der 32 Kinder einen Dank bekommt.\n\n**d) Schluss prüfen**\nDer Schluss stimmt nicht. Bezahlte Kästen und verteilte Beutel zeigen nur, dass die Vereinbarung umgesetzt wurde. Manche könnten trotzdem unzufrieden sein und nur mitgemacht haben, weil es schon feststand oder sie nicht streiten wollten.\n\nFrage vor dem Fest: „Gibt es noch etwas, weshalb du diese Aufteilung nicht mittragen kannst, und was müsste man daran ändern?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe! Nach meiner Einschätzung hast du das Lernziel **„Einen Kompromiss entwickeln und beurteilen“** erreicht, und es ist gespeichert.\n\n- **Rechnung:** Du hast richtig gezeigt, dass 28 + 32 = 60 Beutel reichen, und die 28 festen Bestellungen von den 4 nur erhofften Verkäufen getrennt.\n- **Mitsprache:** Du hast erkannt, dass ein rechnerisch passender Plan noch kein faires Verfahren ist. Über den Standort mitzureden hilft nicht, wenn um die Aufteilung gestritten wird.\n- **Kompromiss:** Alle 64 Beutel sind verteilt, und für beide Seiten steht da, was sie aufgeben und was sie erreichen.\n- **Zustimmung:** Du hast Umsetzung und Einverständnis klar unterschieden. Deine Frage lädt auch dazu ein, Änderungen vorzuschlagen.\n\nEine kleine Ergänzung: Damit die Leute auf deine Frage wirklich **ohne Druck** antworten, könnte die Leiterin sie einzeln oder anonym stellen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Zwei Mannschaften und eine Sporthalle“** (12 Punkte), die du allein bearbeitest und einmal vollständig abgibst. Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2d76b0d-cdb3-5f35-893f-896903d673db",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80f4c454-783d-540c-a96a-921500a5e524",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80f4c454-783d-540c-a96a-921500a5e524",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwei Mannschaften und eine Sporthalle**\n\nDies ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich keine Teile.\n\n---\n\nIm erfundenen Sportverein Birkenhang teilen sich die Handballgruppe und die Akrobatikgruppe eine Halle. Alle Zahlen sind Modelldaten.\n\n**Die Hallenzeiten**\nDienstags und donnerstags ist die Halle jeweils 90 Minuten frei. Beide Gruppen können an beiden Tagen kommen. Sie können die Halle nur nacheinander nutzen. Bei jedem Wechsel brauchen sie 5 Minuten zum Umräumen. In dieser Zeit trainiert niemand.\n\n**Die Wünsche**\nDie Handballgruppe fordert beide Termine ganz für sich. „Wir möchten jede Woche ein Übungsspiel mit anschließender Besprechung schaffen. Dafür brauchen wir einmal mindestens 45 Minuten am Stück. Der Tag ist egal.“\nDie Akrobatikgruppe fordert ebenfalls beide Termine ganz für sich. „Damit unsere Griffe sicher sitzen, müssen wir die Übungen an beiden Tagen wiederholen. Wir brauchen jedes Mal mindestens 35 Minuten am Stück.“\n\n**Die Trainerin**\nDie Handballgruppe erwartet von ihrer Trainerin Sina, dass sie ihr beide Termine sichert. Der Vorstand, der den Verein leitet, hat Sina außerdem beauftragt, das Treffen zur Hallenverteilung zu leiten und beide Gruppen gleich zu behandeln.\nAls Sina beim Handballtraining beide Termine für ihr Team fordert, klatschen alle. „Du hältst zu uns!“ Als sie vorschlägt, erst die Akrobatikgruppe anzuhören, ruft ein Spieler „Auf wessen Seite stehst du eigentlich?“ Mehrere drehen ihr den Rücken zu.\n\n**Sinas Vorschlag für das Treffen**\n„Jede Gruppe darf gleich lange sprechen. Dann stimmen die anwesenden Gruppenmitglieder per Handzeichen über die Pläne ab. Jedes Mitglied hat eine Stimme. Der Plan mit den meisten Stimmen gewinnt.“\nEs kommen 24 Mitglieder der Handballgruppe und 12 der Akrobatikgruppe. Der unbeteiligte Jugendleiter des Vereins könnte das Treffen übernehmen.\n\n---\n\n**A.** Wähle eine Person, die das Treffen leiten soll. Begründe am Fall, wie deine Wahl dazu beiträgt, dass trotz des Drucks beide Gruppen fair zu Wort kommen. Beim nächsten Training zögert Sina, die Wünsche der Akrobatikgruppe anzusprechen. Welche ungeschriebene Erwartung ihres Teams könnte ihr Zögern erklären? Belege sie mit einer Reaktion des Teams.\n\n**B.** Stelle für beide Gruppen die Forderung und das dahinterstehende Interesse gegenüber. Erkläre anhand der nötigen Trainingszeiten, worin sich die Interessen unterscheiden. Formuliere zusätzlich eine Frage an eine der Gruppen, mit der du offen nach einem weiteren wichtigen Anliegen fragst.\n\n**C.** Ein Spieler sagt „Wenn beide Gruppen gleich lange sprechen dürfen, ist Sinas Verfahren auf jeden Fall fair.“ Beurteile die Aussage. Erkläre mit einem Vorteil und einem möglichen Nachteil aus dem Fall, wie viel Einfluss beide Gruppen haben. Wähle ein gewaltfreies Verfahren für die Entscheidung und begründe, wie es trotz der ungleichen Macht beiden Gruppen eine faire Mitsprache ermöglicht. Gib außerdem an, wie viele Stimmen der Handballgruppe auf eine Stimme der Akrobatikgruppe kommen.\n\n**D.** Entwickle einen Kompromiss für eine ganze Woche. Gib für beide Tage die Reihenfolge, die Trainingszeiten und nötige Wechselzeiten an. Zeige mit einer Rechnung für jeden Tag, dass der Plan in die verfügbare Zeit passt. Beurteile für beide Gruppen, was sie aufgeben, welches Interesse gewahrt bleibt und weshalb sie den Plan mittragen könnten. Wie können beide Gruppen vor dem Beschluss ohne Druck sagen, ob sie den Plan mittragen? Nenne außerdem einen konkreten Anlass, bei dem der Verein den Plan später noch einmal prüfen sollte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80f4c454-783d-540c-a96a-921500a5e524",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Leitung und Erwartung**\nDer **Jugendleiter** soll das Treffen leiten. Er gehört zu keiner Gruppe und steht nicht unter dem Druck des Handballteams. Sina soll für ihr Team beide Termine sichern und gleichzeitig neutral leiten, beides zusammen geht schlecht. Der Jugendleiter kann beiden gleich viel Redezeit geben und nachfragen, ohne als Verräter zu gelten. Sina kann dann für ihr Team sprechen.\n\nDie ungeschriebene Erwartung lautet: „Unsere Trainerin hält immer zu uns und vertritt nur unsere Wünsche.“ Beleg: Als Sina erst die Akrobatikgruppe anhören will, ruft ein Spieler „Auf wessen Seite stehst du eigentlich?“, und mehrere drehen ihr den Rücken zu. Deshalb zögert sie vermutlich.\n\n**B. Forderungen und Interessen**\n\n| | Forderung | Interesse |\n|---|---|---|\n| Handball | beide Termine allein | einmal pro Woche Übungsspiel mit Besprechung, mindestens 45 Minuten am Stück |\n| Akrobatik | beide Termine allein | Griffe sicher lernen durch Wiederholung, an beiden Tagen mindestens 35 Minuten am Stück |\n\nDie Forderungen sind gleich, die Interessen nicht: Handball braucht **einmal einen langen** Block, der Tag ist egal. Akrobatik braucht **zweimal einen kürzeren** Block. Deshalb lässt sich beides verbinden.\n\nFrage an die Akrobatikgruppe: „Was ist euch außer der Trainingsdauer beim Hallenplan noch wichtig?“\n\n**C. Verfahren**\nDie Aussage stimmt so nicht. **Vorteil:** Beide können gleich lange ihre Gründe erklären und so die anderen beeinflussen. **Nachteil:** Bei der Abstimmung haben die Handballer 24 Stimmen und die Akrobatik 12, also **2 : 1**. Wenn alle nach Gruppe stimmen, gewinnt Handball immer, egal was die Akrobatik sagt.\n\nMein Verfahren: Der Jugendleiter moderiert eine Verhandlung. Beide Gruppen nennen abwechselnd ihre Interessen, sammeln Pläne und ändern sie. Beschlossen ist ein Plan nur, wenn **beide Gruppen jeweils als Gruppe** zustimmen (jede Gruppe eine Stimme, intern vorher geheim abgefragt). So kann die größere Gruppe die kleinere nicht überstimmen. Gibt es keine Einigung, wird weiterverhandelt.\n\n**D. Kompromiss für eine Woche**\n\n| Tag | zuerst | Wechsel | danach | Rechnung |\n|---|---|---|---|---|\n| Dienstag | Handball 50 Min. | 5 Min. | Akrobatik 35 Min. | 50 + 5 + 35 = 90 |\n| Donnerstag | Akrobatik 50 Min. | 5 Min. | Handball 35 Min. | 50 + 5 + 35 = 90 |\n\nZusammen hat Handball 50 + 35 = 85 Minuten und Akrobatik 35 + 50 = 85 Minuten.\n\n- **Handball** gibt auf, beide Termine allein zu haben. Gewahrt bleibt das Übungsspiel mit Besprechung am Dienstag (50 ≥ 45). Die Gruppe kann den Plan mittragen, weil ihr wichtigstes Anliegen erfüllt ist und sie auch am Donnerstag trainiert.\n- **Akrobatik** gibt ebenfalls die Alleinnutzung auf. Gewahrt bleibt die Wiederholung an beiden Tagen (35 ≥ 35 und 50 ≥ 35). Sie kann den Plan mittragen, weil sie genauso viel Zeit bekommt und am Donnerstag sogar länger üben kann.\n\n**Ohne Druck zustimmen:** Vor dem Beschluss gibt jedes Mitglied dem Jugendleiter anonym einen Zettel: „Kann ich mittragen / kann ich nicht mittragen, weil … / das müsste sich ändern: …“. Die Gruppen werden getrennt ausgewertet, und Einwände werden besprochen, bevor beschlossen wird.\n\n**Spätere Prüfung:** nach sechs Wochen, oder früher, wenn das Übungsspiel mit Besprechung wiederholt nicht in die 50 Minuten passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **mit 12 von 12 Punkten bestanden** (nötig waren 10). Nach meiner Einschätzung hast du das Lernziel **„Zwei Mannschaften und eine Sporthalle“** erreicht, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Leitung und Erwartung | 3 / 3 | Du hast den Jugendleiter mit Sinas doppelter Rolle begründet. Die ungeschriebene Erwartung hast du mit dem Zuruf und dem Wegdrehen belegt. |\n| **B** Forderungen und Interessen | 3 / 3 | Du hast klar getrennt: gleiche Forderungen, aber einmal ein langer Block gegenüber zweimal einem kürzeren. Deine Frage ist offen gestellt. |\n| **C** Verfahren | 3 / 3 | Du hast Vorteil und Nachteil genannt, das Verhältnis 2 : 1 angegeben und die kleinere Gruppe davor geschützt, überstimmt zu werden. |\n| **D** Wochenplan | 3 / 3 | Beide Tage gehen mit 90 Minuten auf. Verzicht, gewahrtes Interesse, Zustimmung ohne Druck und späterer Prüfanlass sind alle da. |\n\n**Vergleich mit der Musterlösung**\n- Dein Wochenplan entspricht dem Beispiel dort, auch mit 85 Minuten für jede Gruppe.\n- Beim Verfahren verlangt die Musterlösung, dass **in jeder Gruppe mehr als die Hälfte** mit Ja stimmt. Bei dir hat jede Gruppe eine Stimme. Du könntest noch festlegen, wie diese eine Stimme zustande kommt, damit es darüber keinen neuen Streit gibt.\n- Als Anlass zum erneuten Prüfen nennt sie, dass das Umräumen regelmäßig länger als 5 Minuten dauert. Dein Anlass ist genauso gut, weil er direkt am Interesse der Handballgruppe ansetzt.\n\nAls Nächstes käme **„Rechte der Mitbestimmung unterscheiden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "80f4c454-783d-540c-a96a-921500a5e524",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80f4c454-783d-540c-a96a-921500a5e524",
+      "expectedStateVersion": 29,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80f4c454-783d-540c-a96a-921500a5e524",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 14.5
+   }
+  }
+ ]
+}

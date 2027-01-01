@@ -122,7 +122,7 @@ Die CI berechnet die Vergabe bei jeder Änderung neu. Eine Änderung, durch die 
 
 **Bundesländer.** Ein Land wählt aus dem kanonischen Kurs aus. Die Prüfung eines Bausteins gilt dort weiter, solange er unverändert ist. Für das Land wird geprüft, ob seine Auswahl vollständig ist und seine Reihenfolge aufgeht. Jeder Kurs bekommt seine Stufe für sich.
 
-**Schulkurse.** Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben je drei Kurse ohne Land: die Klassen der Mittelstufe, den Grundkurs und den Leistungskurs, der den Grundkurs enthält. Für sie gilt die Regel mit drei Festlegungen:
+**Schulkurse.** Mathematik, Physik, Chemie, Biologie, Wirtschaftswissenschaften sowie Politik und Wirtschaft haben je drei Kurse ohne Land: die Klassen der Mittelstufe, den Grundkurs und den Leistungskurs, der den Grundkurs enthält. Für sie gilt die Regel mit drei Festlegungen:
 
 - *Vollständig* misst sich an den Bildungsstandards der KMK. Für Wirtschaftswissenschaften gibt es keine. Dort gelten die Prüfungsanforderungen (EPA) und Empfehlungen der KMK, das hessische Kerncurriculum und jedes Thema, das mindestens die Hälfte der Länder verlangt. Neben dem Kurs liegt eine Liste der Anforderungen. Jede nennt ihre Fundstelle und die Lernziele, die sie tragen, oder den Grund, warum sie nicht zum Kurs gehört. Wer die Liste nicht geschrieben hat, vergleicht sie mit dem Dokument.
 - *Verbindend* ist der letzte Baustein eines Ordners, wenn seine Lernziele oder seine Abschlussaufgabe mindestens zwei andere Bausteine des Ordners brauchen, direkt oder über andere Lernziele. Hat der Ordner nur zwei Bausteine, genügt der andere.

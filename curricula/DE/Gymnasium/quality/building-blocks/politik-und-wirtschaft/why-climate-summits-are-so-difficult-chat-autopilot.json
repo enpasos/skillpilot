@@ -1,0 +1,761 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "8a8c42f1-7e44-5212-8a95-2152445e66f9",
+ "label": "why-climate-summits-are-so-difficult",
+ "title": "Warum Klimagipfel so mühsam sind",
+ "taskId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+ "contentSha256": "sha256:efe72b3312bff61654dcdbdc933bc08463b10f71b18511a8b3f6d5dd787dd29f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 99,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-99.json",
+   "finalSha256": "sha256:dc824a2266ea33155862629b5d7ef4941610ed5f35ecd061c78c08211b92a26d",
+   "sha256": "sha256:541049dd4b4eaa7aaf6a9f1375e07ca187f62691fcee9bcec55dfc35a565d7b5",
+   "bytes": 442771,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 62,
+   "firstGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+   "chosenBy": "backend",
+   "startedInTurn": 61
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+     "completed": true,
+     "turn": 64,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+     "completed": true,
+     "turn": 68,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 65,
+   "conversation": 13,
+   "stoppedAtGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 66,
+   "newLearningSession": true,
+   "resumedAtGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04b8360904393667a8e6f5cca3ed6f50a5f09c0d90dff2f392d773ece087879c",
+    "rubricRevision": "sha256:30230b10b6bac1295475777060c0a8e3514a10d821165e3a5ecdf498f6f52870",
+    "fingerprint": "sha256:d85311882199b93021eb19c4e29bab2f4da723f39e570c8108a0a5ed1298106c",
+    "passedAt": "2027-01-01T12:14:37.895888Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 69,
+   "taskCoverage": 1,
+   "handedInTurn": 70,
+   "evaluatedInTurn": 70,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 70,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 70,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04b8360904393667a8e6f5cca3ed6f50a5f09c0d90dff2f392d773ece087879c",
+    "rubricRevision": "sha256:30230b10b6bac1295475777060c0a8e3514a10d821165e3a5ecdf498f6f52870",
+    "fingerprint": "sha256:d85311882199b93021eb19c4e29bab2f4da723f39e570c8108a0a5ed1298106c",
+    "passedAt": "2027-01-01T12:14:37.895888Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+   "toTitle": "Grundrechtecharta und Grundgesetz unterscheiden",
+   "to": {
+    "block": "law-and-values-in-the-eu",
+    "unitId": "9358fe2f-c938-5fd8-a92c-4fb16f851013"
+   },
+   "turn": 70,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 61,
+   "goalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 70,
+   "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:12:08.786Z",
+   "endedAt": "2027-01-01T12:12:57.784Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:12:58.784Z",
+   "endedAt": "2027-01-01T12:14:45.020Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "eef18ee1-232a-5eeef-4443-0e55464bd632": "Ein internationales Regime beurteilen",
+  "80ebbe72-b5aa-5cc5-8886-91dfad376e36": "Klimafinanzierung beurteilen",
+  "71024aff-f0af-5c60-817f-d9cef2a9e686": "Strom nach dem Sturm",
+  "2ecbaa12-8500-5a38-88ba-3099afb9e4e2": "Grundrechtecharta und Grundgesetz unterscheiden",
+  "5acb41db-d45a-54a4-ad9e-1d9d74881684": "Fünf Jahre nach dem Krieg an der Küste von Sela"
+ },
+ "cost": {
+  "coachUsd": 0.5752,
+  "learnerUsd": 0.1587,
+  "totalUsd": 0.7339
+ },
+ "startedAt": "2027-01-01T12:12:08.786Z",
+ "finishedAt": "2027-01-01T12:14:45.020Z",
+ "transcript": [
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Projekt Bucht**\n\n*Schritt 1: Funkregel mit Rückmeldung (Konfliktmanagement)*\n\nDas Hindernis ist, dass Änderungen zu spät bei den Besatzungen ankommen, während die Angriffe laufen. Eine gemeinsame Funkstelle am Hafen, betreut von der Vermittlerin, gibt jede Änderung an beide Flotten durch.\n\nRegel: „Jede Änderung bekommt eine Nummer. Jedes betroffene Boot wiederholt über Funk in eigenen Worten Nummer, Liegeplatz, Beginn und Ende. Die Funkstelle hakt das Boot erst ab, wenn alles stimmt, sonst erklärt sie es erneut. Die Änderung gilt erst, wenn alle betroffenen Boote abgehakt sind. Bis dahin bleibt der alte Plan.“\n\nPrüfen lässt sich das an der Liste der betroffenen und der abgehakten Boote. Die erwartete Wirkung ist, dass nicht mehr zwei Boote denselben Platz für ihren halten und es dadurch weniger Anlässe für Angriffe gibt.\n\n*Schritt 2: Vereinbartes Verfahren für strittige Änderungen (Nachbereitung)*\n\nDas Hindernis ist, dass ungeklärt ist, was bei Streit passiert. Beide Leitungen und Vertreter der Besatzungen legen mit der Vermittlerin schriftlich fest: Einspruch innerhalb einer Frist, gemeinsames Gespräch, bis zur Einigung gilt der alte Plan, und für dringende Fälle wie Sturm oder Motorschaden ein fester Ausweichplatz. Das setzt nach den Angriffen an und soll verhindern, dass sie wiederkommen (damit hat es auch einen vorbeugenden Zweck). Weil beide Leitungen der Vermittlerin vertrauen, halte ich eine Einigung für möglich, aber nicht für sicher.\n\n**B. Projekt Akten**\n\n*Polizei:* Die Fachkräfte könnten Ermittler darin geschult haben, Beweisstücke zu nummerieren, sicher zu lagern und jede Übergabe mit Datum und Unterschrift festzuhalten. So lässt sich vor Gericht zeigen, dass ein Beweis zu einem Übergriff nicht vertauscht oder verändert wurde.\n\n*Gericht:* Sie könnten beim Aufbau einer Aktenführung geholfen haben, mit einer Liste je Verfahren, welche Zeugen gehört sind und welche noch nicht. So gehen bei einem Richterwechsel keine Aussagen unter und Verfahren können weitergehen.\n\n*Phase:* Nachbereitung, weil der Bezirk inzwischen ruhig ist, Taten aus dem Krieg aufgearbeitet und die Einrichtungen wieder aufgebaut werden, damit der Konflikt nicht erneut ausbricht.\n\n*Woran es scheitern kann:* Der Bezirkschef kann Richter wegen unerwünschter Urteile entlassen. Dann sind die Richter nicht unabhängig und könnten aus Angst Beschuldigte freisprechen oder verurteilen, wie er es will. Saubere Beweise und gute Akten helfen dagegen nicht.\n\n*Ohne ausländische Hilfe:* Eine erfahrene Gerichtsschreiberin aus dem Bezirk könnte selbst ein Zeugenverzeichnis eingeführt haben, etwa nach dem Vorbild der Akten von vor dem Krieg. Die beiden Berichte zeigen nur den Fortschritt, nicht wer ihn bewirkt hat.\n\n**C. Projekt Kühlhaus**\n\n*Wirkung:*\n- Mit Projekt: 49 − 26 = 23 Prozentpunkte Rückgang\n- Ohne Projekt: 48 − 36 = 12 Prozentpunkte Rückgang\n- Geschätzte Wirkung: 23 − 12 = **11 Prozentpunkte** zusätzlicher Rückgang\n\nProbe: Mit dem Trend von ohne Projekt hätte man 49 − 12 = 37 % erwartet, gemessen sind 26 %, also 11 weniger.\n\nDas gilt unter der Annahme, dass sich die ausgelosten Orte ohne Projekt wie die übrigen entwickelt hätten. Die Auslosung und die ähnlichen Startwerte sprechen dafür. Gemessen wurde aber nur je ein Erhebungsmonat.\n\n*Erste Aussage („allein durch die Mitsprache“):* Sie ist falsch. Die Sitze wurden erst nach der zweiten Erhebung beschlossen und können den bis dahin gemessenen Rückgang nicht erklären. Erklären können ihn die sofort eingeführten Ersatznachweise. Außerdem sind nicht die ganzen 23 Punkte dem Projekt zuzurechnen.\n\n*Zweite Aussage („positiver Frieden erreicht“):* Sie geht zu weit. Die Ersatznachweise sollen strukturelle Gewalt abbauen: Plätze waren frei, aber eine Regel schloss Menschen aus, die ihren Ausweis im Krieg verloren hatten. Die Ratssitze sollen bewirken, dass Rückkehrende über solche Regeln mitentscheiden und nicht wieder übergangen werden. Das ist ein Beitrag zum positiven Frieden, aber nicht dessen Erreichen. Noch 26 % hatten verdorbenen Fang, andere Benachteiligungen sind nicht untersucht, und ob die Sitze etwas ändern, weiß man noch nicht.\n\n*Beobachtung:* In den Ratsprotokollen nachsehen, ob Rückkehrende eigene Anträge zu Zugangs- oder Gebührenregeln einbringen und ob diese beschlossen und angewendet werden, auch gegen anfänglichen Widerspruch.\n\n**D. Empfehlung: Projekt Bucht**\n\n*Stärkster Grund:* Dort gibt es seit Tagen Angriffe, also akute direkte Gewalt. Funk und eine von beiden anerkannte Vermittlerin sind vorhanden, ein weiteres Jahr Fachkräfte kann daher schnell ansetzen. Die Wirkung ist plausibel, aber nicht erprobt. Es gibt keine Vergleichsdaten, und das Verfahren für Streitfälle fehlt noch.\n\n*Starker Grund für das Kühlhaus:* Hier ist die Wirkung am besten belegt (Auslosung, 11 Punkte weniger Haushalte mit verdorbenem Fang), und es geht um die Lebensgrundlage von Rückkehrenden. Allerdings belegt das die bisherige Arbeit. Die Ersatznachweise sind schon eingeführt, und wie viel ein weiteres Jahr zusätzlich bringt, ist unsicherer. Vermutlich hilft es, die Ratssitze mit Leben zu füllen, belegt ist das nicht.\n\n*Abwägung:* Für mich wiegt der Schutz von Leben und körperlicher Unversehrtheit am schwersten. Verletzungen durch Angriffe lassen sich nicht rückgängig machen und können zu weiterer Gewalt führen. Deshalb nehme ich die größere Unsicherheit beim Projekt Bucht in Kauf.\n\n*Bedingung:* Wenn die beiden Genossenschaften die Funkregel und ein Streitverfahren schon selbst eingeführt hätten und es seit mehreren Wochen keine Angriffe mehr gäbe, würde ich das Kühlhaus wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). „Fünf Jahre nach dem Krieg an der Küste von Sela“ ist damit nach meiner Bewertung gemeistert und gespeichert. Das ist eine sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Bucht | 3 / 3 | Beide Schritte sind praktikabel und am Hindernis begründet. Deine Funkregel ist überprüfbar, und du regelst auch, was bis zur Bestätigung gilt. |\n| **B** Akten | 3 / 3 | Du schließt aus beiden Berichten auf passende Hilfen, benennst die Entlassungsmacht als Risiko und gibst einen plausiblen Weg ohne ausländische Hilfe an. |\n| **C** Kühlhaus | 3 / 3 | Die 11 Prozentpunkte stimmen, samt Annahme. Du nutzt den zeitlichen Ablauf richtig und trennst Absicht, Wirkung und positiven Frieden. |\n| **D** Empfehlung | 3 / 3 | Du wägst zwei belegte Gründe nach ihrer Sicherheit ab, nennst den Wert und eine klare Bedingung. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Sie ordnet das dauerhafte Verfahren ebenfalls der Nachbereitung zu und sieht darin zugleich Prävention, wie du.\n- **C:** Ein Punkt zum Schärfen, ohne Abzug: Dass noch 26 % verdorbenen Fang hatten, belegt allein keine strukturelle Gewalt. Dafür müsste man wissen, ob dieser Verderb vermeidbar wäre und an Regeln oder Einrichtungen liegt.\n- **D:** Auch das Kühlhaus oder die Akten wären mit guter Begründung voll gewertet worden. Bei den Akten könnte man etwa mit drohendem Beweisverlust argumentieren, müsste aber die abhängigen Gerichte mitbedenken.\n\nAls Nächstes käme **„Ein internationales Regime beurteilen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 23.3
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein internationales Regime beurteilen\n\n**Die Frage:** Warum sollte ein Staat Geld für den Klimaschutz ausgeben, wenn andere ihre Versprechen vielleicht brechen?\n\n**Ein erfundener Fall:** Im Modellland Selin entweichen aus Kühlanlagen Gase, die das Klima erwärmen. Die Regierung verspricht, den Ausstoß bis 2035 zu halbieren. Eine Ministerin zögert, heute schon für Reparaturen zu zahlen.\n\nStaaten können sich für ein bestimmtes Problem auf gemeinsame Grundsätze, Regeln und Verfahren einigen. Das nennt man ein **internationales Regime**. Beim Klima gehört das Übereinkommen von Paris dazu. Vereinfacht gilt dort:\n\n- **Ziele:** Jede Vertragspartei legt ihren Klimabeitrag selbst fest. Sie muss alle fünf Jahre einen übermitteln und im Inland Maßnahmen dafür ergreifen. Jeder neue Beitrag soll ehrgeiziger sein als der vorige.\n- **Kontrolle:** Die Parteien berichten grundsätzlich mindestens alle zwei Jahre über Ausstoß und Fortschritte. Für die ärmsten Länder und kleine Inselentwicklungsländer gibt es Ausnahmen.\n- **Keine Strafen:** Ein Fachausschuss hilft bei Schwierigkeiten, bestraft aber niemanden.\n\n**Was meinst du:** Kann ein solches Abkommen der Ministerin Sicherheit geben, obwohl es keine Strafen vorsieht? Nenne einen Punkt, der dafür spricht, und eine Grenze.\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest oder an diesem Thema schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80ebbe72-b5aa-5cc5-8886-91dfad376e36"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ja, ein Stück weit, denn alle müssen regelmäßig berichten, sodass man sieht, wer sein Versprechen nicht hält, und das kann öffentlichen Druck erzeugen. Die Grenze ist, dass jeder Staat sein Ziel selbst festlegt und keine Strafe droht, also kann ein Land ein schwaches Ziel setzen oder es verfehlen, ohne dass etwas Hartes passiert.",
+   "coach": [
+    "Das ist eine starke Vermutung. Du verbindest die Berichte mit Sichtbarkeit und Druck und nennst mit dem selbst gewählten Ziel und den fehlenden Strafen eine echte Grenze.\n\nZwei Ergänzungen:\n- Nicht alles ist freiwillig. Einen Beitrag zu übermitteln und Maßnahmen zu ergreifen ist Pflicht, nur die Höhe des Ziels wählt jeder Staat selbst.\n- Sichtbare Lücken können nicht nur Druck auslösen, sondern auch Hilfe.\n\nVor der Übung brauchst du noch das **Verfahren**: Auf den UN-Klimakonferenzen gilt für gewöhnliche Sachbeschlüsse der **Konsens**. Der Vorsitz stellt die Annahme ohne Abstimmung fest, wenn in diesem Moment keine anwesende Vertragspartei förmlich widerspricht.\n\nJetzt bist du dran, an einem neuen Fall. Außerdem kommt eine Nichtregierungsorganisation (NGO) ins Spiel.\n\n---\n\n### Schaum auf dem Grenzfluss\n\nDrei Modellländer teilen sich einen Fluss. Sie schließen das erfundene Flussabkommen. Zu viele Nährstoffe aus Abwässern fördern das Wachstum von Algen. Wenn die Algen absterben und sich zersetzen, kann im Wasser Sauerstoff fehlen.\n\n**Das Abkommen**\n\n- Jede Regierung entscheidet selbst, welche Kläranlagen sie ausbaut. Sie muss mindestens eine Anlage im Jahr verbessern.\n- Alle Länder messen monatlich den Gehalt an Nährstoffen an ihren Grenzen. Eine gemeinsame Stelle veröffentlicht die Messwerte und die Liste der ausgebauten Anlagen.\n- Neue Regeln beschließen die Länder im Konsens wie auf den Klimakonferenzen der Vereinten Nationen. Strafen sind nicht vorgesehen.\n\n**Was bisher geschah**\n\nDie Regierung am Oberlauf hatte Geld für den Ausbau einer Anlage am Hauptfluss bewilligt. Die NGO Flussfenster verglich die veröffentlichten Messwerte und nahm zusätzliche Wasserproben. Sie entdeckte, dass ein Nebenfluss besonders viele Nährstoffe eintrug. Im Beschluss der Regierung steht, dass sie wegen dieser Untersuchung das Geld für eine Anlage am Nebenfluss einsetzte. Die Anlage ist inzwischen fertig. Danach sank der Nährstoffgehalt an der Grenze. Zugleich stellte eine große Fabrik am Nebenfluss den Betrieb ein.\n\nNun sollen alle Länder auch an den Mündungen der Nebenflüsse messen. Der Vertreter eines Landes erklärt, die zusätzlichen Messungen seien zu teuer. Er bittet darum, seine Kritik festzuhalten. Als die Vorsitzende den Vorschlag zur Annahme stellt, widerspricht niemand.\n\n**a)** Unterscheide am Flussabkommen, was die Länder selbst entscheiden, was sie tun müssen und wie die gemeinsame Stelle die Umsetzung überprüfbar macht. Erkläre einen Vorteil der freien Wahl.\n\n**b)** Erschließe aus dem Ablauf, ob die neue Messregel angenommen wurde. Was hätte der Vertreter im entscheidenden Moment anders machen müssen, um sie aufzuhalten?\n\n**c)** Eine Zeitung schreibt: „Flussfenster hat den Ausbau erst möglich gemacht und den Fluss gereinigt.“ Prüfe beide Aussagen. Formuliere eine Überschrift, die so weit geht, wie die Belege tragen.\n\n**d)** Beurteile anhand der Regeln und der Arbeit von Flussfenster, wie gut die Zusammenarbeit bisher gelingt. Nenne einen Grund für den Erfolg und eine Grenze. Begründe, welcher Gesichtspunkt für dein Urteil schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Selbst entscheiden:** Jede Regierung wählt, welche Kläranlagen sie ausbaut.\n- **Pflicht:** Sie muss mindestens eine Anlage im Jahr verbessern. Alle Länder müssen außerdem monatlich die Nährstoffe an den Grenzen messen.\n- **Überprüfbarkeit:** Die gemeinsame Stelle veröffentlicht Messwerte und die Liste der ausgebauten Anlagen. So können andere Länder und NGOs sehen, ob ausgebaut wurde und wie sich die Werte entwickeln.\n- **Vorteil der freien Wahl:** Jedes Land kennt seine Lage selbst am besten und kann das Geld dort einsetzen, wo es am meisten bringt, z. B. am Nebenfluss. Vermutlich treten Staaten so einem Abkommen auch eher bei.\n\n**b)** Die Messregel wurde angenommen. Im Konsens wird nicht abgestimmt, und entscheidend ist, dass im Moment der Feststellung niemand förmlich widerspricht. Die Kritik festhalten zu lassen, ist kein Widerspruch. Der Vertreter hätte, als die Vorsitzende den Vorschlag zur Annahme stellte, ausdrücklich erklären müssen, dass sein Land der Annahme widerspricht.\n\n**c)**\n- **„Ausbau erst möglich gemacht“:** Das ist zu weit. Das Geld für eine Anlage am Hauptfluss war schon bewilligt, und ausbauen musste die Regierung ohnehin. Belegt ist durch den Beschluss aber, dass sie wegen der Untersuchung das Geld am Nebenfluss einsetzte. Die NGO hat also den Standort beeinflusst.\n- **„Den Fluss gereinigt“:** Auch das ist nicht belegt. Der Nährstoffgehalt an der Grenze sank zwar, gleichzeitig stellte aber die Fabrik den Betrieb ein. Man kann nicht trennen, wie viel auf die Anlage und wie viel auf die Fabrik zurückgeht. Außerdem heißt ein niedrigerer Wert an der Grenze noch nicht, dass der ganze Fluss sauber ist. Gebaut hat auch nicht die NGO, sondern die Regierung.\n- **Überschrift:** „Untersuchung von Flussfenster lenkte Ausbaugeld an den Nebenfluss – Nährstoffwerte an der Grenze danach gesunken, Ursache noch offen“\n\n**d)** Mein Urteil: Die Zusammenarbeit gelingt bisher eher gut, aber noch nicht gesichert.\n- **Grund für den Erfolg:** Die veröffentlichten Daten machen Probleme sichtbar. Flussfenster konnte sie nutzen und ergänzen, und die Regierung hat darauf reagiert. Auch die neue Messregel verbessert die Kontrolle.\n- **Grenze:** Es gibt keine Strafen, und eine Anlage im Jahr ist nur ein Mindestmaß, das auch an einer wenig wichtigen Stelle erfüllt werden kann. Dass der Nebenfluss auffiel, lag an den zusätzlichen Proben der NGO, auf die man sich nicht immer verlassen kann.\n- **Gewichtung:** Für mich wiegt die Transparenz im Moment schwerer, weil sie nachweislich eine Entscheidung verändert hat und mit den Messungen an den Mündungen noch besser wird. Die fehlenden Strafen haben sich im Fall bisher nicht als Problem gezeigt. Wenn ein Land aber trotz schlechter Werte nichts Wirksames tut oder die neuen Messungen aus Kostengründen nicht durchführt, würde ich anders urteilen. Ob das Wasser dauerhaft besser wird, kann man noch nicht sagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Abgabe. **Nach meiner Einschätzung beherrschst du das Lernziel „Ein internationales Regime beurteilen“, und das ist jetzt gespeichert.**\n\n- **a) Regeln und Kontrolle:** Du trennst freie Wahl und Pflichten sauber und erklärst, wer mit den veröffentlichten Daten etwas prüfen kann.\n- **b) Verfahren:** Richtig, die Regel ist angenommen. Kritik zu Protokoll zu geben, ist noch kein förmlicher Widerspruch.\n- **c) Einfluss der NGO:** Besonders stark. Du trennst den belegten Einfluss auf den Standort von der offenen Wirkung auf das Wasser, und deine Überschrift geht genau so weit wie die Belege.\n- **d) Urteil:** Du wägst Erfolg und Grenze ab und sagst, wann du anders urteilen würdest.\n\n**Eine Ergänzung zu d):** Auch der Konsens kann eine Grenze sein. Er schützt die Länder davor, überstimmt zu werden, aber schon ein einziger Widerspruch hätte die neue Messregel aufgehalten.\n\nAls Nächstes käme **„Klimafinanzierung beurteilen“**. Dort geht es darum, ob Zuschüsse und Kredite Lasten und Hilfe gerecht verteilen. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal. Dein Ergebnis ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schönen Neujahrstag!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Klimafinanzierung beurteilen\n\nEs geht darum, ob Hilfe beim Klimaschutz und bei der Anpassung an Klimafolgen gerecht verteilt ist. Dafür schauen wir auf drei Fragen: Wer bekommt Geld und muss es zurückzahlen? Was bewirkt es nachweisbar? Wer trägt die Lasten?\n\n**Ein Beispiel (Modelldaten):**\nIm Modellland Luma trocknen während langer Hitzeperioden Brunnen aus. Zwei Bezirke erhalten je 14 Millionen Euro für Wasserspeicher:\n\n- Der **arme Bergbezirk** bekommt einen **Zuschuss**. Er muss nichts zurückzahlen, wenn er das Geld wie vereinbart verwendet.\n- Der **wohlhabendere Küstenbezirk** bekommt einen **zinslosen Kredit**, den er in sieben gleich hohen Jahresraten zurückzahlt.\n\n**Haben beide Bezirke gleich viel Hilfe bekommen?** Und findest du die unterschiedliche Behandlung gerecht?\n\nSchreib einfach deine erste Idee mit einer kurzen Begründung, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das und was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ecbaa12-8500-5a38-88ba-3099afb9e4e2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nein, sie haben nicht gleich viel Hilfe bekommen. Beide haben zwar 14 Millionen, aber der Küstenbezirk muss alles zurückzahlen (7 × 2 Mio.), sein Vorteil sind also nur die gesparten Zinsen. Ich finde die Unterscheidung eher gerecht, weil der arme Bergbezirk sich Schulden schlechter leisten kann, solange der Küstenbezirk die 2 Mio. pro Jahr wirklich tragen kann.",
+   "coach": [
+    "**Das ist ein guter Ansatz.** Du unterscheidest zwischen der ausgezahlten Summe und dem, was nach der Rückzahlung als Vorteil bleibt. Und du knüpfst dein Urteil an eine Bedingung: Die Küste muss die Raten tragen können.\n\nEine Ergänzung: Der Vorteil der Küste besteht nicht nur in den gesparten Zinsen. Sie bekommt das Geld auch **früher**, als sie es selbst aufbringen könnte, und kann die Speicher entsprechend früher bauen.\n\nOffen ist noch, was die Finanzierung **nachweisbar bewirkt**. Das kannst du an einem neuen Fall zeigen:\n\n### Sauberer kochen in zwei Modellländern\n\nDie Modellländer Rima und Olan wollen Kohleherde durch elektrische Herde ersetzen. Der zusätzliche Strom kommt in beiden Ländern aus Solaranlagen. Das Geberland hat bisher mehr Treibhausgase ausgestoßen als Rima und Olan zusammen. Alle Zahlen sind Modelldaten.\n\n**Rima** bekommt einen Zuschuss von 21 Millionen Euro. Viele Haushalte können kaum die laufenden Stromkosten bezahlen. **Olan** bekommt einen zinslosen Kredit von 21 Millionen Euro. Die Regierung muss ihn in sieben gleichen Jahresraten zurückzahlen. Die staatliche Stromgesellschaft erwartet aus dem zusätzlichen Stromverkauf nach Abzug der laufenden Kosten jährlich 3,5 Millionen Euro. Sie soll daraus die Raten bezahlen.\n\nIn beiden Ländern bestimmte das Los, welche Gemeinden zuerst Herde erhielten. Gemeinden mit guten Stromleitungen hatten dieselbe Chance auf frühe Teilnahme wie Gemeinden mit schlechten. Die übrigen Gemeinden erhielten die Herde erst nach Abschluss der Untersuchung. Die Tabelle zeigt, welcher Anteil der Haushalte ganz ohne Kohle kochte.\n\n| Gemeinden | zu Beginn | nach einem Jahr |\n|---|---|---|\n| Rima mit Herden | 12 % | 49 % |\n| Rima ohne Herde | 14 % | 23 % |\n| Olan mit Herden | 38 % | 69 % |\n| Olan ohne Herde | 37 % | 44 % |\n\nDas reale Einkommen je Kopf stieg im selben längeren Zeitraum in Rima von 4 800 auf 6 000 Euro und im Geberland von 24 000 auf 36 000 Euro.\n\n**a)** Berechne die Jahresrate in Olan. Prüfe, ob die erwarteten Einnahmen nach Abzug der laufenden Kosten reichen. Erkläre, wer in beiden Ländern letztlich die Anschaffung bezahlt, wenn alles wie geplant läuft.\n\n**b)** Schätze für beide Länder die Wirkung des jeweiligen Programms in Prozentpunkten. Erkläre, warum das Los den Vergleich innerhalb eines Landes stärkt. Prüfe, ob der Unterschied zwischen den Ergebnissen beweist, welche Finanzierungsform besser wirkt.\n\n**c)** Rechne rückwärts. Wie hoch müsste Rimas reales Einkommen je Kopf am Ende mindestens sein, damit sein Anteil am Einkommen je Kopf des Geberlandes nicht sinkt? Beurteile daran die Aussage „Rima ist reicher geworden, also hat es aufgeholt.“\n\n**d)** Beurteile die Verteilung von Zuschuss und Kredit nach zwei verschiedenen Maßstäben globaler Gerechtigkeit. Nenne eine Veränderung, bei der du die Finanzierung Olans neu beurteilen würdest, und begründe das.\n\nBearbeite die Aufgabe möglichst selbstständig. Wenn du bei einem Teil nicht weiterkommst, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Jahresrate: 21 Mio. € : 7 = **3 Mio. € pro Jahr**.\n3,5 − 3 = 0,5 Mio. € bleiben übrig, die Einnahmen reichen also, falls die Erwartung in allen sieben Jahren eintritt (insgesamt 24,5 Mio. € gegenüber 21 Mio. €).\nIn **Rima** bezahlt das Geberland die Anschaffung. Die laufenden Stromkosten tragen aber trotzdem die Haushalte. In **Olan** streckt das Geberland das Geld nur vor. Zurückgezahlt wird es aus den Stromverkäufen, also letztlich von den Stromkunden. Das Geberland trägt den Zinsverzicht.\n\n**b)**\n- Rima: mit Herden 49 − 12 = 37, ohne 23 − 14 = 9, Wirkung 37 − 9 = **28 Prozentpunkte**\n- Olan: mit Herden 69 − 38 = 31, ohne 44 − 37 = 7, Wirkung 31 − 7 = **24 Prozentpunkte**\n\nDurch das Los unterscheiden sich die Gemeinden mit und ohne Herde im Schnitt nicht systematisch, zum Beispiel haben nicht nur die mit guten Leitungen zuerst Herde bekommen. Die Gruppe ohne Herde zeigt deshalb ungefähr, was auch ohne Programm passiert wäre.\nDie 4 Punkte Unterschied beweisen **nicht**, dass der Zuschuss besser wirkt. Zwischen Zuschuss und Kredit wurde nicht gelost. Die Länder unterscheiden sich auch sonst, etwa beim Ausgangswert (rund 13 % gegenüber rund 38 %) und vielleicht bei Strompreisen oder Netz. Außerdem weiß ich nicht, wie viele Gemeinden es waren, also ob der kleine Unterschied Zufall sein kann.\n\n**c)** Anteil zu Beginn: 4 800 : 24 000 = 20 %.\nNötiges Einkommen am Ende: 0,2 × 36 000 = **7 200 €**.\nTatsächlich sind es 6 000 : 36 000 ≈ 16,7 %.\nProbe: 7 200 : 36 000 = 20 %.\nRima ist real reicher geworden (+25 %), hat aber nicht aufgeholt, weil das Geberland um 50 % gewachsen ist. Auch der absolute Abstand ist von 19 200 € auf 30 000 € gestiegen.\n\n**d)**\n- **Verursacherprinzip:** Das Geberland hat mehr ausgestoßen als beide zusammen, also sollte es einen großen Teil der Kosten tragen. Danach ist der Zuschuss für Rima gerecht, der Kredit für Olan aber fragwürdig, weil Olan die Anschaffung selbst bezahlt. Einschränkung: Pro-Kopf-Emissionen kennen wir nicht.\n- **Bedürftigkeit bzw. Leistungsfähigkeit:** Wer weniger zahlen kann, bekommt mehr Hilfe. Rimas Haushalte können kaum die Stromkosten tragen, der Zuschuss passt also. Olan kann die Raten voraussichtlich aus den Einnahmen bezahlen, deshalb ist der Kredit vertretbar.\n\n**Veränderung:** Wenn die Stromgesellschaft nur 2,5 Mio. € statt 3,5 Mio. € pro Jahr einnimmt, fehlen jährlich 0,5 Mio. €. Dann müssten wohl Strompreise steigen oder der Staat an anderer Stelle kürzen, was arme Haushalte treffen kann. In dem Fall wäre ich für einen teilweisen Zuschuss oder eine längere Laufzeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: „Klimafinanzierung beurteilen“ hast du damit gemeistert, und das ist gespeichert.**\n\n- **a)** Rate, Überschuss und Kostenträger stimmen. Gut, dass du die laufenden Stromkosten von der Anschaffung getrennt und die Einnahmen nur unter Vorbehalt als ausreichend bezeichnet hast.\n- **b)** Beide Wirkungen stimmen (28 und 24 Prozentpunkte). Du hast klar erkannt, dass das Los den Vergleich *innerhalb* eines Landes absichert, aber nichts darüber sagt, ob Zuschuss oder Kredit besser wirkt.\n- **c)** 7 200 € ist richtig. Du hast relatives Aufholen und absoluten Abstand sauber auseinandergehalten.\n- **d)** Du hast zwei Maßstäbe angewendet, ihre Grenzen benannt und konkret gezeigt, wann sich dein Urteil zum Kredit ändern würde.\n\nAls Nächstes wäre die **Prüfungsaufgabe „Strom nach dem Sturm“** dran (12 Punkte). Sie läuft wie eine Klausur: Du bearbeitest alle Teile ohne Hilfe und gibst einmal vollständig ab. Nimm dir dafür also etwas Zeit am Stück.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Klimafinanzierung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80ebbe72-b5aa-5cc5-8886-91dfad376e36",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 13.6
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strom nach dem Sturm\n\nDie Aufgabe bringt maximal **12 Punkte**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n## Material zum erfundenen Küstenpakt\n\nDie Modellländer Doran, Sela und Tavin haben gleich viele Einwohner. Sie wollen ihre Stromnetze vor Stürmen schützen. Doran hat bisher mehr Treibhausgase ausgestoßen als die beiden anderen zusammen. Alle Zahlen sind Modelldaten.\n\nJedes Land legt sein Ausbauziel selbst fest. Es muss jährlich mindestens eine Leitung gegen Stürme sichern und jährlich Stromausfälle melden. Ein gemeinsames Prüfbüro erhält von jedem Land eine Jahresliste der in diesem Jahr gesicherten Leitungen. Es vergleicht den gemeldeten Ausbau mit den Zielen und veröffentlicht die Ausfallmeldungen. Strafen gibt es nicht. Für Finanzbeschlüsse gilt der Konsens wie auf den Klimakonferenzen der Vereinten Nationen.\n\nBeim letzten Gipfel stellte der Vorsitz denselben Finanzbeschluss zweimal zur Annahme. Beim ersten Mal scheiterte er, beim zweiten wurde er angenommen. Alle waren beide Male anwesend. Nur Doran verhielt sich beim zweiten Aufruf anders. Seine Kritik blieb.\n\n### Aus Selas Akten\n\n- **März:** Das Bauamt ändert den Bauplan für neue Strommasten. Jetzt kommen die Bergdörfer vor dem Hafen an die Reihe.\n- **April:** Die NGO Lichtspur vergleicht die veröffentlichten Ausfallmeldungen mit den Aufzeichnungen der Bergdörfer. In ihrem Bericht weist sie auf fehlende Ausfälle hin und fordert, die Bergdörfer vorzuziehen.\n- **Mai:** Das Prüfbüro erklärt „Auf den Hinweis von Lichtspur hin haben wir die fehlenden Ausfälle in unsere Statistik aufgenommen.“\n- **Oktober:** Die neuen Masten in den Bergdörfern stehen.\n\n### Frühere Programme in anderen Gebieten\n\nAnteil der Haushalte mit Strom am Abend nach vergleichbar starken Stürmen. Vor Programmbeginn entwickelten sich die Anteile im Programmgebiet und im Vergleichsgebiet desselben Landes ähnlich.\n\n| Gebiet | vorher | nachher |\n|---|---|---|\n| Sela mit Zuschuss | 32 % | 51 % |\n| Sela ohne Programm | 34 % | 41 % |\n| Tavin mit Kredit | 54 % | 82 % |\n| Tavin ohne Programm | 53 % | 61 % |\n\nNur Tavins Kreditgebiet erhielt zugleich aus anderer Finanzierung Batteriespeicher, die Stromausfälle überbrückten.\n\n### Reales Jahreseinkommen je Kopf in Euro\n\n| Land | 2016 | 2020 | 2024 |\n|---|---|---|---|\n| Doran | 32 000 | 40 000 | 48 000 |\n| Sela | 3 200 | 4 000 | 4 800 |\n| Tavin | 8 000 | 12 000 | 16 800 |\n\n### Beim nächsten Gipfel\n\nDoran kann zunächst nur einen Vorschlag finanzieren. Beide erreichen gleich viele Haushalte in Gebieten, die den jeweiligen früheren Programmgebieten ähneln. Der Netzausbau kostet bei jedem Plan 27 Millionen Euro.\n\n- **Bergplan:** Sela erhält den gesamten Betrag als Zuschuss. Seine Stromerlöse reichen nur für den laufenden Betrieb.\n- **Küstenplan:** Tavin erhält den gesamten Betrag als zinslosen Kredit für neun Jahre. Die jährlichen Überschüsse aus Stromverkäufen werden auf 3,6 Millionen Euro geschätzt. Daraus zahlt Tavin gleich hohe Jahresraten an Doran für weitere Klimaprojekte zurück. Neue Batteriespeicher sind nicht vorgesehen.\n\n## Aufgaben\n\n**A.** Erkläre am Küstenpakt, welchen Spielraum die Regierungen beim Ausbau haben. Zeige, wie das Prüfbüro die Ausbaupflicht, das Ausbauziel und die Meldepflicht für Ausfälle überprüft. Wo liegen die Grenzen der Kontrolle bei den Jahreslisten und bei den Ausfallmeldungen? Rekonstruiere aus dem Ergebnis beider Verhandlungsrunden, wie sich Doran verhalten haben muss, als der Vorsitz den Text jeweils zur Annahme stellte. Erkläre daran einen Vorteil und ein Hindernis des Konsenses. Gib zusätzlich an, wie häufig die Länder Ausfälle melden müssen.\n\n**B.** Ein Kommentar behauptet „Ohne Strafen bewirkt der Küstenpakt nichts. Erst der Bericht von Lichtspur brachte das Bauamt dazu, die Bergdörfer vorzuziehen.“ Prüfe beide Aussagen anhand der Akten. Untersuche für das Bauamt und das Prüfbüro getrennt, welchen Einfluss der Bericht von Lichtspur hatte. Beurteile anhand der Kontrolle des Pakts und der Arbeit der NGO, wie weit die Zusammenarbeit gelungen ist. Nenne zusätzlich eine Messgröße, mit der sich der Nutzen der neuen Masten untersuchen lässt.\n\n**C.** Schätze für jedes frühere Programm mit Rechenweg den zusätzlichen Anteil der Haushalte mit Strom in Prozentpunkten. Beurteile für beide Schätzungen, wie sicher der jeweilige Nutzen dem finanzierten Netzausbau zugerechnet werden kann. Erkläre dabei die Richtung einer möglichen Verzerrung. Prüfe den Schluss, die wirksamere Finanzierungsform stehe damit fest. Gib zusätzlich an, welchen Anteil man in Selas Programmgebiet nachher ohne Programm erwarten würde.\n\n**D.** Empfiehl dem Gipfel einen der beiden Pläne. Prüfe dazu mit den Einkommensanteilen von 2016 und 2024, ob Tavin gegenüber Doran relativ aufgeholt hat. Vergleiche, wer bei beiden Plänen das Geld erhält und wer die Baukosten letztlich trägt, wenn die erwarteten Überschüsse erzielt werden. Berechne Tavins Jahresrate und vergleiche sie mit dem erwarteten Überschuss. Wäge die Wirksamkeitsbelege aus C und die Verteilung von Lasten und Hilfe nach einem benannten Gerechtigkeitsmaßstab ab. Beziehe die wirtschaftliche Entwicklung und die Rückzahlung in deine Abwägung ein. Begründe deine Empfehlung und prüfe einen Einwand dagegen. Gib zusätzlich an, wie viel vom erwarteten Jahresüberschuss nach Zahlung der Jahresrate übrig bleibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spielraum, Kontrolle und Konsens**\n\n- **Spielraum:** Jedes Land legt sein Ausbauziel selbst fest und kann offenbar auch entscheiden, welche Leitungen in welcher Reihenfolge gesichert werden. Vorgegeben ist nur das Minimum von einer Leitung pro Jahr und die Ausfallmeldung.\n- **Ausbaupflicht:** Das Prüfbüro sieht in der Jahresliste, ob mindestens eine Leitung gesichert wurde.\n- **Ausbauziel:** Es vergleicht den gemeldeten Ausbau mit dem selbst gesetzten Ziel.\n- **Meldepflicht:** Es kann feststellen, ob eine Meldung eingegangen ist, und veröffentlicht sie.\n- **Häufigkeit:** Ausfälle müssen **jährlich** gemeldet werden.\n- **Grenzen:** Die Jahreslisten sind Angaben der Länder selbst. Von einer Prüfung vor Ort oder der Qualität der Sicherung steht nichts da. Die Ausfallmeldungen werden veröffentlicht, aber laut Regeln nicht auf Vollständigkeit geprüft. Strafen gibt es auch nicht.\n- **Doran:** Konsens heißt, dass angenommen ist, wenn niemand förmlich widerspricht. Doran muss also beim ersten Aufruf förmlich Einspruch erhoben und beim zweiten keinen mehr erhoben haben (geschwiegen oder nur Vorbehalte erklärt), obwohl es weiter Kritik hatte.\n- **Vorteil:** Niemand wird überstimmt, und man kann trotz Kritik einen Beschluss mittragen bzw. passieren lassen.\n- **Hindernis:** Schon ein einzelnes Land kann den Beschluss blockieren, wie beim ersten Aufruf.\n\n**B. Der Kommentar**\n\n- **„Ohne Strafen bewirkt der Pakt nichts“:** Das ist so nicht belegt. Durch die veröffentlichten Meldungen konnte Lichtspur überhaupt vergleichen, und die Statistik wurde danach ergänzt, ganz ohne Strafen. Das beweist aber auch nicht, dass der Pakt den Ausbau insgesamt voranbringt.\n- **Bauamt:** Der Plan wurde schon im **März** geändert, der Bericht kam erst im **April**. Der Bericht kann diese Änderung also nicht ausgelöst haben. Warum das Bauamt geändert hat, geht aus den Akten nicht hervor. Dass die Masten im Oktober stehen, passt zum Plan vom März.\n- **Prüfbüro:** Hier ist der Einfluss belegt, denn das Büro sagt selbst, es habe die Ausfälle „auf den Hinweis von Lichtspur hin“ aufgenommen.\n- **Zusammenarbeit:** Sie ist teilweise gelungen. Veröffentlichung und NGO ergänzen sich, und eine Lücke wurde geschlossen. Die Kontrolle des Pakts allein hat die Lücke aber nicht gefunden, sie hängt also von Akteuren wie Lichtspur ab.\n- **Messgröße:** Anteil der Bergdorf-Haushalte mit Strom am Abend nach vergleichbar starken Stürmen, vorher und nachher, verglichen mit ähnlichen Dörfern ohne neue Masten.\n\n**C. Frühere Programme**\n\n- Sela: (51 − 32) − (41 − 34) = 19 − 7 = **12 Prozentpunkte**\n- Tavin: (82 − 54) − (61 − 53) = 28 − 8 = **20 Prozentpunkte**\n- Erwartet in Selas Programmgebiet ohne Programm: 32 + 7 = **39 %** (Probe: 51 − 39 = 12)\n\n**Sela:** Die Schätzung ist einigermaßen belastbar, weil sich beide Gebiete vorher ähnlich entwickelt haben. Sicher ist sie nicht, denn es wurde nicht gelost, und gleichzeitig könnte sich im Programmgebiet noch etwas anderes verändert haben. Eine Richtung dafür kann ich aus dem Material nicht ablesen.\n\n**Tavin:** Die 20 Punkte enthalten auch die Wirkung der Batteriespeicher. Für den Netzausbau allein ist der Wert deshalb wahrscheinlich **zu hoch**. Wie viel auf die Batterien entfällt, weiß ich nicht.\n\n**Finanzierungsform:** Dass der Kredit wirksamer ist, steht **nicht** fest. Neben der Finanzierung unterscheiden sich die Batterien, das Land und der Ausgangswert (32 % gegenüber 54 %).\n\n**D. Empfehlung: Bergplan**\n\n**Einkommensanteile an Doran:**\n- Tavin 2016: 8 000 : 32 000 = 25 %\n- Tavin 2024: 16 800 : 48 000 = 35 %\n\nTavin hat also relativ aufgeholt (+10 Prozentpunkte), der absolute Abstand ist aber von 24 000 € auf 31 200 € gewachsen. Sela blieb bei 10 % (3 200 : 32 000 und 4 800 : 48 000).\n\n**Geld und Lasten:**\n- Bergplan: Sela erhält 27 Mio. €, und Doran trägt die Baukosten.\n- Küstenplan: Tavin erhält 27 Mio. €, zahlt sie aber zurück. Die Baukosten tragen letztlich Tavins Stromkunden. Doran streckt das Geld vor und verzichtet auf Zinsen.\n- Rate: 27 : 9 = **3 Mio. € pro Jahr**. Vom Überschuss bleiben 3,6 − 3 = **0,6 Mio. €**.\n\n**Abwägung:** Mein Maßstab ist Leistungsfähigkeit und Bedürftigkeit, und er spricht für Sela. Sela ist viel ärmer, hat nicht aufgeholt und kann aus seinen Erlösen nur den Betrieb zahlen, also keinen Kredit bedienen. Dazu passt auch das Verursacherprinzip: Doran hat am meisten ausgestoßen und trägt beim Bergplan die Kosten. Bei der Wirksamkeit sieht der Küstenplan auf den ersten Blick besser aus (20 gegenüber 12 Punkten). Neue Batterien sind dort aber nicht vorgesehen, deshalb darf man die 20 Punkte nicht erwarten.\n\n**Einwand:** Beim Küstenplan kommen 27 Mio. € zurück und können weitere Klimaprojekte finanzieren, also würde insgesamt mehr Menschen geholfen.\n**Prüfung:** Das ist ein starkes Argument. Das Geld kommt aber nur nach und nach über neun Jahre zurück, und nur, wenn die Überschüsse eintreffen. Der Puffer beträgt bloß 0,6 Mio. € pro Jahr. Außerdem zahlen dafür Tavins Stromkunden, obwohl Tavin weniger verursacht hat als Doran. Deshalb bleibe ich beim Bergplan. Anders würde ich urteilen, wenn gute Belege zeigen, dass der Netzausbau in Tavins Gebiet auch ohne Batterien deutlich mehr bewirkt als in Selas.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**„Strom nach dem Sturm“ hast du damit gemeistert, und das ist gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Küstenpakt und Konsens | 3 / 3 | Du hast Ausbaupflicht, eigenes Ziel und Meldepflicht getrennt geprüft und die Grenzen benannt: Selbstangaben belegen keine Bauarbeiten, und Meldungen müssen nicht vollständig sein. Dorans Verhalten in beiden Runden ist richtig erschlossen. |\n| **B** Kommentar | 3 / 3 | März liegt vor April, deshalb kann der Bericht die Bauplanänderung nicht ausgelöst haben. Den Einfluss auf das Prüfbüro hast du mit dessen Erklärung belegt. Dazu kommen ein abgewogenes Urteil und eine passende Messgröße. |\n| **C** Frühere Programme | 3 / 3 | 12 und 20 Prozentpunkte sowie 39 % stimmen. Du hast erkannt, dass die Batteriespeicher den Wert für Tavin wahrscheinlich nach oben verzerren und dass damit keine Finanzierungsform als besser erwiesen ist. |\n| **D** Empfehlung | 3 / 3 | Aufholen, Rate und Restbetrag sind richtig. Deine Empfehlung stützt sich auf benannte Maßstäbe, du prüfst einen ernsthaften Einwand und sagst, wann du anders urteilen würdest. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Messgröße:** Dort ist es die Dauer der Stromausfälle in den Bergdörfern. Dein Anteil der Haushalte mit Strom am Abend ist genauso gut.\n- **Empfehlung:** Auch der Küstenplan wäre begründbar gewesen. Tavin hat aufgeholt, kann die Raten voraussichtlich tragen, und die Rückzahlungen könnten später ärmeren Ländern helfen. Das setzt voraus, dass man diese Aussicht höher gewichtet als den sichereren Nutzen in Sela.\n\nAls Nächstes käme **„Grundrechtecharta und Grundgesetz unterscheiden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 24.7
+   }
+  }
+ ]
+}

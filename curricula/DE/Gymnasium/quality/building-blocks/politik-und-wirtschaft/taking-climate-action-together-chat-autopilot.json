@@ -1,0 +1,793 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "c7443bda-ff56-551a-9170-e11494928e7f",
+ "label": "taking-climate-action-together",
+ "title": "Das Klima gemeinsam schützen",
+ "taskId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+ "contentSha256": "sha256:f4949faadcb1323e7ef50d5fc3aeb33a5c84469b5edc82e7ef0850bb64be182c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 101,
+   "firstGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+   "chosenBy": "backend",
+   "startedInTurn": 100
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+     "completed": true,
+     "turn": 104,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+     "completed": true,
+     "turn": 108,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 105,
+   "conversation": 21,
+   "stoppedAtGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 106,
+   "newLearningSession": true,
+   "resumedAtGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8863e621cf77cde87b77cfee3b75d327d5ea19ac049fb2e65160f5ad1d3e4103",
+    "rubricRevision": "sha256:ee2cbfc4eabb3b6ea29b393a73a9b6f9c99877779fc41610cf52324c1b150036",
+    "fingerprint": "sha256:18f1b06d4cd33e28ad7573353051afa21e3bc7c1a9a11a920102e6af291205a1",
+    "passedAt": "2027-01-01T11:44:45.593459Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 109,
+   "taskCoverage": 1,
+   "handedInTurn": 110,
+   "evaluatedInTurn": 110,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 110,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 110,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8863e621cf77cde87b77cfee3b75d327d5ea19ac049fb2e65160f5ad1d3e4103",
+    "rubricRevision": "sha256:ee2cbfc4eabb3b6ea29b393a73a9b6f9c99877779fc41610cf52324c1b150036",
+    "fingerprint": "sha256:18f1b06d4cd33e28ad7573353051afa21e3bc7c1a9a11a920102e6af291205a1",
+    "passedAt": "2027-01-01T11:44:45.593459Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+   "toTitle": "Ziele und Ergebnisse der europäischen Einigung beurteilen",
+   "to": {
+    "block": "why-european-countries-came-together",
+    "unitId": "9d22c46e-9f22-51b4-a33b-de062a79e412"
+   },
+   "turn": 110,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 100,
+   "goalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 104,
+   "goalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 110,
+   "goalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:42:16.702Z",
+   "endedAt": "2027-01-01T11:43:07.497Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:43:08.713Z",
+   "endedAt": "2027-01-01T11:44:52.362Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b642f7ae-eab8-53af-9a5e-420f6083637c": "Gemeinsames Handeln der Staaten begründen",
+  "86aeecae-6cfa-5f96-a1b1-dbf1613045f3": "Beiträge zum Klimaschutz beurteilen",
+  "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71": "Neue Trikots für die Schulmannschaften",
+  "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd": "Ziele und Ergebnisse der europäischen Einigung beurteilen",
+  "193f8512-c785-5bf3-8db2-70ca11d50dcd": "Eine Schulband auf den Handys der Welt"
+ },
+ "cost": {
+  "coachUsd": 0.5443,
+  "learnerUsd": 0.1215,
+  "totalUsd": 0.6658
+ },
+ "startedAt": "2027-01-01T11:42:16.702Z",
+ "finishedAt": "2027-01-01T11:44:52.362Z",
+ "transcript": [
+  {
+   "index": 100,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Fünf Meldungen, fünf Seiten**\n1. **Wirtschaftlich:** Der Videodienst bezahlt das Filmteam für jede Staffel. Hier geht es um Geld für eine Arbeit. Das Geld fließt **von L nach K**, weil der Dienst aus L ist und das Team in K dreht.\n2. **Kulturell:** Jugendliche in M übernehmen den Gruß und wandeln ihn ab. Ein Brauch oder eine Sprechweise verbreitet sich und verändert sich dabei.\n3. **Politisch:** Drei Regierungen vereinbaren Regeln zu den Arbeitszeiten. Es wird gemeinsam entschieden, was für die jugendlichen Darsteller gilt.\n4. **Ökologisch:** Die Abgase der Diesel-Stromerzeuger verschmutzen die Luft, also verändert sich die Umwelt.\n5. **Sozial:** Jugendliche aus L und M lernen sich kennen und helfen sich bei Schulaufgaben. Ihr Umgang miteinander verändert sich.\n\n**B. Die Stimmen**\nDen Auftrag für die zweite Staffel bekam **das Studio aus L**. Es wurde genau eines von zwei Angeboten gewählt, nur das gewählte Studio bekam Geld, und alle Rechnungen sind bezahlt. Das Studio in M bekam nichts. Also wurde es nicht gewählt, denn sonst hätte es bezahlt werden müssen. Dann bleibt nur das Studio aus L.\n\nEin größeres Publikum sichert dem Studio in M keinen Auftrag, weil der Videodienst entscheidet, wer aufnimmt, und nicht die Zuschauer. Die Figuren können auch dann die Sprache von M sprechen, wenn ein Studio aus einem anderen Land das aufnimmt. Dass mehr Leute in M zuschauen, heißt also nicht, dass in M mehr Geld oder Arbeit ankommt.\n\nZum Preis: Man weiß, dass das Angebot aus L günstiger war. Dass es **deswegen** gewählt wurde, steht aber nicht da. Der Preis ist ein möglicher Grund, aber es könnte zum Beispiel auch an der Qualität oder an Terminen gelegen haben.\n\n**C. Die Handys**\nRechnung: 48 − 35 = **13 Geräte** landen auf dem Müllplatz. Probe: 35 + 13 = 48.\n\n- **Händler (L):** Er hat einen Vorteil, weil er den Rücktransport spart. Auch um die kaputten Geräte muss er sich nicht mehr kümmern. Eine Last für ihn wird nicht genannt.\n- **Jugendliche im Club (K):** Sie können 35 Handys kostenlos ausleihen.\n- **Dorf (K):** Es hat eine Last und laut Material keinen Vorteil.\n\nSo wird aus der ökologischen Folge eine soziale: Die 13 Geräte liegen auf einem ungesicherten Müllplatz, Schadstoffe gelangen in den Bach (ökologisch), und deshalb müssen die Menschen Wasser von weiter her holen. Das kostet Zeit und Kraft und verändert ihren Alltag (sozial).\n\n**D. Urteil**\nDie Begründung des Händlers reicht nicht. „Kostet den Club nichts“ betrifft nur den Preis für den Club. Nicht alle Geräte funktionieren, und „die Menschen in K“ sind nicht nur der Club. Das Dorf trägt Kosten, auch wenn es sie nicht mit Geld bezahlt.\n\nVorteil: Jugendliche können 35 Geräte kostenlos nutzen, auch wenn sie sich selbst vielleicht keins leisten könnten. Nachteil: Das Dorf muss sein Wasser von weiter her holen.\n\nIch finde, der Club sollte die nächste Lieferung **unter denselben Bedingungen nicht annehmen**. Das Wasser wiegt für mich schwerer, weil man es jeden Tag braucht und die Menschen im Dorf nicht einfach darauf verzichten können. Auf ein Leihhandy kann man eher verzichten. Außerdem hat das Dorf von den Handys laut Material nichts.\n\nMein Urteil würde sich ändern, wenn der Händler die Geräte vorher prüft, nur funktionierende liefert und später kaputte wieder zurücknimmt und fachgerecht entsorgt. Dann würde ich für die Annahme stimmen. Der schon entstandene Schaden am Bach wäre damit aber noch nicht behoben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung beherrschst du dieses Ziel, und es ist gespeichert.\n\n| Teil | Punkte | Was gelungen ist |\n|---|---|---|\n| **A** | 3 / 3 | Alle fünf Seiten passen und sind am jeweiligen Vorgang begründet. Die Zahlung fließt richtig von L nach K. |\n| **B** | 3 / 3 | Du hast das Studio in L sauber aus Auswahl und Bezahlung erschlossen. Du hast erklärt, warum ein größeres Publikum M keinen Auftrag sichert, und den Preis als möglichen, aber unbelegten Grund erkannt. |\n| **C** | 3 / 3 | Du hast Händler, Club und Dorf verglichen, den Weg vom Müll über den Bach zum längeren Wasserholen erklärt und 13 Geräte richtig berechnet. |\n| **D** | 3 / 3 | Du hast die Begründung des Händlers geprüft, Vorteil und Nachteil gewichtet, klar entschieden und eine konkrete Änderung genannt. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich liegst du sehr nah daran. Sie zeigt auch, dass in D das Gegenteil vertretbar wäre: annehmen, weil der kostenlose Zugang zu Handys Jugendlichen Möglichkeiten eröffnet, die sie sonst vielleicht nicht hätten. Das Dorf hat immerhin noch eine andere Wasserquelle. Ablehnen müsste man dann etwa, wenn die Menschen dort trotz des weiteren Wegs zu wenig Wasser bekämen. Entscheidend ist die Begründung, nicht welche Seite man wählt.\n\nBesonders stark fand ich deinen Hinweis, dass bessere Bedingungen bei künftigen Lieferungen den schon entstandenen Schaden am Bach nicht beheben.\n\nAls Nächstes käme **„Gemeinsames Handeln der Staaten begründen“**. Dabei geht es am Beispiel Klimaschutz darum, was ein Staat allein regeln kann und wofür Staaten sich einigen müssen.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gemeinsames Handeln der Staaten begründen\n\nEs geht darum, was ein Staat allein regeln kann, wofür er andere braucht und warum eine Einigung oft schwer ist.\n\n**Ein erfundener Fall:** Im Land A kommt der Strom für die Schulen aus einem Kohlekraftwerk. Die Regierung will es durch Windräder ersetzen. Im Nachbarland B laufen die Kohlekraftwerke weiter, denn die Regierung dort möchte ihr Geld lieber zuerst für Schulen ausgeben.\n\n**Was meinst du: Lohnt sich der Wechsel in A trotzdem, und was kann A dabei nicht allein erreichen?**\n\nEine erste Vermutung mit kurzer Begründung reicht. Wenn du lieber erst eine Erklärung möchtest oder hier schon einmal etwas bearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Wechsel lohnt sich trotzdem, weil A dann selbst weniger CO₂ ausstößt und die Luft vor Ort sauberer wird. Den Klimawandel kann A aber nicht allein aufhalten, weil sich CO₂ weltweit verteilt und B mit seinen Kohlekraftwerken weiter welches ausstößt.",
+   "coach": [
+    "Da liegst du richtig: A kann über seine eigenen Kraftwerke entscheiden, aber nicht über die in B. Deshalb kann A den Klimawandel nicht allein aufhalten.\n\nZwei Dinge möchte ich genauer fassen:\n- **Fürs Klima** zählt, ob durch den Wechsel *weltweit* weniger CO₂ entsteht. Davon profitiert dann auch B.\n- **Saubere Luft vor Ort** kann ein zusätzlicher Vorteil sein, weil beim Kohleverbrennen auch Schadstoffe entstehen. Das ist aber etwas anderes als die Klimawirkung von CO₂.\n\nPrüf das jetzt an einem neuen Fall. Fang mit **a) und b)** an, c) und d) folgen danach.\n\n### Tomaten im Winter\n\nIn den erfundenen Ländern L und M wachsen im Winter Tomaten in beheizten Gewächshäusern. Die Länder gehören keinem gemeinsamen Emissionshandel an. Alle Zahlen sind Modelldaten.\n\nBisher erzeugt ein Betrieb in L die gesamte Winterlieferung für eine Ladenkette. Dabei entstehen durch die Heizung 96 Tonnen Kohlendioxid. Nun begrenzt L den Ausstoß der Heizungen im eigenen Land. Der Betrieb dämmt die Gewächshäuser und liefert nur noch einen Teil der Tomaten. Dabei entstehen 38 Tonnen Kohlendioxid.\n\nDen Rest der bisherigen Lieferung kauft die Ladenkette jetzt in M. Für diesen zusätzlichen Auftrag entstehen dort 46 Tonnen Kohlendioxid. Die Ladenkette verkauft insgesamt gleich viele Tomaten. Alle übrigen Emissionen bleiben gleich.\n\n**a)** Berechne, um wie viel der Ausstoß in L sinkt und um wie viel er weltweit sinkt. Erkläre den Unterschied.\n\n**b)** Die Regierung von L möchte, dass auch die Gewächshäuser in M weniger ausstoßen. Erkläre, was L selbst regeln kann und wofür es eine Vereinbarung mit M braucht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Rückgang in L: 96 t − 38 t = **58 t**\n- Weltweit nachher: 38 t + 46 t = 84 t\n- Rückgang weltweit: 96 t − 84 t = **12 t**\n- Probe: 58 t − 46 t = 12 t, passt.\n\nDer Unterschied kommt daher, dass ein Teil der Produktion nur nach M gewandert ist. In L fallen diese Emissionen weg, in M entstehen aber 46 t neu. Fürs Klima zählen deshalb nur die 12 t.\n\n**b)** L kann selbst Regeln für die Gewächshäuser im eigenen Land machen, zum Beispiel eine Obergrenze für den Ausstoß oder Vorgaben zur Dämmung. Den Betrieben in M kann L aber nichts vorschreiben, weil L dort keine Gesetze machen darf. Damit auch M den Ausstoß begrenzt, braucht es eine Vereinbarung, der M zustimmt, zum Beispiel gemeinsame Höchstwerte, die in beiden Ländern kontrolliert werden.\n\nIch überlege noch: Könnte L nicht auch für Tomaten aus M an der Grenze eine Abgabe verlangen? Das wäre doch etwas, das L allein entscheidet, oder?",
+   "coach": [
+    "a) und b) stimmen. Du hast richtig gerechnet, die Verlagerung erkannt und sauber getrennt, was L selbst regeln kann und wofür M zustimmen muss.\n\n**Zu deiner Frage:** Ja, das ist ein guter Einwand. Wenn L nicht durch Handelsabkommen oder einen Staatenverbund gebunden ist, kann es eine Abgabe auf Einfuhren selbst beschließen. Damit regelt L aber nur, **was beim Verkauf in L gilt**, nicht, was M in seinen Gewächshäusern erlaubt.\n\n- Die Abgabe kann die Verlagerung bremsen und M einen Anreiz geben, klimaschonender zu produzieren.\n- Tomaten, die M selbst isst oder in andere Länder verkauft, erfasst sie nicht.\n- L müsste wissen, wie viel CO₂ bei den Tomaten aus M entstanden ist.\n- M könnte sich wehren, etwa mit eigenen Abgaben auf Waren aus L.\n\nIn der Wirklichkeit gibt es so etwas als CO₂-Grenzausgleich der EU. Er gilt für bestimmte Waren wie Stahl oder Zement, nicht für Tomaten. Beschlossen hat ihn die EU gemeinsam, ein einzelner Mitgliedstaat kann so etwas an seiner Grenze nicht allein einführen.\n\nJetzt der Rest:\n\n**c)** M lehnt zunächst eine gemeinsame Obergrenze ab. Die Regierung erklärt, sie wolle die zusätzlichen Aufträge behalten. Außerdem sei der Umbau für ihre Betriebe teuer. Erkläre aus Sicht von M zwei Vorteile des Abwartens. Was könnte geschehen, wenn beide Regierungen so denken?\n\n**d)** Beide Länder einigen sich später auf einen gemeinsamen Emissionshandel nach dem Vorbild der EU. Ein Betrieb in L verkauft ungenutzte Zertifikate an einen Betrieb in M. Ein Schüler meint, dadurch steige die gemeinsame Obergrenze. Prüfe seine Aussage und erkläre, wie beide Länder diese Grenze tatsächlich senken können.\n\n*Kurz zur Erinnerung: Zertifikate sind handelbare Rechte, eine bestimmte Menge Treibhausgase auszustoßen.*"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Aus Sicht von M hat das Abwarten diese Vorteile:\n1. M behält die zusätzlichen Aufträge aus L. Damit bleiben Einnahmen und Arbeitsplätze im Land.\n2. M spart die Kosten für den Umbau und kann weiter billiger liefern als die Betriebe in L. Vom geringeren Ausstoß in L profitiert M beim Klima trotzdem mit.\n\nWenn beide Regierungen so denken, wartet jede darauf, dass die andere handelt. L wird dann vielleicht auch keine strengeren Regeln mehr machen oder sie wieder lockern, weil sonst noch mehr Aufträge abwandern. Am Ende sinkt der weltweite Ausstoß kaum, und den Schaden durch den Klimawandel tragen beide, obwohl beide mit einer Einigung besser dran sein könnten.\n\n**d)** Die Aussage stimmt nicht. Beim Verkauf wechseln die Zertifikate nur den Besitzer. Der Betrieb in M darf dann mehr ausstoßen, der Betrieb in L dafür entsprechend weniger, weil er diese Zertifikate nicht mehr hat.\nBeispiel: Beide haben je 50 Zertifikate (1 Zertifikat = 1 t), zusammen 100. Verkauft L 10 an M, hat L 40 und M 60, zusammen immer noch 100.\n\nSenken können beide Länder die Obergrenze, indem sie gemeinsam beschließen, weniger neue Zertifikate auszugeben, zum Beispiel jedes Jahr ein Stück weniger. Das muss dann auch kontrolliert werden, und wer ohne Zertifikat ausstößt, muss eine Strafe zahlen.",
+   "coach": [
+    "Richtig gut gelöst. Nach meiner Einschätzung beherrschst du **„Gemeinsames Handeln der Staaten begründen“**, und das ist jetzt gespeichert.\n\n- **Eigene und gemeinsame Regeln:** Du hast klar getrennt, was L allein regeln kann und wofür M zustimmen muss.\n- **Verlagerung:** Du hast gezeigt, warum in L 58 t wegfallen, weltweit aber nur 12 t.\n- **Warum die Einigung schwer ist:** Du hast die Vorteile des Abwartens für M erklärt und was passiert, wenn beide warten.\n- **Emissionshandel:** Dein Zahlenbeispiel zeigt gut, dass der Handel die Zertifikate nur anders verteilt und die Obergrenze erst durch einen gemeinsamen Beschluss sinkt.\n\nAls Nächstes käme **„Beiträge zum Klimaschutz beurteilen“**: Wer sollte wie viel beitragen, Einzelne, Unternehmen, Staaten oder die EU?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Gemeinsames Handeln der Staaten begründen“ ist gespeichert.\n\nWenn du wiederkommst, kannst du mit „Beiträge zum Klimaschutz beurteilen“ weitermachen. Falls deine Lernsitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beiträge zum Klimaschutz beurteilen\n\nAm Ende kannst du begründen, **ob jemand mehr für den Klimaschutz beitragen sollte und wer**. Dazu ein Fall:\n\n> Leas Handy funktioniert noch gut, nur der Akku hält kaum bis zum Mittag. Er ist fest verklebt, und der Austausch kostet fast so viel wie ein neues Handy.\n\n**Warum geht das das Klima an?** Für ein neues Handy werden Rohstoffe gewonnen, Teile hergestellt und transportiert. Dabei entstehen Treibhausgase. In unserem erfundenen Fall verursacht ein Ersatzakku samt Einbau viel weniger davon. Die Reparatur hilft also dem Klima, wenn Lea deshalb kein neues Handy kauft.\n\nBei jedem Vorschlag kannst du drei Seiten prüfen:\n- **ökologisch:** Was bedeutet er für Klima und Natur?\n- **sozial:** Was ändert sich für Menschen im Alltag?\n- **wirtschaftlich:** Wer gibt Geld aus, wer nimmt ein oder spart?\n\n**Dein erster Gedanke:** Wer außer Lea könnte dafür sorgen, dass sie ihr Handy länger nutzt? Nenne eine Maßnahme und überlege, welche Folgen sie hätte. Es muss noch nicht perfekt sein.\n\nFalls du an diesem Ziel schon gearbeitet hast, schreib mir kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Gedanke: Der Hersteller könnte das Handy so bauen, dass man den Akku selbst oder günstig wechseln kann, oder der Staat schreibt das vor. Ökologisch werden dann weniger neue Handys gebraucht, sozial spart Lea Geld, aber wirtschaftlich verkaufen die Hersteller weniger neue Geräte, während Werkstätten mehr Aufträge bekommen.",
+   "coach": [
+    "**Ein guter Start.** Du nennst zwei Akteure, Hersteller und Staat, und prüfst alle drei Seiten. Besonders gut ist, dass du auch zeigst, wer wirtschaftlich gewinnt und wer verliert.\n\nZwei Dinge würde ich ergänzen:\n- **Zeit:** Eine neue Bauweise hilft erst beim nächsten Gerät. Leas jetziger Akku bleibt verklebt.\n- **Kosten:** Dass Lea spart, ist nicht sicher. Der Umbau kostet den Hersteller Geld, und neue Handys könnten dadurch teurer werden.\n\nJetzt kannst du das auf einen neuen Fall anwenden und dabei auch urteilen:\n\n### Mit dem Zug zum Jugendturnier\n\nMannschaften aus mehreren Ländern der EU reisen zu einem erfundenen Jugendturnier. Viele fahren bisher in einzelnen Autos. Im Modell verursacht die Hin- und Rückfahrt pro Person im Auto $54$ Kilogramm Kohlendioxid und im Zug $18$ Kilogramm. Die Fahrkarte kostet $68$ Euro. Der Anteil an den Kosten einer Autofahrt beträgt pro Person $43$ Euro. Alle Zahlen sind Modelldaten.\n\nFür die Reise sind vier Vorschläge im Gespräch:\n- Einzelne Jugendliche wählen den Zug und bezahlen die Fahrkarte selbst.\n- Eine Bahngesellschaft bietet eine Gruppenfahrkarte für $48$ Euro pro Person an. Dafür braucht sie genügend Buchungen, damit sich die Fahrt für sie lohnt.\n- Der Staat bezahlt Jugendlichen mit wenig Geld jeweils $25$ Euro zur normalen Fahrkarte dazu. Das Geld müsste er bei anderen Jugendangeboten einsparen.\n- Die EU könnte ein gemeinsames Buchungssystem für Zugreisen über Grenzen hinweg fördern. Bisher müssen die Mannschaften bei mehreren Bahngesellschaften einzeln buchen. Das neue System würde Geld kosten und keine zusätzlichen Sitzplätze schaffen.\n\n**a)** Berechne die Einsparung an Kohlendioxid pro Person beim Wechsel vom Auto zum Zug. Berechne auch, wie viel eine Person beim normalen Fahrpreis, beim Gruppenpreis und mit der staatlichen Hilfe jeweils mehr oder weniger bezahlt als im Auto. Gruppenpreis und Hilfe sind nicht kombinierbar.\n\n**b)** Erkläre für jeden der vier Vorschläge, wie er zum Klimaschutz beitragen kann und wo seine Wirkung an eine Bedingung gebunden ist. Berücksichtige dabei auch die Kosten und die Möglichkeiten der Jugendlichen, am Turnier teilzunehmen.\n\n**c)** Eine Spielerin sagt: „Wenn die Bahngesellschaft den Gruppenpreis anbietet und die EU das Buchen erleichtert, sparen wir pro Person doppelt so viel Kohlendioxid.“ Prüfe die Aussage.\n\n**d)** Reichen die vorgeschlagenen Beiträge von Staat und Bahngesellschaft aus, oder sollte einer von beiden mehr tun? Wäge einen Grund für einen größeren Beitrag gegen einen Grund dagegen ab. Nutze dabei einen Maßstab der Gerechtigkeit. Entscheide und nenne eine Bedingung, unter der du anders urteilen würdest.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen. Stichpunkte reichen bei b), wenn die Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Rechnung**\n\n- CO₂-Einsparung pro Person: 54 kg − 18 kg = **36 kg** (Hin- und Rückfahrt)\n- Normalpreis: 68 € − 43 € = **25 € mehr** als im Auto\n- Gruppenpreis: 48 € − 43 € = **5 € mehr**\n- Mit staatlicher Hilfe: 68 € − 25 € = 43 €, also **0 € Unterschied** (nur für Jugendliche mit wenig Geld)\n\nProbe: 43 + 25 = 68, 43 + 5 = 48, 18 + 36 = 54.\n\n**b) Die vier Vorschläge**\n\n- **Selbst zahlen:** Jeder Wechsel spart 36 kg. Bedingung: Man kann und will 25 € mehr zahlen, und der Zug passt zeitlich. Wer wenig Geld hat, könnte vom Turnier ausgeschlossen werden, wenn der Zug verlangt wird.\n- **Gruppenfahrkarte:** Der Zug wird fast so günstig wie das Auto, deshalb steigen wahrscheinlich mehr um. Bedingung: Es gibt genügend Buchungen und Sitzplätze. Die Bahn nimmt pro Person 20 € weniger ein als beim Normalpreis, gewinnt aber vielleicht zusätzliche Kunden. Für ganz Arme können auch 5 € mehr noch zählen.\n- **Staatliche Hilfe:** Der Zug kostet so viel wie das Auto, das hilft bei der Teilnahme. Bedingung: Die Hilfe erreicht die Richtigen, und sie fahren deshalb Zug. Wer sowieso Zug gefahren wäre, bekommt Geld, ohne dass zusätzlich CO₂ gespart wird. Die 25 € pro Person fehlen bei anderen Jugendangeboten.\n- **EU-Buchungssystem:** Das Buchen wird einfacher, dadurch fahren vielleicht mehr Mannschaften Zug. Bedingung: Die schwierige Buchung war wirklich das Hindernis, die Bahnen machen mit und es sind Plätze frei. Es kostet Geld, schafft keine Sitze und macht die Fahrkarte nicht billiger.\n\n**c) Aussage der Spielerin**\n\nDie Aussage ist falsch. Wer vom Auto in den Zug wechselt, spart 36 kg, egal wie teuer die Karte ist oder wie man bucht. Für 72 kg müsste man 72 kg weniger als 54 kg ausstoßen, das geht bei dieser Fahrt nicht. Beide Maßnahmen können aber dazu führen, dass **mehr Personen** umsteigen. Dann steigt die gesamte Einsparung. Ob sie sich verdoppelt, weiß man aus den Daten nicht. Außerdem sinkt der CO₂-Ausstoß im Auto nur, wenn dadurch wirklich Autofahrten wegfallen oder weniger Autos fahren.\n\n**d) Urteil**\n\nMaßstab: Gerechtigkeit nach Leistungsfähigkeit und gleiche Chancen auf Teilnahme.\n\n- Dafür, dass der Staat mehr tut: Klimaschutz nützt allen, und Jugendliche haben wenig eigenes Geld. Die Kosten sollten nicht davon abhängen, ob die Familie sich den Zug leisten kann.\n- Dagegen: Das Geld fehlt bei anderen Jugendangeboten, die vielleicht gerade ärmeren Jugendlichen helfen.\n\nIch finde, die Beiträge **reichen zunächst aus**, wenn die Bahn den Gruppenpreis wirklich anbietet. Mit der Hilfe zahlen Jugendliche mit wenig Geld nicht mehr als im Auto, sie haben also keinen Nachteil. Mehr Staatsgeld würde vor allem anderswo fehlen.\n\nAnders würde ich urteilen, wenn die Gruppenfahrt nicht zustande kommt und viele, die knapp über der Grenze für die Hilfe liegen, sich die 25 € mehr nicht leisten können. Dann sollte der Staat den Kreis der Geförderten erweitern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Beiträge zum Klimaschutz beurteilen“ hast du gemeistert, und es ist gespeichert.**\n\n- **a)** Alle Werte stimmen. Du hast auch richtig beachtet, dass die Hilfe nur für Jugendliche mit wenig Geld gilt.\n- **b)** Du nennst bei allen vier Vorschlägen Wirkung, Bedingung und Folgen. Sehr gut ist der Hinweis, dass ein Zuschuss für Leute, die ohnehin Zug fahren, kein zusätzliches CO₂ spart.\n- **c)** Richtig: Zwei Maßnahmen für dieselbe Fahrt verdoppeln die 36 kg nicht. Du trennst sauber zwischen der Einsparung pro Person und der Zahl der Umsteigenden.\n- **d)** Du wägst beide Seiten nach klaren Maßstäben ab, entscheidest und nennst eine passende Bedingung.\n\n**Ein Tipp für noch stärkere Urteile:** Du hast vor allem den Staat abgewogen. Bei der Bahn könntest du ausdrücklich fragen, ob ihr ein noch niedrigerer Preis zuzumuten wäre. Dafür spricht, dass beim Gruppenpreis noch 5 € Mehrkosten bleiben. Dagegen spricht, dass sich die Fahrt für sie lohnen muss.\n\nIst es okay, wenn wir zum nächsten Thema weitergehen, oder möchtest du noch bei Fragen hierzu bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "86aeecae-6cfa-5f96-a1b1-dbf1613045f3",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neue Trikots für die Schulmannschaften\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\n**Wie die Trikots entstehen**\n\nIn vier erfundenen Staaten A, B, C und D außerhalb der EU färben Fabriken Stoff für Schultrikots. Eine Handelskette kauft den Stoff ein und verkauft die fertigen Trikots in der EU. Die Fabriken erhitzen das Wasser zum Färben mit Kohle. Neue Anlagen könnten dafür Strom aus Windkraft nutzen. Bei gleicher Stoffmenge entstünden dadurch deutlich weniger Treibhausgase.\n\n**Aus den Verhandlungen der vier Staaten**\n\nAlle wollen den Ausstoß beim Färben senken. A und B können ihre Fabriken beim Umbau finanziell unterstützen. In C und D wäre das nur durch Kürzungen bei anderen Aufgaben möglich.\n\nDie Handelskette kann ihre Aufträge kurzfristig in jedes der vier Länder verlegen. Bisher kauft sie dort, wo der Stoff am billigsten ist. Wer zuerst umbaut, muss zunächst höhere Preise verlangen.\n\nDie Verhandlungen enden ohne gemeinsamen Starttermin.\n\n**Vorschläge für die nächste Runde**\n\n- Die Handelskette könnte den umgebauten Fabriken langfristig Aufträge zu höheren Preisen zusichern. Sie würde die Mehrkosten aus ihrem Gewinn bezahlen.\n- Die EU könnte für alle Trikots auf ihrem Markt eine gemeinsame Obergrenze für den Ausstoß beim Färben je Trikot festlegen. Fabriken ohne Umbau könnten diese Grenze nicht einhalten. In C und D hängen viele Arbeitsplätze von den Verkäufen in die EU ab.\n- Wer ein Trikot vorbestellt, könnte einen Aufpreis zahlen. Die Handelskette würde dieses Geld vor dem Umbau an die Fabriken weitergeben, damit sie neue Anlagen kaufen können. Manche Jugendliche könnten sich diese Trikots dann nicht leisten.\n- Staat C könnte den Umbau seiner Fabriken bezahlen. Dafür müsste er die Zuschüsse für Schulbusse kürzen. Die Fahrkarten würden teurer.\n\n**A.** Eine Fabrik in A färbt Stoff für Trikots, die teils in der EU, teils in A an Schulmannschaften verkauft werden. Erkläre, was die vorgeschlagene EU-Regel für beide Teile der Produktion bedeuten würde. Was kann A beim Färben allein regeln und was können die vier Staaten nur gemeinsam für alle ihre Fabriken festlegen? Erkläre mit der Wirkung von Treibhausgasen, wann und warum der Umbau in A auch Menschen außerhalb von A nützt. Ist die weltweite Einsparung immer genauso groß wie die in A? Nenne einen konkreten Grund, warum sie geringer ausfallen könnte.\n\n**B.** Die vier Staaten haben sich auf keinen gemeinsamen Starttermin geeinigt. Welche Hindernisse erklären das? Erkläre für A oder B das Risiko bei den Aufträgen und für C oder D das Problem einer staatlichen Finanzierung des Umbaus. Erkläre auch, welchen Vorteil ein abwartender Staat vom Klimaschutz der anderen hat. Entwickle einen Vorschlag für eine Vereinbarung, die beide Hindernisse berücksichtigt. Nenne außerdem eine Möglichkeit, die Einhaltung zu prüfen.\n\n**C.** Vergleiche die Vorschläge der Handelskette und der EU. Erkläre für jeden Vorschlag, wie er den Ausstoß senken könnte, welche wirtschaftliche Folge er hätte und was er für Beschäftigte in C und D bedeuten könnte. Beurteile, welcher Vorschlag Klimaschutz und sichere Arbeitsplätze eher verbindet. Du kannst dein Urteil an eine Bedingung knüpfen. Begründe, welche Folge für dein Urteil den Ausschlag gibt. Nenne bei einem Vorschlag deiner Wahl einen Nachteil und eine Änderung, die ihn abschwächen würde.\n\n**D.** Eine Schülersprecherin sagt: „Wer ein Trikot kauft, entscheidet über dessen Herstellung. Deshalb sollten allein die Käuferinnen und Käufer den Umbau bezahlen.“ Prüfe diese Begründung. Vergleiche den Aufpreis mit dem Vorschlag für Staat C. Erkläre bei beiden, wie sie zum Klimaschutz beitragen könnten und wen die Kosten im Alltag treffen. Begründe, ob jemand von den vier Beteiligten mehr beitragen sollte als vorgeschlagen und, wenn ja, wer. Wäge dafür zwei Gründe aus dem Material gegeneinander ab und nutze mindestens einen Maßstab der Gerechtigkeit. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. EU-Regel, Zuständigkeit, Wirkung**\n\n- **Teil für die EU:** Diese Trikots dürften nur verkauft werden, wenn die Obergrenze beim Färben eingehalten wird. Die Fabrik müsste also umbauen oder den EU-Markt verlieren.\n- **Teil für A:** Für diese Trikots gilt die EU-Regel nicht, weil sie nicht auf dem EU-Markt verkauft werden. Die Fabrik könnte diesen Stoff weiter mit Kohle färben, wenn sich beides trennen lässt.\n- **A allein** kann Regeln für alle Fabriken auf seinem eigenen Gebiet machen, auch für den Verkauf im Inland, und den Umbau fördern. Für B, C und D kann A nichts vorschreiben. Einen Standard oder Starttermin für alle Fabriken der vier Staaten können nur die vier gemeinsam vereinbaren.\n- **Nutzen außerhalb von A:** Treibhausgase verteilen sich in der Atmosphäre und wirken weltweit auf das Klima. Wenn in A durch den Umbau wirklich weniger ausgestoßen wird als vorher, nützt das deshalb auch Menschen anderswo.\n- **Weltweit nicht immer gleich viel:** Die Handelskette könnte Aufträge von A, wo der Stoff erst teurer wird, nach C verlegen, wo weiter mit Kohle gefärbt wird. Dann sinkt der Ausstoß in A, steigt aber in C. Die weltweite Einsparung ist dann kleiner oder sogar null.\n\n**B. Warum kein Starttermin**\n\n- **Risiko bei den Aufträgen (A):** Baut A zuerst um, muss es höhere Preise verlangen. Die Kette kauft bisher am billigsten und kann schnell wechseln. A könnte Aufträge und Arbeitsplätze verlieren.\n- **Finanzierung (C):** C könnte den Umbau nur bezahlen, wenn es bei anderen Aufgaben kürzt, z. B. bei Schulbussen.\n- **Vorteil des Abwartens:** Wer wartet, profitiert auch vom geringeren Ausstoß der anderen, zahlt selbst nichts und bleibt billiger.\n\n**Vorschlag:** Alle vier vereinbaren denselben Starttermin, z. B. in drei Jahren, mit Zwischenschritten. Keiner hat dann innerhalb der vier einen Preisvorteil. A und B zahlen zusätzlich in einen gemeinsamen Fonds, aus dem C und D einen Teil des Umbaus bekommen. Das Geld wird in Raten ausgezahlt, wenn ein Schritt erreicht ist.\n\n**Prüfung:** Unabhängige Prüfer besuchen die Fabriken, auch unangekündigt, und vergleichen Kohle- und Stromrechnungen mit der gefärbten Stoffmenge.\n\nGrenze des Vorschlags: Die Kette könnte trotzdem in ein fünftes Land ausweichen. A und B müssten außerdem bereit sein, mehr zu zahlen.\n\n**C. Handelskette oder EU**\n\n| | Handelskette | EU-Regel |\n|---|---|---|\n| Ausstoß | sinkt, weil sich der Umbau durch sichere Aufträge lohnt | sinkt, weil alle Trikots für die EU die Grenze einhalten müssen |\n| Wirtschaft | Kette hat weniger Gewinn, Fabriken haben Planungssicherheit | Fabriken haben Umbaukosten, Trikots werden vielleicht teurer |\n| Beschäftigte in C und D | sicherer, wenn ihre Fabriken Zusagen bekommen, sonst wandern Aufträge ab | gefährdet, wenn der Umbau nicht bezahlt werden kann |\n\n**Urteil:** Der Vorschlag der Handelskette verbindet Klimaschutz und Arbeitsplätze eher, **wenn** die Zusagen vertraglich fest sind und auch Fabriken in C und D einschließen. Den Ausschlag gibt für mich, dass C und D den Umbau schwer selbst bezahlen können und dort viele Jobs an den Verkäufen hängen. Die EU-Regel wirkt zwar verbindlicher und auf mehr Trikots, kann aber gerade diese Jobs kosten.\n\n**Nachteil und Änderung (EU-Regel):** Nachteil ist der mögliche Verlust von Arbeitsplätzen. Abschwächen könnte man ihn durch eine Übergangsfrist und Geld der EU für den Umbau in C und D.\n\n**D. Sollen allein die Käufer zahlen?**\n\n**Die Begründung überzeugt mich nicht.** Käufer entscheiden mit, ob sie ein Trikot kaufen. Wie gefärbt wird, bestimmen aber auch die Fabriken, die Kette durch ihre Aufträge und die Staaten und die EU durch Regeln. Oft kann man beim Schultrikot nicht einmal frei wählen. Aus „mitentscheiden“ folgt also nicht „allein bezahlen“.\n\n- **Aufpreis:** Die Fabriken bekommen vor dem Umbau Geld für neue Anlagen. Das wirkt nur, wenn genug Leute vorbestellen und wirklich umgebaut wird. Die Kosten treffen die Käufer, und manche Jugendliche könnten sich das Trikot nicht leisten.\n- **Staat C:** Die Fabriken können ohne eigene hohe Kosten umbauen, dadurch sinkt der Ausstoß. Die Kosten treffen Familien, die auf Schulbusse angewiesen sind, durch teurere Fahrkarten, auch wenn sie nie ein solches Trikot kaufen.\n\n**Wer sollte mehr tun?** Die **Handelskette**. Sie sollte neben den höheren Preisen auch einen Teil der Anfangskosten des Umbaus in C und D bezahlen.\n\n- **Dafür:** Sie verdient am Verkauf und hat durch ihre Aufträge großen Einfluss. Nach Leistungsfähigkeit und Verursachung ist es gerechter, wenn sie zahlt, als ärmere Familien in C.\n- **Dagegen:** Sie trägt laut Vorschlag schon die Mehrkosten aus ihrem Gewinn. Wird es ihr zu teuer, könnte sie ihre Aufträge woandershin verlegen.\n\nFür mich wiegt das Dafür schwerer, weil die Familien in C weniger Möglichkeiten haben, die Kosten zu tragen.\n\n**Anders urteilen würde ich**, wenn der Gewinn der Kette so klein ist, dass sie den zusätzlichen Beitrag nicht tragen kann. Dann sollte eher die EU den Umbau mitfinanzieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nDie Prüfung „Neue Trikots für die Schulmannschaften“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** EU-Regel und Wirkung | 3 / 3 | Du unterscheidest nach dem Verkaufsort und trennst, was A allein und was die vier Staaten nur gemeinsam regeln können. Die Verlagerung von Aufträgen erklärt, warum weltweit weniger eingespart werden kann. |\n| **B** Verhandlungen | 3 / 3 | Beide Hindernisse und der Vorteil des Abwartens sind klar. Dein Fonds mit Ratenzahlung setzt an den Hindernissen an, und die Kontrolle passt. |\n| **C** Vergleich | 3 / 3 | Beide Vorschläge sind nach Ausstoß, Wirtschaft und Arbeitsplätzen verglichen. Dein Urteil hat eine klare Bedingung und einen ausschlaggebenden Grund. |\n| **D** Wer zahlt? | 3 / 3 | Du begründest, warum Mitentscheiden nicht Alleinzahlen bedeutet, wägst ab und nennst, wann du anders urteilen würdest. |\n\n**Vergleich mit der Musterlösung** (sie ist nur ein möglicher Weg):\n- **Zu C:** Auch das Gegenurteil wäre begründbar. Die EU-Regel hält billigere Kohle-Trikots vom EU-Markt fern. Das kann umgebauten Fabriken in C und D Aufträge sichern, sofern sie den Umbau bezahlen können.\n- **Zu D:** Die Musterlösung schlägt vor, dass die Kette einen Teil des vereinbarten Preises schon vor dem Umbau zahlt. Sie streckt dann Geld vor, statt wie bei dir zusätzlich etwas zu übernehmen.\n\n**Ein Tipp:** In D schreibst du von „ärmeren Familien in C“. Das Material sagt nur, dass der Staat dafür anderswo kürzen müsste und Fahrkarten teurer würden. Genauer wäre: „Familien, die auf den Schulbus angewiesen sind und wenig Geld haben“. Dafür gibt es keinen Punktabzug.\n\nIst es okay, wenn wir zum nächsten Thema weitergehen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+      "expectedStateVersion": 50,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e70be4c9-4f96-5d7b-927f-0dc5c04c2f71",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 22
+   }
+  }
+ ]
+}

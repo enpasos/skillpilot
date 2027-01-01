@@ -1,0 +1,858 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "561b63fa-e35a-5cd1-92bf-03e4978783af",
+ "label": "the-business-of-news-and-media",
+ "title": "Medien als Geschäft",
+ "taskId": "282efc81-4da3-5143-ac43-228dd267ebee",
+ "contentSha256": "sha256:e7fb17eeb37afa63d890fad3161ada73f8fadcf3b1ebc729e357a637bbc132e0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 132,
+   "firstGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+   "chosenBy": "backend",
+   "startedInTurn": 131
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+     "completed": true,
+     "turn": 134,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+     "completed": true,
+     "turn": 139,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 135,
+   "conversation": 28,
+   "stoppedAtGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 29,
+   "turn": 136,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "282efc81-4da3-5143-ac43-228dd267ebee",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6bee34de95ad8e5f7e8443605f63b81402375dd369a14b328330f32df43334c0",
+    "rubricRevision": "sha256:498e2effce9f49081ad7a9feaedb0afde421f90d6d8da53a871b46150ad240f5",
+    "fingerprint": "sha256:12d4cb9843d647d953a06f9cc917a80f9e418e44188237f06473c0008dc7086b",
+    "passedAt": "2027-01-01T12:34:35.529963Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 140,
+   "taskCoverage": 1,
+   "handedInTurn": 141,
+   "evaluatedInTurn": 141,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 141,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 141,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6bee34de95ad8e5f7e8443605f63b81402375dd369a14b328330f32df43334c0",
+    "rubricRevision": "sha256:498e2effce9f49081ad7a9feaedb0afde421f90d6d8da53a871b46150ad240f5",
+    "fingerprint": "sha256:12d4cb9843d647d953a06f9cc917a80f9e418e44188237f06473c0008dc7086b",
+    "passedAt": "2027-01-01T12:34:35.529963Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+   "toTitle": "Einen politischen Diskurs untersuchen",
+   "to": {
+    "block": "a-public-sphere-with-many-audiences",
+    "unitId": "7d7ab4b6-afa0-5503-a01d-b7eb0d970318"
+   },
+   "turn": 141,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 131,
+   "goalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 141,
+   "goalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 28,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:32:01.372Z",
+   "endedAt": "2027-01-01T12:32:41.854Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 29,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:32:42.768Z",
+   "endedAt": "2027-01-01T12:34:44.884Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7889e0d2-9b93-5943-bf47-8608d75a4b57": "Wirtschaftliche Interessen von Medien untersuchen",
+  "b767f309-e590-5790-a9a7-9a36069d58cb": "Regeln für Plattformen beurteilen",
+  "282efc81-4da3-5143-ac43-228dd267ebee": "Wer berichtet noch aus dem Auental?",
+  "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2": "Einen politischen Diskurs untersuchen",
+  "401ac539-78ab-515f-a84f-e9ec914f3221": "Ein Radweg für die Stadt Hafenried",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.6517,
+  "learnerUsd": 0.1575,
+  "totalUsd": 0.8092
+ },
+ "startedAt": "2027-01-01T12:32:01.372Z",
+ "finishedAt": "2027-01-01T12:34:44.884Z",
+ "transcript": [
+  {
+   "index": 131,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erinnerung: zwei Modelle**\n\nBisherige Teilnahmequoten:\n- West: 144/400 = 36 %\n- Ost: 96/800 = 12 %\n- Gesamt: 240/1200 = 20 %\n\nBisherige Stimmen: Kanalweg 108 + 24 = 132, Ring 36 + 72 = 108. Der Kanalweg liegt mit 55 % vorn.\n\n*Annahme:* Die zusätzlich Erinnerten stimmen so wie die bisherigen Abstimmenden ihres Gebiets. In West sind das 108/144 = 75 % für den Kanalweg, in Ost 24/96 = 25 %.\n\n- **Modell 1 (+192 Ost):** 48 für den Kanalweg, 144 für den Ring. Zusammen Kanalweg 180, Ring 252 (Probe: 432 Stimmen). **Der Ring gewinnt** mit etwa 58 %.\n- **Modell 2 (+96 West, +96 Ost):** Kanalweg 132 + 72 + 24 = 228, Ring 108 + 24 + 72 = 204 (Probe: 432). **Der Kanalweg gewinnt** mit etwa 53 %.\n\n*Erklärung:* In beiden Modellen kommen gleich viele Stimmen dazu, und die Gesamtquote steigt auf 36 %. Entscheidend ist, wer dazukommt. In Modell 1 steigt Ost auf 36 % und ist so stark beteiligt wie West. In Modell 2 steigt West auf 60 %, Ost nur auf 24 %, sodass West weiter überproportional zählt.\n\n*Grenze:* Wie die Nichtabstimmenden wirklich gewählt hätten, weiß man nicht. Wer erst nach einer Erinnerung abstimmt, kann anders denken als die übrigen. Die Rechnung zeigt nur, was unter der Annahme passieren würde.\n\n**B. Ton und Reihenfolge**\n\nMit dem empörten Beitrag zuerst antworten 48/120 = 40 % mit „Ja“, mit dem Bauamt zuerst 18/120 = 15 %. Das sind 25 Prozentpunkte Unterschied.\n\n*Belegt:* Weil das Los die Reihenfolge bestimmt, spricht der Unterschied dafür, dass die Reihenfolge die Antwort zum Plan beeinflusst hat.\n\n*Nicht belegt:* Die Behauptung des Ratsmitglieds. Erstens wurden die Streckenstimmen nicht nach Reihenfolge ausgezählt. Zweitens lasen alle beide Texte, und diese unterscheiden sich in Ton, Inhalt und Absender. Der Ton allein wurde also nicht getestet.\n\n*Regel der Redaktion (Vermutung):* Markieren die ersten Personen zufällig öfter den Skandal-Beitrag, steht er für die Nächsten oben. Dann glauben mehr von ihnen die falsche Behauptung (das legt der Versuch nahe). Wenn sie den Beitrag deshalb auch eher als wichtig markieren (das wurde nicht untersucht), wächst sein Vorsprung weiter.\n\n*Wann das ausbleiben könnte:* wenn die Leute auch bei Skandal zuerst mehrheitlich den Text des Bauamts markieren, etwa weil er mit dem Plan belegt ist. Dann würde dieser den Vorsprung aufholen. Auch das ist eine Vermutung.\n\n*Vergleich:* Zwei ausgeloste Gruppen bekommen dieselbe falsche Behauptung mit gleichem Inhalt und Absender, einmal empört und einmal sachlich formuliert. Der Bauamtstext ist in beiden Gruppen gleich, und die Reihenfolge ist in beiden gleich verteilt. Danach wird dieselbe Planfrage gestellt und der Ja-Anteil verglichen.\n\n**C. Rückwärts vom Beschluss**\n\n*Die Stadt* sieht, dass Beschluss und Votum übereinstimmen und die angeregte Ampel kommt. Stillschweigend gilt für sie: Übereinstimmung beweist Einfluss.\n\n*Die Initiative* sieht, dass der Beschluss dem entspricht, was das Bauamt schon vorher wollte, und nur mit Kosten begründet wird. Stillschweigend gilt für sie: Einfluss zeigt sich nur, wenn etwas anderes herauskommt als geplant oder wenn die Beteiligung in der Begründung genannt wird.\n\n*Strecke:* Der Kanalweg passt zum Votum und zur früheren Empfehlung des Bauamts. Begründet wird er mit den Baukosten. Aus der Übereinstimmung folgt also weder, dass das Votum gewirkt hat, noch dass es wirkungslos war. Belegt ist ein Einfluss hier nicht. „Große Richtungsentscheidung mitbestimmt“ und „Kulisse“ gehen beide zu weit.\n\n*Ampel:* Vorher war keine geplant. Laut Beschluss führte der Hinweis zur Besichtigung, und wegen der schlechten Sicht kam die Ampel dazu. Hier ist der Einfluss eines Beitrags nachvollziehbar belegt. Das widerspricht dem Vorwurf, die *ganze* Beteiligung sei Kulisse gewesen. Auf die Strecke lässt es sich aber nicht übertragen.\n\n*Wer entschied:* Allein der Stadtrat. Das Votum war eine Empfehlung. Die Menschen haben mitgewirkt, aber nicht selbst entschieden.\n\n*Protokollregel:* Das Protokoll hält den Plan vor der Beteiligung fest. Für das Votum und jeden wesentlichen Vorschlag steht darin, ob er übernommen, teilweise übernommen oder abgelehnt wurde, aus welchem Grund und was sich dadurch am Plan geändert hat.\n\n**D. Regelung für die nächste Abstimmung: Konto, mit besserem Zugang**\n\n*Angaben, die verschieden wirken:*\n1. Einige ohne passendes Smartphone konnten nie ins Rathaus kommen. Das spricht für den Brief (Zugang).\n2. Briefe landeten im falschen Kasten, und wer den Brief hat, kann den Code benutzen. Das spricht für das Konto (Sicherheit).\n3. Beim Brief bleibt keine Zuordnung von Code und Name. Beim Konto sieht die Prüfstelle, wer abgestimmt hat. Das spricht für den Brief (Datenkontrolle).\n4. Beim Konto bleibt die Wahl der Strecke von der Identität getrennt, und der Vermerk wird nach der Abstimmung nicht mehr gebraucht. Das mildert das Datenschutzproblem.\n\n*Zu den Empfehlungen:* Der Seniorenbeirat hat beim Zugang recht. Sein Schluss ist aber falsch: Ein Code, der nur einmal gilt, sichert eine Stimme pro *Code*, nicht, dass die eingeladene Person sie abgibt. Die Datenschutzbeauftragte hat recht, dass das Konto fremde Briefe unschädlich macht. „Unbesorgt“ ist aber zu viel, weil die Teilnahme für die Prüfstelle sichtbar bleibt und nicht alle Zugang haben.\n\n*Regelung:* Konto. Die Prüfstelle öffnet zusätzlich abends und samstags und kommt an festen Terminen nach Ost und West, etwa in den Lesesaal. Dort kann man sich prüfen lassen und gleich abstimmen. Wer nicht aus dem Haus kann, bekommt auf Antrag einen Besuch. Der Vermerk wird nach Ende der Abstimmung gelöscht.\n\n*Ausschlaggebender Maßstab:* Jede Stimme kommt von der berechtigten Person, und zwar nur einmal. Das wiegt hier am schwersten, weil das Ergebnis knapp sein kann: Diesmal waren es 132 zu 108, schon 13 gewechselte Stimmen hätten es gedreht. Beim Brief ließe sich wegen der fehlenden Zuordnung kaum nachprüfen, wer einen fremden Code benutzt hat. Danach kommt der Zugang, dann die Datenkontrolle, die durch Trennung und Löschung weitgehend geschützt ist.\n\n*Stärkster Einwand:* Das Konto schließt Menschen ohne Smartphone aus. Antwort darauf sind die zusätzlichen Zeiten, die Termine vor Ort und die Hausbesuche.\n\n*Restrisiko:* Trotzdem schaffen es manche nicht oder scheuen den Aufwand, und die Teilnahme kann dadurch sinken. Außerdem könnte der Teilnahmevermerk durch einen Fehler oder Missbrauch bekannt werden, solange er gespeichert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Bewertung ist „Ein Radweg für die Stadt Hafenried“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Erinnerungsmodelle | 3/3 | Quoten und beide Ergebnisse (252 : 180 für den Ring, 228 : 204 für den Kanalweg) stimmen. Du begründest die Annahme mit den Gebietsanteilen, erklärst den Unterschied über die Herkunft der Stimmen und nennst die Grenze. |\n| **B** Ton und Reihenfolge | 3/3 | Du trennst sauber: Der Einfluss der Reihenfolge liegt nahe, der Ton wurde nicht getestet, und Streckenstimmen nach Gruppe fehlen. Die Verstärkung stellst du als möglich dar, nicht als zwangsläufig. Dein Vergleich verändert nur den Ton. |\n| **C** Deutungen des Beschlusses | 3/3 | Du legst beide stillschweigenden Maßstäbe offen und trennst Strecke (Einfluss offen) von Ampel (Einfluss nachvollziehbar). Deine Protokollregel verknüpft Beiträge mit begründeten Reaktionen. |\n| **D** Verfahren | 3/3 | Du hast gegenläufige Angaben gewichtet, nicht nur aufgezählt. Beide Empfehlungen sind geprüft, dazu kommen Maßstab, Vorkehrung und Restrisiko. |\n\n**Besonders stark** war in D die Unterscheidung „eine Stimme pro Code“ gegenüber „eine Stimme pro berechtigter Person“.\n\n**Zum Vergleich mit der Musterlösung:** Bei B zeigt sie eine zusätzliche Überlegung: 72 von 120 Personen antworten auch dann nicht mit „Ja“, wenn die falsche Behauptung zuerst steht. Das stützt die Möglichkeit, dass die Richtigstellung mehr Markierungen bekommt. Bei D lässt sie auch den Brief gelten, wenn man den Zugang am stärksten gewichtet und die Fehlzustellungen absichert, etwa durch Übergabe nur gegen Ausweis. Deine Wahl des Kontos ist ebenso tragfähig.\n\nAls Nächstes käme **„Wirtschaftliche Interessen von Medien untersuchen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+      "expectedStateVersion": 54,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 32.3
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 28,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Interessen von Medien untersuchen\n\nSoll die Stadt einem großen Kino Geld für einen neuen Saal geben? Eine Reporterin der „Abendpost“ hat erfahren, dass im alten Saal oft Plätze leer bleiben. Der Kinobetreiber kauft aber jede Woche eine ganze Anzeigenseite in der Zeitung.\n\nSo finanziert sich die „Abendpost“ im Monat (erfundene Modelldaten):\n\n| Einnahmequelle | Betrag |\n|---|---:|\n| Anzeigen | 27.000 € |\n| Abonnements | 11.000 € |\n| Einzelverkauf | 7.000 € |\n| **Zusammen** | **45.000 €** |\n\nDie Anzeigen bringen also 60 % der Einnahmen. Das zeigt, wo **Druck entstehen kann**, aber noch nicht, dass die Redaktion ihm auch nachgibt.\n\n**Deine erste Einschätzung:** Warum könnte die Redaktion den Bericht über die leeren Plätze zurückhalten, selbst wenn der Kinobetreiber gar nicht anruft? Und was könnte trotzdem dafür sprechen, ihn zu drucken?\n\nEine vorläufige Idee in deinen eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich dir den Zusammenhang auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Redaktion könnte den Bericht zurückhalten, weil sie befürchtet, dass der Kinobetreiber dann seine Anzeigen storniert und Geld fehlt, sie übt also sozusagen Selbstzensur, ohne dass jemand anrufen muss. Für den Druck spricht, dass die Leser wissen sollten, wofür städtisches Geld ausgegeben wird, und die Zeitung sonst ihre Glaubwürdigkeit und damit auch Abos und Verkäufe verlieren könnte.",
+   "coach": [
+    "Das ist eine starke erste Idee. „Selbstzensur“ trifft es: Die Sorge um die Anzeigen kann schon reichen. Und du siehst auch die Gegenseite, nämlich dass gründliche Berichte ein wirtschaftliches Interesse sein können, weil Glaubwürdigkeit Abos und Verkäufe sichert.\n\nNeben den Einnahmen spielt auch eine Rolle, **wem** Medien gehören. Dazu ein neuer Fall (alles erfunden):\n\n> In einer Hochschulstadt gibt es zwei Podcasts über die Wohnungssuche, **„Erster Schlüssel“** und **„Dachgespräch“**. „Erster Schlüssel“ hören vor allem Menschen, die zum ersten Mal eine Wohnung suchen, „Dachgespräch“ vor allem Menschen, die schon länger zur Miete wohnen. Bisher gehören sie verschiedenen Unternehmen. Eine Vermittlungsfirma für Wohnungen wirbt in beiden.\n>\n> Nun kauft **ein** Unternehmen beide Podcasts. Die Moderation bleibt getrennt, aber für beide Sendungen werden dieselben Interviews eingekauft. Dadurch kann das Unternehmen eine Mitarbeiterin bezahlen, die Unterlagen einer Beratungsstelle über Beschwerden gegen die Vermittlungsfirma prüft.\n\n1. Nach dem Kauf hört ein Student in beiden Sendungen dieselbe Antwort des Geschäftsführers der Vermittlungsfirma. Er sagt: „Jetzt ist bewiesen, dass der neue Eigentümer jede Kritik verbietet.“ **Stimmt sein Schluss?** Welche weitere Beobachtung würde seinen Verdacht stützen?\n2. **Wie beurteilst du den gemeinsamen Einkauf der Interviews für die freie Meinungsbildung?** Wäge einen möglichen Gewinn gegen einen möglichen Verlust ab und nenne eine Bedingung, unter der sich dein Urteil ändern würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Nein, der Schluss stimmt noch nicht. Dass in beiden Sendungen dieselbe Antwort läuft, lässt sich schon durch den gemeinsamen Einkauf der Interviews erklären. Ein Verbot von Kritik folgt daraus nicht, zumal der Eigentümer sogar eine Mitarbeiterin die Beschwerden prüfen lassen kann. Stützen würde den Verdacht zum Beispiel, wenn ein fertiger Beitrag über die Beschwerden auf Anweisung des Eigentümers gestrichen oder entschärft würde, obwohl die Belege stimmen, oder wenn die Moderation berichtet, dass sie die Firma nicht kritisieren darf.\n\n**Zu 2:**\n- **Gewinn:** Durch das gesparte Geld kann jemand die Unterlagen der Beratungsstelle prüfen. Die Hörer könnten so etwas über die Vermittlungsfirma erfahren, was sich die einzelnen Podcasts vielleicht nicht hätten leisten können.\n- **Verlust:** Es gibt weniger Vielfalt. Beide Gruppen hören dieselben Interviews, mit denselben Fragen und Gesprächspartnern. Wenn dort etwas fehlt, fehlt es in beiden Sendungen. Außerdem hat nur noch ein Unternehmen die Macht darüber, und die Firma, die in beiden wirbt, kann vielleicht mehr Druck machen.\n\n**Mein Urteil:** Ich halte den gemeinsamen Einkauf für vertretbar, solange die Recherche zu den Beschwerden wirklich gesendet wird und beide Moderationen eigene Fragen und Beiträge ergänzen dürfen. Gerade weil Erstsuchende und langjährige Mieter verschiedene Probleme haben, ist das wichtig. Ändern würde sich mein Urteil, wenn das gesparte Geld nur als Gewinn behalten oder die Recherche wegen der Werbung nicht veröffentlicht würde. Dann bliebe nur der Verlust an Vielfalt.",
+   "coach": [
+    "**Das Lernziel „Wirtschaftliche Interessen von Medien untersuchen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Dein Schluss zu 1 ist sauber begründet.** Du trennst, was man beobachtet (dieselbe Antwort), von dem, was daraus nicht folgt (ein Verbot). Und du nennst Belege, die den Verdacht tatsächlich prüfbar machen.\n- **Dein Urteil zu 2 überzeugt,** weil du Gewinn und Verlust abwägst und klare Bedingungen nennst, unter denen es kippt.\n- **Eine kleine Schärfung:** „Weniger Vielfalt“ gilt im Vergleich dazu, dass beide Redaktionen selbst Interviews führen. Hätte sich ein Podcast das ohne den Kauf gar nicht mehr leisten können, fällt der Vergleich anders aus.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Thema **„Regeln für Plattformen beurteilen“**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Medienthema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 28,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Erfolg beim Medienthema ist gespeichert.\n\nWenn du wiederkommst, kannst du mit der fälligen Lernkarte und dann mit „Regeln für Plattformen beurteilen“ weitermachen. Falls deine Sitzung bis dahin abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 29,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zu dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "561b63fa-e35a-5cd1-92bf-03e4978783af",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 56,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "b767f309-e590-5790-a9a7-9a36069d58cb",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Wir können weitermachen.",
+   "coach": [
+    "**Dein aktives Lernziel: Regeln für Plattformen beurteilen**\n\nStell dir vor, in einem Ort wird über eine neue Umgehungsstraße gestritten. Auf einer Plattform stehen plötzlich fast nur noch Beiträge für den Bau ganz oben. Dann stellt sich heraus, dass automatisch gesteuerte Konten sie massenhaft liken. Was muss die Plattform tun?\n\nDas EU-Gesetz über digitale Dienste setzt unter anderem hier an:\n\n| Pflicht | Was sie verlangt | Für wen |\n|---|---|---|\n| **Sortierung erklären** (Art. 27) | die wichtigsten Auswahlmerkmale, warum sie so gewichtet sind und wie man Einfluss nehmen kann. Gibt es mehrere Sortierungen, muss man direkt bei den Beiträgen leicht wechseln können. | Online-Plattformen, Klein- und Kleinstunternehmen in der Regel ausgenommen (Art. 19) |\n| **Risiken prüfen** (Art. 34) | Folgen etwa für öffentliche Debatte, Wahlen, Meinungsfreiheit und Medienvielfalt, mindestens jährlich und vor heiklen neuen Funktionen | förmlich als sehr groß benannte Plattformen |\n| **Risiken mindern** (Art. 35) | wirksame und verhältnismäßige Maßnahmen, mit Rücksicht auf die Grundrechte | ebenfalls sehr große Plattformen |\n\nDas Spannende ist das Urteil: Eine Maßnahme gegen Manipulation kann auch echte Stimmen treffen. Wer weiter schreiben darf, aber kaum noch empfohlen wird, erreicht weniger Menschen.\n\n**Deine erste Einschätzung:** Die sehr große Plattform im Beispiel will künftig *alle* Likes ignorieren, die sehr schnell hintereinander eintreffen. Was könnte das für die Vielfalt der sichtbaren Meinungen und für die Meinungsfreiheit bedeuten, im Guten wie im Schlechten?\n\nAntworte gern in eigenen Worten. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Einschätzung: Im Guten würde das die automatisch gelikten Beiträge nicht mehr künstlich nach oben spülen, sodass auch Gegner der Umgehungsstraße wieder sichtbar werden. Im Schlechten träfe es auch echte Menschen, die schnell nacheinander liken, etwa wenn ein Beitrag nach einem Aufruf plötzlich viral geht. Deren Meinung würde dann weniger empfohlen, obwohl sie nicht manipuliert ist.",
+   "coach": [
+    "Das trifft den Kern: Du hast den Nutzen **und** den Kollateralschaden gesehen. Eine Ergänzung: Die echten Nutzer dürfen weiterhin schreiben und liken, ihre Beiträge erreichen aber weniger Menschen. Meinungsfreiheit und Sichtbarkeit sind also nicht dasselbe, auch wenn weniger Reichweite die freie Meinungsäußerung spürbar treffen kann. Deshalb ist ein Eingriff umso besser begründbar, je gezielter er tatsächlich Täuschung erfasst.\n\nJetzt wendest du das selbst auf einen neuen Fall an.\n\n### Wenn viele Beschwerden einen Beitrag verschwinden lassen\n\nAuf zwei erfundenen Plattformen können Menschen Beiträge über die Politik ihrer Region veröffentlichen. Beide verwenden Empfehlungssysteme.\n\n„Dorfplatz“ wird von einem Kleinunternehmen betrieben. Der Dienst ist nicht als sehr groß benannt. Für „Stadtgespräch“ gelten bereits alle Pflichten einer sehr großen Online-Plattform.\n\nBei „Stadtgespräch“ gibt es die Sortierungen „Für dich“ und „Neueste zuerst“. Der Wechsel ist nur über mehrere Unterseiten der Kontoeinstellungen möglich. In den Geschäftsbedingungen steht lediglich „Wir zeigen dir interessante Beiträge.“\n\n„Stadtgespräch“ will noch vor der Wahl in diesem Jahr eine neue Funktion einführen. Treffen in kurzer Zeit viele Beschwerden über einen Beitrag ein, soll er bis zur Prüfung aus den Empfehlungen verschwinden. Über die Suche bleibt er auffindbar. Nach einem Test rechnet die Plattform damit, dass viele Beschwerden belegte Kritik an der Regionalregierung in großem Umfang aus den Empfehlungen verdrängen würden. Die Prüfung der Beschwerden dauert gewöhnlich so lange, dass diese Beiträge erst nach der Wahl wieder empfohlen werden könnten.\n\n**EU-Gesetz über digitale Dienste, vereinfacht**\n\n- Artikel 19 nimmt Kleinstunternehmen und Kleinunternehmen grundsätzlich von Artikel 27 aus. Die Ausnahme gilt nicht für als sehr groß benannte Plattformen.\n- Artikel 27 verlangt eine verständliche Erklärung der wichtigsten Auswahlmerkmale, der Gründe für ihre Gewichtung und der Einflussmöglichkeiten. Zwischen vorhandenen Sortierungen muss man direkt bei den Beiträgen leicht und jederzeit wechseln können.\n- Artikel 34 verlangt von sehr großen Plattformen mindestens jährlich eine Prüfung systemischer Risiken und zusätzlich vor neuen Funktionen mit voraussichtlich kritischen Auswirkungen auf diese Risiken.\n- Artikel 35 verlangt wirksame und verhältnismäßige Maßnahmen gegen festgestellte Risiken unter besonderer Berücksichtigung der Grundrechte.\n\n**a)** Prüfe für beide Plattformen, was sich aus den Angaben zu Artikel 19 und Artikel 27 ergibt. Nenne bei „Stadtgespräch“ zwei konkrete Mängel.\n\n**b)** Die Leiterin von „Stadtgespräch“ sagt: „Wir haben unsere jährliche Prüfung gerade abgeschlossen. Die neue Funktion untersuchen wir nächstes Jahr.“ Prüfe diese Aussage anhand des Tests und der Regelung.\n\n**c)** Arbeite rückwärts. Am Wahltag ist ein belegter kritischer Beitrag über die Suche verfügbar, taucht aber seit Tagen in keiner Empfehlung mehr auf. Erkläre, wie die geplante Funktion dazu geführt haben könnte. Was müsstest du zusätzlich erfahren, um diese Erklärung zu prüfen?\n\n**d)** Vergleiche zwei Vorschläge. Der erste sieht vor, alle häufig gemeldeten Beiträge sofort aus den Empfehlungen zu nehmen. Nach dem zweiten prüft ein Team vor einer solchen Entscheidung zunächst besonders dringende Meldungen. Die übrigen gemeldeten Beiträge können bis zur Prüfung wie üblich empfohlen werden. Beurteile beide Vorschläge im Hinblick auf die Vielfalt der Informationen und Meinungen sowie die Meinungsfreiheit. Begründe deine Wahl und nenne eine Grenze deines Vorschlags."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Art. 19 und Art. 27**\n\n*Dorfplatz:* Der Betreiber ist ein Kleinunternehmen und die Plattform nicht als sehr groß benannt. Nach Art. 19 ist er deshalb grundsätzlich von Art. 27 ausgenommen. Nach diesen Angaben muss er seine Sortierung nicht so erklären und auch keinen leichten Wechsel anbieten. Das heißt aber nicht, dass er gar keine Pflichten hat.\n\n*Stadtgespräch:* Art. 27 gilt, denn für die Plattform gelten alle Pflichten einer sehr großen, und die Ausnahme greift nicht. Zwei Mängel:\n1. „Wir zeigen dir interessante Beiträge“ nennt weder die wichtigsten Auswahlmerkmale noch die Gründe für ihre Gewichtung oder die Einflussmöglichkeiten.\n2. Der Wechsel zwischen „Für dich“ und „Neueste zuerst“ ist über mehrere Unterseiten versteckt. Er muss direkt bei den Beiträgen leicht und jederzeit möglich sein.\n\n**b) Aussage der Leiterin**\n\nDie Aussage ist nicht haltbar. Art. 34 verlangt die Prüfung mindestens jährlich *und zusätzlich* vor neuen Funktionen, die sich voraussichtlich kritisch auf die Risiken auswirken. Der Test zeigt genau das: Belegte Regierungskritik würde in großem Umfang bis nach der Wahl aus den Empfehlungen verschwinden. Das betrifft die öffentliche Debatte, die Wahl, die Meinungsfreiheit und die Medienvielfalt. Also muss vor der Einführung geprüft werden, und nach Art. 35 muss das Risiko auch wirksam und verhältnismäßig gemindert werden.\n\n**c) Rückwärts erklärt**\n\nMögliche Kette: Der Beitrag kritisiert die Regierung → in kurzer Zeit gehen viele Beschwerden ein, vielleicht organisiert von Gegnern → die Funktion nimmt ihn automatisch aus den Empfehlungen → die Prüfung dauert zu lange → am Wahltag ist er nur noch über die Suche zu finden, also nur für Leute, die gezielt danach suchen.\n\nZum Prüfen müsste ich wissen:\n- ob die Funktion überhaupt schon eingeführt war,\n- wann wie viele Beschwerden eingingen und ob die Schwelle erreicht wurde,\n- ob der Beitrag laut Protokoll deswegen gesperrt wurde und wie weit die Prüfung ist,\n- ob es andere Ursachen geben kann, etwa dass er im normalen Ranking einfach wenig Interesse fand, eine andere Regel gegriffen hat oder die Nutzer ihn ausgeblendet haben.\n\n**d) Vergleich**\n\n*Vorschlag 1:* Er kann problematische Beiträge schnell bremsen. Aber die Zahl der Meldungen beweist keinen Verstoß. Organisierte Gruppen könnten unliebsame Meinungen gezielt wegmelden. Dadurch sinkt die Vielfalt, und die Betroffenen dürfen zwar noch posten, werden aber kaum gehört.\n\n*Vorschlag 2:* Belegte Kritik bleibt sichtbar, bis jemand sie wirklich geprüft hat. Dringende Fälle werden trotzdem zuerst angeschaut und können dann aus den Empfehlungen genommen werden. Das ist gezielter.\n\nIch wähle Vorschlag 2, weil er weniger stark in die Meinungsfreiheit eingreift und trotzdem gegen dringende Fälle wirkt, also eher verhältnismäßig ist.\n\n*Grenze:* Schädliche Beiträge, die nicht als dringend eingestuft werden, verbreiten sich bis zur Prüfung weiter. Außerdem braucht das Team genug Leute und klare Kriterien für „dringend“, sonst dauert es vor der Wahl wieder zu lange oder es wird einseitig entschieden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **„Regeln für Plattformen beurteilen“ ist nach meiner Einschätzung sicher erreicht und jetzt gespeichert.**\n\n- **a) Pflichten zuordnen:** Beide Dienste hast du richtig eingeordnet und beide Mängel klar benannt. Gut ist auch dein Zusatz, dass die Ausnahme „Dorfplatz“ nicht von allen Pflichten befreit.\n- **b) Zeitpunkt der Prüfung:** Du hast die zusätzliche Prüfung vor der Einführung aus dem Testergebnis begründet und die Risikominderung gleich mitgedacht.\n- **c) Rückwärts erklären:** Die Kette ist schlüssig. Besonders gut ist, dass du sie als bloß mögliche Erklärung behandelst und Alternativen nennst. Auch die Frage, ob die erst geplante Funktion überhaupt schon lief, ist entscheidend.\n- **d) Abwägen:** Deine Wahl ist mit Folgen für Vielfalt und Meinungsfreiheit begründet, und du nennst die Grenzen deutlich. Ergänzen könntest du, dass auch Vorschlag 2 belegte Kritik treffen kann, wenn das Team sie als dringend einstuft und falsch entscheidet.\n\nAls Nächstes steht eine Prüfung an: **„Wer berichtet noch aus dem Auental?“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b767f309-e590-5790-a9a7-9a36069d58cb",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wer berichtet noch aus dem Auental?**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n## Material zur Region\n\nDie Fälle sind erfunden. Alle wirtschaftlichen Angaben sind Modelldaten.\n\nDie „Auenpost“ und der „Talblick“ gehören verschiedenen Verlagen. Mehrere Betriebe buchen ihre Werbung inzwischen bei der Plattform „Weitblick“. Dort können sie gezielt Menschen erreichen, die häufig Beiträge über Ausflüge lesen.\n\nMonatliche Beträge der „Auenpost“:\n\n| | Früher | Heute |\n|---|---:|---:|\n| Anzeigen | 32 000 Euro | 19 000 Euro |\n| Abonnements und Einzelverkauf | 23 000 Euro | 23 000 Euro |\n| Gesamtkosten | 46 000 Euro | 46 000 Euro |\n\nDie Gemeinde will ein Grundstück für einen Freizeitpark verkaufen. Beim Preis stützen sich beide Redaktionen bisher allein auf die Schätzung der Firma, die das Grundstück kaufen will. Die „Auenpost“ hat die Prüfung der Schätzung verschoben. Stattdessen bringt sie eine Ausflugsbeilage, für die Betriebe Anzeigen zugesagt haben.\n\nZwei finanzierbare Wege sichern das Erscheinen beider Zeitungen.\n\n- **Kauf.** Der Verlag des „Talblicks“ übernimmt die „Auenpost“. Eine gemeinsame Redaktion schreibt über Regionalpolitik. Die Ersparnis finanziert erstmals einen Fachredakteur für Gemeindefinanzen.\n- **Förderung.** Eine unabhängige Stelle gleicht die monatliche Lücke der „Auenpost“ nach einer festen Regel aus. Sie hat keinen Einfluss auf Inhalte. Beide Redaktionen bleiben getrennt. Für eine zusätzliche Fachkraft reicht das Geld nicht.\n\n## Material zur Plattform\n\nFür „Weitblick“ gelten bereits die Pflichten einer sehr großen Online-Plattform. Eine neue Sortierung soll Themen umso höher anzeigen, je mehr Zeitungstitel darüber berichten. Die Plattform sieht darin einen Hinweis auf die Bedeutung für die Region. Nur bei gleicher Titelzahl steht das Thema mit dem neuesten Beitrag vorn.\n\nAm Test nehmen nur die „Auenpost“ und der „Talblick“ teil. Das Fest steht vor dem Nachtzug, obwohl der neueste Bericht über das Fest älter ist als der neueste Bericht über den Nachtzug. Auch identische Berichte unter verschiedenen Titeln zählen mehrfach.\n\nÜber eine gut sichtbare Schaltfläche direkt bei den Beiträgen kann man jederzeit mit einem Klick zwischen der neuen Sortierung und „Neueste zuerst“ wechseln. Weitere Einflussmöglichkeiten gibt es nicht. In den Geschäftsbedingungen steht bisher nur „Wir empfehlen wichtige Themen.“ „Weitblick“ plant den Start noch in diesem Jahr. Bei einem Einsatz in der ganzen Region rechnet die Plattform damit, dass ganze Themen wochenlang aus den meistgesehenen Empfehlungen fallen.\n\n## Material zum EU-Gesetz über digitale Dienste\n\nArtikel 27 verlangt, vereinfacht gesagt, in den Geschäftsbedingungen eine verständliche Erklärung der wichtigsten Auswahlmerkmale, der Gründe für ihre Gewichtung und aller Möglichkeiten, sie zu beeinflussen.\n\nArtikel 27 Absatz 3 verlangt bei mehreren Sortierungen eine Funktion, die es ermöglicht, die bevorzugte Option „jederzeit auszuwählen und zu ändern“. Diese Funktion muss beim betreffenden Inhalt „unmittelbar und leicht zugänglich“ sein.\n\nArtikel 34 Absatz 1 verlangt die Risikobewertung „mindestens einmal jährlich, in jedem Fall aber vor der Einführung von Funktionen […], die voraussichtlich kritische Auswirkungen auf die gemäß diesem Artikel ermittelten Risiken haben“. Dazu gehören Gefahren für die öffentliche Debatte, die Meinungsfreiheit und die Medienvielfalt.\n\nArtikel 35 Absatz 1 verlangt „angemessene, verhältnismäßige und wirksame Risikominderungsmaßnahmen“, bei denen „die Auswirkungen solcher Maßnahmen auf die Grundrechte besonders zu berücksichtigen sind“.\n\n---\n\n## Aufgaben\n\n**A.** Berechne für beide Zeiträume den monatlichen Überschuss oder Fehlbetrag der „Auenpost“. Erkläre in zwei zusammenhängenden Schritten, wie der wirtschaftliche Vorteil von „Weitblick“ bei der Anzeigenwerbung die Themenwahl der Zeitung beeinflussen kann. Nenne eine Schlussfolgerung über die verschobene Untersuchung, die das Material nicht belegt.\n\n**B.** Ein Verleger sagt: „Bei beiden Wegen bleiben zwei Zeitungstitel erhalten. Für die freie Meinungsbildung macht die Entscheidung deshalb keinen Unterschied.“ Prüfe seine Behauptung am Grundstückspreis. Erkläre anhand der bisherigen Quelle, unter welcher Bedingung getrennte Redaktionen tatsächlich eine zweite unabhängige Prüfung liefern. Wäge je einen Grund für Kauf und Förderung gegeneinander ab. Beziehe dabei die Informationen und Sichtweisen ein, die das Publikum gewinnen oder verlieren könnte. Empfiehl einen Weg und begründe, welcher Grund schwerer wiegt. Nenne eine Bedingung, unter der du anders entscheiden würdest.\n\n**C.** Wie viele Zeitungstitel berichten im Test jeweils über das Fest und den Nachtzug? Begründe deinen Rückschluss aus der Reihenfolge. Was bleibt über die Zahl unabhängiger Recherchen zum Fest offen? Formuliere nach Artikel 27 einen verständlichen Ersatz für den bisherigen Satz in den Geschäftsbedingungen. Prüfe die Umschaltfunktion nach Artikel 27 Absatz 3. Erkläre anhand von Artikel 34, welches Risiko für die öffentliche Debatte „Weitblick“ untersuchen muss und warum eine Prüfung erst im nächsten Jahr für den geplanten Start nicht genügt.\n\n**D.** Für diesen Teil gilt, dass der Kauf stattgefunden hat. Ein Mitarbeiter von „Weitblick“ schlägt vor, nach der Risikoprüfung jeden Verlag je Thema nur einmal zu zählen. Das soll auch gelten, wenn zwei Redaktionen desselben Verlags unabhängig voneinander berichten. Alle Beiträge bleiben auffindbar.\nBeurteile anhand von Artikel 35, wie weit dieser Vorschlag zusammen mit der Erklärung und der Wahl der Sortierung die Vielfalt der verfügbaren Informationen und Meinungen sowie die Meinungsfreiheit schützt. Wäge einen Nutzen gegen einen möglichen Schaden ab und begründe, ob „Weitblick“ den Vorschlag übernehmen oder verändern soll. Nenne eine konkrete Möglichkeit, die Wirkung deiner Entscheidung zu überprüfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rechnung und Einfluss der Werbung**\n\n- Früher: 32 000 + 23 000 − 46 000 = **9 000 Euro Überschuss** pro Monat.\n- Heute: 19 000 + 23 000 − 46 000 = **4 000 Euro Fehlbetrag** pro Monat.\n- Probe: Die Anzeigen sind um 13 000 Euro gesunken, und 9 000 − 13 000 = −4 000.\n\nWirkung in zwei Schritten:\n1. Weil „Weitblick“ gezielt Menschen erreicht, die viel über Ausflüge lesen, buchen Betriebe dort, und der „Auenpost“ fehlen Anzeigeneinnahmen.\n2. Deshalb wächst der Druck, Themen zu bringen, für die Betriebe noch Anzeigen zusagen, etwa die Ausflugsbeilage. Zeit und Geld dafür können dann bei aufwendigen Recherchen wie der Prüfung der Schätzung fehlen.\n\nNicht belegt ist, dass die Untersuchung auf Wunsch der Anzeigenkunden oder der Käuferfirma verschoben wurde. Ebenso wenig ist belegt, dass die Schätzung falsch ist.\n\n**B. Kauf oder Förderung**\n\nDie Behauptung stimmt so nicht. Beim Grundstückspreis gibt es zwar zwei Titel, aber beide stützen sich allein auf die Schätzung der Käuferfirma. Das ist dieselbe interessengeleitete Quelle, also keine zweite Prüfung. Die gäbe es erst, wenn die Redaktionen getrennt entscheiden und mindestens eine den Wert unabhängig prüft, etwa mit Vergleichspreisen oder einem eigenen Gutachten.\n\n- **Für den Kauf:** Der Fachredakteur für Gemeindefinanzen kann die Schätzung sachkundig prüfen. Das Publikum gewinnt Informationen, die es bisher gar nicht hat. Es verliert aber eine zweite Redaktion mit eigener Themenwahl und Sichtweise in der Regionalpolitik.\n- **Für die Förderung:** Zwei getrennte Redaktionen können unterschiedlich gewichten, nachfragen und Fehler der anderen aufdecken. Ohne zusätzliche Fachkraft kann es aber sein, dass beide weiter nur die Firmenschätzung wiedergeben.\n\nIch empfehle den **Kauf**. Schwerer wiegt für mich, dass erstmals jemand mit Fachwissen prüfen kann. Zwei Titel, die dasselbe ungeprüft übernehmen, helfen der Meinungsbildung beim Grundstück wenig. Dafür nehme ich den Verlust an Sichtweisen in Kauf.\n\nAnders würde ich entscheiden, wenn mindestens eine der getrennten Redaktionen verbindlich zeigen kann, dass sie mit ihrem jetzigen Personal die Schätzung unabhängig prüft. Dann wähle ich die Förderung.\n\n**C. Die neue Sortierung**\n\n**Rückschluss:** Es nehmen nur zwei Titel teil. Bei gleicher Titelzahl stünde der Nachtzug vorn, weil sein neuester Bericht jünger ist. Das Fest steht aber vorn, also hat es mehr Titel: **Fest 2, Nachtzug 1** (mindestens einen Bericht hat er ja).\n\nOffen bleibt, ob es zum Fest zwei unabhängige Recherchen gibt. Es könnten identische Berichte oder dieselbe Quelle sein, also auch nur eine Recherche.\n\n**Ersatztext für die Geschäftsbedingungen:**\n„In dieser Sortierung steht ein Thema umso höher, je mehr Zeitungstitel darüber berichten. Wir gewichten das am stärksten, weil wir die Zahl der Titel als Hinweis auf die Bedeutung für die Region ansehen. Auch gleiche Berichte unter verschiedenen Titeln zählen mehrfach. Nur bei gleicher Titelzahl steht das Thema mit dem neuesten Beitrag vorn. Du kannst die Reihenfolge beeinflussen, indem du direkt bei den Beiträgen jederzeit mit einem Klick zwischen dieser Sortierung und ‚Neueste zuerst‘ wechselst. Weitere Einflussmöglichkeiten gibt es nicht.“\n\n**Umschaltfunktion:** Nach den Angaben erfüllt sie Art. 27 Abs. 3. Sie ist direkt bei den Beiträgen, gut sichtbar und jederzeit mit einem Klick nutzbar. Die fehlende Erklärung wird dadurch aber nicht ersetzt.\n\n**Art. 34:** Untersucht werden muss das Risiko, dass Themen, über die nur ein Titel berichtet, wochenlang aus den meistgesehenen Empfehlungen fallen. Das schadet der öffentlichen Debatte und der Medienvielfalt, zum Beispiel wenn nur eine Redaktion etwas aufdeckt. Die Plattform rechnet selbst damit, also sind kritische Auswirkungen voraussichtlich. Dann muss die Prüfung vor der Einführung stattfinden. Nächstes Jahr wäre nach dem geplanten Start und damit zu spät.\n\n**D. Jeden Verlag nur einmal zählen**\n\n**Nutzen:** Ein Verlag kann ein Thema nicht mehr dadurch nach oben schieben, dass er denselben Bericht unter zwei Titeln bringt.\n\n**Schaden:** Zwei wirklich unabhängige Recherchen desselben Verlags zählen nur wie eine. Außerdem hätten nach dem Kauf im Test alle Themen höchstens die Zahl 1. Dann entschiede nur noch die Aktualität, und die Sortierung wäre praktisch wie „Neueste zuerst“. Wichtige ältere Recherchen könnten schnell nach unten rutschen.\n\n**Schutz insgesamt:** Die Erklärung und die Wahl der Sortierung machen die Regel durchschaubar, und alle Beiträge bleiben auffindbar. Die Meinungsfreiheit ist insofern gewahrt, als niemand gesperrt wird. Das schützt die Vielfalt aber nur teilweise: Viele sehen nur die obersten Empfehlungen, und weder Auffindbarkeit noch Umschalten schaffen neue Sichtweisen.\n\n**Entscheidung: verändern.** Gezählt werden sollten unabhängige Recherchen statt Titel oder Verlage. Übernommene oder identische Berichte zählen einmal, eigenständige Recherchen auch desselben Verlags getrennt. Zusätzlich würde ich einige feste Plätze für wichtige Themen mit nur einer Quelle vorsehen. Die Grenze ist, dass die Unabhängigkeit schwer festzustellen ist und die Regeln dafür offengelegt werden müssten. Mehr Titel oder Recherchen bedeuten auch nicht automatisch mehr Bedeutung. Die geänderte Regel muss dann auch in den Geschäftsbedingungen stehen.\n\n**Überprüfung:** Vor dem Start und danach jeweils über einige Wochen dieselben Themen in alter Testregel und geänderter Regel vergleichen. Dabei wird gezählt, wie viele Themen mit nur einer Recherche in den zehn obersten Empfehlungen erscheinen und wie lange. Eine Stichprobe von Hand prüft, ob identische Berichte richtig erkannt wurden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nNötig waren 10 Punkte. **Die Prüfung ist nach meiner Einschätzung sicher bestanden und jetzt gespeichert.**\n\n| Teil | Punkte | Das hat überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Beide Rechnungen stimmen. Du führst den Weg von der Zielgruppe über die fehlenden Anzeigen zur Themenwahl und trennst sauber, was nicht belegt ist. |\n| **B** | 3 / 3 | Du erkennst, dass zwei Titel mit derselben Quelle keine zweite Prüfung sind, wägst beide Wege ab und nennst eine passende Bedingung. |\n| **C** | 3 / 3 | Der Rückschluss (2 zu 1) ist begründet, der Ersatztext vollständig, Umschaltfunktion und Prüfzeitpunkt stimmen. |\n| **D** | 3 / 3 | Du stellst Nutzen und Schaden gegenüber, grenzt Auffindbarkeit von wirksamem Schutz ab und schlägst eine konkrete Kontrolle vor. |\n\n**Zwei Stellen, an denen du noch schärfer werden kannst** (ohne Punktabzug):\n- **B:** Du schreibst, es reiche, wenn „mindestens eine“ Redaktion selbst prüft. Damit gibt es *eine* unabhängige Prüfung. Eine *zweite*, die Fehler der ersten aufdecken kann, entsteht erst, wenn beide selbst recherchieren.\n- **D:** Bei festen Plätzen für „wichtige Themen“ müsste geklärt sein, wer nach welchen Regeln entscheidet, was wichtig ist. Sonst bekommt die Plattform zusätzlichen Einfluss auf die Debatte.\n\n**Zum Vergleich mit der Musterlösung:**\n- Bei **B** hält sie beide Empfehlungen für vertretbar. Sie nennt als möglichen Verlust auch eine konkrete Sichtweise: Fragt die gemeinsame Redaktion nur die Firma, fehlen womöglich die Menschen, die das Grundstück anders nutzen möchten.\n- Bei **D** würde sie zunächst nur identische Berichte einmal zählen. Dein Vorschlag, unabhängige Recherchen zu zählen, geht in dieselbe Richtung. Sie hält aber auch die Zählung je Verlag für vertretbar, etwa wenn leicht umgeschriebene gemeinsame Berichte die engere Regel häufig umgehen würden.\n\nAls Nächstes käme **„Einen politischen Diskurs untersuchen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.9,
+    "learner": 22.3
+   }
+  }
+ ]
+}

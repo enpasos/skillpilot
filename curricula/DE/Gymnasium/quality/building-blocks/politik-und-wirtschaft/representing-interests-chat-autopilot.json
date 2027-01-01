@@ -1,0 +1,955 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "fcbc8233-792b-5f6f-991c-b6c453758da5",
+ "label": "representing-interests",
+ "title": "Interessen vertreten",
+ "taskId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+ "contentSha256": "sha256:5c442fddcc56db373464f38323d821b3334ca3996a642b6bd4a779b12c0b7224",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:25da6336d7955813da91da68704836cdd9b0d15642973e39311d700377009c9e",
+    "rubricRevision": "sha256:736665fdfd76da844483daccf6aacd1b1907c232905cf03daf6dc82a7ab0a3d4",
+    "fingerprint": "sha256:c4f5415ac72c385bc277cf4867d458c714443f6ad62a8a7e71ba8e089f73eb61",
+    "passedAt": "2027-01-01T11:17:00.600106Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:25da6336d7955813da91da68704836cdd9b0d15642973e39311d700377009c9e",
+    "rubricRevision": "sha256:736665fdfd76da844483daccf6aacd1b1907c232905cf03daf6dc82a7ab0a3d4",
+    "fingerprint": "sha256:c4f5415ac72c385bc277cf4867d458c714443f6ad62a8a7e71ba8e089f73eb61",
+    "passedAt": "2027-01-01T11:17:00.600106Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+   "toTitle": "Wege politischer Beteiligung vergleichen",
+   "to": {
+    "block": "getting-involved",
+    "unitId": "f96af0b8-3b71-5056-ab9e-34a11d411d80"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 16
+  },
+  {
+   "turn": 10,
+   "goalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:14:19.656Z",
+   "endedAt": "2027-01-01T11:15:01.858Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:15:02.634Z",
+   "endedAt": "2027-01-01T11:17:07.896Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0d01f221-211f-54d8-9d79-4c6987701b76": "Den Streit der Interessen in einer Demokratie erklären",
+  "1fb70258-615f-54cd-b55d-ada67ea1fda2": "Einzelinteressen und Gemeinwohl abwägen",
+  "b3268846-b8e4-5f7e-9363-94c27d82bbdb": "Ein Nachtflug über den Wohnvierteln",
+  "f99ed239-2f59-57f3-ba9e-6a91c4179bdb": "Wege politischer Beteiligung vergleichen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.7018,
+  "learnerUsd": 0.0825,
+  "totalUsd": 0.7843
+ },
+ "startedAt": "2027-01-01T11:14:19.656Z",
+ "finishedAt": "2027-01-01T11:17:07.896Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Streit der Interessen in einer Demokratie erklären\n\nStell dir vor, an einer Schule ist dienstags in der Mittagspause ein Raum frei. Eine Gruppe möchte dort in Ruhe lesen, eine andere gemeinsam Brettspiele spielen. Beide sagen: „Die Pause ist zur Erholung da.“ Entscheiden muss das gewählte Schülerparlament.\n\n**Was denkst du:**\n\n1. Warum streiten die beiden Gruppen, obwohl sie sich doch beide erholen wollen? Und ist so ein Streit eher ein Problem oder gehört er zu einer Demokratie?\n2. Welche Regeln müsste es geben, damit der Streit fair abläuft?\n\nSchreib einfach deine ersten Ideen auf, sie müssen noch nicht perfekt sein. Wenn du lieber erst eine Erklärung hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1fb70258-615f-54cd-b55d-ada67ea1fda2"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Beide wollen sich erholen, aber jede Gruppe versteht darunter etwas anderes: Die einen brauchen Ruhe, die anderen Spaß zusammen, und es gibt nur einen Raum. Ich glaube, so ein Streit gehört zur Demokratie, weil Leute eben verschiedene Interessen haben dürfen.\n\n2. Beide Gruppen sollten im Schülerparlament ihre Gründe vortragen dürfen, ohne beleidigt zu werden, dann wird abgestimmt, und die Entscheidung kann man später nochmal überprüfen (z. B. ob man sich den Raum wochenweise teilt).",
+   "coach": [
+    "Das ist ein guter Start. Du hast den Kern getroffen: Beide wollen sich erholen, verstehen darunter aber Verschiedenes, und der Raum reicht nicht für beides. Dass Menschen unterschiedliche Interessen und Meinungen haben und dafür eintreten dürfen, nennt man **Pluralismus**. Auch deine Regeln (Gründe vortragen, nicht beleidigen, abstimmen, später überprüfen) passen gut.\n\nProbier das jetzt an einem neuen Fall aus:\n\n> In der erfundenen Stadt Lindenried soll aus einem alten Sportplatz eine Grünfläche werden. Die Initiative „Offene Wiese“ möchte die ganze Fläche zum Spielen und Ausruhen nutzen. Die Gruppe „Gartenfreunde“ möchte dort kleine Gärten anlegen. Wer einen Garten übernimmt, darf dort Obst und Gemüse anbauen und ernten. Beide Gruppen wollen, dass Menschen aus der Nachbarschaft mehr Zeit miteinander verbringen.\n>\n> Der Gemeinderat entscheidet. Vor der Sitzung darf jede Gruppe ihren Plan im Rathaus auslegen. Bei der Sitzung lässt die Vorsitzende aber nur die Gartenfreunde sprechen. Sie sagt, deren Plan sei ohnehin besser.\n>\n> Eine Aufteilung der Fläche findet bei beiden Gruppen keine Zustimmung. Von den 29 Ratsmitgliedern stimmen 16 für die Gärten. Alle übrigen stimmen für die Wiese. Nach der vorher vereinbarten Regel gewinnt der Vorschlag mit mehr als der Hälfte der Stimmen.\n\n**a)** Prüfe, wie die Vorsitzende mit den Gruppen umgeht. Nenne eine faire Regel für die Sitzung und erkläre, wovor sie schützt.\n\n**b)** Bestimme, welcher Vorschlag nach der Abstimmungsregel gewinnt. Berechne, wie viele Stimmen dafür mindestens nötig waren. Erkläre, warum die Abstimmung den Fehler bei der Beratung nicht aus der Welt schafft.\n\n**c)** Ein Mitglied der Gartenfreunde sagt, die Initiative müsse jetzt ihre Plakate für die Wiese abnehmen. Erkläre, was die Initiative am Beschluss beachten muss und wie sie weiter für ihren Plan werben darf. Nenne zwei Möglichkeiten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Vorsitzende behandelt die Gruppen unfair: Beide durften zwar ihren Plan auslegen, aber nur die Gartenfreunde durften sprechen. Dass sie deren Plan besser findet, ist kein Grund, denn entscheiden soll der Rat, nachdem er beide Seiten gehört hat.\nFaire Regel: Jede Gruppe bekommt gleich viel Redezeit (z. B. je 10 Minuten) und darf auf Fragen antworten. Das schützt davor, dass die Leitung eine Seite bevorzugt und die Ratsmitglieder wichtige Argumente gar nicht hören. Es schützt also auch die Minderheit.\n\n**b)** Für die Gärten: 16 Stimmen. Für die Wiese: 29 − 16 = 13 Stimmen.\nMehr als die Hälfte: 29 : 2 = 14,5, also mindestens 15 Stimmen. 16 ≥ 15, die Gärten gewinnen. Probe: 16 + 13 = 29.\nDie Abstimmung heilt den Fehler nicht, weil sich die Ratsmitglieder ihre Meinung gebildet haben, ohne die Initiative zu hören. Vielleicht hätten manche sonst anders gestimmt: Schon wenn 2 von den 16 gewechselt wären, hätte die Wiese 15 Stimmen gehabt. Eine Mehrheit macht also das Verfahren nicht automatisch fair.\n\n**c)** Die Initiative muss den Beschluss erst einmal gelten lassen und darf z. B. den Bau der Gärten nicht eigenmächtig verhindern. Sie muss ihre Meinung aber nicht ändern und die Plakate nicht abnehmen, nur weil sie verloren hat (solange sie dort hängen dürfen).\nWeiter werben kann sie, indem sie\n1. Unterschriften sammelt und beim Gemeinderat beantragt, noch einmal darüber zu beraten, auch wegen der unfairen Sitzung,\n2. mit Infoständen, Flyern oder Leserbriefen für die Wiese wirbt, vielleicht auch bis zur nächsten Gemeinderatswahl.\n\nMan könnte auch prüfen lassen, ob die Sitzung so überhaupt gültig war, da bin ich mir aber nicht sicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. Nach meiner Einschätzung hast du das Lernziel **„Den Streit der Interessen in einer Demokratie erklären“** erreicht, und es ist gespeichert.\n\n- **Faire Regel:** Du hast gleiche Redezeit vorgeschlagen und begründet, wovor sie schützt.\n- **Mehrheit:** Deine Rechnung stimmt. Du hast sauber zwischen dem Abstimmungsergebnis und der Fairness der Beratung getrennt, und dein Gedanke mit den 2 Stimmen zeigt gut, warum das wichtig ist.\n- **Nach der Niederlage:** Du hast klar unterschieden: Der Beschluss gilt, aber die Initiative darf ihre Meinung behalten und weiter dafür werben.\n\nAuch deine Idee, die Gültigkeit der Sitzung prüfen zu lassen, ist berechtigt. Ob das Erfolg hätte, hängt von den Regeln für den Gemeinderat ab.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit **„Einzelinteressen und Gemeinwohl abwägen“** weiter. Wollen wir weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d01f221-211f-54d8-9d79-4c6987701b76",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein erreichtes Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“**, denn die jetzige Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist heute **1 Lernkarte** fällig. Übe sie im Kartenfenster und schreib mir danach kurz, dass du fertig bist. Dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f99ed239-2f59-57f3-ba9e-6a91c4179bdb"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "fcbc8233-792b-5f6f-991c-b6c453758da5",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin fertig, die Lernkarte habe ich geübt und bewertet.",
+   "coach": [
+    "Dein aktives Lernziel: Einzelinteressen und Gemeinwohl abwägen\n\n**Ein Streit zum Einstieg** (der Ort ist erfunden):\nBeim Stadtfest in Birkenhafen soll man an den Ständen künftig nur noch mit Karte zahlen können.\n\n- Der **Verband der Standbetreiber** will das so, damit seine Mitglieder kein Bargeld zählen und wechseln müssen. Er bezahlt aus Mitgliedsbeiträgen eine Mitarbeiterin, die die Zuständigen im Rathaus kennt. Sie kann schon während der Planung mit ihnen sprechen.\n- Die **Jugendinitiative „Alle dabei“** will, dass man auch bar zahlen kann, weil viele Jugendliche keine eigene Bankkarte haben. Sie erfährt erst vom fertigen Vorschlag, sammelt dann Unterschriften und spricht in der Ratssitzung.\n\nBeide sind **Interessengruppen**: Menschen mit einem gemeinsamen Anliegen, die eine Entscheidung beeinflussen wollen. Ein solches Anliegen einer Gruppe ist ein **Einzelinteresse**. Beim **Gemeinwohl** fragt man dagegen, was für die Menschen insgesamt gut und gerecht ist, auch für die, die niemand vertritt.\n\n**Deine erste Idee:** Welche der beiden Gruppen hat vermutlich die besseren Chancen, sich durchzusetzen, und woran liegt das?\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f99ed239-2f59-57f3-ba9e-6a91c4179bdb"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Verband der Standbetreiber hat die besseren Chancen, weil er eine bezahlte Mitarbeiterin mit Kontakten ins Rathaus hat und schon während der Planung mitreden kann. Die Jugendinitiative erfährt erst vom fertigen Vorschlag, und dann lässt sich vermutlich schwerer noch etwas ändern.",
+   "coach": [
+    "Das trifft den Kern. Du nennst das **Mittel** (bezahlte Mitarbeiterin, Kontakte) und den **Zugang** (früh in der Planung statt erst beim fertigen Vorschlag) und erklärst, warum der Zeitpunkt zählt.\n\nEines noch dazu: Bessere Chancen, gehört zu werden, sind noch keine Garantie. Entscheiden muss der Rat.\n\nProbier das jetzt selbst an einem neuen Fall aus.\n\n### Ein Umweg für den neuen Bus?\n\nDie erfundene Stadt Hohensteg plant eine neue Buslinie vom Bahnhof zum Schulzentrum. Der Bus soll auch morgens vor Unterrichtsbeginn fahren. Alle Zeitangaben sind Modelldaten.\n\n| Fahrt | Abfahrt am Bahnhof | Ankunft am Schulzentrum |\n|---|---|---|\n| direkt | 7:35 Uhr | 7:52 Uhr |\n| über den Einkaufspark | 7:35 Uhr | 8:04 Uhr |\n\nDer Unterricht beginnt um 8:00 Uhr. Der Zug, mit dem viele Jugendliche ankommen, erreicht den Bahnhof um 7:30 Uhr. Der Bus kann dort frühestens um 7:35 Uhr abfahren, damit alle umsteigen können.\n\nDer **Händlerverband** möchte, dass jeder Bus über den Einkaufspark fährt. Dort liegen auch mehrere Arztpraxen. Der Verband bezahlt eine Befragung der Beschäftigten im Einkaufspark. Sein Vorsitzender stellt die Ergebnisse bei einem Treffen mit der Bürgermeisterin vor. Viele Beschäftigte wünschen sich eine Haltestelle in der Nähe ihrer Arbeit.\n\nDie **Initiative „Pünktlich zur Schule“** verlangt morgens eine direkte Fahrt. Zwei Schülerinnen fahren beide Strecken mit dem Busunternehmen zur Probe ab. Sie schicken dem Rat die gemessenen Zeiten.\n\nDer Rat beschließt morgens die direkte Fahrt und für den restlichen Tag den Weg über den Einkaufspark. Sein Bericht nennt die Probefahrten als Grund für die Ausnahme am Morgen. Für die übrigen Fahrten verweist er auf die Befragung des Verbands.\n\n**a)** Vergleiche die Interessen und Mittel beider Gruppen. Welchen Vorteil hat der Verband, bevor der Rat entscheidet?\n\n**b)** Bestimme für beide Gruppen, wie weit sie ihre Forderung durchgesetzt haben. Belege ihren Einfluss mit dem Bericht.\n\n**c)** Ein Händler sagt, der Bus könne morgens einfach so viel früher losfahren, dass er über den Einkaufspark noch genau zum Unterrichtsbeginn ankomme. Rechne vom Unterrichtsbeginn zurück. Prüfe den Vorschlag mit den Angaben zum Zug.\n\n**d)** Beurteile, ob die direkte Fahrt am Morgen dem Gemeinwohl dient. Nenne einen Grund dafür und einen dagegen. Berücksichtige auch Menschen, die keiner der beiden Gruppen angehören. Wäge mit einem Wert ab und nenne eine Bedingung, unter der du anders entscheiden würdest.\n\nDu kannst alles auf einmal beantworten oder Schritt für Schritt. Stichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Händlerverband will, dass **jeder** Bus über den Einkaufspark fährt. Sein Interesse ist vermutlich, dass Beschäftigte und wohl auch Kundschaft gut hinkommen. Die Initiative will **morgens** eine direkte Fahrt, damit die Schüler pünktlich sind.\nMittel: Der Verband bezahlt eine Befragung und hat durch seinen Vorsitzenden ein Treffen mit der Bürgermeisterin. Die Initiative hat zwei Schülerinnen, die die Strecken zur Probe abfahren und dem Rat die Zeiten schicken.\nVorteil des Verbands: Er hat Geld und einen direkten, persönlichen Zugang zur Bürgermeisterin und kann ihr seine Ergebnisse selbst erklären, bevor entschieden wird.\n\n**b)** Die Initiative hat ihre Forderung **ganz** durchgesetzt, denn morgens fährt der Bus direkt. Beleg: Der Bericht nennt die Probefahrten als Grund für die Ausnahme.\nDer Verband hat sich **teilweise** durchgesetzt: den Rest des Tages ja, morgens nein. Beleg: Für die übrigen Fahrten verweist der Bericht auf seine Befragung.\n\n**c)**\n- Fahrzeit über den Einkaufspark: 7:35 bis 8:04 = 29 Minuten\n- Zurückrechnen: 8:00 minus 29 Minuten = 7:31 Uhr Abfahrt\n- Der Zug kommt um 7:30 Uhr, zum Umsteigen braucht man aber bis 7:35 Uhr.\n\nDer Vorschlag geht also nicht: Der Bus würde 4 Minuten zu früh abfahren, und viele aus dem Zug würden ihn verpassen. Probe: 7:31 + 29 min = 8:00. Außerdem käme man erst genau zum Klingeln an und müsste noch ins Klassenzimmer.\n\n**d)** Ich finde, die direkte Fahrt am Morgen dient dem Gemeinwohl.\n- Dafür: Die Jugendlichen sind um 7:52 Uhr da und verpassen keinen Unterricht. Auch Lehrkräfte oder andere Beschäftigte am Schulzentrum, die in keiner der Gruppen sind, kommen pünktlich.\n- Dagegen: Patientinnen und Patienten, die früh in eine Arztpraxis im Einkaufspark müssen, zum Beispiel ältere Menschen ohne Auto, kommen mit diesem Bus nicht dorthin.\n- Abwägung: Mir ist Chancengleichheit bei der Bildung hier wichtiger. Die Schüler haben eine feste Anfangszeit und sind auf den Bus angewiesen, während man Arzttermine meistens auf später legen kann.\n- Bedingung: Wenn viele Menschen ohne andere Möglichkeit früh in die Praxen müssten (z. B. zur Blutabnahme) und es einen zweiten, früheren oder zusätzlichen Bus für die Schule nicht bräuchte, weil die Schüler auch mit dem Umweg pünktlich wären (etwa durch einen späteren Unterrichtsbeginn ab 8:15 Uhr), würde ich den Umweg auch morgens nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Nach meiner Einschätzung beherrschst du das Lernziel „Einzelinteressen und Gemeinwohl abwägen“, und es ist als gemeistert gespeichert.**\n\n- **a)** Du stellst „jeder Bus“ und „morgens“ genau gegenüber und erkennst den Vorsprung des Verbands: Geld und persönlicher Zugang zur Bürgermeisterin vor der Entscheidung.\n- **b)** „Ganz“ und „teilweise“ sind richtig unterschieden und jeweils mit dem Bericht belegt.\n- **c)** Richtig gerechnet: Abfahrt um 7:31 Uhr wäre nötig, der Bus kann aber erst um 7:35 Uhr los. Gut auch der Hinweis, dass eine Ankunft genau um 8:00 Uhr knapp ist.\n- **d)** Du wägst mit Chancengleichheit ab, denkst an Dritte wie Patientinnen und Patienten und nennst eine Bedingung für ein anderes Urteil.\n\n**Ein Tipp:** Deine Bedingung wird klarer, wenn du sie kurz fasst: „Würde der Unterricht erst um 8:15 Uhr beginnen und müssten viele früh in die Praxen, wäre ich auch morgens für den Umweg.“ Bei ähnlichen Fällen kannst du außerdem prüfen, ob das, was die stärkere Gruppe *bekommen* hat (hier der Umweg tagsüber), auch anderen nützt oder schadet.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach kannst du dein nächstes Lernziel wählen. Wollen wir mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1fb70258-615f-54cd-b55d-ada67ea1fda2",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b3268846-b8e4-5f7e-9363-94c27d82bbdb"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie im Kartenfenster und schreib mir danach kurz, dass du fertig bist. Dann kannst du dein nächstes Lernziel wählen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "fcbc8233-792b-5f6f-991c-b6c453758da5",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin fertig, die Lernkarte habe ich geübt und bewertet.",
+   "coach": [
+    "Deine Lernkarte ist erledigt. Als Nächstes kommt eine Prüfung, hier ist die ganze Aufgabe.\n\nDein aktives Lernziel: Ein Nachtflug über den Wohnvierteln\n\nDas funktioniert wie eine Klassenarbeit: Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Rückmeldungen. Maximal sind **12 Punkte** möglich.\n\n---\n\nIm Modellland entscheidet das Parlament über Nachtflüge am einzigen Flughafen. Alle Zahlen sind Modelldaten.\n\n**Der erste Entwurf**\nVon 23:00 Uhr bis 6:00 Uhr sollen Starts und Landungen verboten sein. Der Flughafen soll täglich alle tatsächlichen Startzeiten veröffentlichen.\n\n**Die Anhörung im Verkehrsausschuss**\nNur die beiden folgenden Gruppen werden angehört. Beide bekommen gleich viel Redezeit. Drohungen sind untersagt.\n\n- Der Verband der Paketdienste will täglich einen Start um 23:30 Uhr. So sparen seine Mitglieder die Kosten für die Lagerung der Pakete über Nacht. Über langjährige Kontakte zum Ausschuss konnte seine bezahlte Planerin schon vor der Anhörung Lieferpläne vorstellen.\n- Die Initiative „Ruhige Nacht“ will ungestörten Schlaf für die Menschen in den Wohnvierteln. Sie verlangt ein Verbot ab 22:00 Uhr ohne Ausnahmen und die Veröffentlichung der Startzeiten. Sie übergibt dem Ausschuss Aufzeichnungen der Anwohner über nächtlichen Fluglärm.\n\n**Aus dem Ausschussbericht**\n„Die Lieferpläne haben uns überzeugt. Wir empfehlen, täglich einen Start um 23:30 Uhr zuzulassen. Im Übrigen soll der erste Entwurf unverändert bleiben.“\n\n**Aus dem Sitzungsprotokoll des Parlaments**\n„Keine Einigung. Alle 63 Abgeordneten stimmen abschließend mit Ja oder Nein über den Entwurf in der empfohlenen Fassung ab. Nach der vorher festgelegten Regel braucht er mehr als die Hälfte der Stimmen. Die genaue Stimmenzahl ist verloren gegangen. Der Vermerk ‚Entwurf angenommen‘ ist erhalten.“\n\n**Folgen laut unabhängiger Untersuchung**\nMit dem späten Flug erreichen dringend benötigte Ersatzteile für Linienbusse die Werkstätten am nächsten Morgen. Ohne ihn fallen manche Busfahrten einen weiteren Tag aus. Beim Start wachen regelmäßig Menschen in den Wohnvierteln auf.\n\n---\n\n**A.** Erkläre an den Interessen und Forderungen beider Gruppen, warum ihr Streit zu einer Demokratie gehört. Was sichert gleiche Redezeit bei der Anhörung? Gleicht sie auch aus, dass die Planerin ihre Lieferpläne schon früher vorstellen konnte? Begründe. Erkläre auch, wovor das Verbot von Drohungen schützt. Nenne außerdem eine Gruppe von Betroffenen, die bei der Anhörung keine eigene Vertretung hat.\n\n**B.** Erschließe aus dem erhaltenen Vermerk, wie viele Abgeordnete mindestens mit Ja gestimmt haben müssen. Zeige deinen Rechenweg. Erkläre, warum das Parlament trotz der fehlenden Einigung eine Entscheidung treffen konnte. Ein Abgeordneter sagt, die Initiative müsse jetzt ihre Kampagne gegen den Nachtflug beenden. Prüfe seine Aussage. Erkläre, was der Beschluss für die Initiative bedeutet, und nenne einen Weg, wie sie weiter für ihr Ziel eintreten darf.\n\n**C.** Gehe vom beschlossenen Text zurück zu den Forderungen. Vergleiche, welche Mittel beide Gruppen eingesetzt haben und wie weit sie ihre Forderungen durchgesetzt haben. Erkläre dabei, welchen Vorteil der Verband vor der Anhörung hatte. Prüfe mit dem ersten Entwurf und dem Ausschussbericht, wessen Einfluss auf den Beschluss belegt ist. Nenne eine zusätzliche Angabe, mit der sich ein möglicher Einfluss der Initiative auf die Veröffentlichung der Startzeiten prüfen ließe.\n\n**D.** Eine Abgeordnete meint, die Ausnahme für den täglichen Nachtflug diene dem Gemeinwohl. Beurteile ihre Aussage. Unterscheide das Einzelinteresse der Paketdienste, das ihr Verband vertritt, von den Folgen für andere Menschen. Stelle mit der Untersuchung einen Grund für die Ausnahme und einen dagegen gegenüber. Wäge beide mit mindestens einem ausdrücklich genannten Wert ab und begründe deine Entscheidung. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b3268846-b8e4-5f7e-9363-94c27d82bbdb"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b3268846-b8e4-5f7e-9363-94c27d82bbdb"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f99ed239-2f59-57f3-ba9e-6a91c4179bdb"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Interessen und Forderungen:** Der Paketverband will täglich einen Start um 23:30 Uhr, um Lagerkosten zu sparen. „Ruhige Nacht“ will ungestörten Schlaf und deshalb ein Verbot schon ab 22:00 Uhr ohne Ausnahmen, dazu die Veröffentlichung der Startzeiten. Beides lässt sich nicht gleichzeitig erfüllen. In einer Demokratie dürfen Menschen verschiedene Interessen haben, sich zusammenschließen und sie offen vertreten. Der Streit ist also normal, entschieden wird nach festen Regeln.\n- **Gleiche Redezeit:** Sie sichert, dass beide in der Anhörung gleich lange ihre Argumente vortragen können.\n- **Früherer Vorsprung:** Den gleicht sie nicht aus. Die Planerin konnte schon vorher Lieferpläne vorstellen, der Ausschuss kannte die Sicht des Verbands also früher und hatte sich vielleicht schon eine Meinung gebildet.\n- **Verbot von Drohungen:** Es schützt davor, dass Abgeordnete oder die andere Gruppe aus Angst nachgeben oder schweigen. So können alle frei reden und entscheiden, und es sollen die Argumente zählen.\n- **Ohne eigene Vertretung:** Die Fahrgäste der Linienbusse, denen bei fehlenden Ersatzteilen Fahrten ausfallen.\n\n**B.**\n- **Rechnung:** 63 : 2 = 31,5. Nötig ist mehr als die Hälfte, also mindestens **32 Ja-Stimmen**. Probe: 32 Ja und 31 Nein reicht, 31 ist weniger als 31,5 und reicht nicht.\n- **Warum trotzdem eine Entscheidung:** Einigung heißt, dass sich alle oder die Streitenden auf etwas verständigen. Das braucht die Regel aber nicht. Es genügt die vorher festgelegte Mehrheit.\n- **Aussage des Abgeordneten:** Sie ist falsch. Der Beschluss gilt, und die Initiative muss sich daran halten, also den erlaubten Flug hinnehmen. Sie darf ihn aber weiter kritisieren, denn Meinungs- und Versammlungsfreiheit enden nicht mit einer Abstimmung. Sie kann zum Beispiel Unterschriften sammeln oder friedlich demonstrieren, damit das Parlament die Ausnahme später wieder ändert.\n\n**C.**\n- **Mittel:** Der Verband hatte eine bezahlte Planerin, langjährige Kontakte zum Ausschuss und Lieferpläne. Die Initiative hatte Aufzeichnungen der Anwohner. Beide hatten Redezeit in der Anhörung.\n- **Vorteil des Verbands:** früherer Zugang. Er konnte seine Pläne schon vor der Anhörung vorstellen.\n- **Ergebnis Verband:** Seine Forderung (täglich ein Start um 23:30 Uhr) ist ganz durchgesetzt.\n- **Ergebnis Initiative:** Das Verbot ab 22:00 Uhr ohne Ausnahmen hat sie nicht bekommen. Es bleibt bei 23:00 bis 6:00 Uhr mit einer Ausnahme. Die Veröffentlichung der Startzeiten kommt, also hat sie diesen Teil ihrer Forderung erreicht.\n- **Belegter Einfluss:** Beim Verband ist er belegt: Im ersten Entwurf gab es keine Ausnahme, im Bericht steht sie, und dort heißt es „Die Lieferpläne haben uns überzeugt“. Bei der Initiative ist kein Einfluss belegt, weil die Veröffentlichung schon im ersten Entwurf stand, und der sollte im Übrigen unverändert bleiben. Dass sie etwas bekommen hat, heißt also nicht, dass sie es bewirkt hat.\n- **Zusätzliche Angabe:** Ob die Initiative schon vor dem ersten Entwurf die Veröffentlichung gefordert hat und ob die Verfasser den Punkt deswegen aufgenommen haben, etwa laut einer Begründung zum Entwurf.\n\n**D.**\n- **Einzelinteresse:** Die Paketdienste wollen Lagerkosten sparen. Das nützt zuerst ihnen selbst und ist allein noch kein Gemeinwohl.\n- **Dafür:** Mit dem Flug kommen dringend benötigte Ersatzteile am nächsten Morgen an, sonst fallen manche Busfahrten einen weiteren Tag aus. Davon sind viele betroffen, auch Leute ohne Auto, die zur Schule, zur Arbeit oder zum Arzt müssen.\n- **Dagegen:** Beim Start wachen regelmäßig Menschen in den Wohnvierteln auf. Das kann auf Dauer der Gesundheit schaden, und es passiert jeden Tag.\n- **Urteil:** Ich halte die Ausnahme in dieser Form, also **täglich**, nicht für ausreichend durch das Gemeinwohl begründet. Mein Wert ist Gesundheit. Die Anwohner werden regelmäßig geweckt, während laut Untersuchung nur „manche“ Busfahrten ausfallen. Außerdem werden Ersatzteile vermutlich nicht jeden Tag dringend gebraucht, und der Ausschuss hat mit den Lieferplänen des Verbands argumentiert. Die Abgeordnete hat aber insofern recht, als der Flug auch anderen nützt.\n- **Bedingung:** Wenn die Ausnahme nur für Nächte gilt, in denen dringende Ersatzteile an Bord sind, und es keinen anderen Weg gibt, sie bis zum Morgen zu liefern (etwa einen Start vor 23 Uhr oder per Lkw), würde ich für die Ausnahme stimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Ein Nachtflug über den Wohnvierteln“. Die Prüfung ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Streit und Anhörung | 3/3 | Du erklärst die Interessen als normalen Teil der Demokratie, trennst gleiche Redezeit vom früheren Zugang, begründest das Drohverbot und nennst die Busfahrgäste. |\n| **B** Mehrheit und Beschluss | 3/3 | Mindestens 32 Ja-Stimmen sind richtig hergeleitet. Du unterscheidest die Geltung des Beschlusses vom Recht, weiter dagegen einzutreten. |\n| **C** Einfluss der Gruppen | 3/3 | Der Einfluss des Verbands ist belegt. Bei der Veröffentlichung erkennst du, dass „bekommen“ nicht „bewirkt“ heißt. |\n| **D** Gemeinwohl | 3/3 | Du stellst Nutzen und Störung gegenüber, wägst mit dem Wert Gesundheit ab und nennst eine klare Bedingung. |\n\n**Im Vergleich zur Musterlösung**\n- **C:** Als zusätzliche Angabe schlägt sie etwa ein Protokoll vor, ob der Ausschuss die Veröffentlichung streichen wollte und wegen der Aufzeichnungen darauf verzichtet hat. Dein Weg über die Entstehung des ersten Entwurfs ist ebenso brauchbar.\n- **D:** Sie hält beide Urteile für möglich. Wer verlässliche Wege zu Schule und Arbeit stärker gewichtet, kann die Ausnahme befürworten. Du gewichtest die Gesundheit höher, das ist genauso gut begründbar.\n\n**Ein Tipp zu D:** Dass Ersatzteile „vermutlich nicht jeden Tag“ dringend gebraucht werden, steht nicht in der Untersuchung. Kennzeichne so etwas als offene Frage, die man erst prüfen müsste. Dein Urteil trägt auch ohne diese Annahme.\n\nAls Nächstes käme **„Wege politischer Beteiligung vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 14
+   }
+  }
+ ]
+}

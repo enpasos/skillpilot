@@ -1,0 +1,762 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "6edc815f-6ca4-5f30-993c-51f6affa27a3",
+ "label": "how-sociologists-describe-society",
+ "title": "Eine Gesellschaft auf den Begriff bringen",
+ "taskId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+ "contentSha256": "sha256:0e8fab88885874dbe691e6ac886abd8836a2d282beceb6fba6ae6d5c1877468d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:d06b11abfa422b19f7442770cecbd3555f04b7a4e3db0e10a5b5c191afdbda0b",
+   "sha256": "sha256:c9b1be592fc93822f3d5bc60e8a4fd1b85d5e75d2f1ad744e711e20ff8c9d745",
+   "bytes": 518319,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 100,
+   "firstGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+   "chosenBy": "backend",
+   "startedInTurn": 99
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+     "completed": true,
+     "turn": 102,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+     "completed": true,
+     "turn": 106,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 103,
+   "conversation": 17,
+   "stoppedAtGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 104,
+   "newLearningSession": true,
+   "resumedAtGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f8923462285a620a5d3d8a0d2987a430750bedbde36a953cb8e7c8a4b4a84566",
+    "rubricRevision": "sha256:60fd33fd7ef80d4dd2d62fb05b0532668459315fe73bb12371f6cb380384a6a5",
+    "fingerprint": "sha256:b48ab396b986434a551b9564ce6652cb8b2de46ffcb3d0eeef79c113c1fb7e65",
+    "passedAt": "2027-01-01T11:44:09.161208Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 107,
+   "taskCoverage": 1,
+   "handedInTurn": 108,
+   "evaluatedInTurn": 108,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 108,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 108,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f8923462285a620a5d3d8a0d2987a430750bedbde36a953cb8e7c8a4b4a84566",
+    "rubricRevision": "sha256:60fd33fd7ef80d4dd2d62fb05b0532668459315fe73bb12371f6cb380384a6a5",
+    "fingerprint": "sha256:b48ab396b986434a551b9564ce6652cb8b2de46ffcb3d0eeef79c113c1fb7e65",
+    "passedAt": "2027-01-01T11:44:09.161208Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+   "toTitle": "Modelle der Sozialstruktur vergleichen",
+   "to": {
+    "block": "class-social-stratum-or-social-milieu",
+    "unitId": "69c613a9-6d9e-523c-a302-dd31f6834d65"
+   },
+   "turn": 108,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 99,
+   "goalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 102,
+   "goalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:41:33.229Z",
+   "endedAt": "2027-01-01T11:42:24.649Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:42:25.742Z",
+   "endedAt": "2027-01-01T11:44:15.501Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b8944e5d-c67f-51d0e-6165-470a4655f78d": "Einen soziologischen oder politischen Text erschließen",
+  "26434ef3-03a7-5e40c-bef5-cecf321c1d9f": "Zwei Gesellschaftsdiagnosen am Fall vergleichen",
+  "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30": "Wer erledigt die Einkäufe in Brücktal?",
+  "2a8f7f87-62ef-5dc81-a02f-5083fd43caea": "Modelle der Sozialstruktur vergleichen",
+  "468be962-32ac-5c6d-b930-f2635427e915": "Neue Pflegekräfte in Brückhafen"
+ },
+ "cost": {
+  "coachUsd": 0.5706,
+  "learnerUsd": 0.1354,
+  "totalUsd": 0.706
+ },
+ "startedAt": "2027-01-01T11:41:33.229Z",
+ "finishedAt": "2027-01-01T11:44:15.501Z",
+ "transcript": [
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Von Nuris Entscheidung zurück zum Weltmarkt**\n\n- **Entscheidung für Brückhafen:** Belan und Orsa boten Arbeit zum gleichen Lohn, der Lohn war also nicht ausschlaggebend. In Belan wurde sein Pflegeabschluss durch die Vereinbarung anerkannt (politische Entscheidung). In Orsa hätte er erst noch ein Jahr Unterricht gebraucht, er wollte aber möglichst bald arbeiten.\n- **Suche im Ausland:** Nuri fand in Tavien keine Stelle, auch nicht außerhalb der öffentlichen Krankenhäuser.\n- **Stellenstreichung:** Die Regierung strich die geplanten Pflegestellen (politische Entscheidung).\n- **Einnahmen:** Der Staat bekommt einen festen Anteil am Kakaoerlös. Bei gleicher Menge und niedrigerem Preis sinkt der Erlös und damit die Staatseinnahme (wirtschaftliche Veränderung).\n- **Ausgangspunkt:** Der Weltmarktpreis sank (wirtschaftliche Veränderung).\n\nDer Preis allein zwang die Regierung **nicht** zur Streichung. Sie hatte weniger Geld, hätte aber vielleicht an anderer Stelle sparen, Steuern erhöhen oder Kredite aufnehmen können. Ob das realistisch war, sagt das Material nicht.\n\n**B. „Alle haben dieselbe Möglichkeit“**\n\nDie Behauptung stimmt so nicht. Alle haben dasselbe Recht, aber nicht dieselbe Möglichkeit, es zu nutzen.\n\n- **Alva:** Teilhabe ist belegt, denn auf ihren Vorschlag hat das Team die Wochenenddienste geändert.\n- **Nuri:** Er darf mitberaten, betreut aber während jeder Besprechung allein seine Station, und schriftliche Vorschläge werden nicht angenommen. Bei der Dienstplanung ist er also praktisch ausgeschlossen. Dass er insgesamt im Heim ausgeschlossen ist, folgt daraus nicht.\n- **Änderung:** Nuri kann vor der Besprechung einen schriftlichen Vorschlag abgeben, der dort beraten werden muss, und er bekommt eine Rückmeldung. Noch besser wäre zusätzlich, den Stationsdienst während der Besprechung abzuwechseln, damit er auch mitdiskutieren kann.\n\n**C. Die beiden Theater**\n\n- **Weltweiter Austausch:** Beide Theater haben die Technik des Schattenspiels aus denselben weltweit verbreiteten Lehrfilmen übernommen.\n- **Migration:** Nuri brachte den Wechselgesang aus Tavien mit, und das Theater in Brückhafen übernahm ihn für seine Schattenspiele.\n\nZeitlicher Vergleich:\n1. Früher zeigten beide nur Handpuppenspiele mit einem Erzähler, sie waren sich also ähnlich.\n2. Dann nahm Brückhafen Schattenspiele auf. Bei den Spieltechniken gab es nun einen Unterschied.\n3. Später nahm auch das Nachbartheater Schattenspiele auf. Die Spieltechniken glichen sich wieder an.\n4. Durch den Wechselgesang entstand ein neuer Unterschied beim Erzählen: In Brückhafen antworten bei den Schattenspielen zwei Gruppen einander singend, im Nachbarort erzählt weiter eine Person allein.\n\n**Nicht belegt** ist zum Beispiel die Aussage „Der Wechselgesang hat sich durch die Lehrfilme weltweit verbreitet“. Das Material zeigt nur, dass Nuri ihn mitbrachte und das Theater in Brückhafen ihn übernahm.\n\n**D. Welcher Sprachkurs?**\n\nIch würde den **Fachkurs** bezahlen. Die Wirkungen sind erwartet, nicht bewiesen.\n\n| | Fachkurs | Stadtteilkurs |\n|---|---|---|\n| Erwartete Wirkung | täglich Pflegegespräche, also schneller sicher im Beruf | wöchentlich Alltagsgespräche, also Kontakte im Viertel |\n| Grund dafür | passt direkt zur Arbeit | Zusammenleben, keine Zusatzkosten |\n| Nachteil | Stadt muss Vertretungen bezahlen | weniger Übung und weniger auf die Pflege bezogen |\n\n- **Chance für die Gesellschaft:** Die Pflege kann besser werden, wenn neue Kräfte sich mit den Bewohnern gut verständigen. Vielleicht bleiben sie dann auch eher im Beruf.\n- **Belastung:** Die Vertretungen kosten öffentliches Geld, das an anderer Stelle fehlen kann.\n- **Anspruch der Bewohner:** Er wird in beiden Varianten durch die übersetzende Fachkraft bei Bedarf gesichert. Der Fachkurs kann aber dazu führen, dass die Pflegekräfte häufiger selbst verständlich erklären können.\n- **Zusammenleben:** Hier ist der Stadtteilkurs klar stärker, weil sich Pflegekräfte und Menschen aus dem Viertel kennenlernen. Beim Fachkurs entsteht das nicht von selbst.\n\n**Am schwersten wiegt** für mich die verständliche Pflege der Bewohner, weil sie jeden Tag darauf angewiesen sind und sich schlecht selbst helfen können. Das ist mir wichtiger als die gesparten Kosten und die Kontakte im Viertel, die auch auf anderen Wegen entstehen können, etwa durch Vereine.\n\n**Befund, der mein Urteil ändern könnte:** Wenn ein Vergleich nach einem halben Jahr zeigt, dass Teilnehmende des Stadtteilkurses Pflegegespräche genauso verständlich führen wie die aus dem Fachkurs (gemessen an Rückmeldungen der Bewohner und daran, wie oft übersetzt werden muss), würde ich den Stadtteilkurs wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfung **„Neue Pflegekräfte in Brückhafen“** ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Anwerbung | 3 / 3 | Die Kette vom Weltmarktpreis über die Einnahmen und die Stellenstreichung bis zum Umzug ist vollständig. Du erklärst die Wahl Belans mit der Anerkennung statt mit dem Lohn, trennst Wirtschaft und Politik und begründest, warum der Preis allein nicht zur Streichung zwang. |\n| **B** Mitberatung | 3 / 3 | Du trennst das Recht von der tatsächlichen Möglichkeit, belegst das an Alva und Nuri und machst einen konkreten Änderungsvorschlag. Du folgerst auch nicht, dass Nuri insgesamt ausgeschlossen ist. |\n| **C** Theater | 3 / 3 | Beide Wege der Übernahme stimmen, der zeitliche Ablauf zeigt Angleichung und neuen Unterschied, und die nicht belegte Aussage passt. |\n| **D** Sprachkurse | 3 / 3 | Du vergleichst beide Kurse, wägst Chance, Belastung, Anspruch und Zusammenleben ab, gewichtest begründet und nennst einen überprüfbaren Befund. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie verbindet die Schritte noch ausdrücklicher: Die Regierung strich die Stellen, **weil ihr Einnahmen fehlten**. Welche Ausgaben sie dann kürzt, bleibt ihre Entscheidung.\n- **D:** Sie kommt beispielhaft auch zum Fachkurs, lässt aber das Gegenurteil gelten: Solange die Übersetzung den Anspruch der Bewohner sichert, könnten die Kontakte im Viertel schwerer wiegen. Darauf könntest du bei deiner Gewichtung noch eingehen, denn dieser Anspruch ist in beiden Varianten schon gesichert.\n\nAls Nächstes käme **„Einen soziologischen oder politischen Text erschließen“**: These, Begriffe und Belege finden und erkennen, wo ein Text beschreibt, erklärt, wertet oder rechtfertigt. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "468be962-32ac-5c6d-b930-f2635427e915",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "468be962-32ac-5c6d-b930-f2635427e915",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "468be962-32ac-5c6d-b930-f2635427e915",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 18
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen soziologischen oder politischen Text erschließen\n\nEs geht darum, wie weit die Gründe in einem Text wirklich tragen. Als Beispiel dient die Frage: **Wer entscheidet, was auf dem Schulhof gebaut wird?** Vor der nächsten Schulversammlung erscheinen an einer erfundenen Schule zwei Texte.\n\n**Die Schulleiterin schreibt an die Schulgemeinschaft:**\n> „Bei der letzten Versammlung schlugen die Klassen einen Trinkbrunnen vor. Die Schulleitung ließ ihn bauen. Die Mitsprache der Klassen hat sich bewährt. Weil die Klassen den Hof täglich nutzen, kennen sie seine Schwächen besonders gut. Deshalb ist es richtig, ihnen auch künftig Zeit für Vorschläge einzuräumen.“\n\n**Ein Schüler schreibt für die Schülerzeitung:**\n> „Über den Brunnen entschied allein die Schulleitung. Sie hätte den Vorschlag ablehnen können. Den Klassen fehlt also die Mitentscheidung. Das ist ungerecht. Wer die Folgen einer Entscheidung täglich trägt, soll auch eine Stimme bei der Abstimmung haben.“\n\n**Dein Werkzeug dafür:**\n- **These:** die zentrale Behauptung, die der Text stützen will\n- **Beleg:** eine Angabe, die eine Behauptung stützt\n- **Beschreiben:** angeben, was geschieht\n- **Erklären:** einen Grund nennen, warum etwas so ist\n- **Werten:** etwas an einem Maßstab messen\n- **Rechtfertigen:** begründen, warum etwas richtig oder erlaubt sein soll\n\n**Probier es zuerst am Text der Schulleiterin:**\n1. Was ist ihre These?\n2. Sie schreibt einmal „Weil …“ und einmal „Deshalb ist es richtig …“. Wo erklärt sie, und wo rechtfertigt sie?\n\nEine erste Vermutung reicht. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir auch gern zuerst am Text des Schülers."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a8f7f87-62ef-5dc81-a02f-5083fd43caea"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung:\n\n1. **These:** Die Klassen sollen auch künftig Zeit bekommen, Vorschläge zum Schulhof zu machen.\n\n2. **Erklären und Rechtfertigen:**\n   - Bei „Weil die Klassen den Hof täglich nutzen, kennen sie seine Schwächen besonders gut“ **erklärt** sie, warum die Klassen so gut Bescheid wissen. Die tägliche Nutzung ist der Grund dafür.\n   - Bei „Deshalb ist es richtig, ihnen auch künftig Zeit für Vorschläge einzuräumen“ **rechtfertigt** sie, weil sie begründet, warum etwas gemacht werden soll. Das gute Wissen der Klassen ist der Grund für ihre Forderung.\n\nBei einem Satz bin ich unsicher: Ist „Die Mitsprache der Klassen hat sich bewährt“ schon eine Wertung? Und reicht der eine Brunnen als Beleg dafür? Dass er gebaut wurde, zeigt ja noch nicht, dass er auch gut genutzt wird.",
+   "coach": [
+    "Das ist eine starke erste Analyse.\n\n**These:** Deine Lesart ist gut begründet, denn die Forderung für die Zukunft ist das, worauf ihr Text hinausläuft. Man kann auch „Die Mitsprache hat sich bewährt“ als These nennen. Beides hängt eng zusammen: Das eine bewertet das bisherige Verfahren, das andere folgert, dass man es fortführen soll.\n\n**Erklären und Rechtfertigen:** Beides stimmt. Der „Weil“-Satz leistet sogar doppelte Arbeit: Er erklärt, warum die Klassen den Hof gut kennen, und stützt zugleich die Forderung.\n\n**„Hat sich bewährt“:** Ja, das ist eine Wertung. Sie misst die Mitsprache an einem Maßstab, etwa „Sie führt zu brauchbaren Ergebnissen“, spricht diesen Maßstab aber nicht aus.\n\n**Der Brunnen als Beleg:** Dein Einwand trifft. Er belegt, dass *ein* Vorschlag umgesetzt wurde. Ob der Brunnen gut genutzt wird oder ob die Mitsprache auch sonst funktioniert, bleibt offen.\n\n**Jetzt du allein, am Text des Schülers:**\n\n> „Über den Brunnen entschied allein die Schulleitung. Sie hätte den Vorschlag ablehnen können. Den Klassen fehlt also die Mitentscheidung. Das ist ungerecht. Wer die Folgen einer Entscheidung täglich trägt, soll auch eine Stimme bei der Abstimmung haben.“\n\n1. Was ist seine These, und womit belegt er sie?\n2. Wo **beschreibt**, **wertet** und **rechtfertigt** er?\n3. Die Schulleiterin spricht von *Mitsprache*, er von *Mitentscheidung*. Was haben beide gemeinsam, und was unterscheidet sie?\n4. Wie weit trägt sein Beleg? Was folgt daraus, und was bleibt offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **These:** Den Klassen fehlt die Mitentscheidung, und das ist ungerecht. Daraus folgt für ihn, dass sie bei der Abstimmung eine Stimme haben sollen.\n**Beleg:** Über den Brunnen entschied allein die Schulleitung, und sie hätte den Vorschlag auch ablehnen können.\n\n2. - **Beschreiben:** „Über den Brunnen entschied allein die Schulleitung.“ Auch „Sie hätte den Vorschlag ablehnen können“ gehört für mich dazu. Das ist aber kein beobachtetes Ereignis, sondern eine Aussage darüber, welche Macht sie hatte. „Den Klassen fehlt also die Mitentscheidung“ ist eine Schlussfolgerung daraus.\n- **Werten:** „Das ist ungerecht.“\n- **Rechtfertigen:** „Wer die Folgen einer Entscheidung täglich trägt, soll auch eine Stimme bei der Abstimmung haben.“ Das ist der Maßstab, mit dem er sein „ungerecht“ und seine Forderung begründet.\n\n3. **Gemeinsam:** Bei beiden sind die Klassen beteiligt und können ihre Sicht einbringen.\n**Unterschied:** Bei der Mitsprache dürfen sie vorschlagen, aber jemand anderes entscheidet. Bei der Mitentscheidung haben sie selbst eine Stimme, die beim Ergebnis zählt. Deshalb können beide beim Brunnen recht haben: Es gab Mitsprache, aber keine Mitentscheidung.\n\n4. **Was folgt:** Wenn die Schulleitung allein entschieden hat und ablehnen konnte, dann hatten die Klassen beim Brunnen keine Mitentscheidung. Dass sie ihren Wunsch bekommen haben, ändert daran nichts.\n**Was offen bleibt:** Ob das ungerecht ist, folgt nicht allein aus dem Beleg. Dafür braucht man seinen Maßstab, und den setzt er einfach, ohne ihn zu begründen. Offen ist auch, ob die Klassen bei anderen Entscheidungen mitbestimmen dürfen, denn er nennt nur den Brunnen. Außerdem tragen auch andere die Folgen, zum Beispiel der Hausmeister oder die Lehrkräfte. Und wer haftet oder bezahlt, müsste vielleicht auch mehr zu sagen haben. Das wird im Text gar nicht angesprochen.",
+   "coach": [
+    "**Das Lernziel „Einen soziologischen oder politischen Text erschließen“ sitzt und ist als gemeistert gespeichert.**\n\n- **These und Beleg:** Du hast sauber getrennt, was er behauptet, was er daraus fordert und worauf er sich stützt.\n- **Aussagearten:** Stark ist deine Beobachtung, dass „Sie hätte den Vorschlag ablehnen können“ kein beobachtetes Ereignis ist, sondern eine Aussage über die Macht der Schulleitung. Auch „also“ hast du richtig als Schlussfolgerung erkannt.\n- **Begriffe:** Mit dem Stimmrecht hast du genau das Merkmal getroffen, das Mitsprache und Mitentscheidung unterscheidet.\n- **Reichweite:** Du trennst, was der Beleg zeigt (keine Mitentscheidung beim Brunnen), von dem, was erst sein Maßstab leisten müsste (das Urteil „ungerecht“). Mit Hausmeister und Lehrkräften zeigst du außerdem, wo man diesen Maßstab angreifen kann.\n\nAls Nächstes käme **„Zwei Gesellschaftsdiagnosen am Fall vergleichen“**. Dabei geht es um eine Färberei an einem Fluss und darum, was zwei Blickwinkel auf unsere Gesellschaft jeweils erklären und was sie übersehen.\n\nWollen wir damit weitermachen, oder hast du noch eine Frage zu den Texten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8944e5d-c67f-51d0e-6165-470a4655f78d",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Dein gemeistertes Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Gesellschaftsdiagnosen am Fall vergleichen\n\n**Der Fall:** In einem erfundenen Flusstal färbt eine Fabrik Stoffe. Über ein gemeinsames Computersystem sieht sie, welche Stoffe mehrere Kleiderhersteller gerade brauchen. Fällt eine Weberei aus, kann eine andere den Stoff liefern, und die Aufträge sichern Arbeitsplätze. Aus den Becken der Färberei könnten aber Farbstoffe in den Fluss gelangen. Flussabwärts liegen Fischteiche.\n\n**Die Frage:** Was prägt das Leben im Tal stärker?\n\nEine **Gesellschaftsdiagnose** hebt einen Zug hervor, der viele Bereiche einer Gesellschaft prägen soll. Hier sind es zwei:\n\n- **Netzwerkgesellschaft** (nach dem Buch „The Rise of the Network Society“, 1996): Zentrale Tätigkeiten wie Herstellung und Verkauf werden zunehmend in Netzwerken organisiert. Die Beteiligten sind die Knoten und stimmen sich über Computer rasch ab, auch über große Entfernungen.\n- **Risikogesellschaft** (Ulrich Beck, 1986): Wie wir Wohlstand produzieren, erzeugt zugleich mögliche Schäden. Umstritten ist, wer ihnen ausgesetzt ist, wer sie anerkennt und wer sich schützen kann.\n\n**Dein erster Versuch:** Wende beide Diagnosen auf das Tal an. Was macht jede verständlich, und was lässt sie offen?\n\nEine erste Vermutung in Stichpunkten reicht. Wenn dir die Begriffe noch neu sind, sag es, dann erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a8f7f87-62ef-5dc81-a02f-5083fd43caea"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung:\n\n- **Netzwerkgesellschaft:** Sie erklärt, dass die Fabrik und die Kleiderhersteller über das Computersystem verbunden sind. Wenn eine Weberei ausfällt, springt schnell eine andere ein, und so hängen Aufträge und Arbeitsplätze am Netz. Offen lässt sie, was mit dem Fluss passiert und wer die Folgen trägt.\n- **Risikogesellschaft:** Sie zeigt, dass die Färberei Wohlstand schafft und gleichzeitig Schäden verursachen kann, weil Farbstoffe die Fischteiche flussabwärts treffen könnten. Dann ist die Frage, wer das anerkennt und wer sich schützen kann. Offen lässt sie, wie die Produktion organisiert ist und warum die Arbeitsplätze so sicher oder unsicher sind.\n\nWas stärker prägt, würde ich erstmal so vermuten: eher das Netzwerk, weil die Arbeitsplätze direkt davon abhängen und der Schaden bisher nur möglich ist. Ich bin mir da aber nicht sicher, weil ich nicht weiß, woran man „stärker prägen“ eigentlich messen soll.",
+   "coach": [
+    "**Das ist ein starker erster Versuch.** Du hast beide Diagnosen auf denselben Fall angewendet und jeweils gesagt, was sie erklären und was offen bleibt. Schärfen kannst du noch, **wen** es trifft: Die Färberei verdient am Auftrag. Wer die Fischteiche betreibt, verdient daran nichts, könnte aber Einkommen verlieren.\n\n**Woran misst man „stärker prägen“?** Dafür gibt es keinen festen Maßstab. Es hängt davon ab, welche Frage du stellst:\n\n- Fragst du, warum die Lieferung trotz eines Ausfalls klappt, erklärt das Netzwerk mehr.\n- Fragst du, wer geschützt ist und wer zahlt, trägt Becks Diagnose weiter.\n\nBeide Züge können also zugleich prägend sein. Vorsicht bei „der Schaden ist nur möglich“: Gerade um *mögliche* Schäden geht es bei Beck. Dass noch nichts passiert ist, spricht also nicht gegen seine Diagnose.\n\n**Zur Entstehungszeit:** In den 1980er-Jahren stellten Umweltgruppen in Westdeutschland das Vertrauen in den technischen Fortschritt infrage. Becks Manuskript war schon vor Tschernobyl (April 1986) fertig, der Unfall verschaffte der These dann Aufmerksamkeit.\n\n## Jetzt ein neuer Fall: Wenn der Kühlraum eine Warnung sendet\n\nIn einer erfundenen Region nutzen mehrere Gemüsehöfe, Kühlhäuser und Läden ein gemeinsames Computersystem. Die Höfe melden, wie viel sie geerntet haben. Die Kühlhäuser melden freie Plätze. Die Läden bestellen über das System.\n\nEin Kühlhaus schließt wegen einer Reparatur. Noch am selben Morgen übernehmen zwei andere seine Lieferungen. Eine Woche später stellt sich heraus, dass ein neu eingeführtes Messgerät manchmal zu niedrige Temperaturen anzeigt. Mehrere Kühlhäuser haben solche Geräte eingebaut. Gemüse könnte unbemerkt verderben. Die Läden haben mit der automatischen Kontrolle bisher Arbeitszeit gespart. Die Höfe müssen laut Vertrag die Kosten für verdorbene Ware tragen, solange sie noch im Kühlhaus liegt.\n\nDie Regionalzeitung hat bisher vor allem über die eingesparte Arbeitszeit berichtet. Nun plant sie eine Ausgabe zur Risikogesellschaft.\n\n**a)** Erkläre mit der Netzwerkgesellschaft, wie die Lieferungen trotz der Reparatur weitergehen konnten. Nenne die beteiligten Knoten und die Information, die den Wechsel ermöglicht hat.\n\n**b)** Untersuche denselben Fall mit Becks Diagnose. Benenne den Vorteil, den möglichen Schaden und seine Verteilung. Unterscheide, was schon feststeht und was erst eintreten könnte.\n\n**c)** Ein Redakteur sagt: „Die Risikogesellschaft beginnt dort, wo jemand einen schlechten Vertrag unterschreibt.“ Prüfe die Aussage. Erkläre, was sich an deiner Diagnose ändern würde, wenn die Kühlhäuser das Messgerät durch ein zuverlässiges Gerät ersetzten, der Vertrag aber gleich bliebe.\n\n**d)** Entscheide, welche Diagnose besser erklärt, warum die Höfe jetzt eine zusätzliche Kontrolle verlangen könnten. Nenne für jede Diagnose eine Erklärung und eine Grenze. Formuliere für die Zeitung eine neue Frage, die sich aus Becks Diagnose ergibt. Zeige an einem Beispiel aus der Entstehungszeit der Diagnose, warum solche Fragen damals Aufmerksamkeit fanden.\n\nAntworte gern in Stichpunkten, auch Teil für Teil. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Netzwerkgesellschaft: Warum gingen die Lieferungen weiter?**\n- Knoten: Gemüsehöfe, Kühlhäuser (das geschlossene und die zwei einspringenden) und Läden, verbunden über das gemeinsame Computersystem.\n- Information: Die Kühlhäuser melden freie Plätze. So war sichtbar, dass zwei andere noch Platz hatten. Zusammen mit den Erntemengen und Bestellungen konnten die Lieferungen noch am selben Morgen umgeleitet werden.\n\n**b) Becks Diagnose**\n- Vorteil: Die automatische Kontrolle spart Arbeitszeit, vor allem den Läden.\n- Möglicher Schaden: Gemüse verdirbt unbemerkt, weil das Gerät eine zu niedrige Temperatur anzeigt. Es ist also in Wirklichkeit wärmer als angezeigt.\n- Verteilung: Die Höfe zahlen für verdorbene Ware im Kühlhaus, obwohl sie das Messgerät vermutlich nicht ausgesucht haben und den Vorteil laut Fall nicht haben. Den Vorteil haben die Läden.\n- Steht fest: Das Gerät zeigt manchmal falsch an, mehrere Kühlhäuser haben es eingebaut, und der Vertrag belastet die Höfe.\n- Könnte eintreten: dass Gemüse verdirbt und die Höfe dafür zahlen müssen.\n\n**c) Aussage des Redakteurs**\n- Die Aussage greift zu kurz. Bei Beck entsteht das Risiko aus der Art, wie Wohlstand produziert wird, hier aus der neuen Technik, die Arbeitszeit spart. Der Vertrag regelt nur, wer den Schaden bezahlt. Er erzeugt die Gefahr nicht.\n- Mit zuverlässigem Gerät und gleichem Vertrag: Dieses Risiko durch falsche Messwerte fällt weg oder wird viel kleiner. Die ungleiche Verteilung bleibt aber, denn wenn Ware aus anderen Gründen verdirbt (z. B. Stromausfall), zahlen weiter die Höfe. Auch ein zuverlässiges Gerät kann mal ausfallen.\n\n**d) Warum könnten die Höfe eine zusätzliche Kontrolle verlangen?**\n- Netzwerkgesellschaft\n  - Erklärung: Mehrere Kühlhäuser sind im selben System und nutzen solche Geräte. Der Fehler kann deshalb viele Lieferungen treffen, und ein Wechsel in ein anderes Kühlhaus hilft vielleicht nicht.\n  - Grenze: Sie erklärt nicht, warum gerade die Höfe die Kontrolle wollen, also wer den Schaden trägt.\n- Risikogesellschaft\n  - Erklärung: Die Höfe tragen den möglichen Schaden, während andere die Zeit sparen. Deshalb wollen sie sich schützen.\n  - Grenze: Sie erklärt wenig darüber, wie die Lieferungen organisiert sind und wie eine Kontrolle im Netz praktisch laufen könnte.\n- Entscheidung: Becks Diagnose erklärt es besser, weil die Forderung vor allem daraus kommt, dass die Höfe zahlen müssen. Bei gleichem Gerät, aber ohne diese Vertragsklausel hätten sie viel weniger Grund dazu.\n- Neue Frage für die Zeitung: „Wer profitiert von der gesparten Arbeitszeit, und wer zahlt, wenn die Technik sich irrt?“\n- Beispiel aus der Entstehungszeit: 1986, im Erscheinungsjahr von Becks Buch, passierte Tschernobyl. Radioaktive Stoffe kamen bis nach Deutschland, und man sorgte sich um Gemüse und Milch, obwohl man die Belastung nicht sehen konnte. Menschen, die von der Stromerzeugung dort nichts hatten, waren trotzdem betroffen. Deshalb fanden Fragen, wer Risiken erzeugt, anerkennt und trägt, viel Aufmerksamkeit. Das Buch war aber schon vorher geschrieben, der Unfall war also nicht sein Auslöser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das hast du richtig gut gemacht. Nach meiner Einschätzung beherrschst du das Lernziel „Zwei Gesellschaftsdiagnosen am Fall vergleichen“, und das ist jetzt gespeichert.** ✅\n\n- **Anwenden:** Du hast beide Diagnosen auf zwei verschiedene Fälle bezogen und jeweils gezeigt, was sie erklären und was sie offenlassen.\n- **Risiko und Vertrag:** Deine stärkste Stelle ist c). Der Vertrag verteilt den Schaden, erzeugt aber nicht die Gefahr. Auch mit einem zuverlässigen Gerät bleibt die ungleiche Verteilung.\n- **Sicheres und Mögliches:** Du hast sauber getrennt, was feststeht und was erst eintreten könnte. Gekennzeichnet hast du auch, dass die Höfe das Gerät nur *vermutlich* nicht ausgesucht haben.\n- **Urteil:** Deine Entscheidung in d) hängt klar an der Frage, warum gerade die Höfe die Kontrolle wollen.\n- **Entstehungszeit:** Du hast richtig festgehalten, dass Tschernobyl der These Aufmerksamkeit brachte, das Buch aber nicht ausgelöst hat.\n\n**Eine kleine Schärfung:** In d) kannst du die Netzwerk-Erklärung noch deutlicher als Stärke nutzen. Dieselbe Verbindung, die einen schnellen Ersatz ermöglicht, hilft wenig, wenn viele Knoten dasselbe fehlerhafte Gerät haben. Den Ansatz dazu hattest du schon.\n\nAls Nächstes kommt die Prüfung **„Wer erledigt die Einkäufe in Brücktal?“** (12 Punkte). Du bearbeitest sie allein, ohne Hinweise, und gibst alles auf einmal ab.\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zu den beiden Diagnosen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26434ef3-03a7-5e40c-bef5-cecf321c1d9f",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer erledigt die Einkäufe in Brücktal?\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n**Material zur erfundenen Kleinstadt Brücktal**\n\nAlle Zahlen sind Modelldaten. Das Stadtbüro zählt in beiden Jahren alle Menschen mit Wohnsitz in Brücktal.\n\n| Jahr | Bevölkerung insgesamt | davon mindestens 65 Jahre alt |\n|---|---|---|\n| 2012 | 15 000 | 2 700 |\n| 2024 | 10 500 | 2 520 |\n\nSeit 2024 vermittelt eine Plattform Einkaufsaufträge. Das ist ein digitales System, das Haushalte, Läden und bezahlte Einkaufskräfte zusammenbringt. Freie Kräfte sehen offene Aufträge und können sie übernehmen. Die Plattform speichert für die Planung auch die Zeiten, zu denen die Haushalte gewöhnlich leer stehen. Alle angemeldeten Einkaufskräfte können diese Angaben lesen. Sie könnten in falsche Hände geraten. Ein Missbrauch ist bisher nicht bekannt.\n\n**Eine Einkaufskraft berichtet**\n\n„Früher legte unser Laden meine Arbeitszeiten fest. Dafür bekam ich jeden Monat denselben Lohn. Heute entscheide ich selbst, wann ich Aufträge annehme. Bezahlt werde ich je Einkauf. Die Plattform zeigt neue Aufträge zuerst denen, die zuletzt besonders viele übernommen haben.“\n\n**Die Bürgermeisterin schreibt vor der Abstimmung im Stadtrat**\n\n„Bei einer Direktbuchung gibt der Haushalt den Auftrag selbst im Internet ein. Bei einer Telefonbuchung übernimmt das unser Stadtbüro. Im November kamen 132 von 440 Aufträgen per Telefon. Das Telefon erweitert den Zugang, weil damit auch Menschen ohne Internet bestellen können. Ein Ausschluss dieser Menschen wäre ungerecht. Die Stadt sollte die Telefonstelle weiter bezahlen, denn alle Haushalte sollen den Dienst nutzen können.“\n\nDie Lokalzeitung fragt bisher vor allem, wie viele Einkäufe der Dienst schafft. Sie plant eine Ausgabe über den gesellschaftlichen Wandel in Brücktal.\n\n---\n\n**A.** Erschließe den Text der Bürgermeisterin. Nenne ihre These und bestimme die beiden Buchungsarten anhand ihres gemeinsamen und ihres unterscheidenden Merkmals. Zeige an je einer Textstelle, wo sie beschreibt, erklärt, wertet und rechtfertigt. Prüfe, wie weit die Zahl der Telefonbuchungen ihre Begründung stützt. Berechne auch deren Anteil an allen Aufträgen im November.\n\n**B.** Ein Ratsmitglied sagt „Brücktal altert. Also leben hier inzwischen mehr Menschen im Alter ab 65 Jahren. Das erklärt die vielen Telefonbuchungen.“ Prüfe beide Schlüsse. Berechne für beide Jahre den Anteil der Menschen ab 65 Jahren und seine Veränderung in Prozentpunkten. Erkläre aus den Bevölkerungszahlen, wie die Veränderung zustande kommt. Nenne eine zusätzliche Angabe, mit der sich der vermutete Zusammenhang zwischen Alter und Buchungsart untersuchen ließe.\n\n**C.** Ein Bericht fasst die Lage der Einkaufskraft so zusammen „Wer sich heute einen freien Tag nimmt, könnte dadurch auch übermorgen weniger verdienen.“ Gehe vom möglichen Minderverdienst übermorgen aus. Erkläre rückwärts im ersten Schritt dessen unmittelbaren Grund und im zweiten Schritt, wie der freie Tag über die Vergaberegel dazu führen könnte. Erkläre mit den drei Seiten der Individualisierung, was sich gegenüber der Arbeit im Laden verändert hat. Beurteile anhand der Aussagen der Einkaufskraft, ob der Bericht eine sichere Folge oder eine Möglichkeit beschreibt. Nenne eine konkrete Bedingung, unter der der spätere Verdienst gleich bleiben könnte.\n\n**D.** Welche Diagnose hilft der Lokalzeitung mehr, die Veränderungen durch den Einkaufsdienst zu erklären? Wende die Netzwerkgesellschaft und die Risikogesellschaft auf den Dienst an. Erkläre am Material, wie Haushalte und Einkaufskräfte die Einkäufe über die Plattform abstimmen und was das beiden Seiten bringt. Zeige, wie der Dienst zugleich ein Risiko erzeugt und wer es trägt. Nenne zu jeder Diagnose eine Grenze. Wäge für die Wahl des Schwerpunkts ab, was jede Diagnose erklärt und was sie offenlässt. Nenne die Frage aus der Entstehungszeit der gewählten Diagnose, an die du anknüpfst. Formuliere dazu eine neue Frage für die Zeitung, die über die Zahl der Einkäufe hinausgeht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Text der Bürgermeisterin**\n\n- **These:** Die Stadt sollte die Telefonstelle weiter bezahlen.\n- **Buchungsarten:** Gemeinsam ist, dass bei beiden ein Einkaufsauftrag gebucht wird. Der Unterschied ist, wer ihn im Internet eingibt: bei der Direktbuchung der Haushalt selbst, bei der Telefonbuchung das Stadtbüro.\n- **Beschreiben:** „Im November kamen 132 von 440 Aufträgen per Telefon.“\n- **Erklären:** „weil damit auch Menschen ohne Internet bestellen können“\n- **Werten:** „Ein Ausschluss dieser Menschen wäre ungerecht.“\n- **Rechtfertigen:** „Die Stadt sollte die Telefonstelle weiter bezahlen, denn alle Haushalte sollen den Dienst nutzen können.“\n- **Anteil:** 132 : 440 = 0,3 = **30 %** (Probe: 440 · 0,3 = 132)\n- **Reichweite der Zahl:** Sie zeigt, dass das Telefon viel genutzt wird. Sie zeigt nicht, dass diese Anrufer kein Internet haben, denn manche rufen vielleicht nur lieber an. Gezählt werden außerdem Aufträge und nicht Haushalte, und es ist nur ein Monat. Dass das Telefon den Zugang erweitert, ist plausibel, aber wie viele ohne Telefon ausgeschlossen wären, bleibt offen. Das „sollte“ folgt auch nicht allein aus der Zahl, sondern braucht den Wert, dass alle den Dienst nutzen können sollen.\n\n**B. Altern**\n\n- 2012: 2 700 : 15 000 = **18 %**\n- 2024: 2 520 : 10 500 = **24 %**\n- Veränderung: **+6 Prozentpunkte**\n- **Erster Schluss ist falsch:** Die Zahl der Menschen ab 65 ist um 180 gesunken (2 700 auf 2 520, etwa −6,7 %).\n- **Zustandekommen:** Die Gesamtbevölkerung sank um 4 500 (−30 %), also viel stärker. Die unter 65-Jährigen gingen von 12 300 auf 7 980 zurück (−4 320, etwa −35 %). Deshalb steigt der Anteil der Älteren, obwohl es weniger sind.\n- **Zweiter Schluss ist nicht belegt:** Aus den Bevölkerungszahlen weiß man nicht, wer per Telefon bucht.\n- **Zusätzliche Angabe:** Anteil der Telefonbuchungen getrennt nach Altersgruppe (Haushalte ab 65 und darunter), am besten zusammen mit der Angabe, ob Internet vorhanden ist.\n\n**C. Der freie Tag**\n\n- **Schritt 1 (rückwärts):** Übermorgen verdient die Kraft vielleicht weniger, weil sie weniger Einkäufe übernimmt und je Einkauf bezahlt wird.\n- **Schritt 2:** Sie bekommt vielleicht weniger, weil sie durch den freien Tag zuletzt weniger Aufträge übernommen hat. Dadurch sieht sie neue Aufträge später als andere, und diese könnten schon vergeben sein.\n- **Drei Seiten der Individualisierung:**\n  - Freisetzung: Der Laden legt die Arbeitszeit nicht mehr fest, sie entscheidet selbst.\n  - Verlust von Sicherheit: Der feste Monatslohn und die festen Zeiten als Orientierung fallen weg.\n  - Neue Einbindung und Kontrolle: Sie hängt jetzt von der Plattform und ihrer Vergaberegel ab, die viele Aufträge belohnt.\n- **Urteil:** Es ist eine **Möglichkeit**, keine sichere Folge. Die Einkaufskraft sagt nur, wer neue Aufträge zuerst sieht. Sie sagt nicht, dass andere nichts mehr bekommen oder wie lange „zuletzt“ ist.\n- **Bedingung für gleichen Verdienst:** Es gibt übermorgen so viele Aufträge, dass auch bei späterer Anzeige genug offen sind, und sie übernimmt gleich viele wie sonst.\n\n**D. Welche Diagnose hilft der Zeitung mehr?**\n\n*Netzwerkgesellschaft*\n- Haushalte, Läden, Einkaufskräfte und Stadtbüro sind Knoten. Haushalte geben Aufträge ein (direkt oder per Telefon), freie Kräfte sehen sie und übernehmen sie.\n- Nutzen: Haushalte bekommen ihren Einkauf erledigt, Kräfte bekommen bezahlte Aufträge und wählen ihre Zeit.\n- Grenze: Dass Leerstandszeiten in falsche Hände geraten können und wer dann geschädigt wird, steht dabei nicht im Mittelpunkt.\n\n*Risikogesellschaft*\n- Dieselbe Planung, die den Dienst praktisch macht, speichert, wann Haushalte leer stehen. Alle angemeldeten Kräfte können das lesen. Möglich wäre zum Beispiel ein Einbruch.\n- Träger sind die Haushalte. Ein Missbrauch ist bisher nicht bekannt.\n- Grenze: Sie erklärt wenig, wie die Aufträge abgestimmt und verteilt werden.\n\n*Abwägung:* Ich setze den Schwerpunkt auf die **Netzwerkgesellschaft**. Die Zeitung will den Wandel durch den Dienst erklären, und der besteht vor allem darin, dass Einkäufe und Arbeit jetzt über die Plattform abgestimmt werden. Damit lässt sich auch verstehen, warum die Vergaberegel und der Zugang zum Netz so wichtig sind. Offen bleibt das Risiko durch die Leerstandszeiten. Das sollte die Zeitung trotzdem ansprechen.\n\n*Frage aus der Entstehungszeit (1990er-Jahre, Ausbreitung von Computern und Internet):* Wie verändern digitale Netzwerke Wirtschaft und Arbeit, und wer ist angeschlossen oder ausgeschlossen?\n\n*Neue Frage für die Zeitung:* „Wer bestimmt die Regeln, nach denen die Plattform Aufträge verteilt, und wer bleibt in Brücktal außen vor?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (bestanden ab 10). Nach meiner Einschätzung beherrschst du „Wer erledigt die Einkäufe in Brücktal?“, und das ist gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Text und Telefonbuchungen | 3 / 3 | Alle vier Textfunktionen sind belegt, 30 % stimmt. Du trennst klar zwischen „wird genutzt“ und „wäre ohne Telefon ausgeschlossen“. |\n| **B** Altern | 3 / 3 | 18 % auf 24 %, also +6 Prozentpunkte, bei sinkender Zahl der Älteren. Beide Schlüsse sind sauber geprüft. |\n| **C** Der freie Tag | 3 / 3 | Die Kette über die Vergaberegel, die drei Seiten der Individualisierung und die Bedingung sind da. Du beschreibst es richtig als Möglichkeit. |\n| **D** Zwei Diagnosen | 3 / 3 | Beide Diagnosen sind angewendet, mit Grenzen, begründetem Schwerpunkt und neuer Frage. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Dort steht der unmittelbare Grund schon im ersten Schritt ganz ausdrücklich: Andere haben die Aufträge bereits angenommen, deshalb bleiben weniger übrig. Bei dir kam das erst im zweiten Schritt. So getrennt wird die Kette noch klarer.\n- **D:** Die Musterlösung setzt beispielhaft auf die **Risikogesellschaft**, weil auch Kräfte ohne Auftrag für einen Haushalt dessen Leerstandszeiten sehen können. Sie nennt dein Urteil für das Netzwerk ausdrücklich als ebenso möglich. Das Argument mit den Kräften ohne Auftrag könntest du nutzen, um das Risiko noch schärfer zu zeigen.\n\nAls Nächstes käme **„Modelle der Sozialstruktur vergleichen“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a60f60ee-7e0b-5f5b-a04a-24f10ddd3e30",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 18.6
+   }
+  }
+ ]
+}

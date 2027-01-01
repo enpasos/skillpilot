@@ -1,0 +1,932 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ce56129e-5ead-5339-8a7c-d48204c46456",
+ "label": "checking-a-news-report",
+ "title": "Eine Meldung prüfen",
+ "taskId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+ "contentSha256": "sha256:19a241301b186d8a1be22b759c5b09e111948b9d14c649d119d743fe66e54a26",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 130,
+   "firstGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 129
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+     "completed": true,
+     "turn": 135,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 132,
+   "conversation": 23,
+   "stoppedAtGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 133,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d48a942e5c050eb53534a05a9b2ec6164c5a4c968ec94f68d92506bd8d059a41",
+    "rubricRevision": "sha256:6e950329ec6f63ed61712ed3d1467bf50236bd59b9d984314354fdc8137d2753",
+    "fingerprint": "sha256:0278af544e790c097040adb4873cacc2b5d66df2b8660a65355dfce4c1beac9d",
+    "passedAt": "2027-01-01T11:54:24.123857Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 137,
+   "taskCoverage": 1,
+   "handedInTurn": 138,
+   "evaluatedInTurn": 138,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 138,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 138,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d48a942e5c050eb53534a05a9b2ec6164c5a4c968ec94f68d92506bd8d059a41",
+    "rubricRevision": "sha256:6e950329ec6f63ed61712ed3d1467bf50236bd59b9d984314354fdc8137d2753",
+    "fingerprint": "sha256:0278af544e790c097040adb4873cacc2b5d66df2b8660a65355dfce4c1beac9d",
+    "passedAt": "2027-01-01T11:54:24.123857Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+   "toTitle": "Datenspuren einer Nutzung erschließen",
+   "to": {
+    "block": "what-appears-in-a-feed",
+    "unitId": "de305408-5a9f-50ad-8097-5a73d03ae830"
+   },
+   "turn": 139,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 129,
+   "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 137,
+   "goalId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 139,
+   "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:52:23.500Z",
+   "endedAt": "2027-01-01T11:52:50.180Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:52:51.842Z",
+   "endedAt": "2027-01-01T11:54:42.574Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8": "Eine Meldung auf ihre Belege prüfen",
+  "8df92020-4386-52d8-98e9-bca3dc2cd1be": "Was gilt ab Montag für Handys in der Schule?",
+  "d4e412a1-f655-5eb8-be17-4534aea2fe77": "Datenspuren einer Nutzung erschließen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "46a478a7-268f-59b1-99d3-52608238d2e5": "Kritik, Beleidigung und Cybermobbing unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.6036,
+  "learnerUsd": 0.0773,
+  "totalUsd": 0.6809
+ },
+ "startedAt": "2027-01-01T11:52:23.500Z",
+ "finishedAt": "2027-01-01T11:54:42.574Z",
+ "transcript": [
+  {
+   "index": 129,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine Meldung auf ihre Belege prüfen**\n\n**Soll Tom seinen Freunden absagen?** Am Samstagmorgen schreibt Mia in den Chat von Toms Klettergruppe: „Die Kletterhalle bleibt heute den ganzen Tag zu!“ Dazu schickt sie ein Foto von einem Schild an der Hallentür: „Heute wegen Reparaturen geschlossen“.\n\nSo kann Tom vorgehen:\n\n1. **Herkunft:** Wer hat das Foto wann gemacht? Mia hat es aus einem anderen Chat. Ein Besucher hat es am **vergangenen** Samstag aufgenommen.\n2. **Beleg:** Passen Ort, Zeit und Inhalt zur Behauptung? Der Ort stimmt, aber das „heute“ auf dem Schild meinte letzte Woche.\n3. **Unabhängige Quellen:** Zwei weitere Gruppen melden auch „geschlossen“, mit demselben Foto. Das ist keine neue Bestätigung. Unabhängig sind Quellen erst, wenn sie ihre Information getrennt gewonnen haben.\n4. **Urteil:** Die Meldung **stimmt**, ist **falsch** oder bleibt **ungeklärt**.\n5. **Täuschungsabsicht** prüft man getrennt: Wollte jemand bewusst, dass andere etwas Falsches glauben?\n\nDie Geschichte geht weiter: Im heutigen Bericht der Hallenleiterin steht „Um neun Uhr geöffnet“. Außerdem schreibt eine Freundin, die den Bericht nicht kennt, dass sie gerade dort klettert.\n\n**Deine erste Einschätzung:**\nWie lautet jetzt dein Urteil über Mias Meldung, und warum? Und kann Tom daraus schließen, dass Mia gelogen hat?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4e412a1-f655-5eb8-be17-4534aea2fe77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Meldung auf ihre Belege prüfen\n\nIm Netz liest man schnell etwas, das sofort nach einer Reaktion verlangt. Heute geht es darum, wie du herausfindest, ob eine Meldung stimmt.\n\n**Ein erfundener Fall:** Am Samstagmorgen schreibt Mia in den Chat von Toms Klettergruppe: „Die Kletterhalle bleibt heute den ganzen Tag zu!“ Dazu schickt sie ein Foto. An der Hallentür hängt ein Schild: „Heute wegen Reparaturen geschlossen“.\n\n**Soll Tom seinen Freunden absagen? Was würdest du an seiner Stelle erst prüfen, und warum?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht vollständig sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4e412a1-f655-5eb8-be17-4534aea2fe77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde noch nicht sofort absagen, sondern erst prüfen, ob das Foto wirklich von heute ist, zum Beispiel auf der Website der Halle nachschauen oder dort anrufen. Auf dem Schild steht nur „heute“ ohne Datum, also könnte das Bild auch alt sein oder von einer anderen Halle stammen.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du sagst nicht vorschnell ab und prüfst **Zeit und Ort**: Ein Schild mit „heute“ ohne Datum belegt allein noch nichts über den heutigen Tag. Auch bei der Website oder am Telefon nachzufragen ist sinnvoll, weil du damit nicht nur auf Mias Foto angewiesen bist.\n\nZwei Dinge kommen noch dazu:\n\n- **Unabhängigkeit:** Leiten drei Chats dasselbe Foto weiter, sind das nicht drei Bestätigungen. Unabhängig sind Quellen nur, wenn sie ihre Information getrennt gewonnen haben.\n- **Falsch ist nicht gleich gelogen:** Ob eine Meldung stimmt und ob jemand täuschen *wollte*, prüft man getrennt.\n\nJetzt wende das auf einen neuen Fall an. Alles ist erfunden.\n\n### Welches Motiv gewinnt die Abstimmung?\nAn einer Schule wird abgestimmt, welches Motiv auf die neuen Schulshirts kommt. Das Motiv mit den meisten Stimmen gewinnt.\n\n**Freitagmittag im Schulchat**\n- Um 12 Uhr schreibt Ben: „Der Mond hat gewonnen!“ Er zeigt ein Foto der Anzeigetafel: „Mond 86 Stimmen, Blitz 74 Stimmen“. Darüber steht „Zwischenstand vom Freitag, 11 Uhr“. Ein Zwischenstand zeigt, wie die Abstimmung zu diesem Zeitpunkt steht.\n- Kurz danach meldet der Sportkanal der Schule: „Auch wir melden den Sieg des Mondes. Das Foto haben wir von Ben.“\n\n**Unterlagen zur Abstimmung**\n- Die Abstimmung endet um 13:00 Uhr. Danach zählen die Wahlhelfer die Stimmzettel aus. Im unterschriebenen Bericht steht: „Mond 92 Stimmen, Blitz 98 Stimmen“.\n- Die Schülerzeitung hat mit Erlaubnis der Wahlhelfer alle Stimmzettel selbst gezählt. Sie kommt auf dasselbe Ergebnis. Den Bericht der Wahlhelfer erhält sie erst danach.\n\n**Eine weitere Nachricht**\n\nDiese Nachricht von Ben an eine Freundin ist echt. Er hat sie kurz vor seinem Beitrag im Schulchat geschrieben: „Ich weiß, dass die Abstimmung noch läuft. Wenn alle glauben, der Mond hat schon gewonnen, stimmen vielleicht weniger für den Blitz.“\n\n**Aufgaben**\n\na) Erkläre, was Bens Foto zum Zeitpunkt seines Beitrags belegt und was noch ungeklärt ist. Prüfe, ob der Sportkanal eine unabhängige Bestätigung liefert.\n\nb) Prüfe Bens Meldung nach Ende der Abstimmung. Begründe dein Ergebnis mit beiden Auszählungen. Erkläre, warum die zweite Auszählung bei der Prüfung hilft.\n\nc) Prüfe für Ben und für den Sportkanal getrennt, ob eine Täuschungsabsicht belegt ist. Stütze dich jeweils auf eine Textstelle.\n\nd) Stell dir vor, die Nachricht an die Freundin wäre nie bekannt geworden. Was könntest du dann über den Sieger und über Bens Absicht noch begründet sagen?\n\nAntworte in deinen eigenen Worten. Stichpunkte reichen, wenn die Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine erste Idee, vor dem Absagen Zeit und Ort des Fotos zu prüfen, war ein guter Start.\n\nDas Lernziel habe ich noch nicht als gemeistert gespeichert. Wenn du wiederkommst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Meldung auf ihre Belege prüfen\n\nStarten wir mit einem erfundenen Fall:\n\n> Am Samstagmorgen schreibt Mia in den Chat von Toms Klettergruppe: **„Die Kletterhalle bleibt heute den ganzen Tag zu!“** Dazu schickt sie ein Foto von der Hallentür mit dem Schild „Heute wegen Reparaturen geschlossen“.\n\nSoll Tom seinen Freunden absagen?\n\nDabei helfen dir vier Fragen:\n\n1. **Herkunft:** Von wem stammt die Information, und von wann ist sie?\n2. **Belege:** Passen Ort, Zeit und Inhalt wirklich zur Behauptung?\n3. **Unabhängige Quellen:** Weiß es noch jemand auf eigenem Weg, also nicht nur abgeschrieben?\n4. **Absicht:** Falls die Meldung nicht stimmt: Wollte jemand täuschen, oder war es ein Irrtum? Das prüfst du getrennt.\n\nAm Ende lautet das Urteil über die Meldung **stimmt**, **falsch** oder **ungeklärt**.\n\n**Deine erste Idee:** Was beweist Mias Foto, und was beweist es noch nicht? Und was würde Tom an deiner Stelle als Nächstes prüfen?\n\nWenn du lieber erst den ganzen Fall erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4e412a1-f655-5eb8-be17-4534aea2fe77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das Foto zeigt, dass dieses Schild irgendwann an einer Tür hing, aber nicht, ob es heute aufgenommen wurde, ob es wirklich unsere Halle ist und ob „geschlossen“ den ganzen Tag gilt. Tom sollte Mia fragen, wann und wo sie das Foto gemacht hat, und auf der Website der Halle nachsehen oder dort anrufen, bevor er absagt.",
+   "coach": [
+    "Stark geprüft! Du hast richtig getrennt, was das Foto zeigt und was offen bleibt: **Zeit, Ort und Geltungsdauer**. Auch dein nächster Schritt passt. Du fragst nach der Herkunft und suchst eine zweite Quelle, bevor du entscheidest. Achte bei der Website darauf, von wann der Eintrag ist.\n\nProbier das jetzt an einem neuen Fall aus, bei dem du auch ein Urteil fällst.\n\n## Welches Motiv gewinnt die Abstimmung?\n\nAn einer erfundenen Schule stimmen die Schülerinnen und Schüler darüber ab, welches Motiv auf die neuen Schulshirts kommt. Das Motiv mit den meisten Stimmen gewinnt. Alle Zahlen sind Modelldaten.\n\n**Freitagmittag im Schulchat**\n\n- Um 12 Uhr schreibt Ben: „Der Mond hat gewonnen!“ Er zeigt ein Foto der Anzeigetafel. Darauf steht „Mond 86 Stimmen, Blitz 74 Stimmen“. Über den Zahlen steht „Zwischenstand vom Freitag, 11 Uhr“. Ein Zwischenstand zeigt, wie die Abstimmung zu diesem Zeitpunkt steht.\n- Kurz danach meldet der Sportkanal der Schule: „Auch wir melden den Sieg des Mondes. Das Foto haben wir von Ben.“\n\n**Unterlagen zur Abstimmung**\n\n- Die Abstimmung endet um 13:00 Uhr. Danach zählen die Wahlhelfer die Stimmzettel aus. Im unterschriebenen Bericht steht „Mond 92 Stimmen, Blitz 98 Stimmen“.\n- Die Schülerzeitung hat mit Erlaubnis der Wahlhelfer alle Stimmzettel selbst gezählt. Sie kommt auf dasselbe Ergebnis. Den Bericht der Wahlhelfer erhält sie erst danach.\n\n**Eine weitere Nachricht**\n\nDie folgende Nachricht von Ben an eine Freundin ist echt. Er hat sie kurz vor seinem Beitrag im Schulchat geschrieben: „Ich weiß, dass die Abstimmung noch läuft. Wenn alle glauben, der Mond hat schon gewonnen, stimmen vielleicht weniger für den Blitz.“\n\n**a)** Erkläre, was Bens Foto zum Zeitpunkt seines Beitrags belegt und was noch ungeklärt ist. Prüfe, ob der Sportkanal eine unabhängige Bestätigung liefert.\n\n**b)** Prüfe Bens Meldung nach Ende der Abstimmung. Begründe dein Ergebnis mit beiden Auszählungen. Erkläre, warum die zweite Auszählung bei der Prüfung hilft.\n\n**c)** Prüfe für Ben und für den Sportkanal getrennt, ob eine Täuschungsabsicht belegt ist. Stütze dich jeweils auf eine Textstelle.\n\n**d)** Stell dir vor, die Nachricht an die Freundin wäre nie bekannt geworden. Was könntest du dann über den Sieger und über Bens Absicht noch begründet sagen?\n\nAntworte in deinen eigenen Worten, gern Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bens Foto belegt nur, dass am Freitag um 11 Uhr der Mond vorne lag: 86 zu 74 Stimmen, also 12 Stimmen Vorsprung. Es belegt nicht, dass der Mond gewonnen hat, denn um 12 Uhr lief die Abstimmung noch bis 13 Uhr. Wer gewinnt, war also noch ungeklärt.\nDer Sportkanal ist keine unabhängige Bestätigung, weil er selbst schreibt: „Das Foto haben wir von Ben.“ Das ist dieselbe Quelle, nur weitergegeben.\n\n**b)** Die Meldung ist **falsch**. Laut Bericht der Wahlhelfer hat der Blitz 98 und der Mond 92 Stimmen, der Blitz liegt also 6 Stimmen vorne. Die Schülerzeitung kommt auf dasselbe. Ihre Zählung hilft, weil sie alle Stimmzettel selbst gezählt hat und den Bericht erst danach bekam. Sie konnte also nichts abschreiben. Ein Zählfehler wird dadurch viel unwahrscheinlicher.\nKurze Probe: Um 11 Uhr waren es 160 Stimmen, am Ende 190. Der Mond hat 6 dazubekommen, der Blitz 24. Das passt zusammen, weil nach 11 Uhr noch abgestimmt wurde.\n\n**c)** Bei **Ben** ist die Täuschungsabsicht belegt. Er schreibt: „Ich weiß, dass die Abstimmung noch läuft.“ und „Wenn alle glauben, der Mond hat schon gewonnen, stimmen vielleicht weniger für den Blitz.“ Er wusste also, dass seine Aussage nicht feststeht, und wollte damit die Abstimmung beeinflussen.\nBeim **Sportkanal** ist keine Täuschungsabsicht belegt. „Das Foto haben wir von Ben“ zeigt nur, woher er es hat. Er hätte genauer hinschauen müssen, weil „Zwischenstand“ auf dem Foto steht, aber Nachlässigkeit ist noch keine Absicht.\n\n**d)** Über den Sieger könnte ich dasselbe sagen: Der Blitz hat gewonnen, weil das die beiden Auszählungen zeigen und nicht Bens Nachricht. Bens Absicht wäre dagegen ungeklärt. Man könnte vermuten, dass er täuschen wollte, weil auf seinem Foto „Zwischenstand“ steht. Er könnte das aber auch übersehen oder sich zu früh gefreut haben. Eine falsche Meldung allein beweist keine Absicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war sehr gut. Nach meiner Einschätzung hast du das Lernziel **„Eine Meldung auf ihre Belege prüfen“** erreicht, und es ist gespeichert.\n\n- **Belege und Quellen:** Du hast den Zwischenstand vom Endergebnis getrennt und erkannt, dass der Sportkanal nur Bens Foto weitergibt.\n- **Urteil:** Du hast „ungeklärt“ um 12 Uhr und „falsch“ nach der Auszählung sauber begründet. Auch deine Probe mit den Stimmenzahlen stimmt.\n- **Absicht:** Du hast Ben und den Sportkanal getrennt beurteilt. Ohne die private Nachricht bleibt Bens Absicht offen, obwohl seine Meldung falsch ist.\n\nBevor es weitergeht: **1 Karteikarte** dieser Einheit ist fällig. Danach käme die Prüfungsaufgabe **„Was gilt ab Montag für Handys in der Schule?“**.\n\nMöchtest du jetzt mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8df92020-4386-52d8-98e9-bca3dc2cd1be"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karteikarte ist jetzt im Kartenfenster bereit. Beantworte und bewerte sie dort.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit der Prüfungsaufgabe **„Was gilt ab Montag für Handys in der Schule?“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "ce56129e-5ead-5339-8a7c-d48204c46456",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was gilt ab Montag für Handys in der Schule?\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite sie allein und gib alle Teile (A–D) zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nDie Bachschule und das Bundesland, in dem sie liegt, sind erfunden. Am Freitagabend schreibt Leni in den Klassenchat: „Ab Montag darf an keiner Schule im Land mehr jemand ein Handy mitbringen! Ich habe das bei Blitzpause und im Schulkurier gelesen.“\nDir liegen drei Quellen vor. Die Texte sind echt innerhalb des erfundenen Falls.\n\n**Quelle I. Der Jugendkanal Blitzpause, Freitag um 15:00 Uhr**\n„Ab Montag ist das Mitbringen von Handys an allen Schulen verboten! Hier ein Ausschnitt aus dem heutigen Schreiben der Landesregierung.“\nDarunter steht: „Ab Montag sind Handys […] verboten.“\nDie Zeichen […] zeigen, dass Wörter ausgelassen wurden.\n\n**Quelle II. Der Schulkurier der Bachschule, Freitag um 17:00 Uhr**\n„Auch wir melden das landesweite Verbot, Handys mitzubringen. Unsere einzige Quelle dafür ist der Beitrag von Blitzpause.\nAußerdem hat unsere Reporterin heute selbst in jedem Klassenraum der Bachschule eine neue Box mit der Aufschrift ‚Handys‘ gesehen. Alle Boxen waren leer.“\n\n**Quelle III. Das vollständige Schreiben der Landesregierung an alle Schulen vom Freitag**\nDie Landesregierung legt in diesem Bundesland die folgende Regel für alle Schulen fest. Das Schreiben gibt den gesamten Beschluss wieder.\n„Ab Montag sind Handys an allen Schulen bei Klassenarbeiten auch als Taschenrechner verboten. Wer ein Handy mitbringt, darf es während der Arbeit ausgeschaltet in der Schultasche lassen. Die Schulen informieren ihre Schülerinnen und Schüler über die neue Regel.“\n\n---\n\n**A.** Verfolge Lenis Meldung rückwärts bis zu dem Dokument, auf das sich Blitzpause beruft. Beschreibe dabei beide Wege, auf denen die Nachricht zu Leni gelangt ist. Prüfe, ob der Schulkurier das gemeldete Verbot unabhängig von Blitzpause bestätigt. Gib auch an, wann der erste der beiden Beiträge erschienen ist.\n\n**B.** Am Samstag schreibt die Reporterin im Schulkurier: „Ich habe die Ministerin bei der Pressekonferenz gefragt, ob wir unsere Handys weiter mitbringen dürfen. Sie hat ausdrücklich Ja gesagt.“ Prüfe Lenis Meldung anhand dieser Auskunft und einer passenden Stelle im vollständigen Schreiben. Erkläre, was ab wann und an welchen Schulen gilt. Geh auch auf die Nutzung als Taschenrechner ein.\n\n**C.** Ein Schüler schreibt: „In jedem Klassenraum unserer Schule steht eine neue Box mit der Aufschrift ‚Handys‘. Also müssen wir ab Montag jeden Morgen unsere Handys abgeben.“ Prüfe beide Aussagen getrennt. Erkläre, worauf sich die Reporterin hier stützt und wie weit ihr Beleg reicht. Nenne eine zusätzliche Information, mit der sich die Frage nach der Abgabe klären ließe. Nenne auch einen anderen möglichen Zweck der Boxen.\n\n**D.** Eine Schülerin schreibt: „Blitzpause hat Wörter weggelassen. Damit ist bewiesen, dass uns die Leute dort absichtlich täuschen wollten.“ Antworte ihr in einem kurzen Beitrag für den Klassenchat. Prüfe ihre Begründung am Material. Erkläre, was für ihren Verdacht spricht und ob die Absicht damit belegt ist. Nenne eine andere mögliche Erklärung für den Beitrag und ein Beispiel für einen zusätzlichen Beleg, der eine Täuschungsabsicht nachweisen könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8df92020-4386-52d8-98e9-bca3dc2cd1be"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4e412a1-f655-5eb8-be17-4534aea2fe77"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Weg der Meldung**\n\n- **Weg 1:** Schreiben der Landesregierung (Freitag) → Blitzpause (Freitag, 15:00 Uhr) → Leni\n- **Weg 2:** Schreiben der Landesregierung → Blitzpause → Schulkurier (Freitag, 17:00 Uhr) → Leni\n\nDer erste der beiden Beiträge ist der von Blitzpause am Freitag um 15:00 Uhr.\n\nDer Schulkurier bestätigt das Verbot **nicht** unabhängig, denn er schreibt selbst: „Unsere einzige Quelle dafür ist der Beitrag von Blitzpause.“ Die Beobachtung mit den Boxen stammt zwar von der Reporterin selbst, sagt aber nichts über ein landesweites Verbot. Leni hat also zwei Fundstellen, aber nur eine Quelle.\n\n**B. Prüfung der Meldung**\n\nLenis Meldung ist **falsch**. Die Ministerin hat laut der Reporterin ausdrücklich Ja zum Mitbringen gesagt. Das passt zum vollständigen Schreiben: „Wer ein Handy mitbringt, darf es während der Arbeit ausgeschaltet in der Schultasche lassen.“ Wenn man es sogar während der Klassenarbeit dabeihaben darf, ist das Mitbringen nicht verboten.\n\nEs gilt: **Ab Montag** sind **an allen Schulen** im Land Handys **bei Klassenarbeiten** verboten, **auch als Taschenrechner**. Man darf das Handy also nicht zum Rechnen benutzen. Es darf aber ausgeschaltet in der Tasche bleiben. Die Schulen müssen die Schülerinnen und Schüler darüber informieren.\n\n**C. Die Boxen**\n\n- **„In jedem Klassenraum steht eine neue Box“:** Das ist belegt durch die eigene Beobachtung der Reporterin an der Bachschule (angenommen, der Schüler geht auf diese Schule). Der Beleg reicht aber nur so weit: Am Freitag stand in jedem Klassenraum eine leere Box mit der Aufschrift „Handys“. Er zeigt nicht, wer sie aufgestellt hat, wozu sie da sind oder ob sie dort bleiben.\n- **„Wir müssen ab Montag jeden Morgen unsere Handys abgeben“:** Das ist **ungeklärt**. Es ist nur eine Schlussfolgerung aus den Boxen. Niemand hat die Boxen in Benutzung gesehen, und im Schreiben des Landes steht keine Abgabepflicht. Eine eigene Regel der Schule wäre damit aber nicht ausgeschlossen.\n\n**Klären** könnte das eine Mitteilung der Schulleitung oder die Schulordnung, in der steht, ob und wann man Handys abgeben muss.\n\n**Anderer Zweck:** Die Boxen könnten zum freiwilligen Ablegen während Klassenarbeiten gedacht sein. Sie könnten auch zum Sammeln alter Handys fürs Recycling dienen.\n\n**D. Beitrag für den Klassenchat**\n\n> Ich verstehe deinen Verdacht. Blitzpause hat genau die Wörter weggelassen, auf die es ankommt: „an allen Schulen bei Klassenarbeiten auch als Taschenrechner“. Dadurch klingt es viel strenger. Außerdem behauptet Blitzpause, das Mitbringen sei verboten, obwohl das Schreiben genau das Gegenteil zulässt. Das spricht für deinen Verdacht.\n> Bewiesen ist die Absicht damit aber nicht. Die Auslassung ist mit […] gekennzeichnet, und vielleicht hat jemand das Schreiben in Eile nur überflogen, falsch verstanden und schlecht gekürzt. Ein Beweis wäre zum Beispiel eine echte interne Nachricht von Blitzpause wie: „Wir wissen, dass es nur um Klassenarbeiten geht, aber lassen wir das weg, dann klicken mehr Leute.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Einschätzung ist die Prüfung **„Was gilt ab Montag für Handys in der Schule?“** gemeistert, und das ist gespeichert. Glückwunsch!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Weg der Meldung** | 3 / 3 | Beide Wege führen über Blitzpause zum Schreiben. Der Schulkurier ist keine unabhängige Bestätigung, und du nennst 15:00 Uhr. |\n| **B. Prüfung** | 3 / 3 | Du widerlegst die Meldung mit der Auskunft der Ministerin **und** dem Schreiben. Mitbringen und Benutzen trennst du sauber, auch beim Taschenrechner. |\n| **C. Boxen** | 3 / 3 | Die Boxen sind belegt, die Abgabepflicht bleibt ungeklärt. Du nennst eine Klärungsmöglichkeit und einen anderen Zweck. |\n| **D. Chatbeitrag** | 3 / 3 | Du nimmst den Verdacht ernst, erklärst, warum die Absicht nicht bewiesen ist, und nennst einen passenden Beleg. |\n\n**Vergleich mit der Musterlösung:** Deine Antworten stimmen inhaltlich mit ihr überein. Bei den Boxen nennt sie als möglichen Zweck das freiwillige Aufbewahren während einer Klassenarbeit, was du auch hattest. In C hast du außerdem mitgedacht, dass eine eigene Schulregel trotz fehlender Landesregel möglich bleibt.\n\nAls Nächstes käme **„Datenspuren einer Nutzung erschließen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+      "expectedStateVersion": 83,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8df92020-4386-52d8-98e9-bca3dc2cd1be",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4e412a1-f655-5eb8-be17-4534aea2fe77"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Datenspuren einer Nutzung erschließen\n\nWenn du etwas online tust, entstehen zwei Arten von Angaben:\n\n- **Was du selbst preisgibst**, zum Beispiel ein Video, einen Kommentar oder deinen Namen.\n- **Datenspuren**, die nebenbei entstehen, auch wenn du nichts schreibst: was du anklickst, wie lange du zusiehst und wem du folgst.\n\nDazu ein erfundener Fall:\n\n> Mira filmt bei der Probe ihrer Schulband ein neues Schlagzeugsolo. Im Bild sind nur ihre Hände und die Trommeln. Am Ende hört man ihren Mitschüler rufen: **„Hier ist Joel! Wer holt mich gleich am Hintereingang der Musikschule ab?“** Mira lädt das Video mit ihrem öffentlichen Konto auf eine Plattform hoch. Davor hatte sie dort mehrere Schlagzeugvideos angeklickt, eines bis zum Ende angesehen und ist der Schlagzeugerin gefolgt.\n\n**Deine erste Idee:**\n\n1. Welche Daten entstehen hier über Mira, und was erfährt man über Joel?\n2. Wie könnte Mira ihr Solo zeigen und Joel trotzdem besser schützen? Begründe deinen Vorschlag."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "46a478a7-268f-59b1-99d3-52608238d2e5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

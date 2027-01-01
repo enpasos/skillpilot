@@ -1,0 +1,775 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "1f328ec8-970e-53f4-9e50-22567774a24c",
+ "label": "economic-stimulus-programmes-in-retrospect",
+ "title": "Konjunkturprogramme im Rückblick",
+ "taskId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+ "contentSha256": "sha256:9c0f9722e61859660b0a012539972e0cda66e62f4b8d330ded8f8693bb7d91c6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:65efa1e1012b6a2301f58505022d4aae5e3a8f30eb5cd90618489f5dde67b18d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "comparing-two-central-banks",
+   "policy-for-the-future-of-work",
+   "comparing-welfare-states",
+   "economic-stimulus-programmes-in-retrospect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 39,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q2-lk/autopilot/walk-autopilot-transcript-39.json",
+   "finalSha256": "sha256:f26264dc4fea2d9c00413d12987f081c9d96fc446fa75c00783128c6d42602cf",
+   "sha256": "sha256:4dc3ecc7def50df418723b456ec53b48efa8d7d846c359eb4e3a635fa9d8b4f2",
+   "bytes": 161889,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 30,
+   "firstGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+   "chosenBy": "backend",
+   "startedInTurn": 29
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+     "completed": true,
+     "turn": 35,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 32,
+   "conversation": 7,
+   "stoppedAtGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 33,
+   "newLearningSession": true,
+   "resumedAtGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0164f9524011b88f0345f2669805fdf28a362efc9fc6ff4752d3e8325bd04001",
+    "rubricRevision": "sha256:b303fa0b279a180eabb096e91ee51d1bc40768066ba3f955d374793bf8abb84c",
+    "fingerprint": "sha256:e063ea041dc045ed7f585db07eb8c76eca14a5544f722eb591fbebb04165334d",
+    "passedAt": "2027-01-01T12:07:41.968742Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 1,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0164f9524011b88f0345f2669805fdf28a362efc9fc6ff4752d3e8325bd04001",
+    "rubricRevision": "sha256:b303fa0b279a180eabb096e91ee51d1bc40768066ba3f955d374793bf8abb84c",
+    "fingerprint": "sha256:e063ea041dc045ed7f585db07eb8c76eca14a5544f722eb591fbebb04165334d",
+    "passedAt": "2027-01-01T12:07:41.968742Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+   "toTitle": "Fertigungsverfahren vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 38,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 29,
+   "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:05:33.665Z",
+   "endedAt": "2027-01-01T12:06:03.860Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:06:05.207Z",
+   "endedAt": "2027-01-01T12:08:06.450Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "686c7843-01eb-5706-b09f-634edcf83db3": "Krisenpolitik im historischen Vergleich beurteilen",
+  "8f96a009-59bd-5849-b3ad-ab6a985afe07": "Was kann das Modellland aus zwei Wirtschaftskrisen lernen?",
+  "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d": "Fertigungsverfahren vergleichen",
+  "a27b6a4d-b779-531d-ab4b-03ac24b20195": "Wie viel Sicherheit bleibt nach dem Verlust der Arbeit?",
+  "e72b7d19-49cb-528d-8ad9-8138b22e0851": "Produktivität berechnen und deuten"
+ },
+ "cost": {
+  "coachUsd": 0.5904,
+  "learnerUsd": 0.1656,
+  "totalUsd": 0.756
+ },
+ "startedAt": "2027-01-01T12:05:33.665Z",
+ "finishedAt": "2027-01-01T12:08:06.450Z",
+ "transcript": [
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Modelle und Sinas Schutz**\n\n| Land | Modell | Finanzierung | Zugang | Leistung für Sina |\n|---|---|---|---|---|\n| Küstenland | liberal | Steuern | nur bis 2.700 € Ersparnisse | 950 €, aber **sie bekommt 0 €**, weil sie 3.600 € hat |\n| Waldland | konservativ | Beiträge in Berufskassen | mindestens 14 Beitragsmonate (sie hat 18) | 0,65 · 2.400 = **1.560 €** |\n| Seenland | sozialdemokratisch | Steuern | alle arbeitslosen Einwohner | **1.350 €** und freier Nahverkehr |\n\nUnterschied der beiden höchsten Geldleistungen: 1.560 − 1.350 = **210 €**.\n\n**Zur Aussage:** Sie stimmt so nicht. Waldland zahlt Sina am meisten, aber nur, weil sie lange genug in ihrer Kasse war. Wer weniger als 14 Monate eingezahlt hat, bekommt nach dieser Regel nichts, und andere Kassen zahlen teils andere Sätze. Die Solidarität gilt also vor allem innerhalb der Versichertengruppe. In Seenland bekommen alle Arbeitslosen 1.350 €, sie reicht also weiter.\n\nSelbst auffangen muss Sina:\n- **Küstenland:** die ganzen 2.400 € (aus Erspartem, sie hat keine private Versicherung)\n- **Waldland:** 2.400 − 1.560 = 840 €\n- **Seenland:** 2.400 − 1.350 = 1.050 € (der freie Nahverkehr senkt ihre Ausgaben etwas)\n\n**B. Das vierte Land**\n\n- **Nur Mindestzeit M:** Daria (7 Monate) muss darunter liegen, Jan (21) muss sie erreichen. Also 7 < M ≤ 21, das sind **8 bis 21 Monate**.\n- **Nur Höchstgrenze G** (verstanden als „höchstens G“): Jan (700 €) muss darunter oder gleich liegen, Daria (4.900 €) darüber. Also **700 € ≤ G ≤ 4.899 €**.\n\n**Neuer Fall:** 24 Beitragsmonate und 6.000 € Ersparnisse.\n- Mindestzeitregel: **ja**, weil 24 größer ist als jedes mögliche M (höchstens 21).\n- Spargrenze: **nein**, weil 6.000 € über jedem möglichen G (höchstens 4.899 €) liegen.\n\n**Offene Frage:** Wird die Geldleistung aus Beiträgen der Beschäftigten und Arbeitgeber oder aus Steuern bezahlt?\n\n**C. Die beiden Stimmen**\n\nBisherige Zahlungen je Person und Monat:\n\n| Gruppe | Rechnung | Zahlung | Lücke zum Leistungsentgelt |\n|---|---|---|---|\n| I | 18 ≥ 12, 0,6 · 2.500 | **1.500 €** | 1.000 € |\n| II | 12 ≥ 12, 0,6 · 1.500 | **900 €** | 600 € |\n| III | 8 < 12, Ersparnisse 100 ≤ 600 | **900 €** Grundhilfe | 600 € |\n| IV | 8 < 12, Ersparnisse 650 > 600 | **0 €** | 1.500 € |\n\n**Handwerksmeisterin:** Ihr Befund sind die gemeinsame Beitragskasse und die höhere Leistung bei höherem Entgelt. Ihre unausgesprochene Annahme ist, dass die Versicherung die ganze Absicherung prägt und die Grundhilfe nur ein Randfall ist.\n- Für I und II trägt die Deutung: Beiträge, Zugang über Versicherungsmonate, lohnbezogene Leistung.\n- Für III und IV trägt sie nicht: Dort geht es um Steuern, Bedürftigkeit und einen festen Betrag.\n- Bei X sind 40 von 60 Personen in der Versicherung, bei Y nur 20 von 60.\n- Verdeckt wird, dass die Solidarität der Kasse Menschen mit kurzer Versicherungszeit nicht erreicht. IV hat eingezahlt (8 Monate) und muss trotzdem alles selbst tragen.\n\n**Leiter der Beratungsstelle:** Sein Befund ist, dass bei III und IV 50 € mehr Erspartes über 900 € Hilfe entscheiden. Seine Annahme ist, dass seine Klientel für den ganzen Sozialstaat bei Arbeitslosigkeit steht.\n- Für III und IV trägt die Deutung: Steuern, Bedürftigkeitsprüfung, Pauschale.\n- Für I und II trägt sie nicht: Sie bekommen ohne Vermögensprüfung eine lohnbezogene Leistung aus Beiträgen.\n- Verdeckt wird die Solidarität unter den Versicherten. Auch die Grundhilfe ist bei III immerhin 60 % des Entgelts.\n\nFlussland ist also eine Mischung: konservativ in der Versicherung, liberal im Auffangnetz.\n\n**D. Reform: Mindestsicherung von 1.200 €**\n\n**Regel:** Für alle arbeitslos Gemeldeten gilt\nZusatz = 1.200 € − (Ersparnisse über 600 €) − bisherige Zahlung, aber nie weniger als 0 €.\n\nFinanziert wird er aus **Steuern**, weil er auch Menschen ohne Versicherungsanspruch hilft und eine allgemeine Aufgabe ist.\n\n| Gruppe | Zusatz je Person | insgesamt | Kosten X | Kosten Y |\n|---|---|---|---|---|\n| I | 0 € | 1.500 € | 0 | 0 |\n| II | 300 € | 1.200 € | 10 · 300 = 3.000 | 3.000 |\n| III | 300 € | 1.200 € | 10 · 300 = 3.000 | 30 · 300 = 9.000 |\n| IV | 1.200 − 50 = 1.150 € | 1.150 € | 10 · 1.150 = 11.500 | 11.500 |\n| Summe | | | **17.500 €** | **23.500 €** |\n\nBeide liegen unter 24.000 €.\n\n**Maßstab:** Alle sollen Zahlung und verfügbares Erspartes bis zu einer gemeinsamen Untergrenze haben, und ein kleiner Betrag über der Spargrenze soll nicht mehr die ganze Hilfe kosten.\n\n**Abwägung:**\n- IV hat mit 650 € etwas mehr Rücklagen. Das spricht für einen Eigenanteil, deshalb werden die 50 € angerechnet.\n- IV und III haben nur 8 Versicherungsmonate. Das spricht gegen eine lohnbezogene Leistung, aber nicht gegen Hilfe zum Lebensunterhalt.\n- I hat ein hohes Entgelt und mit 1.000 € eine große Lücke, liegt aber schon über 1.200 €. Diese Lücke trägt I selbst.\n- II, III und IV tragen weiter 300 bis 350 € Lücke selbst, IV außerdem 50 € aus dem Ersparten.\n\n**Wechsel von X zu Y:** Je Person ändert sich nichts. Weil III von 10 auf 30 wächst, steigen die Kosten um 6.000 €, und es bekommen mehr Menschen den Zusatz (50 statt 30). Der Puffer sinkt von 6.500 € auf 500 €.\n\n**Stärkster Einwand:** „II hat 12 Monate eingezahlt und bekommt trotzdem nur so viel wie III mit 8 Monaten. Dann lohnen sich Beiträge nicht.“ Das ist berechtigt. Allerdings bekommen II und III schon heute beide 900 €. II behält außerdem einen Vorteil: 900 € davon gibt es ohne Vermögensprüfung. Bei höherem Erspartem bleibt II dieser Betrag, während III ihn verliert. Mir ist die Untergrenze hier wichtiger als ein größerer Abstand nach Beitragszeit.\n\n**Überarbeiten** würde ich die Regel, wenn bei sonst gleichen Zahlen wie bei Y 32 oder mehr Personen in Gruppe III wären. Bei 31 kostet sie 23.800 €, bei 32 schon 24.100 €. Dann müsste ich die Untergrenze senken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\nDie Prüfung **„Wie viel Sicherheit bleibt nach dem Verlust der Arbeit?“** ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Drei Länder | 3 / 3 | Alle Zuordnungen sind an Finanzierung, Zugang und Leistung begründet. Du trennst klar zwischen Sinas höchster Zahlung und der Reichweite der Solidarität. Die 210 € stimmen. |\n| **B** Viertes Land | 3 / 3 | Beide Bereiche (8 bis 21 Monate, 700 bis 4.899 €) sind vollständig begründet. Dein neuer Fall trennt die Regeln bei jedem zulässigen Grenzwert. |\n| **C** Zwei Stimmen | 3 / 3 | Du legst bei beiden Befund und versteckte Annahme offen und zeigst an den Gruppen, wo die Deutung endet. Alle vier Zahlungen stimmen. |\n| **D** Reform | 3 / 3 | Die Regel ist eindeutig, in beiden Fällen bezahlbar und gut abgewogen. Auch deine Schwelle von 32 Personen in Gruppe III ist richtig gerechnet. |\n\n**Zwei Feinheiten, die keine Punkte kosten:**\n- In D schreibst du, bei höherem Erspartem verliere III den Betrag. Nach deiner Regel sinkt die Hilfe für III aber **schrittweise**, weil der Zusatz die wegfallende Grundhilfe teilweise ersetzt. Erst ab 1.800 € Erspartem ist er null. Das ist sogar eine Stärke deines Entwurfs, denn die harte Kante an der Spargrenze verschwindet.\n- In C ist es Zufall der Zahlen, dass die Grundhilfe bei III genau 60 % des Entgelts ausmacht. Sie ist ein fester Betrag.\n\n**Vergleich mit der Musterlösung:**\n- **B:** Dort wird zusätzlich ausdrücklich gesagt, *warum* Jan und Daria beide Regeln zulassen: Bei ihnen unterscheiden sich Beitragszeit und Ersparnisse zugleich.\n- **C:** Die Musterlösung hebt II und III hervor. Beide erhalten 900 €, aber einmal wegen Beiträgen und einmal wegen Bedürftigkeit.\n- **D:** Ihr erster Entwurf stockt ebenfalls auf 1.200 € auf, prüft das Ersparte aber nicht erneut. Das kostet bei Y genau 24.000 €. Dein Entwurf rechnet die 50 € von IV an und behält so 500 € Puffer. Ein zweiter Entwurf zahlt 20 % des Leistungsentgelts aus Beiträgen und orientiert sich damit stärker am früheren Lohn.\n\nAls Nächstes käme **„Krisenpolitik im historischen Vergleich beurteilen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a27b6a4d-b779-531d-ab4b-03ac24b20195",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.3,
+    "learner": 38.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Krisenpolitik im historischen Vergleich beurteilen\n\nDu lernst dabei, zwei Wirtschaftskrisen zu vergleichen und zu prüfen, was die Zahlen wirklich über die Wirkung staatlicher Politik belegen.\n\n| | Weltwirtschaftskrise | Finanzkrise |\n|---|---|---|\n| Ausgangslage | Die Nachfrage brach ein, Kredite aus dem Ausland blieben aus. | Die Krise erfasste Banken in vielen Ländern. |\n| Maßnahme | 1930 und 1931 wurde unter anderem die Einkommensteuer erhöht. | Anfang 2009 wurde eine Senkung der Einkommensteuer beschlossen, außerdem förderte der Staat Investitionen in Schulen. |\n| Reale Wirtschaftsleistung zum Vorjahr | 1930: −1,4 %, 1931: −7,7 % | 2009: −5,7 %, 2010: +4,2 % |\n\n„Real“ heißt, dass Preisänderungen herausgerechnet sind.\n\n**Zum Einstieg:** 2009 schrumpfte die Wirtschaft trotz Steuersenkung und Förderprogramm um 5,7 %. **Waren die Maßnahmen also wirkungslos?** Begründe kurz, und überlege dabei, was du bräuchtest, um das sicher zu entscheiden.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Und falls du an diesem Ziel schon früher gearbeitet hast: Was hast du dabei schon selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, wirkungslos muss das nicht heißen: Ohne die Maßnahmen wäre die Wirtschaft 2009 vielleicht noch stärker als um 5,7 % geschrumpft, zumal die Maßnahmen erst Anfang 2009 beschlossen wurden und wohl Zeit brauchten. Um das sicher zu entscheiden, bräuchte ich einen Vergleich, was ohne sie passiert wäre, also z. B. eine Modellrechnung oder ein ähnliches Land ohne solche Maßnahmen.",
+   "coach": [
+    "**Ja, das trägt.** Du trennst den beobachteten Rückgang von der Wirkung der Maßnahmen: Entscheidend ist der Vergleich mit dem Verlauf *ohne* sie. Ein ähnliches Land hilft dabei nur, wenn es sich möglichst nur in den Maßnahmen unterscheidet.\n\nDein Zeitargument ist auch wichtig. Wirkung kann aber schon vor der Bezahlung einsetzen, etwa wenn ein Betrieb nach der Auftragsvergabe Material bestellt.\n\n**Jetzt der Vergleich beider Krisen.** Dazu kommen Schätzungen vom Frühjahr 2010 für 2009:\n\n- Ein Forschungsteam aus Halle: Das reale Bruttoinlandsprodukt (BIP) lag mit den Maßnahmen um 0,5 % höher als ohne sie.\n- Das Forschungsinstitut RWI: Es lag um 1,2 % höher.\n- Beide Rechnungen erfassten auch Maßnahmen außerhalb der beiden Konjunkturpakete.\n\nFür 1930/31 liegt dir hier keine solche Schätzung vor.\n\n**Deine Aufgabe** (die Tabelle oben hilft dir):\n\n1. Vergleiche Weltwirtschaftskrise und Finanzkrise nach **Ausgangslage, Maßnahmen und Verlauf**. Erkläre dabei, wie die Steuererhöhung und die Steuersenkung jeweils auf die Nachfrage wirken konnten.\n2. Beurteile für **beide Fälle**, was die Daten über die Wirkung der Maßnahmen belegen und was nicht.\n\nStichpunkte oder ein paar Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen willst, starte auf skillpilot.com wieder über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Krisenpolitik im historischen Vergleich beurteilen\n\nEs geht um eine Frage, die nach jeder Krise gestellt wird: **Hat der Staat richtig gehandelt, und woran kann man das erkennen?**\n\n2009 sank in Deutschland die Einkommensteuer, und der Staat förderte Investitionen in Schulen. Trotzdem lag die reale, also preisbereinigte Wirtschaftsleistung 5,7 % unter der von 2008.\n\nZum Vergleich die beiden Krisen:\n\n| | Weltwirtschaftskrise | Finanzkrise |\n|---|---|---|\n| Ausgangslage | Die Nachfrage brach ein, Kredite aus dem Ausland blieben aus. | Die Krise erfasste Banken in vielen Ländern. |\n| Maßnahme | 1930 und 1931 unter anderem höhere Einkommensteuer | Anfang 2009 beschlossen: unter anderem niedrigere Einkommensteuer |\n| Reale Wirtschaftsleistung zum Vorjahr | 1930: −1,4 %, 1931: −7,7 % | 2009: −5,7 %, 2010: +4,2 % |\n\n**Deine erste Einschätzung:** Waren die Maßnahmen von 2009 wirkungslos, weil die Wirtschaft trotzdem geschrumpft ist? Was müsste man wissen, um das zu beurteilen?\n\nEine Vermutung reicht völlig. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, wirkungslos waren sie nicht unbedingt, denn ohne die Maßnahmen wäre der Einbruch 2009 vielleicht noch stärker gewesen. Um das zu beurteilen, müsste man wissen, wie sich die Wirtschaft ohne sie entwickelt hätte und was sonst noch gewirkt hat, zum Beispiel die Nachfrage aus dem Ausland oder die Geldpolitik, und auch, ab wann die Maßnahmen überhaupt greifen konnten.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du fragst nicht nur, ob die Wirtschaft geschrumpft ist, sondern **was ohne die Maßnahmen passiert wäre**. Auch andere Einflüsse und den Zeitpunkt hast du mitgedacht.\n\nJetzt wende das auf beide Krisen an. Nutze dafür die Tabelle oben und diese Angaben:\n\nZwei Forschungsteams schätzten im Frühjahr 2010, wie hoch das reale BIP 2009 ohne staatliche Maßnahmen gewesen wäre. Mit den Maßnahmen lag es demnach höher:\n- Forschungsteam aus Halle: um 0,5 %\n- Forschungsinstitut RWI: um 1,2 %\n\nBeide Rechnungen erfassten auch Maßnahmen außerhalb der beiden Konjunkturpakete. Für 1930 und 1931 liegt dir hier keine solche Schätzung vor.\n\n**Deine Aufgabe:**\n\n**a)** Vergleiche die beiden Krisen nach Ausgangslage, Maßnahmen und Verlauf. Erkläre auch, wie die jeweilige Änderung der Einkommensteuer auf die Nachfrage wirken konnte.\n\n**b)** Jemand behauptet: *„Die Zahlen beweisen: 1931 hat die Steuererhöhung den tieferen Einbruch verursacht, und 2010 hat die Steuersenkung die Erholung gebracht.“* Was belegen die Daten für jede der beiden Krisen, und was nicht?\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich**\n\n- **Ausgangslage:** Beide Male gab es eine internationale Krise mit Problemen im Finanzsystem. In der Weltwirtschaftskrise brach die Nachfrage ein und die Auslandskredite blieben aus. In der Finanzkrise waren Banken in vielen Ländern betroffen.\n- **Maßnahmen:** 1930/31 wurde unter anderem die Einkommensteuer erhöht, der Staat wirkte also eher krisenverschärfend (prozyklisch). Anfang 2009 wurde sie unter anderem gesenkt und in Schulen investiert, also Gegensteuern (antizyklisch).\n- **Verlauf:** 1930 −1,4 %, dann 1931 −7,7 %, der Einbruch wurde also tiefer. 2009 −5,7 %, dann 2010 +4,2 %, also eine rasche Erholung, wenn auch noch nicht ganz auf dem Stand von 2008. Rechnung: 100 · 0,943 · 1,042 ≈ 98,3.\n- **Wirkung auf die Nachfrage:** Bei höherer Einkommensteuer bleibt weniger verfügbares Einkommen, die Haushalte konsumieren weniger, die Unternehmen verkaufen und investieren weniger, und so sinken die Einkommen weiter (Multiplikator). Eine Senkung wirkt umgekehrt, aber schwächer, wenn die Haushalte das zusätzliche Geld aus Unsicherheit sparen.\n\n**b) Was belegen die Daten?**\n\n- **1931:** Belegt ist, dass die Steuer erhöht wurde und die Wirtschaft danach stärker schrumpfte. Theoretisch passt es, dass die Erhöhung den Einbruch verschärft hat. Nicht belegt ist, dass sie ihn *verursacht* hat oder wie groß ihr Anteil war. Es gibt hier keine Schätzung ohne die Maßnahme, und andere Faktoren wirkten auch, etwa die ausbleibenden Kredite und soweit ich weiß die Bankenkrise 1931.\n- **2009/2010:** Die Schätzungen sprechen dafür, dass die Maßnahmen 2009 den Einbruch gebremst haben. Ohne sie wäre das BIP ungefähr bei −6,2 % (Halle) bzw. −6,8 % (RWI) gewesen. Rechnung: 94,3 / 1,005 ≈ 93,8 und 94,3 / 1,012 ≈ 93,2. Der größte Teil des Einbruchs wäre also trotzdem passiert.\n- Nicht belegt ist, dass die Steuersenkung die Erholung 2010 gebracht hat. Die Schätzungen gelten für 2009 und für alle Maßnahmen zusammen, nicht nur für die Steuer. Außerdem sind es Modellrechnungen vom Frühjahr 2010 und keine Messungen, und sie weichen voneinander ab. Für 2010 könnte zum Beispiel auch die Auslandsnachfrage wichtig gewesen sein.\n\n**Fazit:** Die Behauptung „die Zahlen beweisen“ geht zu weit. Die zeitliche Abfolge allein zeigt noch keine Ursache.",
+   "coach": [
+    "**Stark gelöst.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und ich habe es als gemeistert gespeichert.\n\n- **Vergleich:** Du hast Ausgangslage, Maßnahmen und Verlauf klar gegenübergestellt und den Weg zur Nachfrage schlüssig erklärt.\n- **Urteil über die Daten:** Du trennst sauber zwischen zeitlicher Abfolge, plausibler Erklärung und belegter Wirkung. Richtig ist auch, dass die Schätzungen nur für 2009 und für die Maßnahmen zusammen gelten.\n- **Rechnungen:** Die Werte von etwa 98,3 für 2010 sowie −6,2 % und −6,8 % ohne Maßnahmen stimmen. Dass die Wirtschaft damit noch nicht wieder auf dem Stand von 2008 war, ist eine gute Beobachtung.\n\nAls Nächstes käme die Prüfung **„Was kann das Modellland aus zwei Wirtschaftskrisen lernen?“**. Dort arbeitest du allein und gibst alles auf einmal ab.\n\nMöchtest du jetzt damit weitermachen, oder hast du erst noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "686c7843-01eb-5706-b09f-634edcf83db3",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was kann das Modellland aus zwei Wirtschaftskrisen lernen?\n\nDas ist eine **Prüfung mit höchstens 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile **A bis D zusammen** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n### Material zur Weltwirtschaftskrise\n\nIn Deutschland brach die Nachfrage ein. Kredite aus dem Ausland blieben aus. 1930 und 1931 kürzte die Reichsregierung unter anderem Gehälter im öffentlichen Dienst und Leistungen der Arbeitslosenversicherung. Sie erhöhte auch Steuern. Im Juni 1932 kürzte die neue Regierung erneut die Arbeitslosenunterstützung.\n\n### Material zur Krise von 1967\n\nDie Bundesrepublik beschloss im Februar 1967 ein erstes Investitionsprogramm über 2,5 Milliarden DM, unter anderem für die Bahn. DM war die damalige Währung. Die Auftragsvergabe begann im März. Bis Ende Mai waren Aufträge über rund 2,3 Milliarden DM vergeben. Ein zweites Programm sah weitere Investitionen vor.\n\n*Erfundene Notiz einer Werkstattleiterin von Ende Mai 1967:* „Heute habe ich für Juni eine zusätzliche Schicht eingeplant. Vom Staat haben wir bisher kein Geld erhalten.“\n\n### Historische Daten\n\n| Jahr | Reale Wirtschaftsleistung gegenüber dem Vorjahr | Registrierte Arbeitslose im Jahresdurchschnitt, gerundet |\n|---|---|---|\n| 1930 | −1,4 % | 3 080 000 |\n| 1931 | −7,7 % | 4 520 000 |\n| 1932 | −7,5 % | 5 580 000 |\n| 1966 | +2,8 % | 161 000 |\n| 1967 | −0,3 % | 459 000 |\n| 1968 | +5,5 % | 323 000 |\n\nFür 1930 bis 1932 gelten das reale Bruttosozialprodukt und die Zahlen des Statistischen Reichsamts. Für 1966 bis 1968 gelten das reale BIP und die Zahlen der Arbeitsverwaltung im früheren Bundesgebiet. Quellen sind außerdem die historische Reihe des Statistischen Bundesamts von 2009, die Jahresprojektion der Bundesregierung von 2020 und die Berichte der Bundesregierung und des Sachverständigenrats zu den Programmen von 1967. Stand ist Dezember 2026.\n\n### Erfundener Fall im Modellland\n\nDen Werften fehlen voraussichtlich noch 7 Monate Aufträge. In 2 Monaten drohen Entlassungen. Der Staat könnte die Reparatur seiner Fähren vorziehen. Die Werften könnten in 1 Monat beginnen. Wegen der Kreditzinsen müsste der Staat dann die Reparatur undichter Schuldächer um 1 Jahr verschieben. Wartet er mit den Fähren bis zum nächsten Jahr, kann er beide Arbeiten ohne Kredit bezahlen.\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche die beiden historischen Fälle. Gib für das jeweils erste Tabellenjahr an, ob die Wirtschaftsleistung wuchs oder sank und wie viele Menschen arbeitslos gemeldet waren. Vergleiche den weiteren Verlauf beider Größen bis zum jeweils letzten Jahr. Zeige an je einer Maßnahme, wie sie die Nachfrage dämpfen oder stützen konnte. Berechne außerdem, um wie viele Personen sich die Arbeitslosenzahlen von 1966 und 1968 unterscheiden.\n\n**B.** Geh vom Schichtplan der Werkstattleiterin rückwärts aus. Welcher Schritt zwischen dem Beschluss und der Auszahlung könnte den Plan erklären? Zeige, wie dadurch schon vor der Auszahlung Nachfrage bei einem anderen Betrieb entstehen kann. Prüfe anhand der historischen Angaben, ob deine Erklärung zeitlich möglich und für diese Werkstatt belegt ist. Berechne außerdem die Differenz zwischen der vorgesehenen Investitionssumme des ersten Programms und dem bis Ende Mai gemeldeten Auftragswert.\n\n**C.** Ein Abgeordneter behauptet: „Der Rückgang von 1967 auf 1968 zeigt genau, um wie viele Personen die Programme die registrierte Arbeitslosigkeit gesenkt haben. Die Jahre 1930 bis 1932 zeigen uns ja, was ohne die Programme geschehen wäre.“\nBeurteile beide Aussagen. Wie könnten die Programme zum Rückgang beigetragen haben, und wie ließe sich ihr Beitrag schätzen? Erkläre anhand der fehlenden Auslandskredite, was der frühere Einbruch der Wirtschaftsleistung über die Wirkung der Kürzungen aussagt und warum er kein geeigneter Vergleich für 1968 ist. Beziffere den beobachteten Rückgang der registrierten Arbeitslosigkeit von 1967 auf 1968.\n\n**D.** Soll das Modellland die Reparatur der Fähren vorziehen? Leite aus einem der historischen Fälle eine Lehre ab und prüfe, ob die Bedingungen für ihre Anwendung im Modellland vorliegen. Wäge einen Grund für und einen Grund gegen das Vorziehen anhand der Folgen für die Betroffenen ab. Begründe, welcher Wert für deine Entscheidung den Ausschlag gibt. Nenne zum Schluss eine Änderung der Ausgangslage, bei der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# A. Vergleich\n\n| | Weltwirtschaftskrise | Krise 1966–1968 |\n|---|---|---|\n| Erstes Jahr | 1930: Wirtschaftsleistung sank um 1,4 %, 3 080 000 Arbeitslose | 1966: Wirtschaftsleistung wuchs um 2,8 %, 161 000 Arbeitslose |\n| Mittleres Jahr | 1931: −7,7 %, 4 520 000 | 1967: −0,3 %, 459 000 |\n| Letztes Jahr | 1932: −7,5 %, 5 580 000 | 1968: +5,5 %, 323 000 |\n\n- **Verlauf 1930–1932:** Die Wirtschaft schrumpfte weiter stark. Von 1930 bis 1932 sind das 0,923 · 0,925 ≈ 0,854, also rund −14,6 %. Die Arbeitslosigkeit stieg um 2 500 000.\n- **Verlauf 1966–1968:** Auf einen leichten Rückgang folgte eine kräftige Erholung (0,997 · 1,055 ≈ 1,052, also rund 5,2 % über 1966). Die Arbeitslosigkeit stieg erst und sank dann, blieb aber über dem Stand von 1966.\n- **Maßnahme 1930/31 (dämpfend):** Gehaltskürzungen im öffentlichen Dienst senken das verfügbare Einkommen. Die Beschäftigten kaufen weniger, Betriebe verlieren Umsatz und entlassen eher.\n- **Maßnahme 1967 (stützend):** Investitionsaufträge, etwa für die Bahn, sind zusätzliche Nachfrage bei Betrieben. Das sichert Arbeit und Einkommen, die wieder ausgegeben werden.\n- **Unterschied 1966 zu 1968:** 323 000 − 161 000 = **162 000 Personen** mehr im Jahr 1968.\n\n# B. Schichtplan\n\n- **Rückwärts gedacht:** zusätzliche Schicht im Juni ← mehr Arbeit erwartet ← Bestellung eines Kunden ← dieser Kunde hat einen Staatsauftrag erhalten ← Auftragsvergabe seit März ← Beschluss im Februar.\n- **Nachfrage vor der Auszahlung:** Ein Betrieb bekommt zum Beispiel einen Bahnauftrag. Weil er mit späterer Bezahlung rechnen kann, bestellt er schon jetzt Teile bei der Werkstatt. Diese plant die Schicht ein, obwohl noch kein Staatsgeld bei ihr angekommen ist.\n- **Prüfung:** Zeitlich ist das möglich, weil die Vergabe im März begann und bis Ende Mai rund 2,3 Milliarden DM vergeben waren. Für diese Werkstatt ist es **nicht belegt**: Die Notiz (ohnehin erfunden) nennt weder einen Kunden noch einen Staatsauftrag. Die Schicht könnte auch einen privaten oder ausländischen Auftrag haben. Dass sie kein Geld vom Staat erhalten hat, beweist in keine Richtung etwas.\n- **Differenz:** 2,5 − 2,3 = **0,2 Milliarden DM** (rund 200 Millionen DM).\n\n# C. Behauptung des Abgeordneten\n\n- **Beobachteter Rückgang:** 459 000 − 323 000 = **136 000** registrierte Arbeitslose.\n- **Erste Aussage:** Sie ist so nicht haltbar. Die 136 000 sind die gesamte Veränderung, nicht der Anteil der Programme. Auch Auslandsnachfrage, Geldpolitik (soweit ich weiß, senkte die Bundesbank 1967 die Zinsen) oder private Investitionen können gewirkt haben.\n- **Möglicher Beitrag:** Aufträge → mehr Produktion → Einstellungen oder weniger Entlassungen → mehr Einkommen und Konsum.\n- **Schätzung:** Man berechnet in einem Modell, wie sich die Arbeitslosigkeit ohne Programme, aber mit sonst gleichen Bedingungen entwickelt hätte, und vergleicht das mit dem tatsächlichen Wert. Ergänzend könnte man Branchen oder Regionen mit vielen und wenigen Aufträgen vergleichen. Beides bleibt eine Schätzung.\n- **Zweite Aussage:** 1930–1932 zeigen nicht, was ohne die Programme geschehen wäre. Damals blieben Auslandskredite aus, was die Nachfrage unabhängig von den Kürzungen drückte. Der Einbruch enthält also mehrere Ursachen. Er zeigt nicht, wie stark die Kürzungen allein wirkten, auch wenn eine Verschärfung plausibel ist. Außerdem waren Ausmaß der Krise, Zeit und Bedingungen ganz anders als 1967/68, und die Datengrundlagen unterscheiden sich (Bruttosozialprodukt gegenüber BIP, andere Stellen).\n\n# D. Fähren vorziehen?\n\n**Lehre aus 1967:** Öffentliche Aufträge können eine Nachfragelücke überbrücken, wenn sie rasch vergeben werden und die Betriebe freie Kapazitäten haben.\n\n**Bedingungen im Modellland:** Die Werften können in 1 Monat beginnen, also 1 Monat vor den drohenden Entlassungen. Freie Kapazitäten sind wegen der fehlenden Aufträge zu erwarten. Offen ist, ob die Reparatur groß genug ist, um die 7 Monate zu füllen.\n\n- **Dafür:** Die Beschäftigten der Werften behalten Arbeit und Einkommen, Fachkräfte bleiben im Betrieb, und Zulieferer profitieren.\n- **Dagegen:** Die undichten Dächer werden 1 Jahr später repariert. Schülerinnen, Schüler und Lehrkräfte lernen und arbeiten länger in feuchten Räumen, und die Schäden können größer und teurer werden. Dazu kommen die Kreditzinsen.\n\n**Entscheidung:** Ja, vorziehen. Ausschlag gibt für mich die **soziale Sicherheit**: Entlassungen treffen die Existenz der Betroffenen und sind schwer rückgängig zu machen. Das gilt unter der Annahme, dass die Dächer bis dahin notdürftig abgedichtet werden können und niemand gefährdet ist.\n\n**Anders entscheiden würde ich,** wenn die Dächer die Sicherheit oder Gesundheit in den Schulen gefährden, etwa durch Schimmel oder Einsturzgefahr. Dann hätten die Dächer Vorrang, und für die Werften müsste man eine andere Hilfe prüfen, zum Beispiel Kurzarbeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nGlückwunsch! Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Vergleich | 3 / 3 | Beide Verläufe und je eine Maßnahme mit Wirkung auf die Nachfrage sind klar erklärt. Die 162 000 stimmen. |\n| **B** Schichtplan | 3 / 3 | Die Kette vom Auftrag bis zur Schicht ist schlüssig. Du trennst „zeitlich möglich“ sauber von „belegt“. Die 0,2 Milliarden DM stimmen. |\n| **C** Behauptung | 3 / 3 | Du unterscheidest den beobachteten Rückgang (136 000) von der Wirkung der Programme und verlangst den Vergleich mit dem Verlauf ohne sie. |\n| **D** Urteil | 3 / 3 | Lehre, Bedingungen, Abwägung, ausschlaggebender Wert und Gegenfall sind alle da. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort hat die Werkstatt selbst den festen Auftrag und bestellt bei einem Zulieferer. Bei dir ist die Werkstatt der Zulieferer. Beide Wege erklären die Nachfrage vor der Auszahlung.\n- **C:** Hier kannst du noch genauer werden. Du schreibst, die fehlenden Auslandskredite drückten die Nachfrage. Der Zwischenschritt wäre: Betriebe können neue Maschinen nicht finanzieren, also verlieren Maschinenhersteller Aufträge.\n- **D:** Auch die Entscheidung für die Schuldächer wäre mit guter Begründung möglich. Deine Bedingung, dass niemand gefährdet wird, und dein Hinweis auf Kurzarbeit sind gute Ergänzungen.\n\nDamit sind alle 11 Ziele in deinem aktuellen Lernbereich geschafft. Deine Lernkarten sind heute nicht fällig, und die Kartenprüfung dazu öffnet erst morgen.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f96a009-59bd-5849-b3ad-ab6a985afe07",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Den Zwischenschritt in C habe ich verstanden: Ohne Kredit können Betriebe neue Maschinen nicht bezahlen, dann fehlen den Maschinenherstellern Aufträge.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Nimm bitte den Lernbereich, den du als nächsten empfiehlst, und wenn du keinen empfiehlst, den ersten in der Liste. Welcher ist das?",
+   "coach": [
+    "Der Lernbereich ist **Halbjahr Q2**. SkillPilot hat keinen Bereich ausdrücklich empfohlen, deshalb habe ich wie gewünscht den ersten der Liste genommen. Deinen Zwischenschritt zu C hast du richtig erfasst.\n\nDein aktives Lernziel: Fertigungsverfahren vergleichen\n\nEs gehört zum Abschnitt „Wie ein Betrieb herstellt“. Die Leitfrage: **Gibt es das eine beste Produktionsverfahren, oder hängt das vom Auftrag ab?**\n\nDer erfundene Betrieb Lindholz hat zwei Anfragen:\n- Eine Hotelkette will **600 gleiche Hocker**.\n- Ein Café will **20 Hocker**, jeden in einer anderen Höhe und Farbe.\n\n| | Handarbeit | Fließfertigung |\n|---|---|---|\n| Einrichten | nicht nötig | 3 000 Euro, 2 Tage |\n| Kosten je Hocker ohne Einrichten | 40 Euro | 20 Euro |\n| Hocker am Tag | 10 | 100 |\n\n**Deine erste Idee:** Soll Lindholz beide Aufträge auf dieselbe Weise bauen? Begründe kurz, gern schon mit einer Rechnung.\n\nWenn du lieber erst eine Erklärung der Verfahren und Vergleichskriterien möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:politics-economics-q2"
+      ],
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e72b7d19-49cb-528d-8ad9-8138b22e0851"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8d44b7e8-4ddc-53b9-88e8-1ab5e48f665d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 2.5
+   }
+  }
+ ]
+}
