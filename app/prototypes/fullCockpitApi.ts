@@ -309,6 +309,8 @@ export function createFullCockpitApi(data: FullCockpitData = fullCockpitData): F
     if (suffix === '/resume' && method === 'POST' || suffix === '/retention' && method === 'GET') return json(retain())
     if (suffix === '/state' && method === 'GET') return json(state())
     if (suffix === '/unit-introduction' && method === 'GET') return json({ orientationGoalId: null })
+    // „Lernen starten“ leads to the learning start, which asks for the other curricula of the learner. There is only this one.
+    if (suffix === '/kept-curricula' && method === 'GET') return json([])
     if (suffix === '/planned' && method === 'GET') return json({ goals: snapshot.plannedGoalIds })
     if (suffix === '/planned' && method === 'PUT') {
       const ids = stringIds(body.goals)

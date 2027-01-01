@@ -965,6 +965,8 @@ const scenarios = [
     await chooseLevel(page, 'Physik', 'Leistungskurs')
     await press(page, 'Weiter')
     await page.getByText('Deine Auswahl konnte nicht gespeichert werden').waitFor()
+    // A moment after the message the page gives the answer up.
+    await page.waitForFunction(() => !sessionStorage.getItem('skillpilot_waiting_answer'))
     apiMetrics.before = undefined
     await page.reload()
     await ready(page)
