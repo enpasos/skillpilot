@@ -308,7 +308,7 @@ Konten wiederholen, bei ausgeschaltetem Desktop.
 3. Die geprüfte Adresse beim Frontend-Build als `VITE_CHATGPT_PUBLIC_PLUGIN_URL`
    setzen. Erlaubt ist `https://chatgpt.com/plugins/<Kennung>` mit optionalem
    Schrägstrich am Ende und optionalem `?open_in_app`. Gleichzeitig die
-   [freigegebenen Texte](../../ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
+   [freigegebenen Texte](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
    für den Veröffentlichungstag übernehmen und die öffentlich sichtbaren
    Zugangshinweise prüfen. Zum Zurückschalten ohne Adresse neu bauen.
 4. „Jetzt lernen“ mit einer neuen und einer vorhandenen ID prüfen. Nach

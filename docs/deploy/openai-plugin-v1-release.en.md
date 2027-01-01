@@ -302,7 +302,7 @@ iOS and Android using independent personal accounts with the desktop off.
 3. Set `VITE_CHATGPT_PUBLIC_PLUGIN_URL` to that verified address when building
    the frontend. It accepts `https://chatgpt.com/plugins/<id>` with an optional
    trailing slash and optional `?open_in_app`. Apply the
-   [approved wording](../../ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
+   [approved wording](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
    for publication day and check the public setup information. To revert,
    rebuild with the variable unset.
 4. Try “Start learning” with a new and an existing ID. Select ChatGPT once
