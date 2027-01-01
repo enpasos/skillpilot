@@ -4350,6 +4350,96 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Häufiger als der Grundzustand?! Einzelzustand vs. Energieniveau",
+        "path": "/comics/planck/p1-boltzmann-faktor/einzelzustand-und-energieniveau",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-01-einzelzustand-und-energieniveau.de.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-01-einzelzustand-und-energieniveau.de.thumb.webp"
+      },
+      "en": {
+        "title": "More Common Than the Ground Level?! Single States vs. Energy Levels",
+        "path": "/comics/planck/p1-boltzmann-faktor/einzelzustand-und-energieniveau/en",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-01-einzelzustand-und-energieniveau.en.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-01-einzelzustand-und-energieniveau.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleiche Schritte, gleicher Faktor! Warum der Speicher exponentiell zählt",
+        "path": "/comics/planck/p1-boltzmann-faktor/grosser-speicher-exponentialgesetz",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-02-grosser-speicher-exponentialgesetz.de.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-02-grosser-speicher-exponentialgesetz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Equal Steps, Equal Fractions! Why a Large Reservoir Gives an Exponential",
+        "path": "/comics/planck/p1-boltzmann-faktor/grosser-speicher-exponentialgesetz/en",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-02-grosser-speicher-exponentialgesetz.en.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-02-grosser-speicher-exponentialgesetz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Die Gassäule als Thermometer: Warum $\\beta = 1 / (k_B T)$ für alles gilt",
+        "path": "/comics/planck/p1-boltzmann-faktor/gassaeule-und-temperatur",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-03-gassaeule-und-temperatur.de.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-03-gassaeule-und-temperatur.de.thumb.webp"
+      },
+      "en": {
+        "title": "A Gas Column as Thermometer: Why $\\beta = 1 / (k_B T)$ Holds Everywhere",
+        "path": "/comics/planck/p1-boltzmann-faktor/gassaeule-und-temperatur/en",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-03-gassaeule-und-temperatur.en.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-03-gassaeule-und-temperatur.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Leicht rast, schwer schleicht — gleiche Energie! Gleichverteilungssatz",
+        "path": "/comics/planck/p1-boltzmann-faktor/thermische-bewegung-gleichverteilung",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-04-thermische-bewegung-gleichverteilung.de.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-04-thermische-bewegung-gleichverteilung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Light Zips, Heavy Crawls — Same Mean Energy! Equipartition",
+        "path": "/comics/planck/p1-boltzmann-faktor/thermische-bewegung-gleichverteilung/en",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-04-thermische-bewegung-gleichverteilung.en.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-04-thermische-bewegung-gleichverteilung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Glockenkurve bei null, aber fast keins steht still! Kugelschale mal Boltzmann",
+        "path": "/comics/planck/p1-boltzmann-faktor/tempoverteilung-geometrie-boltzmann",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-05-tempoverteilung-geometrie-boltzmann.de.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-05-tempoverteilung-geometrie-boltzmann.de.thumb.webp"
+      },
+      "en": {
+        "title": "Bell Peak at Zero, Yet Almost None Stand Still! Shell Times Boltzmann",
+        "path": "/comics/planck/p1-boltzmann-faktor/tempoverteilung-geometrie-boltzmann/en",
+        "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-05-tempoverteilung-geometrie-boltzmann.en.oer.pdf",
+        "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-05-tempoverteilung-geometrie-boltzmann.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4898,6 +4988,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/biologie",
       "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+    "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+    "firstLanguage": "de",
+    "comicCount": 5,
+    "paths": {
+      "de": "/comics/planck/p1-boltzmann-faktor",
+      "en": "/comics/planck/p1-boltzmann-faktor/en"
+    },
+    "coursePaths": {
+      "de": "/comics/planck",
+      "en": "/comics/planck/en"
     }
   }
 ]
