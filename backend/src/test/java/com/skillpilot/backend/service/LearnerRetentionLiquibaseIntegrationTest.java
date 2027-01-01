@@ -5,7 +5,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.repository.LearnerRepository;
 import java.sql.Timestamp;
+import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -168,7 +170,9 @@ class LearnerRetentionLiquibaseIntegrationTest {
 
     @Test
     void rejectedDomainResultRollsBackStateMutationAndRetentionActivity() {
-        Instant lastActivityAt = Instant.parse("2026-01-01T00:00:00Z");
+        // This learner stays in the database that the tests of this class share. A fixed date would be older than
+        // the retention period one day, and the cleanup test would then count one deletion too many.
+        Instant lastActivityAt = Instant.now().minus(Duration.ofDays(30)).truncatedTo(ChronoUnit.SECONDS);
         Learner learner = learner(REJECTED_ID, lastActivityAt);
         learner.setActiveGoalId("goal-before");
         learners.saveAndFlush(learner);
