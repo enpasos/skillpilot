@@ -32,6 +32,7 @@ CONTENT_PACKAGES = [
     PROJECT_ROOT / "content" / "skillpilot-comics-physik" / "1.0.0" / "package.json",
     PROJECT_ROOT / "content" / "skillpilot-comics-chemie" / "1.0.0" / "package.json",
     PROJECT_ROOT / "content" / "skillpilot-comics-biologie" / "1.0.0" / "package.json",
+    PROJECT_ROOT / "content" / "skillpilot-comics-planck" / "1.0.0" / "package.json",
 ]
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 IPTC_AI = b"http://cv.iptc.org/newscodes/digitalsourcetype/"
