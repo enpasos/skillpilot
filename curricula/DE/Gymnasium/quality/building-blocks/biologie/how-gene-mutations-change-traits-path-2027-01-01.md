@@ -1,0 +1,16 @@
+Verdict: confirmed
+Edition: sha256:9af40caccd2c427797b4ebdbd71d523b7d9ce2cb38db4e4003d199550f11a74c
+Closing task: A grip on the rock (6d66de77-4210-551d-a750-075b82e3059a)
+Read with its idea comics: q1-03-genmutationen-und-genwirkketten
+The texts of the block are unchanged since the former reading (how-gene-mutations-change-traits-path-2026-12-25.md); the comics are new or changed.
+
+Idea comics: I rebuilt every sequence in both pictures and sheet texts from the original $5'$-GAA TCT CCA-$3'$ (9 bases). The swap gives GAG TCT CCA (9 bases, GAA and GAG both Glu, silent), loss of the first G gives AAT CTC CA (8), C before the first G gives CGA ATC TCC A (10), and the copied triplet gives GAA TCT TCT CCA (12, one extra Ser, frame kept). For the fungus gene $5'$-CTG AAG GGT-$3'$, M1 is G to A at position 3 (CUG and CUA both Leu, chain Leu-Lys-Gly), M2 is the loss of one A (CTG AGG GT, Arg instead of Lys, frame shifted from codon 2), and M3 is the doubled CTG (Leu-Leu-Lys-Gly). All codon assignments shown (CUG, CUA, AAG, AGG, GGU) agree with the standard code. In both pathway drawings the first arrow runs from S to I under E1/gene A and the second from I to P under E2/gene B. The red cross lies on the second arrow, which matches the caption that I builds up and no P forms. The coloured marks sit on the right letters: in German the new G, the lost G, the inserted C and the second TCT, in English the inserted C.
+
+Path: The prior goals secure the step from coding strand to mRNA (U for T), reading in triplets, stop codons, and the role of charged side chains in protein shape. Goal 1 introduces S, I, P, E1 and E2, so the comic at goal 2 can use the same symbols; its blocked E2 step anticipates goal 3 but is explained on the sheet and agrees with that lesson. The comic uses the same four sequences as the lesson beside it in both languages and reaches the same results. The fibrous protein exercise then practises all four mutation types, and the lesson states that removing whole triplets keeps the frame, which is needed for R in the closing task. Goal 3 and the leaf exercise train the inference from missing products to the failed enzyme and the effect of supplying an intermediate from outside, which is needed for secretions X and Y. The comparison of equal protein amounts under identical conditions, needed in part B, is taught in the thrombin section of goal 3.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- German comic picture, panel 3, line under Substitution: The line 'Hier stumm, sonst auch Missense/Nonsense' uses two terms that the lesson does not introduce; they are explained only in the sheet text. The English picture describes the effects in plain words instead.
+- Sheet text, prerequisites, German and English: 'aktives Zentrum von Enzymen (E1)' and 'enzyme active sites (E1)' use E1 for the course phase, while E1 is the name of an enzyme in the same comic.
+- English comic picture, panel 3, left column: Only the inserted C is coloured. The swapped G in GAG, the lost first G and the second TCT are unmarked, whereas the German picture marks all four changes.
+- English sheet text, core idea, item 1: The sheet says both codons specify 'glutamate', while the lesson beside it says 'glutamic acid' for the same codons GAA and GAG.

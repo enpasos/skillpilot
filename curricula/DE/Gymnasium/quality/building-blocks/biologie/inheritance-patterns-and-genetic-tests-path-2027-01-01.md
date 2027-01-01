@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:bd42ee3e2340f13038fc95d6990964b430bf5e8a65b58db7962f11810e8b4ebc
+Closing task: The daughter and the laboratory report (a975a783-fb44-5cd8-8d14-1bc6148d23fe)
+Read with its idea comics: q1-05-stammbaumanalyse-und-gentests
+The texts of the block are unchanged since the former reading (inheritance-patterns-and-genetic-tests-path-2026-12-25.md); the comics are new or changed.
+
+Idea comics: I re-derived both comic pedigrees in German and English. In panel 1, unaffected I-1 and I-2 with affected daughter II-2 exclude both dominant models, and the unaffected father excludes X-linked recessive, so $Aa \times Aa \to aa$ is the only fit. The case of one affected parent with an unaffected child in panel 3 does leave dominant and recessive open; for the affected father with an unaffected son drawn in the English picture, all four models fit. In panel 4, II-1 and II-2 (unaffected) with III-1 (affected) give recessive, and I-2 as $X^wX^w$ would force II-1 to be $X^wY$ and affected, so autosomal recessive remains with I-2 $= ww$, II-1 $= Ww$, II-2 $= Ww$, III-1 $= ww$. With I-2 unaffected, X-linked recessive fits through II-2 $= X^WX^w$, and autosomal recessive fits through $WW \times Ww$ followed by $Ww \times Ww$, as the sheet states. In the enlarged parts every square, circle, filling, descent line and generation label matches its caption; the English chalkboard shows affected persons in solid white and labels this beside the symbols. There are no axes or vectors to measure.
+
+Path: The prior goals secure dominant and recessive alleles, the 2x2 cross, meiosis and pedigree symbols including the open genotype $AA$ or $Aa$. Lesson 1 adds X transmission and exclusion of models, and the comic beside it uses the same $A/a$ and $X^a$ notation, the same model assumptions and the same limit that several models can remain. Exercise 1 supplies X-linked dominant inheritance, where the father's X gives every daughter the trait, and the rule of multiplying along routes and adding exclusive routes, which the closing task extends from two children to three. Lesson 2 and its exercise teach DNA from the child's cells in amniotic fluid, base comparison at a site and the difference from counting chromosomes. Lesson 3 and its exercise teach what positive and negative findings establish and how to trace variants separately through mother and father. Every method the closing task needs is therefore taught before it.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, German picture, panel 4, label under Sohn II-1: The upper edge of the small label 'nicht betroffen' is cut off below the larger 'Sohn II-1', which is also set in a different typeface from the other labels.
+- Comic, panel 3 heading, German and English picture: 'Volle Penetranz' / 'full penetrance' is not introduced in the lesson, which says that the trait always appears with the corresponding genotype.
+- Comic, panel 4, question 2, German and English picture: The abbreviation 'AR' is used without being explained in the comic or the lesson.
+- German sheet text, answer to Pilot's question, part 2: 'Konduktorin' is a new term; the German lesson uses 'Träger' for a person with one recessive allele who does not show the trait.
+- English sheet text, panel 3 description: It says 'an unaffected son', while the English board text, the English core idea and the German description say 'child' / 'Kind'. The statement is correct but narrower than its counterparts.
