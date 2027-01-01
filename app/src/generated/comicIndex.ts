@@ -3276,13 +3276,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Gleiche Teilchenzahl, elfmal so schwer! Molare Masse und Stoffmenge",
+        "title": "Gleiche Teilchenzahl, 11,5-mal so schwer! Molare Masse und Stoffmenge",
         "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molare-masse-stoffmenge",
         "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.de.oer.pdf",
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.de.thumb.webp"
       },
       "en": {
-        "title": "Same Particle Count, Eleven Times Heavier! Molar Mass and Moles",
+        "title": "Same Particle Count, 11.5 Times the Mass! Molar Mass and Moles",
         "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/molare-masse-stoffmenge/en",
         "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.en.oer.pdf",
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-01-molare-masse-stoffmenge.en.thumb.webp"
@@ -3312,13 +3312,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "750 g Benzin ergeben 2,3 kg Abgas? Stoffumsätze über die Stoffmenge",
+        "title": "750 g Benzin ergeben 2,3 kg Kohlenstoffdioxid? Stoffumsätze über die Stoffmenge",
         "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen",
         "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.oer.pdf",
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.de.thumb.webp"
       },
       "en": {
-        "title": "750 g of Petrol Makes 2.3 kg of Exhaust? Stoichiometry via Moles",
+        "title": "750 g of Petrol Makes 2.3 kg of Carbon Dioxide? Stoichiometry via Moles",
         "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/stoffumsaetze-berechnen/en",
         "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.oer.pdf",
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-03-stoffumsaetze-reaktionsgleichung.en.thumb.webp"
@@ -3366,7 +3366,7 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Keine Ionen, trotzdem Elektronenfluss? Buchführung mit Oxidationszahlen",
+        "title": "Keine Ionen notiert – fließen Elektronen? Buchführung mit Oxidationszahlen",
         "path": "/comics/chemie/e1-stoffmenge-saeuren-redox/oxidationszahlen-redox",
         "pdfPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.de.oer.pdf",
         "thumbPath": "/comics/chemie/e1-stoffmenge-saeuren-redox/e1-06-oxidationszahlen-und-redoxreihe.de.thumb.webp"
@@ -3546,13 +3546,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Säure stoppt im Gleichgewicht, Lauge spaltet ganz! Esterreaktionen",
+        "title": "Esterreaktionen im Vergleich – Saure und alkalische Spaltung",
         "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/ester-spaltung",
         "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.de.oer.pdf",
         "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.de.thumb.webp"
       },
       "en": {
-        "title": "Acid Stops in Balance, Base Splits Completely! Ester Reactions",
+        "title": "Comparing Ester Reactions – Acidic and Alkaline Hydrolysis",
         "path": "/comics/chemie/q1-reaktionen-und-makromolekuele/ester-spaltung/en",
         "pdfPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.en.oer.pdf",
         "thumbPath": "/comics/chemie/q1-reaktionen-und-makromolekuele/q1-04-ester-und-reversibilitaet.en.thumb.webp"

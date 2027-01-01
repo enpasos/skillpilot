@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:aac0aaa65eaa7d9ed9b90baadca2281641331c627423b771e3c48da70ef483aa
+Closing task: Propene for yoghurt pots (40d06678-65e5-5885-9208-68b916639a1e)
+Read with its idea comics: q2-05-prinzip-von-le-chatelier
+The texts of the block are unchanged since the former reading (shifting-equilibria-path-2026-12-24.md); the comics are new or changed.
+
+Idea comics: In both languages $2\,NO_2 \rightleftharpoons N_2O_4$ is balanced (2 N and 4 O on each side), and $\Delta_rH=-57\,kJ/mol$ matches the lesson. With $K_p\approx 0.15$ for the dissociation at $25\,^\circ C$, I get about 13 % $NO_2$ in the gas at $0\,^\circ C$ and about 70 % at $60\,^\circ C$ (total pressure 1 bar), so the pale ice-bath syringe and the dark warm-bath syringe are drawn the right way round. On compression at fixed $T$, constant $K_c=c(N_2O_4)/c(NO_2)^2$ forces both concentrations above their old values, which agrees with 'darker, then a little paler, still darker than before'. $CO+2\,H_2\rightleftharpoons CH_3OH$ is balanced with 3 gas particles against 1, and formation enthalpies of about $-201$ and $-110.5\,kJ/mol$ give $-90.5\approx-91\,kJ/mol$. The four methanol answers come out as right, left with smaller $K_c$, right, and no shift, as on the sheet. All arrows on the four cards ($T$, $p$ with opposite $V$, $c$, catalyst) match their labels in both languages; the comic contains no axes, vectors or plotted points to measure.
+
+Path: The comic stands at goal 1 and uses dynamic equilibrium, $K_c$, exothermic and endothermic reactions and gas particle numbers, all of which are secured by the prior goals or the lesson beside it. It repeats the lesson's $NO_2/N_2O_4$ system with the same enthalpy, the same colour sequence on compression and the same statement that only temperature changes $K_c$. The sulfur trioxide exercise then practises temperature, pressure, adding a reactant and removing a product, which prepares closing parts A1 and B. The lesson's rule that equal gas particle numbers give no shift, together with the prior goal on balancing equations, supplies the method for A2. The $K_c$ argument that a disturbance is only partly offset is shown in lesson 1 for $NO_2$ and has to be transferred to hydrogen in B. Lesson 2 and the red cabbage exercise teach the $HIn/In^-$ model, its limits, the equally diluted water reference and the original record, which A3 and C need.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic panel 1, both languages, ice-bath and warm-bath syringes: The syringe tips dip into the baths and no cap or stopcock is visible, although the English summary speaks of sealed syringes. Toxic $NO_2$ could escape or react with the water.
+- Comic panel 1, both languages, compression syringe: The label says 'dunkler als vor dem Verdichten' / 'Still darker than before', but only one pale orange syringe is drawn. The state before compression is missing, so the comparison cannot be seen.
+- English comic title: 'Counteracting Every Disturbance!' is broader than the pressure card, which says that equal gas moles give no shift when the pressure changes.
+- German comic panel 1, speech bubble: The bubble says 'Lichtweg', while the lesson and the sheet's panel text say 'Schichtdicke' for the same quantity.
+- English comic and sheet texts: The comic uses 'favors', 'colorless' and 'gas molecules', while the English lesson beside it uses 'favours', 'colourless' and 'gas particles'.
