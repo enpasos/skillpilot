@@ -57,7 +57,7 @@ const PATIENCE = 4
 /** Plays a film: one clock for its voices, its words and its pictures. */
 export function playFilm(canvas: HTMLCanvasElement, film: Film, { sound, onLine, onScene, onEnd, track }: FilmAudience): FilmFlight {
   const { lines, scenes, end } = film, names = Object.keys(lines)
-  let time = 0, line: string | null = null, scene = -1, wanted = false, ready = false, waited = 0
+  let time = 0, line: string | null = null, scene = -1, wanted = false, ready = false, voiceLate = 0, pictureLate = 0, held = false
   const tell = () => {
     const spoken = names.find((name, index) => time >= lines[name].at && time < Math.min(lines[name].until + .8, lines[names[index + 1]]?.at ?? Infinity)) ?? null, current = scenes.filter(start => time >= start).length - 1
     if (spoken !== line) { line = spoken; onLine(line) }
@@ -69,11 +69,16 @@ export function playFilm(canvas: HTMLCanvasElement, film: Film, { sound, onLine,
     measured: () => scenery.measured(),
     themed: () => scenery.themed(),
     tick(seconds) {
-      const before = time, heard = sound.heard(), slow = heard === 'waiting' || scenery.lacks?.(time)
-      if (!slow) waited = 0
-      if (slow && waited < PATIENCE) waited += seconds
-      else if (typeof heard === 'number') time = Math.abs(heard - time) > .3 ? heard : Math.max(time, time + seconds + (heard - time) * Math.min(1, seconds * 4))
-      else time += seconds
+      const before = time, heard = sound.heard(), lacks = scenery.lacks?.(time)
+      pictureLate = lacks ? pictureLate + seconds : 0
+      voiceLate = heard === 'waiting' ? voiceLate + seconds : 0
+      // The voice waits with its film, so nobody misses what a late picture shows.
+      if (lacks && pictureLate < PATIENCE) { if (heard !== null) { held = true; sound.pause() } }
+      else if (held) { held = false; sound.play(time) }
+      // A voice that came later still would turn the film back. The button for the sound can bring it back at the right place.
+      else if (heard === 'waiting') { if (voiceLate >= PATIENCE) sound.turn(false, time, true) }
+      else if (heard === null) time += seconds
+      else time = Math.abs(heard - time) > .3 ? heard : Math.max(time, time + seconds + (heard - time) * Math.min(1, seconds * 4))
       time = Math.min(end, time)
       scenery.scatter(before, time, seconds)
       if (time >= end) { stage.pause(); sound.pause(); wanted = false; onEnd() }
@@ -82,7 +87,7 @@ export function playFilm(canvas: HTMLCanvasElement, film: Film, { sound, onLine,
     seen(visible) { if (visible && wanted) sound.play(time); else sound.pause() },
   })
   const scenery = film.scenery(stage)
-  const start = () => { waited = 0; stage.play(); sound.play(time) }
+  const start = () => { voiceLate = pictureLate = 0; held = false; stage.play(); sound.play(time) }
   scenery.themed()
   stage.begin()
   draw()
