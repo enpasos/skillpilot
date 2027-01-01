@@ -1,0 +1,14 @@
+Verdict: confirmed
+Edition: sha256:6d12fb35f3a58aede419e9dd22f9c9f441a73f5215444bdb460dc3175d8b13a6
+Closing task: Tilda, Oskar and the washing machine (bd1d285b-ad07-56b3-a9fa-68c931f2bf6b)
+Two readings by independent models: the first read the complete former edition sha256:393ca227fd21b1981bc0de71952f1be0e3d5882b490883d92fef8e537419cfdc, the second the corrections made after it and the complete present edition.
+Corrections: The first reading had no must-fix remark; since then the lesson sentences on fixed expenses, spreadsheet entry, cutting versus postponing and the limits of the chart were rewritten. In part B the wording on the April party, the model spreadsheet, two sentences of the C solution, the note on the bonus, the core and detail of D and the fourth indispensable performance were changed. I checked every changed passage in both languages, recalculated the sheet row by row with $2010$ and $-30$ euros, and recounted the point ceilings after the bonus explanation moved from the detail to the core of D. No change brings in a wrong number, a contradiction or a method that was not taught.
+Path:
+- Haushaltsbudget und Sparziele planen: The lesson teaches certain income only, fixed and variable expenses, the average as a planned amount, cell formulas, savings instalments and cutting versus postponing; the rewritten sentences are correct, and the example ($930$, $-20$, $140$ for leisure, $60$ a month with $10$ to spare) and the camping exercise ($510$, $2180$, $100$, $20$, omitted $350$, $-25$, $8$ months) are correct.
+- Konsumdaten grafisch darstellen und interpretieren: The lesson teaches the basis for comparison, scale, zero baseline, limits of evidence and months with a party; the example ($20\%$ and $15\%$, bars of $4$ and $3$ cm, factor $1.33$) including the rewritten limit sentence is correct, as is the kiosk exercise ($6$ and $7$ euros, $30\%$ and $25\%$, about $17\%$).
+Closing task:
+- A: uses goal 2's order of months, even scale with room for the largest value and zero baseline; new is choosing between two scales under a $7$ cm limit and showing by calculation why one fails.
+- B: uses goal 1's average, savings instalment and formulas and goal 2's rule for a month without a party when the extra cost is unknown; new is combining the selection of comparable months with a budget that has two wages and an uncertain bonus.
+- C: uses goal 2's per-person basis, share of income and limits of evidence; new is reconstructing a missing axis label from bar heights and explaining how two comparisons with opposite rankings differ.
+- D: uses goal 1's choice between cutting and postponing and its rule to enter only certain income; new is weighing a monthly cut against one more month of launderette costs and assessing the proposal to enter a possible bonus.
+Must fix: none.

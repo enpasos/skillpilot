@@ -1,0 +1,61 @@
+# Reading of a complete paper: Final paper Politics and Economics after grade 10
+
+Read on 2027-01-01 by claude-opus-5-6 in a fresh session without tools; it took no part in writing the paper. It got both language versions, the marking scheme, everything the course teaches and the published tasks named below. Edition read: sha256:900ca15819952a3a9c21c3ff5c2de7493947c2e92af94ef4033aa00a34ddce65.
+
+Paper `politics-economics-final-paper-grade-10`, 180 minutes, passed from 50.0 percent, tasks `7ee3bdf7-96c6-56f6-a5fc-c15430026188`, `cd6b8b69-cf31-5165-9dba-f97393909d75`, `7977a431-84ab-5fbf-ad48-478cc910683b`, `c6f5a0b8-852f-5032-aad6-f1ce1431718b`.
+
+## Result
+
+All parts were solved from the text; every number, vote count and mark total agrees with the model solutions and the scheme, and the German and English versions contain the same data. No error, missing information or untaught content was found. The suggestions concern the narrow economic coverage, the weighting of 3.1 against 3.2, one English wording and three clarifications in the scheme.
+
+## Every permitted selection
+
+There is one permitted selection: all four tasks, $4\cdot15=60$ marks in $4\cdot45=180$ minutes, or $3$ minutes per mark. The texts are short and the calculations brief, but four extended judgements must be written, so the time is sufficient for a prepared learner without being generous. The tasks cover school and media, municipality and social justice, federal politics and rule of law, and international politics with the EU. Economic content is narrow: it is concentrated in 2.3 and 2.5, with trade interests as background in task 4; markets, companies, work, consumer law, taxes and social insurance do not appear. No choice is offered, so no options need equal demand; the four tasks are similarly built, each ending in a judgement worth $5$ marks.
+
+Marks by demand level: I 14, II 34, III 12.
+
+## Marking
+
+The part marks add up to $15$ in each task and $60$ in total, in agreement with the texts, and the pass mark is $30$. Half marks, consequential errors, missing working and other correct ways are regulated, and opposite judgements earn equal credit in 1.5, 2.5, 3.4 and 4.4. The parts before the final judgements carry $40$ marks, so a learner can pass with $30$ of these and no judgement. A learner at the pass mark has typically described procedures, read the case material correctly and applied several concepts or calculations, but has not necessarily shown a fully weighed judgement.
+
+## Content
+
+The exam uses school participation, checking news, feeds and online speech (task 1); municipal tasks and budget, participation, surveys, poverty threshold and distributive justice (task 2); seat allocation, election of the Chancellor, legislation, majority rule and rule of law (task 3); causes of conflict, migration and asylum, UN, EU legislation and paths to peace (task 4). Every part can be solved with the listed course content and the material supplied. The Mediation Committee appears in the scheme for 3.4 only as an accepted alternative and is not required.
+
+## Comparison with published tasks
+
+- Task 1: The published task asks for theses from statistical tables and an open discussion of participation at several levels; task 1 uses short case texts, five guided parts and one motion for a single school. It is clearly less demanding and more finely stepped, which suits the end of grade 10, and it is not a copy. Compared with epp-gk-1-jugend-und-politisches-engagement.
+- Task 2: Both touch on young people's participation and on survey data, but 2.2 compares only two given routes and 2.4 needs one percentage and one check of the sample. The published subtask 2 leaves the choice of forms and levels to the candidate, so task 2 is easier; case, data and questions differ. Compared with epp-gk-1-jugend-und-politisches-engagement.
+- Task 3: The published task needs analysis of a long speech and a large stock of knowledge about institutions; task 3 supplies the electoral rules and Article 63 and asks for a short calculation and a guided decision. In 3.1, $4$ marks can be earned largely by restating the material, the most routine point of the exam. Compared with epp-gk-4-welches-europa-soll-es-sein.
+- Task 4: Both end in a criterion-based judgement on foreign policy; the published one carries $30\,\%$ of the weight and leaves criteria and aspects open, while 4.4 carries $5$ of $15$ marks and names each step. The lower demand suits grade 10, and there is no overlap in text or case. Compared with epp-gk-4-welches-europa-soll-es-sein.
+- Whole exam: Both published tasks are for the Abitur basic course and give percentage weights, not marks, so length per mark cannot be compared exactly. No published grade 10 task was supplied, so agreement with that level rests on the course list and my own judgement. Compared with epp-gk-1-jugend-und-politisches-engagement, epp-gk-4-welches-europa-soll-es-sein.
+
+## Own solution of the reader
+
+- 1.1: The class discusses and agrees a proposal in the Klassenrat; its class representative takes it to the Schülerrat; the Schülerrat can submit it as a motion to the Schulkonferenz; the elected pupil members vote there together with parents and teachers. Agrees with solution and scheme (3 marks).
+- 1.2: One source, copied twice, so there is no independent confirmation. The photo shows only 'Schulfest' and $5$ euros and leaves the purpose open; the letter says entry is free and the concert costs $5$ euros, so the claim is false. Nothing shows that the channel knew this, so intent to deceive is unproven. Agrees (3 marks).
+- 1.3: Jonas: long viewing of videos on expensive trips can be read as interest, so the three posts rank first and the festival seems expensive or exclusive. Aylin: following the choir can be read as interest, so its appeal ranks first and ticket sales appear as a contribution to stage hire. Agrees (2 marks).
+- 1.4: Signs: repetition over days, a group against one person, replies under every post. 'Frechheit'/'outrageous' targets the price and gives a reason; 'geldgierige Pfeife'/'greedy idiot' degrades Lina herself. Agrees (2 marks).
+- 1.5: My motion: Schülerrat to Schulkonferenz; only posts flagged as personal attacks are hidden until the evening review, all others stay visible. Criterion: everyone can take part without being degraded. Corrections to the Breaktime News post stay visible, and Lina is protected at once. Objection: false flags can hide fair criticism, limited by the review on the same evening. This differs from the model rule but earns full marks under the scheme (5 marks).
+- 2.1: Voluntary task, because no law requires it; the town decides whether and how to subsidise. Mayor and administration prepare, the council decides, the administration implements under the mayor. Agrees (2 marks).
+- 2.2: The petition reaches the council directly and compels discussion but not adoption. The demonstration reaches passers-by, councillors and, through media, other residents; it compels neither. Agrees (2 marks).
+- 2.3: Available: $8\,400\,000-8\,388\,000=12\,000$ euros. Full funding: $200\cdot120=24\,000$ euros, $12\,000$ euros short. Plan A: $200\cdot60=12\,000$ euros; Plan B: $100\cdot120=12\,000$ euros; both fit exactly. Tom: $2\,430\div1.5=1\,620$ euros, above $1\,600$ euros, so not at risk of poverty. This leaves open whether the course is affordable. Agrees (4 marks).
+- 2.4: $45\div60=75\,\%$ of respondents. They were reached at the Plan B stall and chose to answer, and the views of $140$ are unknown, so no majority of the $200$ is shown. Agrees (2 marks).
+- 2.5: My judgement: Plan B by the criterion of need, because some families cannot pay even $60$ euros. Plan A is fair as equal help, and Tom can then attend ($70\ge60$). Strongest objection to B: Tom is $120-70=50$ euros short. The model recommends A; the scheme gives both choices equal credit (5 marks).
+- 3.1: The first vote chooses a person in the constituency; winners have priority for their party's seats; second votes fix the number of seats of parties above the threshold. The Federal President nominates, the Bundestag elects with a majority of all members, the President must appoint. Agrees (4 marks).
+- 3.2: Total $10\,000$ votes, threshold $500$, Kiesufer out with $400$. $9\,600\div25=384$ votes per seat, giving $13$, $8$, $4$ and $0$ seats. Majority of $25$ members: $13$. $4\,992<5\,000$, yet $13$ seats suffice alone. Agrees (3 marks).
+- 3.3: Majority rule allows a decision without unanimity. It does not justify blocking even accurate critical reports (press freedom), nor dictating the ruling (independent courts, protection against arbitrariness). Agrees (3 marks).
+- 3.4: Second reading: with the MP's yes the amendment passes $13:12$; with her abstention it fails at $12:12$. Final vote: her no gives $12:13$ and her abstention $12:12$, and both stop the bill. Bundesrat: without the undecided state government there is no consent, and the Bundestag cannot replace it. Either meeting can be justified; I would choose the MP because she offers two earlier chances. Agrees with the vote counts and the scheme (5 marks).
+- 4.1: Mera: mine revenue for teachers. Tovin: copper for jobs in its cable factories. Underlying cause: unresolved border and two claims to one valley. Trigger: halt to supplies, then occupation by Tovin, then attack by Mera. Agrees (4 marks).
+- 4.2: He fled because of threatened imprisonment for peaceful protest; he chose Germany because of his aunt; his school loses its only physics teacher, so lessons may be cancelled. The claim is false: the threat is political and applies throughout Tovin, and the aunt explains only the destination. Agrees (3 marks).
+- 4.3: Both halves of the claim are false. The General Assembly only recommends; a binding Security Council decision is missing. The Commission has only proposed; adoption by the European Parliament and the Council of the EU is missing. Agrees (3 marks).
+- 4.4: My judgement: support mediation now and prepare a ban, by the criterion of ending the fighting soon. For the ban: less money for Tovin's troops. For mediation: both sides accept talks on withdrawal in return for supplies. Objection: copper sales continue to fund troops during talks. A ban is hard to control now because the origin is rarely traceable and the naming duty is not adopted. Agrees with the scheme (5 marks).
+
+## Suggestions that were not taken up or do not change the verdict
+
+- Whole exam: In an exam on Politics and Economics, only 2.3 and 2.5 ($9$ of $60$ marks) have a clear economic focus, and no part uses the market model, companies, work or consumer decisions. Replace one part with an economic one from the course, for example the effect of Mera's halt to supplies on the copper price in the market model in task 4, and adjust the marks.
+- 3.1 and 3.2: 3.1 gives $4$ marks for content that stands almost completely in Material 1, while 3.2 gives $3$ marks for threshold, seat allocation, required majority and comparison of votes with seats. Give 3.1 $3$ marks and 3.2 $4$ marks, with a separate mark for the required majority of $13$ out of $25$.
+- 4.3, English text: The German claim says 'verbindlichen Kaufstopp'; the English one says only 'has banned purchases', although the first scheme mark concerns the missing legal obligation. Write: 'The UN has adopted a binding purchase ban and the EU has made naming the mine compulsory.'
+- 4.4, scheme 4b: The text refers to the answer to question 3, which contains two missing decisions, but the scheme names only the missing duty to state the origin as sufficient. Add that an answer using the missing binding Security Council decision together with the poor traceability of the copper also earns the mark.
+- 1.4, scheme 4a: Learners may name Lina's withdrawal from the forum as an 'Anzeichen'/'sign'; the scheme does not say whether this counts or is only a consequence. State in the scheme how this answer is marked, for example as acceptable when linked to the repeated attacks.
+- 3.4, scheme 4a: The scheme says that an abstention stops the bill in the final vote, but not that an abstention at second reading defeats the amendment at $12:12$. Add that removing both powers at second reading needs the MP's yes ($13:12$), while in the final vote a no or an abstention is enough.
