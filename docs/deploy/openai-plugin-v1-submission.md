@@ -1,8 +1,8 @@
 # SkillPilot Coach: OpenAI-Submission-Dossier
 
-**1. Januar 2027** · **Plugin** `skillpilot-coach` · **Portalentwurf** `1.2.3` · **Runtime Contract Major** `1`
+**1. Januar 2027** · **Plugin** `skillpilot-coach` · **Lokaler Paketkandidat** `1.2.3` · **Runtime Contract Major** `1`
 
-**Der Entwurf ist gespeichert. Einreichung und Veröffentlichung stehen aus.**
+**Im Portal ist 1.2.3 als Entwurf gespeichert. Einreichung und Veröffentlichung stehen aus.**
 Am 1. Januar ersetzte das ZIP für 1.2.3
 den Entwurf 1.2.1 im [OpenAI-Portal](https://platform.openai.com/plugins).
 Die Desktop-Beta im Git-Marketplace ist seit dem 21. Dezember bei 1.2.3.
