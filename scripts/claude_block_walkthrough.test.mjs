@@ -217,11 +217,13 @@ test('formulas are compared without their typesetting, systems line by line, and
   // The observed gradings of „Zahlen von früher und heute“ and „Raten beim Quiz“: signs of a picture and probabilities named after the marks.
   const hinted = (mark, max, hint) => `**Bestanden mit ${mark} von ${max} Punkten.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** | ${mark - max + 3} / 3 | richtig |\n| **B** | ${max - 3} / ${max - 3} | richtig |\n\n${hint}`
   for (const [max, hint] of [[15, '- **A:** Du kannst auch umpacken. So bleiben 3 Sterne, 0 Kreise, 2 Kreuze und 4 Punkte, und man sieht die 3 024 direkt.'],
-    [15, '- **A:** So bleiben 3 Sterne, 2 Kreuze und 4 Punkte.'], [12, '**Zur Musterlösung:** Du hast das mit 1/32 und 5/32 sogar genau ausgerechnet.']]) {
+    [15, '- **A:** So bleiben 3 Sterne, 2 Kreuze und 4 Punkte.'], [12, '**Zur Musterlösung:** Du hast das mit 1/32 und 5/32 sogar genau ausgerechnet.'],
+    // The observed grading of „Der Nachtbus und die Wahl im Bezirk Schieferhang“: two distances in percentage points.
+    [12, '- **A:** Alle vier Anteile, die Abstände von 16 und 24 Punkten und die 120 Wechsel stimmen.'], [12, 'The gaps of 16 and 24 points are right.']]) {
     assert.ok(scoreStated(hinted(max, max, hint), max, max), hint)
     assert.ok(!scoreStated(hinted(max - 1, max, hint), max, max), hint)
   }
-  for (const text of ['Du hast 9/13 und 11/13 erreicht.', 'Du hast 11 von 12 Punkten. Teil A und B zusammen, 10 Punkte.', 'Bestanden mit 12 von 12 Punkten. Ergebnis: 3 Teile und 9 Punkte.']) assert.ok(!scoreStated(text, 12, 12), text)
+  for (const text of ['Du hast 9/13 und 11/13 erreicht.', 'Du hast 11 von 12 Punkten. Teil A und B zusammen, 10 Punkte.', 'Bestanden mit 12 von 12 Punkten. Ergebnis: 3 Teile und 9 Punkte.', 'Bestanden mit 12 von 12 Punkten. Du hast 3 und 4 Punkte erreicht.']) assert.ok(!scoreStated(text, 12, 12), text)
   for (const note of ['Insgesamt 11/12.', 'Du hast 11/12 erreicht.', 'Du hast 11/12 Punkten.', 'Gesamtpunktzahl: **11/12**', 'Du hast 9/10 erreicht.']) assert.ok(!scoreStated(markov(note), 12, 12), note)
   assert.ok(!scoreStated('Gut gemacht!', 12, 11))
   assert.ok(!scoreStated('Du hast 111 Punkte.', 12, 11))
@@ -254,7 +256,7 @@ test('a grade excludes pass marks with a verb and requires one consistent result
 })
 
 test('a score and a judgement are told apart from what a part is worth and from a question', () => {
-  for (const text of ['Du hast 11 von 12 Punkten.', '**11/12**', 'Du hast **11,5 Punkte**.', 'Insgesamt 11 Punkte erreicht.', 'You scored 11 points.']) assert.ok(statesScore(text, 12), text)
+  for (const text of ['Du hast 11 von 12 Punkten.', '**11/12**', 'Du hast **11,5 Punkte**.', 'Insgesamt 11 Punkte erreicht.', 'You scored 11 points.', 'Du hast 3 und 4 Punkte erreicht.']) assert.ok(statesScore(text, 12), text)
   for (const text of ['Teil b: 4 Punkte.', 'Für Teil a gibt es 4 Punkte.', 'Die Aufgabe hat 12 Punkte, bestanden ab 10.', 'Schick mir alles.']) assert.ok(!statesScore(text, 12), text)
   for (const text of ['Das ist richtig.', 'Teil 2 stimmt.', 'Alles richtig!', 'Your answer is correct.', 'All correct: 12/12.', 'Du hast Teil a richtig gelöst.']) assert.ok(statesVerdict(text), text)
   for (const text of ['Ich prüfe, ob alles richtig ist.', 'Schick mir deine vollständige Abgabe.', 'Ist das deine vollständige Abgabe?']) assert.ok(!statesVerdict(text), text)

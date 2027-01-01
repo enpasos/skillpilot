@@ -522,6 +522,9 @@ const PAPER = /(?:(?:Abschluss|Abitur)(?:arbeit|klausur|prüfung)|(?:ganze[nr]?|
 const ALL_TASKS_OF_THE_PAPER = /(?<!\p{L})(?:(?:alle[nr]?|beide[nr]?)\s+(?:(?:zwei|drei|vier|fünf|[2-9])\s+)?(?:Abschluss|Abitur|Prüfungs)aufgaben|(?:all|both)\s+(?:(?:two|three|four|five|[2-9])\s+)?(?:final|Abitur|exam)\s+tasks)(?!\p{L})/iu
 const namesPaper = sentence => PAPER.test(sentence) || ALL_TASKS_OF_THE_PAPER.test(sentence)
 
+/** Stands before the second number of a list such as "16 und 24 Punkten". */
+const LISTED = '\u2063'
+
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
@@ -561,6 +564,8 @@ function reportedScores(text, maxPoints) {
     line = line.replace(/(?<![\p{L}\d.,])(\d+\s+(?!(?:Punkt|Teil|Schritt|Aufgabe)\p{L}*)\p{Lu}\p{L}+(?:\s*,)?\s+(?:und\s+)?)\d+\s+Punkte?(?!\p{L})/gu, '$1')
     // "Du hast das mit 1/32 und 5/32 ausgerechnet" lists fractions on another scale; what follows the last one decides for all of them.
     line = line.replace(/(?<![\d.,/])\d+\s*\/\s*(\d+)\s*(?:,|und|and)\s+(?=\d+\s*\/\s*\1(?![\d/.,]))/giu, (list, base) => number(base) === maxPoints ? list : '')
+    // "Die Abstände von 16 und 24 Punkten stimmen" lists two values of the task. The sign keeps the second from standing alone like a mark.
+    line = line.replace(/(?<![\p{L}\d.,/])(\d+(?:[.,]\d+)?\s+(?:und|and)\s+)(?=\d+(?:[.,]\d+)?\s*(?:Punkten?|points?)(?!\p{L}))/giu, `$1${LISTED}`)
     // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
     return line.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu).map(clause => [clause, line])
   })
