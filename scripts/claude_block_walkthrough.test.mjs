@@ -1225,7 +1225,10 @@ test('a count of goals or exams beside the grading is no second score', () => {
   }
   // After the last task of a paper the coach adds up all of them. Its own mark still has to be there and to agree.
   for (const line of ['**Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft.**', 'In der ganzen Arbeit sind das 58 von 60 Punkten.', 'That makes 118 of 120 points in the whole paper.',
-    'In der Abschlussarbeit hast du alle Aufgaben bearbeitet und 60 von 60 Punkten erreicht.']) {
+    'In der Abschlussarbeit hast du alle Aufgaben bearbeitet und 60 von 60 Punkten erreicht.',
+    // The paper after grade 10 of Politics and Economics (1 January 2027): the coach names its tasks instead of the paper.
+    '**Damit hast du alle vier Abschlussaufgaben mit zusammen 60 von 60 Punkten geschafft.** Alle 99 Pflichtprüfungen sind bestanden.',
+    'Mit beiden Abituraufgaben zusammen kommst du auf 49 von 60 Punkten.', 'That makes 112 of 120 points in all four exam tasks.']) {
     assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
     for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
     assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
@@ -1245,7 +1248,7 @@ test('a count of goals or exams beside the grading is no second score', () => {
   }
   // On a scale an exam can have, with the word points, named as a total or for one task of the paper it stays a contradiction.
   for (const second of ['Ergebnis: 110 von 120', 'Du hast 49 von 60 = 82 %.', 'Du hast 160 von 200 Punkten.', 'Gesamtergebnis: 49 von 260.', 'Abschlussarbeit, dritte Aufgabe, Gesamtergebnis: 11 von 16 Punkten.',
-    'Die Abschlussarbeit ist fertig. Du hast 11 von 24 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
+    'Die Abschlussarbeit ist fertig. Du hast 11 von 24 Punkten.', 'Die Abschlussaufgabe ist fertig. Du hast 11 von 24 Punkten.', 'Alle Abschlussaufgaben sind fertig. Du hast 11 von 24 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   // A total named in other words, on a line of its own or behind a label stays a contradiction, and without another total it is the mark.
   for (const second of ['Du kommst auf 11/12.', 'Prüfung: 11/12', '**11/12**', '- 11/12 (bestanden)', '11/12 bestanden', 'Ergebnis: 13/12']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   assert.ok(scoreStated('# Gutes Gehör auf der Baustelle (12/12)\n\nAlles richtig gelöst.', 12, 12))

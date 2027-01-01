@@ -412,9 +412,11 @@ Every evidence file states that layer and
     `scripts/claude_course_route.mjs`). No model takes part and nothing is
     charged. A new learner passes every goal and every exam only through the
     connector's tools and only with what the backend offers at that moment.
-    The run fails when the way ends before the course is complete. It leaves
-    card decks and exams with a supervised experiment open and names them. A
-    whole course takes 15 to 45 minutes, and several may run side by side.
+    The run fails when the way ends before the course is complete, and also when
+    nothing is on offer although goals are open, so that the learner has to
+    choose a learning area by hand. It leaves card decks and exams with a
+    supervised experiment open and names them. A whole course takes 15 to 45
+    minutes, and several may run side by side.
 - **Learner model** (Claude Sonnet 5.5 by default, a school course can name
   its own): it sees its persona, its own messages and the coach's visible
   text, never a tool result, solution, rubric or catalog. In a block it picks

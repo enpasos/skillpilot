@@ -150,13 +150,13 @@ test('a way that ends too early is a finding', async () => {
   assert.ok(result.findings.some(finding => finding.includes('Two is not complete')))
 })
 
-test('the last area of the course is reached through the learning areas', async () => {
+test('a learning area the learner has to choose is a finding, and the way goes on through it', async () => {
   for (const autoPilot of [false, true]) {
     const areas = { early: ['nothing'], last: ['tc'] }
     const run = await walk(fakeBackend({ order, needs, areas }), autoPilot, withAreas(areas))
     assert.equal(run.steps.at(-1).goalId, 'tc')
     const { result } = documentOf(run)
-    assert.equal(result.complete, true, result.findings.join())
+    assert.deepEqual([result.complete, result.findings], [false, ['After 6 goals nothing was on offer, and the learner had to choose the area Area last.']])
     assert.deepEqual(result.areasChosen, [{ title: 'Area last', afterStep: 6 }])
   }
 })
@@ -166,7 +166,7 @@ test('an area is chosen again when a goal has opened in it', async () => {
     const areas = { early: ['b', 'ta', 'tc'], later: ['c'] }
     const run = await walk(fakeBackend({ order, needs, areas }), autoPilot, withAreas(areas))
     const { result } = documentOf(run)
-    assert.equal(result.complete, true, result.findings.join())
+    assert.ok(result.findings.length === 3 && result.findings.every(finding => finding.includes('nothing was on offer')), result.findings.join())
     assert.deepEqual(result.areasChosen.map(area => area.title), ['Area early', 'Area later', 'Area early'])
   }
 })

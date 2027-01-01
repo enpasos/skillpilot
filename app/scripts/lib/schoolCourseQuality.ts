@@ -166,6 +166,24 @@ function circles(edges: Map<string, Set<string>>) {
   return new Set(left.keys())
 }
 
+/**
+ * What the backend offers only on an explicit choice: everything below a catalog group with `release.kind: offer`
+ * (`LearnerService.resolveGlobalAssessmentFocus`). A paper of the course stands outside such a group. Those of Politics
+ * and Economics stood in one until 1 January 2027, and nothing was on offer after the last block of Q3.
+ */
+function offeredOnlyOnChoice(catalog: SkillLandscape) {
+  const groups = new Map(catalog.goals.map(goal => [goal.id, goal]))
+  const found = new Set<string>()
+  const todo = catalog.goals.filter(goal => (goal as { release?: { kind?: string } }).release?.kind?.toLowerCase() === 'offer').map(goal => goal.id)
+  while (todo.length) {
+    const id = todo.pop()!
+    if (found.has(id)) continue
+    found.add(id)
+    todo.push(...groups.get(id)?.contains ?? [])
+  }
+  return found
+}
+
 export function evaluateWholeCourse(key: WholeCourseKey, input: {
   course: SchoolCourseMap
   /** The goals of the subject. */
@@ -299,12 +317,14 @@ export function evaluateWholeCourse(key: WholeCourseKey, input: {
   const awarded = results.filter(result => result.awardedM9).length
   if (awarded < blocks.length) learning.buildingBlocks.push({ code: 'blocksOpen' })
   if (!papers.length) learning.papers.push({ code: 'noPaper' })
+  const onlyOnChoice = offeredOnlyOnChoice(input.catalog)
   for (const paper of papers) {
     const miss = (code: string, items: string[]) => { if (items.length) learning.papers.push({ code, title: paper.title, items }) }
     const listed = paper.parts.flatMap(part => part.taskIds)
     const points = (id: string) => goals.get(id)?.examData?.scoring?.maxPoints
     miss('taskNotReady', listed.filter(id => !goals.get(id) || concreteExamReadinessIssues(goals.get(id) as never).length > 0).map(title))
     miss('taskNotInCourse', listed.filter(id => !placed.has(id)).map(title))
+    miss('onlyOnChoice', listed.filter(id => onlyOnChoice.has(id)).map(title))
     const allowed = (id: string) => {
       const place = places.get(id)
       return !place || place.subject !== course.subject || place.block.level === 'I' || coreLevels[key].includes(place.block.level)
