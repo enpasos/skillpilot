@@ -2,7 +2,7 @@
 
 Du startest auf der SkillPilot-Webseite und lernst im Chat deines Coaches. Hier siehst du den Weg mit Claude. Dafür brauchst du ein Claude-Pro-Konto und musst mindestens 18 Jahre alt sein. Du nutzt lieber ChatGPT Desktop? [Das ist dann anders](#mit-chatgpt-desktop-lernen-beta).
 
-[![Vier Karten zeigen die vier Schritte bis zur ersten Aufgabe. Ein Papierflieger fliegt sie ab.](quickstart-film.de.webp) ▶ Film ansehen · 80 Sek.](https://skillpilot.com/quickstart/de#video)
+[![Vier Karten zeigen die vier Schritte bis zur ersten Aufgabe. Ein Papierflieger fliegt sie ab.](quickstart-film.de.webp) ▶ Film ansehen · 70 Sek.](https://skillpilot.com/quickstart/de#video)
 
 ## 1. Auf der Startseite beginnen
 

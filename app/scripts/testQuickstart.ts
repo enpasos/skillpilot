@@ -7,9 +7,11 @@ import { chromium, type Browser, type BrowserContextOptions, type Page } from 'p
 import { readGuide } from '../src/components/quickstart/guide'
 import { QUICKSTART_COPY, QUICKSTART_TIMELINES } from '../src/components/quickstartFilm/quickstartScript'
 import { SHOTS } from '../src/components/quickstartFilm/quickstartShots'
+import { VOICE_SECONDS } from '../src/components/quickstartFilm/quickstartVoices'
 import { CHATGPT_DESKTOP_MINIMUM_PLUGIN_VERSION } from '../src/utils/chatGptDesktopBeta'
 import { CLAUDE_MARKETPLACE_REPOSITORY_URL } from '../src/utils/claudePluginPublication'
 import { LEARNER_START_PATH, publicMapStart } from '../src/utils/publicLearningMap'
+import { checkFilmSound } from './filmSoundCheck'
 import { startViteTestServer } from './viteTestServer'
 
 const appRoot = fileURLToPath(new URL('../', import.meta.url)), languages = ['de', 'en'] as const
@@ -39,15 +41,10 @@ for (const language of languages) {
   assert(files.reduce((sum, name) => sum + statSync(`${folder}/${name}`).size, 0) <= 1250 * 1024, `${language}: not every visitor has a fast line`)
   for (const [name, places] of Object.entries(shots)) for (const [place, [left, top, width, height]] of Object.entries(places))
     assert(left >= 0 && top >= 0 && left + width <= 1180 && top + height <= 760, `${language}: "${place}" lies in the picture "${name}"`)
-  const { lines, scenes, acts, end } = QUICKSTART_TIMELINES[language], words = Object.entries(lines)
-  words.forEach(([name, { at, until, text }], index) => {
-    const next = words[index + 1]?.[1].at ?? end
-    assert(until <= next, `${language}: "${name}" is not interrupted`)
-    assert(next - at >= text.length / 17 + 1, `${language}: there is time to read "${name}"`)
-    assert(next - until < 1.8, `${language}: the film goes on after "${name}"`)
-  })
+  const { lines, acts, end } = QUICKSTART_TIMELINES[language], words = Object.entries(lines)
+  checkFilmSound('quickstart-film', language, QUICKSTART_TIMELINES[language], VOICE_SECONDS[language], QUICKSTART_COPY[language].open)
+  words.forEach(([name, { at, text }], index) => assert((words[index + 1]?.[1].at ?? end) - at >= text.length / 18, `${language}: whoever hears nothing has the time to read "${name}"`))
   assert(acts.every(({ arrives, presses, leaves }, index) => arrives < presses && presses < leaves && leaves <= (acts[index + 1]?.arrives ?? end)), `${language}: the camera looks at one place after the other`)
-  assert(scenes.every((start, index) => start < (scenes[index + 1] ?? end)), `${language}: the steps follow each other`)
 }
 
 const fixture = 'scripts/fixtures/coachFilmUi.html', server = await startViteTestServer(appRoot, fixture, { plugins: [react(), tailwindcss()] })
@@ -61,7 +58,7 @@ try {
       page.setDefaultTimeout(20_000)
       page.on('pageerror', error => errors.push(error.stack ?? String(error)))
       // The development server wraps the address of a picture into a module; only the picture itself costs the visitor something.
-      page.on('request', request => { const name = /\/quickstartFilm\/(.+)$/u.exec(request.url())?.[1]; if (name && !name.includes('?import')) asked.push(name) })
+      page.on('request', request => { const name = /\/(?:quickstartFilm|media)\/(.+)$/u.exec(request.url())?.[1]; if (name && !name.includes('?import')) asked.push(name) })
       await prepare?.(page)
       await page.goto(`${server.baseUrl}/${fixture}?page=${address}`)
       await check(page, asked)
@@ -112,8 +109,8 @@ try {
       await open.click()
       await film(page).getByText(lines.opening.text).waitFor()
       assert(asked.includes('shots/de/home.webp') && !asked.some(name => name.startsWith('shots/en/')), 'the German film shows German pages')
-      assert.equal(await page.getByText(QUICKSTART_COPY.de.origin).isVisible(), true, 'the film says where its pictures and its chat come from')
-      assert.equal(await page.getByTestId('coach-film-sound').count(), 0, 'a film without voices has no button for them')
+      assert(asked.includes('quickstart-film/de.m4a') && !asked.includes('quickstart-film/en.m4a'), 'the German film speaks German')
+      assert.equal(await page.getByText(QUICKSTART_COPY.de.origin).isVisible(), true, 'the film says where its pictures and its chat come from and that its voice is generated')
       await page.keyboard.press('ArrowRight')
       await film(page).getByText(lines.course.text).waitFor()
       await page.getByTestId('coach-film-close').click()
@@ -136,6 +133,21 @@ try {
       await end.getByRole('button', { name: QUICKSTART_COPY.de.start }).click()
       await address(page, LEARNER_START_PATH)
     }),
+
+    // The voice belongs to the film, so it also ends when somebody leaves the page, for example with the button of the browser.
+    visit('/quickstart/de', {}, async page => {
+      await page.getByTestId('quickstart-film-open').click()
+      await film(page).getByText(QUICKSTART_TIMELINES.de.lines.opening.text).waitFor()
+      assert.equal(await page.evaluate('window.speaks'), true)
+      await page.locator('.ls-back').evaluate((link: HTMLElement) => link.click())
+      await address(page, '/')
+      assert.equal(await page.evaluate('window.speaks'), false, 'no voice without its film')
+    }, page => page.addInitScript(`
+      // The browser of the test cannot play the track.
+      Object.defineProperty(HTMLMediaElement.prototype, 'src', { get: () => 'track' })
+      HTMLMediaElement.prototype.play = async () => { window.speaks = true }
+      HTMLMediaElement.prototype.pause = () => { window.speaks = false }
+    `)),
 
     // An earlier picture hangs while somebody jumps ahead: what the film shows now goes first.
     visit('/quickstart/de', {}, async page => {

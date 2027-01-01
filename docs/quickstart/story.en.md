@@ -2,7 +2,7 @@
 
 You start on the SkillPilot website and learn in your coach’s chat. This example takes you to your first linear algebra problem with Claude. You’ll need a Claude Pro account and must be at least 18. Prefer ChatGPT Desktop? [Here is what changes](#learn-with-chatgpt-desktop-beta).
 
-[![Four cards show the four steps to your first problem. A paper plane flies from one to the next.](quickstart-film.en.webp) ▶ Watch the film · 70 sec](https://skillpilot.com/quickstart/en#video)
+[![Four cards show the four steps to your first problem. A paper plane flies from one to the next.](quickstart-film.en.webp) ▶ Watch the film · 60 sec](https://skillpilot.com/quickstart/en#video)
 
 ## 1. Start on the home page
 

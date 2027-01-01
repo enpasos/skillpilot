@@ -359,7 +359,7 @@ criteria stand in the
   after the click and below 500 KB per language. It follows a test conversation
   with the real coach and says so, and that its voices are generated. Text,
   voices and pictures follow one timeline (`filmScript.ts`): after a change of
-  the words record the line anew and run `scripts/makeCoachFilmSound.ts`. The
+  the words record the line anew and run `app/scripts/makeCoachFilmSound.ts`. The
   voices sound lively, no silence lasts 1.8 seconds, and without sound the
   film goes on with its words (`testCoachFilm.ts`; Product Owner,
   28 December 2026).
@@ -710,7 +710,10 @@ Claude or about the curricula that happen to exist already. They are examples
   pictures and films therefore differ on purpose. Since 1 January 2027 both
   stand in the design of the home page, and the browser draws the film from
   photos of the current pages. Whoever changes the home page or the setup takes
-  these photos anew (`docs/quickstart/video-production.md`).
+  these photos anew. The narrator of the learning scene speaks this film too,
+  and the film says that the voice is generated. A changed sentence is recorded
+  anew, and somebody listens before it is published
+  (`docs/quickstart/video-production.md`).
 - **Honest pictures.** A picture of a learning session says where it comes
   from: a recorded session, its coach, a simulated learner, our own layout,
   waiting time cut. A drawn map shows real goals with all prerequisites the

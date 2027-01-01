@@ -105,6 +105,6 @@ export function playFilm(canvas: HTMLCanvasElement, film: Film, { sound, onLine,
       draw()
     },
     now: () => time,
-    destroy: stage.destroy,
+    destroy() { sound.pause(); stage.destroy() },
   }
 }

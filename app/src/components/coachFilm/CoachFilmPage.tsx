@@ -20,7 +20,7 @@ export default function CoachFilmPage({ language, route, title, description }: C
       before={<BackLink className="film-link" />}
       after={<Link className="film-link" to={`${route}/${other}`} lang={other} hrefLang={other}><Languages size={17} aria-hidden="true" /><span>{other === 'de' ? 'Deutsch' : 'English'}</span></Link>}
       invitation={<div className="film-invitation">
-        <button type="button" data-testid="coach-film-play" onClick={() => setSound(openFilmSound(language))}><span className="film-play"><Play size={34} fill="currentColor" aria-hidden="true" /></span><span className="sr-only">{film.copy.play}</span></button>
+        <button type="button" data-testid="coach-film-play" onClick={() => setSound(openFilmSound('coach-film', language))}><span className="film-play"><Play size={34} fill="currentColor" aria-hidden="true" /></span><span className="sr-only">{film.copy.play}</span></button>
         <p>{description}</p>
       </div>} />
   </main>
