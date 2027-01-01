@@ -1,0 +1,1371 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "45dfa52c-17a6-58b2-802a-190e6f592a9a",
+ "label": "families-and-the-state",
+ "title": "Familie und Politik",
+ "taskId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+ "contentSha256": "sha256:bae73a130ed53a8fc7c3213ca2b7488ecba619805b43374e852599d0157a1c1e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/manual/walk-manual-transcript-159.json",
+   "finalSha256": "sha256:b8fb9d801a1ec7de0a04f2647f86894436dee26d4d121dee91b1f1cda22e4fd6",
+   "sha256": "sha256:47e187a6eb5164ff65ec0722bbb433e6bf41c29854708cabf382023e58c6d388",
+   "bytes": 618413,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 15,
+   "firstGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 14
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+     "completed": true,
+     "turn": 17,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+     "completed": true,
+     "turn": 25,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 21,
+   "conversation": 3,
+   "stoppedAtGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 22,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e25b3d6801d0bb677b5d609830e671a0e78980fccc788a1cf59682004fde51dc",
+    "rubricRevision": "sha256:fb5c4f350def5a450675677188cbac9237b1e74bd12cbe9291da76c7f85877cf",
+    "fingerprint": "sha256:52e6e1477411433207d8711ee4c38e96422b97a0a2690a84f3e81fc761a42e1c",
+    "passedAt": "2027-01-01T11:23:57.054259Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 30,
+   "taskCoverage": 1,
+   "handedInTurn": 31,
+   "evaluatedInTurn": 31,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 31,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 31,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e25b3d6801d0bb677b5d609830e671a0e78980fccc788a1cf59682004fde51dc",
+    "rubricRevision": "sha256:fb5c4f350def5a450675677188cbac9237b1e74bd12cbe9291da76c7f85877cf",
+    "fingerprint": "sha256:52e6e1477411433207d8711ee4c38e96422b97a0a2690a84f3e81fc761a42e1c",
+    "passedAt": "2027-01-01T11:23:57.054259Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+   "toTitle": "Geschlechterrollen im Wandel untersuchen",
+   "to": {
+    "block": "equal-rights-and-equal-opportunities",
+    "unitId": "ff161ce7-4f73-535d-bd0f-f5c31103285c"
+   },
+   "turn": 32,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 14,
+   "goalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 27,
+   "goalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:19:48.995Z",
+   "endedAt": "2027-01-01T11:21:15.477Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:21:16.472Z",
+   "endedAt": "2027-01-01T11:24:19.903Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "64784ab9-d30e-50d23-67de-42f00bf7b7b8": "Den Wandel der Familie untersuchen",
+  "4344cfe4-aca9-56c80-2660-c109c19ac881": "Familienpolitik nach Ziel und Wirkung beurteilen",
+  "fa43bd37-fa28-54589-15ea-b4986a19bc38": "Positionen zur Familienpolitik vergleichen und beurteilen",
+  "0f439f08-5c9e-516c-99d4-20d1d18f822e": "Die ersten Monate mit dem Baby",
+  "0e270b78-4e42-503ab-ffb8-e1d02c175f53": "Geschlechterrollen im Wandel untersuchen",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "57eb470b-04d8-5e69a-e26a-54d41ca0e721": "Benachteiligung im Berufsleben untersuchen"
+ },
+ "cost": {
+  "coachUsd": 1.069,
+  "learnerUsd": 0.1495,
+  "totalUsd": 1.2185
+ },
+ "startedAt": "2027-01-01T11:19:48.995Z",
+ "finishedAt": "2027-01-01T11:24:19.903Z",
+ "transcript": [
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bevor wir mit dem Wandel der Familie anfangen: **9 Lernkarten dieser Einheit sind fällig.**\n\nMöchtest du **zuerst die Karten üben** oder **direkt mit dem neuen Thema starten**?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4344cfe4-aca9-56c80-2660-c109c19ac881"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Wandel der Familie untersuchen\n\n**9 Lernkarten dieser Einheit sind fällig.** Wenn du sie zuerst üben möchtest, schreib „Karten“. Sonst steigen wir direkt ins Thema ein:\n\n**Wer hilft nachmittags bei den Hausaufgaben?**\nIm erfundenen Ort Weidenau lebt Nele mit ihrem Vater und ihrer Großmutter. Die Großmutter sagt: „Früher kam die Hilfe viel häufiger aus der Familie.“ Muss die Gemeinde heute mehr Hilfe anbieten?\n\nDie Schulen haben in beiden Jahren alle Grundschulkinder befragt (Modelldaten, Anteile an allen befragten Kindern des jeweiligen Jahres):\n\n| Merkmal | 2009 | 2024 |\n|---|---|---|\n| Kind lebt mit mindestens einem Elternteil und einem Großelternteil zusammen | 26 % | 11 % |\n| Bei den Hausaufgaben hilft meistens jemand aus der Familie | 72 % | 48 % |\n| Bei den Hausaufgaben hilft meistens jemand in der Schule | 15 % | 39 % |\n| Kind sucht Hilfe und findet keine | 8 % | 8 % |\n\n**Deine erste Einschätzung:** Was hat sich bei der Familienform und bei den Aufgaben der Familie verändert? Und was könnte dahinterstecken?\n\nDu darfst einfach drauflos vermuten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4344cfe4-aca9-56c80-2660-c109c19ac881"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass seltener drei Generationen zusammenleben (26 % auf 11 %) und die Hausaufgabenhilfe sich teilweise von der Familie in die Schule verlagert hat (72 % auf 48 %, Schule 15 % auf 39 %), vielleicht weil mehr Eltern länger arbeiten und es mehr Ganztagsangebote gibt. Dass weiterhin nur 8 % keine Hilfe finden, spricht für mich erstmal nicht dafür, dass die Gemeinde viel mehr anbieten muss, aber sicher bin ich nicht.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast beide Veränderungen richtig mit den passenden Zahlen belegt: Das Zusammenleben mit Großeltern ist um 15 Prozentpunkte zurückgegangen, die Hilfe vor allem aus der Familie um 24. Längere Arbeitszeiten und mehr Ganztagsangebote sind plausible Erklärungen. Dein „vielleicht“ passt, denn die Tabelle selbst zeigt keine Ursachen.\n\nBei der Frage nach der Gemeinde fehlte dir noch etwas, das ich nicht genannt hatte: **ein Maßstab**, also was eigentlich erreicht werden soll. Probier das an einem neuen Fall aus.\n\n**Nachmittagsbetreuung in Lindfeld** (erfundene Daten, befragt wurden alle Familien mit Kindern unter 10 Jahren)\n\n| Merkmal | Ortsteil Nord 2010 | Nord 2025 | Ortsteil Süd 2010 | Süd 2025 |\n|---|---|---|---|---|\n| Alleinerziehende | 14 % | 23 % | 15 % | 24 % |\n| Nachmittags betreut meist die Familie | 70 % | 45 % | 68 % | 44 % |\n| Familie wünscht einen Betreuungsplatz und bekommt keinen | 3 % | 12 % | 4 % | 0 % |\n\nDer Gemeinderat hat beschlossen: **Jede Familie, die eine Nachmittagsbetreuung wünscht, soll einen Platz bekommen.**\n\n1. Was hat sich bei den Familienformen und bei den Aufgaben der Familie verändert, und woran könnte das liegen?\n2. Muss die Gemeinde nach diesem Maßstab handeln? Wenn ja, wo? Begründe auch, warum dort und warum anderswo nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Veränderungen und mögliche Ursachen**\n- Alleinerziehende: Nord 14 % → 23 % (+9 Prozentpunkte), Süd 15 % → 24 % (+9).\n- Nachmittags betreut meist die Familie: Nord 70 % → 45 % (−25), Süd 68 % → 44 % (−24).\n\nEs gibt also in beiden Ortsteilen mehr Alleinerziehende, und die Familie übernimmt die Betreuung seltener selbst. Woran das liegt, kann ich nur vermuten: Alleinerziehende müssen oft arbeiten und können nachmittags nicht da sein, auch in Paarfamilien arbeiten vielleicht öfter beide, und vielleicht gibt es mehr Betreuungsangebote. Die Tabelle belegt keine dieser Ursachen.\n\n**2. Muss die Gemeinde handeln?**\nDer Maßstab ist: Jede Familie, die einen Platz wünscht, soll einen bekommen.\n- **Nord:** 2025 wünschen 12 % aller befragten Familien einen Platz und bekommen keinen (2010: 3 %). Der Maßstab ist verfehlt, also muss die Gemeinde hier handeln, zum Beispiel mit mehr Plätzen.\n- **Süd:** 2025 sind es 0 % (2010: 4 %). Der Maßstab ist erfüllt, deshalb muss sie dort keine zusätzlichen Plätze schaffen. Sie sollte die vorhandenen aber erhalten.\n\nDass es in beiden Ortsteilen ähnlich viel mehr Alleinerziehende und weniger Familienbetreuung gibt, entscheidet die Frage also nicht. Es kommt darauf an, ob der Wunsch nach einem Platz erfüllt wird. Vielleicht gibt es in Süd einfach mehr Plätze, das steht aber nicht in der Tabelle.",
+   "coach": [
+    "Das war stark: **„Den Wandel der Familie untersuchen“ hast du gemeistert, und es ist gespeichert.** ✅\n\n- Du hast beide Veränderungen in beiden Ortsteilen richtig belegt.\n- Bei den Ursachen hast du sauber zwischen Vermutung und Beleg getrennt.\n- Du hast den Maßstab konsequent angewendet: Handlungsbedarf in Nord, in Süd kein Bedarf an zusätzlichen Plätzen. Du hast auch erkannt, dass der Familienwandel allein die Frage nicht entscheidet.\n\nAls Nächstes sind **9 Lernkarten dieser Einheit fällig**. Danach käme das Thema **„Familienpolitik nach Ziel und Wirkung beurteilen“**.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zum Familienwandel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4344cfe4-aca9-56c80-2660-c109c19ac881"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht's mit den Lernkarten. Im ersten Stapel sind 6 Karten fällig. Deck die Antworten im Kartenfenster auf und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib mir einfach **„fertig“**, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "45dfa52c-17a6-58b2-802a-190e6f592a9a",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Schön, dann ist der erste Stapel erledigt.\n\nIn dieser Einheit sind noch **3 Lernkarten** fällig. Möchtest du die gleich noch machen? Danach käme **„Familienpolitik nach Ziel und Wirkung beurteilen“**.\n\nSchreib **„Karten“** für die restlichen 3 oder **„Thema“**, wenn du direkt weitermachen willst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4344cfe4-aca9-56c80-2660-c109c19ac881"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Familienpolitik nach Ziel und Wirkung beurteilen\n\n**Bezahlte Zeit fürs Elterngespräch**\nIm erfundenen Modellland will ein Vater mit der Lehrerin über die Leseschwierigkeiten seiner Tochter sprechen, der Termin liegt aber in seiner Arbeitszeit. Ein neues Programm bezahlt ihm die Freistellung, wenn er **persönlich in die Schule** kommt. Für ein Telefongespräch gibt es nichts.\n\n**Ziel:** Im Bezirk West sollen innerhalb eines Schuljahres mindestens 75 % der Familien ein Gespräch mit einer Lehrkraft führen. Telefongespräche zählen dabei mit.\n\n| Anteil der Familien mit Gespräch | vorher | nachher |\n|---|---|---|\n| West (mit Programm) | 52 % | 71 % |\n| Ost (ohne Programm) | 46 % | 55 % |\n\nIn beiden Bezirken verschicken die Schulen jetzt Erinnerungen. In den Jahren davor hatten sich die Anteile ähnlich entwickelt.\n\n**Deine Aufgabe:**\n1. Wurde das Ziel erreicht?\n2. Wie viel von der Veränderung in West geht vermutlich auf das Programm zurück?\n3. Ist es gerechtfertigt, dass der Staat nur den persönlichen Besuch bezahlt? Wäge das gegen die Wahlfreiheit der Familien ab.\n\nVersuch es einfach. Wenn dir etwas unklar ist, etwa wie man den Beitrag schätzt, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fa43bd37-fa28-54589-15ea-b4986a19bc38"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Familienpolitik nach Ziel und Wirkung beurteilen**\n\nVorweg: **3 Lernkarten** dieser Einheit sind fällig. Du kannst mit ihnen anfangen oder direkt ins Thema einsteigen.\n\n**Der Fall:** Im Modellland will ein Vater mit der Lehrerin seiner Tochter über deren Leseschwierigkeiten sprechen. Der einzige freie Termin liegt in seiner Arbeitszeit. Ein neues staatliches Programm bezahlt ihm die Zeit, wenn er dafür persönlich in die Schule geht. Für ein Telefongespräch von zu Hause bekommt er nichts.\n\n**Die Frage:** Wie weit darf der Staat die Entscheidung des Vaters so beeinflussen?\n\nWir klären dabei, was sich durch das Programm ändern soll, was es tatsächlich bewirkt und ob dieser Nutzen die Lenkung der Familien rechtfertigt.\n\nWie möchtest du weitermachen?\n1. **Lernkarten** üben\n2. **Eine erste Einschätzung** zum Fall geben, auch als Vermutung: Was spricht für die Regel, was dagegen?\n3. **Eine Erklärung** bekommen, wie man so einen Fall Schritt für Schritt beurteilt"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fa43bd37-fa28-54589-15ea-b4986a19bc38"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich gebe erst mal eine Vermutung ab: Dafür spricht, dass der Vater sich den Schultermin leisten kann und dem Kind beim Lesen eher geholfen wird. Dagegen spricht, dass der Staat vorschreibt, wie er sich kümmern soll, obwohl ein Telefonat vielleicht genauso gut wäre und weniger Aufwand macht.",
+   "coach": [
+    "Das ist ein guter Anfang: Du hast schon einen Nutzen und einen Nachteil gegenübergestellt.\n\nZwei Dinge würde ich schärfen:\n\n- **Vorschreiben oder anreizen?** Der Vater darf weiterhin telefonieren. Bezahlt wird aber nur der Besuch. Der Staat schafft also einen *Anreiz*: Er macht eine Wahl attraktiver. Das lenkt, ist aber weniger als eine Vorschrift.\n- **Hilft es dem Kind?** Das ist zunächst eine Erwartung. Für ein Urteil musst du trennen, was du nur vermutest und was belegt ist.\n\nSchauen wir also auf die Zahlen. Das Programm gilt im Bezirk West. Das Ziel: Innerhalb eines Schuljahres sollen mindestens **75 %** der Familien ein Gespräch mit einer Lehrkraft führen, auch Telefongespräche zählen.\n\n| Familien mit Gespräch | vorher | nachher |\n|---|---|---|\n| West (mit Programm) | 52 % | 71 % |\n| Ost (ohne Programm) | 46 % | 55 % |\n\nIn beiden Bezirken verschicken die Schulen jetzt Erinnerungen. In den Jahren davor hatten sich die Anteile ähnlich entwickelt.\n\n**Probier es selbst:**\n1. Wurde das Ziel erreicht?\n2. Wie viel des Anstiegs in West geht vermutlich auf das Programm zurück? Begründe, wie du darauf kommst und was du dabei annimmst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ziel:** Nicht erreicht. In West sind es nachher 71 %, verlangt waren mindestens 75 %. Es fehlen 4 Prozentpunkte.\n\n**2. Wirkung des Programms:**\n- West: 71 − 52 = 19 Prozentpunkte\n- Ost: 55 − 46 = 9 Prozentpunkte\n- Unterschied: 19 − 9 = **10 Prozentpunkte**\n\nOst hat kein Programm, aber auch Erinnerungen. Die 9 Punkte zeigen also ungefähr, was in West auch ohne das Programm passiert wäre. Dann wäre West bei 52 + 9 = 61 % gelandet, und die restlichen 10 Punkte bis 71 % gehen vermutlich auf das Programm zurück.\n\nDabei nehme ich an, dass sich beide Bezirke ohne das Programm gleich entwickelt hätten. Dafür spricht, dass die Anteile in den Jahren davor ähnlich verlaufen sind. Sicher ist es aber nicht, weil in West gleichzeitig noch etwas anderes passiert sein könnte, zum Beispiel neue Elternabende.\n\nEine Frage habe ich: Die Zahlen zählen nur, ob es ein Gespräch gab, auch am Telefon. Ob die Kinder dadurch besser lesen, sieht man daran gar nicht, oder?",
+   "coach": [
+    "**Beides ist richtig und gut begründet.** Du hast den Abstand zum Ziel bestimmt, mit Ost geschätzt, was ohne Programm passiert wäre, und deine Annahme samt ihrer Grenze genannt. „Ziel verfehlt“ heißt also nicht „wirkungslos“.\n\n**Zu deiner Frage: Ja, genau.** Die Zahlen zeigen nur, ob ein Gespräch stattgefunden hat. Ob es gut war oder die Kinder danach besser lesen, wurde nicht untersucht. Sie sagen auch nicht, ob ein Besuch mehr bringt als ein Telefonat.\n\nJetzt fehlt das **Urteil**. In Deutschland sind Pflege und Erziehung der Kinder zuerst Sache der Eltern (Art. 6 Abs. 2 GG). Der Staat darf Familien aber unterstützen und wacht über das Wohl der Kinder.\n\n**Deine Aufgabe:** Soll der Staat weiterhin nur den persönlichen Besuch bezahlen?\n- Wäge den geschätzten Nutzen gegen die Entscheidungsfreiheit der Familien ab.\n- Sag, wie weit du diese Lenkung für gerechtfertigt hältst.\n- Nenne einen Befund, bei dem du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Mein Urteil:** Ich würde nicht dauerhaft *nur* den Besuch bezahlen. Das Programm soll auch Telefongespräche in Arbeitszeit bezahlen, wenigstens so lange, bis belegt ist, dass der Besuch mehr bringt.\n\n**Nutzen:** Geschätzt gehen 10 Prozentpunkte mehr Familien mit Gespräch auf das Programm zurück. Das ist ein deutlicher Effekt, auch wenn das Ziel von 75 % verfehlt wurde. Gezählt werden aber Gespräche allgemein, auch am Telefon. Die Zahlen zeigen also nicht, dass gerade der *Besuch* nötig ist.\n\n**Freiheit:** Nach Art. 6 Abs. 2 GG entscheiden zuerst die Eltern, wie sie sich kümmern. Der Anreiz verbietet das Telefonieren nicht. Er benachteiligt aber Eltern, die schlecht in die Schule kommen können, zum Beispiel Alleinerziehende mit einem kleinen Kind zu Hause oder Leute mit langem Weg. Wer wenig verdient, kann es sich außerdem schlechter leisten, auf die Bezahlung zu verzichten, und wird deshalb stärker gelenkt.\n\n**Wie weit Lenkung okay ist:** Dass der Staat Gespräche zwischen Eltern und Schule fördert, finde ich gerechtfertigt, weil es um das Wohl des Kindes geht und niemand gezwungen wird. Die Festlegung auf eine bestimmte Form finde ich nur gerechtfertigt, wenn diese Form nachweislich besser wirkt.\n\n**Befund, bei dem ich anders urteilen würde:** Wenn ein Vergleich zeigt, dass Kinder nach persönlichen Besuchen deutlich besser lesen lernen als nach Telefonaten, bei sonst ähnlichen Familien, dann wäre ich dafür, weiter nur den Besuch zu bezahlen. Ausnahmen bräuchte es trotzdem für Eltern, die wirklich nicht kommen können.",
+   "coach": [
+    "**Stark: Dieses Lernziel hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n- **Sachurteil:** Du hast das verfehlte Ziel von der geschätzten Wirkung getrennt und deine Annahme zum Vergleich mit Ost offengelegt.\n- **Werturteil:** Du hast zwischen *Gespräche fördern* und *eine Gesprächsform festlegen* unterschieden. Das ist der Kern der Abwägung.\n- **Prüfbarkeit:** Du hast einen konkreten Befund genannt, der dein Urteil ändern würde, und trotzdem an Ausnahmen gedacht.\n\nAls Nächstes sind **3 Lernkarten** dieser Einheit fällig. Danach käme **„Positionen zur Familienpolitik vergleichen und beurteilen“**.\n\nIst es okay, so weiterzumachen und mit den Karten zu beginnen, oder möchtest du erst noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4344cfe4-aca9-56c80-2660-c109c19ac881",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fa43bd37-fa28-54589-15ea-b4986a19bc38"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind gestartet: **3 sind fällig**. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit „Positionen zur Familienpolitik vergleichen und beurteilen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "45dfa52c-17a6-58b2-802a-190e6f592a9a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Positionen zur Familienpolitik vergleichen und beurteilen**\n\nEben hast du *eine* Maßnahme beurteilt. Jetzt stehen sich zwei politische Vorschläge gegenüber, und du schaust, wessen Interessen und welches Bild von Familie und Staat dahinterstecken.\n\n**Der Fall:** Im Modellland braucht ein älterer Mann jeden Morgen Hilfe beim Waschen und Anziehen. Bisher wechseln sich seine Tochter und sein Sohn ab. Die Tochter verdient weniger als ihr Bruder. Vor einer Wahl machen zwei erfundene Parteien Vorschläge:\n\n- **Liste Uferweg:** „Die Familie soll selbst organisieren, wer morgens kommt. Unser Pflegegeld hilft ihr, den Lohnausfall zu tragen.“\n- **Bündnis Morgenlicht:** „Wir bezahlen mit demselben Geld einen Pflegedienst. Auch wer wenig verdient, soll im Beruf bleiben können.“\n\n**Deine erste Einschätzung:** Wem nützt welcher Vorschlag, und was trauen die beiden Parteien der Familie und dem Staat jeweils zu?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, wie man politische Positionen vergleicht, sag das einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fa43bd37-fa28-54589-15ea-b4986a19bc38"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e270b78-4e42-503ab-ffb8-e1d02c175f53"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das Pflegegeld nützt vor allem Familien, die die Pflege selbst übernehmen wollen und können, birgt aber das Risiko, dass die Tochter zurücksteckt, weil sie weniger verdient; der Pflegedienst hilft eher beiden Geschwistern, im Beruf zu bleiben. Die Liste Uferweg traut der Familie zu, selbst am besten zu entscheiden, und sieht den Staat nur als Geldgeber, während das Bündnis Morgenlicht dem Staat mehr Verantwortung gibt und eher bezweifelt, dass die Aufgabe in der Familie von allein fair verteilt wird.",
+   "coach": [
+    "**Das trifft es gut.** Du hast bei beiden Vorschlägen Interessen und das Bild von Familie und Staat verglichen, und auch gesehen, was das Pflegegeld für die Tochter bedeuten kann.\n\nEine Feinheit: Dass Morgenlicht an einer fairen Verteilung in der Familie *zweifelt*, ist eine plausible Deutung. In ihrem Satz steht aber nur, dass auch Geringverdienende im Beruf bleiben sollen. Behalte im Blick, was gesagt ist und was du daraus schließt.\n\nJetzt kommt **dein eigenes Urteil**:\n\n**1. Welchen Vorschlag würdest du wählen?**\n- **Sachurteil:** Was wird er vermutlich bewirken, und was weiß man nicht?\n- **Werturteil:** Welcher Maßstab ist dir wichtig, und was spricht trotzdem für die andere Seite?\n\n**2. Hält dein Maßstab?** Eltern versorgen jeden Morgen ihr Kind mit Pflegebedarf. Wieder gibt es entweder Pflegegeld oder einen Pflegedienst. Das Kind reagiert auf fremde Menschen sehr ängstlich und lässt sich bisher nur von den Eltern ruhig waschen und anziehen. Wendest du denselben Maßstab an, kommst du dann zur selben Empfehlung? Begründe, warum oder warum nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Meine Wahl: Bündnis Morgenlicht (Pflegedienst)**\n\n**Sachurteil:** Wenn morgens ein Pflegedienst kommt, müssen Tochter und Sohn vermutlich seltener später zur Arbeit oder Stunden kürzen. Vor allem für die Tochter sinkt das Risiko, dass sie zurücksteckt, weil ihr Lohnausfall \"billiger\" ist. Man weiß aber nicht, ob der Dienst zuverlässig zur passenden Zeit kommt, ob der Vater die fremde Hilfe annimmt und ob die Geschwister dann wirklich mehr arbeiten.\n\n**Werturteil:** Mein Maßstab ist, dass beide Geschwister wirklich wählen können, also im Beruf bleiben können, ohne dass die Person mit weniger Lohn automatisch die Pflege übernimmt. Für Uferweg spricht trotzdem, dass die Familie selbst entscheidet, wer kommt, und dass der Vater vielleicht lieber von seinen Kindern gewaschen wird. Auch er sollte dabei mitreden.\n\n**2. Das Kind mit Pflegebedarf**\n\nIch wende denselben Maßstab an, also echte Wahl und niemand wird wegen des Geldes in die Pflege gedrängt. Dazu gehört aber auch, dass die Hilfe überhaupt nutzbar ist und es dem Gepflegten dabei gut geht. Wenn das Kind sich nur von den Eltern ruhig waschen lässt, entlastet ein Pflegedienst sie im Moment kaum, weil wahrscheinlich trotzdem ein Elternteil dabeibleiben muss. Deshalb würde ich hier **vorerst das Pflegegeld** empfehlen.\n\nDie Empfehlung ist also anders, der Maßstab bleibt aber. Ich würde ihn nur ergänzen: Das Wohl der gepflegten Person muss mitzählen. Das Problem bleibt, dass beim Pflegegeld wieder ein Elternteil beruflich zurückstecken könnte, und das Geld ersetzt vermutlich nicht alles, zum Beispiel spätere Rente oder Aufstiegschancen. Darum sollte man auch anbieten, dass sich das Kind langsam an eine feste Pflegekraft gewöhnt, erst mit den Eltern dabei. Klappt das, würde ich zum Pflegedienst wechseln.",
+   "coach": [
+    "**Auch dieses Lernziel hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n- **Vergleich:** Du hast herausgearbeitet, wem die Vorschläge nützen und welche Rolle Familie und Staat darin spielen.\n- **Urteil:** Du hast Vermutung und Wertung sauber getrennt, offene Fragen benannt und das stärkste Anliegen der Gegenseite berücksichtigt.\n- **Maßstabsprüfung:** Das war besonders stark. Du kommst beim Kind zu einer anderen Empfehlung, ohne deinen Maßstab aufzugeben, ergänzt ihn offen um das Wohl der gepflegten Person und nennst, wann du wieder wechseln würdest.\n\nAls Nächstes käme die Abschlussaufgabe dieser Einheit: **„Die ersten Monate mit dem Baby“**. Sie läuft wie eine Klausur: Du bekommst die ganze Aufgabe, arbeitest ohne Hilfen und gibst einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa43bd37-fa28-54589-15ea-b4986a19bc38",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f439f08-5c9e-516c-99d4-20d1d18f822e"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die ersten Monate mit dem Baby**\n\nDies ist die Abschlussaufgabe: **maximal 12 Punkte**. Bearbeite alle Teile allein und gib sie **auf einmal** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n## Material aus einem Modellland\nAlle Zahlen sind Modelldaten.\n\n### Familienbericht der Region Tal\nBefragt wurden jeweils alle zusammenlebenden Elternpaare mit einem Baby im ersten Lebensjahr.\n\n| Anteil der Paare | 2008 | 2022 |\n|---|---|---|\n| Eltern sind unverheiratet | 14 % | 32 % |\n| Beide tragen durch bezahlte Arbeit zum Lebensunterhalt bei | 38 % | 62 % |\n\nSeit 2012 bieten mehr Betriebe Stellen mit kurzen Arbeitszeiten an. Die kostenlose Beratung zur Aufteilung von Arbeit und Betreuung steht nur Ehepaaren offen. Im Jahr 2022 wurden deshalb 27 unverheiratete Paare trotz Beratungswunsch abgewiesen.\n\n### Versuch zum Elterngeld\nDas Elterngeld ersetzt einen Teil des Lohns, der bei einer Arbeitspause für das Baby ausfällt. Tal zahlt seit 2023 einen Zuschlag, wenn beide Eltern im ersten Lebensjahr jeweils mindestens einen Monat für die Betreuung pausieren. In Berg bleibt es beim bisherigen Elterngeld. Zuvor entwickelten sich die Anteile in beiden Regionen über Jahre ähnlich.\n\nZiel für Tal sind mindestens 50 % der Paare, bei denen beide so pausieren. Erfasst werden in beiden Regionen alle Paare, die vor der Geburt beide berufstätig waren.\n\n| Anteil der Paare, bei denen beide so pausieren | 2022 | 2025 |\n|---|---|---|\n| Tal | 34 % | 53 % |\n| Berg | 29 % | 41 % |\n\n### Zwei erfundene Parteien vor der Wahl\n**Bündnis Apfelhain:** „Der Zuschlag soll bleiben. Kinder halten später die Rollen für selbstverständlich, die ihnen ihre Eltern vorleben. Beide Eltern sollen erfahren, dass sie den Alltag mit dem Baby bewältigen können.“\n\n**Liste Brückenfeld:** „Verteilt das Geld für den Zuschlag gleichmäßig auf alle Paare der untersuchten Gruppe. Wer durch eine Pause wichtige Aufträge verliert, kann sich die Aufteilung trotz Zuschlag kaum leisten. Die Eltern kennen ihre Möglichkeiten am besten.“\n\n### Vergleichsfall\nLaut einer Untersuchung würde ein gleich hoher Zuschlag den Anteil der Paare, bei denen beide für die Ferienbetreuung freinehmen, ähnlich stark erhöhen. Beide Eltern könnten dafür bezahlte freie Tage ohne berufliche Nachteile nutzen.\n\n---\n\n## Aufgaben\n\n**A.** Belege am Familienbericht je eine Veränderung der Familienformen und der wirtschaftlichen Aufgabe der Familie. Berechne beide Veränderungen in Prozentpunkten. Erkläre für eine davon einen möglichen Grund und sage, warum er nicht bewiesen ist. Prüfe anschließend die Beratung nach dem Maßstab „Paare mit derselben Aufgabe sollen bei Bedarf denselben Zugang haben“. Leite eine konkrete politische Folgerung ab.\n\n**B.** Eine Ministerin sagt über Tal: „Der Zuschlag hat mindestens 10 Prozentpunkte zum Anstieg beigetragen.“ Wie hoch hätte der Anteil in Tal 2025 ohne Zuschlag dann höchstens sein dürfen? Schätze mithilfe von Berg den Anteil ohne Zuschlag und den Beitrag des Zuschlags. Begründe die Annahme, die du dafür brauchst. Prüfe die Behauptung der Ministerin durch den Vergleich deiner Schätzung mit der errechneten Grenze. Gib außerdem an, um wie viele Prozentpunkte Tal sein Ziel erreicht, übertroffen oder verfehlt hat.\n\n**C.** Vergleiche die Parteien. Erkläre für jede, wessen Interesse sie vertritt, wie sie Familie sieht und welche Rolle sie dem Staat gibt. Untersuche dann die Erklärung des Bündnisses über das Lernen von Rollen. Welche Vorstellung von einer guten Aufgabenverteilung rechtfertigt das Bündnis damit? Nenne eine Beobachtung an älteren Kindern, die seine Erklärung stützen würde.\n\n**D.** Soll Tal den bisherigen Zuschlag behalten oder das Geld wie von der Liste vorgeschlagen verteilen? Erkläre im Sachurteil, gegenüber welcher Regelung du in B welchen Beitrag geschätzt hast und was daraus für den Vergleich mit der gleichmäßigen Zahlung folgt. Nenne eine mögliche Nebenfolge des Zuschlags. Wäge im getrennten Werturteil den Nutzen gegen die Entscheidungsfreiheit der Familien ab. Begründe mit einem ausdrücklich genannten Maßstab, welcher Grund schwerer wiegt. Prüfe denselben Maßstab am Vergleichsfall und begründe, ob du dort ebenfalls für oder gegen einen an die Aufteilung gebundenen Zuschlag urteilst. Nenne zum Schluss eine noch fehlende Information, die dein Urteil für Tal ändern könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e270b78-4e42-503ab-ffb8-e1d02c175f53"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A. Familienbericht**\n\n- **Familienform:** Der Anteil unverheirateter Eltern stieg von 14 % auf 32 %, also 32 − 14 = **+18 Prozentpunkte**.\n- **Wirtschaftliche Aufgabe:** Dass beide durch Arbeit zum Lebensunterhalt beitragen, stieg von 38 % auf 62 %, also 62 − 38 = **+24 Prozentpunkte**.\n- **Möglicher Grund für die zweite Veränderung:** Seit 2012 bieten mehr Betriebe kurze Arbeitszeiten an, sodass sich Arbeit und Baby leichter verbinden lassen. Bewiesen ist das nicht, weil nur zwei Dinge zeitlich zusammenfallen. Wir wissen nicht, ob die Paare diese Stellen nutzen, und es gibt keine Vergleichsregion. Auch höhere Lebenshaltungskosten oder veränderte Einstellungen könnten eine Rolle spielen.\n- **Beratung:** Unverheiratete Paare mit Baby haben dieselbe Aufgabe wie Ehepaare, nämlich Arbeit und Betreuung aufzuteilen. Trotz Bedarf wurden 2022 aber 27 Paare abgewiesen. Der Maßstab ist also nicht erfüllt.\n- **Folgerung:** Die kostenlose Beratung soll für alle Eltern offen sein, unabhängig vom Trauschein, mit genug Plätzen dafür.\n\n**B. Behauptung der Ministerin**\n\n- **Grenze:** Bei mindestens 10 Punkten Beitrag dürfte Tal 2025 ohne Zuschlag höchstens bei 53 − 10 = **43 %** liegen.\n- **Berg:** 41 − 29 = +12 Punkte\n- **Tal ohne Zuschlag (geschätzt):** 34 + 12 = **46 %**\n- **Beitrag des Zuschlags:** 53 − 46 = **7 Prozentpunkte** (Probe: Tal +19, Berg +12, Unterschied 7)\n- **Annahme:** Ohne Zuschlag hätte sich Tal so entwickelt wie Berg. Dafür spricht, dass sich beide Regionen vorher jahrelang ähnlich entwickelt haben. Das schließt aber nicht aus, dass in Tal seit 2023 noch etwas anderes passiert ist.\n- **Prüfung:** 46 % liegt über der Grenze von 43 %. Meine Schätzung stützt die Behauptung also nicht, der Beitrag liegt eher bei 7 als bei mindestens 10 Punkten. Ein Beweis dagegen ist das nicht, weil es eine Schätzung ist.\n- **Ziel:** 53 − 50 = Tal hat sein Ziel um **3 Prozentpunkte übertroffen**.\n\n**C. Parteien**\n\n- **Bündnis Apfelhain:** Es vertritt das Interesse an einer geteilten Betreuung, also das der Kinder und der Eltern, die sich beide kümmern (wollen), besonders desjenigen, der sonst allein zu Hause bliebe. Familie ist für das Bündnis ein Ort, an dem beide Eltern Betreuung übernehmen und Kinder Rollen lernen. Der Staat soll diese Aufteilung aktiv durch einen Anreiz fördern.\n- **Liste Brückenfeld:** Sie vertritt Paare, die nicht gut beide pausieren können oder wollen, zum Beispiel Selbstständige mit wichtigen Aufträgen. Familie ist für sie eine Gemeinschaft, die selbst am besten weiß, was passt. Der Staat soll Geld geben, aber die Aufteilung nicht lenken.\n- **Rollenlernen:** Das Bündnis erklärt, dass Kinder am Vorbild lernen. Was die Eltern vorleben, halten sie später für normal. Damit rechtfertigt es eine partnerschaftliche Verteilung, bei der Betreuung nicht an einem Elternteil oder Geschlecht hängt. Dass Lernen am Vorbild stattfindet, sagt aber noch nicht, welche Verteilung gut ist. Das ist eine Wertung.\n- **Stützende Beobachtung:** Ältere Kinder, deren Eltern sich beide um die Betreuung gekümmert haben, sehen Aufgaben wie Trösten, Kochen oder Wickeln im Rollenspiel häufiger als Sache von Männern *und* Frauen als Kinder aus sonst ähnlichen Familien, in denen nur ein Elternteil betreut hat. Auch das wäre nur ein Hinweis, weil sich die Familien noch anders unterscheiden können.\n\n**D. Urteil**\n\n**Sachurteil:** Die 7 Punkte aus B gelten gegenüber dem **bisherigen Elterngeld ohne Zuschlag**, wie in Berg. Die gleichmäßige Zahlung an alle Paare wurde nicht untersucht. Zusätzliches Geld könnte auch dort manchen Paaren eine Pause ermöglichen. Man darf also nicht sagen, der Zuschlag bringe 7 Punkte mehr als der Vorschlag der Liste. Eine mögliche Nebenfolge ist, dass das Geld vor allem an Paare geht, die sich die Pause ohnehin eher leisten können, während andere leer ausgehen.\n\n**Werturteil:** Mein Maßstab ist: *Der Staat darf eine Aufteilung mit Geld fördern, wenn das dazu beiträgt, dass nicht ein Elternteil allein auf die Betreuung festgelegt wird, und Paare die Förderung ohne schwere Nachteile auch ausschlagen können.*\n\nDer Nutzen ist, dass schätzungsweise 7 Prozentpunkte mehr Paare beide pausieren und so beide den Alltag mit dem Baby lernen. Dagegen steht, dass Paare, die anders aufteilen wollen oder müssen, auf Geld verzichten. Ich halte den Nutzen hier für schwerer, weil niemand gezwungen wird und der Anfang mit dem Baby die spätere Verteilung prägen kann (das ist allerdings eine Annahme). Deshalb soll Tal den Zuschlag **vorerst behalten**, aber Härtefälle berücksichtigen, etwa bei Selbstständigen.\n\n**Vergleichsfall:** Auch bei der Ferienbetreuung urteile ich **für** den Zuschlag. Die Ferien kommen jedes Jahr wieder, sodass sich auch dort festlegen kann, wer immer zuständig ist. Beide können die freien Tage ohne berufliche Nachteile nutzen, der Eingriff in die Freiheit ist also kleiner als beim Baby, und die Wirkung ist ähnlich groß. Der Nutzen ist vielleicht etwas geringer, weil es nur um einzelne Tage geht.\n\n**Fehlende Information:** Warum pausieren in den übrigen Paaren (47 %) nicht beide, und wie hoch ist ihr Einkommen? Wenn viele davon wollen, aber wegen drohender Auftragsverluste oder wenig Geld nicht können, würde ich den Zuschlag nicht so behalten, sondern das Geld eher gleichmäßig verteilen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\nDie Abschlussaufgabe ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Familienbericht und Beratung | 3/3 | +18 und +24 Prozentpunkte stimmen, der Grund ist ausdrücklich als unbewiesen gekennzeichnet, und die Folgerung passt zu deinem Maßstab. |\n| **B** Behauptung und Ziel | 3/3 | Grenze (43 %) und Schätzung (46 %) sind sauber getrennt, die Annahme ist begründet, 7 Punkte Beitrag und 3 Punkte über dem Ziel stimmen. |\n| **C** Parteien und Rollenlernen | 3/3 | Interessen, Familienbild und Staatsrolle sind für beide erklärt. Besonders gut: Aus dem Lernen am Vorbild allein folgt noch nicht, welche Verteilung gut ist. |\n| **D** Urteil | 3/3 | Du gibst die 7 Punkte nicht als Vorsprung vor der gleichmäßigen Zahlung aus, nennst deinen Maßstab und wendest ihn auch auf den Ferienfall an. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Anderes Urteil möglich:** Sie führt vor, wie man für die gleichmäßige Zahlung argumentiert: Wer wegen beruflicher Risiken kaum pausieren kann, geht sonst leer aus. Sie erkennt aber auch dein Ergebnis, den Zuschlag zu behalten, ausdrücklich als möglich an.\n- **Weitere Nebenfolge:** Manche Eltern könnten wegen des Zuschlags trotz beruflicher Risiken pausieren und Aufträge verlieren.\n\n**Ein Tipp für die nächste Klausur, ohne Punktabzug:** Dein Maßstab verlangt, dass Paare die Förderung *ohne schwere Nachteile* ausschlagen können. Sag dann ausdrücklich, ob das in Tal erfüllt ist. Du deutest es mit den Härtefällen und der fehlenden Information an, ein klarer Satz dazu würde dein Urteil noch dichter machen.\n\nAls Nächstes käme **„Geschlechterrollen im Wandel untersuchen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch über die Klausur sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f439f08-5c9e-516c-99d4-20d1d18f822e",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0e270b78-4e42-503ab-ffb8-e1d02c175f53"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 26.3
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Geschlechterrollen im Wandel untersuchen**\n\nVorweg: **2 Lernkarten** dieser Einheit sind fällig. Du kannst mit ihnen beginnen oder direkt ins Thema einsteigen.\n\n**Die Frage zum Einstieg:** Wen ruft die Schule an, wenn ein Kind krank wird?\n\nIn einer erfundenen Stadt steht auf den alten Anmeldebögen ganz oben „Telefonnummer der Mutter“. Die Schulzeitung hat Eltern aus verschiedenen Zeiten befragt:\n\n| Ausgabe | Mutter | Vater |\n|---|---|---|\n| **2001** | „Ich holte Jule ab. Meine Kollegin übernahm dann meine Kundengespräche.“ | „Ich fuhr auch an solchen Tagen zu Kunden. Im Büro wusste man, dass meine Frau das regelt.“ |\n| **2025** (andere Familie) | „Wenn ich einen Kunden besuche, holt mein Mann unseren Sohn ab.“ | „Wir wechseln uns ab. Manchmal übernimmt meine Kollegin meine Termine.“ |\n\nWie möchtest du weitermachen?\n1. **Lernkarten** üben\n2. **Gleich loslegen:** Was hat sich zwischen den beiden Berichten verändert, und wem hilft oder schadet der Eintrag „Telefonnummer der Mutter“?\n3. **Erst eine Erklärung** bekommen, was ein Geschlechterrollenbild ist und wie es wirkt"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57eb470b-04d8-5e69a-e26a-54d41ca0e721"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,878 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "1e43f30d-461d-56b4-b5c2-d1a967b3a371",
+ "label": "theories-of-war-and-peace",
+ "title": "Krieg und Frieden in Theorien",
+ "taskId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+ "contentSha256": "sha256:a2e5cff103bd6d3e53533ddcaf3ba3d474dfe1b0546ef8e051b097a47ea8a941",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:4bd9eec6195e3334728a2a99128d1302647af3848823552eea6fb7cedbd4bb62",
+   "sha256": "sha256:a40ecba5ff7768688665c1456ed5e3519e3ce52b7f4a62145cdf0888811dabc9",
+   "bytes": 530235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:91c1a887059ff0847f8c312532ca48444080cb459eea4cafcfafe6dbb644182a",
+    "rubricRevision": "sha256:9b3c51cf3f083659a2a2f5a8c7eae8f9c86f2fed3c7b35efe162f1e7a240af9d",
+    "fingerprint": "sha256:990a646a853d6b4fd58345a77dc1b6b05fbe0a49362927bbee7684254ce86e17",
+    "passedAt": "2027-01-01T11:57:00.374632Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:91c1a887059ff0847f8c312532ca48444080cb459eea4cafcfafe6dbb644182a",
+    "rubricRevision": "sha256:9b3c51cf3f083659a2a2f5a8c7eae8f9c86f2fed3c7b35efe162f1e7a240af9d",
+    "fingerprint": "sha256:990a646a853d6b4fd58345a77dc1b6b05fbe0a49362927bbee7684254ce86e17",
+    "passedAt": "2027-01-01T11:57:00.374632Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+   "toTitle": "Die Schutzverantwortung beurteilen",
+   "to": {
+    "block": "international-law-in-the-face-of-war-and-atrocity",
+    "unitId": "63f5c95e-988f-57f1-8d6e-b56dc57229e3"
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:54:40.302Z",
+   "endedAt": "2027-01-01T11:55:11.922Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:55:12.864Z",
+   "endedAt": "2027-01-01T11:57:20.102Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3acde8eb-a57c-5032-bfb8-b36a3bb67da2": "Konflikte mit Theorien der internationalen Politik erklären",
+  "69d92a30-ae3d-589f-954e-a1d0134dea43": "Der Krieg um den Bahnknoten Neral",
+  "09f94d7d-5fdf-5fab-9845-df83bfc7f56e": "Die Schutzverantwortung beurteilen",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit",
+  "a99b5436-92d2-5b836-0774-bceecf9fed1b": "Den Internationalen Strafgerichtshof beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6353,
+  "learnerUsd": 0.0936,
+  "totalUsd": 0.7289
+ },
+ "startedAt": "2027-01-01T11:54:40.302Z",
+ "finishedAt": "2027-01-01T11:57:20.102Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel gestartet, und wir steigen jetzt direkt in den Fall ein.\n\nDein aktives Lernziel: Konflikte mit Theorien der internationalen Politik erklären\n\n**Warum lässt die Regierung von Sela einen Staudamm im Nachbarstaat Oro besetzen?** Sie riskiert damit, dass Oro keine Waren mehr aus Sela kauft.\n\nDer Fall ist erfunden:\n\n- Ein Fluss fließt von Oro nach Sela. Seit Monaten kommt in Sela weniger Wasser an. Ob das am wenigen Regen liegt oder daran, dass Oro mehr zurückhält, ist ungeklärt.\n- Bisher haben beide Regierungen den Streit durch Verhandlungen beigelegt.\n- Oro hat seine Truppen am Damm stark verkleinert.\n- Die neue Regierung von Sela braucht im Parlament die Stimmen einer Partei, die vor allem Obstbaubetriebe vertritt. Diese fürchten um ihre Ernte und verlangen die Besetzung.\n- Die Maschinenbauer warnen vor dem Verlust ihrer Kundschaft in Oro, finden aber wenig Gehör.\n- Kurz vor dem Angriff ist die gemeinsame Messstation am Fluss ausgefallen.\n\nRealismus, Liberalismus und Institutionalismus schauen bei diesem Fall jeweils auf etwas anderes.\n\n**Dein erster Versuch:** Welche Tatsache aus dem Fall ist für welche Theorie besonders wichtig, und warum könnte sie zum Angriff beitragen? Stichworte reichen, und Vermutungen sind völlig in Ordnung.\n\nWenn dir eine der Theorien noch unklar ist, sag Bescheid. Dann erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3acde8eb-a57c-5032-bfb8-b36a3bb67da2"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09f94d7d-5fdf-5fab-9845-df83bfc7f56e"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Vermutung: Für den Realismus zählt, dass Oro weniger Truppen am Damm hat (günstige Gelegenheit, sich das Wasser selbst zu sichern), für den Liberalismus, dass die Regierung die Obstbaupartei braucht und deren Interesse mehr Gewicht hat als das der Maschinenbauer. Für den Institutionalismus ist wohl der Ausfall der Messstation wichtig, weil man dann nicht mehr prüfen kann, ob Oro Wasser zurückhält, und Misstrauen Verhandlungen schwerer macht.",
+   "coach": [
+    "Das ist eine starke erste Vermutung: Du hast jeder Theorie eine passende Tatsache zugeordnet und erklärt, wie sie zum Konflikt beitragen kann.\n\nBeim Realismus kannst du einen Gedanken ergänzen. Es geht nicht nur um die günstige Gelegenheit, sondern auch um **Unsicherheit**: Sela hängt beim Wasser von einem Staat ab und kann nicht wissen, wie der den Damm künftig nutzt.\n\nJetzt prüfen wir, welche Erklärung trägt. Neu bekannt wird:\n\n- Oro hatte seine Truppen schon **lange vorher** verkleinert.\n- Laut Sitzungsprotokoll beschloss Selas Regierung den Angriff **erst, als die Obstbaupartei mit dem Ende der Regierung drohte**.\n- Die Messstation fiel **erst nach diesem Beschluss** aus.\n\n1. **Urteil:** Welche Erklärung passt jetzt am besten zu diesen Belegen, und was folgt für die beiden anderen?\n2. **Vorbehalt:** Wovon hängt dein Urteil ab? Nenne etwas, das man noch herausfinden könnte und das deine Einschätzung ändern würde.\n3. **Vergleich:** Was müsste nach jeder der drei Theorien gegeben sein, damit Sela sicher ist und der Frieden hält?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Konflikte mit Theorien der internationalen Politik erklären**\n\nEinen Konflikt aus zwei Theorien zu deuten, hast du schon nachgewiesen. Jetzt kommt eine dritte Perspektive dazu, und du prüfst, welche Erklärung die Belege am besten trifft.\n\n**Der Fall (erfunden): Warum lässt Sela einen Staudamm im Nachbarstaat Oro besetzen?**\n\n- Ein Fluss fließt von Oro nach Sela. Seit Monaten kommt in Sela weniger Wasser an. Ob das am fehlenden Regen liegt oder daran, dass Oro mehr zurückhält, ist ungeklärt.\n- Bisher haben beide Regierungen den Streit durch Verhandlungen beigelegt.\n- Oro hat seine Truppen am Damm stark verkleinert.\n- Kurz vor dem Angriff ist die gemeinsame Messstation am Fluss ausgefallen.\n- Selas neue Regierung braucht im Parlament die Stimmen einer Partei, die vor allem Obstbaubetriebe vertritt. Diese fürchten um ihre Ernte und verlangen die Besetzung.\n- Selas Maschinenbauer warnen, dass sie dann ihre Kundschaft in Oro verlieren. Bei der Regierung finden sie wenig Gehör.\n\n**Dein erster Versuch:** Wie würden **Realismus**, **Liberalismus** und **Institutionalismus** den Angriff jeweils erklären? Nenne zu jeder Theorie, welche Tatsache aus dem Fall für sie entscheidend ist und warum daraus Krieg werden kann.\n\nStichworte oder ein erster Gedanke reichen. Wenn dir eine der Theorien nicht mehr klar ist, sag es, dann erkläre ich sie dir zuerst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09f94d7d-5fdf-5fab-9845-df83bfc7f56e"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erster Versuch in Stichworten:\n\n- **Realismus:** Entscheidend ist, dass Oro seine Truppen am Damm stark verkleinert hat und Oro als Oberlieger Sela das Wasser abdrehen könnte. Sela traut Oro in der Anarchie nicht, sieht eine günstige Gelegenheit und sichert sich die lebenswichtige Ressource, bevor Oro wieder stärker ist.\n- **Liberalismus:** Entscheidend ist die Innenpolitik. Die Regierung braucht die Obstbau-Partei, deshalb setzt sich deren Interesse gegen das der Maschinenbauer durch. Krieg entsteht, weil eine gut platzierte Gruppe den Nutzen bekommt und andere die Kosten tragen.\n- **Institutionalismus:** Entscheidend ist der Ausfall der Messstation. Niemand kann mehr prüfen, ob Oro Wasser zurückhält oder ob es nur wenig geregnet hat. Dadurch wächst das Misstrauen, und Verhandlungen wie bisher funktionieren schlechter, weil Zusagen nicht überprüfbar sind.\n\nSpontan würde ich sagen, dass der Liberalismus am besten passt, aber sicher bin ich mir noch nicht.",
+   "coach": [
+    "Das ist ein starker erster Versuch. Alle drei Erklärungen hängen an einer passenden Tatsache, und du zeigst jeweils, wie daraus Krieg werden kann. Besonders gut ist beim Realismus das „bevor Oro wieder stärker ist“: Damit erklärst du auch, warum sich gerade jetzt ein Fenster öffnet.\n\nBeim Institutionalismus kannst du einen Schritt ergänzen: Selbst wenn Oro seine Zusage **einhält**, kann Sela ohne Messwerte einen Bruch vermuten und deshalb angreifen.\n\n**Jetzt kommen neue Belege dazu:**\n\n- Laut Sitzungsprotokoll beschloss Selas Regierung den Angriff erst, als die Obstbau-Partei mit dem Ende der Regierung drohte.\n- Die Messstation fiel erst **nach** diesem Beschluss aus, aber noch vor dem Angriff.\n- Oro hatte seine Truppen schon lange vorher verkleinert.\n\n**Deine Aufgabe:**\n\n1. **Urteil:** Welche Theorie erklärt den Beschluss jetzt am besten? Was leisten die beiden anderen noch und was nicht?\n2. **Prüfstein:** Welche zusätzliche Information würde dein Urteil ändern, und in welche Richtung?\n3. **Frieden:** Was müsste nach jeder der drei Theorien anders sein, damit Sela nicht angreift? Worin sehen die Theorien also jeweils „Sicherheit“? Je ein bis zwei Sätze genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Urteil**\nAm besten passt jetzt der **Liberalismus**: Die Regierung beschließt den Angriff erst, als die Obstbau-Partei mit dem Ende der Regierung droht. Der Zeitpunkt hängt also an der Innenpolitik.\n\n- **Realismus:** Er erklärt noch, warum die Besetzung machbar und lohnend erschien (schwach geschützter Damm, lebenswichtiges Wasser). Er erklärt aber nicht, warum gerade jetzt, denn die Truppen waren schon lange vorher verkleinert. Mein Argument mit dem günstigen Fenster von vorhin ist damit schwächer.\n- **Institutionalismus:** Der Ausfall der Messstation kann den Beschluss nicht verursacht haben, weil er erst danach kam. Er könnte höchstens erschwert haben, den Beschluss vor dem Angriff noch zurückzunehmen, etwa durch neue Verhandlungen. Dafür habe ich aber keinen Beleg.\n\n**2. Prüfstein**\nWenn sich zeigt, dass die Regierung oder das Militär die Besetzung schon vor der Drohung der Partei vorbereitet hat, etwa direkt nach Oros Truppenabbau, würde ich zum **Realismus** wechseln. Die Drohung wäre dann eher Anlass oder Rechtfertigung als Ursache.\n\n**3. Frieden**\n- **Realismus:** Oro müsste den Damm so stark schützen oder Verbündete haben, dass sich ein Angriff für Sela nicht lohnt. Sicherheit heißt hier Abschreckung und Machtgleichgewicht.\n- **Liberalismus:** Die Regierung dürfte nicht von der Obstbau-Partei abhängen, oder die Maschinenbauer und andere, die die Kosten tragen, müssten mehr Gehör finden. Sicherheit entsteht durch innenpolitische Interessen, die am Frieden hängen, zum Beispiel durch Handel.\n- **Institutionalismus:** Es bräuchte verlässliche Messungen, feste Regeln zur Wasserverteilung und ein Schlichtungsverfahren, auch für Dürrejahre. Sicherheit heißt hier überprüfbare Zusagen und berechenbares Verhalten.",
+   "coach": [
+    "Das ist überzeugend. **Das Lernziel „Konflikte mit Theorien der internationalen Politik erklären“ ist gemeistert und gespeichert.**\n\n- **Urteil:** Du stützt den Liberalismus auf den Zeitpunkt des Beschlusses und trennst ihn davon, was die Besetzung machbar machte. Stark ist auch, dass du dein eigenes Argument vom günstigen Fenster zurücknimmst, weil die neuen Belege es schwächen.\n- **Messstation:** Du erkennst richtig, dass etwas Späteres den Beschluss nicht verursacht haben kann. Auch deine Vermutung zum erschwerten Zurücknehmen kennzeichnest du sauber als unbelegt.\n- **Prüfstein:** Er ist gut gewählt, weil er dein Urteil wirklich kippen könnte. Eine Feinheit: Militärs bereiten oft Pläne auf Vorrat vor. Für den Realismus spräche erst richtig, dass die Regierung schon vor der Drohung zum Angriff **entschlossen** war.\n- **Frieden:** Du unterscheidest Abschreckung, innenpolitische Interessen und überprüfbare Zusagen klar voneinander.\n\nZum Weitermachen ist zuerst **1 Karteikarte** aus dieser Einheit fällig. Danach würde die Prüfungsaufgabe **„Der Krieg um den Bahnknoten Neral“** folgen, die die Einheit abschließt.\n\nIst es für dich in Ordnung, mit der Karteikarte weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3acde8eb-a57c-5032-bfb8-b36a3bb67da2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "69d92a30-ae3d-589f-954e-a1d0134dea43"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte zur Einheit „Krieg und Frieden in Theorien“ ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir „weiter“. Dann geht es mit der Prüfungsaufgabe **„Der Krieg um den Bahnknoten Neral“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "1e43f30d-461d-56b4-b5c2-d1a967b3a371",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Der Krieg um den Bahnknoten Neral**\n\nDas ist eine Prüfungsaufgabe und läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und keine Rückmeldung. Höchstpunktzahl: **12 Punkte**.\n\n---\n\n### Material aus einem erfundenen Fall\n\nDarsa kauft in Kelm Erz für seine Maschinenfabriken. Kelm kauft Maschinen aus Darsa. Die wichtigste Bahnstrecke für diesen Handel führt durch Neral in Kelm. Dort treffen mehrere Strecken zusammen. Von Neral aus könnten Truppen aus Kelm in wenigen Stunden Darsas Hauptstadt erreichen.\n\nSeit Jahren fordert Darsas Armeeführung, Neral zu besetzen. Bisher brauchte die Regierung für einen Angriff die Zustimmung des gewählten Parlaments. Abgeordnete aus den Industriestädten verhinderten die Zustimmung, weil sie um die Erzlieferungen fürchteten.\n\n**Im Frühjahr geschehen folgende Dinge in dieser Reihenfolge.**\n\n- Wegen eines Streits um die Kosten stellen gemeinsame Teams beider Staaten ihre Arbeit in Neral ein. Bisher konnten sie vor Ort prüfen, ob Güterzüge Truppen beförderten. Beide Regierungen erhielten ihre Berichte.\n- Einen Monat später stürzt Darsas Armeeführung die Regierung und entmachtet das Parlament. Über Krieg entscheidet nun allein ein Militärrat aus Mitgliedern der bisherigen Armeeführung.\n- Eine Woche darauf zieht ein Verbündeter Kelms seine zum Schutz Nerals stationierten Truppen wegen einer Krise im eigenen Land ab.\n- Zwei Tage später melden Beobachter aus Darsa mehrere lange Züge in Neral. Wen oder was sie befördern, bleibt ungeklärt. Am Abend erklärt der Vorsitzende des Militärrats im Rundfunk der Bevölkerung Darsas: „Wir müssen einem Angriff zuvorkommen.“\n- Am nächsten Morgen greifen Darsas Truppen an und besetzen Neral. Die Erzlieferungen fallen aus. Nach weiteren Kämpfen vereinbaren beide Seiten eine kurze Waffenruhe.\n\nWann genau der Militärrat den Angriff beschlossen hat, ist unbekannt.\n\n---\n\n### Aufgaben\n\n**A.** Erkläre aus Realismus, Liberalismus und Institutionalismus, weshalb Darsa in dieser Lage Neral angreift. Verbinde für jede Theorie eine ihrer Annahmen mit einer konkreten Angabe aus dem Material und der Entscheidung zum Angriff.\n\nNimm für eine Gegenprobe an, die gemeinsamen Teams hätten weitergearbeitet und dem Militärrat vor seinem Beschluss zuverlässig gemeldet, dass die beobachteten Züge nur Erz befördern. Vergleiche, wie sich diese Gegenprobe auf deine drei Erklärungen auswirkt. Begründe das für jede Erklärung. Nenne außerdem eine militärische Gefahr, die von der Bahnstrecke weiterhin ausgehen könnte.\n\n**B.** Eine Vermittlerin beschreibt das angestrebte Ergebnis der Friedensverhandlungen: „Darsa hat Neral geräumt. Die Züge fahren wieder. Beide Regierungen halten die Lage für sicher genug, obwohl keiner der beiden Staaten Truppen am Bahnhof hat.“\n\nArbeite von diesem Ergebnis aus rückwärts. Entwickle für jede der drei Theorien eine andere konkrete Vorkehrung, die dieses Ergebnis dauerhaft möglich machen könnte. Vergleiche dabei, worauf das Gefühl von Sicherheit jeweils beruhen soll. Nenne für eine deiner Vorkehrungen einen Umstand, unter dem sie scheitern könnte.\n\n**C.** Ein Kommentator schreibt: „Die Rundfunkansprache beweist, dass allein die Sorge vor einem Angriff den Ausschlag gab. Und weil der Krieg Darsas Industrie schadet, scheidet eine liberale Erklärung aus.“\n\nPrüfe beide Schlüsse. Berücksichtige bei der Ansprache, wer sich an wen richtet und welchen Zweck die Rede haben könnte. Erkläre beim zweiten Schluss, welche Rolle der wirtschaftliche Schaden für die Erklärung des Angriffs spielt. Nenne zusätzlich ein konkretes internes Dokument, mit dem sich prüfen ließe, welche Rolle die Sorge vor einem Angriff beim Beschluss spielte.\n\n**D.** Welche Theorie erklärt am besten, warum es gerade in diesem Frühjahr zum Angriff kam? Wäge deine bevorzugte Erklärung gegen die beiden anderen ab. Stütze jede auf mindestens einen Beleg aus dem Material und begründe, weshalb du die Belege unterschiedlich gewichtest. Lege eine Annahme offen, von der dein Urteil abhängt. Beschreibe einen möglichen neuen Befund, der dein Urteil zugunsten einer anderen Theorie ändern würde, und begründe den Wechsel. Nenne zusätzlich eine schon lange bestehende Tatsache, die allein den Zeitpunkt des Angriffs nicht erklärt.\n\n---\n\nSchick deine Lösung, wenn sie vollständig ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "69d92a30-ae3d-589f-954e-a1d0134dea43"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09f94d7d-5fdf-5fab-9845-df83bfc7f56e"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Drei Erklärungen**\n\n- **Realismus:** Annahme: Staaten können sich in der Anarchie der Absichten anderer nie sicher sein und achten auf Fähigkeiten und Machtverhältnisse. Von Neral aus könnten Truppen in wenigen Stunden Darsas Hauptstadt erreichen. Als Kelms Verbündeter abzieht, öffnet sich ein Fenster: Darsa kann die Gefahr mit wenig Risiko ausschalten, bevor der Schutz zurückkommt. Deshalb greift Darsa an.\n- **Liberalismus:** Annahme: Außenpolitik hängt davon ab, welche Interessen sich im Inneren durchsetzen und wie Macht kontrolliert wird. Bisher verhinderten Abgeordnete aus den Industriestädten den Angriff. Nach dem Putsch entscheidet nur noch der Militärrat aus der Armeeführung, die Neral seit Jahren besetzen will. Das Veto der Betroffenen fällt weg.\n- **Institutionalismus:** Annahme: Institutionen schaffen Informationen und machen Verhalten überprüfbar, dadurch sinkt Misstrauen. Die gemeinsamen Teams arbeiten nicht mehr. Deshalb kann Darsa nicht klären, ob die langen Züge Truppen befördern, und rechnet eher mit dem schlimmsten Fall.\n\n**Gegenprobe (verlässliche Meldung: nur Erz)**\n\n- **Institutionalismus:** wird am stärksten berührt. Die Ungewissheit, auf der die Erklärung beruht, fällt weg. Ein Angriff wäre aus dieser Sicht viel weniger zu erwarten.\n- **Realismus:** wird nur teilweise berührt. Die akute Angst vor diesen Zügen entfällt, aber Lage der Strecke und Abzug des Verbündeten bleiben. Darsa könnte das Fenster trotzdem nutzen.\n- **Liberalismus:** bleibt weitgehend bestehen. Der Militärrat will Neral schon lange und wird nicht mehr vom Parlament kontrolliert. Er verlöre höchstens eine Rechtfertigung vor der Bevölkerung.\n\n**Verbleibende Gefahr:** Auch wenn die Züge jetzt nur Erz befördern, kann Kelm auf derselben Strecke später kurzfristig Truppen heranführen und die Hauptstadt bedrohen.\n\n**B. Rückwärts vom Frieden**\n\n- **Realismus:** Beide Seiten brauchen Abschreckung ohne Truppen am Bahnhof. Der Verbündete sagt Kelm verbindlich zu, bei einem neuen Angriff zurückzukehren, und Darsa behält genug Verteidigung vor der Hauptstadt, um einen Vorstoß aus Neral aufzuhalten. Sicherheit beruht darauf, dass sich ein Angriff für keinen lohnt.\n- **Liberalismus:** Darsas Parlament wird wieder eingesetzt, Krieg braucht seine Zustimmung, und die Armee wird zivil kontrolliert. Sicherheit beruht darauf, dass die, denen der Krieg schadet (z. B. Industriestädte, die Erz brauchen), ihn verhindern können.\n- **Institutionalismus:** Die gemeinsamen Teams kehren zurück, mit fest geregelter Kostenteilung, Zugang zu allen Zügen, Berichten an beide Regierungen und einer Stelle, die Streit schlichtet. Sicherheit beruht darauf, dass Zusagen überprüfbar sind.\n\n**Scheitern (Institutionalismus):** Wenn eine Regierung den Teams bei einer Krise den Zugang verweigert oder der Militärrat an der Macht bleibt und trotz korrekter Berichte angreifen will, hilft die Kontrolle nicht.\n\n**C. Der Kommentar**\n\n*Erster Schluss:* Er ist nicht haltbar. Der Vorsitzende des Militärrats, also der Entscheidende selbst, spricht zur eigenen Bevölkerung. Er will den Angriff vermutlich als Verteidigung rechtfertigen und Zustimmung für die neue, nicht gewählte Führung gewinnen. Die Sorge kann echt sein, aber die Rede beweist das nicht und schon gar nicht, dass sie allein entschied. Außerdem ist unbekannt, wann der Beschluss fiel. Er könnte vor der Sichtung der Züge gefallen sein.\nPrüfen ließe sich das mit dem datierten Protokoll der Sitzung des Militärrats, in der der Angriff beschlossen wurde, samt den damals vorliegenden Lageberichten. Wurde über eine Bedrohung durch Kelm gesprochen, oder nur über die günstige Gelegenheit?\n\n*Zweiter Schluss:* Er ist auch falsch. Der Liberalismus sagt nicht, dass Staaten immer das tun, was der gesamten Wirtschaft nützt. Er fragt, wessen Interessen die Entscheidung bestimmen. Der Schaden für die Industrie erklärt, warum die Abgeordneten früher dagegen waren. Nach dem Putsch haben sie nichts mehr zu entscheiden, und der Militärrat kann den Schaden auf andere abwälzen. Der Schaden spricht also nicht gegen eine liberale Erklärung. Er erklärt den Angriff aber auch nicht selbst, sondern war ein Hindernis, dessen politisches Gewicht wegfiel.\n\n**D. Urteil**\n\nAm besten erklärt für mich der **Liberalismus**, warum es in diesem Frühjahr zum Angriff kam.\n\n- **Liberalismus (Beleg: Putsch und Entmachtung des Parlaments):** Die Armee wollte den Angriff seit Jahren und scheiterte an der Zustimmung. Erst der Putsch beseitigt dieses Hindernis. Das wiegt für mich am schwersten, weil sich damit ändert, wer entscheidet.\n- **Realismus (Beleg: Abzug des Verbündeten):** Er erklärt gut den genauen Tag, denn der Angriff folgt wenige Tage danach. Ich gewichte ihn an zweiter Stelle, weil die günstige Lage ohne den Putsch vermutlich nicht genutzt worden wäre.\n- **Institutionalismus (Beleg: Ende der Teams, ungeklärte Züge):** Er erklärt, warum ein Irrtum möglich war. Ich gewichte ihn am schwächsten, weil die Teams schon vor dem Putsch aufhörten, der Wunsch nach der Besetzung viel älter ist und unklar ist, ob die Züge beim Beschluss überhaupt eine Rolle spielten.\n\n**Offene Annahme:** Das Parlament hätte auch nach dem Abzug des Verbündeten nicht zugestimmt.\n\n**Neuer Befund:** Es zeigt sich, dass die Mehrheit im Parlament schon vor dem Putsch beschlossen hatte, den Angriff zu billigen, sobald Kelms Verbündeter abzieht. Dann wäre der Putsch für den Angriff nicht nötig gewesen, und der Abzug wäre entscheidend. Ich würde zum Realismus wechseln.\n\n**Alte Tatsache:** Dass man von Neral aus in wenigen Stunden Darsas Hauptstadt erreichen kann, gilt schon lange. Allein erklärt das nicht, warum gerade jetzt angegriffen wurde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Die Prüfung ist bestanden.** „Der Krieg um den Bahnknoten Neral“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Drei Erklärungen und Gegenprobe | 3 / 3 | Jede Theorie verbindet eine Annahme mit einem Fallbeleg. Die Gegenprobe wirkt bei dir begründet unterschiedlich stark, und die verbleibende Gefahr stimmt. |\n| **B** Friedensvorkehrungen | 3 / 3 | Drei verschiedene Grundlagen von Sicherheit, ohne Truppen am Bahnhof, und ein passender Umstand des Scheiterns. |\n| **C** Kommentar prüfen | 3 / 3 | Du trennst öffentliche Rechtfertigung und Beschlussgrund. Du zeigst, dass der Schaden für die Industrie den Liberalismus nicht widerlegt, und nennst ein geeignetes Dokument. |\n| **D** Urteil | 3 / 3 | Klare Gewichtung mit offener Annahme, neuem Befund und alter Tatsache. |\n\n**Zum Vergleich mit der Musterlösung:** Im Urteil liegt ihr nah beieinander, auch dort erhält der Liberalismus das größte Gewicht. Ebenso möglich wäre ein realistisches Urteil, wenn man annimmt, dass der Militärrat bewusst auf den Abzug wartete.\n\n**Zwei Feinheiten ohne Punktabzug:**\n\n- **Den genauen Tag** erklärt der Abzug allein nicht sicher. Dazwischen liegt noch die Meldung über die Züge, und der Zeitpunkt des Beschlusses ist unbekannt.\n- **Beim neuen Befund** könnte man noch begründen, warum sich die Parlamentsmehrheit umentschieden hätte. Aus den Kräfteverhältnissen folgt Realismus, aus verschobenen Interessen im Inneren bliebe es eher liberal. Die Musterlösung bindet den Wechsel deshalb ausdrücklich daran, dass der Beschluss vom Abzug abhängig gemacht wurde.\n\nAls nächstes Thema steht **„Die Schutzverantwortung beurteilen“** an. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69d92a30-ae3d-589f-954e-a1d0134dea43",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "09f94d7d-5fdf-5fab-9845-df83bfc7f56e"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 22.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Schutzverantwortung beurteilen**\n\nDu hast schon die Handlungsfähigkeit der Vereinten Nationen beurteilt. Jetzt geht es darum, was die Staaten tun sollen und dürfen, wenn Menschen Massenverbrechen drohen.\n\n**Der Fall (Modellland Luma):** Eine bewaffnete Gruppe kündigt an, eine religiöse Gemeinschaft zu vernichten. Sie sammelt bereits Waffen vor einem Tal, in dem viele Angehörige dieser Gemeinschaft leben. Die Polizei kann die Menschen dort kaum noch schützen. Die Regierung bittet die UN um Hilfe.\n\n**Der UN-Text:** Im Dokument des Weltgipfels von 2005 heißt es in Absatz 138:\n\n> „Jeder einzelne Staat hat die Verantwortung für den Schutz seiner Bevölkerung vor Völkermord, Kriegsverbrechen, ethnischer Säuberung und Verbrechen gegen die Menschlichkeit.“\n\n**Dein erster Gedanke:**\n\n1. Wer ist hier zunächst für den Schutz verantwortlich, und was können andere Staaten schon jetzt tun?\n2. Müssen sie warten, bis der Angriff beginnt? Dürfen sie von sich aus Soldaten schicken?\n\nEine Vermutung reicht. Wenn dir die Schutzverantwortung neu ist, erkläre ich sie dir zuerst am Fall Luma."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a99b5436-92d2-5b836-0774-bceecf9fed1b"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f94d7d-5fdf-5fab-9845-df83bfc7f56e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

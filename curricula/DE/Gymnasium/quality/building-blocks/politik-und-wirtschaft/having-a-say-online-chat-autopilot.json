@@ -1,0 +1,803 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "f6c57373-3a83-59a1-8e8a-657ab1e7a9a1",
+ "label": "having-a-say-online",
+ "title": "Digital mitbestimmen",
+ "taskId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+ "contentSha256": "sha256:59c8816f9fae06412b9cdf85dc2f41ec0d62635a64d7a2bdc77d43577329c3c0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 122,
+   "firstGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+   "chosenBy": "backend",
+   "startedInTurn": 121
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+     "completed": true,
+     "turn": 124,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "22d5e551-c716-5903-8767-05df92331a6a",
+     "completed": true,
+     "turn": 129,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 125,
+   "conversation": 26,
+   "stoppedAtGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 27,
+   "turn": 126,
+   "newLearningSession": true,
+   "resumedAtGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da7230eaadff5fb6807d196c9880c2ccb355ddc0ba5ea3aab8a185a15730745b",
+    "rubricRevision": "sha256:8aca95e7fccb0420d8bc028e162d8f07e26afede423b316103d0027c5dc82f9c",
+    "fingerprint": "sha256:cb248e4985012dec26a8bdb49cfccd22fc5c35de349c82b79085dc49c21e5142",
+    "passedAt": "2027-01-01T12:31:53.556336Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 130,
+   "taskCoverage": 1,
+   "handedInTurn": 131,
+   "evaluatedInTurn": 131,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 131,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 131,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da7230eaadff5fb6807d196c9880c2ccb355ddc0ba5ea3aab8a185a15730745b",
+    "rubricRevision": "sha256:8aca95e7fccb0420d8bc028e162d8f07e26afede423b316103d0027c5dc82f9c",
+    "fingerprint": "sha256:cb248e4985012dec26a8bdb49cfccd22fc5c35de349c82b79085dc49c21e5142",
+    "passedAt": "2027-01-01T12:31:53.556336Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+   "toTitle": "Wirtschaftliche Interessen von Medien untersuchen",
+   "to": {
+    "block": "the-business-of-news-and-media",
+    "unitId": "561b63fa-e35a-5cd1-92bf-03e4978783af"
+   },
+   "turn": 131,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 121,
+   "goalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "22d5e551-c716-5903-8767-05df92331a6a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 129,
+   "goalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 131,
+   "goalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 26,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:29:19.082Z",
+   "endedAt": "2027-01-01T12:30:00.640Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 27,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:30:01.689Z",
+   "endedAt": "2027-01-01T12:32:00.498Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bb128fd8-11ee-5c39f-175f-c2f6d698d863": "Digitale Beteiligung untersuchen",
+  "22d5e551-c716-5903-8767-05df92331a6a": "Beteiligung und Datenschutz abwägen",
+  "401ac539-78ab-515f-a84f-e9ec914f3221": "Ein Radweg für die Stadt Hafenried",
+  "7889e0d2-9b93-5943-bf47-8608d75a4b57": "Wirtschaftliche Interessen von Medien untersuchen",
+  "6d940908-3724-5e94-becf-0648ff3fe108": "Der Streit um die Abendzustellung und die Wahl im Modellland"
+ },
+ "cost": {
+  "coachUsd": 0.5888,
+  "learnerUsd": 0.1567,
+  "totalUsd": 0.7455
+ },
+ "startedAt": "2027-01-01T12:29:19.082Z",
+ "finishedAt": "2027-01-01T12:32:00.498Z",
+ "transcript": [
+  {
+   "index": 121,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wahlsieg, Werbung, Schumpeter, Identitätstheorie**\n\n- **Wahlsieg:** Er zeigt, dass das Forum die Mehrheit der Sitze gewonnen hat und damit regieren darf. Er zeigt nicht, dass die Mehrheit der Wahlberechtigten oder auch nur der Wählenden das Verbot will. Man wählt ein Gesamtpaket aus Partei, Personen und vielen Themen, und manche wollten vielleicht vor allem die alte Regierung ablösen. Nur 68 % haben gewählt, und der Stimmenanteil des Forums ist nicht angegeben.\n- **Werbung:** Mit der Frage „Wem gehört der Feierabend?“ rückt die Vorsitzende freie Abende in den Vordergrund. Die Zustellung erscheint dann als Frage nach dem Schutz der eigenen Zeit und weniger nach bequemen Lieferzeiten. So kann sie beeinflussen, was den Wählenden wichtig ist. Dass sie damit viele gewonnen hat, ist aber ihre eigene Behauptung.\n- **Schumpeter:** Auch bei gleicher Zustellregel entscheiden die Wählenden im Wettbewerb um ihre Stimmen, welche Personen bzw. welche Führungsmannschaft die Macht zum Regieren bekommt. Dafür müssen sie sich nicht über das Gemeinwohl einig sein.\n- **Identitätstheorie:** Regierende und Regierte sollen identisch sein. Über das Gesetz muss also das Volk selbst entscheiden, nicht Vertreter an seiner Stelle. Orientieren soll sich die Entscheidung am Gemeinwohl (bei Rousseau der Gemeinwille) und nicht an der Summe der Einzelinteressen.\n\n**B. Reicht die Abwahl als Maßstab?**\n\n*Sachurteil*\n- **Leistung:** Der Wettbewerb hat 2023 einen friedlichen Machtwechsel ermöglicht, obwohl derselbe Regierungschef schon seit vor 2011 regiert hatte. Die Regierung konnte also tatsächlich abgewählt werden.\n- **Grenze:** Beide Parteien haben das Gespräch mit den Paketbeschäftigten abgelehnt, weil sie dort wenige Stimmen erwarteten. Der Wettbewerb kann also Gruppen mit geringer Wahlbeteiligung übergehen, selbst wenn sie direkt betroffen sind.\n\n*Werturteil*\nDie Kontrolle durch Abwahl ist unverzichtbar, reicht mir aber nicht aus. Den Ausschlag geben für mich die gleichen Chancen auf Einfluss. Wenn beide Parteien eine Gruppe übergehen, hilft ihr auch ein Regierungswechsel wenig, weil keine Seite ihr Anliegen aufnimmt. Das kann die geringe Beteiligung noch verstärken (Vermutung). Dagegen spricht, dass die Beschäftigten weiterhin wählen dürfen und die Abwahl Machtmissbrauch begrenzt.\n\n**Was mein Urteil ändern könnte:** Wenn die Beschäftigten ein verbindliches Anhörungsrecht vor Gesetzen bekämen, die sie betreffen, und die Parteien ihre Anliegen erkennbar prüfen müssten, würde ich den Wettbewerb mit Abwahl eher für ausreichend halten.\n\n**C. Behauptung des Kommentators**\n\nSie ist falsch.\n- Die Wahlbeteiligung ist durchgehend gesunken (82 → 76 → 68 %, also 14 Prozentpunkte).\n- Die Unzufriedenheit mit dem Regierungschef (Person) ist stark gestiegen (29 → 44 → 62 %).\n- Das Misstrauen gegenüber allen Parteien ist gestiegen (19 → 27 → 38 %).\n- Die Unzufriedenheit mit dem Funktionieren der Demokratie (Praxis) ist gestiegen (25 → 36 → 54 %).\n- Die Befürwortung der Demokratie als Regierungsform ist fast gleich hoch geblieben (91 → 90 → 91 %).\n\n2023 befürworteten **91 %** die Demokratie als Regierungsform. Die Mehrheit war also nie weg.\n\nDie Wahlbeteiligung allein sagt nichts Sicheres über die Haltung zur Demokratie. Nichtwahl kann viele Gründe haben, und die Befürwortung blieb trotz sinkender Beteiligung stabil.\n\nZeitpunkt: Alle Befragungen fanden unmittelbar *vor* den Wahlen statt, die von 2023 also vor dem Regierungswechsel. Über dessen Wirkung lässt sich aus diesen Zahlen nichts schließen. Dafür bräuchte man eine Befragung nach dem Wechsel.\n\n**D. Nichtwahl 2023**\n\n- **Fehlendes Angebot:** Wer keine Partei findet, die die eigenen Anliegen vertritt, sieht womöglich keinen Sinn darin, zu wählen, weil keine Wahlmöglichkeit etwas für ihn ändert.\n- **Schwieriger Weg:** Hier kostet das Wählen mehr Zeit, Geld oder Kraft. Manche lassen es dann, obwohl sie eigentlich wählen wollen.\n\nAbstände:\n- Angebot: 88 % − 48 % = **40 Prozentpunkte** (Nichtwahl 12 % gegenüber 52 %)\n- Erreichbarkeit: 72 % − 62 % = **10 Prozentpunkte** (Nichtwahl 28 % gegenüber 38 %)\n\nDas fehlende Parteiangebot hängt in der Befragung deutlich stärker mit Nichtwahl zusammen.\n\n**Grenze:** Das ist ein Zusammenhang und beweist keine Ursache. Die Gruppen können sich auch sonst unterscheiden, z. B. im politischen Interesse: Wer sich wenig interessiert, findet vielleicht eher kein Angebot und wählt auch eher nicht. Außerdem ist die Teilnahme nur selbst angegeben. Wie groß die Gruppen sind, wissen wir auch nicht, also nicht, wie viele Nichtwähler auf welches Hindernis entfallen.\n\n**Fahrdienst:** Er passt nur zu einem Teil der Befunde. Helfen könnte er Menschen, die wählen wollen, aber schwer zum Wahllokal kommen, etwa weil sie schlecht zu Fuß sind oder keine Verbindung haben. Wer kein passendes Angebot findet, hat dieses Hindernis auch mit Fahrdienst noch. Bei arbeitsbedingten Zeitproblemen hilft er vermutlich auch wenig. Dass die Beteiligung dadurch um 10 Punkte steigt, darf man nicht erwarten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Nach meiner Einschätzung beherrschst du das Prüfungsziel, und es ist so gespeichert.**\n\n| Teil | Punkte | Was trägt |\n|---|---|---|\n| **A** | 3/3 | Du trennst Wahlsieg und Zustimmung zum Verbot, erklärst die Wirkung der Leitfrage und zitierst sie. Schumpeter und Identitätstheorie grenzt du richtig ab. |\n| **B** | 3/3 | Leistung und Grenze des Wettbewerbs belegst du am Fall, wägst begründet ab und nennst eine konkrete Veränderung, die dein Urteil kippen könnte. |\n| **C** | 3/3 | Alle Entwicklungen stimmen, ebenso die 91 %. Entscheidend ist dein Hinweis, dass die Befragung von 2023 *vor* dem Wechsel stattfand. |\n| **D** | 3/3 | Beide Wege zur Nichtwahl, beide Abstände, die Grenze des Zusammenhangs und die Reichweite des Fahrdienstes sind überzeugend. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie sagt noch ausdrücklich, dass nach der Identitätstheorie eine Einigung der Parteien für das Gesetz nicht genügt. Bei dir steckt das in „nicht Vertreter an seiner Stelle“.\n- **B:** Sie nennt zusätzlich, dass schon die *Aussicht* auf eine Abwahl der Regierung Grund gibt, Kritik ernst zu nehmen. Das könntest du als weitere Leistung anführen. Auch das Gegenurteil, dass Abwahl ausreicht, wäre gut begründbar: Die Liste musste ihr Amt tatsächlich abgeben.\n\nAls Nächstes käme **„Digitale Beteiligung untersuchen“**.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 21
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 26,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Digitale Beteiligung untersuchen\n\nBei einer Online-Beteiligung schauen wir auf drei Fragen:\n1. Wer macht mit?\n2. Beeinflusst ein Beitrag die Entscheidung, und wie?\n3. Gibt es Hinweise, dass die Meinungsbildung verzerrt wird?\n\n**Ein Beispiel zum Einstieg:** Die erfundene Stadt Birkenau fragt im Internet alle mit einer Jahreskarte, ob das Hallenbad morgens früher öffnen oder abends länger offen bleiben soll. Das sind Modelldaten:\n\n| Kauf der Karte | Eingeladene | Teilnehmende | davon für morgens |\n|---|---|---|---|\n| im Internet | 350 | 84 | 63 |\n| an der Kasse | 350 | 42 | 7 |\n\nInsgesamt gewinnt „morgens“ mit 70 von 126 Stimmen.\n\n**Deine erste Einschätzung:** Kann die Stadt daraus schließen, dass die meisten Jahreskartenbesitzer morgens früher schwimmen wollen? Begründe mit Zahlen aus der Tabelle.\n\nEin erster Gedanke reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7889e0d2-9b93-5943-bf47-8608d75a4b57"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das kann die Stadt nicht schließen: Nur 126 von 700 haben mitgemacht (18 %), und die Online-Käufer doppelt so oft (84/350 = 24 %) wie die Kassen-Käufer (42/350 = 12 %). Weil online 75 % (63/84) für „morgens“ sind, an der Kasse aber nur etwa 17 % (7/42), ziehen die stärker vertretenen Online-Käufer das Gesamtergebnis von 56 % (70/126) vermutlich zu „morgens“.",
+   "coach": [
+    "**Das ist richtig und gut begründet.** Du hast die niedrige Beteiligung gesehen, die beiden Gruppen verglichen und mit „vermutlich“ vorsichtig geschlossen.\n\nWie viel das ausmachen kann: Hätten auch von den Kassen-Käufern 24 % abgestimmt und mit demselben Anteil, stünde es 77 zu 91, und „abends“ läge vorn. Wie die Nichtteilnehmenden wirklich denken, wissen wir aber nicht.\n\nJetzt zu den beiden anderen Fragen, Einfluss und Verzerrung, an einem neuen Fall.\n\n### Welches Projekt kommt auf die Tagesordnung?\n\nDie erfundene Gemeinde Auenfeld sammelt im Internet Vorschläge für ein Kulturfest (Modelldaten).\n\n- **Regel:** Jedes eingeladene Mitglied der Gemeinde darf einen Vorschlag unterstützen. Ab 90 Unterstützungen *muss* der Gemeinderat den Vorschlag öffentlich beraten und seine Entscheidung begründen. Er kann ihn auch ablehnen. Andere Vorschläge *darf* er von sich aus aufgreifen.\n- **Ergebnis:** Ein mobiles Kino erhält 96 Unterstützungen, eine offene Bühne 87.\n- **Die Internetseite:** Sie zeigt zuerst den Vorschlag mit den meisten Kommentaren. Das Kino steht seit dem ersten Abend oben. Viele Kommentare streiten über den Satz „Wer uns das Kino verweigert, lässt die Dörfer im Stich!“ Die Bühne steht weit unten. Wer welchen Vorschlag gelesen hat, wurde nicht erfasst.\n- **Protokoll des Gemeinderats:** „Nach öffentlicher Beratung lehnen wir das Kino ab. Die Leihgebühr übersteigt den verfügbaren Betrag. Auf Anregung aus dem Portal nehmen wir die offene Bühne ins Programm auf.“\n\n**Deine Aufgaben:**\n\n1. Unterscheide für beide Projekte, was die Unterstützungen nach den Regeln bewirkt haben und welchen Erfolg der Vorschlag am Ende hatte.\n2. Ein Ratsmitglied sagt: „Das Kino stand oben, weil es die meisten Menschen überzeugt hat.“ Prüfe die Erklärung anhand der Sortierung. Beschreibe einen Versuch, mit dem die Gemeinde prüfen könnte, ob die Platzierung dem Kino zusätzliche Unterstützungen bringt.\n3. Angenommen, du kennst nur den Protokollsatz über die Bühne. Könntest du daraus schließen, dass sie die nötige Zahl an Unterstützungen erreicht hat? Begründe mit der Regel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wirkung der Unterstützungen und Erfolg**\n- **Kino:** 96 ≥ 90, also *musste* der Rat es öffentlich beraten und seine Entscheidung begründen. Das ist geschehen. Am Ende wurde es wegen der Leihgebühr abgelehnt. Die Unterstützungen haben also eine Beratung erzwungen, aber nicht die Umsetzung.\n- **Bühne:** 87 < 90 (es fehlen 3), also entstand keine Pflicht. Der Rat *durfte* sie freiwillig aufgreifen und hat sie ins Programm aufgenommen. Sie war am Ende erfolgreich.\n\n**2. Erklärung zum Kino**\nDie Seite sortiert nach Kommentaren, nicht nach Unterstützungen. Dass das Kino oben stand, zeigt also nur, dass es viele Kommentare hatte, und viele davon waren Streit. Das heißt nicht, dass es die meisten überzeugt hat. Der zugespitzte Satz kann Kommentare ausgelöst haben, dadurch blieb das Kino oben und wurde vermutlich öfter gelesen. Ob das zusätzliche Unterstützungen gebracht hat, wissen wir nicht.\n\nVersuch: Die Gemeinde teilt die Eingeladenen per Zufall in zwei Gruppen. Gruppe A sieht das Kino oben, Gruppe B sieht dieselben Vorschläge, aber mit dem Kino weiter unten. Texte, Kommentare und Zeitraum sind gleich. Dann vergleicht man den Anteil der Kino-Unterstützungen an allen Eingeladenen beider Gruppen. Ist er in A deutlich höher, spricht das für einen Effekt der Platzierung.\n\n**3. Nur der Satz zur Bühne**\nNein. Die Regel sagt: Ab 90 muss beraten werden, andere Vorschläge darf der Rat von sich aus aufgreifen. Die Aufnahme ins Programm kann also auch bei weniger als 90 passieren, so wie hier mit 87. Aus „aufgenommen auf Anregung aus dem Portal“ folgt nicht, wie viele Unterstützungen es gab.",
+   "coach": [
+    "**Sehr gut, alle drei Aufgaben sind richtig gelöst. Das Lernziel „Digitale Beteiligung untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **Wirkung und Erfolg:** Du trennst sauber zwischen dem Anspruch auf Beratung und der Aufnahme ins Programm. Das Kino bekam die Beratung, aber keine Zusage. Die Bühne kam ohne Anspruch ins Programm.\n- **Sortierung:** Du erkennst, dass Kommentare keine Zustimmung messen. Dein Versuch mit Zufallsgruppen, sonst gleichen Bedingungen und einem Vergleich der Anteile kann den Effekt der Platzierung prüfen.\n- **Rückschluss:** Deine Begründung aus der Regel stimmt. Weil der Rat auch freiwillig aufgreifen darf, verrät die Aufnahme nichts Sicheres über die Zahl der Unterstützungen.\n\nAls Nächstes kommt **„Beteiligung und Datenschutz abwägen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 26,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. „Digitale Beteiligung untersuchen“ ist gespeichert, und beim nächsten Mal geht es mit „Beteiligung und Datenschutz abwägen“ weiter. Falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 27,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beteiligung und Datenschutz abwägen\n\nDigital mitbestimmen klingt einfach: anmelden, mitmachen. Aber wie viel muss eine Stadt über dich wissen, damit das Verfahren fair bleibt?\n\n**Der Fall:** Eine Stadt verlost im Internet Redeplätze für eine öffentliche Fragestunde. Jede Person, die in der Stadt wohnt, darf nur einmal ins Losverfahren. Ein Mitarbeiter schlägt vor, alle Anmeldungen mit Namen ins Netz zu stellen: „Dann kann jeder prüfen, ob jemand zweimal im Lostopf ist.“ Eine Bewerberin zögert, denn schon ihre Anmeldung würde zeigen, dass sie den Rat öffentlich befragen will.\n\n**Deine erste Einschätzung:** Was spricht für die öffentliche Liste, was dagegen? Und fällt dir ein Weg ein, doppelte Anmeldungen zu verhindern, ohne alle Namen zu veröffentlichen?\n\nEin paar Stichworte reichen. Wenn du lieber erst eine Erklärung zu Datenschutz und informationeller Selbstbestimmung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7889e0d2-9b93-5943-bf47-8608d75a4b57"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "22d5e551-c716-5903-8767-05df92331a6a",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Dafür spricht, dass alle prüfen können, ob jemand doppelt im Lostopf ist. Dagegen spricht, dass schon die Anmeldung verrät, wer den Rat befragen will. Das kann Leute abschrecken und greift in ihr Recht ein, selbst über ihre Daten zu bestimmen. Statt der öffentlichen Liste könnte nur die Stadt die Namen mit dem Melderegister abgleichen und jeder Person eine Losnummer geben, veröffentlicht würden dann nur die Nummern.",
+   "coach": [
+    "Das sitzt. Du hast den Nutzen der Liste gegen ihre abschreckende Wirkung gestellt und einen milderen Weg vorgeschlagen: Die Stadt prüft intern, öffentlich werden nur Losnummern. So kann auch jeder die Ziehung verfolgen.\n\nEin Punkt gehört noch dazu: Bei deinem Weg muss die Öffentlichkeit der Stadt glauben, dass sie richtig geprüft hat. Eine zweite Person, die die Prüfung kontrolliert, würde dieses Vertrauen stützen.\n\n**Jetzt ein neuer Fall:** In der erfundenen Stadt Erlenbach können Menschen auf einer Internetkarte gefährliche Stellen auf Gehwegen melden. Das Bauamt braucht den Ort und eine Beschreibung des Schadens. Es überprüft jede Stelle vor einer Reparatur. Mehrere Meldungen zum selben Schaden fasst es zusammen. Die Zahl der Meldungen entscheidet nicht über die Reihenfolge der Reparaturen.\n\nNach einer Reihe erfundener Schadensmeldungen stehen zwei Vorschläge zur Wahl:\n\n- **Vorschlag Register:** Wer etwas meldet, muss den wirklichen Namen und die Anschrift angeben. Das Amt prüft beides anhand der Einwohnerliste. Auf der Karte steht nur eine Kennung. Das Amt kann jede Kennung dauerhaft einer Person zuordnen. Bei wiederholten Falschmeldungen kann es die Person von weiteren Meldungen ausschließen. Wer außerhalb wohnt, kann nichts melden.\n- **Vorschlag Prüfung:** Alle dürfen ohne Angaben zur Person melden. Vor der Veröffentlichung prüft das Amt, ob die Beschreibung zum angegebenen Ort passt. Gut erfundene Meldungen können diese Prüfung bestehen. Wer eine Rückfrage beantworten möchte, kann dem Amt gesondert eine E-Mail-Adresse geben. Nach Abschluss der Prüfung braucht das Amt die Adresse nicht mehr. Es besteht keine Pflicht, sie weiter zu speichern.\n\n**a)** Ein Mitarbeiter sagt über das Register: „Auf der Karte steht kein Name. Die Meldungen sind also anonym.“ Prüfe seine Aussage.\n\n**b)** Erkläre für jeden Vorschlag, wie er vor falschen Meldungen schützt und welche Schwäche bleibt. Erkläre außerdem, wer durch das Register eine Gelegenheit zur Beteiligung verliert.\n\nDanach folgen noch deine Empfehlung und ein kurzer Datenschutzhinweis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Aussage stimmt nicht. Auf der Karte steht zwar kein Name, aber das Amt kann jede Kennung dauerhaft einer Person zuordnen. Die Meldungen sind also nur pseudonym: für die Öffentlichkeit verdeckt, für das Amt nicht. Über dieselbe Kennung könnte man außerdem vielleicht mehrere Meldungen einer Person verbinden und aus den Orten erraten, wo sie wohnt. Das hängt davon ab, ob eine Person immer dieselbe Kennung bekommt.\n\n**b)**\n**Register:**\n- Schutz: Name und Anschrift werden mit der Einwohnerliste abgeglichen. Das schreckt von Falschmeldungen ab, und wer wiederholt falsch meldet, kann ausgeschlossen werden.\n- Schwäche: Die Prüfung zeigt nur, dass es die Person gibt, nicht, dass der Schaden stimmt. Vielleicht kann man auch fremde Namen und Anschriften angeben, denn von einem Identitätsnachweis steht nichts da. Außerdem sind viele Daten dauerhaft beim Amt und könnten missbraucht werden.\n\n**Prüfung:**\n- Schutz: Das Amt prüft vor der Veröffentlichung, ob die Beschreibung zum Ort passt. Offensichtlich falsche Meldungen fallen so raus.\n- Schwäche: Gut erfundene Meldungen kommen durch, und man kann niemanden ausschließen. Das kostet das Amt Arbeit, aber weil vor jeder Reparatur vor Ort geprüft wird und die Zahl der Meldungen nicht zählt, führt das nicht direkt zu falschen Reparaturen.\n\n**Wer beim Register nicht mitmachen kann oder will:** Alle, die außerhalb wohnen, zum Beispiel Pendler, Schüler aus Nachbarorten oder Besucher, obwohl sie die Gehwege auch nutzen und Schäden kennen. Außerdem verzichten vermutlich manche Einwohner, die dem Amt ihren Namen und ihre Anschrift nicht geben wollen.",
+   "coach": [
+    "Sehr gut, besonders zwei Punkte: Du hast die Aussage an der Zuordnung beim Amt widerlegt. Und du hast gesehen, dass eine geprüfte Person noch keinen geprüften Schaden bedeutet.\n\n**c)** Empfiehl der Stadt einen Vorschlag oder eine Verbindung beider Vorschläge. Wäge den Schutz vor Missbrauch gegen den Zugang und die informationelle Selbstbestimmung ab. Nenne eine Beobachtung, bei der du deine Empfehlung überprüfen würdest.\n\n**d)** Formuliere für den Vorschlag Prüfung einen kurzen Hinweis, der erklärt, wer die E-Mail-Adresse wofür bekommt und wann sie gelöscht wird. Nenne zwei weitere Angaben, die für eine vollständige Information über die Datenerhebung nötig wären."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Ich empfehle den Vorschlag Prüfung. Vor jeder Reparatur wird sowieso vor Ort geprüft, und die Zahl der Meldungen entscheidet nichts. Falsche Meldungen kosten also vor allem Arbeitszeit, führen aber kaum zu falschen Reparaturen. Dafür können auch Auswärtige mitmachen, und niemand muss Name und Anschrift hergeben, um ein Loch im Gehweg zu melden. Das Register würde viel mehr Daten sammeln, als für den Zweck nötig sind.\n\nDer Nachteil ist, dass gut erfundene Meldungen durchkommen und auf der Karte stehen. Überprüfen würde ich meine Empfehlung, wenn sich bei den Vor-Ort-Kontrollen zeigt, dass ein großer Teil der Meldungen erfunden ist und sich echte Reparaturen deshalb merklich verzögern. Dann könnte man eine mildere Zwischenlösung testen, z. B. eine Bestätigung per E-Mail vor der Veröffentlichung, ohne Namen und Anschrift. Das hält aber auch nicht jeden ab, und wer keine E-Mail hat, bräuchte einen anderen Weg.\n\n**d)** Hinweis:\n„Sie können ohne Angaben zur Person melden. Wenn Sie für Rückfragen erreichbar sein möchten, können Sie freiwillig eine E-Mail-Adresse angeben. Diese erhält nur das Bauamt und nutzt sie ausschließlich für Rückfragen zu Ihrer Meldung. Sie wird nicht veröffentlicht und nach Abschluss der Prüfung gelöscht.“\n\nZwei weitere nötige Angaben:\n1. Wer für die Datenverarbeitung verantwortlich ist (Stadt Erlenbach mit Kontaktdaten, auch von der oder dem Datenschutzbeauftragten).\n2. Welche Rechte man hat, also Auskunft, Berichtigung, Löschung und Beschwerde bei der Datenschutzaufsicht.\n\nIch glaube, auch die Rechtsgrundlage müsste genannt werden, bei einer freiwilligen Angabe wahrscheinlich die Einwilligung, die man widerrufen kann.",
+   "coach": [
+    "Stark, das Ziel **„Beteiligung und Datenschutz abwägen“** ist aus meiner Sicht erreicht und gespeichert.\n\n- **Pseudonym oder anonym:** Du hast richtig begründet, dass die Zuordnung beim Amt den Unterschied macht. Dass sich über dieselbe Kennung Meldungen verknüpfen lassen könnten, hast du zu Recht als bedingt formuliert.\n- **Abwägung:** Deine Empfehlung stützt sich auf den Zweck (vor der Reparatur wird ohnehin geprüft), den Zugang und die Datensparsamkeit. Du nennst auch den Nachteil und einen klaren Anlass zur Überprüfung.\n- **Datenschutzhinweis:** Empfänger, Zweck und Löschung sind klar. Auch mit der Rechtsgrundlage liegst du richtig: Bei einer freiwilligen Angabe passt die Einwilligung, die man jederzeit für die Zukunft widerrufen kann.\n\nAls Nächstes käme die Prüfungsaufgabe **„Ein Radweg für die Stadt Hafenried“** (12 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab. Rückmeldung bekommst du erst danach.\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "22d5e551-c716-5903-8767-05df92331a6a",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "22d5e551-c716-5903-8767-05df92331a6a",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Radweg für die Stadt Hafenried\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie dann einmal vollständig ab.\n\n---\n\n**Material zur Abstimmung**\n\nIn der erfundenen Stadt Hafenried dürfen alle Eingeladenen einmal online zwischen Kanalweg und Ring wählen. Das Ergebnis ist eine Empfehlung an den Stadtrat. Alle Zahlen sind Modelldaten.\n\n| Gebiet | Eingeladene | Abgegebene Stimmen | Davon für den Kanalweg |\n|---|---|---|---|\n| West | \\(400\\) | \\(144\\) | \\(108\\) |\n| Ost | \\(800\\) | \\(96\\) | \\(24\\) |\n\nVor der Stimmabgabe lesen alle Abstimmenden dieselben beiden Texte. Das Los bestimmt die Reihenfolge.\n\n- Ein Beitrag lautet „Skandal! Für den Kanalweg fällt die einzige Zufahrt zur Werft weg!“\n- Das Bauamt zeigt anhand des gültigen Plans, dass die Zufahrt offen bleibt.\n\nAnschließend beantworten alle die Frage „Fällt nach dem vorliegenden Plan die einzige Zufahrt zur Werft weg?“ Steht der empörte Beitrag zuerst, antworten \\(48\\) von \\(120\\) Personen mit „Ja“. Steht der Text des Bauamts zuerst, sind es \\(18\\) von \\(120\\). Die Stimmen für die Strecken wurden nur nach Gebiet ausgezählt.\n\nFür die nächste Runde schlägt die Redaktion eine Änderung vor. Nach dem Lesen darf jede Person einen der beiden Texte als „Wichtig für die Entscheidung“ markieren. Wer danach die Seite öffnet, sieht den Text mit den meisten Markierungen zuerst. Bei Gleichstand entscheidet das Los.\n\n**Aus den Unterlagen der Stadt**\n\nVor Beginn empfiehlt das Bauamt den Kanalweg ohne zusätzliche Ampel. Im Portal beschreibt eine Radfahrerin, wie schwer die Ausfahrt am Speicher einzusehen ist. Sie schlägt dort eine Ampel vor.\n\nIm Beschluss des Rates steht „Wir wählen den Kanalweg wegen der geringeren Baukosten. Der Hinweis aus dem Portal hat uns veranlasst, die Ausfahrt zu besichtigen. Weil sie schlecht einzusehen ist, ergänzen wir den Plan dort um eine Ampel.“\n\n**Zwei Stellungnahmen nach dem Beschluss**\n\nDie Stadt schreibt in ihrer Pressemitteilung „Der Rat hat am Speicher selbst nachgesehen. Nun kommt die Ampel, die eine Radfahrerin angeregt hat. Auch bei der Wahl der Strecke entspricht der Beschluss dem Votum der Teilnehmenden. Vom einzelnen Verbesserungsvorschlag bis zur großen Richtungsentscheidung haben die Menschen mitbestimmt. Das Verfahren ist ein Vorbild.“\n\nDie Bürgerinitiative „Wege für Hafenried“ schreibt in einem Flugblatt „Eingeladen waren wir zur Wahl der Strecke. Schon vor der Abstimmung lag der Kanalweg auf dem Tisch. Nun bekommt das Bauamt genau die Strecke, die es wollte. In der Begründung dafür geht es allein ums Geld. Die ganze Beteiligung war Kulisse.“\n\n**Zwei Verfahren für die nächste Runde**\n\nBei beiden Verfahren bleibt die Stimme dauerhaft von der Zugangskontrolle getrennt. Das Gesetz erlaubt der Stadt die nötigen Prüfungen, damit nur Berechtigte abstimmen und jede Person nur einmal.\n\n- **Konto.** Die Stadt prüft die Identität im Rathaus oder per Bestätigung auf einem Smartphone, das der Person bereits sicher zugeordnet ist. Nur die Prüfstelle sieht beim Namen den geschützten Vermerk „bereits abgestimmt“. Er verhindert eine zweite Stimme. Nach Ende der Abstimmung entfällt sein Zweck. Eine Pflicht zur weiteren Speicherung besteht nicht.\n- **Brief.** Alle Eingeladenen erhalten per Post einen zufällig zugeteilten Code, der nur einmal gilt. Die Stadt behält keine Zuordnung von Code und Name. Wer den Brief hat, kann den Code an jedem Rechner mit Internetzugang benutzen.\n\nBeim Probelauf konnten einige Eingeladene ohne passendes Smartphone zu keiner Öffnungszeit ins Rathaus kommen. In mehreren Häusern landeten Briefe im falschen Briefkasten.\n\nDer Seniorenbeirat empfiehlt „Wir möchten den Brief. Selbst der Rechner im Lesesaal genügt dann für die Teilnahme. Niemand muss sich nach den Öffnungszeiten des Rathauses richten. Sobald ein Code benutzt ist, verfällt er. So kann jede eingeladene Person genau eine Stimme abgeben.“\n\nDie Datenschutzbeauftragte empfiehlt „Wir möchten das Konto. Wer einen fremden Brief bekommt, soll damit keine Stimme abgeben können. Beim Konto prüft die Stadt die Identität. Welche Strecke jemand gewählt hat, kann selbst die Prüfstelle nicht erfahren. So können die Menschen unbesorgt mitwirken.“\n\n---\n\n**Aufgaben**\n\n**A.** Vergleiche rückblickend zwei Möglichkeiten, an die Abstimmung zu erinnern. Im ersten Modell kommen so \\(192\\) Stimmen aus Ost hinzu, im zweiten je \\(96\\) aus West und Ost. Alle bisherigen Stimmen bleiben bestehen. Berechne die bisherigen Teilnahmequoten. Zeige für beide Modelle mit einer an der Tabelle begründeten Annahme, welche Strecke insgesamt gewinnt. Erkläre den Unterschied und die Grenze deiner Aussage.\n\n**B.** Ein Ratsmitglied behauptet „Der Versuch beweist, dass der empörte Ton die Abstimmung über die Strecke entschieden hat.“\nBeurteile die Behauptung anhand der Antwortanteile und des Versuchsaufbaus. Untersuche dann, wie die vorgeschlagene Regel der Redaktion einen frühen Vorsprung der falschen Behauptung verstärken könnte. Erkläre, unter welcher Bedingung diese Entwicklung ausbleiben könnte. Kennzeichne bei beidem, was der Versuch belegt und was du nur vermutest. Skizziere außerdem einen Vergleich, mit dem sich der Einfluss des Tons auf die Antworten zum Plan prüfen ließe.\n\n**C.** Geh vom fertigen Beschluss rückwärts aus. Arbeite heraus, wie die Stadt und die Bürgerinitiative jeweils zu ihrem Urteil kommen und was sie dabei stillschweigend als Beleg für Einfluss gelten lassen. Prüfe beide Deutungen an der Wahl der Strecke und an der Ampel. Kläre dabei, wer entscheiden durfte. Formuliere eine Regel für künftige Ratsprotokolle, mit der sich der Einfluss einzelner Beiträge besser überprüfen ließe.\n\n**D.** Entwickle aus Konto oder Brief eine Regelung für die nächste Abstimmung. Prüfe beide Empfehlungen anhand von mindestens drei Angaben, die für unterschiedliche Entscheidungen sprechen. Gewichte dabei Zugang, Sicherheit und Kontrolle über persönliche Daten. Nenne den Maßstab, der für dich den Ausschlag gibt, und begründe, warum er bei dieser Abstimmung am schwersten wiegt. Beantworte den stärksten Einwand gegen deine Wahl mit einer konkreten Vorkehrung und nenne ein verbleibendes Risiko."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erinnerung: zwei Modelle**\n\nBisherige Teilnahmequoten:\n- West: 144/400 = 36 %\n- Ost: 96/800 = 12 %\n- Gesamt: 240/1200 = 20 %\n\nBisherige Stimmen: Kanalweg 108 + 24 = 132, Ring 36 + 72 = 108. Der Kanalweg liegt mit 55 % vorn.\n\n*Annahme:* Die zusätzlich Erinnerten stimmen so wie die bisherigen Abstimmenden ihres Gebiets. In West sind das 108/144 = 75 % für den Kanalweg, in Ost 24/96 = 25 %.\n\n- **Modell 1 (+192 Ost):** 48 für den Kanalweg, 144 für den Ring. Zusammen Kanalweg 180, Ring 252 (Probe: 432 Stimmen). **Der Ring gewinnt** mit etwa 58 %.\n- **Modell 2 (+96 West, +96 Ost):** Kanalweg 132 + 72 + 24 = 228, Ring 108 + 24 + 72 = 204 (Probe: 432). **Der Kanalweg gewinnt** mit etwa 53 %.\n\n*Erklärung:* In beiden Modellen kommen gleich viele Stimmen dazu, und die Gesamtquote steigt auf 36 %. Entscheidend ist, wer dazukommt. In Modell 1 steigt Ost auf 36 % und ist so stark beteiligt wie West. In Modell 2 steigt West auf 60 %, Ost nur auf 24 %, sodass West weiter überproportional zählt.\n\n*Grenze:* Wie die Nichtabstimmenden wirklich gewählt hätten, weiß man nicht. Wer erst nach einer Erinnerung abstimmt, kann anders denken als die übrigen. Die Rechnung zeigt nur, was unter der Annahme passieren würde.\n\n**B. Ton und Reihenfolge**\n\nMit dem empörten Beitrag zuerst antworten 48/120 = 40 % mit „Ja“, mit dem Bauamt zuerst 18/120 = 15 %. Das sind 25 Prozentpunkte Unterschied.\n\n*Belegt:* Weil das Los die Reihenfolge bestimmt, spricht der Unterschied dafür, dass die Reihenfolge die Antwort zum Plan beeinflusst hat.\n\n*Nicht belegt:* Die Behauptung des Ratsmitglieds. Erstens wurden die Streckenstimmen nicht nach Reihenfolge ausgezählt. Zweitens lasen alle beide Texte, und diese unterscheiden sich in Ton, Inhalt und Absender. Der Ton allein wurde also nicht getestet.\n\n*Regel der Redaktion (Vermutung):* Markieren die ersten Personen zufällig öfter den Skandal-Beitrag, steht er für die Nächsten oben. Dann glauben mehr von ihnen die falsche Behauptung (das legt der Versuch nahe). Wenn sie den Beitrag deshalb auch eher als wichtig markieren (das wurde nicht untersucht), wächst sein Vorsprung weiter.\n\n*Wann das ausbleiben könnte:* wenn die Leute auch bei Skandal zuerst mehrheitlich den Text des Bauamts markieren, etwa weil er mit dem Plan belegt ist. Dann würde dieser den Vorsprung aufholen. Auch das ist eine Vermutung.\n\n*Vergleich:* Zwei ausgeloste Gruppen bekommen dieselbe falsche Behauptung mit gleichem Inhalt und Absender, einmal empört und einmal sachlich formuliert. Der Bauamtstext ist in beiden Gruppen gleich, und die Reihenfolge ist in beiden gleich verteilt. Danach wird dieselbe Planfrage gestellt und der Ja-Anteil verglichen.\n\n**C. Rückwärts vom Beschluss**\n\n*Die Stadt* sieht, dass Beschluss und Votum übereinstimmen und die angeregte Ampel kommt. Stillschweigend gilt für sie: Übereinstimmung beweist Einfluss.\n\n*Die Initiative* sieht, dass der Beschluss dem entspricht, was das Bauamt schon vorher wollte, und nur mit Kosten begründet wird. Stillschweigend gilt für sie: Einfluss zeigt sich nur, wenn etwas anderes herauskommt als geplant oder wenn die Beteiligung in der Begründung genannt wird.\n\n*Strecke:* Der Kanalweg passt zum Votum und zur früheren Empfehlung des Bauamts. Begründet wird er mit den Baukosten. Aus der Übereinstimmung folgt also weder, dass das Votum gewirkt hat, noch dass es wirkungslos war. Belegt ist ein Einfluss hier nicht. „Große Richtungsentscheidung mitbestimmt“ und „Kulisse“ gehen beide zu weit.\n\n*Ampel:* Vorher war keine geplant. Laut Beschluss führte der Hinweis zur Besichtigung, und wegen der schlechten Sicht kam die Ampel dazu. Hier ist der Einfluss eines Beitrags nachvollziehbar belegt. Das widerspricht dem Vorwurf, die *ganze* Beteiligung sei Kulisse gewesen. Auf die Strecke lässt es sich aber nicht übertragen.\n\n*Wer entschied:* Allein der Stadtrat. Das Votum war eine Empfehlung. Die Menschen haben mitgewirkt, aber nicht selbst entschieden.\n\n*Protokollregel:* Das Protokoll hält den Plan vor der Beteiligung fest. Für das Votum und jeden wesentlichen Vorschlag steht darin, ob er übernommen, teilweise übernommen oder abgelehnt wurde, aus welchem Grund und was sich dadurch am Plan geändert hat.\n\n**D. Regelung für die nächste Abstimmung: Konto, mit besserem Zugang**\n\n*Angaben, die verschieden wirken:*\n1. Einige ohne passendes Smartphone konnten nie ins Rathaus kommen. Das spricht für den Brief (Zugang).\n2. Briefe landeten im falschen Kasten, und wer den Brief hat, kann den Code benutzen. Das spricht für das Konto (Sicherheit).\n3. Beim Brief bleibt keine Zuordnung von Code und Name. Beim Konto sieht die Prüfstelle, wer abgestimmt hat. Das spricht für den Brief (Datenkontrolle).\n4. Beim Konto bleibt die Wahl der Strecke von der Identität getrennt, und der Vermerk wird nach der Abstimmung nicht mehr gebraucht. Das mildert das Datenschutzproblem.\n\n*Zu den Empfehlungen:* Der Seniorenbeirat hat beim Zugang recht. Sein Schluss ist aber falsch: Ein Code, der nur einmal gilt, sichert eine Stimme pro *Code*, nicht, dass die eingeladene Person sie abgibt. Die Datenschutzbeauftragte hat recht, dass das Konto fremde Briefe unschädlich macht. „Unbesorgt“ ist aber zu viel, weil die Teilnahme für die Prüfstelle sichtbar bleibt und nicht alle Zugang haben.\n\n*Regelung:* Konto. Die Prüfstelle öffnet zusätzlich abends und samstags und kommt an festen Terminen nach Ost und West, etwa in den Lesesaal. Dort kann man sich prüfen lassen und gleich abstimmen. Wer nicht aus dem Haus kann, bekommt auf Antrag einen Besuch. Der Vermerk wird nach Ende der Abstimmung gelöscht.\n\n*Ausschlaggebender Maßstab:* Jede Stimme kommt von der berechtigten Person, und zwar nur einmal. Das wiegt hier am schwersten, weil das Ergebnis knapp sein kann: Diesmal waren es 132 zu 108, schon 13 gewechselte Stimmen hätten es gedreht. Beim Brief ließe sich wegen der fehlenden Zuordnung kaum nachprüfen, wer einen fremden Code benutzt hat. Danach kommt der Zugang, dann die Datenkontrolle, die durch Trennung und Löschung weitgehend geschützt ist.\n\n*Stärkster Einwand:* Das Konto schließt Menschen ohne Smartphone aus. Antwort darauf sind die zusätzlichen Zeiten, die Termine vor Ort und die Hausbesuche.\n\n*Restrisiko:* Trotzdem schaffen es manche nicht oder scheuen den Aufwand, und die Teilnahme kann dadurch sinken. Außerdem könnte der Teilnahmevermerk durch einen Fehler oder Missbrauch bekannt werden, solange er gespeichert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Bewertung ist „Ein Radweg für die Stadt Hafenried“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Erinnerungsmodelle | 3/3 | Quoten und beide Ergebnisse (252 : 180 für den Ring, 228 : 204 für den Kanalweg) stimmen. Du begründest die Annahme mit den Gebietsanteilen, erklärst den Unterschied über die Herkunft der Stimmen und nennst die Grenze. |\n| **B** Ton und Reihenfolge | 3/3 | Du trennst sauber: Der Einfluss der Reihenfolge liegt nahe, der Ton wurde nicht getestet, und Streckenstimmen nach Gruppe fehlen. Die Verstärkung stellst du als möglich dar, nicht als zwangsläufig. Dein Vergleich verändert nur den Ton. |\n| **C** Deutungen des Beschlusses | 3/3 | Du legst beide stillschweigenden Maßstäbe offen und trennst Strecke (Einfluss offen) von Ampel (Einfluss nachvollziehbar). Deine Protokollregel verknüpft Beiträge mit begründeten Reaktionen. |\n| **D** Verfahren | 3/3 | Du hast gegenläufige Angaben gewichtet, nicht nur aufgezählt. Beide Empfehlungen sind geprüft, dazu kommen Maßstab, Vorkehrung und Restrisiko. |\n\n**Besonders stark** war in D die Unterscheidung „eine Stimme pro Code“ gegenüber „eine Stimme pro berechtigter Person“.\n\n**Zum Vergleich mit der Musterlösung:** Bei B zeigt sie eine zusätzliche Überlegung: 72 von 120 Personen antworten auch dann nicht mit „Ja“, wenn die falsche Behauptung zuerst steht. Das stützt die Möglichkeit, dass die Richtigstellung mehr Markierungen bekommt. Bei D lässt sie auch den Brief gelten, wenn man den Zugang am stärksten gewichtet und die Fehlzustellungen absichert, etwa durch Übergabe nur gegen Ausweis. Deine Wahl des Kontos ist ebenso tragfähig.\n\nAls Nächstes käme **„Wirtschaftliche Interessen von Medien untersuchen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+      "expectedStateVersion": 54,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "401ac539-78ab-515f-a84f-e9ec914f3221",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7889e0d2-9b93-5943-bf47-8608d75a4b57",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 32.3
+   }
+  }
+ ]
+}

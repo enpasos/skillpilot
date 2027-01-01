@@ -1,0 +1,900 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "f96af0b8-3b71-5056-ab9e-34a11d411d80",
+ "label": "getting-involved",
+ "title": "Sich einmischen",
+ "taskId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+ "contentSha256": "sha256:5e8310e3f641c0a6d2d05fc0791d8e31d95aa7424365956cd65fb4d6978e56c0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+   "chosenBy": "backend",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a41d5e6bb11fc2089e749d36cd34ac847ed8df4dc3b3875e3d36b354fc77c8d5",
+    "rubricRevision": "sha256:b6e0630a4658fde35b83d57fb8f7d30f92cc9f3e6129253e0d0eeeeb5fa3dbf1",
+    "fingerprint": "sha256:971c1434b89f407c0fd437ec4e72285ace7fa36dca97e91842d4e35b5bd751d5",
+    "passedAt": "2027-01-01T11:22:09.380213Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a41d5e6bb11fc2089e749d36cd34ac847ed8df4dc3b3875e3d36b354fc77c8d5",
+    "rubricRevision": "sha256:b6e0630a4658fde35b83d57fb8f7d30f92cc9f3e6129253e0d0eeeeb5fa3dbf1",
+    "fingerprint": "sha256:971c1434b89f407c0fd437ec4e72285ace7fa36dca97e91842d4e35b5bd751d5",
+    "passedAt": "2027-01-01T11:22:09.380213Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+   "toTitle": "Die Aufgaben freier Medien in der Demokratie erklären",
+   "to": {
+    "block": "the-media-as-watchdogs",
+    "unitId": "e0bc61e6-1896-5ea6-a469-62576c4f5bed"
+   },
+   "turn": 22,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:17:09.523Z",
+   "endedAt": "2027-01-01T11:18:08.034Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:20:08.990Z",
+   "endedAt": "2027-01-01T11:22:18.398Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f99ed239-2f59-57f3-ba9e-6a91c4179bdb": "Wege politischer Beteiligung vergleichen",
+  "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6": "Die Wirkung eines Protests beurteilen",
+  "9cea2df2-b60d-593f-81fc-afafaace3d17": "Eine Petition entwerfen",
+  "36dbf392-7530-5ae2-850f-82a1a9443eb5": "Licht für den Schulweg am Fluss",
+  "550318d2-f633-50b42-63ca-170fd52ea9f6": "Die Aufgaben freier Medien in der Demokratie erklären",
+  "b3268846-b8e4-5f7e-9363-94c27d82bbdb": "Ein Nachtflug über den Wohnvierteln"
+ },
+ "cost": {
+  "coachUsd": 0.6667,
+  "learnerUsd": 0.1356,
+  "totalUsd": 0.8023
+ },
+ "startedAt": "2027-01-01T11:17:09.523Z",
+ "finishedAt": "2027-01-01T11:22:18.398Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Interessen und Forderungen:** Der Paketverband will täglich einen Start um 23:30 Uhr, um Lagerkosten zu sparen. „Ruhige Nacht“ will ungestörten Schlaf und deshalb ein Verbot schon ab 22:00 Uhr ohne Ausnahmen, dazu die Veröffentlichung der Startzeiten. Beides lässt sich nicht gleichzeitig erfüllen. In einer Demokratie dürfen Menschen verschiedene Interessen haben, sich zusammenschließen und sie offen vertreten. Der Streit ist also normal, entschieden wird nach festen Regeln.\n- **Gleiche Redezeit:** Sie sichert, dass beide in der Anhörung gleich lange ihre Argumente vortragen können.\n- **Früherer Vorsprung:** Den gleicht sie nicht aus. Die Planerin konnte schon vorher Lieferpläne vorstellen, der Ausschuss kannte die Sicht des Verbands also früher und hatte sich vielleicht schon eine Meinung gebildet.\n- **Verbot von Drohungen:** Es schützt davor, dass Abgeordnete oder die andere Gruppe aus Angst nachgeben oder schweigen. So können alle frei reden und entscheiden, und es sollen die Argumente zählen.\n- **Ohne eigene Vertretung:** Die Fahrgäste der Linienbusse, denen bei fehlenden Ersatzteilen Fahrten ausfallen.\n\n**B.**\n- **Rechnung:** 63 : 2 = 31,5. Nötig ist mehr als die Hälfte, also mindestens **32 Ja-Stimmen**. Probe: 32 Ja und 31 Nein reicht, 31 ist weniger als 31,5 und reicht nicht.\n- **Warum trotzdem eine Entscheidung:** Einigung heißt, dass sich alle oder die Streitenden auf etwas verständigen. Das braucht die Regel aber nicht. Es genügt die vorher festgelegte Mehrheit.\n- **Aussage des Abgeordneten:** Sie ist falsch. Der Beschluss gilt, und die Initiative muss sich daran halten, also den erlaubten Flug hinnehmen. Sie darf ihn aber weiter kritisieren, denn Meinungs- und Versammlungsfreiheit enden nicht mit einer Abstimmung. Sie kann zum Beispiel Unterschriften sammeln oder friedlich demonstrieren, damit das Parlament die Ausnahme später wieder ändert.\n\n**C.**\n- **Mittel:** Der Verband hatte eine bezahlte Planerin, langjährige Kontakte zum Ausschuss und Lieferpläne. Die Initiative hatte Aufzeichnungen der Anwohner. Beide hatten Redezeit in der Anhörung.\n- **Vorteil des Verbands:** früherer Zugang. Er konnte seine Pläne schon vor der Anhörung vorstellen.\n- **Ergebnis Verband:** Seine Forderung (täglich ein Start um 23:30 Uhr) ist ganz durchgesetzt.\n- **Ergebnis Initiative:** Das Verbot ab 22:00 Uhr ohne Ausnahmen hat sie nicht bekommen. Es bleibt bei 23:00 bis 6:00 Uhr mit einer Ausnahme. Die Veröffentlichung der Startzeiten kommt, also hat sie diesen Teil ihrer Forderung erreicht.\n- **Belegter Einfluss:** Beim Verband ist er belegt: Im ersten Entwurf gab es keine Ausnahme, im Bericht steht sie, und dort heißt es „Die Lieferpläne haben uns überzeugt“. Bei der Initiative ist kein Einfluss belegt, weil die Veröffentlichung schon im ersten Entwurf stand, und der sollte im Übrigen unverändert bleiben. Dass sie etwas bekommen hat, heißt also nicht, dass sie es bewirkt hat.\n- **Zusätzliche Angabe:** Ob die Initiative schon vor dem ersten Entwurf die Veröffentlichung gefordert hat und ob die Verfasser den Punkt deswegen aufgenommen haben, etwa laut einer Begründung zum Entwurf.\n\n**D.**\n- **Einzelinteresse:** Die Paketdienste wollen Lagerkosten sparen. Das nützt zuerst ihnen selbst und ist allein noch kein Gemeinwohl.\n- **Dafür:** Mit dem Flug kommen dringend benötigte Ersatzteile am nächsten Morgen an, sonst fallen manche Busfahrten einen weiteren Tag aus. Davon sind viele betroffen, auch Leute ohne Auto, die zur Schule, zur Arbeit oder zum Arzt müssen.\n- **Dagegen:** Beim Start wachen regelmäßig Menschen in den Wohnvierteln auf. Das kann auf Dauer der Gesundheit schaden, und es passiert jeden Tag.\n- **Urteil:** Ich halte die Ausnahme in dieser Form, also **täglich**, nicht für ausreichend durch das Gemeinwohl begründet. Mein Wert ist Gesundheit. Die Anwohner werden regelmäßig geweckt, während laut Untersuchung nur „manche“ Busfahrten ausfallen. Außerdem werden Ersatzteile vermutlich nicht jeden Tag dringend gebraucht, und der Ausschuss hat mit den Lieferplänen des Verbands argumentiert. Die Abgeordnete hat aber insofern recht, als der Flug auch anderen nützt.\n- **Bedingung:** Wenn die Ausnahme nur für Nächte gilt, in denen dringende Ersatzteile an Bord sind, und es keinen anderen Weg gibt, sie bis zum Morgen zu liefern (etwa einen Start vor 23 Uhr oder per Lkw), würde ich für die Ausnahme stimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Ein Nachtflug über den Wohnvierteln“. Die Prüfung ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Streit und Anhörung | 3/3 | Du erklärst die Interessen als normalen Teil der Demokratie, trennst gleiche Redezeit vom früheren Zugang, begründest das Drohverbot und nennst die Busfahrgäste. |\n| **B** Mehrheit und Beschluss | 3/3 | Mindestens 32 Ja-Stimmen sind richtig hergeleitet. Du unterscheidest die Geltung des Beschlusses vom Recht, weiter dagegen einzutreten. |\n| **C** Einfluss der Gruppen | 3/3 | Der Einfluss des Verbands ist belegt. Bei der Veröffentlichung erkennst du, dass „bekommen“ nicht „bewirkt“ heißt. |\n| **D** Gemeinwohl | 3/3 | Du stellst Nutzen und Störung gegenüber, wägst mit dem Wert Gesundheit ab und nennst eine klare Bedingung. |\n\n**Im Vergleich zur Musterlösung**\n- **C:** Als zusätzliche Angabe schlägt sie etwa ein Protokoll vor, ob der Ausschuss die Veröffentlichung streichen wollte und wegen der Aufzeichnungen darauf verzichtet hat. Dein Weg über die Entstehung des ersten Entwurfs ist ebenso brauchbar.\n- **D:** Sie hält beide Urteile für möglich. Wer verlässliche Wege zu Schule und Arbeit stärker gewichtet, kann die Ausnahme befürworten. Du gewichtest die Gesundheit höher, das ist genauso gut begründbar.\n\n**Ein Tipp zu D:** Dass Ersatzteile „vermutlich nicht jeden Tag“ dringend gebraucht werden, steht nicht in der Untersuchung. Kennzeichne so etwas als offene Frage, die man erst prüfen müsste. Dein Urteil trägt auch ohne diese Annahme.\n\nAls Nächstes käme **„Wege politischer Beteiligung vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b3268846-b8e4-5f7e-9363-94c27d82bbdb",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 14
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wege politischer Beteiligung vergleichen\n\n**Wer bestimmt das Thema des nächsten Projekttags?** In einem erfundenen Fall in Nordrhein-Westfalen wollen Jugendliche erreichen, dass die Schülerinnen und Schüler an jeder Schule einmal im Jahr das Thema eines Projekttags selbst wählen dürfen. Dafür müsste ein Landesgesetz geändert werden. Sie haben vier Möglichkeiten:\n\n- **Petition:** eine schriftliche Bitte oder Beschwerde, hier an den Landtag, das Parlament des Landes. Das kann eine Person allein und mit wenig Zeit. Die Bitte wird geprüft, aber auch viele Unterschriften verpflichten den Landtag nicht, das Gesetz zu ändern. Wie viele davon erfahren, hängt auch davon ab, ob man die Bitte öffentlich macht.\n- **Demonstration:** Menschen zeigen gemeinsam öffentlich, was sie fordern, etwa mit Plakaten vor dem Landtag. Man muss andere gewinnen und alles organisieren. Man erreicht Menschen vor Ort und durch Berichte vielleicht noch viele mehr. Eine Abstimmung erzwingen kann man damit nicht.\n- **Volksbegehren** (vereinfacht, Stand Dezember 2026): Die Gruppe braucht einen begründeten Gesetzentwurf mit Kostenschätzung. Sie sammelt Unterschriften für die Zulassung und danach viele weitere von Stimmberechtigten. Ist das Begehren erfolgreich, **muss** sich der Landtag mit dem Entwurf befassen. Übernimmt er ihn nicht rechtzeitig unverändert, folgt ein **Volksentscheid**: Die Stimmberechtigten stimmen selbst ab, und bei genügend Zustimmung ist das Gesetz beschlossen.\n- **Mitarbeit in einer Partei:** Man stellt einen Antrag und wirbt in vielen Gesprächen dafür. Der Parteitag kann die Idee ins Programm aufnehmen, und so kann sie die Politik der Partei länger prägen. Ein Gesetz ist das aber noch nicht. Dafür braucht es den Landtag oder einen erfolgreichen Volksentscheid.\n\n**Zum Vergleichen helfen drei Fragen:** Wie viel Aufwand kostet der Weg? Wen erreiche ich damit? Was ist danach verbindlich, also wer *muss* etwas tun oder entscheiden?\n\n**Jetzt du:** Jemand aus der Gruppe sagt: „Wir machen eine riesige Demonstration. Am meisten bringt, was die meisten sehen.“ Was stimmt daran, was nicht? Vergleiche die Demonstration dabei mit einem der anderen Wege anhand der drei Fragen.\n\nEine erste Idee reicht. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Daran stimmt, dass man mit einer Demonstration viele Menschen erreichen kann, vor Ort und durch Berichte. Aber „viel gesehen“ heißt noch nicht, dass jemand etwas tun *muss*: Der Landtag muss sich deswegen nicht damit befassen und nichts abstimmen.\n\nIm Vergleich zum Volksbegehren:\n- **Aufwand:** Beides ist viel Arbeit. Das Volksbegehren ist aber vermutlich noch aufwendiger, weil man einen Gesetzentwurf mit Kostenschätzung und sehr viele Unterschriften braucht.\n- **Wen man erreicht:** Mit der Demo Passanten, Medien und vielleicht Politiker. Beim Volksbegehren spricht man beim Sammeln viele Stimmberechtigte an, und bei einem Volksentscheid können alle Stimmberechtigten abstimmen.\n- **Verbindlichkeit:** Bei der Demo ist nichts verbindlich. Bei einem erfolgreichen Volksbegehren muss sich der Landtag mit dem Entwurf befassen, und wenn er ihn nicht übernimmt, kommt es zum Volksentscheid.\n\nDeshalb würde ich sagen: Die Demo ist gut, um bekannt zu werden, aber nicht automatisch der Weg, der am meisten bringt. Man könnte sie auch mit dem Volksbegehren verbinden, um beim Unterschriftensammeln Aufmerksamkeit zu bekommen. Eine Frage habe ich noch: Dürfen Jugendliche unter 16 beim Volksbegehren überhaupt unterschreiben? Ich glaube nicht, dann bräuchten sie dafür Erwachsene.",
+   "coach": [
+    "Das ist ein guter Vergleich. Du trennst klar zwischen **gesehen werden** und **etwas verbindlich machen**. Auch die Verbindung ist klug: Die Demonstration bringt Aufmerksamkeit für das Unterschriftensammeln. Wichtig bleibt: Das Volksbegehren erzwingt, dass über den Entwurf entschieden wird, aber nicht, dass er angenommen wird.\n\n**Zu deiner Frage:** Ja, unter 16 kann man nicht unterschreiben. Unterschreiben darf nur, wer bei Landtagswahlen stimmberechtigt ist. Das war in NRW lange erst ab 18 so. Ob die Grenze inzwischen auf 16 gesenkt wurde, weiß ich nicht sicher, das solltest du auf der Website des Landtags NRW prüfen. Jüngere brauchen also Unterstützung von Stimmberechtigten. Eine Petition dürfen dagegen auch Minderjährige einreichen.\n\nPetition und Parteiarbeit fehlen noch. Probier alle Wege an einem neuen Fall aus:\n\n### Mehr Abstand zum Schilf\n\nAuf den Seen eines Modelllandes dürfen Motorboote nahe an das Schilf heranfahren. Die Gruppe „Ruhige Buchten“ will zum Schutz brütender Vögel den vorgeschriebenen Abstand vergrößern. Darüber entscheidet der Landtag durch ein Landesgesetz. Ein Volksbegehren ist hier möglich. Dafür gelten die vereinfachten Regeln aus der Lektion.\n\nDie Gruppe hat bisher nur wenige Mitglieder. In einer Woche findet am größten See eine gut besuchte Bootsmesse statt. Eine Landtagsabgeordnete der Partei Liste Seeblick gehört zu den Gästen.\n\n**a)** Vergleiche eine Petition an den Landtag und eine Demonstration vor der Messe. Wie viel Arbeit erfordert jeder Weg, wen erreicht die Gruppe damit und wozu ist der Landtag danach verpflichtet?\n\n**b)** Einige Mitglieder wollen in der Liste Seeblick mitarbeiten. Andere wollen ein Volksbegehren starten. Vergleiche auch diese Wege nach Aufwand, den Menschen, die die Gruppe gewinnen muss, und dem Ergebnis, das sie verbindlich erreichen kann.\n\n**c)** Monate später steht der größere Abstand im Programm der Liste Seeblick. Ein Bootsverleiher meint, damit gelte er bereits auf dem See. Erkläre, welche Entscheidung gefallen ist und welche noch fehlt.\n\n**d)** Die Gruppe will bis zum Ende der Messe möglichst viele Bootsbesitzer auf das Problem aufmerksam machen. Später will sie erreichen, dass über ihren eigenen Gesetzentwurf entschieden werden muss. Empfiehl für jedes Ziel einen Weg und begründe deine Wahl.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Petition oder Demonstration**\n\n*Petition an den Landtag*\n- Arbeit: wenig, das kann sogar eine Person allein schreiben. Für viele Unterschriften müsste man mehr tun.\n- Erreicht: vor allem den Landtag. Andere nur, wenn man die Petition öffentlich macht.\n- Pflicht des Landtags: Er muss die Bitte prüfen, aber den Abstand nicht ändern.\n\n*Demonstration vor der Messe*\n- Arbeit: mehr, weil die Gruppe klein ist. Sie muss erst Leute gewinnen, Plakate machen und alles organisieren (vermutlich auch anmelden).\n- Erreicht: Bootsbesitzer und Gäste vor Ort, vielleicht die Abgeordnete, durch Berichte noch mehr Menschen.\n- Pflicht des Landtags: keine, er muss sich deswegen nicht damit befassen.\n\n**b) Parteiarbeit oder Volksbegehren**\n\n*Mitarbeit in der Liste Seeblick*\n- Arbeit: Antrag stellen und viele Gespräche führen, wahrscheinlich über längere Zeit.\n- Gewinnen muss man: die Parteimitglieder, vor allem eine Mehrheit auf dem Parteitag. Für ein Gesetz danach auch eine Mehrheit im Landtag, und die hat die Partei allein vielleicht nicht.\n- Verbindliches Ergebnis: höchstens ein Programmpunkt der Partei, noch kein Gesetz.\n\n*Volksbegehren*\n- Arbeit: sehr viel. Gesetzentwurf mit Begründung und Kostenschätzung, Unterschriften für die Zulassung und dann viele weitere. Mit wenigen Mitgliedern braucht man dafür Verbündete.\n- Gewinnen muss man: viele Stimmberechtigte zum Unterschreiben und beim Volksentscheid genügend Zustimmung.\n- Verbindliches Ergebnis: Der Landtag muss sich mit dem Entwurf befassen. Übernimmt er ihn nicht rechtzeitig unverändert, gibt es einen Volksentscheid, und bei genügend Zustimmung ist das Gesetz beschlossen.\n\n**c) Gilt der Abstand schon?**\nNein. Entschieden ist nur, dass die Liste Seeblick den größeren Abstand will, also was in ihrem Programm steht. Es fehlt noch das Landesgesetz, beschlossen vom Landtag (oder durch einen erfolgreichen Volksentscheid). Bis dahin gilt für den Bootsverleiher der alte Abstand.\n\n**d) Empfehlung**\n- Ziel 1 (bis Messeende viele Bootsbesitzer erreichen): **Demonstration** vor der Messe, am besten mit Flyern und Gesprächen. Dort sind die Bootsbesitzer, und es geht in einer Woche. Parteiarbeit und Volksbegehren dauern viel länger, und eine Petition bekommen die Bootsbesitzer nicht unbedingt mit.\n- Ziel 2 (über den eigenen Entwurf muss entschieden werden): **Volksbegehren**. Nur hier muss sich der Landtag, wenn es erfolgreich ist, mit dem Entwurf befassen, und sonst stimmt das Volk ab. Ob der Entwurf angenommen wird, ist damit aber nicht sicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **„Wege politischer Beteiligung vergleichen“ ist damit geschafft und gespeichert.**\n\n- **Aufwand und Reichweite:** Du hast alle vier Wege auf den neuen Fall bezogen und berücksichtigt, dass die Gruppe klein ist.\n- **Verbindlichkeit:** Du unterscheidest sauber zwischen *prüfen*, *sich damit befassen* und *Gesetz beschlossen*.\n- **Programm und Gesetz:** In c) hast du genau erklärt, was entschieden ist und was noch fehlt.\n- **Passender Weg zum Ziel:** In d) begründest du beide Empfehlungen und sagst richtig, dass auch ein Volksbegehren keinen Erfolg garantiert.\n\nDeine Vermutung zum Anmelden stimmt: Eine Demonstration unter freiem Himmel muss man in der Regel vorher bei der zuständigen Behörde anzeigen. Eine Erlaubnis braucht man dafür nicht.\n\nAls Nächstes käme **„Die Wirkung eines Protests beurteilen“**: Was hat ein Protest wirklich erreicht, welche ungewollten Folgen hatte er, und war er angemessen?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den vier Wegen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f99ed239-2f59-57f3-ba9e-6a91c4179bdb",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Wege politischer Beteiligung vergleichen“ ist gespeichert. Beim nächsten Mal kann es mit „Die Wirkung eines Protests beurteilen“ weitergehen.\n\nStarte dafür auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung eines Protests beurteilen\n\nBei einem Protest liegt ein Schluss nahe: „Danach ist etwas passiert, also hat er gewirkt.“ Ob das stimmt und ob die Aktion auch in Ordnung war, prüfen wir an einem erfundenen Fall.\n\n**Das Konzert vor dem Rathaus**\n\n- In der Stadt Erlenort schließt der einzige Proberaum im Jugendhaus neuerdings schon am Nachmittag. Viele Bands können erst abends proben und wollen den Raum **von Montag bis Freitag auch abends** nutzen.\n- Die Stadt hatte schon **vorher** Geld für einen offenen Freitagabend eingeplant. Davon wussten die Bands nichts.\n- Die Bands geben ein **Konzert vor dem Rathaus** und verteilen einen Plan, der zeigt, wann ihre Mitglieder aus Schule oder Ausbildung kommen. Die Zeitung berichtet.\n- Später steht im Bericht des Gemeinderats: Der Plan habe gezeigt, wie viele Bands auch freitags keine Zeit haben. Deshalb öffnet der Rat den Raum **zusätzlich am Mittwochabend**.\n- Während des Konzerts beriet die Stadt im Erdgeschoss Jugendliche zu Ausbildungsplätzen. Wegen der Musik mussten die **Gespräche unterbrochen** werden, und einige gingen, bevor sie an der Reihe waren.\n\n**Dein erster Eindruck:** Was haben die Bands mit ihrem Protest tatsächlich erreicht, gemessen an ihrem Ziel? Und woran erkennst du, was davon wirklich am Protest lag?\n\nSchreib einfach, was du denkst, es muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, wie man so etwas prüft, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9cea2df2-b60d-593f-81fc-afafaace3d17"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Eindruck: Die Bands wollten den Raum Montag bis Freitag abends, bekommen haben sie aber nur den Mittwoch zusätzlich zum Freitag, also ist ihr Ziel nur teilweise erreicht. Der Mittwoch liegt wohl am Protest, weil der Ratsbericht den Plan der Bands als Grund nennt, der Freitag dagegen nicht, weil das Geld schon vorher eingeplant war.",
+   "coach": [
+    "Das ist ein starker Start. Du hast **das Ergebnis am Ziel gemessen** (nur teilweise erreicht) und **Ursachen getrennt**: Der Mittwoch ist durch den Ratsbericht belegt, der Freitag war schon vorher eingeplant. Nur weil etwas nach einem Protest kommt, kommt es noch nicht durch ihn.\n\nEine Feinheit: Belegt ist, dass der **Plan** die Entscheidung beeinflusst hat. Ob der Rat ihn auch ohne Konzert gelesen hätte, wissen wir nicht.\n\nJetzt zur zweiten Seite, **war das Mittel in Ordnung?**\n\n1. Welche **unbeabsichtigte Folge** hatte das Konzert, und warum war sie unbeabsichtigt?\n2. War es **angemessen**, so zu protestieren? Nenne einen Grund dafür und einen dagegen, jeweils mit dem Wert, um den es geht (z. B. Fairness oder Freiheit).\n3. Hätte es ein **anderes Vorgehen** gegeben, das ähnlich gut geholfen hätte?\n4. Wie lautet **dein Urteil**, und unter welcher Bedingung würdest du es ändern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Unbeabsichtigte Folge:** Wegen der Musik mussten die Ausbildungsberatungen im Erdgeschoss unterbrochen werden, und einige Jugendliche gingen, bevor sie dran waren. Unbeabsichtigt war das, weil die Bands einen längeren offenen Proberaum wollten und nicht die Beratung stören. Das war nicht ihr Ziel, auch wenn man es vielleicht hätte vorhersehen können.\n\n2. **Angemessen?**\n   - Dafür: Meinungs- und Versammlungsfreiheit. Die Bands dürfen öffentlich auf ihr Anliegen aufmerksam machen, und ein Konzert ist friedlich und passt zum Thema.\n   - Dagegen: Fairness gegenüber den anderen Jugendlichen. Die, die gehen mussten, haben vielleicht eine Chance bei der Ausbildungsberatung verpasst, obwohl sie mit dem Streit nichts zu tun hatten.\n\n3. **Anderes Vorgehen:** Die Bands hätten den Plan mit den Zeiten direkt dem Gemeinderat vorlegen können, zum Beispiel in einer Sitzung oder mit Unterschriften. Laut Bericht hat ja der Plan überzeugt. Ob das ohne Konzert und Zeitung genauso gut geklappt hätte, weiß man aber nicht.\n\n4. **Urteil:** Das Anliegen und der Protest waren berechtigt, aber so, mit Störung der Beratung, nur bedingt angemessen. Ich würde es ändern und das Konzert voll angemessen finden, wenn es zu einer anderen Uhrzeit oder an einem anderen Ort stattgefunden hätte, sodass niemand gestört wird. Wenn die Bands von der Beratung gewusst und trotzdem gespielt hätten, fände ich es nicht angemessen.",
+   "coach": [
+    "**Das Lernziel „Die Wirkung eines Protests beurteilen“ hast du geschafft, und es ist gespeichert.** 🎉\n\nDas ist dir gut gelungen:\n\n- **Wirkung:** Du hast das Ergebnis mit dem Ziel verglichen und belegte Ursachen von dem getrennt, was schon geplant war.\n- **Folgen:** Du hast erklärt, warum die Störung unbeabsichtigt war, auch wenn man sie vielleicht hätte vorhersehen können. Das ist eine gute Unterscheidung.\n- **Urteil:** Du hast Meinungs- und Versammlungsfreiheit gegen Fairness abgewogen, eine Alternative samt ihrer Unsicherheit genannt und Bedingungen angegeben, unter denen du anders urteilen würdest.\n\nEin Tipp für später: „Berechtigt, aber nur bedingt angemessen“ wird noch klarer, wenn du ausdrücklich sagst, was für dich den Ausschlag gibt, etwa weil die verpasste Beratung für die Betroffenen schwer nachzuholen ist.\n\nAls Nächstes kommt **„Eine Petition entwerfen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Protest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a13fb23-86f3-5681-9fcd-46fcbd1dc5a6",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Petition entwerfen\n\nEine **Petition** ist eine Bitte an eine zuständige Stelle, etwas zu ändern. Im Netz können andere sie **mitzeichnen**, also mit ihrer Unterschrift unterstützen.\n\n**Miras Problem (erfunden):** Bei ihren Kopfhörern sind nur die Ohrpolster abgenutzt, doch es gibt schon keinen passenden Ersatz mehr. Beim Kauf konnte sie nicht erkennen, wie lange es Ersatzteile geben würde. Sie möchte, dass man das künftig **vor dem Kauf** erfährt, und zwar bei allen Herstellern. Dafür bräuchte es in unserem Fall ein Bundesgesetz.\n\nEine gute Petition klärt drei Dinge:\n\n1. **An wen?** An die Stelle, die das Gewünschte wirklich entscheiden kann.\n2. **Was und warum?** Eine konkrete Änderung und ein Grund, warum sie hilft.\n3. **Wer unterstützt?** Menschen, die das Anliegen betrifft, und ein Weg, sie zu erreichen.\n\n**Dein erster Schritt:** An wen sollte Mira ihre Petition richten, und warum würde es nicht reichen, sich an das Geschäft zu wenden, in dem sie die Kopfhörer gekauft hat? Wie würdest du außerdem ihre Forderung in einem Satz formulieren?\n\nWenn du lieber zuerst eine vollständige Beispielpetition sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mira sollte ihre Petition an den **Deutschen Bundestag** richten, genauer an den Petitionsausschuss, weil es für ihre Forderung ein Bundesgesetz braucht und der Bundestag über Bundesgesetze entscheidet. Das Geschäft reicht nicht, weil es höchstens bei sich selbst etwas ändern kann, zum Beispiel ein Hinweisschild aufstellen. Es kann aber nicht alle Hersteller verpflichten und weiß vielleicht selbst nicht, wie lange es Ersatzteile gibt.\n\n**Forderung:** „Der Bundestag möge ein Gesetz beschließen, das alle Hersteller verpflichtet, vor dem Kauf gut sichtbar anzugeben, wie viele Jahre es mindestens Ersatzteile für ein Gerät gibt.“",
+   "coach": [
+    "Das sitzt. Du hast die Adresse damit begründet, **wer entscheiden kann**, und das Geschäft davon abgegrenzt. Deine Forderung ist konkret: Sie sagt, wer was tun soll.\n\nJetzt schreibst du selbst eine ganze Petition, zu einem neuen (erfundenen) Fall.\n\n**Ein Platz in der Theaterwerkstatt**\n\nIn der Stadt Birkenau bietet das städtische Theater in den Ferien Werkstätten für Jugendliche an. Die Anmeldung beginnt an einem **Schultag am Vormittag**, und die Plätze werden in der Reihenfolge der Anmeldungen vergeben. Beim letzten Mal waren schon vor Unterrichtsschluss alle Plätze weg.\n\n- Das **Kulturamt** der Stadt legt die Regeln für die Anmeldung fest.\n- Die **Theaterleitung** entscheidet, welche Stücke einstudiert werden.\n- Der **Gemeinderat** hat das Geld für die Werkstätten bereits bewilligt.\n- Die Stadt hat eine Internetseite, auf der sie Petitionen veröffentlicht und Unterschriften sammelt.\n\n**Deine Aufgabe:**\n\n1. **Entwirf die Petition** für die Internetseite der Stadt, so wie du sie wirklich veröffentlichen würdest. Sie soll die Chancen bei der Anmeldung verbessern.\n2. **Finde Unterstützung:** Welche Gruppe würdest du auf die Petition aufmerksam machen, wie erreichst du sie, und warum könnte sie mitmachen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Meine Petition**\n\n**Titel:** Faire Anmeldung für die Theaterwerkstätten in den Ferien\n\n**An:** Kulturamt der Stadt Birkenau\n\n**Forderung:** Das Kulturamt möge die Anmeldung so ändern, dass man sich eine Woche lang anmelden kann und die Plätze danach ausgelost werden, wenn es mehr Anmeldungen als Plätze gibt. Die neue Regel soll ab den nächsten Ferienwerkstätten gelten.\n\n**Begründung:** Bisher beginnt die Anmeldung an einem Schultag am Vormittag, und wer zuerst kommt, bekommt den Platz. Beim letzten Mal waren schon vor Unterrichtsschluss alle Plätze weg. Wer in der Schule sitzt und nicht ans Handy darf, hat also kaum eine Chance, außer jemand anderes meldet ihn an. Mit einer Anmeldewoche und Losverfahren kommt es nicht mehr darauf an, wer vormittags Zeit hat.\n\nBitte unterschreibt, damit alle die gleiche Chance auf einen Platz bekommen!\n\n**2. Unterstützung**\n\nIch würde vor allem **Schülerinnen und Schüler** aus Birkenau ansprechen, besonders die, die beim letzten Mal keinen Platz bekommen haben. Erreichen würde ich sie über die Schülervertretung, mit Aushängen mit QR-Code in den Schulen (vorher bei der Schulleitung fragen) und über Klassenchats. Sie könnten mitmachen, weil sie selbst betroffen sind: Sie haben während der Anmeldung Unterricht.\n\nAn das Kulturamt richte ich die Petition, weil es die Anmelderegeln festlegt. Die Theaterleitung wählt nur die Stücke aus, und das Geld vom Gemeinderat ist schon bewilligt. Mehr Plätze fordere ich nicht. Das Los garantiert auch niemandem einen Platz, es verteilt nur die Chancen gerechter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Eine Petition entwerfen“ hast du ebenfalls geschafft, und es ist gespeichert.** 🎉\n\n- **Adresse:** Du hast das Kulturamt gewählt, weil es die Anmelderegeln festlegt, und es von Theaterleitung und Gemeinderat abgegrenzt.\n- **Text:** Titel, Empfänger, Forderung, Begründung und Aufruf sind alle da. Anmeldewoche mit Los ist konkret und setzt genau am Problem an.\n- **Unterstützung:** Du hast eine betroffene Gruppe gewählt, passende Wege zu ihr genannt und erklärt, warum sie mitmachen könnte.\n- **Besonders gut:** Du sagst ehrlich, dass das Los keinen Platz garantiert, sondern nur die Chancen gerechter verteilt.\n\nEin kleiner Feinschliff: Im Aufruf könntest du deine Änderung noch einmal nennen, etwa „Unterschreibt für eine Anmeldewoche mit Losverfahren!“ Dann versteht man ihn auch für sich allein.\n\nAls Nächstes steht eine **Prüfung** an: „Licht für den Schulweg am Fluss“ (höchstens 12 Punkte). Darin geht es um Beteiligungswege, die Wirkung eines Protests und eine Petition. Du bearbeitest sie allein und gibst alles auf einmal ab.\n\nMöchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9cea2df2-b60d-593f-81fc-afafaace3d17",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Licht für den Schulweg am Fluss\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alle Teile A bis D allein und gib sie **zusammen in einer Abgabe** ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\nDie Stadt Flussheim liegt in einem erfundenen Bundesland. Die Initiative „Sicher zur Schule“ will, dass der ganze Uferweg vor Winterbeginn beleuchtet ist. Über die Beleuchtung entscheidet der Gemeinderat.\n\n**Aus den Unterlagen der Initiative**\n\n- **Juni.** Der Rat beschließt Lampen an der Unterführung.\n- **September.** Die Initiative reicht eine Petition für den ganzen Weg ein.\n- **Oktober.** Bei Dunkelheit bilden Jugendliche mit Taschenlampen eine Kette quer über den Uferweg. Die Zeitung druckt ein Foto mit der Forderung. Die Gruppe wollte zeigen, wie dunkel es dort morgens ist. Sie hatte übersehen, dass der schmale Durchlass zwischen den Jugendlichen für Rollstühle zu eng war. Wer dort mit dem Rollstuhl unterwegs war, musste einen Umweg nehmen. Zwei Jugendliche verpassten dadurch den Schulbus.\n- **November.** Im Ratsbericht steht: „Wegen der Petition haben wir den Weg morgens besichtigt. Im Gespräch vor Ort zeigte uns die Initiative, dass man entgegenkommende Fahrräder in der Kurve erst sehr spät sieht. Deshalb haben wir auch dort Lampen beschlossen.“\n- **Bei Winterbeginn** leuchten die Lampen an der Unterführung und in der Kurve. Der übrige Weg ist dunkel.\n\n**Zwei weitere Anliegen**\n\nDie Initiative hat einen begründeten Entwurf für ein Landesgesetz mit einer Schätzung der Kosten verfasst. Gemeinden sollen Schulen vor Änderungen an Schulwegen anhören müssen. Die Zeitung hat den Entwurf vorgestellt. Mitglieder der Partei Liste Uferbogen bieten an, die Forderung auf dem Parteitag für das Programm vorzuschlagen. Ein Volksbegehren ist möglich. Es gelten die vereinfachten Regeln aus der Lektion.\n\nAm Uferweg beginnen bald Bauarbeiten. Laut Plan steht der einzige Hinweis auf die Umleitung direkt an der Sperre. Dort muss man bis zur letzten Weggabelung zurückgehen. Das städtische Bauamt bestimmt die Standorte der Schilder. Die Baufirma stellt sie nach seinem Plan auf. Die Stadt veröffentlicht Petitionen auf ihrer Internetseite.\n\n---\n\n**A.** Die Initiative will erreichen, dass der Landtag ihren eigenen Entwurf als Gesetzentwurf behandeln muss. Welchen Weg soll sie wählen? Vergleiche Petition, Demonstration, Volksbegehren und Mitarbeit in einer Partei nach Aufwand, erreichbaren Menschen und verbindlichem Ergebnis. Beziehe den Zeitungsbericht und das Angebot der Parteimitglieder ein. Begründe deine Empfehlung. Formuliere außerdem eine kurze Bitte an die Zeitung oder die Parteimitglieder, die der Initiative auf dem empfohlenen Weg helfen könnte.\n\n**B.** Eine Zeitung plant die Überschrift „Die Lichterkette hat uns alle neuen Lampen gebracht“. Prüfe diese Aussage vom Ergebnis bei Winterbeginn aus rückwärts. Erkläre für beide beleuchteten Stellen, was den jeweiligen Beschluss nachweislich ausgelöst hat oder welche späteren Aktionen als Auslöser ausscheiden und warum. Unterscheide dabei den Beitrag der Petition, des Gesprächs und der Demonstration. Gib an, wie weit das ursprüngliche Ziel erreicht wurde. Nenne außerdem den Monat, in dem der Rat erstmals Lampen beschloss.\n\n**C.** Ein Mitglied der Initiative sagt: „Für ein gutes Foto mussten wir quer über den Weg stehen. Der Umweg war dafür zumutbar.“ Beurteile diese Art der Demonstration. Erkläre die unbeabsichtigte Folge für die Betroffenen. Wäge einen Grund für die Aktion und einen dagegen ab. Stütze beide auf das Material und beziehe mindestens einen Wert ein. Prüfe dabei, ob die Gruppe ihr Anliegen auch mit weniger Nachteilen hätte zeigen können. Begründe deine Entscheidung und nenne eine Bedingung, unter der du anders urteilen würdest.\n\n**D.** Entwirf für die Internetseite der Stadt eine kurze Petition zur geplanten Umleitung. Gib ihr eine Überschrift, die das Anliegen erkennen lässt. Richte sie an die zuständige Stelle, fordere eine konkrete Änderung am Schilderplan und erkläre, wie sie den Rückweg von der Sperre zur Gabelung vermeidet. Rufe zum Mitzeichnen auf. Begründe auch, warum du diese Stelle gewählt hast und wie du eine bestimmte Gruppe für die Petition gewinnen würdest. Erkläre, warum dein Weg diese Gruppe erreicht und das Anliegen sie interessieren könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welcher Weg?**\n\n| Weg | Aufwand | Erreichbare Menschen | Verbindliches Ergebnis |\n|---|---|---|---|\n| Petition | gering (Text schreiben, einreichen, Unterschriften sammeln) | Unterzeichnende und der Petitionsausschuss | Sie muss geprüft und beantwortet werden, aber der Landtag muss den Entwurf nicht als Gesetzentwurf behandeln. |\n| Demonstration | mittel (anmelden, organisieren) | Menschen vor Ort, über die Presse mehr | keines |\n| Volksbegehren | hoch (sehr viele Unterschriften in einer Frist) | Wahlberechtigte im ganzen Land | Bei genug Unterschriften muss sich der Landtag mit dem Entwurf befassen. |\n| Mitarbeit in einer Partei | hoch und langwierig | Parteimitglieder, später Wählerinnen und Wähler | keines, auch ein Programmbeschluss verpflichtet den Landtag nicht |\n\n**Empfehlung: Volksbegehren.** Es ist von diesen vier Wegen der einzige, mit dem die Initiative erzwingen kann, dass der Landtag ihren eigenen Entwurf behandelt. Der Aufwand ist groß, aber der begründete Entwurf mit Kostenschätzung liegt schon vor. Der Zeitungsbericht macht den Entwurf bekannt und kann beim Sammeln helfen, er zählt aber nicht als Unterschrift. Das Parteiangebot kann Helfer und Aufmerksamkeit bringen, ersetzt aber das Volksbegehren nicht, und ob der Parteitag zustimmt, ist offen. Behandeln heißt auch nicht, dass der Landtag das Gesetz beschließen muss.\n\n**Bitte an die Parteimitglieder:** „Könnt ihr uns helfen, Unterschriften für unser Volksbegehren zu sammeln, zum Beispiel mit Infoständen in euren Orten?“\n\n**B. „Die Lichterkette hat uns alle neuen Lampen gebracht“**\n\nDie Überschrift stimmt so nicht. Bei Winterbeginn leuchten Lampen an der Unterführung und in der Kurve.\n\n- **Unterführung:** Der Rat hat sie im **Juni** beschlossen, das war auch der erste Lampenbeschluss. Petition (September), Lichterkette (Oktober) und Gespräch kamen später und scheiden deshalb als Auslöser aus. Was den Beschluss ausgelöst hat, steht nicht im Material.\n- **Kurve:** Laut Ratsbericht führte die **Petition** zur Besichtigung. Im **Gespräch** vor Ort zeigte die Initiative, dass man Fahrräder dort sehr spät sieht, und deshalb wurden die Lampen beschlossen. Die **Demonstration** wird nicht als Grund genannt. Ein Einfluss ist also nicht belegt, ganz ausschließen kann man ihn aber auch nicht.\n- **Ziel:** Nur **teilweise** erreicht. Der ganze Weg sollte beleuchtet sein, aber der übrige Weg ist dunkel.\n\n**C. Beurteilung der Demonstration**\n\n**Unbeabsichtigte Folge:** Der Durchlass war für Rollstühle zu eng, deshalb mussten Betroffene einen Umweg nehmen, und zwei Jugendliche verpassten den Bus. Das war unbeabsichtigt, weil die Gruppe zeigen wollte, wie dunkel es ist, und den engen Durchlass übersehen hatte.\n\n**Dafür:** Meinungs- und Versammlungsfreiheit. Die Kette mit Taschenlampen machte die Dunkelheit sichtbar, und die Zeitung druckte das Foto mit der Forderung.\n\n**Dagegen:** Gleichberechtigung und Rücksicht. Gerade Menschen im Rollstuhl wurden ausgeschlossen, und ihr Schulweg wurde erschwert.\n\n**Weniger Nachteile:** Die Jugendlichen hätten sich am Rand aufstellen oder eine ausreichend breite Lücke lassen können. Auch dann wäre ein Foto mit Taschenlampen im Dunkeln möglich gewesen.\n\n**Urteil:** In dieser Form war die Aktion nicht angemessen. Den Satz, der Umweg sei für ein gutes Foto zumutbar, finde ich falsch: Ein Foto wiegt für mich nicht so schwer wie der Nachteil für Leute, die nicht mitentscheiden konnten, und es ging auch anders. Ich würde anders urteilen, wenn ein breiter, für Rollstühle passierbarer Durchlass frei geblieben wäre.\n\n**D. Petition**\n\n**Überschrift:** Umleitung am Uferweg schon an der Weggabelung ankündigen\n\n**An:** Städtisches Bauamt\n\n**Forderung:** Das Bauamt möge im Schilderplan ein zusätzliches Hinweisschild an der letzten Weggabelung vor der Sperre vorsehen („Uferweg gesperrt, hier Umleitung folgen“). Es soll ab Beginn der Bauarbeiten stehen.\n\n**Begründung:** Bisher steht der einzige Hinweis direkt an der Sperre. Wer dort ankommt, muss bis zur Gabelung zurück. Mit einem Schild an der Gabelung kann man gleich richtig abbiegen und spart sich den Hin- und Rückweg.\n\n**Bitte zeichnet mit, damit das Umleitungsschild schon an der Gabelung steht!**\n\n**Warum das Bauamt:** Es bestimmt die Standorte der Schilder. Die Baufirma stellt sie nur nach seinem Plan auf.\n\n**Unterstützung:** Ich würde Schülerinnen und Schüler ansprechen, die den Uferweg als Schulweg nutzen, über die Schülervertretung und Aushänge mit QR-Code in den Schulen (nach Erlaubnis der Schulleitung). So erreiche ich sie dort, wo sie jeden Tag sind. Es kann sie interessieren, weil sie sonst morgens umkehren müssen und vielleicht zu spät kommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Prüfung „Licht für den Schulweg am Fluss“ ist gemeistert und gespeichert (Bestehensgrenze: 10 Punkte).\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Beteiligungsweg | 3/3 | Alle vier Wege verglichen, das Volksbegehren mit der verbindlichen Befassung begründet, Zeitung und Parteiangebot richtig eingeordnet, passende Bitte formuliert |\n| **B** Wirkung des Protests | 3/3 | Die Überschrift für beide Stellen widerlegt, Beiträge von Petition, Gespräch und Demonstration getrennt, „teilweise erreicht“ und Juni genannt |\n| **C** Urteil zur Aktion | 3/3 | Folge erklärt, Freiheit gegen Gleichberechtigung abgewogen, mildere Form geprüft, klare Bedingung genannt |\n| **D** Petition | 3/3 | Richtige Stelle mit Begründung, konkrete Änderung, Überschrift, Aufruf und ein passender Weg zur Zielgruppe |\n\n**Vergleich mit der Musterlösung**\n\n- **Zu A:** Eine Ergänzung: Übernimmt der Landtag den Entwurf aus einem erfolgreichen Volksbegehren nicht rechtzeitig unverändert, folgt ein **Volksentscheid**. Dann stimmen die Wahlberechtigten selbst darüber ab. Das macht den Weg noch stärker. In deiner Antwort hat dafür kein Punkt gefehlt.\n- **Zu B:** Die Musterlösung sieht es wie du: Ob das Foto den Ratsbeschluss beeinflusst hat, bleibt offen.\n- **Zu C:** Auch das Gegenurteil wäre möglich: Der Umweg wäre bei einer einmaligen Aktion gerade noch zumutbar, weil sie auf eine tägliche Gefahr hinweist. Entscheidend ist die Begründung, und deine ist stimmig.\n\nAls Nächstes kommt **„Die Aufgaben freier Medien in der Demokratie erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 15.9
+   }
+  }
+ ]
+}

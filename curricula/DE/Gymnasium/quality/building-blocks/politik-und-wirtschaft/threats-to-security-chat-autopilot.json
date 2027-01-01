@@ -1,0 +1,1124 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "df579c3c-4f52-57e8-bd5e-367dd10aab56",
+ "label": "threats-to-security",
+ "title": "Was Sicherheit bedroht",
+ "taskId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+ "contentSha256": "sha256:ed7c313028a344cba5fb4430e229503f79343857b8bfbbc6ebd04f7f9ceaa2cf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:01880af8cc06ff1a67006f61c1e285b74b84a1b5cd77b0adeff61affb49d928d",
+   "sha256": "sha256:f207329b8042e3cc91a9638eab4848ad47b2d7c904d8f61c8dd2c017741dd484",
+   "bytes": 472666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+   "chosenBy": "backend",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+     "completed": true,
+     "turn": 35,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+     "completed": true,
+     "turn": 40,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+     "completed": true,
+     "turn": 44,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 36,
+   "conversation": 7,
+   "stoppedAtGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 37,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c33d0632844784ad4b8bc10604a76756eae7d8138419c5b998da7d48b647977",
+    "rubricRevision": "sha256:f5022334cdb6e083255f09354f89fb080a4f00fd43fdd318fa51a6927901de8e",
+    "fingerprint": "sha256:3dad6893a535007533d976791817ac26a63d6f0fc38f0dca8987cf1c4f36b828",
+    "passedAt": "2027-01-01T11:28:35.896579Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c33d0632844784ad4b8bc10604a76756eae7d8138419c5b998da7d48b647977",
+    "rubricRevision": "sha256:f5022334cdb6e083255f09354f89fb080a4f00fd43fdd318fa51a6927901de8e",
+    "fingerprint": "sha256:3dad6893a535007533d976791817ac26a63d6f0fc38f0dca8987cf1c4f36b828",
+    "passedAt": "2027-01-01T11:28:35.896579Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+   "toTitle": "Völkerrecht auf einen Fall anwenden",
+   "to": {
+    "block": "what-international-law-can-achieve",
+    "unitId": "b5984c1f-297e-5d37-a058-ac177bf55e68"
+   },
+   "turn": 46,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:25:05.041Z",
+   "endedAt": "2027-01-01T11:26:05.383Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:26:06.827Z",
+   "endedAt": "2027-01-01T11:28:43.475Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d": "Sicherheitsrisiken mit einem weiten Begriff untersuchen",
+  "9733dfc3-e2ca-517d1-1491-4553bae768f5": "Fragile Staatlichkeit prüfen",
+  "27700e81-372a-5eb45-f0a7-b02d1c00cebb": "Terrorismus erklären und Gegenmittel beurteilen",
+  "8939057f-d288-5fe9-9d71-9cb50e66e0a0": "Die Wahl im trockenen Westtal",
+  "795106d0-96a5-50cf7-0913-290f3a987e5e": "Völkerrecht auf einen Fall anwenden",
+  "c472b910-1d13-5f1d-859e-e9b97e556652": "Neue Abwehranlagen in Eska und Meven",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.8747,
+  "learnerUsd": 0.1674,
+  "totalUsd": 1.0421
+ },
+ "startedAt": "2027-01-01T11:25:05.041Z",
+ "finishedAt": "2027-01-01T11:28:43.475Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sicherheitsdilemma**\n\n1. Vorher schrecken sich beide ab: Wer angreift, muss mit einem schweren Gegenschlag rechnen.\n2. Eska baut Abwehr, um seine Städte zu schützen. Damit erwartet Eska weniger Schäden durch Mevens Gegenschlag.\n3. Aus Mevens Sicht wirkt sein Gegenschlag dann weniger abschreckend. Eska könnte einen Angriff eher wagen. Deshalb erweitert Meven seine Abwehr.\n4. Nun erwartet Meven weniger Schäden durch Eskas Gegenschlag. Aus Eskas Sicht schreckt dieser Meven also schlechter ab, und Eska bestellt erneut.\n\nBeide wollen sich nur schützen, machen damit aber die andere Seite unsicherer. Weil keine übergeordnete Macht Schutz garantiert und man die Absichten des anderen nicht sicher kennt, rüstet jeder selbst nach.\n\nTechnische Grenze: Die Abwehranlagen können keine Ziele im Nachbarland angreifen. Bedrohlich wirken sie nur, weil sie den Gegenschlag des anderen abschwächen und so die Raketen, die der Staat ohnehin hat, \"risikoärmer\" einsetzbar machen.\n\n**B. Wirtschaftliche Abhängigkeit**\n\nWeg: eigene Bestellung → die andere Seite fürchtet stärker einen Angriff und rüstet nach → die Spannung steigt bis zur akuten Kriegsgefahr → beide schließen den einzigen Grenzübergang → die Ersatzteile aus dem Nachbarstaat bleiben aus → die eigenen Kraftwerke müssen abgeschaltet werden.\n\nBaustopp: Weil beide Staaten so getroffen würden, schadet weiteres Rüsten auch dem, der rüstet. Beide haben also ein Interesse, die Eskalation zu bremsen. Die Kontrollen geben einen zusätzlichen Grund: Ein heimlicher Verstoß könnte entdeckt werden, und man kann selbst prüfen, ob der andere sich an die Zusage hält. Man muss also nicht auf Verdacht nachrüsten.\n\nÄnderung: Meven legt sich einen großen Vorrat an den Ersatzteilen aus Eska an, Eska nicht. Dann kommt Meven bei geschlossener Grenze länger aus, Eska bleibt aber auf die Lieferungen angewiesen.\n\n**C. Eskas Aufschub**\n\nRealismus: Beleg ist die öffentliche militärische Hilfszusage des Bündnispartners, die beide für glaubwürdig halten. Sie verschiebt das Machtverhältnis zugunsten Eskas. Meven wird eher abgeschreckt, und Eska braucht die zusätzliche Abwehr weniger dringend.\n\nInstitutionalismus: Beleg ist der gemeinsame Besuch, der ein Warenlager ergab. Das vereinbarte Verfahren hat den Verdacht überprüfbar ausgeräumt, also gibt es für diese Bestellung keinen Anlass mehr.\n\nUnmittelbarer Auslöser: wahrscheinlich das Ergebnis des Besuchs. Am Montag gab es die Zusage schon, und Eska hielt trotzdem an der Bestellung fest. Erst nach dem Besuch, am Mittwoch, wird verschoben. Über das Bündnis lässt sich sagen: Es hat allein nicht gereicht. Ob es trotzdem mitgeholfen hat, weil Eska sich insgesamt sicherer fühlt, kann man aus den Vermerken weder belegen noch ausschließen.\n\nBedingung: Eska schiebt weiter auf, solange keine weiteren verdächtigen Baustellen gemeldet werden.\n\n**D. Die zwei Vorschläge**\n\nDie Behauptung stimmt so nicht. Zusammenarbeit allein legt die Theorie nicht fest, es kommt darauf an, wie sie wirken soll.\n- Schutz ist realistisch: Eska arbeitet mit dem Partner zusammen, um militärisch stärker zu sein und Meven abzuschrecken.\n- Auskunft ist institutionalistisch: Die Gegner arbeiten selbst nach Regeln zusammen, um Absichten durchschaubar zu machen.\n\nMehrwert Schutz: Die Zusage gibt es schon, die Übungen machen sie aber praktisch umsetzbar und für Meven noch glaubwürdiger. Risiko: Meven könnte sich trotz der Information bedroht fühlen und wieder rüsten.\n\nMehrwert Auskunft: Die Kontrollen greifen erst bei Verdacht. Die Stelle bekommt die Pläne schon vor Baubeginn, sodass ein falscher Verdacht wie beim Warenlager gar nicht erst zu einer Bestellung führen muss.\n\nEntscheidung: **Auskunft.** Im Fall entsteht die Gefahr vor allem daraus, dass Bauten des anderen als Bedrohung gedeutet werden (Sicherheitsdilemma, Zeitungsbericht). Dagegen hilft frühe Information am besten. Abschreckung ist durch die Raketen und die glaubwürdige Zusage schon vorhanden, daher bringen Übungen weniger Zusätzliches.\n\nAnders würde ich mich entscheiden, wenn Meven die Zusage des Bündnispartners nicht mehr für glaubwürdig hielte und gleichzeitig Angriffsvorbereitungen erkennen ließe, etwa durch verweigerte Kontrollen. Dann wäre Abschreckung wichtiger, also der Vorschlag Schutz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Du hast die Prüfung bestanden.** „Neue Abwehranlagen in Eska und Meven“ ist geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Sicherheitsdilemma** | 3/3 | Du hast für beide Seiten gezeigt, wie bessere Abwehr die Abschreckung des anderen schwächt, und die technische Grenze benannt. |\n| **B. Abhängigkeit** | 3/3 | Die Kette von der Bestellung bis zu den abgeschalteten Kraftwerken ist vollständig. Baustopp, Kontrollen und Vorratsbeispiel passen. |\n| **C. Aufschub** | 3/3 | Du hast beide Deutungen belegt und sauber getrennt, was die Vermerke zeigen und was offen bleibt. |\n| **D. Vorschläge** | 3/3 | Du hast nach der Wirkungsweise zugeordnet, beide Zusatznutzen abgewogen und eine konkrete Bedingung genannt. |\n\n**Zum Vergleich mit der Musterlösung** (kein Punktabzug):\n- **Bei B** ließe sich noch genauer sagen, wie die Lage akut wird: Eine Seite könnte aus Angst vor einem Angriff erwägen, selbst zuerst anzugreifen.\n- **Bei D** hat die gemeinsame Stelle eine Schwäche: Sie hilft nur, wenn beide brauchbare Pläne vorlegen. Auch die Wahl „Schutz“ wäre bei guter Begründung voll gezählt worden, weil eine Zusage allein noch nicht zeigt, dass die Verteidigung im Ernstfall klappt.\n\nAls Nächstes sind **2 Lernkarten** fällig, danach geht es mit „Sicherheitsrisiken mit einem weiten Begriff untersuchen“ weiter. Ist es in Ordnung weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 17
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir weitermachen: Aus dieser Lerneinheit sind **2 Lernkarten** fällig. Übe sie bitte in der Kartenansicht.\n\nWenn du fertig bist, sag einfach „weiter“. Dann geht es mit deinem Lernziel **„Sicherheitsrisiken mit einem weiten Begriff untersuchen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9733dfc3-e2ca-517d1-1491-4553bae768f5"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "df579c3c-4f52-57e8-bd5e-367dd10aab56",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 23,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Sicherheitsrisiken mit einem weiten Begriff untersuchen**\n\nDie Leitfrage lautet: **Warum fährt die Fischerin Mira zum ersten Mal mit einem Kriegsschiff als Begleitung aufs Meer?**\n\nDer Fall ist erfunden:\n\n- Das Wasser vor der Küste von Miras Staat ist seit Jahren ungewöhnlich warm. Die Fische halten sich fast nur noch in einer kühlen Meeresrinne auf.\n- Auf den alten Fangplätzen reicht der Fang kaum noch für Treibstoff und Löhne.\n- Miras Staat und ein Nachbarstaat streiten, wer in der Rinne den Fischfang regeln darf. Beide schicken Kriegsschiffe zum Schutz ihrer Boote.\n- Ein Schiff gibt einen Warnschuss ab.\n- Danach verdächtigen sich die Fischereiverbände beider Länder und beenden ihre gemeinsamen Absprachen über Fangzeiten.\n\nDafür hilft eine Unterscheidung:\n\n- Der **enge Sicherheitsbegriff** fragt vor allem, ob ein Staat sein Gebiet und seine politische Unabhängigkeit gegen militärische Angriffe schützen kann.\n- Der **weite Sicherheitsbegriff** bezieht auch die Lebensbedingungen der Menschen ein.\n\n**Dein erster Versuch:** Wessen Sicherheit ist hier wodurch bedroht, und wie hängen die Probleme miteinander zusammen?\n\nSchreib einfach, was dir einfällt, Stichworte reichen für den Anfang. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9733dfc3-e2ca-517d1-1491-4553bae768f5"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bedroht sind vor allem die Lebensgrundlagen der Fischer wie Mira (durch das warme Wasser weniger Fang, also kaum Geld für Treibstoff und Löhne) und durch den Warnschuss auch ihr Leben auf See. Ich denke, das hängt als Kette zusammen: Die Fische ziehen in die Rinne, beide Staaten streiten darum und schicken Kriegsschiffe, und danach misstrauen sich auch die Verbände und beenden die Absprachen, was den Konflikt und die Überfischung wohl noch verschärfen kann.",
+   "coach": [
+    "Das ist ein guter Start. Du sagst klar, **wessen** Lebensgrundlage und Leben bedroht sind und **wodurch**. Auch deine Kette vom warmen Wasser bis zu den abgebrochenen Absprachen stimmt.\n\nZwei Ergänzungen:\n\n- **Überfischung** ist eine plausible Vermutung, der Fall belegt sie aber nicht. Dein „wohl“ passt deshalb gut.\n- **Offen ist noch die Sicherheit der Staaten.** Du nennst ihren Streit und ihre Kriegsschiffe, aber noch nicht, was für sie selbst auf dem Spiel steht.\n\nProbier das jetzt an einem neuen, erfundenen Fall aus.\n\n### Als die Pumpen stillstanden\n\nIn einem erfundenen Land legt ein Angriff auf das Datennetz eines Stromversorgers mehrere Kraftwerke lahm. Wer den Angriff verübt hat, ist unbekannt.\n\nIn einer Flussstadt fallen die Pumpen der Kläranlage aus. Ungeklärtes Abwasser gelangt in den Fluss. Die Stadt untersagt das Baden. Viele Gäste reisen ab. Einige Hotels können ihren Beschäftigten bald keinen Lohn mehr zahlen.\n\nDie Stadt verteilt die wenigen verfügbaren Stromerzeuger zunächst an Krankenhäuser. Im Internet verbreitet sich die falsche Nachricht, die Bürgermeisterin habe die Geräte an Hotels von Bekannten gegeben. Daraufhin hindern aufgebrachte Menschen einen städtischen Lastwagen daran, einen inzwischen verfügbaren Stromerzeuger zur Kläranlage zu bringen.\n\nAuch die Armee meldet einen Ausfall. Ohne Strom kann sie einen Teil des Luftraums vorübergehend nicht überwachen. Hinweise auf einen bevorstehenden Angriff mit Flugzeugen gibt es nicht.\n\n**a)** Nenne je eine konkrete Gefahr für die Menschen in der Stadt und für den Staat. Erkläre, welche davon schon mit dem engen Sicherheitsbegriff sichtbar wird.\n\n**b)** Zeige an der Kläranlage, wie ein ökologisches, ein wirtschaftliches und ein gesellschaftliches Risiko entstehen. Erkläre, wie das Verhalten am Lastwagen die ursprüngliche Umweltgefahr verlängert.\n\n**c)** Ein Kommentator schreibt: „Jetzt wissen wir, dass eine fremde Armee den Stromausfall verursacht hat.“ Prüfe seinen Schluss. Nenne eine zusätzliche Angabe, die seine Vermutung stützen würde.\n\n**d)** Denke rückwärts. Am nächsten Tag läuft die Kläranlage wieder, obwohl die Kraftwerke noch stillstehen. Erkläre anhand des Materials, was sich geändert haben könnte und welche Gefahr dadurch noch nicht beseitigt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Für die Menschen in der Stadt: Durch den Ausfall der Pumpen kommt Abwasser in den Fluss, das kann krank machen, und einigen Beschäftigten in den Hotels fällt der Lohn weg. Für den Staat: Die Armee kann einen Teil des Luftraums nicht überwachen, ein Angriff würde also vielleicht zu spät bemerkt. Diese Gefahr sieht man schon mit dem engen Begriff, weil es um den militärischen Schutz des Gebiets geht, auch wenn gerade nichts auf einen Angriff hinweist. Die verschmutzte Flussstelle und die Löhne erfasst erst der weite Begriff.\n\n**b)**\n- Ökologisch: Stromausfall → Pumpen stehen → ungeklärtes Abwasser fließt in den Fluss → Wasser und Lebewesen werden belastet.\n- Wirtschaftlich: Badeverbot → Gäste reisen ab → Hotels nehmen weniger ein → Löhne können nicht gezahlt werden.\n- Gesellschaftlich: Falschnachricht über die Bürgermeisterin → Misstrauen gegen die Stadt → Menschen blockieren den Lastwagen.\n\nDurch die Blockade kommt der Stromerzeuger nicht zur Kläranlage. Die Pumpen stehen länger still, also fließt weiter Abwasser in den Fluss. Damit dauern wahrscheinlich auch Badeverbot und Lohnprobleme länger.\n\n**c)** Der Schluss ist nicht belegt. Bekannt ist nur, dass es einen Angriff auf das Datennetz gab, aber nicht, wer es war. Es könnten auch Kriminelle oder einzelne Hacker gewesen sein. Dass auch die Armee betroffen ist, zeigt nur die Folge und nicht den Täter. Stützen würde seine Vermutung z. B., wenn IT-Fachleute die Spuren der Schadsoftware zu Rechnern einer Einheit der fremden Armee zurückverfolgen könnten. Auch das müsste man noch prüfen.\n\n**d)** Wahrscheinlich konnte der Lastwagen doch noch durchfahren, z. B. weil die Stadt die Falschnachricht widerlegt hat, und die Pumpen laufen jetzt mit dem Stromerzeuger. Sicher ist das nicht, es könnte auch eine andere Notversorgung sein. Nicht beseitigt ist auf jeden Fall die Lücke bei der Luftraumüberwachung, falls die Armee keinen eigenen Ersatzstrom bekommen hat. Außerdem ist das schon eingeleitete Abwasser noch im Fluss, und solange die Kraftwerke stillstehen, kann die Kläranlage wieder ausfallen, wenn dem Stromerzeuger z. B. der Treibstoff ausgeht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das war stark. Du hast das Lernziel „Sicherheitsrisiken mit einem weiten Begriff untersuchen“ erreicht, und es ist gespeichert.**\n\n- **a)** Du trennst sauber zwischen den Gefahren für die Menschen und für den Staat. Richtig ist auch, dass der enge Begriff die Überwachungslücke erfasst, obwohl kein Angriff in Sicht ist. Damit ist die vorhin offene Seite der Staaten geklärt.\n- **b)** Alle drei Ketten sind klar, und du zeigst, wie die Blockade die Verschmutzung verlängert.\n- **c)** Du unterscheidest richtig zwischen Folge und Täter und nennst einen passenden Beleg, ohne ihn schon für sicher zu halten.\n- **d)** Du kennzeichnest deine Erklärung als Vermutung und siehst, dass mit der laufenden Kläranlage nicht alle Gefahren weg sind.\n\nEin Gedanke zum Mitnehmen: Die Überwachungslücke und das Abwasser haben **dieselbe Ursache**, den Stromausfall. So kann ein einziger Angriff auf ein Datennetz militärische und zivile Risiken zugleich auslösen.\n\nJetzt ist **1 Lernkarte** fällig, danach käme **„Fragile Staatlichkeit prüfen“**. Wollen wir so weitermachen, oder hast du noch Fragen zu diesem Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein heutiges Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27700e81-372a-5eb45-f0a7-b02d1c00cebb"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "df579c3c-4f52-57e8-bd5e-367dd10aab56",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 26,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fragile Staatlichkeit prüfen\n\nDas Ziel gehört zum Abschnitt „Was Sicherheit bedroht“. Hier ein Fall aus dem erfundenen Land Tavin:\n\n> Ein Gericht hat entschieden, dass eine Gemeinde ihren Sportplatz zurückbekommt. Ein Unternehmer hatte ihn eingezäunt. Als der Gerichtsvollzieher das Tor öffnen lassen will, schicken ihn bewaffnete Wachleute fort. Auch die Polizei traut sich nicht auf das Gelände.\n\n**Wie viel Macht hat der Staat hier noch? Und was müsstest du außerdem wissen, um zu beurteilen, ob Tavin insgesamt ein fragiler Staat ist?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht fertig sein. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27700e81-372a-5eb45-f0a7-b02d1c00cebb"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier hat der Staat wenig Macht, weil er sein eigenes Gerichtsurteil nicht durchsetzen kann und die bewaffneten Wachleute stärker sind als Gerichtsvollzieher und Polizei. Für das ganze Land müsste ich aber wissen, ob das ein Einzelfall ist oder oft und in vielen Regionen passiert, und ob der Staat sonst noch für Sicherheit und Dinge wie Schulen oder Gesundheit sorgen kann.",
+   "coach": [
+    "Das ist gut begründet. Du machst die Schwäche daran fest, dass der Staat sein eigenes Urteil gegen die Bewaffneten nicht durchsetzen kann. Außerdem schließt du nicht vorschnell von einem Ort auf das ganze Land.\n\nDu hast damit zwei Prüffragen angesprochen:\n- **Autorität:** Kann der Staat sein Gewaltmonopol durchsetzen?\n- **Leistungsfähigkeit:** Setzt er Entscheidungen um und erfüllt er öffentliche Aufgaben?\n\nDazu kommt eine dritte, die **Legitimität:** Wie weit erkennt die Bevölkerung die staatliche Herrschaft an oder duldet sie zumindest?\n\nWende das jetzt auf einen neuen Fall an.\n\n### Wer versorgt das Bergland?\n\nEine Untersuchung im erfundenen Land Rovin vergleicht das Bergland und die Ebene.\n\n| Beobachtung | Bergland | Ebene |\n|---|---|---|\n| Bewaffnete Gruppen | Eine Gruppe kassiert an Straßen Geld. Die Polizei hat vergeblich versucht, sie daran zu hindern. | Die Polizei hat alle bekannten bewaffneten Straßensperren beseitigt. |\n| Trinkwasser | Ein unabhängiger Hilfsverein liefert allen Dörfern Wasser. Die staatliche Wasserbehörde hat ihre Arbeit eingestellt. | Die staatliche Wasserbehörde versorgt alle Orte regelmäßig. |\n| Anerkennung | In einer anonymen Befragung erkennt eine deutliche Mehrheit das Recht der Regierung zu regieren an. | In derselben Befragung bestreitet eine deutliche Mehrheit dieses Recht. |\n\nDie Befragten wurden so ausgewählt, dass sie die Bevölkerung ihres jeweiligen Gebiets gut abbilden. Über andere öffentliche Aufgaben enthält die Untersuchung keine Angaben.\n\n**a)** Vergleiche beide Gebiete nach Autorität, Leistungsfähigkeit und Legitimität. Erkläre jeweils, welche Beobachtung dein Urteil trägt.\n\n**b)** Ein Minister sagt: „Überall bekommen die Menschen Trinkwasser. Das beweist, dass unsere Verwaltung im ganzen Land funktioniert.“ Prüfe seine Aussage und nenne eine Grenze deines eigenen Urteils über die Verwaltung.\n\n**c)** Eine Mitarbeiterin fasst den Bericht so zusammen: „Gerade dort, wo der Staat die Straßen kontrolliert, hat er ein besonders großes Problem mit seiner Herrschaft.“ Erschließe, welches Problem sie meint. Erkläre, warum ihre Aussage kein Widerspruch ist.\n\n**d)** Im folgenden Jahr meldet die Regierung, ihre Autorität im Bergland sei deutlich gestiegen. Beschreibe eine Beobachtung, die diese Meldung stützen würde. Erkläre, warum die Rückkehr der Wasserbehörde allein dafür nicht ausreicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich**\n\n- **Autorität:** Im Bergland ist sie schwach, weil eine bewaffnete Gruppe an Straßen Geld kassiert und die Polizei sie nicht daran hindern konnte. In der Ebene ist sie in diesem Punkt stärker, weil die Polizei alle bekannten Sperren beseitigt hat.\n- **Leistungsfähigkeit:** Beim Trinkwasser ist der Staat im Bergland schwach, weil die Wasserbehörde nicht mehr arbeitet. Das Wasser kommt zwar an, aber vom Hilfsverein. In der Ebene leistet der Staat das selbst und regelmäßig.\n- **Legitimität:** Im Bergland ist sie höher, weil eine deutliche Mehrheit das Recht der Regierung zu regieren anerkennt. In der Ebene ist sie niedrig, weil eine deutliche Mehrheit es bestreitet.\n\n**b) Der Minister**\n\nSeine Aussage stimmt so nicht. Dass alle Wasser bekommen, sagt noch nicht, wer es liefert. Im Bergland macht das der Hilfsverein, die staatliche Behörde hat aufgehört. Nur für die Ebene belegt die Untersuchung, dass die Wasserverwaltung funktioniert.\n\nGrenze meines Urteils: Ich kann nur etwas über die Wasserversorgung (und die Polizei an den Straßen) sagen. Ob Schulen, Gesundheit oder Gerichte funktionieren, weiß ich nicht, also kann ich nicht die ganze Verwaltung beurteilen.\n\n**c) Die Mitarbeiterin**\n\nSie meint die Ebene: Dort kontrolliert die Polizei die Straßen, aber die Mehrheit bestreitet, dass die Regierung regieren darf. Das Problem ist also die Legitimität. Es ist kein Widerspruch, weil Autorität und Legitimität zwei verschiedene Dinge sind. Ein Staat kann sich mit Polizei durchsetzen, ohne dass die Menschen seine Herrschaft für berechtigt halten.\n\n**d) Höhere Autorität im Bergland**\n\nStützen würde die Meldung zum Beispiel, wenn die Polizei die Straßensperren der Gruppe beseitigt hat und auch Monate später dort niemand mehr Geld kassiert, ohne dass die Gruppe einfach auf andere Straßen ausgewichen ist.\n\nDie Rückkehr der Wasserbehörde reicht nicht, weil sie vor allem die Leistungsfähigkeit zeigt. Sie könnte auch zurückkommen, während die Gruppe weiter kassiert, vielleicht sogar nur, weil die Gruppe es erlaubt. Dann hätte der Staat sein Gewaltmonopol immer noch nicht durchgesetzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Fragile Staatlichkeit prüfen“ hast du gemeistert, und das ist gespeichert.**\n\n- **Getrennt geprüft:** Du hast für beide Gebiete jede der drei Fragen mit einer Beobachtung belegt.\n- **Versorgung und Verwaltung:** Dass Wasser ankommt, heißt noch nicht, dass der Staat es liefert. Du hast dein Urteil außerdem klar auf das begrenzt, was die Untersuchung zeigt.\n- **Autorität und Legitimität:** Du hast richtig erklärt, warum ein Staat sich durchsetzen kann, ohne als berechtigt anerkannt zu sein.\n- **Stärkere Autorität:** Besonders gut war, dass du auch an ein Ausweichen der Gruppe auf andere Straßen gedacht hast.\n\nFür ein Gesamturteil lässt sich daraus mitnehmen: Keins der beiden Gebiete ist in allem stärker. Die Ebene liegt bei Straßenkontrolle und Wasser vorn, das Bergland bei der Anerkennung.\n\nAls Nächstes ist in diesem Abschnitt **1 Lernkarte** fällig. Danach folgt „Terrorismus erklären und Gegenmittel beurteilen“. **Ist es okay, so weiterzumachen, oder hast du noch Fragen zum Bergland-Fall?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9733dfc3-e2ca-517d1-1491-4553bae768f5",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann geht es mit dem Thema Terrorismus los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "df579c3c-4f52-57e8-bd5e-367dd10aab56",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Terrorismus erklären und Gegenmittel beurteilen\n\nAuch hier geht es um Sicherheit, diesmal um Gewalt, mit der eine Gruppe politisch etwas erzwingen will. Der Fall spielt im erfundenen Land Vela:\n\n> Nach einem Anschlag auf ein Jugendzentrum fordert eine bewaffnete Gruppe die Regierung auf, alle gemeinsamen Schulen zweier Sprachgemeinschaften zu schließen.\n\n**Warum greift die Gruppe ein Jugendzentrum an, wenn sie über Schulen bestimmen will?**\n\nSchreib deine erste Vermutung auf, sie muss noch nicht fertig sein. Wenn du möchtest, erkläre ich dir auch zuerst, was Terrorismus ausmacht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "795106d0-96a5-50cf7-0913-290f3a987e5e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Gruppe will mit dem Anschlag vor allem Angst verbreiten, also nicht nur die Opfer treffen, sondern alle, die ihre Kinder an gemeinsame Orte schicken. So will sie Druck auf die Regierung machen, damit diese die gemeinsamen Schulen aus Angst vor weiteren Anschlägen schließt.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du unterscheidest zwischen den unmittelbar Getroffenen und den vielen anderen, die Angst bekommen sollen. Über deren Angst soll Druck auf die Regierung entstehen, damit sie die Schulen schließt. Ob das gelingt, ist damit noch offen.\n\nFür den nächsten Schritt brauchst du noch ein paar Begriffe:\n\n- **Terrorismus:** gezielte Gewalt oder deren Androhung, besonders gegen Unbeteiligte, um über die Angst eines größeren Publikums politische Ziele zu erreichen.\n- **Ideologie:** das Gedankengebäude, mit dem eine Gruppe die Lage deutet und ihr Vorgehen rechtfertigen will.\n- **Wege in eine Gruppe:** Man unterscheidet den ersten Kontakt, den Beweggrund und den letzten Anstoß.\n- **Gegenmittel:** Strafverfolgung durch Polizei und Justiz, Vorbeugung gegen Unterstützung und Beitritt sowie militärische Mittel, also der Einsatz von Streitkräften.\n\nJetzt ein neuer Fall.\n\n### Die Drohung gegen das Musikfest\n\nIm erfundenen Land Orin soll ein großes Musikfest stattfinden. Eine Gruppe droht öffentlich mit Gewalt gegen die Gäste, falls die Regierung eine gerichtlich verurteilte Anführerin der Gruppe nicht freilässt. Viele Gäste geben daraufhin ihre Karten zurück. Die Veranstalter bitten die Regierung, auf die Forderung einzugehen.\n\nDie Gruppe behauptet in ihren Nachrichten, die Regierung lasse alle Menschen aus den ehemaligen Bergbauorten im Stich. Sie verspricht neuen Mitgliedern eine bezahlte Aufgabe und einen festen Platz in ihrer Gemeinschaft.\n\nEin früheres Mitglied berichtet: „Mein Bruder nahm mich zu einem Treffen mit. Ich suchte damals vor allem Arbeit. Als meine letzte Bewerbung abgelehnt wurde, sagte ich zu.“\n\nDie Polizei hat Hinweise auf die Verantwortlichen für die Drohung. Eine Zeugin fürchtet Vergeltung. Die Gruppe kontrolliert kein Gebiet. Die Stadt kann zusätzliche Ausbildungsplätze in den ehemaligen Bergbauorten anbieten. Die Armee könnte mit Genehmigung der zuständigen Stellen das weitläufige Festgelände bewachen. Bewaffnete Kontrollen an allen Eingängen könnten weitere Gäste abschrecken. Alle genannten Maßnahmen sind im Modell rechtlich zulässig.\n\n**a)** Erkläre das politische Ziel der Gruppe und den Weg, auf dem die Drohung Druck erzeugt. Zeige, warum schon eine Drohung hier als terroristisches Mittel wirkt. Mit welcher Deutung der Lage will die Gruppe ihr Vorgehen rechtfertigen?\n\n**b)** Unterscheide im Bericht des früheren Mitglieds den ersten Kontakt, den Beweggrund und den letzten Anstoß. Erkläre, welcher Teil der Werbung zu seinem Bericht passt und was über die Wirkung der übrigen Werbung offenbleibt.\n\n**c)** Die Stadt möchte vor allem die Rückgabe weiterer Karten verhindern. Vergleiche dafür geschützte Zeugenaussagen und Ermittlungen, zusätzliche Ausbildungsplätze und die Bewachung durch die Armee. Erkläre für jedes Mittel eine mögliche Wirkung und eine Grenze.\n\n**d)** Der Festleiter schlägt vor, das gesamte zusätzliche Geld für die Bewachung auszugeben. Beurteile seinen Vorschlag. Wäge den Schutz der Gäste gegen eine mögliche unerwünschte Wirkung ab. Nenne eine Bedingung, unter der dein Urteil anders ausfiele."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ziel und Druckweg**\n\n- **Politisches Ziel:** Die Gruppe will die Regierung zwingen, die gerichtlich verurteilte Anführerin freizulassen.\n- **Druckweg:** Drohung gegen die Gäste → Angst bei Gästen und Öffentlichkeit → Rückgabe von Karten, das Fest ist in Gefahr → die Veranstalter bitten die Regierung nachzugeben → Druck auf die Regierung.\n- **Warum schon die Drohung wirkt:** Sie richtet sich gegen Unbeteiligte, die mit dem Urteil nichts zu tun haben. Es muss noch nichts passiert sein, weil allein die Angst ihr Verhalten ändert, wie man an den zurückgegebenen Karten sieht. Ob die Regierung nachgibt, ist aber offen.\n- **Deutung zur Rechtfertigung:** Die Regierung lasse alle Menschen aus den ehemaligen Bergbauorten im Stich. Das ist eine Behauptung der Gruppe und rechtfertigt die Drohung nicht.\n\n**b) Der Bericht**\n\n- **Erster Kontakt:** Der Bruder nimmt die Person zu einem Treffen mit.\n- **Beweggrund:** Sie sucht Arbeit.\n- **Letzter Anstoß:** Die letzte Bewerbung wird abgelehnt.\n\nZum Bericht passt das Versprechen einer bezahlten Aufgabe. Ob der versprochene feste Platz in der Gemeinschaft oder die Erzählung vom Im-Stich-Lassen bei der Person gewirkt haben, bleibt offen, weil sie davon nichts sagt. Aus einem einzelnen Bericht kann man auch nicht schließen, warum andere beitreten.\n\n**c) Vergleich der Mittel (Ziel: keine weiteren Rückgaben)**\n\n| Mittel | Mögliche Wirkung | Grenze |\n|---|---|---|\n| Geschützte Zeugenaussage und Ermittlungen | Die Verantwortlichen können gefasst und vor Gericht gestellt werden. Dann wirkt die Drohung weniger glaubhaft und die Gäste haben weniger Angst. | Das kann länger dauern als bis zum Fest. Die Zeugin fürchtet Vergeltung und sagt vielleicht nicht aus, und Hinweise sind noch keine Beweise. |\n| Ausbildungsplätze | Wer vor allem Arbeit sucht, hat eine Alternative und tritt seltener bei. Die Erzählung der Gruppe verliert an Überzeugung. | Wirkt erst langfristig und schützt das Fest kaum. Überzeugte Mitglieder erreicht man damit wahrscheinlich nicht. |\n| Bewachung durch die Armee | Das große Gelände ist schnell geschützt, ein Anschlag wird schwerer und manche Gäste fühlen sich sicherer. | Bewaffnete Kontrollen können Gäste auch abschrecken. Die Gruppe selbst und die Ursachen bleiben bestehen, absolute Sicherheit gibt es nicht. |\n\n**d) Vorschlag des Festleiters**\n\nIch halte es für falsch, das **gesamte** zusätzliche Geld für die Bewachung auszugeben. Für die Bewachung spricht, dass der Schutz der Gäste dringend ist und nur sie (von den drei Mitteln) direkt beim Fest wirkt. Dagegen spricht, dass sichtbar bewaffnete Kontrollen an allen Eingängen weitere Gäste abschrecken können. Dann hätte die Gruppe trotzdem erreicht, dass das Fest leidet. Außerdem bliebe nichts für den Zeugenschutz und die Ermittlungen, die an der Quelle der Drohung ansetzen, und nichts für die Vorbeugung.\n\nIch würde das Geld aufteilen: zuerst ein ausreichender, möglichst zurückhaltender Schutz am Fest und der Schutz der Zeugin, ein Teil für Ausbildungsplätze.\n\n**Anderes Urteil:** Wenn es konkrete Hinweise auf einen unmittelbar geplanten Anschlag gäbe, der nur durch umfassende Bewachung verhindert werden kann, und für den Zeugenschutz und die Ermittlungen schon anderes Geld da wäre, würde ich das zusätzliche Geld ganz für die Bewachung verwenden, auch wenn dann einige Gäste wegbleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Terrorismus erklären und Gegenmittel beurteilen“ hast du gemeistert, und das ist gespeichert.**\n\n- **Ziel und Druckweg:** Du hast die Kette von der Drohung über die Angst und die Kartenrückgaben bis zum Druck auf die Regierung klar erklärt. Die Deutung der Gruppe hast du als bloße Behauptung erkannt.\n- **Anwerbung:** Kontakt, Beweggrund und Anstoß hast du sauber getrennt. Gut war auch, dass du offengelassen hast, was der Bericht nicht belegt.\n- **Gegenmittel:** Für alle drei Mittel hast du eine Wirkung und eine Grenze genannt.\n- **Urteil:** Du hast Schutz und Abschreckung gegeneinander abgewogen und eine klare Bedingung für ein anderes Ergebnis genannt.\n\nEin Tipp für noch stärkere Urteile: Sag ausdrücklich, **welcher Wert** für dich den Ausschlag gibt, zum Beispiel Sicherheit oder Freiheit.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Die Wahl im trockenen Westtal“** mit maximal 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Bewertet und besprochen wird erst danach.\n\n**Möchtest du jetzt mit der Prüfung beginnen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27700e81-372a-5eb45-f0a7-b02d1c00cebb",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Wahl im trockenen Westtal\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie zusammen ab.\n\n---\n\n**Material aus dem erfundenen Land Selun**\n\nNach dem Sturz der Regierung regiert vorübergehend ein Übergangsrat. In der Hauptstadt hat die Polizei bewaffnete Gruppen entwaffnet. Im Westtal kontrolliert eine Miliz, eine bewaffnete Gruppe außerhalb der staatlichen Streitkräfte, mehrere Dörfer. Sie nennt sich „Grauer Ring“. Die Polizei kann dort nicht eingreifen.\n\nStaatliche Schulen unterrichten in beiden Gebieten regelmäßig. Die Wasserbehörde erfüllt ihre Lieferzusagen nur in der Hauptstadt. Dort erkennt in einer anonymen Befragung ein guter Querschnitt der Bevölkerung mehrheitlich das Recht des Übergangsrats zu regieren an. Im Tal erklären die Dorfvertretungen öffentlich ihre Zustimmung in Anwesenheit bewaffneter Regierungssoldaten.\n\nIm Tal leben Familien von Viehzucht und Getreideanbau. Eine Dürre lässt Weiden vertrocknen. Viele Tiere verenden. Vom Viehverkauf bezahlten die Familien bisher Lebensmittel bis zur nächsten Ernte. Der Ring blockiert Hilfslieferungen. Wegen Hunger und Kämpfen fliehen viele Familien vor der Aussaat.\n\nEin gewählter Wasserrat soll künftig die Brunnen verwalten. Der Ring will die Wahl verhindern und die Brunnen selbst kontrollieren. Er verübt einen Anschlag auf eine öffentliche Wahlversammlung. Mehrere Kandidierende, die nicht dabei waren, ziehen aus Angst ihre Bewerbung zurück. Die Wahlleitung verschiebt die Wahl, damit andere Zeit haben, sich zu bewerben.\n\nDer Ring wirbt mit der Botschaft „Als ihr eure Herden verloren habt, hat euch niemand zugehört. Nur bei uns zählt ihr.“\n\n**Vorschläge für das Westtal**\n\nAlle drei Vorschläge sind im Modell rechtlich zulässig. Für einen Schwerpunkt stehen zusätzliche Mittel bereit.\n\n- Die Polizei könnte Zeugen des Anschlags schützen. Einige wollen dann aussagen.\n- Eine unabhängige Beratungsstelle könnte Beschwerden über die Wasserverteilung aufnehmen und noch vor der Wahl öffentliche Antworten der Wasserbehörde einfordern. Sie kann keine Lieferungen anordnen.\n- Die Armee könnte die Wahlorte und Zufahrten sichern. Bei früheren bewaffneten Kontrollen blieben viele Menschen aus Angst zu Hause.\n\n---\n\n**Aufgaben**\n\n**A.** Prüfe für Selun die Autorität, die Leistungsfähigkeit und die Legitimität des Staates. Vergleiche jeweils die Hauptstadt mit dem Westtal und begründe ein Gesamturteil über die Fragilität des Staates. Erkläre dabei, welche Grenze die Angaben zur Anerkennung im Tal haben. Formuliere zusätzlich eine Frage für eine vertrauliche Befragung, die dort gezielt die Anerkennung der Herrschaft erfasst.\n\n**B.** Eine Agrarberaterin erwartet im Westtal selbst bei normalem Regen eine kleinere nächste Getreideernte als vor der Dürre. Erschließe rückwärts, wie sie zu dieser Prognose kommen könnte. Verknüpfe dabei das ökologische, das wirtschaftliche, das militärische und das gesellschaftliche Risiko. Erkläre, wessen Sicherheit auf welche Weise gefährdet ist und wie die erwartete Ernte die Not weiter verschärfen könnte. Nenne eine Beobachtung zur Aussaat, die deine Erklärung für die Prognose schwächen würde.\n\n**C.** Der Ring behauptet, die Verschiebung der Wahl beweise, dass die Menschen im Tal ihm die Kontrolle über die Brunnen überlassen wollen. Prüfe diesen Schluss. Unterscheide dazu das politische Ziel des Rings, sein Vorgehen, die Wirkung auf die Kandidierenden und den Grund für die Entscheidung der Wahlleitung. Erkläre außerdem, wie der Ring mit seiner Botschaft um Unterstützung wirbt. Nenne eine zusätzliche Angabe, mit der sich prüfen ließe, ob die Werbung tatsächlich Unterstützung gewonnen hat.\n\n**D.** Der Übergangsrat will möglichst vielen Menschen ermöglichen, bis zum Wahltag ohne Angst zu kandidieren oder zu wählen. Zugleich will er verhindern, dass der Ring dauerhaft an Einfluss gewinnt. Beurteile für jeden der drei Vorschläge, wie er eines dieser Ziele fördern könnte und wo seine Grenze liegt. Entscheide, welcher Vorschlag die zusätzlichen Mittel erhalten soll. Wäge dafür zwei Gründe aus dem Material gegeneinander ab, die für verschiedene Vorschläge sprechen. Begründe mit einem benannten Wert, welcher Grund schwerer wiegt. Nenne eine Veränderung der Lage, unter der du einen anderen Schwerpunkt wählen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Staat in Selun**\n\n| | Hauptstadt | Westtal |\n|---|---|---|\n| **Autorität** | Hoch: Die Polizei hat bewaffnete Gruppen entwaffnet. | Sehr schwach: Der „Graue Ring“ kontrolliert mehrere Dörfer, und die Polizei kann nicht eingreifen. |\n| **Leistungsfähigkeit** | Besser: Schulen unterrichten, Wasser wird wie zugesagt geliefert. | Gemischt: Schulen unterrichten regelmäßig, aber die Wasserzusagen werden nicht erfüllt. |\n| **Legitimität** | Mehrheitlich anerkannt (anonyme Befragung, guter Querschnitt). | Unklar |\n\n**Grenze im Tal:** Die Zustimmung wurde öffentlich und vor bewaffneten Soldaten erklärt. Vielleicht stimmen die Vertretungen nur aus Angst zu. Außerdem sprechen Dorfvertretungen nicht unbedingt für die ganze Bevölkerung.\n\n**Gesamturteil:** Selun ist ein fragiler Staat, vor allem regional, aber nicht völlig zerfallen. Im Westtal fehlt das Gewaltmonopol und die Wasserversorgung ist mangelhaft. Dagegen funktionieren die Hauptstadt und in beiden Gebieten die Schulen. Über die Anerkennung im ganzen Land kann ich nicht sicher urteilen.\n\n**Befragungsfrage (anonym, ohne Bewaffnete, Querschnitt der Bevölkerung):** „Hat der Übergangsrat Ihrer Meinung nach das Recht, bis auf Weiteres über Ihr Dorf zu regieren? (ja / nein / weiß nicht)“\n\n**B. Warum trotz normalem Regen eine kleinere Ernte?**\n\nRückwärts gedacht:\n1. Kleinere Ernte, obwohl der Regen reicht → es wurde weniger ausgesät oder die Felder werden nicht gepflegt.\n2. Weil viele Familien vor der Aussaat geflohen sind.\n3. Sie fliehen wegen Hunger und Kämpfen (**militärisches Risiko:** die Miliz).\n4. Der Hunger entsteht, weil durch die Dürre die Weiden vertrocknen und Tiere sterben (**ökologisch**), dadurch das Geld aus dem Viehverkauf für Lebensmittel fehlt (**wirtschaftlich**) und der Ring Hilfslieferungen blockiert.\n5. Flucht und auseinandergerissene Dörfer sind das **gesellschaftliche Risiko**.\n\n**Wessen Sicherheit:** Vor allem die der Familien im Tal. Ihre Ernährung ist durch Dürre, Einkommensverlust und Blockade bedroht, ihr Leben durch die Kämpfe, ihr Zuhause durch die Flucht.\n\n**Verschärfung:** Bei kleiner Ernte gibt es weniger Nahrung, vermutlich auch teurere. Noch mehr Familien könnten hungern und fliehen, und der Ring könnte ihre Not für seine Werbung nutzen.\n\n**Schwächende Beobachtung:** Die Felder wurden trotz der Flucht etwa so vollständig bestellt wie vor der Dürre, zum Beispiel weil Nachbarn oder Zurückgebliebene die Aussaat übernommen haben.\n\n**C. Der Schluss des Rings**\n\nDer Schluss ist falsch.\n- **Politisches Ziel:** Die Wahl verhindern und die Brunnen selbst kontrollieren.\n- **Vorgehen:** Anschlag auf eine öffentliche Wahlversammlung.\n- **Wirkung:** Mehrere Kandidierende, auch solche, die nicht dabei waren, ziehen aus Angst zurück.\n- **Grund der Wahlleitung:** Andere sollen Zeit haben, sich zu bewerben.\n\nDie Verschiebung ist also eine Reaktion auf die durch Gewalt erzeugte Angst und soll die Wahl gerade retten. Sie sagt nichts darüber, wem die Menschen die Brunnen überlassen wollen. Abgestimmt hat ja niemand.\n\n**Werbung:** Der Ring knüpft an den Verlust der Herden und das Gefühl an, nicht gehört zu werden, und verspricht Beachtung und Zugehörigkeit („Nur bei uns zählt ihr“).\n\n**Zusätzliche Angabe:** Wie viele Menschen sich vor und nach der Botschaft dem Ring angeschlossen oder ihn unterstützt haben und ob sie in vertraulichen Gesprächen diese Botschaft als Grund nennen.\n\n**D. Vorschläge**\n\n| Vorschlag | Beitrag | Grenze |\n|---|---|---|\n| Zeugenschutz durch Polizei | Aussagen können zur Strafverfolgung der Täter führen und so den Einfluss des Rings bremsen. | Die Polizei kann im Tal nicht eingreifen. Festnahmen und Schutz dort sind fraglich, und bis zum Wahltag dauert es vielleicht zu lange. |\n| Beratungsstelle | Beschwerden werden gehört und öffentlich beantwortet. Das widerspricht der Werbung des Rings und kann seinen Zulauf dauerhaft verringern. | Sie kann keine Lieferungen anordnen und schützt niemanden vor Anschlägen. |\n| Armee | Wahlorte und Zufahrten werden geschützt, Kandidieren und Wählen wird sicherer, der Ring kann die Wahl schwerer verhindern. | Bewaffnete Kontrollen haben früher viele abgeschreckt. Der Schutz ist auf Orte und Zeit begrenzt, Drohungen in den Dörfern bleiben möglich. |\n\n**Entscheidung: Die Armee erhält die zusätzlichen Mittel.**\n\nAbwägung: Für die Armee spricht, dass der Ring schon einen Anschlag verübt hat, Kandidierende aus Angst zurückgezogen haben und die Polizei im Tal nicht eingreifen kann. Für die Beratungsstelle spricht, dass bewaffnete Kontrollen früher viele zu Hause gehalten haben.\n\nFür mich wiegt der erste Grund schwerer, und zwar wegen des Wertes **Sicherheit von Leib und Leben**: Ohne sie kann niemand frei kandidieren oder wählen, und eine Antwort der Wasserbehörde schützt vor keinem Anschlag. Die Soldaten sollten aber zurückhaltend auftreten und der Einsatz vorher erklärt werden. Gegen den dauerhaften Einfluss des Rings hilft das allein nicht.\n\n**Andere Lage:** Wenn der Ring keine Gewalt mehr gegen die Wahl ausüben kann (z. B. weil er sich aus den Dörfern zurückgezogen hat), aber wegen der Wasserprobleme weiter Zulauf bekommt, würde ich die Beratungsstelle wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Prüfung bestanden: 12 von 12 Punkten\n\n**„Die Wahl im trockenen Westtal“ ist gemeistert und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Staatlichkeit** | 3 / 3 | Alle drei Kriterien für beide Gebiete belegt, ein abgestuftes Gesamturteil, die Grenze der Zustimmung im Tal erkannt und eine passende vertrauliche Frage formuliert. |\n| **B. Ernteprognose** | 3 / 3 | Schlüssig rückwärts erklärt, alle vier Risiken verknüpft, die Folgen für die Familien gezeigt und eine schwächende Beobachtung genannt. |\n| **C. Schluss des Rings** | 3 / 3 | Angst und Verschiebung klar von Zustimmung getrennt, die Werbung erklärt und eine Angabe zu ihrem Erfolg genannt. |\n| **D. Vorschläge** | 3 / 3 | Für jedes Mittel Wirkung und Grenze, zwei Gründe mit benanntem Wert abgewogen und eine andere Lage angegeben. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Die Musterfrage ergänzt „auch wenn Sie einzelne Entscheidungen ablehnen“. So trennt man Anerkennung noch deutlicher von bloßer Zustimmung zur Politik.\n- **B:** Neben weniger bestellter Fläche ist auch eine **verspätete Aussaat** eine mögliche Erklärung. Dann reicht die Zeit zum Reifen nicht. Für die volle Punktzahl genügte einer der beiden Wege.\n- **D:** Auch dort hat die Sicherung der Wahlorte Vorrang, Strafverfolgung oder Beratung wären aber genauso vertretbar. Als andere Lage nennt die Musterlösung, dass die Polizei alle Wahlorte zuverlässig schützen kann.\n\nAls Nächstes kommt **„Völkerrecht auf einen Fall anwenden“**. **Ist es okay, damit weiterzumachen, oder möchtest du vorher noch über die Prüfung sprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8939057f-d288-5fe9-9d71-9cb50e66e0a0",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795106d0-96a5-50cf7-0913-290f3a987e5e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 22
+   }
+  }
+ ]
+}

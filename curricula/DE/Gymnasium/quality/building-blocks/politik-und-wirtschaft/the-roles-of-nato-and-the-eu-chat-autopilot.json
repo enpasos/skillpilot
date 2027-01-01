@@ -1,0 +1,863 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "706db13d-5766-5086-baba-bee7fca0d857",
+ "label": "the-roles-of-nato-and-the-eu",
+ "title": "Was NATO und EU leisten sollen",
+ "taskId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+ "contentSha256": "sha256:c1b0cfda45cbbead53e365f598a678d769041eb8060a6bcc813aa360d6c16c0c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:01880af8cc06ff1a67006f61c1e285b74b84a1b5cd77b0adeff61affb49d928d",
+   "sha256": "sha256:f207329b8042e3cc91a9638eab4848ad47b2d7c904d8f61c8dd2c017741dd484",
+   "bytes": 472666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+   "chosenBy": "backend",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+     "completed": true,
+     "turn": 70,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+     "completed": true,
+     "turn": 75,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 71,
+   "conversation": 13,
+   "stoppedAtGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 72,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22096650e88aabbb370255cc85a1ef4d9e4a0507128e25964e4099f4491b6905",
+    "rubricRevision": "sha256:963cf1902d0208e0c0aa5cf0e620a719fb813072ba2857189593d333916da352",
+    "fingerprint": "sha256:aeebfb09f64ddf3274d078e52013072363d40ae0d871b66fa1039defef991157",
+    "passedAt": "2027-01-01T11:36:21.637545Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22096650e88aabbb370255cc85a1ef4d9e4a0507128e25964e4099f4491b6905",
+    "rubricRevision": "sha256:963cf1902d0208e0c0aa5cf0e620a719fb813072ba2857189593d333916da352",
+    "fingerprint": "sha256:aeebfb09f64ddf3274d078e52013072363d40ae0d871b66fa1039defef991157",
+    "passedAt": "2027-01-01T11:36:21.637545Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+   "toTitle": "Mittel deutscher Außenpolitik beurteilen",
+   "to": {
+    "block": "germany-s-options-in-a-conflict",
+    "unitId": "a8d238b1-6434-56c5-a53b-5211dd67c1aa"
+   },
+   "turn": 77,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 70,
+   "goalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:33:47.562Z",
+   "endedAt": "2027-01-01T11:34:34.524Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:34:35.639Z",
+   "endedAt": "2027-01-01T11:36:30.718Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5e0977ed-abf7-59a0a-186a-ff5466f5da19": "Die Rolle der NATO beurteilen",
+  "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe": "Die EU in der Außen- und Sicherheitspolitik beurteilen",
+  "9e95ddf7-2b24-5341-8694-5759a719a71f": "Stromausfälle in Lorn und ein gefährdeter Waffenstillstand",
+  "5b9b8aa8-02f0-5c753-442a-767b3032e9f8": "Mittel deutscher Außenpolitik beurteilen",
+  "b4733e55-c99a-5063-9ccf-666ac8ab7848": "Der Streit um die Edelsteine und der Schutz der Wahl",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.6272,
+  "learnerUsd": 0.134,
+  "totalUsd": 0.7612
+ },
+ "startedAt": "2027-01-01T11:33:47.562Z",
+ "finishedAt": "2027-01-01T11:36:30.718Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Abstimmungen**\n- **Luma:** Für einen Beschluss braucht es mindestens 9 Ja-Stimmen und kein Nein eines ständigen Mitglieds. Mit 12 Ja ist die Mehrheit erreicht. Wenn der Vorschlag trotzdem abgelehnt ist, muss die eine Nein-Stimme von einem **ständigen Mitglied** kommen (Veto).\n- **Neris:** **Angenommen.** Es gibt 9 Ja-Stimmen, und alle 4 Nein-Stimmen kommen von gewählten Mitgliedern, also liegt kein Veto vor. (Probe: 9 + 4 + 2 = 15.)\n- **Wer muss das Verbot einführen?** **Alle UN-Mitgliedstaaten**, auch die, die mit Nein gestimmt, sich enthalten oder gar nicht im Rat gesessen haben, weil Beschlüsse des Sicherheitsrats nach Kapitel VII verbindlich sind.\n- **Wechsel:** 9 − 1 = **8 Ja** (4 Nein, 3 Enthaltungen). Der Vorschlag wäre **abgelehnt**, weil die 9 Stimmen fehlen.\n\n**B. „Erlaubt, also gerechtfertigt und wirksam“**\nDer Schluss ist in beiden Teilen falsch. Dass der Rat nach den Regeln beschließen darf, klärt nur die Legalität. Ob das Verbot gerechtfertigt ist, muss man mit Werten begründen, und ob es wirkt, hängt von der Umsetzung ab.\n- **Mögliche Wirkung:** Die Händler dürfen die Steine nicht mehr kaufen → die Gruppe verdient weniger → sie kann weniger Waffen bezahlen → die Kämpfe könnten nachlassen.\n- **Grenze:** Einige Händler schmuggeln und geben eine falsche Herkunft an. So fließt weiter Geld. Außerdem kann die Gruppe noch Waffenvorräte haben.\n- **Abwägung:** Dafür spricht der Schutz von **Leben und Frieden**, weil die Erlöse Waffen bezahlen. Dagegen spricht die **soziale Sicherheit** der Familien, die allein vom Minenlohn leben, und damit auch Gerechtigkeit, weil es Leute treffen kann, die nicht kämpfen.\n- **Urteil:** Ich halte das Verbot für legitim, weil es gezielt nur die Minen der Gruppe trifft, die Händler die Herkunft meist prüfen können und der Schutz des Lebens hier schwerer wiegt.\n- **Bedingung:** Ich würde anders urteilen, wenn die Familien ohne jede Hilfe ihre Existenz verlieren und die Gruppe durch Schmuggel trotzdem fast so viel verdient wie vorher.\n\n**C. Luma**\n- **Westen:** Eine Vermittlerin passt jetzt **nicht**, weil beide Seiten Vermittlung ablehnen. Eine unabhängige Prüfung der Abrechnungen (z. B. durch eine Expertenkommission) könnte aber eine gemeinsame Zahlengrundlage schaffen. Dann streitet man weniger darüber, wie viel eingenommen wurde, und kann eher direkt über die Verteilung verhandeln. Sicher ist das nicht, und weil noch gekämpft wird, ist auch die Sicherheit der Prüfer ein Problem.\n- **Osten:** **Unbewaffnete Beobachter.** Es gilt ein Waffenstillstand, beide wollen die Vorwürfe prüfen lassen und stimmen unbewaffnetem Personal zu. Die Beobachter untersuchen Vorfälle und berichten. Das klärt, wer was getan hat, erschwert unbemerkte Verstöße und kann Misstrauen abbauen.\n- **Süden:** Eine bewaffnete **Friedensmission darf das Wasserwerk nicht gewaltsam öffnen**. Sie braucht die Zustimmung, und die verweigert die Gruppe. Infrage käme eine **militärische Zwangsmaßnahme** nach Kapitel VII (Art. 42). Dafür fehlt noch ein **Beschluss des Sicherheitsrats**, der das ausdrücklich erlaubt (mindestens 9 Ja, kein Veto). Ein Risiko ist, dass der Kampf eskaliert, Zivilisten sterben oder das Wasserwerk beschädigt wird.\n\n**D. Wahltag in Neris**\n- **Teil 1, Besetzung:** Nicht erfüllt. Nur 11 von 16 Wahllokalen hatten ein Team, 16 − 11 = **5 ohne Team**.\n- **Teil 2, Schutz:** Nicht vollständig erfüllt, denn an 2 dieser 5 Lokale wurden Wählende angegriffen. Die Aussage der Leitung ist also falsch.\n- **Was die Zahlen zeigen:** Mit Team gab es an 0 von 11 Lokalen gemeldete Angriffe, ohne Team an 2 von 5. Das spricht dafür, dass die Teams abschrecken, beweist es aber nicht.\n- **Offen bleibt:** Vielleicht standen die Teams an ohnehin ruhigeren Orten, vielleicht sind die Angriffe nur auf unbesetzte Lokale ausgewichen. Man weiß auch nicht, ob alles gemeldet wurde.\n- **Fehlende Entscheidung:** Es fehlten die Zusagen der Mitgliedstaaten, **genug Polizeiteams zu entsenden**. Die UN hat keine eigene Polizei, und jeder Staat entscheidet selbst, ob er Personal schickt. Geld allein stellt noch keine Polizisten ans Wahllokal.\n- **Zusätzlich nötig:** **5 Teams**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** „Der Streit um die Edelsteine und der Schutz der Wahl“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Das war überzeugend |\n|---|---|---|\n| **A** Abstimmungen | 3 / 3 | Veto bei Luma erschlossen, Annahme für Neris mit beiden Bedingungen begründet, Bindung aller UN-Mitglieder und der Wechsel auf 8 Ja richtig |\n| **B** Kaufverbot | 3 / 3 | Legalität, Legitimität und Wirksamkeit getrennt, Wirkungskette mit Grenze, Werte abgewogen, Bedingung genannt |\n| **C** Drei Lagen in Luma | 3 / 3 | Vermittlung abgelehnt und trotzdem einen Weg zu Verhandlungen gezeigt, Beobachtung begründet, Friedensmission und Zwangsmaßnahme sauber unterschieden |\n| **D** Wahltag | 3 / 3 | Beide Auftragsteile geprüft, Belegtes von Offenem getrennt, fehlende Personalzusagen erklärt, 5 Teams |\n\n**Vergleich mit der Musterlösung:** Inhaltlich deckt sich deine Lösung mit ihr. Zwei Dinge sind interessant:\n- **B:** Auch das Gegenurteil wäre möglich: Wer die Not der Familien stärker gewichtet, kann das Verbot in dieser Form ablehnen und erst bei gesichertem Lohnersatz zustimmen. Entscheidend ist die Begründung.\n- **D:** Dein Gedanke, die Angriffe könnten auf unbesetzte Lokale ausgewichen sein, geht über die Musterlösung hinaus. Er zeigt, dass der Vergleich „0 von 11 gegen 2 von 5“ allein noch keine Abschreckung beweist.\n\nAls Nächstes kommt das Thema **„Die Rolle der NATO beurteilen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4733e55-c99a-5063-9ccf-666ac8ab7848",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle der NATO beurteilen\n\nAm Ende kannst du an einem Einsatzfall erklären, wann die NATO-Mitglieder einander beistehen müssen, wer dabei was entscheidet und was das Bündnis tatsächlich bewirkt.\n\n**Ein Fall zum Einstieg:** Nach den Anschlägen vom 11. September 2001 baten die USA die NATO um Hilfe. Ab Oktober 2001 überwachten Frühwarnflugzeuge des Bündnisses den Luftraum über den USA (Operation *Eagle Assist*).\n\nGrundlage war Artikel 5 des NATO-Vertrags. Ein bewaffneter Angriff auf ein Mitglied in Europa oder Nordamerika gilt demnach als Angriff auf alle. Jedes Mitglied trifft dann „unverzüglich für sich und im Zusammenwirken mit den anderen Parteien die Maßnahmen, einschließlich der Anwendung von Waffengewalt, […] die sie für erforderlich erachtet“.\n\n**Was meinst du:** Musste damals jedes Mitglied Flugzeuge oder Soldaten schicken? Begründe deine Vermutung mit dem Wortlaut.\n\nDu darfst einfach raten. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute nein, nicht jedes Mitglied musste Flugzeuge oder Soldaten schicken. Im Wortlaut steht, dass jedes die Maßnahmen trifft, „die sie für erforderlich erachtet“, also entscheidet jeder Staat selbst über die Art der Hilfe, und Waffengewalt ist nur „einschließlich“ genannt, also eine Möglichkeit von mehreren.",
+   "coach": [
+    "Richtig, und gut am Wortlaut begründet. Eine Ergänzung: Frei ist jedes Mitglied bei der **Art** der Hilfe, aber nicht darin, ob es überhaupt beisteht. Es muss unverzüglich die Maßnahmen treffen, die es für erforderlich hält. Das kann zum Beispiel auch medizinische Versorgung sein.\n\nNeben diesen eigenen Entscheidungen gibt es gemeinsame. Im **Nordatlantikrat** sitzen Vertreter aller Mitglieder. Er entscheidet im **Konsens**: Es wird nicht abgestimmt, und ein gemeinsamer Plan kommt nur zustande, wenn niemand widerspricht.\n\n**Jetzt ein neuer, erfundener Fall:** Das NATO-Mitglied Nordland wird in Europa von den Streitkräften eines Nachbarstaats angegriffen und bittet um Hilfe. Im Rat wird vorgeschlagen, gemeinsam Nordlands Luftraum zu überwachen. Das Mitglied Südland widerspricht.\n\n1. Was passiert mit dem gemeinsamen Plan?\n2. Was bedeutet das für Südlands Pflicht gegenüber Nordland?\n3. Warum ist wohl geregelt, dass keine Mehrheit Südland überstimmen kann?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der gemeinsame Plan kommt so nicht zustande, weil im Nordatlantikrat der Konsens gilt und Südland widerspricht. Man müsste weiterverhandeln oder den Vorschlag ändern, bis niemand mehr widerspricht.\n\n2. Südlands Pflicht bleibt trotzdem bestehen. Nordland wurde in Europa bewaffnet angegriffen, also greift Artikel 5, und Südland muss unverzüglich die Maßnahmen treffen, die es für erforderlich hält. Es kann die gemeinsame Luftraumüberwachung ablehnen, darf aber nicht gar nichts tun. Es könnte zum Beispiel Sanitäter oder Material schicken. Die anderen könnten Nordland wohl auch selbst helfen, weil Artikel 5 \"für sich und im Zusammenwirken\" sagt.\n\n3. Ich denke, weil die Mitglieder souveräne Staaten sind und keiner durch eine Mehrheit in einen Militäreinsatz hineingezogen werden will, bei dem es um das Leben der eigenen Soldaten geht. So treten vermutlich auch eher Staaten dem Bündnis bei, und gemeinsame Beschlüsse werden von allen mitgetragen. Der Nachteil ist, dass ein einzelnes Land den gemeinsamen Plan blockieren oder verzögern kann.",
+   "coach": [
+    "Alle drei Antworten stimmen. Du trennst sauber zwischen dem gemeinsamen Plan, der am Widerspruch scheitern kann, und Südlands eigener Beistandspflicht, die trotzdem bleibt. Auch bei der dritten Frage nennst du Vorteil und Nachteil des Konsenses.\n\nWann Beistand geschuldet ist und wer was entscheidet, hast du damit gezeigt. Offen ist noch, **Aufgabe und Wirkung** des Bündnisses zu beurteilen.\n\n**Die Fähren von Mera (erfundener Fall)**\nDas europäische NATO-Mitglied Mera wird von Kriegsschiffen eines Nachbarstaats an seinen Häfen auf dem Festland angegriffen. Mera bittet um gemeinsame Abwehr. Der Rat beschließt im Konsens, die Zufahrten zu den Häfen mit Schiffen zu überwachen. Die Schiffe melden alle weiteren Annäherungen der angreifenden Flotte rechtzeitig. Die Fähren bleiben trotzdem im Hafen, weil die Anlegestellen beschädigt sind.\n\n1. Eine Reederin sagt: „Keine Fähre fährt. Also hat die Überwachung versagt.“ Beurteile die Wirkung des Einsatzes, gemessen an seinem Auftrag und am Bedarf der Menschen in Mera.\n2. Später zieht die angreifende Flotte ab. Nenne zwei mögliche Erklärungen dafür, eine mit und eine ohne Wirkung der NATO. Welche zusätzliche Information würde die erste stützen?\n3. Welche Aufgabe soll das Bündnis mit seinem Beistandsversprechen erfüllen, auch schon *vor* einem Angriff? Und wie weit kann es sie deiner Meinung nach erfüllen? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Wirkung des Einsatzes:** Der Auftrag war, die Zufahrten zu den Häfen zu überwachen. Die Schiffe melden alle weiteren Annäherungen rechtzeitig, also ist der Auftrag erfüllt. Dass die Fähren nicht fahren, liegt an den beschädigten Anlegestellen, und die kann eine Überwachung nicht reparieren. Gemessen am Bedarf der Menschen reicht der Einsatz aber nicht, weil sie weiterhin keine Fährverbindung haben. Dafür bräuchte es zusätzlich Reparaturhilfe, zum Beispiel Material oder Pioniere. Die Reederin liegt also falsch, wenn sie von Versagen spricht, aber ihr Problem ist trotzdem nicht gelöst. Außerdem ist Überwachen noch keine Abwehr: Die Schiffe melden Angreifer, ob sie sie auch stoppen könnten, steht nicht im Auftrag.\n\n2. **Abzug der Flotte:**\n- Mit Wirkung der NATO: Der Angreifer zieht ab, weil er wegen der NATO-Schiffe nicht mehr überraschend angreifen kann und fürchtet, in einen Konflikt mit dem ganzen Bündnis zu geraten.\n- Ohne Wirkung der NATO: Er zieht ab, weil seine Schiffe Nachschub oder Reparaturen brauchen, wegen schlechten Wetters oder weil er sein Ziel (die beschädigten Anlegestellen) schon erreicht hat.\n\nDie erste Erklärung würde gestützt, wenn es zum Beispiel abgefangene Befehle oder Aussagen aus der Führung des Angreifers gäbe, dass man wegen der NATO-Präsenz abzieht. Dass der Abzug nur zeitlich nach dem Einsatz kommt, beweist das noch nicht.\n\n3. **Aufgabe des Bündnisses:** Es soll die Sicherheit seiner Mitglieder gemeinsam schützen. Schon vor einem Angriff soll das Versprechen abschrecken: Wer ein Mitglied angreift, muss damit rechnen, es mit allen zu tun zu bekommen. Ich denke, das gelingt zum großen Teil, aber nicht sicher. Die Abschreckung hängt davon ab, ob der Gegner glaubt, dass die anderen wirklich helfen. Weil jeder Staat die Art seiner Hilfe selbst wählt und gemeinsame Pläne am Konsens scheitern können, kann er daran zweifeln. Im Fall Mera wurde ja trotz Bündnis angegriffen. Dass sonst oft nicht angegriffen wird, lässt sich auch schwer allein der NATO zuschreiben.",
+   "coach": [
+    "**Stark gelöst. Das Ziel „Die Rolle der NATO beurteilen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Wirkung:** Du misst den Einsatz getrennt am Auftrag und am Bedarf der Menschen: Auftrag erfüllt, Fährverkehr trotzdem nicht wiederhergestellt. Gut ist auch dein Hinweis, dass Überwachen noch keine Abwehr ist.\n- **Abzug:** Du stellst zwei Erklärungen gegenüber und siehst, dass die zeitliche Abfolge allein nichts beweist. Abgefangene Befehle wären ein passender Beleg.\n- **Aufgabe des Bündnisses:** Dein Urteil ist abgewogen. Abschreckung wirkt nur, soweit der Gegner an die Hilfe glaubt, und ausbleibende Angriffe lassen sich schwer allein der NATO zurechnen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit der EU in der Außen- und Sicherheitspolitik weiter.\n\nWollen wir so weitermachen, oder hast du erst noch Fragen zur NATO?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e0977ed-abf7-59a0a-186a-ff5466f5da19",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein NATO-Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor es mit deinem Lernziel weitergeht: In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b9b8aa8-02f0-5c753-442a-767b3032e9f8"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "706db13d-5766-5086-baba-bee7fca0d857",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die EU in der Außen- und Sicherheitspolitik beurteilen\n\nDie Leitfrage ist: Was kann die EU in einer Krise tun, wer entscheidet darüber, und wie weit reicht ihre Hilfe?\n\nWir beginnen mit einem echten Fall. Nach den Anschlägen in Paris im November 2015 bat Frankreich die anderen EU-Staaten um Beistand. Finnland bot Flugstunden für Transporte an.\n\nDazu der Wortlaut von **Artikel 42 Absatz 7 EUV** (Auszug):\n\n> „Im Falle eines bewaffneten Angriffs auf das Hoheitsgebiet eines Mitgliedstaats schulden die anderen Mitgliedstaaten ihm alle in ihrer Macht stehende Hilfe und Unterstützung […]“\n\n([Amtlicher Vertragstext](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016M042))\n\n**Was meinst du:** Wer schuldet hier wem etwas? Und musste die EU erst einen gemeinsamen Einsatz beschließen, damit Finnland Frankreich helfen konnte?\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b9b8aa8-02f0-5c753-442a-767b3032e9f8"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nach dem Wortlaut schulden die anderen Mitgliedstaaten, nicht „die EU“ als Organisation, dem angegriffenen Staat Hilfe, hier also zum Beispiel Finnland gegenüber Frankreich. Deshalb glaube ich, dass kein gemeinsamer EU-Einsatz beschlossen werden musste und Finnland seine Flugstunden direkt mit Frankreich absprechen konnte.",
+   "coach": [
+    "Deine Vermutung stimmt, und du hast sie sauber am Wortlaut begründet. Die Pflicht trifft die **anderen Mitgliedstaaten**, nicht „die EU“ als Organisation. Frankreich konnte die Beiträge deshalb direkt mit den Regierungen vereinbaren, ohne Ratsbeschluss.\n\nAnders ist es bei einem **gemeinsamen EU-Einsatz** im Rahmen der Gemeinsamen Sicherheits- und Verteidigungspolitik (GSVP), etwa um außerhalb der EU einen Waffenstillstand zu überwachen:\n\n- **Anstoß:** durch einen Mitgliedstaat oder die Hohe Vertretung, die die Außenpolitik der EU koordiniert.\n- **Beschluss:** durch den Rat der EU, einstimmig. Er legt auch Ziel, Umfang und Regeln fest.\n- **Durchführung:** Personal und Ausrüstung stellen die beteiligten Staaten. Ein Beschluss allein bringt noch niemanden an den Einsatzort.\n\nProbier das jetzt an einem neuen Fall aus. Alle Staaten und Fälle sind erfunden.\n\n### Ein Flugzeug für zwei Aufgaben\n\nDas EU-Mitglied **Talen** wird auf seinem Gebiet bewaffnet angegriffen. Es verlangt nach Artikel 42 Absatz 7 EUV Beistand. Das EU-Mitglied **Sora** vereinbart mit Talen, dringend benötigte Medikamente einzufliegen. Sora hat dafür nur ein geeignetes Transportflugzeug.\n\nZur selben Zeit bittet die Regierung des Modelllands **Neris** außerhalb der EU nach einem Erdbeben um Hilfe. Soras Regierung schlägt eine zivile Rettungsmission im Rahmen der GSVP nach Artikel 42 Absatz 4 und Artikel 43 Absatz 1 EUV vor. Die Regierung von Neris stimmt ihr zu. Der Rat der EU berät darüber. Die Rettungsteams anderer EU-Staaten stehen bereit. Sie müssen noch heute in Neris ankommen, um Verschüttete rechtzeitig erreichen zu können. Innerhalb der EU steht dafür nur das Flugzeug aus Sora zur Verfügung. Beide Flüge würden jeweils den ganzen Tag dauern.\n\nDie einzige rechtzeitige Alternative zu Soras Flugzeug bietet ein Staat außerhalb der EU an: Er kann die Rettungsteams heute nach Neris fliegen. Er braucht dafür sofort eine verbindliche Zusage der EU, dass die Teams bereitstehen.\n\n**a)** Erkläre, warum Sora den Flug nach Talen direkt vereinbaren kann und warum die vorgeschlagene GSVP-Mission einen anderen Entscheidungsweg braucht.\n\n**b)** Beschreibe, wie aus dem Vorschlag aus Sora ein gemeinsamer Einsatz werden kann. Nenne ein mögliches Ziel und eine Grenze des Auftrags.\n\n**c)** Ein Beamter meldet: „Wir können heute beide Flüge mit dem Flugzeug aus Sora erledigen.“ Finde den Fehler. Was kann Sora heute für Talen leisten? Wie weit kommen die EU-Staaten dann bei der Rettungsmission ohne den externen Partner?\n\n**d)** Nimm an, Sora erfüllt seine Zusage mit eigenen Mitteln. Die Teams treffen rechtzeitig in Neris ein und werden dort im Rahmen der GSVP-Mission eingesetzt. Rekonstruiere aus den Angaben, welche Zusammenarbeit dafür nötig war. Beurteile, ob man die Rettungsmission deshalb als Erfolg der EU bezeichnen kann.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zwei Entscheidungswege**\n\n- **Flug nach Talen:** Die Beistandspflicht aus Art. 42 Abs. 7 trifft die Mitgliedstaaten selbst. Sora kann deshalb direkt mit Talen vereinbaren, Medikamente zu fliegen, ohne Ratsbeschluss.\n- **Mission in Neris:** Hier will die EU gemeinsam im Rahmen der GSVP handeln. Rettungseinsätze gehören zu den Aufgaben nach Art. 43 Abs. 1. Dafür braucht es einen einstimmigen Beschluss des Rates. Neris liegt außerhalb der EU und hat keinen Anspruch aus Art. 42 Abs. 7.\n\n**b) Vom Vorschlag zum Einsatz**\n\nSora bringt als Mitgliedstaat den Vorschlag ein, der Rat berät und beschließt einstimmig und legt Ziel, Umfang und Regeln fest. Danach stellen die Staaten Teams und Transport.\n- **Ziel:** Verschüttete finden, retten und erstversorgen.\n- **Grenze:** nur eine zivile, zeitlich befristete Rettung in Neris mit Zustimmung der Regierung, also kein militärischer oder polizeilicher Auftrag.\n\n**c) Der Fehler**\n\nEs gibt 1 Flugzeug, und jeder Flug dauert 1 Tag. Heute passt also nur 1 Flug, nicht 2.\nSora sollte die Medikamente nach Talen fliegen, weil es das schon vereinbart hat, die Hilfe dringend ist und Sora Beistand schuldet.\nOhne den externen Partner kommen die Rettungsteams dann heute gar nicht nach Neris. Sie stehen zwar bereit, aber innerhalb der EU gibt es kein anderes Flugzeug. Auch ein Ratsbeschluss allein würde daran nichts ändern.\n\n**d) Nötige Zusammenarbeit und Urteil**\n\nSora hat sein Flugzeug für Talen genutzt. Wenn die Teams trotzdem rechtzeitig ankommen, muss der externe Staat sie geflogen haben, denn das war die einzige andere Möglichkeit. Dafür war nötig:\n1. Der Rat hat sofort einstimmig beschlossen.\n2. Neris hat zugestimmt (das war schon der Fall).\n3. Die EU hat dem externen Staat verbindlich zugesagt, dass die Teams bereitstehen.\n4. Die EU-Staaten haben die Teams gestellt und der externe Staat den Transport.\n\n**Urteil:** Ich würde es nur teilweise einen Erfolg der EU nennen. Dafür spricht, dass sie schnell entschieden und die Teams gemeinsam eingesetzt hat. Dagegen spricht, dass sie ohne Hilfe von außen nicht rechtzeitig angekommen wäre, beim Lufttransport hat sie hier also eine Lücke. Außerdem heißt rechtzeitig angekommen noch nicht, dass auch Menschen gerettet wurden. Dazu sagen die Angaben nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Lösung. Nach meiner Einschätzung beherrschst du das Lernziel **„Die EU in der Außen- und Sicherheitspolitik beurteilen“**, und es ist so **gespeichert**.\n\n**Was dir besonders gelungen ist**\n- **a) und b):** Du trennst den direkten Beistand klar vom gemeinsamen Einsatz, und dein Auftrag hat ein Ziel und deutliche Grenzen.\n- **c):** Du erkennst, dass das Flugzeug nur für eine Aufgabe reicht und ein Ratsbeschluss keinen Transport ersetzt.\n- **d):** Du erschließt die Rolle des externen Staates aus den Angaben und unterscheidest „rechtzeitig angekommen“ von „Menschen gerettet“. Das ist der stärkste Punkt.\n\n**Zwei Feinheiten**\n- Den Einsatz kann neben einem Mitgliedstaat auch die **Hohe Vertretung** vorschlagen.\n- Beim Urteil kannst du den Maßstab an den Anfang stellen, zum Beispiel: „Gemessen an der Fähigkeit, eigenständig zu handeln, ist es nur ein Teilerfolg.“ Gemessen an der rechtzeitigen Hilfe fiele das Urteil günstiger aus.\n\nAls Nächstes käme die Prüfungsaufgabe **„Stromausfälle in Lorn und ein gefährdeter Waffenstillstand“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fcdc4d6-1ffc-54845-84a3-32e6f7300fbe",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stromausfälle in Lorn und ein gefährdeter Waffenstillstand\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie einmal vollständig ab. Vor der Abgabe gebe ich keine Hinweise und bewerte keine Teile.\n\n---\n\n**Material zum erfundenen Fall**\n\nDas europäische Modellland **Lorn** gehört der NATO und der EU an. Von außen gesteuerte Cyberangriffe legen nacheinander Teile seines Stromnetzes lahm. Zusammen unterbrechen sie für mehrere Tage die Stromversorgung im ganzen Land. Die staatliche Notrufvermittlung fällt aus. Krankenhäuser arbeiten mit eigenen Stromerzeugern. Niemand wird verletzt. Geräte und Leitungen bleiben unbeschädigt. Fachleute stellen die Versorgung vollständig wieder her. Weitere Angriffe drohen.\n\nLorn bittet seine NATO-Verbündeten und seine EU-Partner um Beistand und stimmt gemeinsamer Abwehr zu. Im Nordatlantikrat widerspricht ein Mitglied dem Plan, gemeinsam mobile Stromerzeuger nach Lorn zu fliegen. In Absprache mit Lorn und den anderen Verbündeten schickt es sofort eigene Geräte auf dem Landweg. Sie erreichen die Notrufstellen morgen. Mit der Luftbrücke wären sie heute da.\n\nIm Nachbarland **Oren** außerhalb der EU verläuft eine zusätzliche Stromleitung nach Lorn. Nach Kämpfen vereinbaren beide Konfliktparteien einen Waffenstillstand. Sie gestatten Reparaturen und bitten die EU, Verstöße gegen die Vereinbarung auf beiden Seiten der Grenze zwischen ihren Gebieten zu prüfen. Beide werfen einander bereits vor, die Reparaturen zu behindern.\n\nEU-Staaten können ab morgen zivile Beobachter in den westlichen Abschnitt schicken. Den östlichen Abschnitt erreicht man nur mit Booten. Allein eine regionale Organisation außerhalb der EU kann geeignete Boote stellen, frühestens in einer Woche. Beide Parteien wollen die Berichte der EU veröffentlichen. Die EU darf den Umfang ihrer Beobachtungen darin genau angeben.\n\n**Vertragsauszüge und Regeln**\n\n**Nordatlantikvertrag, Artikel 5:**\n„Die Parteien vereinbaren, daß ein bewaffneter Angriff gegen eine oder mehrere von ihnen in Europa oder Nordamerika als ein Angriff gegen sie alle angesehen werden wird […]“\n\nJede Partei leistet Beistand, indem sie „[…] unverzüglich für sich und im Zusammenwirken mit den anderen Parteien die Maßnahmen, einschließlich der Anwendung von Waffengewalt, trifft, die sie für erforderlich erachtet […]“.\n\n**Vertrag über die Europäische Union, Artikel 42 Absatz 7:**\n„Im Falle eines bewaffneten Angriffs auf das Hoheitsgebiet eines Mitgliedstaats schulden die anderen Mitgliedstaaten ihm alle in ihrer Macht stehende Hilfe und Unterstützung […]“. [Amtlicher Vertragswortlaut](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:12016M042)\n\nFür die Einordnung eines Cyberangriffs sind vor allem Ausmaß und Folgen im Vergleich zu einem herkömmlichen bewaffneten Angriff entscheidend.\n\n---\n\n**Aufgaben**\n\n**A.** Prüfe, ob die Cyberangriffe auf Lorn die Schwelle eines bewaffneten Angriffs für beide Beistandsregeln erreichen. Stelle die beiden fachlichen Auffassungen zu den erforderlichen Schäden gegenüber. Begründe mit je einer Angabe aus dem Fall, zu welchem Ergebnis sie führen können. Formuliere ein eigenes begründetes Sachurteil. Nenne außerdem eine Möglichkeit, die Lorn in der NATO schon unterhalb der Schwelle hat, und den zugehörigen Artikel.\n\n**B.** Nimm für diesen Teil an, dass ein bewaffneter Angriff im Sinne von Artikel 5 vorliegt. Ein Regierungsmitglied sagt: „Wer die Luftbrücke verhindert, verletzt damit seine Beistandspflicht.“ Prüfe die Aussage. Erkläre, wie der Nordatlantikrat entscheidet und welchen Spielraum jedes Mitglied hat, wenn es seine Hilfe mit den anderen abspricht. Beurteile dann an der Versorgung der Notrufstellen einen Nutzen und eine Grenze der NATO als Verteidigungsbündnis. Unter welcher Bedingung hätte die frühere Ankunft der Geräte für die Notrufstellen einen konkreten Vorteil?\n\n**C.** Nimm auch hier einen bewaffneten Angriff auf Lorn an. Später finden sich zwei Einträge in einem Bericht.\n\n- „Ein EU-Mitglied hat mit Lorn die Entsendung von Fachleuten für das Stromnetz nach Artikel 42 Absatz 7 EUV vereinbart.“\n- „Die zivile EU-Mission in Oren im Rahmen der Gemeinsamen Sicherheits- und Verteidigungspolitik (GSVP) ist gültig beschlossen.“\n\nErschließe rückwärts für jeden Eintrag, welche Bitte oder Initiative und welche Entscheidung dafür nötig waren. Belege am Wortlaut des Vertragsauszugs, wer wem Hilfe schuldet. Erkläre damit, warum der erste Vorgang den zweiten weder auslöst noch ersetzt. Nenne für den Einsatz außer einem Mitgliedstaat auch die andere Stelle, die ihn vorschlagen darf.\n\n**D.** Der Rat der EU muss den Beginn der Beobachtung in Oren festlegen. Soll sie morgen im Westen beginnen und später ausgeweitet werden oder erst gleichzeitig in beiden Abschnitten starten? Erkläre, was die EU mit eigenen Mitteln und was sie nur mit dem externen Partner erreichen kann. Wäge einen Grund für den frühen Beginn und einen Grund für den gleichzeitigen Beginn ab. Beziehe beide auf den Fall und benenne den Wert, der für deine Entscheidung den Ausschlag gibt. Nenne eine konkrete Änderung der Lage, bei der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ist die Schwelle erreicht?**\n\nArt. 5 NATO und Art. 42 Abs. 7 EUV setzen beide einen bewaffneten Angriff voraus. Laut Material kommt es auf Ausmaß und Folgen im Vergleich zu einem herkömmlichen Angriff an.\n\n- **Auffassung 1:** Nötig sind Tote, Verletzte oder Zerstörungen. Danach ist die Schwelle **nicht** erreicht, denn Geräte und Leitungen bleiben unbeschädigt.\n- **Auffassung 2:** Auch ein schwerer Ausfall lebenswichtiger Funktionen kann genügen. Danach kann sie erreicht sein, weil der Strom mehrere Tage im ganzen Land ausfällt.\n\n**Mein Urteil:** Ich halte die Schwelle für erreicht. Ein landesweiter, mehrtägiger Ausfall samt Notrufvermittlung, von außen gesteuert, ist in den Folgen mit einem Angriff auf die Infrastruktur mit Waffen vergleichbar. Dagegen spricht, dass niemand verletzt wurde und alles repariert werden kann. Das Urteil ist also umstritten.\n\n**Unterhalb der Schwelle:** Lorn kann nach **Art. 4** Nordatlantikvertrag Beratungen verlangen, wenn es seine Sicherheit bedroht sieht.\n\n**B. Die Luftbrücke**\n\nDie Aussage stimmt so nicht. Der Nordatlantikrat entscheidet im Konsens, ein Widerspruch verhindert also den gemeinsamen Plan. Nach Art. 5 trifft aber jedes Mitglied die Maßnahmen, die **es** für erforderlich erachtet, „für sich und im Zusammenwirken“ mit den anderen. Das Mitglied hat sich mit Lorn und den Verbündeten abgesprochen und sofort eigene Geräte geschickt. Das Nein zur Luftbrücke allein verletzt die Pflicht daher nicht. Der Spielraum heißt aber nicht, dass man gar nichts tun oder beliebig zögern darf.\n\n- **Nutzen der NATO:** Lorn bekommt Beistand von Verbündeten, und die Hilfe für die Notrufstellen wird abgesprochen.\n- **Grenze:** Die NATO kann ein Mitglied nicht zu einem bestimmten Weg zwingen. Die Geräte kommen erst morgen statt heute.\n\n**Vorteil der früheren Ankunft:** nur wenn die Notrufstellen heute noch keinen Strom und keinen Ersatz haben und die Geräte noch heute angeschlossen werden könnten. Dann wären Notrufe einen Tag früher wieder möglich. Ist die Versorgung vorher schon wiederhergestellt, bringt es nichts.\n\n**C. Rückwärts erschlossen**\n\n- **Fachleute:** Nötig waren die Bitte Lorns um Beistand und die Entscheidung des helfenden Staates, die er mit Lorn vereinbart hat. Ein Ratsbeschluss war nicht nötig.\n- **Mission in Oren:** Nötig waren die Bitte der beiden Konfliktparteien, eine Initiative eines Mitgliedstaats oder der **Hohen Vertretung** und ein einstimmiger Beschluss des Rates der EU.\n\nWortlaut: „schulden **die anderen Mitgliedstaaten ihm** alle in ihrer Macht stehende Hilfe“. Die Mitgliedstaaten schulden also dem angegriffenen Mitglied Lorn etwas. Oren ist kein Mitglied, und die Mission dort wehrt nicht den Angriff auf Lorn ab. Deshalb löst die Hilfe nach Art. 42 Abs. 7 die Mission nicht aus. Sie ersetzt sie auch nicht, weil für einen gemeinsamen GSVP-Einsatz ein eigener Ratsbeschluss nötig ist.\n\n**D. Wann beginnen?**\n\nMit eigenen Mitteln kann die EU ab morgen nur den Westen beobachten. Den Osten erreicht sie nur mit den Booten des externen Partners, frühestens in einer Woche.\n\n- **Für den frühen Beginn:** Beide Seiten werfen sich schon jetzt vor, die Reparaturen zu behindern. Beobachter könnten im Westen sofort Vorwürfe prüfen und vielleicht eine Eskalation verhindern.\n- **Für den gleichzeitigen Beginn:** Unparteilichkeit. Wird eine Woche nur im Westen beobachtet, erscheinen dort festgestellte Verstöße in den Berichten, die im Osten aber nicht. Eine Partei könnte das ausnutzen.\n\n**Entscheidung:** Beginn morgen im Westen und Ausweitung, sobald die Boote da sind. Den Ausschlag gibt für mich die Sicherung des Friedens, weil der Waffenstillstand gerade in den ersten Tagen gefährdet ist. Die Berichte müssen klar sagen, dass der Osten noch nicht beobachtet wird und das Fehlen von Meldungen dort nichts beweist.\n\n**Anders entscheiden** würde ich, wenn eine Partei erklärt, dass sie eine Beobachtung nur im Westen als parteiisch ansieht und dann den Waffenstillstand nicht mehr einhält. Dann würde ich gleichzeitig starten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Mindestpunktzahl lag bei 10. Nach meiner Bewertung beherrschst du damit **„Stromausfälle in Lorn und ein gefährdeter Waffenstillstand“**, und es ist **gespeichert**.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | Beide Auffassungen mit Fallbelegen gegenübergestellt, begründetes Urteil samt Gegenargument, Beratungen nach Art. 4 |\n| **B** | 3 / 3 | Absprache ist keine Zustimmungspflicht, Nutzen und Grenze an den Notrufstellen gezeigt, klare Bedingung für den Vorteil |\n| **C** | 3 / 3 | Beide Wege sauber rückwärts erschlossen, am Wortlaut belegt, Hohe Vertretung genannt |\n| **D** | 3 / 3 | Eigene Mittel und Partnerhilfe unterschieden, beide Gründe abgewogen, Wert und Änderungsbedingung benannt |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dort wird zusätzlich betont, dass die nacheinander erfolgten Angriffe dasselbe Netz treffen und deshalb zusammen betrachtet werden können. Das hätte dein Urteil weiter gestützt. Auch ein begründetes „Schwelle nicht erreicht“ wäre möglich gewesen.\n- **B:** Als Vorteil nennt sie einen erneuten Stromausfall zwischen den beiden Ankunftszeiten. Deine Bedingung ist gleichwertig.\n- **C:** Die Bitte der Konfliktparteien allein reicht nicht aus. Entscheidend sind Initiative und einstimmiger Ratsbeschluss, und beides hast du genannt.\n- **D:** Auch das Warten auf die Boote lässt sich gut begründen, wenn man das Vertrauen in die Unparteilichkeit höher gewichtet. Dein Hinweis, dass fehlende Meldungen aus dem Osten nichts beweisen, ist besonders gut.\n\nAls Nächstes käme das Lernziel **„Mittel deutscher Außenpolitik beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e95ddf7-2b24-5341-8694-5759a719a71f",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 16.9
+   }
+  }
+ ]
+}

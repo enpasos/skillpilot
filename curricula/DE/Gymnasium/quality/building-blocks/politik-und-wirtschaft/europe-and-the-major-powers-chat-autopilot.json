@@ -1,0 +1,773 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "122ad348-c0e0-536f-8588-c16f3ab92f76",
+ "label": "europe-and-the-major-powers",
+ "title": "Europa und die großen Mächte",
+ "taskId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+ "contentSha256": "sha256:095f573b60f456c75f846ae159ee1a647d3682cc233f040b18d5b7f6ac4729ae",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 99,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-99.json",
+   "finalSha256": "sha256:dc824a2266ea33155862629b5d7ef4941610ed5f35ecd061c78c08211b92a26d",
+   "sha256": "sha256:541049dd4b4eaa7aaf6a9f1375e07ca187f62691fcee9bcec55dfc35a565d7b5",
+   "bytes": 442771,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 79,
+   "firstGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+   "chosenBy": "backend",
+   "startedInTurn": 78
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+     "completed": true,
+     "turn": 82,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "99380348-46de-5357-a126-37fa090d157f",
+     "completed": true,
+     "turn": 85,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 83,
+   "conversation": 17,
+   "stoppedAtGoalId": "99380348-46de-5357-a126-37fa090d157f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 84,
+   "newLearningSession": true,
+   "resumedAtGoalId": "99380348-46de-5357-a126-37fa090d157f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:71990d03cb1f97d5f219c98807eace8fe7c037f98c200481dc5ded6bac9d30c4",
+    "rubricRevision": "sha256:a2107bb24976b80dbc6c535eb18449256a4a0f6e9d4c74984170e1c5183bda6f",
+    "fingerprint": "sha256:05c5b795d251ee77e783fcc7fe8b2a23e73df26ffbd150142da15afabe28f4a3",
+    "passedAt": "2027-01-01T12:19:46.340846Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 86,
+   "taskCoverage": 1,
+   "handedInTurn": 87,
+   "evaluatedInTurn": 87,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 87,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 87,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:71990d03cb1f97d5f219c98807eace8fe7c037f98c200481dc5ded6bac9d30c4",
+    "rubricRevision": "sha256:a2107bb24976b80dbc6c535eb18449256a4a0f6e9d4c74984170e1c5183bda6f",
+    "fingerprint": "sha256:05c5b795d251ee77e783fcc7fe8b2a23e73df26ffbd150142da15afabe28f4a3",
+    "passedAt": "2027-01-01T12:19:46.340846Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+   "toTitle": "Europäische Einigung mit Theorien erklären",
+   "to": {
+    "block": "the-future-of-european-integration",
+    "unitId": "d28c3de5-757f-5c9a-9280-84f57c140f51"
+   },
+   "turn": 87,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 78,
+   "goalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "99380348-46de-5357-a126-37fa090d157f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 85,
+   "goalId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 87,
+   "goalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:17:12.766Z",
+   "endedAt": "2027-01-01T12:18:14.602Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:18:15.470Z",
+   "endedAt": "2027-01-01T12:19:53.144Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ef9ae8a-47e2-52d1-be3a-1087e90fc381": "Beziehungen der EU zu anderen Mächten untersuchen",
+  "99380348-46de-5357-a126-37fa090d157f": "Handel als Mittel europäischer Außenpolitik beurteilen",
+  "b4539a2a-36c4-520b-87bf-ff348f6c8aad": "Ein Lieferstopp und die Zukunft der europäischen Wahlbeobachtung",
+  "70f6c6a9-c36f-5d2c-9a0a-b312812142ec": "Europäische Einigung mit Theorien erklären",
+  "d8515d84-4343-5171-8698-a195de9c4bf6": "Wer kontrolliert die Gelder für den Hochwasserschutz?"
+ },
+ "cost": {
+  "coachUsd": 0.5677,
+  "learnerUsd": 0.1598,
+  "totalUsd": 0.7275
+ },
+ "startedAt": "2027-01-01T12:17:12.766Z",
+ "finishedAt": "2027-01-01T12:19:53.144Z",
+ "transcript": [
+  {
+   "index": 78,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welche Grundrechtsordnung gilt?**\n\n*Baufirma in Orin:* Es gilt die EU-Grundrechtecharta. Das Gericht entscheidet nach einer EU-Verordnung über EU-Zuschüsse, Orin führt also Unionsrecht durch (Art. 51 Abs. 1). Die Charta bindet damit den Staat Orin, auch die Ministerin und das Gericht.\n- Der Druck: Wer Zahlungen stoppt, wird entlassen. Die Richter müssen also um ihr Amt fürchten, wenn sie gegen die Regierung entscheiden. Im Streit um den Förderausschluss ist das Gericht damit nicht mehr unabhängig.\n- Die Baufirma kann verlangen, dass ein unabhängiges Gericht ohne diese Drohung entscheidet. Sie kann nicht verlangen, dass sie gewinnt.\n\n*Stadtarchiv:* Es gilt das Grundgesetz. Art. 1 Abs. 3 bindet Gesetzgebung, vollziehende Gewalt und Rechtsprechung, also den Justizminister und die Richterin. Die Charta gilt nicht, weil kein Unionsrecht durchgeführt wird.\n- Der Druck: Der Minister gibt das Ergebnis vor, die Richterin soll nicht mehr frei nach dem Recht entscheiden.\n- Die klagende Person kann ein unabhängiges Gericht verlangen, also eine Entscheidung ohne Befolgung der Vorgabe, aber nicht automatisch den Zugang zum Archiv.\n\n*Kommission:* Sie ist ein Organ der Union und bei ihrer Entscheidung an die Charta gebunden (Art. 51 Abs. 1).\n\n**B. Klage und Haushaltsschutz**\n\n- **Klage:** Ja. Orin konnte sich äußern, die begründete Stellungnahme liegt vor und die Frist ist ohne Abhilfe abgelaufen (Art. 258). Inhaltlich geht es um den wirksamen Rechtsschutz (Art. 19 Abs. 1 EUV).\n- **Haushaltsschutz:** Sachlich begründbar. Die Entlassungen verletzen die wirksame Kontrolle durch unabhängige Gerichte (Art. 4 Abs. 2 d). Die Gefahr für EU-Geld ist hinreichend unmittelbar, weil eine Doppelzahlung belegt ist und bevorsteht, nur dieses Gericht sie stoppen kann und der Richter entlassen werden soll.\n- **Schutz des Richters:** Im Klageverfahren kann die Kommission beim EuGH eine einstweilige Anordnung beantragen (Art. 279 AEUV, steht nicht im Material). Der EuGH könnte Orin vorläufig verbieten, den Richter zu entlassen und die Stelle neu zu besetzen. Das Urteil allein käme vermutlich zu spät. Ob Orin die Anordnung befolgt, ist aber offen.\n- **Umfang der Sperre:** Nur Auszahlungen, die mit der Gefahr zusammenhängen, also für den Hochwasserschutz, über den dieses Gericht die Kontrolle hat, besonders für die doppelt abgerechneten Arbeiten. Andere Programme nicht, weil es dort keine Hinweise gibt (Verhältnismäßigkeit).\n- **Bedingungen:** Zeitlich muss die Sperre wirksam sein, *bevor* Orin überweist und bevor das EU-Geld dafür bei Orin angekommen ist. Finanziell muss Orin auf dieses Geld angewiesen sein, also die Zahlung nicht aus eigenen oder schon vorhandenen Mitteln vorstrecken können. Sonst verhindert die Sperre die Überweisung nicht, sondern nur, dass die EU sie bezahlt.\n- **Wer entscheidet:** Der Rat der EU mit qualifizierter Mehrheit, auf Vorschlag der Kommission.\n\n**C. Schlagzeile**\n\nDamit Orin nicht mehr abstimmen darf, fehlen zwei Beschlüsse:\n1. **Feststellung (Art. 7 Abs. 2):** Der Europäische Rat stellt einstimmig eine schwerwiegende und anhaltende Verletzung der Werte fest. Vorschlag, Zustimmung des Parlaments und Aufforderung zur Stellungnahme liegen schon vor. Orin stimmt nicht mit (Art. 354).\n2. **Aussetzung (Art. 7 Abs. 3):** Der Rat der EU beschließt mit qualifizierter Mehrheit, das Stimmrecht auszusetzen. Er kann das, muss aber nicht. Orin stimmt auch hier nicht mit.\n\nDie frühere Feststellung einer *Gefahr* nach Abs. 1 ersetzt keinen der beiden Schritte.\n\nBei dem angekündigten Nein ist die Schlagzeile **falsch**: Es gibt keine Einstimmigkeit, also auch keine Aussetzung. Bei einer Enthaltung könnte die Feststellung zustande kommen. Die Schlagzeile wäre aber auch dann erst richtig, wenn der Rat zusätzlich die Aussetzung des Stimmrechts beschlossen hat.\n\n**D. Beurteilung**\n\n*Sachurteil:*\n| Mittel | Tempo | Zielgenauigkeit |\n|---|---|---|\n| Klage mit Eilantrag | Eilanordnung relativ schnell, Urteil langsam | trifft die Entlassungen direkt, stoppt die Zahlung aber nicht selbst |\n| Haushaltsverfahren | braucht Anhörung, Vorschlag und Ratsbeschluss, eher Monate | trifft genau das EU-Geld, schützt den Richter höchstens über Druck |\n| Art. 7 | scheitert derzeit am Nein | sehr allgemein, stoppt weder Entlassung noch Zahlung |\n\nDie Aussage der Abgeordneten überzeugt mich so nicht. Das Stimmrecht zu entziehen, würde weder den Richter schützen noch die Doppelzahlung verhindern. Außerdem ist die Einstimmigkeit eine Regel des Vertrags, an die sich eine Rechtsgemeinschaft selbst halten muss. Versagt hätte die EU eher, wenn sie die schnelleren Mittel nicht nutzt. Recht hat die Abgeordnete insofern, als seit Jahren entlassen wird und die EU das bisher nicht gestoppt hat.\n\n*Werturteil:* Vorrang sollte die Klage mit Eilantrag haben, und gleichzeitig sollte das Haushaltsverfahren beginnen. Art. 7 kann nebenher weiterlaufen.\n- Dafür spricht die Dringlichkeit: Entlassung und Zahlung stehen unmittelbar bevor, und ohne unabhängiges Gericht ist die Rechtsstaatlichkeit (Art. 2 EUV) im Kern verletzt.\n- Dagegen spricht, dass eine Sperre auch den Hochwasserschutz verzögern und damit die Bevölkerung treffen kann, die für die Entlassungen nichts kann.\n- Ich gewichte die Dringlichkeit höher, weil die Sperre auf die betroffenen Zahlungen begrenzt werden kann und ohne unabhängige Kontrolle gar nicht sicher ist, dass das Geld beim Hochwasserschutz ankommt.\n\n*Änderung der Lage:* Wenn Orin die Entlassungen stoppt und das Gericht die zweite Zahlung unbehelligt prüfen kann, würde ich das Haushaltsverfahren nicht weiter vorantreiben, solange keine andere Gefahr für das EU-Geld besteht. Die Entwicklung würde ich trotzdem weiter beobachten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung damit erreicht und gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n| Teil | Punkte | Was dir gelungen ist |\n|---|---|---|\n| **A. Grundrechtsschutz** | 3 / 3 | Charta und Grundgesetz sauber nach dem Bezug zum EU-Recht getrennt, die Bindung begründet und die Kommission richtig zugeordnet. Du hast auch klargestellt, dass ein unabhängiges Gericht noch keinen Prozesserfolg bedeutet. |\n| **B. Klage und Haushaltsschutz** | 3 / 3 | Vorverfahren geprüft, die Gefahr für EU-Geld hergeleitet und die Sperre begrenzt. Sehr genau war, dass eine Sperre der EU-Auszahlung nicht automatisch Orins Überweisung verhindert. |\n| **C. Schlagzeile** | 3 / 3 | Beide Beschlüsse in der richtigen Reihenfolge, mit Mehrheiten, Orins fehlendem Stimmrecht und der Wirkung einer Enthaltung. |\n| **D. Beurteilung** | 3 / 3 | Alle drei Mittel nach Tempo und Zielgenauigkeit verglichen, zwei Gründe gegeneinander gewogen und eine Bedingung für eine andere Empfehlung genannt. |\n\n**Vergleich mit der Musterlösung:** Dein Urteil entspricht dem ersten dort vorgeschlagenen Weg: Klage mit Eilantrag vorrangig, Haushaltsschutz gleichzeitig.\n\nZum Vertiefen, ohne Punktabzug:\n- **Gegenposition in D:** Man kann der Abgeordneten auch zustimmen, wenn man die fortdauernde Mitbestimmung einer solchen Regierung für besonders schädlich hält. Dann müsste die EU vor allem die ablehnende Regierung umstimmen. Dagegen spricht, dass dies dem Richter vermutlich zu spät hilft.\n- **Tempo der Sperre:** Du hättest noch ausdrücklicher sagen können, dass sie für die unmittelbar bevorstehende Zahlung wahrscheinlich zu spät kommt.\n\nAls Nächstes käme das Thema **„Beziehungen der EU zu anderen Mächten untersuchen“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 23.7
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen der EU zu anderen Mächten untersuchen\n\nEs geht darum, was die EU gegenüber den **USA, China und Russland** erreichen will, wo sie abhängig ist, womit sie Einfluss nehmen kann und wo die Mitgliedstaaten uneins sind.\n\n**Ein Fall zum Einstieg:** Im Mai 2022 wollen die Staats- und Regierungschefs der EU Russlands Einnahmen aus dem Ölverkauf verringern, damit der Regierung Geld für den Krieg gegen die Ukraine fehlt. Zugleich soll die Ölversorgung in der EU gesichert bleiben.\n\nStell dir zwei Mitgliedstaaten vor:\n- **Land A** hat einen Seehafen, über den Öltanker anliefern können.\n- **Land B** hat keine Küste und bekommt sein Öl vor allem durch eine Leitung aus Russland.\n\n**Was meinst du: Worüber könnten sich A und B einig sein, und worüber würden sie streiten, wenn die EU ein Ölembargo (ein Verbot bestimmter Ölgeschäfte) beschließen will? Welche Lösung könntest du dir vorstellen?**\n\nEine erste Vermutung in ein paar Sätzen reicht. Wenn du lieber erst eine Erklärung möchtest, wie man Interessen, Abhängigkeiten und Mittel untersucht, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "99380348-46de-5357-a126-37fa090d157f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beide Länder wollen wahrscheinlich, dass Russland weniger Geld für den Krieg bekommt und die EU geschlossen auftritt. Streiten würden sie, weil A Öl per Tanker von anderswo holen kann, Land B aber von der Leitung abhängt. Als Lösung könnte ich mir vorstellen, zuerst nur das Öl zu verbieten, das per Schiff kommt, und für B eine befristete Ausnahme für die Leitung zu machen.",
+   "coach": [
+    "**Dein Vorschlag trifft ziemlich genau den Beschluss von 2022:** Das Embargo erfasste Rohöl per Schiff, Leitungsöl wurde ausgenommen. Du hast auch den Kern des Konflikts erklärt: Ein gemeinsames Ziel reicht nicht, wenn die Länder unterschiedlich abhängig sind und deshalb ein Mittel sehr unterschiedlich viel kostet.\n\nZwei Ergänzungen:\n- Die Ausnahme hatte **kein festes Enddatum**. Sie sollte gelten, bis der Rat der EU etwas anderes beschließt.\n- Sie hat einen Preis: B bleibt versorgt, aber **Russland nimmt über die Leitung weiter Geld ein**.\n\nDieser Fall betrifft erst eine der drei Mächte. Jetzt kannst du alle drei vergleichen.\n\n### Welche Handelsbeziehung braucht besondere Aufmerksamkeit?\n\nEin Ausschuss vergleicht die Handelsbeziehungen der EU. Die Tabelle zeigt für jedes Land seinen Anteil am Wert aller Wareneinfuhren der EU aus Ländern außerhalb der EU und aller Warenausfuhren der EU in diese Länder.\n\n| Land | Einfuhr 2021 | Einfuhr 2025 | Ausfuhr 2021 | Ausfuhr 2025 |\n|---|---|---|---|---|\n| USA | 11,0 % | 14,1 % | 18,3 % | 21,0 % |\n| China | 22,3 % | 22,3 % | 10,2 % | 7,5 % |\n| Russland | 7,7 % | 1,1 % | 4,1 % | 1,1 % |\n\nQuelle: Eurostat, [Key figures on Europe 2022](https://ec.europa.eu/eurostat/documents/3217494/14871939/KS-EI-22-001-EN-N.pdf/9ad193b2-fb0e-7ef3-2200-053f845df1be#page=45) und [Key figures on Europe 2026](https://ec.europa.eu/eurostat/documents/15216629/23964567/KS-01-26-035-EN-N.pdf#page=49), Stand Dezember 2026. Die Angaben zu China schließen Hongkong aus.\n\n**a)** Vergleiche für 2025 die Bedeutung der drei Länder als Lieferländer und als Absatzmärkte. Berechne für Russland die Veränderung des Einfuhranteils seit 2021 in Prozentpunkten (neuer Wert minus alter Wert).\n\n**b)** Eine Abgeordnete meint, aus der Tabelle folge, dass die EU 2025 aus Russland keine unentbehrliche Ware mehr bezogen habe. Prüfe ihren Schluss. Nenne zwei Angaben, die du zur Prüfung bei einer bestimmten Ware zusätzlich brauchst.\n\nDie Teile c) und d) folgen danach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Lieferländer 2025:** China liegt mit 22,3 % vorn, dann kommen die USA mit 14,1 % und weit dahinter Russland mit 1,1 %.\n- **Absatzmärkte 2025:** Hier sind die USA mit 21,0 % am wichtigsten, dann China mit 7,5 % und Russland mit 1,1 %.\n- **Russland, Einfuhranteil:** 1,1 % − 7,7 % = **−6,6 Prozentpunkte**. Probe: 7,7 − 6,6 = 1,1.\n\n**b)** Der Schluss folgt so nicht aus der Tabelle. Sie zeigt nur den Anteil am Wert aller Wareneinfuhren zusammen. Auch bei einem kleinen Gesamtanteil kann die EU bei einer einzelnen Ware stark auf Russland angewiesen sein, zum Beispiel wenn die Ware wenig kostet, aber schwer zu ersetzen ist. Die Tabelle beweist aber auch nicht, dass es so eine Ware noch gibt.\n\nZusätzlich bräuchte ich für die bestimmte Ware:\n1. Russlands Anteil an den gesamten Einfuhren der EU bei dieser Ware, am besten auch je Mitgliedstaat.\n2. Ob man sie kurzfristig und zu vertretbaren Kosten ersetzen kann, etwa durch andere Lieferländer, eigene Herstellung, Vorräte oder einen anderen Stoff.",
+   "coach": [
+    "**a) und b) sind richtig gelöst.** Du hast Liefer- und Absatzseite sauber getrennt und Prozentpunkte korrekt berechnet. Bei b) ist besonders gut, dass du in beide Richtungen vorsichtig bist: Die Tabelle belegt die Behauptung nicht, beweist aber auch nicht das Gegenteil.\n\nJetzt folgen die letzten beiden Teile. Dazu liegen zwei **erfundene** Stellungnahmen von Regierungen aus der EU vor:\n\n- **Regierung Westhafen** berichtet, dass viele ihrer Betriebe Maschinen in die USA verkaufen. Sie könnten bei einem Ausfall dieses Marktes kaum andere Käufer finden.\n- **Regierung Sonnenfeld** berichtet, dass ihre Gemeinden viele Solaranlagen planen. Die beteiligten Betriebe können kurzfristig nur aus China genügend Module beschaffen. Im Land arbeiten zugleich Menschen in einer eigenen Solarfabrik.\n\n**c)** In einem anonymen Vermerk steht, die EU solle bei Handelsgesprächen zuerst den Zugang zu einem ausländischen Markt sichern. Erschließe, zu welcher Regierung das besonders gut passt. Erkläre dann, warum die andere Regierung bei einem Zoll auf Solarmodule auch im eigenen Land mit gegensätzlichen Forderungen rechnen muss.\n\n**d)** Formuliere für jede der drei Mächte (USA, China, Russland) ein begründetes Ziel der EU und nenne jeweils ein passendes Mittel. Berücksichtige neben dem Handel auch die Sicherheitspolitik. Erkläre an einem Beispiel, weshalb die Mitgliedstaaten einem Ziel zustimmen und trotzdem über das Mittel streiten können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Der Vermerk passt besonders gut zu **Westhafen**. Viele Betriebe dort verkaufen Maschinen in die USA und finden kaum andere Käufer. Für die Regierung ist es deshalb vorrangig, dass dieser Markt offen bleibt.\n\n**Sonnenfeld** steht bei einem Zoll auf Solarmodule zwischen zwei Gruppen:\n- Die **eigene Solarfabrik** und ihre Beschäftigten könnten den Zoll fordern, weil chinesische Module dann teurer werden und die Konkurrenz für sie abnimmt.\n- Die **Gemeinden und die Betriebe, die die Anlagen planen und bauen**, wären eher dagegen. Die Module würden teurer, und kurzfristig gibt es anderswo nicht genug. Projekte könnten sich verzögern oder ausfallen.\n\n**d)**\n- **USA:** Ziel ist, den Zugang zum wichtigsten Absatzmarkt zu sichern und zugleich die Zusammenarbeit bei der Verteidigung zu erhalten. Mittel: Verhandlungen über ein Abkommen zu Zöllen, notfalls mit der Drohung von Gegenzöllen. Begründung: 2025 gingen 21,0 % der Warenausfuhren dorthin, und viele EU-Staaten verlassen sich in der NATO auf die USA.\n- **China:** Ziel ist, einseitige Abhängigkeiten zu verringern, ohne den Handel abzubrechen. Mittel: zusätzliche Lieferländer suchen und eigene Herstellung fördern, bei sicherheitswichtiger Technik auch Beschränkungen. Begründung: 22,3 % der Einfuhren kommen aus China, und bei einem politischen Konflikt könnte das als Druckmittel genutzt werden.\n- **Russland:** Ziel ist, Russlands Fähigkeit zur Kriegsführung zu schwächen und die Sicherheit in Europa zu schützen. Mittel: Sanktionen wie das Ölembargo, dazu Unterstützung der Ukraine. Begründung: Der Krieg bedroht auch die Sicherheit der EU, und Einnahmen aus Exporten helfen, ihn zu bezahlen.\n\n**Beispiel für Zustimmung zum Ziel und Streit über das Mittel:** Westhafen und Sonnenfeld könnten beide wollen, dass sich die EU von den USA nicht unter Druck setzen lässt. Bei Gegenzöllen würde Westhafen aber bremsen, weil die USA darauf mit Zöllen auf Maschinen antworten könnten und Ersatzkäufer fehlen. Sonnenfeld könnte eher zustimmen, wenn seine Betriebe davon weniger betroffen wären (das steht nicht im Fall, ich nehme es an). Der Streit entsteht also, weil die Kosten desselben Mittels ungleich verteilt sind.\n\nDas ist meine vollständige Abgabe zu c) und d).",
+   "coach": [
+    "**Stark gelöst. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **c)** Du hast aus der Forderung auf Westhafens Interesse geschlossen und den Gegensatz *innerhalb* von Sonnenfeld klar erklärt: Solarfabrik gegen Gemeinden und Anlagenbauer.\n- **d)** Jede Macht hat ein Ziel, ein Mittel und eine Begründung, auch mit Blick auf die Sicherheit. Dein Beispiel zeigt, warum ungleich verteilte Kosten trotz gemeinsamen Ziels zu Streit führen. Gut auch, dass du deine Annahme über Sonnenfeld offen gekennzeichnet hast.\n\n**Ein Tipp zum Feinschliff:** Bei China kannst du dein Argument aus b) nutzen. Der Gesamtanteil von 22,3 % sagt noch wenig über die Abhängigkeit. Aussagekräftiger sind einzelne Waren: Bei Solarmodulen kamen 2025 98,6 % des Einfuhrwerts von außerhalb der EU aus China (Eurostat). Auch dann zählt noch, wie schnell andere liefern könnten.\n\nAls Nächstes käme **„Handel als Mittel europäischer Außenpolitik beurteilen“**. Dort prüfst du, ob ein Abkommen, ein Zoll oder eine Sanktion ihr Ziel wirklich erreicht und wen die Kosten treffen.\n\n**Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99380348-46de-5357-a126-37fa090d157f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99380348-46de-5357-a126-37fa090d157f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Ziel zu den Beziehungen der EU zu anderen Mächten ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99380348-46de-5357-a126-37fa090d157f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Handel als Mittel europäischer Außenpolitik beurteilen**\n\nKann ein Handelsabkommen die EU vor einem Lieferstopp schützen? Das prüfen wir an einem erfundenen Fall mit Modelldaten.\n\n**Der Fall**\n- Die EU braucht jeden Monat 1 000 Wasserfilter.\n- Das Land Rima liefert über einen einzigen Hafen, und seine Regierung hat bereits mit einer Sperre gedroht.\n- Die EU schafft deshalb in einem Handelsabkommen den Zoll auf Filter aus dem Land Leto ab. Diese Filter kommen mit der Bahn.\n- Leto hat außerdem eine neue Bahnstrecke eröffnet.\n\nMonatliche Lieferungen in Stück:\n\n| Herkunft | vorher | heute | heute ohne Abkommen (Schätzung) |\n|---|---|---|---|\n| Rima | 600 | 400 | 500 |\n| Leto | 100 | 400 | 200 |\n| EU | 300 | 200 | 300 |\n\n**So gehst du an die Beurteilung heran**\n1. **Wirkung:** Hilft die Maßnahme dem außenpolitischen Ziel, und wie weit? Vergleiche dabei mit dem, was *ohne* die Maßnahme passiert wäre, nicht nur mit vorher.\n2. **Kosten und Nebenfolgen:** Wen trifft es?\n3. **Urteil:** Was wiegt für dich schwerer, und warum?\n\n**Deine Aufgabe:** Angenommen, der Hafen von Rima wird gesperrt und niemand kann kurzfristig mehr liefern. Wie viel Sicherheit bringt das Abkommen dann wirklich, wer zahlt dafür, und würdest du es abschließen?\n\nRechne und begründe in deinen eigenen Worten, ein erster Versuch reicht. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99380348-46de-5357-a126-37fa090d157f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "70f6c6a9-c36f-5d2c-9a0a-b312812142ec"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "99380348-46de-5357-a126-37fa090d157f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99380348-46de-5357-a126-37fa090d157f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechnung (Hafen gesperrt, Rima liefert 0, Leto und EU können kurzfristig nicht mehr liefern):**\n\n- Mit Abkommen: Leto 400 + EU 200 = 600 Filter, also fehlen 400 (40 %).\n- Ohne Abkommen: Leto 200 + EU 300 = 500 Filter, also fehlen 500 (50 %).\n- Das Abkommen bringt also nur 100 Filter bzw. 10 Prozentpunkte mehr Versorgung.\n\nKontrolle: Leto liefert durch das Abkommen 200 mehr, die EU aber 100 weniger, netto bleiben +100. Wenn man nur mit vorher vergleicht (400 ohne Rima, heute 600), sieht es nach +200 aus. Die Hälfte davon wäre aber auch ohne Abkommen gekommen, vermutlich durch die neue Bahnstrecke.\n\n**Wer zahlt:**\n- Die Hersteller in der EU und vielleicht ihre Beschäftigten, weil sie 100 Filter weniger verkaufen als ohne Abkommen.\n- Der EU-Haushalt, weil die Zolleinnahmen aus Leto wegfallen.\n- Rima verkauft 100 Filter weniger. Das ist für die EU kein direkter Preis, könnte aber das Verhältnis weiter verschlechtern.\n\nKäufer in der EU könnten durch niedrigere Preise profitieren, Preise stehen aber nicht in den Daten.\n\n**Urteil:** Ich würde das Abkommen abschließen, weil die Abhängigkeit von Rima sinkt und bei einer angedrohten Sperre auch 100 Filter zählen, gerade bei Wasser. Als alleiniger Schutz reicht es aber nicht, weil trotzdem 40 % fehlen und die eigene Produktion in der EU schrumpft. Deshalb würde ich zusätzlich ein Lager anlegen (bei 400 fehlenden Filtern pro Monat z. B. 1 200 für drei Monate) und weitere Lieferanten suchen. Anders würde ich urteilen, wenn die EU-Werke noch viel stärker schrumpfen würden oder die Bahn aus Leto auch leicht zu sperren wäre.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Handel als Mittel europäischer Außenpolitik beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **Wirkung:** Du hast richtig mit der Lage ohne Abkommen verglichen. Der Gewinn beträgt 100 Filter, nicht 200, und es fehlen weiterhin 400.\n- **Kosten und Nebenfolgen:** Du hast die EU-Hersteller, die Zolleinnahmen und das Verhältnis zu Rima genannt. Du hast auch offengelassen, was die Daten nicht zeigen, etwa die Preise.\n- **Urteil:** Du begründest deine Entscheidung, nennst ihre Grenze und sagst, wann du anders urteilen würdest.\n\n**Ein Tipp zum Ausbauen:** Nenne den Wert hinter deinem Urteil ausdrücklich, zum Beispiel: „Die sofortige Versorgungssicherheit wiegt für mich schwerer als der Auftragsverlust der EU-Betriebe, weil …“. Bei deinem Lager wäre außerdem zu klären, woher die 1 200 Filter kommen und wer sie bezahlt.\n\nAls Nächstes steht die Prüfungsaufgabe **„Ein Lieferstopp und die Zukunft der europäischen Wahlbeobachtung“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum Filterfall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99380348-46de-5357-a126-37fa090d157f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99380348-46de-5357-a126-37fa090d157f",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Lieferstopp und die Zukunft der europäischen Wahlbeobachtung**\n\nDies ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\n### Material zur Rohstoffversorgung\n\nSeltene Erden sind Metalle, die etwa für leistungsfähige Magnete gebraucht werden. Laut [Eurostat, Key figures on Europe 2026](https://ec.europa.eu/eurostat/documents/15216629/23964567/KS-01-26-035-EN-N.pdf#page=49) kamen 2025 nach Gewicht 46,8 % der EU-Einfuhren seltener Erden aus China und 25,9 % aus Russland. Gezählt werden nur Einfuhren aus Ländern außerhalb der EU. Der Auszug nennt keinen Anteil der USA. Stand Dezember 2026.\n\n### Erfundener Fall mit Modelldaten\n\nDer Großstaat Vela sperrt die Lieferung eines anderen seltenen Metalls an die EU. Seine Regierung verlangt, dass die EU eine vom Nachbarland erbetene Wahlbeobachtung beendet. Die EU hält daran fest. Um die Freigabe der Lieferungen zu erreichen, verbietet sie vorübergehend die Ausfuhr von Pumpen nach Vela.\n\nVelas staatliche Kupferbergwerke brauchen diese Pumpen. Zugleich behindert eine unabhängig vom Verbot nötige Tunnelreparatur die Förderung. Die Metallsperre besteht fort.\n\n| Monatliche Kupferförderung | Tonnen |\n|---|---|\n| vor dem Pumpenverbot | 90 000 |\n| heute | 63 000 |\n| heute ohne Pumpenverbot, geschätzt mit Tunnelreparatur | 81 000 |\n\nIm EU-Staat Nordtal verarbeiten Fabriken das gesperrte Metall. Ihre Vorräte reichen noch sechs Wochen. Im EU-Staat Südbucht stellt ein Werk Pumpen für Velas Wasserwerke her. Andere Käufer fehlen. Ohne Ersatzpumpen drohen in Vela Ausfälle der Wasserversorgung. Solche Pumpen lassen sich auch im Bergbau einsetzen.\n\nDie EU prüft drei feste Pakete. Nur beim Lieferwechsel schließt sie jetzt einen Vertrag mit dem neuen Lieferanten.\n\n- **Vollständiges Verbot.** Das bisherige Pumpenverbot wird verlängert.\n- **Ausnahme.** Das Verbot wird verlängert. Wasserwerke dürfen wieder Pumpen beziehen.\n- **Lieferwechsel.** Das Verbot läuft aus. Ein anderer Lieferant deckt den gesamten Bedarf ab der neunten Woche zu einem um 30 % höheren Preis als Vela vor der Sperre.\n\n---\n\n### Aufgaben\n\n**A.** Ein Ausschuss überlegt, wie die EU ihre Versorgung mit seltenen Erden sichern könnte. Vergleiche die USA, China und Russland. Verbinde für jede Macht ein Interesse der EU mit einem passenden Mittel und beziehe die jeweilige politische oder wirtschaftliche Beziehung ein.\n\nBerechne, wie groß der Anteil der USA an den Einfuhren höchstens sein könnte. Behandle die angegebenen Anteile dabei als exakt. Der Rest bis 100 % ist die Obergrenze für jedes einzelne weitere Land, denn mehrere Länder können sich diesen Rest teilen. Ordne die drei Länder nach ihrem Einfuhranteil, soweit die Angaben das zulassen. Erkläre, warum die Anteile allein nicht zeigen, wie leicht sich ausgefallene Lieferungen ersetzen ließen.\n\n**B.** Zwei anonyme Vermerke stammen aus Nordtal und Südbucht.\n\n- „Wir tragen beide Fassungen des Verbots mit. Allein auf den neuen Lieferanten zu warten dauert uns zu lange.“\n- „Gegen das vollständige Verbot stimmen wir mit Nein. Bei der Ausnahme enthalten wir uns ohne förmliche Erklärung. Den Lieferwechsel unterstützen wir.“\n\nErschließe, welcher Vermerk zu welcher Regierung passt. Begründe beide Zuordnungen mit den Folgen für das jeweilige Land. Erkläre, welches gemeinsame politische Ziel beide trotz ihrer unterschiedlichen Forderungen verfolgen können. In welchen Wochen fehlt Nordtal beim Lieferwechsel das Metall, wenn Velas Sperre anhält?\n\n**C.** Ein Abgeordneter erklärt, das Pumpenverbot habe den gesamten Rückgang der Kupferförderung verursacht und damit sein außenpolitisches Ziel erreicht. Prüfe beide Teile seiner Behauptung. Berechne den beobachteten Rückgang und den geschätzten Beitrag des Verbots. Erkläre den Unterschied und die Grenze der Schätzung. Gib zusätzlich an, wie viel Prozent der ursprünglichen Förderung der beobachtete Rückgang ausmacht.\n\n**D.** Verfasse eine kurze Empfehlung an die Bundesregierung. Vergleiche die drei Antworten nach ihrer möglichen Wirkung auf Vela, den Kosten und Nebenfolgen für Betroffene sowie der Aussicht auf Einigung. Für die Verlängerung braucht die EU zunächst einen neuen außenpolitischen Beschluss. Alle übrigen Regierungen stimmen beiden Fassungen zu. Der Lieferwechsel ist ohne diesen Beschluss möglich. Empfiehl eine Antwort. Ist sie nur unter einer bestimmten Bedingung umsetzbar, nenne diese ausdrücklich. Wäge für deine Empfehlung zwei gegensätzliche, am Material belegte Gründe anhand eines ausdrücklich genannten Werts ab. Nenne zum Schluss eine überprüfbare Veränderung, bei der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. USA, China und Russland**\n\n| Macht | Beziehung zur EU | Interesse der EU | Mittel |\n|---|---|---|---|\n| USA | Bündnispartner und enger Handelspartner, aber mit Zollkonflikten | Bezugsquellen breiter aufstellen | Rohstoffpartnerschaft mit gemeinsamen Investitionen in Förderung und Verarbeitung |\n| China | zugleich Partner, Wettbewerber und systemischer Rivale; größter Lieferant in den Daten | Lieferungen kurzfristig verlässlich halten, Abhängigkeit langfristig senken | Verhandlungen über verlässliche Ausfuhrgenehmigungen, daneben neue Lieferanten und Recycling |\n| Russland | durch den Angriffskrieg gegen die Ukraine feindlich, mit EU-Sanktionen | nicht erpressbar sein | schrittweiser Ausstieg aus den Bezügen mit vorher gesichertem Ersatz |\n\n**Rechnung:** 46,8 % + 25,9 % = 72,7 %, und 100 % − 72,7 % = 27,3 %. Die USA haben also höchstens 27,3 %.\n\n**Reihenfolge:** China liegt vorn. Zwischen Russland und den USA ist die Reihenfolge offen, weil die USA unter oder über 25,9 % liegen könnten (höchstens 27,3 %).\n\n**Ersetzbarkeit:** Die Anteile (nach Gewicht, 2025, nur Einfuhren von außerhalb der EU) sagen nicht, ob andere Anbieter freie Kapazitäten haben, wie schnell und zu welchem Preis sie liefern, ob es dieselben Elemente in derselben Verarbeitungsstufe sind und wie groß die Vorräte sind.\n\n**B. Die zwei Vermerke**\n\n- **Vermerk 1 ist Nordtal.** Die Vorräte reichen nur sechs Wochen, der neue Lieferant kommt erst ab Woche 9. Nordtal setzt deshalb auf Druck, damit Vela früher freigibt. Ob das klappt, ist offen.\n- **Vermerk 2 ist Südbucht.** Beim vollständigen Verbot verliert das Pumpenwerk seine Kunden und hat keine anderen. Die Ausnahme erlaubt den Verkauf an die Wasserwerke wieder, hält aber am Verbot und damit am Konflikt fest, daher nur Enthaltung. Beim Lieferwechsel fällt das Verbot ganz weg.\n\n**Gemeinsames Ziel:** Beide können wollen, dass die EU sich nicht erpressen lässt, die Wahlbeobachtung fortsetzt und geschlossen handelt. Sie streiten dann über den Weg und die Lastenverteilung.\n\n**Lücke beim Lieferwechsel:** Die Vorräte decken die Wochen 1 bis 6, Lieferungen kommen ab Woche 9. Das Metall fehlt also in den **Wochen 7 und 8**, bei gleichbleibendem Verbrauch.\n\n**C. Die Behauptung des Abgeordneten**\n\n- Beobachteter Rückgang: 90 000 − 63 000 = **27 000 t**, das sind 27 000 / 90 000 = **30 %**.\n- Geschätzter Beitrag des Verbots: 81 000 − 63 000 = **18 000 t**.\n- Auch ohne Verbot wären es 90 000 − 81 000 = 9 000 t weniger gewesen (Tunnelreparatur). Probe: 18 000 + 9 000 = 27 000.\n\nDer erste Teil ist falsch: Dem Verbot werden nur etwa zwei Drittel des Rückgangs zugerechnet. Der Unterschied entsteht, weil der Vergleich mit vorher auch die Reparatur enthält. Die 18 000 t bleiben eine Schätzung, die davon abhängt, wie gut die Lage ohne Verbot angenommen wurde.\n\nDer zweite Teil ist auch falsch: Ziel war die Freigabe der Metalllieferungen, und die Sperre besteht fort. Weniger Kupfer ist nur ein mögliches Druckmittel, noch kein Erfolg.\n\n**D. Empfehlung an die Bundesregierung**\n\n| | Wirkung auf Vela | Kosten und Nebenfolgen | Einigung |\n|---|---|---|---|\n| Vollständiges Verbot | Druck auf die Bergwerke bleibt, bisher ohne Freigabe | Wasserausfälle drohen in Vela, Südbucht verliert Absatz, Nordtal fehlt ab Woche 7 Metall, falls Vela nicht nachgibt | scheitert am Nein Südbuchts |\n| Ausnahme | weniger sicherer Druck, weil Wasserwerkspumpen auch im Bergbau einsetzbar sind | Wasserversorgung und Südbucht entlastet, Nordtals Risiko bleibt | möglich, weil eine Enthaltung die Einstimmigkeit nicht verhindert |\n| Lieferwechsel | kein Druck mehr durch das Verbot, aber Velas Sperre verliert ab Woche 9 ihre Wirkung | Lücke in Woche 7 und 8, Preis 30 % höher als vor der Sperre | ohne neuen Beschluss möglich, Südbucht dafür, Nordtal skeptisch |\n\n**Empfehlung: Lieferwechsel,** bei fortgesetzter Wahlbeobachtung. Mein maßgeblicher Wert ist die Unabhängigkeit der EU: Sie soll über die Wahlbeobachtung entscheiden können, ohne von Velas Metall abzuhängen.\n\n- **Dafür:** Ab Woche 9 ist der gesamte Bedarf gedeckt, egal ob Vela nachgibt. Außerdem bekommt Vela wieder Pumpen für sein Wasser.\n- **Dagegen:** Nordtal fehlt zwei Wochen lang Metall, der Preis ist 30 % höher, und die EU gibt ein Druckmittel auf, das die Förderung um geschätzt 18 000 t gesenkt hat.\n- **Abwägung:** Die Lücke und der Mehrpreis sind begrenzbare Kosten. Das Verbot hat dagegen trotz seiner Wirkung auf die Förderung keine Freigabe gebracht, und auf ein Einlenken kann man sich nicht verlassen.\n\nZusätzlich (nicht Teil des Pakets) sollte man Nordtal helfen. Würden die Fabriken von Anfang an nur 75 % verbrauchen, reichten die Vorräte acht statt sechs Wochen (6 / 0,75 = 8), allerdings mit weniger Produktion.\n\n**Anders entscheiden würde ich,** wenn der neue Lieferant nicht vertraglich zusagen kann, ab Woche 9 den gesamten Bedarf zu decken, sondern zum Beispiel erst nach einem halben Jahr. Dann würde ich die Ausnahme wählen, sofern der nötige Beschluss zustande kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Bewertung ist die Prüfungsaufgabe damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Drei Mächte | 3 / 3 | Für jede Macht Beziehung, Interesse und Mittel verbunden. Obergrenze von 27,3 % richtig, Reihenfolge zwischen USA und Russland korrekt offengelassen, Grenzen der Anteile erklärt. |\n| **B** Zwei Vermerke | 3 / 3 | Beide Zuordnungen mit den Folgen begründet, gemeinsames Ziel trotz Streit über den Weg erkannt, Lücke in Woche 7 und 8. |\n| **C** Kupfer | 3 / 3 | 27 000 t (30 %) sauber vom geschätzten Beitrag von 18 000 t getrennt. Richtig erkannt, dass Druck noch kein Erfolg ist. |\n| **D** Empfehlung | 3 / 3 | Alle drei Pakete verglichen, Vetolage richtig, zwei gegensätzliche Gründe an einem genannten Wert abgewogen, überprüfbare Bedingung für ein anderes Urteil. |\n\n**Vergleich mit der Musterlösung:** Sie empfiehlt ebenfalls den Lieferwechsel, mit politischer Selbstbestimmung als Wert. Auch die Ausnahme wäre vertretbar, wenn man die Wasserversorgung und Nordtals unmittelbare Lage höher gewichtet. Selbst das vollständige Verbot ginge, allerdings nur, wenn Südbucht sein Nein zurückzieht.\n\n**Zum Schärfen** (ohne Punktabzug):\n- Beim Lieferwechsel können auch Velas **Bergwerke** wieder Pumpen kaufen. Der Druck auf Vela fällt also genau dort weg. Du hast das unter „Druckmittel aufgeben“ erfasst, es lässt sich aber direkt so benennen.\n- Dass Velas Sperre ab Woche 9 ihre Wirkung verliert, gilt nur, wenn der neue Lieferant tatsächlich den ganzen Bedarf liefert. Deine Bedingung am Schluss greift genau das auf.\n\nAls Nächstes käme **„Europäische Einigung mit Theorien erklären“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+      "expectedStateVersion": 52,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4539a2a-36c4-520b-87bf-ff348f6c8aad",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 29.3
+   }
+  }
+ ]
+}

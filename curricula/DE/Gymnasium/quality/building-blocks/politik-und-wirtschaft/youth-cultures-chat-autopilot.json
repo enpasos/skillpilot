@@ -1,0 +1,698 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "9c691a0a-3692-565d-86c4-ab805dba9ea2",
+ "label": "youth-cultures",
+ "title": "Jugendkulturen",
+ "taskId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+ "contentSha256": "sha256:320e53a6106be93fdfceed89bb5a13753372ae63e9c715bfaec0fd7f1ea5492b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "forms-of-protest",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 163,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/autopilot/walk-autopilot-transcript-163.json",
+   "finalSha256": "sha256:e2763c5132d728f8ba1cdb05fe925c48274ec9b5973fc7f63d16df212cc9cec4",
+   "sha256": "sha256:25d968859276eb674b113eafaeaa09426baa739bbf4194541cc03b2d64f16509",
+   "bytes": 713041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 30,
+   "firstGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "chosenBy": "backend",
+   "startedInTurn": 29
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+     "completed": true,
+     "turn": 35,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 32,
+   "conversation": 7,
+   "stoppedAtGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 33,
+   "newLearningSession": true,
+   "resumedAtGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:531d3ae745655c8ee5bb831d4474a66d1b008760af8d7cab00cd792c368b7c89",
+    "rubricRevision": "sha256:88621ea8af24bfef7667b9b81f2731d41cc4f03a7fca262db8fba46859bee375",
+    "fingerprint": "sha256:7bb7bd198c7f59fda55a1ce9b1cc91672ba15c459bb90fad5d7aa315c42e1002",
+    "passedAt": "2027-01-01T12:20:49.896385Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 1,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:531d3ae745655c8ee5bb831d4474a66d1b008760af8d7cab00cd792c368b7c89",
+    "rubricRevision": "sha256:88621ea8af24bfef7667b9b81f2731d41cc4f03a7fca262db8fba46859bee375",
+    "fingerprint": "sha256:7bb7bd198c7f59fda55a1ce9b1cc91672ba15c459bb90fad5d7aa315c42e1002",
+    "passedAt": "2027-01-01T12:20:49.896385Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+   "toTitle": "Zusammenarbeit über Grenzen hinweg untersuchen",
+   "to": {
+    "block": "neighbours-across-a-border",
+    "unitId": "65d8b124-1041-52bd-904e-d6e7de8ae50b"
+   },
+   "turn": 37,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 29,
+   "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:18:31.118Z",
+   "endedAt": "2027-01-01T12:19:01.245Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:19:02.257Z",
+   "endedAt": "2027-01-01T12:20:57.124Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d": "Jugendkulturen vergleichen",
+  "69cb88f4-0d7c-536d-ad01-09d42f854fa3": "Wer läuft mit? Zwei Jugendkulturen im Modellland",
+  "cd6b26ff-20f2-52fe-98b8-b76743e232e8": "Zusammenarbeit über Grenzen hinweg untersuchen",
+  "2fdfce49-5516-5356-9fb8-8de4d63aa1ef": "Jettes erste Rede im Jugendforum",
+  "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1": "Kriegsberichterstattung beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5673,
+  "learnerUsd": 0.1499,
+  "totalUsd": 0.7172
+ },
+ "startedAt": "2027-01-01T12:18:31.118Z",
+ "finishedAt": "2027-01-01T12:20:57.124Z",
+ "transcript": [
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mira als Vorbild**\n\n- **Sie zeigt ihr eigenes Scheitern:** Mira ist bei ihrer ersten Rede mitten im Satz verstummt, also genau das, wovor Jette Angst hat. Dadurch kann Jette sich in ihr wiedererkennen.\n- **Sie zeigt den Fortschritt:** Heute spricht Mira frei vor vollem Saal. Das Ziel wirkt dadurch erreichbar: „Wenn sie das gelernt hat, kann ich das vielleicht auch.“\n\n**Zum Vorschlag:** Ich halte ihn nur zur Hälfte für sinnvoll. Ein geübter erster Satz gibt einen sicheren Start, und gerade am Anfang ist die Angst oft groß. Er sichert aber weder den Rest der Rede noch die Rückfragen. Ohne Zettel hätte Jette mehr Blickkontakt und könnte die Zeile nicht verlieren. Dafür fehlt ihr eine Stütze, wenn der Faden reißt, und davor hat sie Angst. Da Notizen erlaubt sind und sie im kleinen Kreis frei erklären kann, wäre ein Zettel mit wenigen großen Stichwörtern besser als ein ausgeschriebener Text oder gar nichts. Dass Mira ohne Zettel spricht („inzwischen“), heißt nicht, dass Jette das bei der ersten Rede muss.\n\n**Orientierung an Mira:** Jette meldet sich für die Rede an und übt den Einstieg.\n\n**B. Dienstagsbeitrag**\n\n**Nähe:** Schlafanzug, Bett, Blick in die Kamera und „Komm, wir üben zusammen!“ wirken privat, wie ein Abend bei einer Freundin, die weiß, dass morgen etwas Wichtiges ansteht.\n\n**Glaubwürdigkeit:** Sie führt den Unterschied vor (erst Stocken, dann flüssig). Man glaubt, den Beweis selbst gehört zu haben.\n\n**Wirtschaftlicher Nutzen:** Mira wird bezahlt. Der Anbieter kann mehr Downloads oder Käufe bekommen, weil sich das Vertrauen in Mira auf die App überträgt.\n\n**Prüfung der Aussage – zwei Probleme:**\n\n1. **Auswahl:** Alle Aufnahmen mit Zeichen sind veröffentlicht, ohne Zeichen aber nur eine, und zwar eine mit Stocken. Man kann also gar nicht vergleichen, wie oft sie jeweils flüssig liest.\n2. **Reihenfolge:** Sie liest immer zuerst ohne und gleich danach mit Zeichen. Beim zweiten Mal kennt sie den Text schon. Die Verbesserung kann vom Üben kommen.\n\n**Besserer Vergleich:** Man nimmt 20 für Mira neue Absätze, die gleich schwer und etwa gleich lang sind. Per Los bekommen 10 die Zeichen und 10 nicht. Jeden liest sie nur einmal, in gemischter Reihenfolge. **Gleich sein** muss auch die Vorbereitungszeit (z. B. gar keine). Vorher wird festgelegt, was als Stocken zählt (z. B. Pause mitten in der Wortgruppe, Wiederholung, Verlesen). Alle 20 Aufnahmen werden veröffentlicht. Ausgewertet wird der Anteil der Absätze ohne Stocken in beiden Gruppen. Ihre Aussage wird nur gestützt, wenn der Anteil mit Zeichen deutlich höher ist. Das gilt dann aber erst für Mira, nicht automatisch für Jette.\n\n**Modelldaten** (10 Texte, je erst ohne, dann mit):\n\n| | flüssig | gestockt |\n|---|---|---|\n| ohne Zeichen | 9 | 1 |\n| mit Zeichen | 8 | 2 |\n\nDie eine Aufnahme ohne Zeichen mit Stocken ist die aus der Werbung. Mit Zeichen liest sie „in den meisten“ flüssig und in einigen nicht, das passt also zur Beschreibung. Trotzdem ist 80 % weniger als 90 %: Ihre Aussage wäre falsch.\n\n**C. Die beiden Stimmen**\n\n**Chorleiter:** Er schließt von der Wirkung auf den Halt: Erst nach Miras Beitrag hat Jette sich angemeldet. Stillschweigend erwartet er, dass ein Vorbild durch sein Beispiel Mut macht und dass sich dieser Mut im Saal abrufen lässt.\n\n**Pädagogin:** Sie schließt von den Bedingungen (Bezahlung, automatischer Gruß, Mira bemerkt das Fehlen nicht) auf fehlenden Halt. Stillschweigend erwartet sie, dass Halt nur von jemandem kommt, der einen persönlich wahrnimmt und ohne Geschäftsinteresse da ist.\n\n**Prüfung:** Ein **Vorbild** ist jemand, an dem man das eigene Handeln ausrichtet. Dafür braucht es keinen Kontakt. Eine **parasoziale Bindung** ist eine gefühlte, aber einseitige Beziehung.\n\n- Für den Chorleiter spricht: Jette meldet sich erstmals an und übt, nachdem das Angebot der Chorleitung allein das nicht erreicht hatte.\n- Dagegen spricht: Sie verpasst die Probe und schaut dauernd nach einer Nachricht. Der Erfolg von Mira kann auch zu einem Maßstab werden, an dem Jette sich klein fühlt.\n- Für die Pädagogin spricht: Der Gruß ist ein fester Text mit eingesetztem Vornamen, und Mira weiß nichts von der Probe.\n\nDer Chorleiter hat recht, dass Mira als Vorbild etwas angestoßen hat. „Gibt Halt“ übergeht aber, dass die Bindung Jette inzwischen auch bremst. Die Pädagogin hat recht, dass Mira nicht persönlich für sie da ist. Dass Mira deshalb gar keinen Halt bietet, geht zu weit: Auch ein einseitiges Vorbild kann Mut machen, und Bezahlung für einen Beitrag macht nicht alles Gezeigte wertlos.\n\n**Versäumte Probe:** Jette deutet die Auswahl als Urteil („Dann findet sie meinen wohl peinlich“), verpasst danach die Probe und schreibt später, sie könne mit „diesem Satz“ nicht vor alle treten, ohne dass Mira ihn bestätigt. Vermutlich hat sie also am eigenen Satz gezweifelt und sich deshalb zurückgezogen. Sicher ist das nicht, weil der Fall nicht ausdrücklich sagt, warum sie gefehlt hat.\n\n**Andere Erklärung:** Bei vielen Einsendungen kann Mira nur eine besprechen. Vielleicht passte der andere Satz besser zum Thema des Videos. Möglicherweise hat sie Jettes Satz gar nicht gelesen.\n\n**D. Plan bis zum Auftritt**\n\n**Maßstab:** Jette kann ihre Forderung selbst verständlich vortragen und auf eine Rückfrage antworten, egal was Mira sagt. Ich wähle ihn, weil es im Forum um den späteren Bus geht und nicht darum, wie Mira zu reden.\n\n**Abwägung:**\n- Sie erklärt im kleinen Kreis frei → das spricht für freies Sprechen.\n- Sie verliert beim Ablesen die Zeile und fürchtet, den Faden zu verlieren → das spricht für kurze Stichwörter statt Volltext.\n- Miras Beitrag hat sie zum Anmelden gebracht → das spricht dafür, die Tipps zu nutzen.\n- Das dauernde Nachschauen und die verpasste Probe → das spricht dafür, Mira zu begrenzen.\n\n**Plan** (Jette kann jeden Punkt ändern):\n1. Heute schreibt sie eine Karte mit drei großen Stichwörtern (Problem nach der Chorprobe, Forderung, Begründung) und übt den ersten Satz. Den Satz legt sie selbst fest.\n2. Morgen schaut sie Miras Video, wenn sie will, **einmal** an und nimmt höchstens einen Tipp mit.\n3. Danach telefoniert sie mit Nils: Sie erklärt ihm den Vorschlag frei mit der Karte, er stellt zwei Rückfragen und sagt, was er verstanden hat.\n4. Nach dem Telefonat schaut sie nicht mehr in Miras Kanal. Beim Auftritt nimmt sie die Karte mit.\n\n**Verlauf 1 – Mira schlägt eine Änderung an Jettes Satz vor:** Jette liest beide Fassungen Nils vor und fragt, welche verständlicher ist. Dann entscheidet sie selbst. Wenn die neue Fassung ihr schwerer über die Lippen geht, bleibt sie bei der alten. Der Vorschlag ist ein Tipp, kein Urteil.\n\n**Verlauf 2 – Mira lobt den Satz einer anderen Person:** Jette behält ihren Satz und prüft ihn mit Nils: Versteht er sofort, worum es geht? Die Auswahl sagt nichts darüber, ob ihr Satz gut ist.\n\n**Stärkster Einwand:** „Wenn Mira sie so verunsichert, sollte sie das Video gar nicht ansehen.“ Das ist berechtigt, vor allem weil wieder eine Einsendung besprochen wird. Ich lasse es trotzdem offen, weil Tipps zu Rückfragen helfen können, Miras Beiträge ihr schon Mut gemacht haben und Jette selbst entscheiden soll. Deshalb gilt: nur einmal, danach direkt das Gespräch mit Nils. Das Video ist für den Plan nicht nötig.\n\n**Zeichen zum Ändern:** Wenn Jette nach dem Telefonat wieder nach einer Nachricht von Mira schaut oder ihren ersten Satz deswegen umschreibt, statt zu üben, lässt sie Miras Kanal bis nach dem Auftritt ganz zu und bleibt bei der mit Nils geprüften Fassung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Bewertung ist **„Jettes erste Rede im Jugendforum“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Vorbild und Notizen** | 3/3 | Zwei Details mit Bezug zu Jettes Angst. Du hast Nutzen und Grenzen des geübten Einstiegs getrennt, Vor- und Nachteil abgewogen und ihre Handlung benannt. |\n| **B. Werbung und Vergleich** | 3/3 | Nähe, Glaubwürdigkeit und Nutzen erklärt, Auswahl- und Übungsproblem erkannt. Dein Losvergleich behebt beide, und die Modelldaten (9/10 gegen 8/10) widerlegen die Aussage passend zum Material. |\n| **C. Zwei Einschätzungen** | 3/3 | Beide unausgesprochenen Erwartungen herausgearbeitet und mit Gegenbelegen geprüft. Bei der versäumten Probe hast du Vermutung und Gewissheit sauber getrennt. |\n| **D. Plan** | 3/3 | Begründeter Maßstab, Jette entscheidet, Nils trägt konkret bei, beide Verläufe, Einwand und Warnzeichen. |\n\n**Zwei Feinheiten ohne Punktabzug:**\n- **B:** Sag bei den Modelldaten ausdrücklich, dass der Absatz aus der Werbung *mit* Zeichen flüssig war. Dann ist sofort sichtbar, wie der gezeigte Wechsel zustande kommt.\n- **C:** Den Schritt zum *Weiterüben* könntest du direkter ziehen: Wer auf Bestätigung wartet und ständig nachschaut, dem gehen Zeit und Mut zum Üben verloren.\n\n**Vergleich mit der Musterlösung**\n- **Notizen:** Auch der völlige Verzicht wäre vertretbar gewesen, weil Jette frei erklären kann. Dein Stichwortzettel ist genauso gut begründet.\n- **Plan:** Ein Weg der Musterlösung ist strenger. Nils sieht sich das Video an und stellt nur eine Rückfrage, und Miras Urteil zum Satz erfährt Jette erst nach dem Auftritt. Das schützt besser vor erneutem Warten. Dein Plan lässt ihr dafür mehr eigene Wahl und die Tipps aus erster Hand.\n\nAls Nächstes käme **„Jugendkulturen vergleichen“**, mit Punks in Düsseldorf und K-Pop-Fans in Bremen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.9,
+    "learner": 33
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Jugendkulturen vergleichen\n\nZum Einstieg zwei Fragen: Warum war es Düsseldorfer Punks ab 1977 wichtig, dass auch Anfänger eine Band gründen konnten? Und warum nahmen Bremer K-Pop-Fans gemeinsam Tanzvideos auf (untersucht 2020)?\n\nDafür helfen dir drei Blickwinkel:\n\n- **Ausdrucksform:** Womit zeigt sich die Szene, etwa mit Musik, Kleidung, Sprache oder Tanz?\n- **Haltung:** Was bringt man damit zum Ausdruck?\n- **Abgrenzung:** Von wem oder von welcher verbreiteten Erwartung setzt man sich ab?\n\nEin Beispiel: Die Punks spielten **einfache Musik** (Ausdrucksform). Damit zeigten sie, dass **auch Anfänger Musik machen dürfen** (Haltung). Das richtete sich **gegen Rockstar-Verehrung und den Anspruch, perfekt zu spielen** (Abgrenzung).\n\n**Jetzt du:** In Bremen lernten Fans Tänze zu koreanischer Popmusik und drehten gemeinsam Videos. Einem Befragten war es wichtiger, dort Freunde zu treffen, als zu gewinnen. Einige männliche Fans tanzten auch Schritte, die als weiblich galten.\n\nWas sind hier Ausdrucksform, Haltung und Abgrenzung? Und was haben die beiden Szenen deiner Meinung nach gemeinsam, und worin unterscheiden sie sich?\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei den Bremer Fans ist die Ausdrucksform das Tanzen und Videodrehen zu K-Pop, die Haltung „Gemeinschaft ist wichtiger als Gewinnen“, und die Abgrenzung richtet sich (bei den Männern, die als weiblich geltende Schritte tanzten) gegen die Erwartung, wie sich Jungs zu bewegen haben.\n\nGemeinsam ist beiden, dass man selbst mitmacht, ohne Profi sein zu müssen. Der Unterschied ist meiner Vermutung nach, dass die Punks offen provozieren und protestieren wollten, während die K-Pop-Fans eher Stars nachtanzen und vor allem zusammen Spaß haben.",
+   "coach": [
+    "Das ist ein guter Vergleich. Du hast alle drei Blickwinkel sauber getrennt und bei der Abgrenzung genau gesagt, **wer** sich **wovon** absetzt. Auch die Gemeinsamkeit trifft.\n\nBeim Unterschied würde ich etwas schärfen: Die Punks protestierten offen gegen Stars und Perfektion. Die Bremer Fans beziehen sich dagegen auf Stars, stellen aber teilweise trotzdem eine Regel infrage, nämlich wie Jungen tanzen sollen. „Vor allem Spaß“ erklärt also nicht alles. Und drei Befragte sprechen nicht für alle Fans.\n\nJetzt geht es darum, was ein **Zeichen** über seine Zeit verrät und was sich ändert, wenn man es verkauft. Beide Szenen sind erfunden.\n\n**Früher im Modellland**\nIn den 1980er Jahren erschien vor jedem Schulball eine Sonderausgabe der Schülerzeitung mit Bildern der neuesten Festkleidung. Wer etwas vom Vorjahr trug, musste mit spöttischen Bemerkungen rechnen. Die Jugendlichen aus der Szene „Noch mal schön“ nähten auffällige bunte Flicken auf abgetragene Stellen. Beim Nähen tauschten sie Stoffreste und Geschichten über ihre Kleider aus. Ihr Spruch lautete „Das Beste daran ist die Geschichte.“\n\n**Heute im Modellland**\nEine beliebte Foto-App glättet beim Aufnehmen automatisch die Haut im Gesicht. Wer das nicht möchte, muss die Funktion ausschalten. Jugendliche aus der Szene „Echtlicht“ zeigen bei Fotoabenden ihre unbearbeiteten Aufnahmen. Auf den Rand schreiben sie „So gesehen“. Sie finden, dass niemand sein Gesicht für ein Foto verändern müssen sollte.\n\nDie Firma hinter der App verkauft jetzt eine Funktion, die auf geglättete Gesichter Sommersprossen setzt und den Schriftzug „So gesehen“ ergänzt.\n\n**Deine Aufgaben:**\n\n1. Was sagt der Schriftzug „So gesehen“ über seine Zeit aus?\n2. Die Firma erklärt: „Unsere neue Funktion ist ein Erfolg für Echtlicht. Jetzt sehen viel mehr Menschen den Spruch.“ Beurteile das Argument und vergleiche dabei mit den Flicken: Woran erkennt man bei ihnen, was mit dem Kleidungsstück geschehen ist? Was ließ der Schriftzug bei den Fotoabenden über die Aufnahme erkennen, und was verrät er seit dem Verkauf der Funktion noch? Was bedeutet das für die Abgrenzung der Szene?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel habe ich noch nicht als gemeistert gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Jugendkulturen vergleichen\n\nWarum war es Düsseldorfer Punks ab 1977 wichtig, dass auch Anfänger eine Band gründen konnten? Und warum nahmen Bremer K-Pop-Fans gemeinsam Tanzvideos auf? Am Ende kannst du zwei solche Szenen vergleichen und erklären, was ihre Zeichen über ihre Zeit verraten und was passiert, wenn man diese Zeichen verkauft.\n\nDafür brauchst du drei Vergleichspunkte:\n\n- **Ausdrucksformen:** Womit zeigt man sich, zum Beispiel mit Musik, Kleidung oder Sprache?\n- **Haltung:** Was will man damit sagen?\n- **Abgrenzung:** Von wem oder von welcher Erwartung setzt man sich ab?\n\nEin Beispiel: Die Punks spielten einfache Musik und schrieben eigene kopierte Hefte (Ausdrucksform). Auch wer gerade erst anfängt, sollte Musik machen können (Haltung). Sie wandten sich gegen die Verehrung von Rockstars und den Anspruch, perfekt spielen zu müssen (Abgrenzung).\n\n**Jetzt du, ganz ohne Druck:** Bei den Bremer K-Pop-Fans tanzen einige Jungen Schritte, die als weiblich gelten. Gegen welche Erwartung könnte sich das richten, und welche Haltung steckt vielleicht dahinter?\n\nWenn dir das Thema noch neu ist, sag einfach Bescheid, dann erkläre ich es dir zuerst genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vielleicht richtet sich das gegen die Erwartung, dass Jungen sich „männlich“ und eher zurückhaltend bewegen sollen. Die Haltung dahinter könnte sein, dass jeder so tanzen darf, wie es ihm gefällt, egal welches Geschlecht er hat.",
+   "coach": [
+    "Das trifft den Kern. Diese Jungen stellen eine Regel darüber infrage, **wie Jungen tanzen sollen**, und „jeder darf so tanzen, wie es ihm gefällt“ passt gut als Haltung dazu. Dass du „vielleicht“ und „könnte“ schreibst, ist auch richtig: Aus den Schritten allein kann man die Absicht nicht sicher ablesen, und nicht alle Fans müssen so denken.\n\nJetzt kannst du das selbst auf einen neuen Fall anwenden. Du kannst Teil für Teil antworten, fang gern mit a) an.\n\n### Bunte Flicken und ungeschönte Fotos\nBeide Szenen sind erfunden. Die Zahlen sind Modelldaten.\n\n**Früher im Modellland**\n\nIn den 1980er Jahren erschien vor jedem Schulball eine Sonderausgabe der Schülerzeitung mit Bildern der neuesten Festkleidung. Wer etwas vom Vorjahr trug, musste mit spöttischen Bemerkungen rechnen. Die Jugendlichen aus der Szene „Noch mal schön“ nähten auffällige bunte Flicken auf abgetragene Stellen. Beim Nähen tauschten sie Stoffreste und Geschichten über ihre Kleider aus. Ihr Spruch lautete „Das Beste daran ist die Geschichte.“\n\n**Heute im Modellland**\n\nEine beliebte Foto-App glättet beim Aufnehmen automatisch die Haut im Gesicht. Wer das nicht möchte, muss die Funktion ausschalten. Jugendliche aus der Szene „Echtlicht“ zeigen bei Fotoabenden ihre unbearbeiteten Aufnahmen. Auf den Rand schreiben sie „So gesehen“. Sie finden, dass niemand sein Gesicht für ein Foto verändern müssen sollte.\n\nDie Firma hinter der App verkauft jetzt eine Funktion, die auf geglättete Gesichter Sommersprossen setzt und den Schriftzug „So gesehen“ ergänzt.\n\n**a)** Vergleiche die Szenen nach Ausdrucksform, Haltung und Abgrenzung. Nenne eine Gemeinsamkeit und einen Unterschied in der Art, wie sie auf die Erwartungen ihrer Zeit reagieren.\n\n**b)** Jemand findet ein Foto mit dem Schriftzug „So gesehen“. Erkläre zwei mögliche Wege, auf denen dieses Bild entstanden sein kann. Formuliere eine Frage zur Entstehung des Bildes, mit der du die beiden Wege unterscheiden kannst.\n\n**c)** Bei einer Ausstellung tragen 45 Fotos den Schriftzug. Davon sind 18 unbearbeitet. Berechne, bei wie viel Prozent der Fotos mit Schriftzug du richtigliegst, wenn du sie für unbearbeitet hältst. Teile dazu die Zahl der Treffer durch die Zahl aller Fotos mit Schriftzug und multipliziere mit 100. Erkläre, was das Ergebnis über die Haltung der Personen auf den Fotos offenlässt.\n\n**d)** Die Firma erklärt: „Unsere neue Funktion ist ein Erfolg für Echtlicht. Jetzt sehen viel mehr Menschen den Spruch.“ Beurteile das Argument mithilfe eines Vergleichs. Woran erkennt man bei den selbst genähten Flicken, was mit dem Kleidungsstück geschehen ist? Was ließ der Schriftzug bei den Fotoabenden über die Aufnahme erkennen, und was verrät er seit dem Verkauf der Funktion noch?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich**\n\n- **Ausdrucksform:** „Noch mal schön“ näht bunte Flicken auf abgetragene Kleidung, tauscht dabei Stoffreste und Geschichten aus und hat den Spruch „Das Beste daran ist die Geschichte“. „Echtlicht“ zeigt bei Fotoabenden unbearbeitete Aufnahmen mit „So gesehen“ auf dem Rand.\n- **Haltung:** Die erste Szene findet, dass alte Kleidung wegen ihrer Geschichte wertvoll ist. Die zweite findet, dass niemand sein Gesicht für ein Foto verändern müssen sollte.\n- **Abgrenzung:** Die erste richtet sich gegen die Erwartung, zum Ball immer neue Kleidung zu tragen, und gegen den Spott. Die zweite richtet sich gegen das automatisch geglättete Gesicht als Normalfall.\n- **Gemeinsamkeit:** Beide zeigen offen, was nach der Erwartung ihrer Zeit versteckt oder ersetzt werden soll (abgetragene Stellen, unglatte Haut).\n- **Unterschied:** „Noch mal schön“ fügt etwas Auffälliges hinzu und verändert die Kleidung sichtbar. „Echtlicht“ lässt gerade eine Veränderung weg, man muss dafür die Funktion ausschalten.\n\n**b) Zwei Wege**\n\n1. Jemand hat die Glättung ausgeschaltet, das Foto unbearbeitet gelassen und „So gesehen“ auf den Rand geschrieben.\n2. Jemand hat die gekaufte Funktion benutzt: Das Gesicht wurde geglättet, dann kamen künstliche Sommersprossen und der Schriftzug dazu.\n\nFrage: „Wurde beim Aufnehmen oder danach an dem Gesicht etwas verändert, zum Beispiel mit der neuen Funktion der App?“\n\n**c) Rechnung**\n\n18 : 45 = 0,4, und 0,4 · 100 = **40 %**.\nProbe: 40 % von 45 sind 18.\n\nIch liege also nur bei 40 % richtig, die anderen 27 Fotos (60 %) sind bearbeitet. Über die Haltung sagt das nichts Sicheres. Wer ein unbearbeitetes Foto zeigt, muss nicht hinter Echtlicht stehen, vielleicht war die Glättung nur zufällig aus. Wer ein bearbeitetes zeigt, findet die Idee vielleicht trotzdem gut oder wollte nur den Effekt ausprobieren. Dafür müsste man die Personen fragen.\n\n**d) Beurteilung**\n\nDas Argument überzeugt mich nur zum Teil, eigentlich eher nicht. Es stimmt, dass mehr Leute den Spruch sehen. Das heißt aber noch nicht, dass die Haltung sich verbreitet.\n\nBei den selbst genähten Flicken sieht man direkt am Kleidungsstück, dass etwas Abgetragenes repariert und weitergetragen wurde. Das Zeichen und die Handlung hängen zusammen. Bei den Fotoabenden zeigte „So gesehen“ an, dass die Aufnahme unbearbeitet ist. Seit dem Verkauf kann der Schriftzug auch auf einem geglätteten Bild stehen. Er verrät allein also nur noch, dass jemand diesen Look zeigt, aber nicht mehr, wie das Foto entstanden ist. Die Funktion verkauft sogar das Gegenteil der Haltung, weil sie das Gesicht verändert, damit es unverändert aussieht. Ein Erfolg wäre es eher, wenn mehr Leute die Glättung wirklich ausschalten würden. Möglich ist höchstens, dass manche durch den Spruch auf Echtlicht aufmerksam werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast „Jugendkulturen vergleichen“ gemeistert, und das ist gespeichert.**\n\n- **a)** Du hast beide Szenen sauber nach Ausdrucksform, Haltung und Abgrenzung verglichen. Besonders stark ist der Unterschied: Die eine Szene fügt etwas Sichtbares hinzu, die andere lässt eine Veränderung weg.\n- **b)** Beide Entstehungswege stimmen. Deine Frage könntest du noch schärfer stellen: „Hast du selbst die Glättung ausgeschaltet, oder stammen Sommersprossen und Schriftzug aus der gekauften Funktion?“ So zielt sie direkt auf den Unterschied.\n- **c)** 40 % ist richtig. Du hast auch gut erkannt, dass sich aus dem Foto nicht sicher auf die Haltung der Person schließen lässt.\n- **d)** Dein Urteil ist gut begründet. Du trennst zwischen der Verbreitung des Spruchs und der Verbreitung der Haltung und zeigst, dass der Schriftzug nicht mehr verrät, wie das Foto entstanden ist.\n\nAls Nächstes käme die Prüfung **„Wer läuft mit? Zwei Jugendkulturen im Modellland“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, die Rückmeldung kommt danach.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zum Vergleich klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer läuft mit? Zwei Jugendkulturen im Modellland\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Aufgaben allein und gib sie auf einmal ab.\n\n---\n\n### Material aus dem Modellland\nBeide Szenen und alle Personen sind erfunden. Alle Zahlen sind Modelldaten.\n\n**„Schlusslicht“ in den 1980er Jahren**\n\nDie Stadtzeitung veröffentlichte nach Jugendläufen nur die Namen der Schnellsten. Andere örtliche Berichte gab es nicht. Am Start lagen gedruckte Streckenpläne aus. Nach dem Lauf verlangte niemand einen Nachweis über den zurückgelegten Weg.\n\nJugendliche gründeten „Schlusslicht“. Bei ihren Läufen trug die jeweils letzte Person eine Glocke. Kurz vor dem Ziel warteten alle auf sie. Sobald die Glocke erklang, liefen alle gemeinsam über die Linie. In einem selbst gedruckten Laufheft stellten sie jedes Mal die Person mit der Glocke vor.\n\n**„Lauflücke“ heute**\n\nViele Jugendliche veröffentlichen nach dem Laufen Karten ihrer Strecken. Eine App zeichnet jeden Weg auf. Wer keine vollständige Karte zeigt, hört oft „Bist du überhaupt mitgelaufen?“\n\nBei „Lauflücke“ wählen alle ihre Startzeit selbst und laufen zum selben Ziel. Auf den veröffentlichten Karten stehen keine Laufzeiten. Für ein Stück des Weges schalten alle die Aufzeichnung aus. Ihr Spruch lautet „Ein Stück gehört uns.“ Beim ersten Treffen näht sich jede Person kostenlos ein Armband mit einer unterbrochenen Linie.\n\n**Zwei aufeinanderfolgende Stadtfeste**\n\nZwischen den Festen begann ein Laden, solche Armbänder zu verkaufen. Die Veranstalterin befragte bei beiden Festen alle Gäste. Als regelmäßig zählt, wer mindestens einmal im Monat bei „Lauflücke“ mitläuft. Am Stand der Gruppe konnte jeder Gast eine Karte mit einer Erklärung der Linie mitnehmen.\n\n| Gäste | Vor Verkaufsbeginn | Nach Verkaufsbeginn |\n|---|---|---|\n| Regelmäßig dabei | 36 | 36 |\n| Davon mit Armband | 27 | 27 |\n| Insgesamt mit Armband | 36 | 108 |\n| Erklärungskarte mitgenommen | 6 | 24 |\n\nBeim zweiten Fest hatten alle Gäste mit Armband, die nicht regelmäßig mitliefen, ihr Band im Laden gekauft. Wer die Karten gelesen hat, wurde nicht erhoben.\n\n**Das Angebot**\n\nDer Laden will künftig auch Bänder mit dem Spruch und einer kurzen Erklärung der Aufzeichnungspause verkaufen. Dafür bittet er die Gruppe um Zustimmung. Er schlägt vor, dass alle, die mitlaufen, ein bedrucktes Band kaufen und beim Lauf tragen. Über die Bedingungen lässt er mit sich reden. Die bisherigen Bänder verkauft er in jedem Fall weiter.\n\n**Die Gründerin im Rundbrief an die Gruppe**\n\n„Beim zweiten Fest sah man dreimal so viele Bänder wie beim ersten. Dabei trugen aus unseren regelmäßigen Laufrunden genauso viele ein Band wie vorher. Bald ist die Lücke ein Muster wie Punkte oder Streifen. Geben wir dem Laden auch noch unseren Spruch, wird es ihm genauso ergehen. Ich bin gegen das Angebot.“\n\n**Der Ladeninhaber in einem Brief an die Gruppe**\n\n„Dreimal so viele Bänder beim Fest und sogar viermal so viele Gäste, die eure Erklärung mitgenommen haben! Was man bisher am Stand erfahren konnte, könnte man künftig das ganze Jahr über am Handgelenk lesen. Mit jedem Menschen, der das bedruckte Band trägt, gewinnt ihr eine weitere Stimme für eure Sache. Nehmt das Angebot an.“\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche beide Szenen anhand der drei Fragen aus der Lektion. Belege für jede Szene, wie ihre Ausdrucksformen mit ihrer Haltung und ihrer Abgrenzung zusammenhängen. Arbeite eine Gemeinsamkeit der Haltungen und einen Unterschied zwischen den Erwartungen heraus. Deute auch das Wort „Stück“ im Spruch.\n\n**B.** Versetze die Zeichen in die jeweils andere Zeit. Auf dem gedruckten Streckenplan von „Schlusslicht“ fehlt absichtlich ein Stück der Linie. Bei „Lauflücke“ bekommt heute die Person eine Glocke, die als letzte das Ziel erreicht.\nPrüfe für beide Zeichen, wie weit sich ihre ursprüngliche Botschaft unter den veränderten Umständen noch erschließen ließe. Erkläre anhand dieses Vergleichs, was die unterbrochene Linie am Armband über ihre eigene Zeit verrät. Nenne für eines der versetzten Zeichen eine andere plausible Deutung.\n\n**C.** Wie gelangen die Gründerin und der Ladeninhaber zu ihren gegensätzlichen Urteilen? Erschließe aus jeder Begründung den Maßstab für Erfolg und eine unausgesprochene Annahme. Prüfe beide Schlüsse anhand der Festdaten und des Begriffs der Abgrenzung.\nBerechne dazu für jedes Fest den Anteil der regelmäßig Mitlaufenden unter den Gästen mit Band. Erkläre rückwärts aus den Zahlen, wie der Unterschied zustande kommt. Was lässt sich über die Wirkung des Verkaufs belegen? Gib auch an, wie viele Gäste beim zweiten Fest ein Band trugen, ohne regelmäßig mitzulaufen.\n\n**D.** Welche Regel soll „Lauflücke“ dem Laden und den Mitlaufenden vorschlagen? Du kannst das Angebot annehmen, ablehnen oder eigene Bedingungen entwerfen.\nWähle und begründe selbst, woran du deine Regel misst. Wäge mindestens drei Angaben aus dem Material ab, die für unterschiedliche Entscheidungen sprechen. Nutze dabei den Vergleich mit „Schlusslicht“, um zu erklären, wie der weitere Verkauf und deine Regel zusammen die Abgrenzung der Szene auf Dauer verändern könnten. Beantworte den stärksten Einwand gegen deine Lösung.\nErkläre Außenstehenden in einem Satz, warum die Gruppe einen Teil ihres Weges unveröffentlicht lässt und wie die Linie das zeigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich der beiden Szenen**\n\n| | Schlusslicht | Lauflücke |\n|---|---|---|\n| Ausdrucksform | Glocke bei der letzten Person, gemeinsamer Zieleinlauf, selbst gedrucktes Laufheft | selbst gewählte Startzeit, Karten ohne Laufzeiten, Aufzeichnungspause, Spruch, selbst genähtes Armband |\n| Haltung | Auch die Letzten gehören dazu und verdienen Aufmerksamkeit | Man darf mitlaufen, ohne alles messen und beweisen zu müssen |\n| Abgrenzung | von der Erwartung, dass nur die Schnellsten zählen | von der Erwartung, den ganzen Weg lückenlos zu zeigen |\n\n- **Zusammenhang bei Schlusslicht:** Die Zeitung nennt nur die Schnellsten. Dagegen stellt das Heft gerade die Person mit der Glocke vor, und weil alle warten, gibt es am Ziel keine Letzte, die allein ankommt.\n- **Zusammenhang bei Lauflücke:** Die App zeichnet alles auf, und ohne Karte wird gezweifelt. Die Pause und die unterbrochene Linie zeigen, dass ein Teil absichtlich fehlt.\n- **Gemeinsamkeit der Haltungen:** Mitmachen zählt, ohne dass man sich erst durch eine Leistung oder einen Nachweis beweisen muss.\n- **Unterschied der Erwartungen:** Damals ging es darum, wie schnell man ist, heute darum, ob man belegen kann, dass man überhaupt dabei war.\n- **„Stück“:** Gemeint ist wörtlich ein Abschnitt des Weges. Übertragen auch ein Stück Erlebnis oder Freiheit, das nur den Laufenden gehört und nicht der App oder dem Publikum.\n\n**B. Zeichen in der anderen Zeit**\n\n- **Lücke auf dem Streckenplan in den 1980ern:** Die Botschaft wäre kaum zu erschließen. Niemand zeichnete Wege auf oder verlangte einen Nachweis, also gab es nichts, dem man sich hätte entziehen können. Man hätte wohl an einen Druckfehler oder eine Baustelle gedacht.\n- **Glocke bei Lauflücke:** Die Botschaft wäre teilweise verständlich, weil man sie als „die letzte Person wird begrüßt“ lesen kann. Weil aber alle zu verschiedenen Zeiten starten und keine Zeiten veröffentlicht werden, ist die zuletzt Ankommende nicht unbedingt die Langsamste. Gegen eine Rangliste richtet sich die Glocke hier also nicht mehr klar.\n- **Andere Deutung:** Die Glocke könnte einfach heißen, dass jetzt alle da sind und der Lauf vorbei ist. Sie könnte auch als Bloßstellen der letzten Person verstanden werden.\n- **Was die unterbrochene Linie über ihre Zeit verrät:** Sie ergibt erst Sinn, wenn eine durchgehende Linie auf der Karte erwartet wird. Sie zeigt also eine Zeit, in der Wege normalerweise aufgezeichnet und veröffentlicht werden.\n\n**C. Die beiden Urteile**\n\n**Gründerin:** Ihr Maßstab für Erfolg ist, dass das Zeichen seine Bedeutung behält und mit der Szene verbunden bleibt. Ihre unausgesprochene Annahme ist, dass ein verkauftes Zeichen automatisch zum bloßen Muster wird, auch wenn eine Erklärung dabeisteht.\n\n**Inhaber:** Sein Maßstab ist die Reichweite. Er nimmt an, dass jede Person mit Band die Aussage liest, versteht und teilt.\n\n**Anteil der regelmäßig Mitlaufenden unter den Gästen mit Band**\n- Vorher: 27 : 36 · 100 = **75 %**\n- Nachher: 27 : 108 · 100 = **25 %**\n\n**Rückwärts erklärt:** Der Zähler bleibt bei 27, der Nenner verdreifacht sich (36 · 3 = 108), deshalb sinkt der Anteil auf ein Drittel. Ohne regelmäßiges Mitlaufen trugen vorher 36 − 27 = 9 Gäste ein Band, nachher 108 − 27 = **81**. Der ganze Zuwachs von 72 liegt also bei Leuten, die nicht regelmäßig mitlaufen (81 − 9 = 72).\n\n**Was belegt ist:** Alle 81 haben ihr Band im Laden gekauft, der Verkauf hat das Band also zu Gästen außerhalb der regelmäßigen Runde gebracht. Unter den regelmäßig Mitlaufenden hat sich der Anteil mit Band nicht geändert (beide Male 27 von 36 = 75 %).\n\n**Nicht belegt** ist, dass die 81 die Haltung teilen oder nicht teilen. Auch bei den Karten (6 auf 24, viermal so viele) weiß man nicht, wer sie genommen und gelesen hat und ob der Verkauf der Grund war.\n\n**Die Schlüsse geprüft:** Die Gründerin hat recht, dass das Band jetzt weniger verlässlich zeigt, wer mitläuft. Dass die Linie schon „ein Muster wie Punkte“ ist oder bald wird, folgt daraus aber nicht. Der Inhaber verwechselt Tragen mit Zustimmen. Abgrenzung heißt, sich bewusst von einer Erwartung abzusetzen, und das kann man an einem gekauften Band nicht ablesen.\n\n**D. Meine Regel**\n\n**Regel:** Zustimmung zum bedruckten Band nur unter diesen Bedingungen:\n1. Niemand muss ein Band kaufen oder tragen, um mitzulaufen. Den Vorschlag des Ladens dazu lehne ich ab.\n2. Das selbst genähte Band beim ersten Treffen bleibt kostenlos.\n3. Auf dem Band und der Verpackung steht die Erklärung, und es wird nicht als Mitgliedszeichen verkauft.\n4. Nach dem nächsten Fest kann die Gruppe die Zustimmung zurücknehmen.\n\n**Maßstab:** Man kann ohne Kauf und ohne Nachweis dazugehören, und die Bedeutung der Linie bleibt erkennbar.\n\n**Abwägung**\n- Für die Zustimmung: Die bisherigen Bänder werden sowieso verkauft. Mit Spruch und Erklärung wäre wenigstens der Sinn dabei.\n- Für die Zustimmung: Die mitgenommenen Karten stiegen von 6 auf 24, das kann auf Interesse hindeuten.\n- Gegen die Zustimmung: Nur noch 25 % der Gäste mit Band laufen regelmäßig mit.\n- Gegen die Kaufpflicht: 9 der 36 regelmäßig Mitlaufenden trugen beim Fest kein Band. Das heißt nicht, dass sie nicht dazugehören.\n\n**Vergleich mit Schlusslicht:** Dort hing das Zeichen an einer Handlung: Die Glocke bedeutete etwas, weil alle warteten. Würden solche Glocken einfach verkauft, wären sie vermutlich bald nur Schmuck. Beim Band läuft der Verkauf weiter, also werden viele die Linie tragen, ohne je eine Pause einzulegen. Auf Dauer grenzt dann das Band allein nicht mehr ab, sondern nur noch das gemeinsame Ausschalten der Aufzeichnung. Meine Regel hält deshalb die Zugehörigkeit an die Handlung und nicht an den Kauf. Eine Kaufpflicht würde dagegen aus dem Band einen neuen Nachweis machen („Ohne Band bist du nicht mitgelaufen?“), also genau das, wogegen sich die Gruppe wendet.\n\n**Stärkster Einwand:** „Mit deiner Zustimmung hilfst du dem Laden, auch noch den Spruch zum Modemuster zu machen.“ Das Risiko besteht, und meine Bedingungen können es nicht ganz verhindern. Ich nehme es in Kauf, weil die Linie ohnehin verkauft wird und eine Erklärung eher hilft als schadet. Zeigt sich das Gegenteil, kann die Gruppe die Zustimmung zurücknehmen.\n\n**Satz für Außenstehende:** Wir lassen ein Stück unseres Weges unveröffentlicht, weil man dabei sein darf, ohne alles beweisen zu müssen, und die Unterbrechung in der Linie steht genau für dieses Stück.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung ist damit gemeistert und gespeichert. Starke Arbeit.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Vergleich | 3/3 | Beide Szenen mit Belegen, eine gemeinsame Haltung, den Unterschied zwischen Tempo und Nachweisdruck und die Deutung von „Stück“ |\n| **B** Vertauschte Zeichen | 3/3 | Beide Zeichen an den Umständen geprüft, erklärt, was die Linie über ihre Zeit verrät, und eine passende andere Deutung genannt |\n| **C** Zwei Urteile | 3/3 | Maßstab und Annahme für beide, 75 % und 25 % richtig erklärt, 81 Gäste, und Belegtes sauber von Unbelegtem getrennt |\n| **D** Eigene Regel | 3/3 | Umsetzbare Regel mit Maßstab, Angaben in beide Richtungen, Vergleich mit „Schlusslicht“, Einwand beantwortet und Satz für Außenstehende |\n\n**Besonders gut:** Du erkennst, dass eine Kaufpflicht aus dem Band einen neuen Nachweis machen würde. Damit wendest du die Haltung der Szene auf deine eigene Regel an.\n\n**Zum Feilen**, ohne Punktabzug:\n- **C:** Offen bleibt auch, wie viele der 81 ohne den Ladenverkauf trotzdem ein Band getragen hätten.\n- **D:** Deinen Maßstab nennst du klar. Noch stärker wäre ein ausdrücklicher Satz, *warum* gerade er zur Gruppe passt.\n\n**Zur Musterlösung:** Sie erlaubt in ihrem ersten Vorschlag den Aufdruck ähnlich wie du, weil er die Lücke erklärt und die Pause selbst nicht käuflich ist. Zusätzlich schlägt sie vor, die Erklärung neben den veröffentlichten Karten zu zeigen, wo man die Pause sieht. Genauso gut begründbar wäre eine Ablehnung: Dann behält die Gruppe die Erklärung selbst in der Hand und verteilt eigene Karten.\n\nAls Nächstes käme das Lernziel **„Zusammenarbeit über Grenzen hinweg untersuchen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+      "expectedStateVersion": 19,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 26.3
+   }
+  }
+ ]
+}

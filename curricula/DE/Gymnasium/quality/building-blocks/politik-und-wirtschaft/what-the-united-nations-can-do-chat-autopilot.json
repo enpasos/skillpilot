@@ -1,0 +1,700 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "1385c9fc-6b45-5d84-8dec-bce0832bb5ee",
+ "label": "what-the-united-nations-can-do",
+ "title": "Was die Vereinten Nationen können",
+ "taskId": "46e97362-2536-567a-b784-ae54f8738f53",
+ "contentSha256": "sha256:61513fd99d88648ca2c6d5bd8f26c01de8e09fc7a115756c902e438fef84be42",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 161,
+   "firstGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+   "chosenBy": "backend",
+   "startedInTurn": 160
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+     "completed": true,
+     "turn": 166,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 163,
+   "conversation": 33,
+   "stoppedAtGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 164,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "46e97362-2536-567a-b784-ae54f8738f53",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aafdd5300ee34d9aa544454b36e4d28ea277bebb5d599e38a2cb28e0ec87c071",
+    "rubricRevision": "sha256:3f760331b785238a71ff9a46dd2833c32223909c86d9b63f5010ee6afa7e0407",
+    "fingerprint": "sha256:73aadc7579f5194e4a20e8966dac6bb225007eb707916436cb1dbecca1aa40b6",
+    "passedAt": "2027-01-01T12:03:57.498453Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 167,
+   "taskCoverage": 1,
+   "handedInTurn": 168,
+   "evaluatedInTurn": 168,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 168,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 168,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aafdd5300ee34d9aa544454b36e4d28ea277bebb5d599e38a2cb28e0ec87c071",
+    "rubricRevision": "sha256:3f760331b785238a71ff9a46dd2833c32223909c86d9b63f5010ee6afa7e0407",
+    "fingerprint": "sha256:73aadc7579f5194e4a20e8966dac6bb225007eb707916436cb1dbecca1aa40b6",
+    "passedAt": "2027-01-01T12:03:57.498453Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+   "toTitle": "Ziele deutscher Außenpolitik im Grundgesetz finden",
+   "to": {
+    "block": "germany-and-its-partners",
+    "unitId": "06f558e0-69e8-5c82-a63a-7525271cd548"
+   },
+   "turn": 168,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 160,
+   "goalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 166,
+   "goalId": "46e97362-2536-567a-b784-ae54f8738f53",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 168,
+   "goalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:01:57.349Z",
+   "endedAt": "2027-01-01T12:02:31.291Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:02:32.095Z",
+   "endedAt": "2027-01-01T12:04:02.693Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd": "Möglichkeiten und Grenzen der Vereinten Nationen erklären",
+  "46e97362-2536-567a-b784-ae54f8738f53": "Der Streit um den Staudamm",
+  "a0ae6b87-e966-537f-be43-e01b5e4a85d4": "Ziele deutscher Außenpolitik im Grundgesetz finden",
+  "f4c1b9d0-45f4-55f2-b359-cb0f174822b7": "Schüsse an der Brücke über die Sela"
+ },
+ "cost": {
+  "coachUsd": 0.4955,
+  "learnerUsd": 0.0915,
+  "totalUsd": 0.587
+ },
+ "startedAt": "2027-01-01T12:01:57.349Z",
+ "finishedAt": "2027-01-01T12:04:02.693Z",
+ "transcript": [
+  {
+   "index": 160,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Parteien, Forderungen, Interessen**\n\nDie Konfliktparteien sind die Regierungen von Bergau und Talmark.\n\n| | Bergau | Talmark |\n|---|---|---|\n| Forderung | Talmark soll zustimmen, dass Bergau jetzt mehr Wasser speichert. | Bergau soll sofort mehr Wasser ablassen. |\n| Interesse | im Sommer Strom für die Krankenhäuser haben | die Felder bewässern und die Ernte sichern |\n\nDie Forderungen sind schwer zu vereinbaren, weil dasselbe Wasser nicht gleichzeitig im Stausee bleiben und jetzt nach Talmark fließen kann. Nach mehreren trockenen Frühjahren reicht es nicht für beide Zeitpläne.\n\nBetroffen sind zum Beispiel die Bauern in Talmark. Sie erteilen keinen militärischen Befehl, aber ihre Ernte hängt vom Wasser ab.\n\n**B. Vom Befehl rückwärts**\n\nUnmittelbar ausgelöst wurde der Befehl durch die Meldung des Grenzpostens am Mittwochmorgen: „Unsere Anzeige zeigt keinen Wasserfluss mehr an.“\n\nDer Regierungschef schloss daraus, dass Bergau nun alles Wasser zurückhält. Die technische Prüfung zeigt, dass dieser Schluss falsch war: Seit Montag floss durchgehend gleich viel Wasser pro Stunde ab. Nur das Kabel zur Anzeige war gerissen.\n\nDas Kabel riss in der Nacht zum Mittwoch, also **nach** der Errichtung der Straßensperre am Dienstagnachmittag. Der Riss kann deshalb nicht der Grund für die Sperre gewesen sein.\n\n**C. Zwei Schritte der Eskalation**\n\n1. **Montag:** Talmark schickt Soldaten an die Brücke. Es wollte seiner Forderung nach mehr Wasser Nachdruck verleihen. Damit kam zum politischen Streit eine militärische Drohung dazu, und Bergau konnte befürchten, angegriffen zu werden.\n2. **Dienstagnachmittag:** Bergau blockiert die Brücke mit Soldaten und einer Sperre. Es wollte verhindern, dass Talmarks Soldaten zum Staudamm vorrücken. Nun standen sich bewaffnete Soldaten beider Seiten an der Brücke gegenüber, und es gab ein Hindernis, das Talmark mit Gewalt durchbrechen konnte.\n\nAuf den ersten Beschuss reagierten Bergaus Soldaten, indem sie zurückschossen. Damit wurde daraus ein gegenseitiger Waffeneinsatz.\n\n**D. Reporter und Vermittlerin**\n\n**Aussage des Reporters:** Sie ist falsch. Eine länger wirkende Ursache ist die Wasserknappheit durch mehrere trockene Frühjahre, eine zweite ist das Fehlen einer gemeinsamen Regel für die Wasserabgabe. Beide wirken zusammen: Weil das Wasser knapp ist, stoßen die Zeitpläne aufeinander, und weil eine Regel fehlt, ist nicht geklärt, wer wann wie viel bekommt. Ein Truppenabzug ändert daran nichts. Er verringert nur die Gefahr weiterer Schüsse.\n\n**Grund für den Vorrang des Truppenabzugs (Sicherheit):** Es wurde bereits geschossen. Solange sich die Soldaten an der Brücke gegenüberstehen, kann schon eine falsche Meldung wie die zur Anzeige wieder zu Gewalt führen und Menschen das Leben kosten.\n\n**Grund für den Vorrang der Wasserverteilung (Gerechtigkeit):** Die Bauern müssen jetzt bewässern. Dauern die Gespräche über die Truppen lange, kann die Ernte verloren gehen. Es wäre ungerecht, wenn sie die Folgen tragen, während über Bergaus Strom und ihr Wasser noch gar nicht gesprochen wird.\n\n**Entscheidung:** Ich würde mit dem Truppenabzug beginnen. Schäden durch Schüsse, vor allem Tote, lassen sich nicht rückgängig machen, und unter der Bedrohung durch Waffen ist eine faire Einigung schwer. Der Abzug sollte aber gleichzeitig und überprüfbar sein, damit Bergau den Damm nicht ungeschützt sieht. Außerdem sollte gleich ein Termin für die Wassergespräche feststehen.\n\n**Bedingung für eine andere Entscheidung:** Wenn bereits eine sichere Waffenruhe mit Beobachtern an der Brücke gilt und die Ernte ohne Wasser in wenigen Tagen verloren wäre, würde ich zuerst über eine vorläufige Wasserverteilung verhandeln.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist **„Schüsse an der Brücke über die Sela“** gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Parteien und Interessen | 3/3 | Forderung und Interesse sind auf beiden Seiten klar getrennt, der Zeitkonflikt ist erklärt und die Bauern sind als betroffene Gruppe genannt. |\n| **B** Auslöser | 3/3 | Du hast die Meldung als Auslöser erkannt, den Fehlschluss mit den Messungen widerlegt und den Kabelriss zeitlich richtig eingeordnet. |\n| **C** Eskalation | 3/3 | Beide Schritte sind mit Absicht und wachsender Gefahr erklärt, das Zurückschießen ist genannt. |\n| **D** Urteil | 3/3 | Du hast zwei Ursachen und ihr Zusammenwirken erklärt, Sicherheit gegen Gerechtigkeit abgewogen, begründet entschieden und eine Bedingung genannt. |\n\n**Im Vergleich mit der Musterlösung**\n\n- **Ein kleiner Feinschliff bei C:** Für Montag hast du geschrieben, Bergau habe einen Angriff befürchten können. Noch genauer wäre die Sorge, dass die Soldaten **zum Staudamm vorrücken**. Das hast du beim Dienstag erwähnt.\n- **Bei D** lässt die Musterlösung auch die umgekehrte Reihenfolge gelten, also zuerst das Wasser, weil die Ernte drängt. Es zählt die Begründung. Dein Vorschlag, den Abzug überprüfbar zu machen und gleich einen Termin für die Wassergespräche festzulegen, ist eine gute Ergänzung.\n\nAls Nächstes käme **„Möglichkeiten und Grenzen der Vereinten Nationen erklären“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+      "expectedStateVersion": 69,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Möglichkeiten und Grenzen der Vereinten Nationen erklären\n\nDie Leitfrage dazu: **Ein Staat greift seinen Nachbarn an. Was können die Vereinten Nationen (UN) dann tun, und warum gelingt das manchmal nicht?**\n\n**Ein Beispiel:** Die Armee des Modelllands M besetzt einen Hafen im Nachbarland N. Seitdem kommt kaum noch Mehl nach N. Beide sind UN-Mitglieder.\n\n- **Was ist verboten?** Die UN-Charta ist der Vertrag der Mitgliedstaaten. Sie verbietet, anderen Staaten mit Gewalt zu drohen oder sie gegen sie anzuwenden. N darf sich aber verteidigen, bis der Sicherheitsrat die nötigen Maßnahmen getroffen hat.\n- **Generalversammlung:** Hier sitzen alle Mitgliedstaaten. Sie können beraten und Empfehlungen abgeben, zum Beispiel eine Vermittlung vorschlagen. Befasst sich der Sicherheitsrat gerade mit dem Streit, darf sie aber nur auf seine Bitte etwas empfehlen. Für eine Empfehlung zum Frieden braucht es zwei Drittel der Ja- und Nein-Stimmen.\n- **Sicherheitsrat:** Er hat 15 Mitglieder. Er kann verbindliche Maßnahmen beschließen, etwa ein Verbot, Waffen an M zu liefern. Dafür braucht es mindestens 9 Ja-Stimmen, und keines der 5 ständigen Mitglieder darf mit Nein stimmen (Veto).\n- **Hilfsorganisationen:** Das Nothilfebüro OCHA klärt, was wo fehlt, und hilft, Zugangswege auszuhandeln. Das Welternährungsprogramm WFP kann Mehl liefern.\n\n**Jetzt du:** Angenommen, M ist selbst ständiges Mitglied im Sicherheitsrat. Was bedeutet das für das Waffenverbot, und was könnten die UN trotzdem noch für die Menschen in N tun?\n\nSchreib einfach deine erste Idee auf, sie muss nicht perfekt sein. Wenn du bei diesem Ziel schon etwas bearbeitet hast oder erst Fragen klären willst, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0ae6b87-e966-537f-be43-e01b5e4a85d4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Wenn M ständiges Mitglied ist, kann es das Waffenverbot einfach mit seinem Veto blockieren, dann kommt im Sicherheitsrat kein verbindlicher Beschluss zustande. Trotzdem könnte die Generalversammlung mit Zweidrittelmehrheit etwas empfehlen, zum Beispiel eine Vermittlung oder einen Rückzug (das ist aber nicht verbindlich), und OCHA und WFP könnten helfen, Zugang auszuhandeln und Mehl nach N zu bringen.",
+   "coach": [
+    "**Das ist richtig.** Du hast sauber getrennt: Mit seinem Veto kann M das verbindliche Waffenverbot verhindern, eine Empfehlung der Generalversammlung bindet dagegen niemanden, und OCHA und WFP können trotzdem helfen. Beachte nur: Auch die Hilfe muss erst zu den Menschen durchkommen. Bleibt der Hafen gesperrt, braucht das WFP einen anderen Weg.\n\nFür die Generalversammlung gibt es noch eine wichtige Bedingung. Ob du sie erkennst, zeigt sich in dieser Anwendung an einem neuen Fall. Bearbeite sie möglichst selbstständig, gern Teil für Teil.\n\n### Nach dem Sturm im Fischereihafen\n\nNach einem Sturm haben Fischerboote aus dem Modellland T im Hafen des Modelllands U Schutz gesucht. Die Regierungen streiten darüber, wer die Schäden am Hafen bezahlen soll. Sie tauschen Briefe aus. Keine Seite droht mit Gewalt. Beide Staaten sind UN-Mitglieder.\n\nDer Sicherheitsrat untersucht den Streit. Er hat die Generalversammlung bisher nicht um eine Empfehlung gebeten. Weder T noch U hat einen Sitz im Rat.\n\nBei einer Abstimmung im Sicherheitsrat stimmen $9$ Mitglieder mit Ja, ein ständiges Mitglied mit Nein und die übrigen $5$ enthalten sich. Im Protokoll steht: „Vorschlag angenommen.“ Die Stimmen sind Modelldaten.\n\nIm Hafen sitzen Menschen aus beiden Ländern fest. Die Läden haben genug Lebensmittel. Ein Teil der Menschen hat kein Geld mehr. Alle haben noch etwas für heute Mittag. Das WFP kann Gutscheine ausgeben, mit denen man in den Läden Lebensmittel bezahlt. Verteilt es die Gutscheine sofort an alle, reichen sie für je eine Mahlzeit. Prüft es bis zum Abend, wer kein Geld mehr hat, reichen sie für je zwei Mahlzeiten für diese Menschen.\n\n**a)** Artikel 2 Absatz 3 der UN-Charta verlangt, dass die Mitglieder Streitigkeiten „durch friedliche Mittel“ beilegen. Welches Verhalten der Regierungen passt dazu? Prüfe, ob die bisherigen Angaben einen Verstoß gegen das Gewaltverbot belegen.\n\n**b)** Die Generalversammlung möchte den Streit beraten und beiden Regierungen sofort eine Vermittlung empfehlen. Prüfe beide Vorhaben getrennt. Was müsste sich ändern, damit sie beides tun darf?\n\n**c)** Erschließe aus dem Protokoll des Sicherheitsrats, ob es um eine Verfahrensfrage oder eine Sachfrage ging. In einem anderen Konflikt stimmt die Generalversammlung über eine Friedensempfehlung ab. Das Ergebnis laut Modelldaten: $70$ Ja, $30$ Nein und $50$ Enthaltungen. Ist die Empfehlung angenommen? Zeige, welche Stimmen für die Mehrheit zählen.\n\n**d)** Soll das WFP die Gutscheine sofort an alle verteilen oder erst den Bedarf prüfen? Erkläre, warum Gutscheine hier helfen. Wäge Schnelligkeit und eine gerechte Verteilung nach der Not der Menschen gegeneinander ab. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Deine erste Idee zum Veto, zur Generalversammlung und zur Hilfe war richtig. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du wiederkommst, können wir mit „Nach dem Sturm im Fischereihafen“ weitermachen. Falls der Zugang dann abgelaufen ist, starte auf [skillpilot.com](https://skillpilot.com/) noch einmal „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Möglichkeiten und Grenzen der Vereinten Nationen erklären\n\nDahinter steckt die Frage: **Wenn ein Staat einen anderen angreift, warum greift die UNO dann nicht einfach ein?**\n\nEin Beispiel mit zwei erfundenen Ländern: Die Armee von M greift das Nachbarland N an und besetzt einen Hafen. Nun kommt kaum noch Mehl nach N. Beide Länder sind UN-Mitglieder.\n\n**Was meinst du: Was könnte die UNO hier tun, und woran könnte das scheitern?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht vollständig sein. Wenn dir das Thema neu ist, erkläre ich dir zuerst, wer in der UNO was darf."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0ae6b87-e966-537f-be43-e01b5e4a85d4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die UNO könnte im Sicherheitsrat beschließen, dass M sich zurückziehen muss, und Sanktionen verhängen oder Truppen schicken. Das könnte aber scheitern, wenn eines der fünf ständigen Mitglieder ein Veto einlegt, zum Beispiel weil es mit M befreundet ist.",
+   "coach": [
+    "**Sehr gut, der Kern stimmt.** Der Sicherheitsrat kann M zum Rückzug auffordern und verbindliche Sanktionen beschließen. Auch das Veto hast du richtig erklärt: Ein Nein eines ständigen Mitglieds stoppt den Beschluss, selbst wenn genug andere zustimmen.\n\nEine Ergänzung zu den Truppen: Die UNO hat keine eigene Armee. Der Rat kann aber Staaten den Militäreinsatz erlauben, wenn friedliche Mittel wie Sanktionen nicht reichen.\n\nJetzt schauen wir auf den Rest der UNO. Nimm an, das Veto ist tatsächlich gefallen. Hier sind zwei vereinfachte Auszüge aus der UN-Charta:\n\n> **Art. 2 Abs. 4:** Die Mitglieder dürfen gegen das Gebiet oder die politische Unabhängigkeit eines Staates weder Gewalt androhen noch anwenden.\n>\n> **Art. 51:** Bei einem bewaffneten Angriff darf sich ein Mitglied allein oder gemeinsam mit anderen verteidigen, bis der Sicherheitsrat die nötigen Maßnahmen getroffen hat.\n\n1. **Charta:** Was darf M nach diesen Auszügen nicht, und was darf N?\n2. **Generalversammlung:** Was kann sie jetzt noch tun? Angenommen, über eine Friedensempfehlung wird so abgestimmt: 90 Ja, 50 Nein, 40 Enthaltungen. Ist sie angenommen, und warum?\n3. **Hunger in N:** Wie könnten Hilfsorganisationen der UNO helfen?\n\nBegründe jeweils kurz. Wenn du irgendwo nicht weiterweißt, sag es einfach, dann erkläre ich dir die Stelle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Charta:** M darf nach Art. 2 Abs. 4 keine Gewalt gegen das Gebiet oder die Unabhängigkeit von N anwenden oder androhen. Der Angriff und die Besetzung des Hafens verstoßen also dagegen. N darf sich nach Art. 51 verteidigen, allein oder mit anderen Staaten zusammen, bis der Sicherheitsrat die nötigen Maßnahmen getroffen hat. Wegen des Vetos hat er das hier noch nicht getan.\n\n2. **Generalversammlung:** Sie kann über den Angriff beraten und eine Empfehlung abgeben, zum Beispiel dass M sich zurückziehen soll. Das ist aber nicht verbindlich wie ein Beschluss des Sicherheitsrats. Zur Abstimmung: Ich glaube, bei wichtigen Fragen wie Frieden braucht man eine Zweidrittelmehrheit, und Enthaltungen zählen nicht mit. Dann sind es 90 + 50 = 140 abgegebene Stimmen. Zwei Drittel davon sind 140 · 2 : 3 ≈ 93,3, also braucht man mindestens 94 Ja-Stimmen. 90 reichen nicht (90 : 140 ≈ 64 %), die Empfehlung ist also **nicht** angenommen, obwohl es mehr Ja als Nein gibt.\n\n3. **Hunger in N:** Das Welternährungsprogramm könnte Mehl und andere Lebensmittel liefern, UNICEF könnte sich besonders um Kinder kümmern und das Flüchtlingshilfswerk UNHCR um Menschen, die fliehen müssen. Das geht auch trotz Veto. Es kann aber schwierig werden, wenn M den Hafen besetzt hält und die Lieferungen nicht durchlässt. Dann müsste man verhandeln oder andere Wege suchen, etwa über Land aus einem Nachbarstaat.",
+   "coach": [
+    "**Richtig gelöst, alle drei Punkte.** Das Lernziel „Möglichkeiten und Grenzen der Vereinten Nationen erklären“ ist damit **gemeistert und gespeichert**.\n\n- **Charta:** Du hast das Verbot und das Verteidigungsrecht sauber auf M und N angewendet, auch die Grenze „bis der Sicherheitsrat die nötigen Maßnahmen getroffen hat“.\n- **Abstimmung:** Deine Rechnung stimmt: 94 Ja wären nötig, 90 reichen nicht. Auch dass die Empfehlung nicht verbindlich ist, hast du klar unterschieden.\n- **Hilfe:** Du hast Möglichkeiten genannt und auch die Grenze erkannt, nämlich den besetzten Hafen.\n\nEine Feinheit zur Generalversammlung: Solange sich der Sicherheitsrat mit einem Streit befasst, darf sie dazu nach Art. 12 eigentlich nur auf seine Bitte etwas empfehlen. Blockiert ein Veto den Rat, gibt es aber Wege, den Fall trotzdem in die Generalversammlung zu bringen.\n\nAls Nächstes kommt die Prüfung **„Der Streit um den Staudamm“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, Rückmeldung bekommst du danach.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46e97362-2536-567a-b784-ae54f8738f53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46e97362-2536-567a-b784-ae54f8738f53",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Streit um den Staudamm\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite A bis D allein und gib alles zusammen in einer Abgabe ab.\n\n---\n\n**Der Konflikt**\n\nWährend einer Dürre streiten die Modellländer R und S um Flusswasser. Beide sind UN-Mitglieder. Der Staudamm liegt unstrittig auf dem Gebiet von S. Die Regierung von R erklärt: „Öffnet bis morgen die Schleusen, sonst besetzt unsere Armee den Staudamm.“ Einen bewaffneten Angriff gab es bisher nicht.\n\nAuf Bitte des Sicherheitsrats empfiehlt die Generalversammlung allen UN-Mitgliedern einstimmig, Waffenlieferungen an R einzustellen. Der Sicherheitsrat stellt eine Bedrohung des Friedens fest. Ihm liegen zwei Entwürfe zur Abstimmung vor.\n\n- **Entwurf P:** „Der Sicherheitsrat empfiehlt allen UN-Mitgliedern, Waffenlieferungen an R einzustellen.“\n- **Entwurf Q:** „Der Sicherheitsrat beschließt, dass alle UN-Mitglieder Waffenlieferungen an R einstellen müssen.“\n\n**Aus den Abstimmungsprotokollen**\n\nWeder R noch S gehört dem Sicherheitsrat an. Die Modelldaten zeigen drei weitere Abstimmungen. Der Sicherheitsrat hat 15 Mitglieder, darunter 5 ständige. Bei einer Sachfrage braucht es mindestens 9 Ja-Stimmen. Ein Nein eines ständigen Mitglieds ist ein Veto. In der Generalversammlung braucht eine Friedensempfehlung mindestens zwei Drittel der Ja- und Nein-Stimmen. Enthaltungen zählen dafür nicht mit.\n\n| Abstimmung | Ja | Nein | Enthaltungen | Vermerk im Protokoll |\n|---|---|---|---|---|\n| X, Sachfrage im Sicherheitsrat | 10 | 0 | 5 | Alle ständigen Mitglieder enthielten sich. |\n| Y, Friedensempfehlung in der Generalversammlung | 79 | 41 | 30 | |\n| Z, Sachfrage im Sicherheitsrat | 13 | 1 | 1 | Vorschlag abgelehnt. |\n\n**Die letzte Ladung Mehl für heute**\n\nIn zwei Orten sind gleich viele Menschen auf Mehllieferungen angewiesen. Im Bergort in R reichen die Vorräte bis heute Abend. Die Zufahrt ist gesperrt. Erst am Abend entscheidet die Regierung über die Freigabe. Im Talort in S reicht das Mehl bis morgen früh. Die Straße ist frei.\n\nDas WFP kann heute nur einen Ort beliefern. Wartet der Fahrer auf die Entscheidung, erreicht er bei einer Freigabe noch heute den Bergort. Für die Fahrt zum Talort wäre es dann zu spät. Die nächste Ladung kommt frühestens morgen Mittag an.\n\n**Aus der Charta der Vereinten Nationen**\n\n> **Artikel 2 Absatz 4:** „Alle Mitglieder unterlassen in ihren internationalen Beziehungen jede gegen die territoriale Unversehrtheit oder die politische Unabhängigkeit eines Staates gerichtete oder sonst mit den Zielen der Vereinten Nationen unvereinbare Androhung oder Anwendung von Gewalt.“\n\n„Territoriale Unversehrtheit“ bedeutet, dass das Gebiet eines Staates vor gewaltsamen Eingriffen anderer Staaten geschützt ist.\n\n> **Artikel 51:** „Diese Charta beeinträchtigt im Falle eines bewaffneten Angriffs gegen ein Mitglied der Vereinten Nationen keineswegs das naturgegebene Recht zur individuellen oder kollektiven Selbstverteidigung, bis der Sicherheitsrat die zur Wahrung des Weltfriedens und der internationalen Sicherheit erforderlichen Maßnahmen getroffen hat.“\n\n---\n\n## Aufgaben\n\n**A.** Die Regierung von R erklärt: „Solange unsere Armee zu Hause bleibt, halten wir das Gewaltverbot ein.“ Prüfe die Aussage mit Artikel 2 Absatz 4. Verbinde die entscheidenden Wörter des Artikels mit der Erklärung zum Staudamm und seiner Lage. Prüfe außerdem, ob der in Artikel 51 ausdrücklich genannte Fall bereits eingetreten ist. Erkläre, ob S sich bei einem bewaffneten Angriff allein verteidigen dürfte und ob andere Staaten S auch ohne eine Bitte von S militärisch verteidigen dürften.\n\n**B.** Eine Schülerin schreibt für die Schulzeitung: „Seit der einstimmigen Empfehlung der Generalversammlung müssen alle UN-Mitglieder Waffenlieferungen an R einstellen. Es ist also egal, welchen Entwurf der Sicherheitsrat annimmt.“ Prüfe beide Aussagen. Erkläre, welche Wirkung die Empfehlung der Generalversammlung hat. Vergleiche anhand des Wortlauts, was bei einer Annahme von P oder Q für die UN-Mitglieder gelten würde. Begründe, warum der Rat hier eine Pflicht schaffen kann. Gib auch an, ob die Entwürfe allein schon jemanden verpflichten.\n\n**C.** Ermittle für X, ob der Vorschlag angenommen wurde, und begründe dein Ergebnis. Bei Y sagt ein Schüler: „Eine zusätzliche Ja-Stimme hätte auf jeden Fall gereicht.“ Berechne zunächst, wie viele Ja-Stimmen ursprünglich nötig waren. Prüfe dann zwei Möglichkeiten getrennt. Ein Staat wechselt von Nein zu Ja oder ein Staat wechselt von Enthaltung zu Ja. Zeige jeweils, wie viele Stimmen für die Mehrheit zählen und wie viele Ja-Stimmen nötig sind. Erschließe bei Z aus dem Ergebnis, was über den Sitz des Mitglieds feststeht, das mit Nein gestimmt hat. Begründe deinen Schluss.\n\n**D.** Erkläre, wie OCHA bei der Sperre helfen könnte und was dabei ungewiss bleibt. Vergleiche die beiden Liefermöglichkeiten des WFP. Erkläre für beide Orte die Folgen einer sofortigen Fahrt ins Tal und die Folgen des Wartens bei einer Freigabe oder bei anhaltender Sperre. Berücksichtige dabei die Vorräte, die Zufahrten und den frühesten Zeitpunkt der nächsten Lieferung. Erkläre, was unparteiische Hilfe für die Menschen in beiden Orten bedeutet. Nenne eine neue Nachricht, die eine der Liefermöglichkeiten verändert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46e97362-2536-567a-b784-ae54f8738f53",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gewaltverbot und Selbstverteidigung**\n\n- **Aussage von R:** Sie ist falsch. Art. 2 Abs. 4 verbietet nicht nur die „Anwendung“, sondern auch die „Androhung“ von Gewalt. R droht: Wenn die Schleusen nicht bis morgen geöffnet werden, besetzt die Armee den Staudamm. Der Damm liegt unstrittig in S, also richtet sich die Drohung gegen die „territoriale Unversehrtheit“ von S. R verstößt damit schon jetzt gegen das Gewaltverbot, auch wenn die Armee noch zu Hause ist. Die Dürre ändert daran nichts.\n- **Art. 51:** Der genannte Fall ist ein „bewaffneter Angriff“. Den gab es noch nicht, es gibt bisher nur die Drohung.\n- **Bei einem Angriff:** S dürfte sich allein verteidigen („individuelle“ Selbstverteidigung), bis der Sicherheitsrat die erforderlichen Maßnahmen getroffen hat.\n- **Andere Staaten:** Sie dürften helfen („kollektive“ Selbstverteidigung), aber nicht ohne Bitte von S. Es ist das Recht des angegriffenen Staates, und er entscheidet, ob er Hilfe will. Sonst könnte ein Staat unter dem Vorwand der Hilfe eingreifen. Das steht so nicht ausdrücklich im Artikel, ich weiß es als Regel des Völkerrechts.\n\n**B. Die Schülerzeitung**\n\n- **Erste Aussage:** Sie ist falsch. Eine Empfehlung der Generalversammlung ist nicht verbindlich, auch wenn sie einstimmig ist. Sie hat aber politisches Gewicht: Sie zeigt, dass die Staaten das Verhalten von R ablehnen, und übt Druck aus.\n- **Zweite Aussage:** Sie ist auch falsch. Bei **P** steht „empfiehlt“. Die Mitglieder sollten die Lieferungen einstellen, müssen es aber nicht. Bei **Q** steht „beschließt … müssen“. Dann wären alle Mitglieder verpflichtet.\n- **Warum der Rat verpflichten kann:** Er hat eine Bedrohung des Friedens festgestellt. Dann darf er nach Kapitel VII Maßnahmen ohne Waffengewalt beschließen, zum Beispiel ein Waffenembargo. Die Mitglieder haben sich in der Charta (Art. 25) verpflichtet, solche Beschlüsse auszuführen.\n- **Entwürfe:** Sie allein verpflichten niemanden. Q müsste erst angenommen werden, mit mindestens 9 Ja-Stimmen und ohne Veto.\n\n**C. Abstimmungen**\n\n- **X:** Angenommen. 10 Ja sind mindestens 9, und es gibt kein Nein eines ständigen Mitglieds. Eine Enthaltung ist kein Veto, auch wenn sich alle fünf enthalten.\n- **Y, ursprünglich:** Es zählen 79 + 41 = 120 Stimmen. 120 · 2 : 3 = 80. Nötig waren also 80 Ja, mit 79 war die Empfehlung nicht angenommen.\n  - **Nein → Ja:** 80 Ja, 40 Nein. Es zählen 120 Stimmen, nötig sind 80. **Angenommen.**\n  - **Enthaltung → Ja:** 80 Ja, 41 Nein. Es zählen 121 Stimmen, 121 · 2 : 3 ≈ 80,7, nötig sind also 81. **Nicht angenommen.**\n  - Die Behauptung des Schülers stimmt also nicht.\n- **Z:** Das Mitglied mit Nein ist ein **ständiges** Mitglied. 13 Ja reichen eigentlich (mindestens 9). Trotzdem wurde der Vorschlag abgelehnt, und das geht hier nur durch ein Veto.\n\n**D. Mehllieferung**\n\n**OCHA** koordiniert die humanitäre Hilfe. Es könnte mit der Regierung von R über die Freigabe der Zufahrt verhandeln, auf die Lage im Bergort hinweisen, eine frühere Entscheidung verlangen und sich mit dem WFP abstimmen. Ungewiss bleibt, ob und wann die Regierung zustimmt. OCHA kann die Straße nicht selbst öffnen.\n\n| Möglichkeit | Bergort (Vorrat bis heute Abend) | Talort (Vorrat bis morgen früh) |\n|---|---|---|\n| Sofort ins Tal | kein Mehl, Lücke ab heute Abend bis mindestens morgen Mittag | sicher versorgt |\n| Warten, Freigabe | heute noch versorgt | Lücke ab morgen früh bis mindestens morgen Mittag |\n| Warten, Sperre bleibt | kein Mehl, Lücke ab heute Abend | kein Mehl mehr rechtzeitig, Lücke ab morgen früh |\n\nDie nächste Ladung kommt **frühestens** morgen Mittag. Die Lücken können also auch länger dauern, und für den Bergort muss dann auch die Straße offen sein.\n\nSofort zu fahren hilft sicher einem Ort. Warten könnte dem Ort helfen, dem das Mehl früher ausgeht, kann aber dazu führen, dass heute keiner etwas bekommt.\n\n**Unparteiisch** heißt: Die Hilfe richtet sich nur nach der Not, nicht danach, ob jemand in R oder S lebt oder welche Regierung im Streit im Unrecht ist. Die Menschen im Bergort dürfen nicht dafür benachteiligt werden, dass R gedroht hat. Es heißt nicht, dass immer beide gleich viel bekommen. Es zählen die Dringlichkeit und ob man die Menschen überhaupt erreicht.\n\n**Neue Nachricht:** Die Regierung gibt die Zufahrt zum Bergort schon jetzt verbindlich frei. Dann ist das Risiko des Wartens weg, und der Fahrer kann sicher in den Bergort fahren. Ich würde das dann auch tun, weil dort das Mehl früher ausgeht und die Lücke sonst länger wäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Der Streit um den Staudamm“ ist **gemeistert und gespeichert**. Starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Gewaltverbot, Verteidigung | 3 / 3 | Du hast die Drohung mit den Worten „Androhung“ und „territoriale Unversehrtheit“ begründet und sie klar vom bewaffneten Angriff unterschieden. Verteidigung allein und Hilfe nur auf Bitte von S stimmen. |\n| **B** Empfehlung und Beschluss | 3 / 3 | Einstimmigkeit schafft keine Pflicht. P und Q hast du am Wortlaut verglichen, die Befugnis des Rates mit der Friedensbedrohung begründet und die Entwürfe richtig eingeordnet. |\n| **C** Abstimmungen | 3 / 3 | X, Y und Z sind richtig, auch die entscheidende Stelle bei Y: Wechselt eine Enthaltung zu Ja, steigt die Zahl der zählenden Stimmen auf 121. |\n| **D** Mehllieferung | 3 / 3 | Du hast alle Fälle für beide Orte durchgespielt, die Grenze von OCHA benannt, Unparteilichkeit erklärt und eine passende neue Nachricht genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Inhaltlich deckt sich deine Abgabe mit ihr. Du gehst an zwei Stellen darüber hinaus: Du nennst Art. 25 als Grund, warum Beschlüsse des Rates binden, und du sagst, dass die Lücken auch länger dauern können als bis morgen Mittag.\n\nAls Nächstes käme das Lernziel **„Ziele deutscher Außenpolitik im Grundgesetz finden“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "46e97362-2536-567a-b784-ae54f8738f53",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "46e97362-2536-567a-b784-ae54f8738f53",
+      "expectedStateVersion": 71,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "46e97362-2536-567a-b784-ae54f8738f53",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 21.1
+   }
+  }
+ ]
+}

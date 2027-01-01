@@ -1,0 +1,1082 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "d28c3de5-757f-5c9a-9280-84f57c140f51",
+ "label": "the-future-of-european-integration",
+ "title": "Wie weit Europa gehen soll",
+ "taskId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+ "contentSha256": "sha256:1c3ea93b7f2478a5f8f6ece96603d2fe6113602a5fe5bf49f0bccbda7e47ffd7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9c69a90fcb9ec2bd6bdfbc6e7a7ac4db3cc541b6f03cc330fdeff36382844409"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-1f3937f6",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-blocks-1f3937f6/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:3de13dee6a071344270eb4eb5632dd94e9b88e75750aef3ffb5c022788efbe25",
+   "sha256": "sha256:a8ca9e93b806f70369d5c18814502150f03c8f3b1dd6d9db69fd24b8424a3de3",
+   "bytes": 56505,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 49,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d08a5d9ceb46994bf9f0b980a5649adcd3bf7bc6ab4e27ceb4d35e2fd387de60",
+    "rubricRevision": "sha256:cd7d0f93c8138dbe0a0cb6f57804dfe88cb3e3f20b8c661bc5cec29500369d9d",
+    "fingerprint": "sha256:a13b391b5378739f8c6d6c48cbd4ac760d30a1ed6cdeb9bf0c345df948ba0460",
+    "passedAt": "2027-01-01T12:38:09.386227Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d08a5d9ceb46994bf9f0b980a5649adcd3bf7bc6ab4e27ceb4d35e2fd387de60",
+    "rubricRevision": "sha256:cd7d0f93c8138dbe0a0cb6f57804dfe88cb3e3f20b8c661bc5cec29500369d9d",
+    "fingerprint": "sha256:a13b391b5378739f8c6d6c48cbd4ac760d30a1ed6cdeb9bf0c345df948ba0460",
+    "passedAt": "2027-01-01T12:38:09.386227Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+   "toTitle": "Grundrechtecharta und Grundgesetz unterscheiden",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:34:58.389Z",
+   "endedAt": "2027-01-01T12:36:16.269Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:36:17.128Z",
+   "endedAt": "2027-01-01T12:38:42.423Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "70f6c6a9-c36f-5d2c-9a0a-b312812142ec": "Europäische Einigung mit Theorien erklären",
+  "ddfed34c-34b9-55f0-9c96-a8962572ba0c": "Zukunftsmodelle für Europa beurteilen",
+  "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4": "Wer bezahlt Europas gemeinsames Warnnetz?",
+  "2ecbaa12-8500-5a38-88ba-3099afb9e4e2": "Grundrechtecharta und Grundgesetz unterscheiden",
+  "mem_de_gym_powi_europe_integration": "Lernkarten - Europäische Union",
+  "648224f4-cc8f-5f41-9cae-6d783cd1ae77": "Hindernisse für Binnenmarktabkommen erklären und Lösungen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7461,
+  "learnerUsd": 0.1462,
+  "totalUsd": 0.8923
+ },
+ "startedAt": "2027-01-01T12:34:58.389Z",
+ "finishedAt": "2027-01-01T12:38:42.423Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein Lernziel geöffnet, wir können loslegen.\n\n**Dein aktives Lernziel: Europäische Einigung mit Theorien erklären**\n\n**Der Fall (erfunden):** Mit nur einer Fahrkarte kann man durch mehrere EU-Länder fahren. Dann hat ein Zug Verspätung, eine Reisende verpasst den letzten Anschluss und braucht ein Hotel. Jede Bahn verweist sie an die andere.\n\nWerden sich die Staaten auch darauf einigen, wer die Übernachtung bezahlt?\n\nEine **Integrationstheorie** erklärt, warum Staaten mehr gemeinsam entscheiden oder warum sie damit aufhören. Aus ihr lässt sich eine Erwartung ableiten, die man an Beobachtungen prüfen kann.\n\n**Was vermutest du:** Kommt die Einigung über die Hotelkosten zustande? Nenne einen Grund, der dafür spricht, und einen, der dagegen spricht.\n\nDeine erste Idee reicht, Fachbegriffe brauchst du noch nicht. Wenn du lieber erst die Theorien erklärt haben möchtest, sag einfach „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "70f6c6a9-c36f-5d2c-9a0a-b312812142ec"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Einigung zustande kommt, aber nicht schnell. Dafür spricht, dass man mit einer gemeinsamen Fahrkarte schon zusammenarbeitet und dann auch die Folgeprobleme regeln muss; dagegen spricht, dass jeder Staat seine eigene Bahn vor Kosten schützen will.",
+   "coach": [
+    "Das ist eine gute Vermutung. Du hast die zwei Grundgedanken schon selbst gefunden:\n\n- **„Dann muss man auch die Folgeprobleme regeln“** ist der Kern des **Neofunktionalismus**. Eine gemeinsame Aufgabe hängt mit anderen zusammen und erzeugt Druck, auch diese gemeinsam zu lösen. Das heißt **Spillover**.\n- **„Jeder Staat will seine Bahn vor Kosten schützen“** passt zum **Intergouvernementalismus**. Die Regierungen verhandeln nach ihren Interessen und können Nein sagen, vor allem wenn alle zustimmen müssen.\n\nDein „ja, aber nicht schnell“ verbindet beides: Druck allein erzwingt noch keine Einigung. Oft braucht es einen Ausgleich, etwa dass andere Staaten einen Teil der Kosten übernehmen.\n\n**Jetzt ein neuer Fall (erfunden), den du allein löst:**\n\nMehrere EU-Staaten haben die gleichen wiederverwendbaren Getränkeflaschen mit Pfand eingeführt. Das Pfand bekommt man bisher nur im Land des Kaufs zurück. In den Grenzregionen landen viele Flaschen im Müll, weil den Menschen die Rückfahrt zu weit ist. Den Abfüllbetrieben fehlen Flaschen, sie müssen neue kaufen.\n\nDie Regierungen verhandeln über die Rückgabe in jedem beteiligten Land. Alle müssen zustimmen. Talien lehnt den ersten Entwurf ab: Viele Menschen aus Talien kaufen ihre Getränke im Nachbarland und trinken sie zu Hause. Talische Geschäfte müssten also häufig Pfand auszahlen, das Geschäfte im Nachbarland eingenommen haben.\n\n**a)** Erkläre mit dem Neofunktionalismus, warum nach der Einigung auf dieselben Flaschen eine weitere Einigung zu erwarten ist. Nenne die beiden Bereiche, die voneinander abhängen.\n\n**b)** Erkläre mit dem Intergouvernementalismus, weshalb die Verhandlungen trotzdem scheitern könnten. Formuliere einen Vorschlag, der Taliens Interesse berücksichtigt.\n\n**c)** Später stimmt Talien zu. Die Zahl der weggeworfenen Flaschen ist bis dahin gleich geblieben. Welche Änderung im ausgehandelten Vertrag würdest du aufgrund der zweiten Theorie vermuten? Erkläre, weshalb die Zustimmung allein noch keine der beiden Theorien bestätigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Neofunktionalismus**\n\nDie zwei Bereiche, die voneinander abhängen, sind die **einheitlichen Flaschen** und die **Rückgabe samt Pfand über die Grenze**. Gemeinsame Flaschen sollen ja oft wiederverwendet werden. Das klappt aber nicht, wenn man sie nur im Kaufland zurückgeben kann: In den Grenzregionen landen sie im Müll und den Abfüllern fehlen Flaschen. Die erste Einigung erzeugt also ein neues Problem, das die Staaten nur gemeinsam lösen können (Spillover). Deshalb ist eine weitere Einigung zu erwarten, auch weil die Abfüllbetriebe vermutlich Druck machen.\n\n**b) Intergouvernementalismus**\n\nDie Regierungen verhandeln nach ihren nationalen Interessen, und weil alle zustimmen müssen, hat Talien ein Veto. Talische Geschäfte müssten oft Pfand auszahlen, das sie nie eingenommen haben. Der Nutzen läge also zum Teil bei anderen, die Kosten bei Talien. Der Druck aus a) reicht dann nicht.\n\n*Vorschlag:* Eine gemeinsame Ausgleichsstelle. Wer mehr Pfand eingenommen als ausgezahlt hat, zahlt den Überschuss ein, und Geschäfte bzw. Länder, die mehr ausgezahlt haben, bekommen die Differenz erstattet.\n\n**c) Spätere Zustimmung**\n\nIch würde vermuten, dass in den Vertrag ein **finanzieller Ausgleich für Talien** aufgenommen wurde, zum Beispiel diese Pfandverrechnung, vielleicht auch ein Zuschuss für die Rücknahme in den Geschäften. Sicher ist das nicht, dafür müsste man den ersten Entwurf mit dem Endvertrag vergleichen.\n\nDie Zustimmung allein bestätigt keine Theorie, weil beide damit vereinbar sind: Talien könnte wegen des Spillover-Drucks zugestimmt haben (fehlende Flaschen, Müll) oder weil es im Verhandeln einen Vorteil bekommen hat. Man müsste prüfen, *warum* es zugestimmt hat, etwa ob sich der Vertrag geändert hat oder ob vor allem Abfüller und Grenzregionen gedrängt haben. Beides kann auch zusammenwirken. Dass noch genauso viele Flaschen im Müll landen, sagt darüber nichts, weil die Rückgabe bis dahin ja noch gar nicht galt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist stark gelöst. **Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.**\n\n- **a)** Du hast Spillover nicht nur benannt, sondern erklärt: Gemeinsame Flaschen verlieren ihren Sinn, wenn die Rückgabe an der Grenze endet.\n- **b)** Du hast Taliens Nein aus der Verteilung von Nutzen und Kosten und aus dem Veto begründet. Deine Ausgleichsstelle setzt genau an Taliens Problem an.\n- **c)** Besonders gut ist, wie vorsichtig du schließt: Die Zustimmung passt zu beiden Theorien. Erst der Vergleich der Vertragsfassungen und die Gründe für das Ja helfen, sie zu unterscheiden.\n\n**Eine Karteikarte dieser Einheit ist fällig.** Danach käme als nächstes Lernziel „Zukunftsmodelle für Europa beurteilen“.\n\nIst es für dich okay, mit der Karteikarte weiterzumachen, oder möchtest du noch bei Fragen zu den Integrationstheorien bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70f6c6a9-c36f-5d2c-9a0a-b312812142ec",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ddfed34c-34b9-55f0-9c96-a8962572ba0c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte ist bereit. Beantworte sie im Lernkarten-Fenster und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit den Zukunftsmodellen für Europa weiter. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_europe_integration",
+      "practiceScopeId": "d28c3de5-757f-5c9a-9280-84f57c140f51",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zukunftsmodelle für Europa beurteilen**\n\n**Der Fall (erfunden):** In einem EU-Land fällt ein großes Kraftwerk aus. Das Nachbarland könnte Strom liefern, hält aber einen Vorrat für den eigenen Winter zurück. Wer soll künftig über solche Reserven entscheiden?\n\nEin **Zukunftsmodell** beschreibt, wer in der EU worüber entscheiden soll. Hier stehen zwei zur Wahl:\n\n| | **Alle gemeinsam** | **Eine Gruppe geht voran** |\n|---|---|---|\n| Wer teilt Reserven? | alle EU-Staaten | nur die Mitglieder der Gruppe, andere können später beitreten |\n| Wer entscheidet im Notfall? | Europäisches Parlament und Rat mit Mehrheit | dieselben Mehrheitsregeln, im Rat stimmen aber nur die beteiligten Regierungen ab |\n| Muss ein überstimmtes Land liefern? | ja | ja, wenn es Mitglied ist |\n\nDas zweite Modell heißt **differenzierte Integration**. Innerhalb der Gruppe gibt ein Staat genauso viel Entscheidungsmacht ab wie im ersten Modell, nur machen weniger Staaten mit.\n\n**Europaskepsis**, also Zweifel an der Einigung oder an bestimmten Schritten, kann verschiedene Gründe haben:\n\n- **Wirtschaftlicher Nutzen:** „Wir liefern oft und bekommen selten etwas zurück.“\n- **Demokratische Kontrolle:** „Die anderen Regierungen, die mich überstimmen können, habe ich nicht gewählt.“\n- **Zugehörigkeit:** „Über unseren Vorrat soll allein unsere Nation bestimmen.“\n\n**Zum Einstieg:** Welches der beiden Modelle würdest du spontan wählen, und was ist dir dabei wichtiger, die sichere Versorgung oder die eigene Entscheidung des Landes? Ein bis zwei Sätze reichen. Danach bekommst du einen neuen Fall, an dem du die Modelle selbst vergleichst und beurteilst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ddfed34c-34b9-55f0-9c96-a8962572ba0c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel „Europäische Einigung mit Theorien erklären“ hast du heute gemeistert, und es ist gespeichert. „Zukunftsmodelle für Europa beurteilen“ hast du gerade erst begonnen.\n\nWenn du weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Zukunftsmodelle für Europa beurteilen**\n\nAm Ende kannst du begründet beurteilen, wie weit die europäische Einigung gehen soll.\n\n**Ein erfundener Fall:** In einem EU-Land fällt ein großes Kraftwerk aus. Das Nachbarland könnte Strom liefern, hält aber seinen Vorrat für den eigenen Winter zurück. Wer soll künftig über solche Reserven entscheiden?\n\nEin **Zukunftsmodell** beschreibt, wer in der EU künftig worüber entscheidet. Hier sind zwei:\n\n| | **Alle entscheiden gemeinsam** | **Eine Gruppe geht voran** (differenzierte Integration) |\n|---|---|---|\n| Wer macht mit? | alle EU-Staaten | nur die Staaten, die wollen; andere können später beitreten |\n| Wer beschließt den Notfall? | Europäisches Parlament und Rat der EU mit Mehrheit | dieselben Regeln, aber im Rat stimmen nur die beteiligten Regierungen ab |\n| Muss ein überstimmtes Land liefern? | ja | ja, wenn es zur Gruppe gehört |\n\n**Europaskepsis**, also Zweifel an der Einigung oder an einzelnen Schritten, kann hier verschiedene Gründe haben:\n- **Wirtschaftlicher Nutzen:** „Wir liefern oft und bekommen selten etwas.“\n- **Demokratische Kontrolle:** „Über die anderen Regierungen im Rat kann ich bei keiner Wahl mitbestimmen.“\n- **Zugehörigkeit:** „Ich fühle mich allein meiner Nation verpflichtet.“\n\n**Deine erste Einschätzung:** Das Nachbarland lehnt eine Lieferpflicht ab. Was kann dann in jedem der beiden Modelle passieren, und welches würdest du spontan vorziehen? Warum?\n\nEs geht noch nicht um eine perfekte Antwort. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei „alle gemeinsam“ könnte das Nachbarland überstimmt werden und müsste trotzdem liefern, bei „eine Gruppe geht voran“ könnte es einfach draußen bleiben, sodass das Land mit dem Ausfall von ihm dann nichts bekäme. Spontan würde ich „alle gemeinsam“ vorziehen, weil eine Notfallhilfe wenig bringt, wenn gerade der wichtigste Nachbar nicht mitmachen muss.",
+   "coach": [
+    "Das ist richtig gedacht. Du hast den Kern getroffen: Bei „alle gemeinsam“ bindet die Mehrheit auch das überstimmte Nachbarland, in der Gruppe nur, wer beigetreten ist. Dein Maßstab ist klar: Die Hilfe soll im Notfall wirklich ankommen.\n\n**Ein Haken kommt dazu:** Um „alle gemeinsam“ überhaupt einzuführen, müssten erst alle Staaten zustimmen. Lehnt das Nachbarland schon den Vertrag ab, kommt das Modell nicht zustande, während eine Gruppe ohne es starten könnte. Die Mehrheitsregel greift also erst, wenn es sich einmal darauf eingelassen hat.\n\nJetzt kannst du das auf einen neuen Fall anwenden. Du darfst die Teile auch einzeln beantworten.\n\n### Welche Bücher werden übersetzt?\n\nIn einem erfundenen Fall wollen EU-Staaten mehr Bücher aus anderen europäischen Sprachen zugänglich machen. Übersetzungen kosten viel. Bei Sprachen mit wenigen Leserinnen und Lesern rechnen Verlage oft mit zu geringen Einnahmen. Zwei Vorschläge stehen zur Wahl.\n\n**Gemeinsame Auswahl.** Alle Staaten zahlen einen vereinbarten Beitrag in einen gemeinsamen Topf. Das Europäische Parlament und der Rat der EU legen mit Mehrheit die Regeln fest. Eine europäische Jury, also eine Gruppe von Fachleuten, wählt die Bücher aus. Sie muss besonders Übersetzungen fördern, für die das Geld aus dem Verkauf voraussichtlich nicht reicht. Ihre Entscheidungen und Gründe werden veröffentlicht. Alle Staaten müssen dem ersten Vertrag zustimmen.\n\n**Austausch.** Interessierte Staaten schließen sich paarweise zusammen. Jedes nationale Parlament bestimmt, wie viel Geld es ausgibt. Jede Regierung wählt die Bücher aus, die sie in die eigene Landessprache übersetzen lässt. Die beiden Regierungen müssen sich lediglich auf die Zahl der Bücher einigen. Weitere Paare können jederzeit anfangen.\n\nEin Verleger sagt: „Bei der gemeinsamen Auswahl zahlen wir womöglich jahrelang mehr ein, als unsere Verlage erhalten.“ Eine Abgeordnete sagt: „Wenn unsere Regierung immer dieselben Verlage bevorzugt, können wir sie im Parlament zur Rede stellen. Bei der europäischen Jury fehlt uns dieses Mittel.“\n\n**a)** Vergleiche für beide Modelle den Kreis der Beteiligten, die Entscheidung über das Geld und die Auswahl der Bücher. Begründe für jedes Modell, ob es eher einem Staatenbund oder einem Bundesstaat ähnelt.\n\n**b)** Unterscheide die beiden Gründe für Europaskepsis. Was ändert der Austausch an jedem Einwand, was bleibt offen? Formuliere für Menschen, die die gemeinsame Auswahl ablehnen, eine Befragungsfrage. Ändere darin nur die finanzielle Annahme und frage, ob und warum sich ihre Haltung ändern würde.\n\n**c)** Angenommen, nach einigen Jahren beteiligen sich alle Staaten am Austausch. Ein Zeitungsbericht meldet: „Damit ist die europäische Jury praktisch schon eingeführt.“ Prüfe diese Deutung.\n\n**d)** Empfiehl eines der Modelle. Wäge die Vielfalt der verfügbaren Bücher gegen die demokratische Kontrolle ab. Beziehe einen der beiden Einwände ein. Nenne eine Bedingung, unter der du deine Empfehlung ändern würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich**\n\n| | Gemeinsame Auswahl | Austausch |\n|---|---|---|\n| Wer macht mit? | alle Staaten | interessierte Staaten paarweise, weitere Paare jederzeit |\n| Wer entscheidet über das Geld? | Beitrag wird vereinbart, Regeln beschließen EP und Rat mit Mehrheit | jedes nationale Parlament für sich |\n| Wer wählt die Bücher? | europäische Jury | jede Regierung für ihre Landessprache |\n\nDie gemeinsame Auswahl ähnelt **eher einem Bundesstaat**: Es gibt einen gemeinsamen Topf, ein gemeinsames Parlament ist beteiligt, und Mehrheiten binden auch Überstimmte. Die Einschränkung ist, dass alle dem ersten Vertrag zustimmen müssen und es nur um einen Politikbereich geht. Die EU wird dadurch also nicht insgesamt ein Bundesstaat.\nDer Austausch ähnelt **eher einem Staatenbund**: Geld und Auswahl bleiben bei den einzelnen Staaten, und vereinbart wird nur die Zahl der Bücher.\n\n**b) Die Einwände**\n\nDer Verleger argumentiert mit dem **wirtschaftlichen Nutzen** (mehr einzahlen als zurückbekommen). Beim Austausch bestimmt das eigene Parlament die Ausgaben, es gibt also keine Umverteilung über einen Topf. Offen bleibt, ob die eigenen Verlage oder Autoren überhaupt profitieren, denn dafür braucht es einen Partner, der ihre Bücher auswählt. Kleine Sprachen könnten ohne Partner bleiben.\n\nDie Abgeordnete argumentiert mit der **demokratischen Kontrolle**. Beim Austausch kann sie die eigene Regierung zur Rede stellen. Offen bleibt, dass die Bevorzugung derselben Verlage damit nicht verhindert ist. Außerdem hat sie keinen Einfluss darauf, was die andere Regierung aus ihrem Land auswählt.\n\n**Befragungsfrage:** „Angenommen, jedes Land bekäme über mehrere Jahre für seine Verlage mindestens so viel aus dem Topf zurück, wie es einzahlt, und alles andere bliebe gleich, auch die europäische Jury und die Mehrheitsregel: Würde sich Ihre Ablehnung ändern? Warum oder warum nicht?“\n\n**c) „Die Jury ist praktisch eingeführt“**\n\nDie Deutung ist falsch. Dass alle mitmachen, ändert nur den Kreis der Beteiligten, aber nicht, wer entscheidet. Weiterhin bestimmen die nationalen Parlamente über das Geld und die Regierungen über die Bücher. Es gibt keinen gemeinsamen Topf, keine Mehrheitsentscheidung und keine Jury. Dafür müsste erst ein Vertrag geschlossen werden, dem alle zustimmen. Die Beteiligung am Austausch heißt nicht, dass sie auch dem zustimmen würden.\n\n**d) Empfehlung: gemeinsame Auswahl**\n\nFür die Vielfalt ist sie stärker, weil die Jury gezielt Übersetzungen fördern muss, die sich nicht rechnen. Beim Austausch hängt das davon ab, ob Regierungen Partner finden und was sie politisch für passend halten. Der Nachteil ist die schwächere direkte Kontrolle, wie die Abgeordnete sagt. Ganz ohne Kontrolle ist die Jury aber nicht: Gründe werden veröffentlicht, und das EP und der Rat legen die Regeln fest. Man kann allerdings nicht einzelne Entscheidungen so direkt angreifen wie bei der eigenen Regierung. Ich halte das für vertretbar, weil eine unabhängige Fachjury auch davor schützt, dass eine Regierung nur ihr genehme Bücher auswählt.\n\n**Bedingung:** Ich würde zum Austausch wechseln, wenn sich nach einigen Jahren zeigt, dass die Jury trotz ihres Auftrags vor allem Bücher aus großen Sprachen oder immer dieselben Verlage fördert und das EP das über die Regeln nicht ändern kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gute Arbeit. Das Lernziel „Zukunftsmodelle für Europa beurteilen“ sitzt aus meiner Sicht und ist als gemeistert gespeichert.**\n\n- **Vergleich:** Du hast die Modelle danach unterschieden, wer mitmacht und wer entscheidet, und die Grenze deiner Zuordnung benannt: ein Politikbereich macht die EU noch nicht zum Bundesstaat.\n- **Europaskepsis:** Deine Befragungsfrage ändert wirklich nur die finanzielle Annahme. So lässt sich prüfen, ob Geld der eigentliche Ablehnungsgrund ist.\n- **Zeitungsmeldung:** Du hast den entscheidenden Unterschied erkannt: Dass mehr Staaten mitmachen, überträgt noch keine Entscheidungsbefugnis.\n- **Urteil:** Du legst offen, was du abwägst, nimmst den Gegeneinwand ernst und nennst eine überprüfbare Bedingung.\n\n**Ein Tipp für die Klausur:** Dein Argument, eine unabhängige Jury schütze vor einseitiger Auswahl durch die Regierung, setzt voraus, dass die Jury tatsächlich unabhängig ist. Sag dazu, wodurch das gesichert wäre, etwa durch die Regeln für ihre Besetzung.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Wer bezahlt Europas gemeinsames Warnnetz?“** vor. Sie schließt diese Einheit ab: Du bearbeitest sie allein, und Rückmeldung gibt es erst nach der Abgabe.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ddfed34c-34b9-55f0-9c96-a8962572ba0c",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wer bezahlt Europas gemeinsames Warnnetz?**\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Du bearbeitest alle Teile allein und gibst einmal vollständig ab, schriftlich oder gesprochen. Vorher gebe ich keine Hinweise und kommentiere keine Teile.\n\n---\n\n**Material zum erfundenen Fall**\n\nDie EU-Staaten betreiben gemeinsam ein Netz, das vor Angriffen aus der Luft warnt. Jeder Staat bezahlt die Reparaturen seiner Stationen. Fehlt ihm Geld, bleiben Stationen monatelang außer Betrieb. Dadurch entstehen auch in Nachbarländern Lücken.\n\nBeide Entwürfe brauchen zunächst die Zustimmung aller Staaten.\n\n**Steuer.** Die Staaten ändern die EU-Verträge und übertragen der EU für alle Mitgliedstaaten die folgende Steuerbefugnis. Das Europäische Parlament beschließt mit Mehrheit zusammen mit dem Rat der EU, der mit qualifizierter Mehrheit entscheidet, den Satz einer gemeinsamen Verteidigungssteuer auf Unternehmensgewinne und die Verteilung der Einnahmen für Reparaturen. Das Geld gehört zum EU-Haushalt. Nationale Gewinnsteuern bleiben möglich.\n\n**Pakt.** Die Staaten schließen untereinander eine Vereinbarung. Danach entscheiden sie selbst über ihren Beitritt zum Pakt. Jedes nationale Parlament legt jährlich fest, wie viel sein Land einzahlt. Die beteiligten Regierungen beschließen jeden Reparaturplan einstimmig. Nur ihre Stationen erhalten Geld. Die Beiträge bleiben außerhalb des EU-Haushalts.\n\nDie Regierung von Ravin hält die Kontrolle über Verteidigungsausgaben für lebenswichtig. Sie lehnt die Steuer selbst bei einem finanziellen Vorteil ab.\n\nIn Sira warnt ein Wirtschaftsverband, die Unternehmen in Sira könnten mehr an Verteidigungssteuer zahlen, als für Reparaturen in Sira zurückfließt. Zugleich gewinnt vor der Wahl eine Kampagne mit dem Satz „Über unsere Steuern soll allein unsere nationale Gemeinschaft entscheiden“ viel Zuspruch. Siras Regierung wechselt vom Ja zum Nein.\n\nIn Ravin sollen morgen stark überhöhte Reparaturrechnungen bezahlt werden. Nur die Gerichte könnten die Zahlung noch stoppen. Der Justizminister verbietet ihnen die Prüfung.\n\nFür Aufgabe C ist Artikel 4 Absatz 1 der Verordnung (EU, Euratom) 2020/2092 der Maßstab. Bei einem drohenden Schaden gilt vereinfacht: Ein staatlicher Rechtsstaatsverstoß muss die ordnungsgemäße Verwendung von EU-Haushaltsmitteln oder die finanziellen Interessen der EU ernsthaft und hinreichend unmittelbar gefährden.\n\n---\n\n**Aufgaben**\n\n**A.** Die Ausfälle im Warnnetz nehmen weiter zu. Ravins Regierung hält an ihrem Ziel fest. Erkläre mit dem Neofunktionalismus und dem Intergouvernementalismus, was unter diesen Bedingungen für die Einigung auf die Steuer jeweils zu erwarten ist. Vergleiche beide Erwartungen ausdrücklich. Zeige an einer anderen Finanzierung der Reparaturen, weshalb wachsender Einigungsdruck noch keine Einigung gerade auf die Steuer erwarten lässt.\n\n**B.** Ein Beobachter erklärt Siras Kurswechsel allein mit der Warnung des Wirtschaftsverbands. Erschließe aus dem Kurswechsel und dem Wahlkampf eine zweite Erklärung mit dem Postfunktionalismus. Prüfe, wie weit das Material eine Entscheidung zwischen beiden Erklärungen erlaubt. Erkläre für jeden der beiden Gründe, weshalb der Pakt in Sira auf weniger Widerstand stoßen könnte. Formuliere eine Befragungsfrage für Menschen in Sira, die die Steuer ablehnen. Ändere darin nur die finanzielle Annahme und frage, ob und warum sich ihre Haltung ändern würde.\n\n**C.** Ein Abgeordneter behauptet „Die Weisung des Ministers erfüllt in beiden Modellen die Voraussetzung aus Artikel 4 Absatz 1 für eine Maßnahme zum Schutz des EU-Haushalts.“ Nimm für jeden Entwurf an, dass er bereits gilt, Ravin teilnimmt und die Rechnungen aus dem jeweiligen gemeinsamen Geld bezahlt werden sollen. Prüfe die Behauptung. Erkläre, wie die Weisung die gerichtliche Kontrolle beeinträchtigt und wessen Geld dadurch gefährdet ist. Begründe für beide Modelle, ob eine ernsthafte und hinreichend unmittelbare Gefahr für den EU-Haushalt oder andere finanzielle Interessen der EU belegt ist. Ob eine Maßnahme die morgige Zahlung noch verhindern könnte, bleibt außer Betracht. Wer entscheidet auf wessen Vorschlag und mit welcher Mehrheit über eine Sperre von EU-Mitteln?\n\n**D.** Empfiehl einen der beiden Vertragsentwürfe oder eine begründete Verbindung beider. Vergleiche dazu, wie zuverlässig die Modelle Lücken im Warnnetz schließen könnten und welchen Spielraum die nationalen Parlamente bei Steuern und Ausgaben behalten. Beziehe einen Grund für Europaskepsis aus dem Material ein. Schätze für jeden Entwurf anhand des Falls die Aussicht auf Zustimmung aller zum ersten Vertrag ein. Trenne die erwarteten Folgen von deiner Wertung. Benenne deine Maßstäbe und begründe, warum ein Vorteil den stärksten Einwand gegen deine Empfehlung aufwiegt. Nenne zum Schluss eine Bedingung, unter der dein Urteil anders ausfiele."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Neofunktionalismus und Intergouvernementalismus**\n\n- **Neofunktionalismus:** Die Ausfälle zeigen, dass nationale Lösungen nicht reichen, weil die Lücken auch die Nachbarn treffen. Es entsteht Druck, die Zusammenarbeit auszuweiten (Spill-over). Europäische Akteure und Interessengruppen drängen auf eine gemeinsame Lösung. Zu erwarten wäre, dass die Einigung auf die Steuer mit der Zeit wahrscheinlicher wird.\n- **Intergouvernementalismus:** Die Regierungen entscheiden nach ihren nationalen Interessen, und Verteidigung berührt den Kern der Souveränität. Ravin lehnt selbst bei finanziellem Vorteil ab und kann die Vertragsänderung verhindern. Zu erwarten ist keine Einigung auf die Steuer.\n- **Vergleich:** Der Neofunktionalismus erwartet, dass der Problemdruck die Staaten zu mehr Übertragung an die EU bewegt. Der Intergouvernementalismus erwartet, dass der Druck nichts ändert, solange sich Ravins Interesse nicht ändert.\n- **Andere Finanzierung:** Die Lücken können auch durch den Pakt oder durch zugesagte nationale Beiträge in einen Reparaturfonds geschlossen werden. Der Druck verlangt Geld für Reparaturen, aber nicht unbedingt eine EU-Steuer.\n\n**B. Siras Kurswechsel**\n\n- **Erste Erklärung (Beobachter):** Die Regierung folgt dem wirtschaftlichen Interesse, weil die Unternehmen mehr zahlen könnten, als zurückfließt.\n- **Zweite Erklärung (Postfunktionalismus):** Die Frage ist im Wahlkampf politisiert worden. Es geht um Identität und darum, wer zur entscheidenden Gemeinschaft gehört. Die Regierung sagt Nein, um die Wahl nicht zu verlieren.\n- **Prüfung:** Das Material erlaubt keine Entscheidung. Warnung und Kampagne treten zugleich auf, und wir erfahren nichts über die Motive der Regierung oder der Wählerschaft. Beides kann auch zusammenwirken.\n- **Pakt und wirtschaftlicher Grund:** Siras Parlament legt den Beitrag jährlich selbst fest und kann ihn begrenzen. Es gibt keine Gewinnsteuer, die die EU-Organe mit Mehrheit festlegen. Ob mehr zurückfließt, ist damit aber nicht gesichert.\n- **Pakt und Identitätsgrund:** Über das Geld entscheidet das nationale Parlament, Reparaturpläne brauchen Siras Zustimmung, und der Beitritt ist freiwillig.\n- **Befragungsfrage:** „Angenommen, die Unternehmen in Sira zahlten über mehrere Jahre höchstens so viel Verteidigungssteuer, wie für Reparaturen in Sira zurückfließt, und alles andere an der Steuer bliebe gleich: Würde sich Ihre Ablehnung ändern? Warum oder warum nicht?“\n\n**C. Prüfung der Behauptung**\n\nDie Behauptung ist in dieser Allgemeinheit falsch. Sie trifft bei der Steuer zu, beim Pakt nicht.\n\n- **Rechtsstaatsverstoß:** Der Minister verbietet den Gerichten die Prüfung. Damit greift die Regierung in die Unabhängigkeit der Justiz ein, und die einzige Stelle, die die Zahlung stoppen könnte, fällt aus. Das gilt in beiden Fällen.\n- **Steuer:** Das Geld gehört zum EU-Haushalt. Stark überhöhte Rechnungen sollen morgen daraus bezahlt werden, und nur die Gerichte könnten das stoppen. Die Gefahr ist ernsthaft (stark überhöht) und unmittelbar (morgen, keine andere Kontrolle). Die Voraussetzung ist erfüllt. Gefährdet ist Geld der EU, das aus der Steuer der Unternehmen stammt.\n- **Pakt:** Das Geld bleibt außerhalb des EU-Haushalts. Gefährdet sind die Beiträge der beteiligten Staaten, also deren Steuergeld. Das Material zeigt keine Gefahr für den EU-Haushalt oder andere finanzielle Interessen der EU. Der Verstoß bleibt schlimm, aber diese Voraussetzung ist nicht belegt.\n- **Verfahren:** Die Europäische Kommission schlägt die Maßnahme vor, nachdem sie dem Staat Gelegenheit zur Stellungnahme gegeben hat. Der Rat der EU entscheidet mit qualifizierter Mehrheit, also mindestens 55 % der Staaten (15 von 27), die mindestens 65 % der Bevölkerung vertreten.\n\n**D. Empfehlung: eine Verbindung auf Grundlage des Pakts**\n\nMein Vorschlag:\n1. Jedes nationale Parlament beschließt beim Beitritt selbst einen Mindestbeitrag für fünf Jahre und kann jährlich mehr geben.\n2. Dringende Reparaturen werden aus diesem Geld nach vorher vereinbarten Kriterien mit qualifizierter Mehrheit der beteiligten Regierungen freigegeben, alle anderen Pläne einstimmig.\n3. Rechnungen werden unabhängig geprüft und können vor Gericht angefochten werden.\n\n**Erwartete Folgen**\n\n| | Steuer | Pakt mit Änderungen |\n|---|---|---|\n| Lücken schließen | zuverlässig, wenn sie gilt: dauerhaftes Geld, Mehrheitsentscheidung | besser als der reine Pakt, aber Lücken bleiben in Staaten, die nicht beitreten |\n| Spielraum der Parlamente | nationale Gewinnsteuern bleiben, über Satz und Verteilung der neuen Steuer entscheiden sie nicht | sie legen die Beiträge fest, sind aber fünf Jahre an den Mindestbeitrag gebunden |\n| Zustimmung aller zum ersten Vertrag | sehr unwahrscheinlich: Ravin und Sira sagen Nein | besser, aber unsicher: Ravin könnte sich an der Mehrheitsregel stören |\n\n**Wertung:** Meine Maßstäbe sind, dass die Lösung tatsächlich zustande kommt, Lücken schließt und die Parlamente über Verteidigungsausgaben mitentscheiden. Den Grund „Über unsere Steuern soll allein unsere nationale Gemeinschaft entscheiden“ nehme ich ernst, und der Pakt kommt ihm entgegen.\n\nDer stärkste Einwand ist, dass der Pakt weniger zuverlässig ist: Staaten können fernbleiben oder nach fünf Jahren weniger zahlen. Trotzdem überwiegt für mich die Aussicht, dass er zustande kommt. Eine Steuer, die am Veto scheitert, repariert keine einzige Station.\n\n**Bedingung:** Würden Ravin und Sira der Vertragsänderung doch zustimmen, etwa nach einem Regierungswechsel, würde ich die Steuer empfehlen, weil sie die Lücken zuverlässiger schließt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\nStarke Arbeit. Die Prüfung ist in meiner Bewertung bestanden und als gemeistert gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Aufgabe | Punkte | Was trägt |\n|---|---|---|\n| **A** Theorien | 3 / 3 | Druck durch die Lücken bei den Nachbarn, Ravins Veto, ausdrücklicher Vergleich und andere Finanzierungswege |\n| **B** Europaskepsis | 3 / 3 | Kosten und Zugehörigkeit sauber getrennt, keine vorschnelle Ursache, Befragungsfrage ändert nur das Geld |\n| **C** Haushaltsschutz | 3 / 3 | Steuer und Pakt richtig unterschieden: Ein Rechtsstaatsverstoß allein genügt nicht, EU-Finanzen müssen gefährdet sein. Auch das Verfahren stimmt |\n| **D** Urteil | 3 / 3 | Folgen und Wertung getrennt, Zustimmungschancen für beide Entwürfe, stärkster Einwand und Bedingung benannt |\n\n**Womit du noch überzeugender wirst** (ohne Punktabzug):\n- **A:** Die Musterlösung setzt beim ersten Integrationsschritt an: Die Staaten betreiben das Netz schon gemeinsam, und die getrennte Finanzierung gefährdet diese Einigung. So wird der Spill-over noch deutlicher.\n- **D, Sira:** Beim geänderten Pakt begründest du die Zustimmungschance vor allem mit Ravin. Sag auch, ob Sira eine fünfjährige Bindung mittragen würde, denn sie schränkt die jährliche Entscheidung des Parlaments ein.\n\n**Zur Musterlösung:** Sie entscheidet sich bei D ebenfalls für den Pakt, aber ohne deine Änderungen. Sie betont auch, dass das Gegenurteil möglich ist: Wer den Schutz aller Länder höher gewichtet, kann weiter über die Steuer verhandeln wollen, weil im Pakt gerade eine unentbehrliche Station unfinanziert bleiben könnte.\n\nDamit sind im aktuellen Lernbereich alle Ziele geschafft. Fällige Lernkarten hast du heute nicht; die Kartenprüfung zu dieser Einheit öffnet morgen.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4fde2e62-fc48-505f-a27a-fd0f7c4bfba4",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 27.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung, ich habe keine Frage mehr zur Prüfung. Den Hinweis zu Sira merke ich mir: Auch die fünfjährige Bindung könnte dort auf Widerstand stoßen, weil sie die jährliche Entscheidung des Parlaments einschränkt.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Welchen Lernbereich empfiehlst du als nächsten? Den würde ich nehmen.",
+   "coach": [
+    "Ich bereite gerade dein nächstes Lernziel vor, dann geht es sofort los.",
+    "Dein Gedanke zu Sira trifft es. Als nächsten Lernbereich habe ich **„Europa weiterdenken“** eingestellt, weil er deine eben bearbeitete Einheit enthält und du dort gut anknüpfen kannst. Darin beginnen wir mit „Recht und Werte in der EU“.\n\n**Dein aktives Lernziel: Grundrechtecharta und Grundgesetz unterscheiden**\n\n**Ein erfundener Fall:** Eine Journalistin beantragt einen Zuschuss für eine Reportage. Er wird nur deshalb abgelehnt, weil sie die Leitung der Vergabestelle öffentlich kritisiert hat. Wir nehmen an, dass europäische wie deutsche Grundrechte sie davor schützen. Entscheidend ist, **wen welcher Schutz bindet.**\n\n**Die zwei Regeln**\n- **EU-Grundrechtecharta, Art. 51 Abs. 1:** „Diese Charta gilt für die Organe, Einrichtungen und sonstigen Stellen der Union […] und für die Mitgliedstaaten ausschließlich bei der Durchführung des Rechts der Union.“\n- **Grundgesetz, Art. 1 Abs. 3:** „Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht.“\n\n**Angewendet**\n- **Die EU-Kommission entscheidet:** Sie ist an die Charta gebunden und darf die Kritik nicht berücksichtigen. Einen Anspruch auf das Geld hat die Journalistin damit aber noch nicht, denn andere Anträge können besser sein.\n- **Ein deutsches Amt entscheidet:** Es ist an die Grundrechte des Grundgesetzes gebunden. Ob zusätzlich die Charta gilt, hängt davon ab, ob es gerade EU-Recht durchführt.\n\n**Jetzt du:** Eine EU-Richtlinie verpflichtet Deutschland, Reportagen zu fördern, und überlässt ihm die Auswahl der Beiträge. Ein deutsches Amt lehnt die Journalistin wegen ihrer Kritik ab. Daneben vergibt eine Stadt aus eigenen Mitteln und ohne jede EU-Vorgabe Zuschüsse für Berichte zur Stadtgeschichte und lehnt sie aus demselben Grund ab.\n\nWelche Grundrechte binden jeweils die Behörde, und warum? Was würdest du jemandem antworten, der sagt: „Das Amt darf selbst auswählen, also gilt nur das Grundgesetz“?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:b8dea577-b0f8-5ced-9e2e-477c6b150590"
+      ],
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ecbaa12-8500-5a38-88ba-3099afb9e4e2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 3.1
+   }
+  }
+ ]
+}

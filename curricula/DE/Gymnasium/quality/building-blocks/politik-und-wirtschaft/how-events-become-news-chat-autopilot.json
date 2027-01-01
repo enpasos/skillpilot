@@ -1,0 +1,933 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "302e49f3-e862-5da2-a788-50b3d594486b",
+ "label": "how-events-become-news",
+ "title": "Vom Ereignis zur Nachricht",
+ "taskId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+ "contentSha256": "sha256:b8016bb5ac4ad0fccc7129227372d23999de4b64620ada465fa5ff23315f6163",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 100,
+   "firstGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+   "chosenBy": "backend",
+   "startedInTurn": 99
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+     "completed": true,
+     "turn": 102,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+     "completed": true,
+     "turn": 106,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 103,
+   "conversation": 21,
+   "stoppedAtGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 104,
+   "newLearningSession": true,
+   "resumedAtGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a8d60cf64956c837f5b05838064beacd3f51d4251d41cf79eb6a3f33a3467d5e",
+    "rubricRevision": "sha256:8346742af07d042474a157f1f2e400942fd0be677043b4a756a94cdc9cb4799c",
+    "fingerprint": "sha256:b2e2d70bffb26f2253367f87ab61112a33096fb8b20ac3e709a0bf8680f59592",
+    "passedAt": "2027-01-01T11:41:47.309679Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 108,
+   "taskCoverage": 1,
+   "handedInTurn": 109,
+   "evaluatedInTurn": 109,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 109,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 109,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a8d60cf64956c837f5b05838064beacd3f51d4251d41cf79eb6a3f33a3467d5e",
+    "rubricRevision": "sha256:8346742af07d042474a157f1f2e400942fd0be677043b4a756a94cdc9cb4799c",
+    "fingerprint": "sha256:b2e2d70bffb26f2253367f87ab61112a33096fb8b20ac3e709a0bf8680f59592",
+    "passedAt": "2027-01-01T11:41:47.309679Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+   "toTitle": "Eine Meldung auf ihre Belege prüfen",
+   "to": {
+    "block": "checking-a-news-report",
+    "unitId": "ce56129e-5ead-5339-8a7c-d48204c46456"
+   },
+   "turn": 109,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 99,
+   "goalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 102,
+   "goalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 7
+  },
+  {
+   "turn": 109,
+   "goalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:39:19.907Z",
+   "endedAt": "2027-01-01T11:40:01.057Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:40:01.830Z",
+   "endedAt": "2027-01-01T11:41:53.814Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "21575a88-37f1-5b45-bca9-9c7bac3057be": "Die Auswahl von Nachrichten erklären",
+  "adba0f32-4808-5d88-afee-cf795fe1c973": "Zwei Berichte über dasselbe Ereignis vergleichen",
+  "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e": "Die neue Ausgabe der Schülerzeitung und das Stadtfest",
+  "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8": "Eine Meldung auf ihre Belege prüfen",
+  "239d5278-4b9a-5949-b325-0f79ef729fba": "Wo bekommt Silberau seine Skateanlage?",
+  "d4e412a1-f655-5eb8-be17-4534aea2fe77": "Datenspuren einer Nutzung erschließen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.6427,
+  "learnerUsd": 0.121,
+  "totalUsd": 0.7637
+ },
+ "startedAt": "2027-01-01T11:39:19.907Z",
+ "finishedAt": "2027-01-01T11:41:53.814Z",
+ "transcript": [
+  {
+   "index": 99,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Drei Wege der Mitarbeit**\n\n| Weg | Lina (15, Silberau, im Jugendparlament) | Karim (16, Nachbargemeinde) | Wie weit bindet es die Stadt? |\n|---|---|---|---|\n| Bürgerinitiative | darf mitmachen | darf mitmachen, sie steht allen offen | gar nicht, sie kann nur Druck machen und überzeugen |\n| Fragestunde | darf fragen | darf nicht fragen, weil er kein Einwohner ist | nur zu einer Antwort, nicht zu einem Beschluss |\n| Abstimmung im Jugendparlament | darf abstimmen | darf nicht abstimmen | gar nicht, es ist eine Empfehlung an die Stadtverordnetenversammlung |\n\nFrage für die Fragestunde: „Wie will die Stadt beim Standort am Bahnhof die Anwohner vor Lärm schützen, und was würde das kosten?“\n\n**B. Bürgerbegehren und Bürgerentscheid**\n\nBeide können nicht gültig unterschreiben. In Hessen dürfen das nur Bürger, die bei der Kommunalwahl wählen dürfen, also ab 18 Jahren mit Wohnsitz in der Gemeinde. Lina ist zu jung. Karim ist auch zu jung und wohnt außerdem nicht in Silberau. Sie dürfen aber für das Begehren werben.\n\nEin zulässiges Begehren verpflichtet die Stadt, einen Bürgerentscheid durchzuführen, außer die Stadtverordnetenversammlung beschließt die verlangte Maßnahme selbst. Es verpflichtet sie noch nicht zum Bau.\n\nJa-Stimmen:\n- Quorum: 25 % von 16 800 = 16 800 : 4 = 4 200\n- Mehr Ja als Nein: Ja > 3 900\n- Quorum nicht erreicht: Ja < 4 200\n- Möglich sind also 3 901 bis 4 199, zum Beispiel **4 000**.\n\nProbe: 4 000 > 3 900, also mehr Ja als Nein. 4 000 < 4 200, das sind nur etwa 23,8 %. Deshalb ist der Bürgerentscheid nicht erfolgreich und die Stadtverordnetenversammlung entscheidet. Beide Sätze stimmen also.\n\nEin erfolgreicher Bürgerentscheid wirkt wie ein Beschluss der Stadtverordnetenversammlung. Sie kann ihn frühestens nach **3 Jahren** ändern.\n\n**C. Geld**\n\n- Verfügbar: 6 450 000 − 6 230 000 − 64 000 = **156 000 €** (ohne Spende)\n- Bahnhof: eigene Ausgaben 148 000 €, Rest 156 000 − 148 000 = **8 000 €**\n- Sportfeld: eigene Ausgaben 186 000 − 35 000 = 151 000 €, Rest 156 000 − 151 000 = **5 000 €**\n\nDie Behauptung ist falsch: Mit der zugesagten Spende ist auch das Sportfeld bezahlbar.\nMindestspende: 186 000 − 156 000 = **30 000 €**. Probe: 186 000 − 30 000 = 156 000.\n\n**D. Weg und Empfehlung**\n\nWeg:\n1. Die SV berät in der Schule, befragt Jugendliche und spricht mit den Anwohnern.\n2. Sie bittet das Jugendparlament um eine Empfehlung.\n3. Sie bittet eine Fraktion, den Antrag zu stellen.\n4. Die Stadtverordnetenversammlung berät und beschließt Standort und Geld.\n5. Der **Magistrat** führt den bewilligten Bau aus.\n\nDie SV kann informieren, Interessen sammeln, einen Vorschlag machen und um Unterstützung werben. Sie kann in der Stadtverordnetenversammlung weder selbst einen Antrag stellen noch abstimmen, und auch die Schule kann den Bau nicht beschließen.\n\nMehrheit: Bei 29 Stimmen braucht man 15. Gegen beide sind 29 − 13 − 6 − 8 = 2.\n- Bahnhof: 13 + 6 = 19, Mehrheit möglich\n- Sportfeld: 13 + 8 = 21, Mehrheit möglich\n\n**Empfehlung: Bahnhof.**\n- Erreichbarkeit: Dorthin fahren Busse aus allen Ortsteilen. Zum Sportfeld fährt kein Bus und der Fußweg ist lang.\n- Lärm: Der Platz liegt direkt neben Wohnhäusern, die Anwohner könnten also gestört werden. Am Sportfeld wäre das kein Problem.\n- Abwägung: Für mich wiegt die **Teilhabe** schwerer, also dass alle Jugendlichen die Anlage selbstständig nutzen können, auch ohne dass Eltern sie fahren. Die Ruhe der Anwohner ist trotzdem wichtig. Deshalb sollte man feste Nutzungszeiten vorschlagen und Lärmschutz prüfen. Ob die 8 000 € Rest dafür reichen, weiß ich nicht.\n- Geld und Stimmen: 148 000 € passen in die 156 000 €, auch ohne Spende, und 19 mögliche Stimmen reichen. Das Sportfeld hätte zwar 2 Stimmen mehr, aber dort kämen viele Jugendliche schlecht hin. Sicher sind die Stimmen erst bei der Abstimmung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung **„Wo bekommt Silberau seine Skateanlage?“** hast du nach meiner Bewertung gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Beteiligungswege | 3 / 3 | Du hast richtig zugeordnet, wer welchen Weg nutzen kann, und klargemacht, dass keiner die Stadt an den Bau bindet. Deine Frage passt zur Planung. |\n| **B** Bürgerbegehren | 3 / 3 | Altersgrenze, Pflicht zum Bürgerentscheid samt Ausnahme, Quorum von 4 200 und die Bindung für 3 Jahre stimmen. |\n| **C** Geld | 3 / 3 | Alle Beträge sind richtig: 156 000 € verfügbar, Reste von 8 000 € und 5 000 €, Mindestspende 30 000 €. |\n| **D** Plan und Empfehlung | 3 / 3 | Der Weg ist vollständig, die Befugnisse der SV sind klar abgegrenzt, und du hast Teilhabe gegen Ruhe nachvollziehbar abgewogen. |\n\n**Zum Vergleich mit der Musterlösung:** Sie empfiehlt als ein mögliches Urteil ebenfalls den Bahnhof, wegen der Teilhabe. Das Sportfeld wäre genauso vertretbar, wenn man die Ruhe der Anwohner höher gewichtet. Es kommt auf die Begründung an. Dein Vorschlag mit Nutzungszeiten und Lärmschutz geht noch einen Schritt weiter. Dass du offen gelassen hast, ob die 8 000 € dafür reichen, ist richtig, denn das Material sagt dazu nichts.\n\nAls Nächstes kommt das Thema **„Die Auswahl von Nachrichten erklären“**. Darin geht es darum, warum manche Meldungen ganz oben landen und andere nicht.\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+      "expectedStateVersion": 42,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Auswahl von Nachrichten erklären\n\nMila öffnet auf dem Handy die Nachrichtenseite ihrer Stadt. Ganz oben steht in großer Schrift, dass eine Brücke gesperrt wird. Erst weiter unten entdeckt sie ein Klavier, das auf einem Floß über einen See fährt. **Wer hat diese Reihenfolge bestimmt, und warum so?**\n\nBestimmt hat sie eine **Redaktion**, also das Team, das Nachrichten auswählt und bearbeitet. In unserer erfundenen Stadt hatte sie heute vier Meldungen, aber auf dem ersten Bildschirm nur Platz für zwei:\n\n| Meldung | Was ist passiert? |\n|---|---|\n| Brücke | Ab morgen ist die Brücke am Bahnhof gesperrt. Zu Fuß dauert der Weg dadurch 12 Minuten länger. |\n| Klavier | Gestern gab eine Pianistin im Nachbarort ein Konzert auf einem Floß. |\n| Bahnhof | In einer weit entfernten Stadt eröffnet heute ein Bahnhof. |\n| Markt | Der Wochenmarkt findet wie jeden Mittwoch statt. |\n\nAusgewählt wurden **Brücke (ganz oben)** und **Klavier (darunter)**.\n\n**Was meinst du:** Was könnte für diese beiden gesprochen haben und gegen die anderen zwei? Eine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "adba0f32-4808-5d88-afee-cf795fe1c973"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Brücke steht ganz oben, weil sie die Leute in der Stadt direkt betrifft und ab morgen gilt, und das Klavier ist ungewöhnlich und aus der Nähe, deshalb macht es neugierig. Der ferne Bahnhof hat mit den Leuten hier wenig zu tun, und der Markt ist nichts Neues, weil er jeden Mittwoch stattfindet.",
+   "coach": [
+    "**Das passt.** Du hast Betroffenheit, Neuigkeit und Ungewöhnliches genannt und auch begründet, warum die anderen beiden Meldungen zurückstehen. Bei der Brücke kannst du noch **Wichtigkeit** ergänzen: Die Sperrung hat spürbare Folgen, nämlich 12 Minuten mehr Fußweg.\n\nOffen ist noch, wie **Platz und Überschrift** einem Thema Gewicht geben. Das kannst du an einem neuen Fall ausprobieren:\n\n### Ein Roboter für zwei Zeitungen\n\nIn einem erfundenen Stadtteil erscheinen zwei Zeitungen. Die „Viertelpost“ informiert alle Menschen im Stadtteil über ihren Alltag. Die „Technikwerkstatt“ richtet sich an Jugendliche aus vielen Orten, die gerne Geräte bauen.\n\nBeide Redaktionen bekommen am Donnerstag dieselben Meldungen.\n\n| Meldung | Inhalt |\n|---|---|\n| Roboter | Jugendliche aus dem Stadtteil haben einen Roboter gebaut, der leere Dosen erkennt und einsammelt. Am Samstag testen sie ihn erstmals im Stadtpark. |\n| Poststelle | Die einzige Poststelle im Stadtteil öffnet ab Freitag auch abends. Bisher schließt sie mittags. |\n| Wettbewerb | Eine Gruppe aus einer weit entfernten Stadt hat gestern einen Wettbewerb gewonnen. Ihr selbst gebautes Fahrzeug fährt allein mit der Energie einer brennenden Kerze. |\n\nDie „Viertelpost“ bringt die Poststelle ganz oben auf der ersten Seite. Der Roboter bekommt eine kleine Meldung weiter unten. Die „Technikwerkstatt“ bringt den Roboter ganz oben und das Fahrzeug gleich darunter.\n\n**a)** Erkläre für jede Zeitung mit zwei Merkmalen, warum ihre erste Meldung zum Publikum passt.\n\n**b)** Warum könnte die „Technikwerkstatt“ das Fahrzeug ausgewählt haben, obwohl es weit entfernt gebaut wurde? Erkläre auch, warum die Poststelle für diese Zeitung weniger interessant sein könnte.\n\n**c)** Für die Robotermeldung stehen zwei Überschriften zur Wahl: „Was hebt der Roboter im Stadtpark auf?“ und „Wie erkennt eine Maschine eine leere Dose?“ Erkläre, worauf jede Überschrift neugierig macht. Ordne jeder Zeitung eine passende Überschrift zu und begründe deine Wahl.\n\n**d)** Ein Leser meint: „Die kleine Meldung beweist, dass die Viertelpost die Erfindung schlecht findet.“ Prüfe seinen Schluss. Nenne eine andere mögliche Erklärung für den Platz der Meldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Viertelpost (Poststelle):** Das betrifft die Leute im Stadtteil direkt, weil es die einzige Poststelle ist. Außerdem ist es neu und bald wichtig: Ab Freitag können auch Leute hingehen, die es bis mittags nicht schaffen, zum Beispiel wegen Arbeit oder Schule.\n- **Technikwerkstatt (Roboter):** Das passt zum Interesse der Leser, weil sie selbst gern Geräte bauen. Außerdem haben Jugendliche ihn gebaut, also können sich die Leser damit vergleichen. Neu ist auch, dass er am Samstag zum ersten Mal getestet wird.\n\n**b)** Das Fahrzeug ist ungewöhnlich, weil es nur mit der Energie einer Kerze fährt. Und es ist selbst gebaut, das interessiert Bastler, egal wo es entstanden ist. Die Leser kommen ja auch aus vielen Orten, da zählt die Nähe weniger. Die Poststelle betrifft dagegen nur Leute aus diesem Stadtteil und hat nichts mit dem Bauen von Geräten zu tun.\n\n**c)**\n- „Was hebt der Roboter im Stadtpark auf?“ macht neugierig darauf, was da im Park passiert und was eingesammelt wird. Die Überschrift passt zur **Viertelpost**, weil der Stadtpark für die Leute dort zum Alltag gehört.\n- „Wie erkennt eine Maschine eine leere Dose?“ macht neugierig auf die Technik dahinter. Sie passt zur **Technikwerkstatt**, weil die Leser vielleicht selbst so etwas bauen wollen.\n\n**d)** Der Schluss stimmt so nicht. Aus der Größe sieht man nur, dass die Redaktion der Meldung weniger Gewicht gibt als der Poststelle, aber nicht, ob sie die Erfindung gut oder schlecht findet. Eine andere Erklärung: Der Platz oben ist begrenzt, und die Poststelle betrifft mehr Menschen im Alltag. Dass die Viertelpost den Roboter überhaupt bringt, spricht auch eher dafür, dass sie ihn erwähnenswert findet.",
+   "coach": [
+    "**Stark gelöst. Aus meiner Sicht beherrschst du „Die Auswahl von Nachrichten erklären“, und das ist jetzt gespeichert.**\n\n- **Publikum:** Du hast für beide Zeitungen gezeigt, dass dieselben Meldungen je nach Leserschaft unterschiedlich wichtig sind. Gut erkannt ist auch, dass Nähe für die „Technikwerkstatt“ weniger zählt.\n- **Überschriften:** Du hast klar unterschieden, ob eine Überschrift auf das Geschehen im Park oder auf die Technik neugierig macht. So gibt sie jeweils einem anderen Teil des Themas Gewicht.\n- **Platzierung:** Dein wichtigster Punkt war, dass der Platz das Gewicht zeigt, das eine Redaktion einer Meldung gibt, aber nicht, ob sie die Sache gut oder schlecht findet.\n\nAls Nächstes käme **„Zwei Berichte über dasselbe Ereignis vergleichen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei deiner Frage oder diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein erreichtes Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann schon abgelaufen ist (sie gilt 24 Stunden). Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Berichte über dasselbe Ereignis vergleichen\n\nWar die Kürbissuppe ein Erfolg? An einer erfundenen Schule erscheinen dazu nach der Mittagspause zwei Berichte.\n\n**Schülerzeitung:**\n> „Schon in der ersten Pause war die Kürbissuppe ausverkauft. Danach fragten noch Kinder nach Suppe. Offenbar hat die Küche den Geschmack der Schule getroffen. Eine ausgezeichnete Wahl!“\n\n**Küchenleiterin:**\n> „Die Kürbissuppe war in der ersten Pause ausverkauft. Heute gab es nur 1 Topf statt der üblichen 3. Vermutlich lag es an der kleinen Menge. Wie ärgerlich für alle, die leer ausgingen!“\n\nBeim Vergleichen helfen dir drei Unterscheidungen:\n- **Tatsachenbehauptung:** Etwas ist so oder ist geschehen. Das kann man grundsätzlich prüfen, auch wenn es sich als falsch herausstellen sollte.\n- **Deutung:** Jemand zieht aus Beobachtungen einen Schluss, zum Beispiel über den Grund.\n- **Wertung:** Jemand beurteilt etwas als gut oder schlecht.\n\n**Probier es erst einmal selbst:**\n1. Welche Deutung und welche Wertung findest du in jedem der beiden Berichte? An welchen Wörtern machst du das fest?\n2. Welche Angaben stehen nur in einem der beiden Berichte?\n\nEin erster Versuch reicht völlig. Wenn du lieber zuerst ein Beispiel erklärt haben möchtest, sag einfach Bescheid. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4e412a1-f655-5eb8-be17-4534aea2fe77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Deutung und Wertung**\n\n*Schülerzeitung:*\n- Deutung: „Offenbar hat die Küche den Geschmack der Schule getroffen.“ Das erkenne ich an „offenbar“, weil aus dem Ausverkauf auf den Grund geschlossen wird.\n- Wertung: „Eine ausgezeichnete Wahl!“ Das Wort „ausgezeichnet“ beurteilt die Suppe als gut.\n\n*Küchenleiterin:*\n- Deutung: „Vermutlich lag es an der kleinen Menge.“ Das erkenne ich an „vermutlich“ und „lag es an“.\n- Wertung: „Wie ärgerlich für alle, die leer ausgingen!“ Das Wort „ärgerlich“ beurteilt die Lage als schlecht.\n\n**2. Angaben, die nur in einem Bericht stehen**\n- Nur in der Schülerzeitung: Danach fragten noch Kinder nach Suppe.\n- Nur bei der Küchenleiterin: Es gab nur 1 Topf statt der üblichen 3.\n\nDass die Suppe in der ersten Pause ausverkauft war, steht in beiden.\n\nKurz geprüft: Die Angabe mit dem Topf ist wichtig, denn wenn es nur ein Drittel der üblichen Menge gab, beweist der Ausverkauf allein noch nicht, dass die Suppe besonders beliebt war. Die Nachfragen der Kinder sprechen aber ein bisschen dafür, dass manche sie wollten.",
+   "coach": [
+    "Das ist richtig gelöst. Du hast beide Deutungen und Wertungen an passenden Wörtern belegt und die gemeinsame Angabe von den Einzelangaben getrennt. Auch deine Schlussüberlegung stimmt: Bei nur einem Topf statt drei sagt der Ausverkauf allein wenig darüber, wie beliebt die Suppe ist.\n\nEin kleiner Zusatz: „Offenbar“ und „vermutlich“ sind gute Hinweise, aber auch ohne sie bliebe der Satz eine Deutung, weil er aus einer Beobachtung auf einen Grund schließt.\n\nProbier das jetzt an einem neuen Fall, bei dem du auch die Tatsachenbehauptungen sauber heraustrennst.\n\n### Volle Radständer vor dem Schultor\n\nAn einer erfundenen Schule schreiben am Mittwoch zwei Gruppen für die Schulgemeinschaft über die neuen Radständer.\n\n**Umweltgruppe:**\n> „Seit Montag gibt es neue Radständer am Schultor. Am Mittwochmorgen war dort jeder Platz belegt. Offenbar kommen jetzt mehr Kinder mit dem Rad zur Schule. Eine hervorragende Idee, die neuen Ständer!“\n\n**Schülerzeitung:**\n> „Am Mittwochmorgen waren die neuen Radständer am Schultor voll. Gleichzeitig standen im hinteren Hof viele Radständer leer. Vermutlich stellen viele ihre Räder jetzt einfach näher am Eingang ab. Das ist bequem.“\n\n**a)** Schreibe auf, welche Beobachtung beide Texte nennen. Nenne außerdem je eine Tatsachenbehauptung, die nur in einem der Texte vorkommt.\n\n**b)** Finde in jedem Bericht eine Deutung und eine Wertung. Führe die entscheidenden Wörter an und erkläre jeweils die Zuordnung.\n\n**c)** Schreibe für die Schulgemeinschaft eine kurze Meldung aus höchstens drei Sätzen. Verwende die gemeinsame Beobachtung und die beiden besonderen Tatsachenangaben aus a). Lass die Deutungen und Wertungen weg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gemeinsame Beobachtung und Einzelangaben**\n- In beiden Texten: Am Mittwochmorgen waren die neuen Radständer am Schultor voll.\n- Nur bei der Umweltgruppe: Die neuen Radständer gibt es seit Montag.\n- Nur in der Schülerzeitung: Gleichzeitig standen im hinteren Hof viele Radständer leer.\n\n**b) Deutung und Wertung**\n\n*Umweltgruppe:*\n- Deutung: „Offenbar kommen jetzt mehr Kinder mit dem Rad zur Schule.“ Aus den vollen Ständern wird darauf geschlossen, dass mehr Kinder Rad fahren. „Offenbar“ zeigt, dass das vermutet und nicht gezählt wurde.\n- Wertung: „Eine hervorragende Idee“. Mit „hervorragend“ werden die Ständer als gut beurteilt.\n\n*Schülerzeitung:*\n- Deutung: „Vermutlich stellen viele ihre Räder jetzt einfach näher am Eingang ab.“ Das ist eine Erklärung dafür, warum vorne voll und hinten leer ist, und „vermutlich“ zeigt die Unsicherheit.\n- Wertung: „Das ist bequem.“ „Bequem“ beurteilt das Abstellen am Eingang als angenehm, also eher positiv.\n\n**c) Meldung**\nSeit Montag gibt es neue Radständer am Schultor. Am Mittwochmorgen waren dort alle Plätze belegt. Gleichzeitig standen im hinteren Hof viele Radständer leer.\n\nKurz geprüft: Es sind drei Sätze ohne Vermutung oder Urteil. Ob wirklich mehr Kinder mit dem Rad kommen, könnte man erst sagen, wenn man alle Räder vorne und hinten vor und nach Montag zählt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles stimmt. Nach meiner Einschätzung beherrschst du das Ziel **„Zwei Berichte über dasselbe Ereignis vergleichen“**, und das ist jetzt gespeichert.\n\n- **Gemeinsames und Einzelnes:** Du hast die geteilte Beobachtung und je eine Angabe, die nur in einem Bericht steht, sauber getrennt.\n- **Deutung und Wertung:** Du hast sie in beiden Berichten an Textstellen belegt und begründet.\n- **Meldung:** Deine drei Sätze enthalten nur Tatsachenangaben, ohne Vermutung oder Urteil.\n\nStark ist auch dein Zusatz zum Zählen: Volle Ständer vorne zeigen noch nicht, dass mehr Kinder Rad fahren. Dafür braucht man alle Räder, vorne und hinten, vor und nach dem Aufbau.\n\nAls Nächstes ist in diesem Abschnitt **1 Lernkarte** fällig, die würde ich vor dem nächsten Thema üben. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Berichten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "adba0f32-4808-5d88-afee-cf795fe1c973",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus diesem Abschnitt ist heute fällig. Übe sie in der Kartenansicht und schreib mir danach kurz „fertig“, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "302e49f3-e862-5da2-a788-50b3d594486b",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe dir gerade das nächste Thema geöffnet, eine Prüfung. Hier ist sie.\n\nDein aktives Lernziel: Die neue Ausgabe der Schülerzeitung und das Stadtfest\n\nDie Prüfung funktioniert wie eine Klassenarbeit: Du bearbeitest alles selbst und gibst einmal vollständig ab. Vorher prüfe oder bespreche ich nichts. Es gibt höchstens **12 Punkte**.\n\n---\n\nAn einer erfundenen Schule veröffentlicht die Schülerzeitung am Montagmorgen ihre Nachrichtenseite für alle Schülerinnen und Schüler. Alle Zahlen sind Modelldaten.\n\n**Meldungen für die Nachrichtenseite**\n\n| Kürzel | Meldung |\n|---|---|\n| P | Ab morgen fährt der erste Schulbus aus dem Westviertel 7 Minuten früher. |\n| Q | Eine Schülerin hat gestern beim Schachturnier der Stadt alle Partien gewonnen. |\n| R | Eine weit entfernte Stadt bekommt im nächsten Frühjahr einen neuen Park. |\n| S | Heute Nachmittag endet die Anmeldung für den Ausflug der ganzen Schule. |\n| T | Im Schulgarten blüht erstmals eine Pflanze, deren Blüte nach faulem Fleisch riecht. |\n| U | Die Theatergruppe probt wie gewohnt am Donnerstag. |\n| V | In einer anderen Stadt ist gestern ein Papierflugzeug durch eine ganze Bahnhofshalle geflogen. |\n| W | Ab Mittwoch können alle Klassen in der Pause kostenlos Tischtennisschläger ausleihen. |\n\n**Ein alter Aushang vor dem Stadtfest**\nEr enthielt zwei gleich lange Meldungen. Schulbands konnten sich bis Freitag für die offene Bühne am Rathaus anmelden. Außerdem war ein neuer Festplan mit allen Trinkwasserstellen erschienen. Die Gestaltung ist nicht erhalten.\n\nNora erinnert sich: „Im Vorbeigehen sah ich sofort, dass wir mit unserer Band mitmachen konnten. Den Festplan bemerkte ich erst später.“\n\n**Zwei Berichte vom Sonntag nach dem Stadtfest**\nDas „Stadtblatt“ berichtet für die Menschen im Ort über das Bühnenprogramm:\n> „Auf der offenen Bühne spielten diesmal 16 Schulbands. Im Vorjahr waren es 11. Das spricht für ein wachsendes Interesse an der Bühne. Ein großartiger Erfolg!“\n\nDie „Bandpost“ berichtet für junge Musikgruppen über die Anmeldung:\n> „Für 6 Schulbands gab es trotz Anmeldung keinen Platz auf der offenen Bühne. 16 Schulbands traten dort auf. Vermutlich hatte das Festteam den Andrang unterschätzt. Eine enttäuschende Planung!“\n\n---\n\n**A.** Die Schülerzeitung hat aus der Liste P, S und T veröffentlicht. Erkläre für jede dieser Meldungen mit einer konkreten Angabe, was für ihre Auswahl gesprochen haben könnte. Nutze insgesamt mindestens zwei verschiedene Merkmale von Nachrichten. Vergleiche eine veröffentlichte Meldung mit einer ausgelassenen. Was könnte für das Schulpublikum den Ausschlag gegeben haben?\n\n**B.** Ein Mitschüler meint: „Die Meldungen waren gleich lang. Also hat der Aushang beiden Themen gleich viel Gewicht gegeben.“ Prüfe die Behauptung, indem du aus Noras Erinnerung eine mögliche Gestaltung erschließt. Beschreibe, wo die beiden Meldungen gestanden haben könnten. Formuliere eine passende Überschrift für die Bühnenmeldung. Erkläre, wie Platz und Überschrift zu Noras Eindruck beigetragen haben könnten. Nenne außerdem einen möglichen Grund für ihre Erinnerung, der nichts mit der Gestaltung zu tun hat.\n\n**C.** Im ersten Entwurf für die Schülerzeitung steht: „Die Zahl der Schulbands auf der Bühne beweist, dass das Interesse wächst. Die Absagen beweisen, dass das Festteam schlecht geplant hat.“\nBerichtige beide Sätze mithilfe der Originalberichte. Zitiere aus jedem Bericht eine prüfbare Angabe. Belege mit weiteren kurzen Zitaten den Schluss und die Wertung jedes Berichts. Erkläre, warum die Zahl der Auftritte kein wachsendes Interesse beweist. Erkläre auch, warum die Absagen weder beweisen, dass das Team den Andrang unterschätzt hat, noch dass es schlecht geplant hat. Beschreibe außerdem für eine Tatsachenbehauptung, wie man sie prüfen könnte.\n\n**D.** Die Schülerzeitung plant einen Rückblick auf die offene Bühne. Nenne die Zahlenangabe, die beide Berichte gemeinsam haben, und die Zahlenangabe, die jeweils nur in einem Bericht vorkommt. Prüfe, ob die beiden unterschiedlichen Angaben gleichzeitig stimmen können. Erkläre, wie jede von ihnen den Eindruck vom Fest verändert. Entscheide dann, welche der beiden Angaben du gleich am Anfang des Rückblicks neben die gemeinsame Zahl stellen würdest. Die andere folgt später. Wäge dazu je einen Grund für beide Möglichkeiten ab und begründe deine Entscheidung mit dem Interesse der Schulgemeinschaft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Auswahl der Meldungen**\n- **P:** „Ab morgen fährt der erste Schulbus aus dem Westviertel 7 Minuten früher.“ Dafür sprechen die **Aktualität** („ab morgen“) und die **Betroffenheit**: Wer diesen Bus nimmt und es nicht weiß, verpasst ihn vielleicht.\n- **S:** „Heute Nachmittag endet die Anmeldung.“ Auch hier zählt die **Aktualität**, denn am Montag kann man noch handeln. Weil es um den Ausflug der ganzen Schule geht, sind auch sehr viele betroffen.\n- **T:** Die Pflanze blüht „erstmals“ und riecht nach faulem Fleisch. Das ist **ungewöhnlich bzw. überraschend**. Weil sie im Schulgarten steht, kommt **Nähe** dazu.\n\n**Vergleich T und V:** Beide Meldungen sind kurios. Das Papierflugzeug flog aber in einer anderen Stadt, die Pflanze steht an der eigenen Schule und man kann sie sich selbst ansehen. Wahrscheinlich hat die Nähe den Ausschlag gegeben.\n\n**B. Der Aushang**\nDie Behauptung stimmt so nicht. Gleiche Länge heißt nicht gleiches Gewicht, weil auch Platz und Überschrift zählen.\n\nEine mögliche Gestaltung: Die Bühnenmeldung stand oben mit der großen Überschrift **„Eure Band auf die Rathausbühne: bis Freitag anmelden!“** Die Festplan-Meldung stand darunter mit einer kleinen Überschrift.\n\nOben schaut man meist zuerst hin, und die große Überschrift kann man im Vorbeigehen lesen. „Eure Band“ spricht direkt an und zeigt sofort, dass man mitmachen kann. Den Festplan hätte Nora dann erst bei genauerem Hinsehen bemerkt.\n\nEin anderer möglicher Grund: Nora hat selbst eine Band, deshalb interessiert sie die Bühne mehr als die Trinkwasserstellen.\n\nWie der Aushang wirklich aussah, weiß man aber nicht. Noras Erinnerung beweist die Gestaltung nicht.\n\n**C. Berichtigung**\n\n| | Stadtblatt | Bandpost |\n|---|---|---|\n| Prüfbare Angabe | „Auf der offenen Bühne spielten diesmal 16 Schulbands.“ | „Für 6 Schulbands gab es trotz Anmeldung keinen Platz“ |\n| Schluss | „Das spricht für ein wachsendes Interesse“ | „Vermutlich hatte das Festteam den Andrang unterschätzt.“ |\n| Wertung | „Ein großartiger Erfolg!“ | „Eine enttäuschende Planung!“ |\n\n**Berichtigte Sätze:**\n1. „Auf der Bühne spielten 16 Schulbands, im Vorjahr 11. Das Stadtblatt sieht darin ein Zeichen für wachsendes Interesse.“\n2. „6 angemeldete Schulbands bekamen keinen Platz. Die Bandpost vermutet, dass das Festteam den Andrang unterschätzt hatte.“\n\n**Warum die Auftritte nichts beweisen:** Vielleicht gab es diesmal einfach mehr Zeit auf der Bühne oder kürzere Auftritte, sodass mehr Bands drankamen. Die Zahl sagt also nicht allein, wie viele spielen wollten, und schon gar nicht, wie viele zugehört haben.\n\n**Warum die Absagen nichts beweisen:** Das Team kann den Andrang richtig erwartet, aber nicht mehr Zeit oder Platz gehabt haben. Vielleicht kamen manche Anmeldungen auch zu spät, oder eine Bühne ist kurzfristig kürzer offen gewesen als geplant. Über die Gründe steht nichts in den Berichten, deshalb ist weder das Unterschätzen noch schlechte Planung bewiesen.\n\n**Prüfung einer Angabe:** Bei den 6 Bands könnte man die Anmeldeliste mit dem endgültigen Bühnenprogramm vergleichen und bei den Bands nachfragen, ob sie eine Absage bekommen haben.\n\n**D. Rückblick**\n- **Gemeinsam:** 16 Schulbands auf der Bühne.\n- **Nur Stadtblatt:** 11 Schulbands im Vorjahr.\n- **Nur Bandpost:** 6 angemeldete Schulbands ohne Platz.\n\n**Geht beides gleichzeitig?** Ja. Die 11 vergleicht mit dem Vorjahr, die 6 betrifft die Anmeldungen in diesem Jahr. Wenn die 16 Bands auch angemeldet waren, gab es mindestens 16 + 6 = 22 Anmeldungen.\n\n**Wirkung:**\n- Mit den 11 wirkt das Fest wie ein Erfolg, weil 16 − 11 = 5 Bands mehr gespielt haben.\n- Mit den 6 sieht man die Kehrseite: Nicht alle, die wollten, konnten auftreten.\n\n**Was kommt an den Anfang?**\n- Für die 11 spricht, dass man die 16 sonst schlecht einordnen kann und die Entwicklung für alle interessant ist.\n- Für die 6 spricht, dass es Bands direkt trifft und für die Anmeldung im nächsten Jahr wichtig ist.\n\nIch stelle die **6** an den Anfang: „16 Schulbands spielten auf der offenen Bühne, 6 angemeldete bekamen keinen Platz.“ Für die Schulgemeinschaft ist wichtig, dass Mitschülerinnen und Mitschüler betroffen sein können und man vor dem nächsten Fest über die Platzvergabe reden kann. Die 11 aus dem Vorjahr nenne ich direkt danach im nächsten Satz, damit der Rückblick nicht nur negativ wirkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Einschätzung beherrschst du damit dieses Prüfungsziel, und das ist gespeichert.\n\n| Teil | Punkte | Was dafür zählte |\n|---|---|---|\n| **A** Auswahl | 3 / 3 | P, S und T hast du mit konkreten Angaben und passenden Merkmalen erklärt. Der Vergleich von T mit V zeigt, warum die Nähe den Ausschlag gegeben haben könnte. |\n| **B** Aushang | 3 / 3 | Anordnung, Überschrift und Wirkung passen zu Noras Erinnerung. Du nennst auch einen Grund außerhalb der Gestaltung und sagst, dass deine Gestaltung nur vermutet ist. |\n| **C** Berichtigung | 3 / 3 | Für beide Berichte hast du Angabe, Schluss und Wertung mit Zitaten belegt, beide Sätze berichtigt, beide „Beweise“ widerlegt und eine Prüfung beschrieben. |\n| **D** Rückblick | 3 / 3 | Die Zahlen sind richtig zugeordnet, du erklärst, warum beide zugleich stimmen können, und wägst vor deiner Entscheidung beide Einstiege ab. |\n\n**Vergleich mit der Musterlösung:** Sie stellt in D den Vorjahresvergleich an den Anfang, weil es um einen Rückblick auf das Programm geht. Du beginnst mit den 6 Absagen, weil sie Mitschülerinnen und Mitschüler betreffen. Beides ist gleich gut, wenn man es begründet. Deine Überlegung, dass es mindestens 22 Anmeldungen waren, falls die 16 Bands auch angemeldet waren, geht sogar über die Lösung hinaus.\n\nAls Nächstes käme **„Eine Meldung auf ihre Belege prüfen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc1c0fdc-83f9-5e7c-887b-6d60302fec1e",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 18.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,1015 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "a8d238b1-6434-56c5-a53b-5211dd67c1aa",
+ "label": "germany-s-options-in-a-conflict",
+ "title": "Was Deutschland in einem Konflikt tun kann",
+ "taskId": "28b42814-3005-5352-a491-3c663d9b16d0",
+ "contentSha256": "sha256:a0c87258a6cb9a5e22e79536a9bef7b227b4663daf8d8b549e8f5f61738f5249",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 140,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/manual/walk-manual-transcript-140.json",
+   "finalSha256": "sha256:0151064dc15c3656e8b75bf6cc9ed0b94a6d1b7612b14cc119a466f99a2338c9",
+   "sha256": "sha256:65ec4e753ec1414cc1669c4409556680eff6d7c97928d16348295cd483099974",
+   "bytes": 559132,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 93,
+   "firstGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 92
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+     "completed": true,
+     "turn": 95,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+     "completed": true,
+     "turn": 101,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 97,
+   "conversation": 15,
+   "stoppedAtGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 98,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "28b42814-3005-5352-a491-3c663d9b16d0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6c1b14d426e0d975fd24c467bc789c58bef8556038a34a4ebcb18830a3b332d9",
+    "rubricRevision": "sha256:549374b6ba9a5b9841cc70e06b1851ca4d55b3b51b2415b501ad87bd7ad15a41",
+    "fingerprint": "sha256:cedfe24ee365713bf4c8d29e2574fba4c51e5c7cc0e56721497fbde70a0d1437",
+    "passedAt": "2027-01-01T11:42:40.604374Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 102,
+   "taskCoverage": 1,
+   "handedInTurn": 103,
+   "evaluatedInTurn": 103,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 103,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 103,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6c1b14d426e0d975fd24c467bc789c58bef8556038a34a4ebcb18830a3b332d9",
+    "rubricRevision": "sha256:549374b6ba9a5b9841cc70e06b1851ca4d55b3b51b2415b501ad87bd7ad15a41",
+    "fingerprint": "sha256:cedfe24ee365713bf4c8d29e2574fba4c51e5c7cc0e56721497fbde70a0d1437",
+    "passedAt": "2027-01-01T11:42:40.604374Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+   "toTitle": "Ursachen der weltweiten Umweltbelastung vergleichen",
+   "to": {
+    "block": "europe-s-contribution-to-climate-action",
+    "unitId": "0bade441-4e0b-5719-9dbb-fe3f8d4fab70"
+   },
+   "turn": 104,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 92,
+   "goalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 96,
+   "goalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 102,
+   "goalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 104,
+   "goalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:39:33.014Z",
+   "endedAt": "2027-01-01T11:40:39.530Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:40:40.526Z",
+   "endedAt": "2027-01-01T11:43:03.882Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5b9b8aa8-02f0-5c753-442a-767b3032e9f8": "Mittel deutscher Außenpolitik beurteilen",
+  "7df74495-6d67-5638c-56d9-8f5bc783fb95": "Einen Auslandseinsatz der Bundeswehr beurteilen",
+  "28b42814-3005-5352-a491-3c663d9b16d0": "Der Streit um das Kraftwerk von Navir",
+  "2422c74b-cb02-5e96-bda5-286993b0580f": "Ursachen der weltweiten Umweltbelastung vergleichen",
+  "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd": "Akteure der Weltpolitik vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.7732,
+  "learnerUsd": 0.1471,
+  "totalUsd": 0.9203
+ },
+ "startedAt": "2027-01-01T11:39:33.014Z",
+ "finishedAt": "2027-01-01T11:43:03.882Z",
+ "transcript": [
+  {
+   "index": 92,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Mittel deutscher Außenpolitik beurteilen**\n\nBisher ging es vor allem darum, was NATO und EU tun können. Jetzt fragst du aus deutscher Sicht: Was will Deutschland in einem Konflikt erreichen, und mit welchem Mittel?\n\n**Ein erfundener Fall:** An der Grenze der Modellländer **Sera** und **Tavin** liegen mehrere Brunnen. Seit Monaten fällt kaum Regen. Beide Regierungen wollen Grenzposten an die Brunnen schicken, damit die eigenen Viehherden zuerst trinken können. Beide fürchten, dass die andere Seite alle Brunnen besetzt, sobald sie selbst zurückweicht. Noch hat niemand geschossen, und beide wären zu Gesprächen bereit.\n\nDurch das Grenzgebiet führt die einzige Straße zu einem Hafen, den deutsche Betriebe nutzen.\n\n**Deine erste Idee:** Warum geht dieser Streit Deutschland etwas an, und was könnte die Bundesregierung tun, damit kein erster Schuss fällt?\n\nEine grobe Antwort reicht. Wenn du lieber erst den Unterschied zwischen **Ziel**, **Interesse** und **Bindung** in der Außenpolitik erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7df74495-6d67-5638c-56d9-8f5bc783fb95"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mittel deutscher Außenpolitik beurteilen\n\nEs geht um die Frage: **Was kann Deutschland in einem Konflikt tun, und welches Mittel passt?**\n\n**Ein Beispiel:** An der Grenze der Modellländer Sera und Tavin liegen mehrere Brunnen. Seit Monaten fällt kaum Regen. Beide Regierungen wollen Grenzposten dorthin schicken, damit die eigenen Viehherden zuerst trinken können. Noch hat niemand geschossen. Durch das Grenzgebiet führt die einzige Straße zu einem Hafen, den deutsche Betriebe nutzen.\n\nBeim Beurteilen helfen drei Begriffe:\n\n- **Ziel:** Was soll sich ändern oder erhalten bleiben?\n- **Interesse:** Warum ist Deutschland daran gelegen?\n- **Bindung:** Was schränkt die Wahl der Mittel ein, etwa das Gewaltverbot der UN-Charta?\n\n**Dein erster Gedanke:** Was sollte Deutschland hier tun, und warum geht der Streit Deutschland überhaupt etwas an?\n\nEine grobe Idee reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7df74495-6d67-5638c-56d9-8f5bc783fb95"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Deutschland sollte zuerst vermitteln, zum Beispiel über die UN oder die EU, damit beide Seiten die Brunnennutzung friedlich regeln, bevor Soldaten aneinandergeraten. Uns geht das etwas an, weil deutsche Betriebe die Straße zum Hafen brauchen und Deutschland durch die UN-Charta auch ein Interesse daran hat, dass Konflikte ohne Gewalt gelöst werden.",
+   "coach": [
+    "Das ist ein guter Ansatz. **Vermittlung** passt hier, weil noch niemand geschossen hat und du damit beim eigentlichen Streit ansetzt: der Nutzung der Brunnen. Mit der **Straße zum Hafen** hast du auch ein klares deutsches Interesse genannt.\n\nEines kannst du noch schärfer trennen: Die **UN-Charta** ist vor allem eine **Bindung**. Sie begrenzt, was Deutschland tun *darf*, und verbietet etwa, mit einem rechtswidrigen Einmarsch zu drohen. Dass Deutschland an friedlichen Lösungen gelegen ist, kann zusätzlich ein Interesse sein. Dein **Ziel** wäre hier: Die Brunnennutzung wird geregelt, ohne dass Soldaten aneinandergeraten.\n\nProbier das jetzt selbst an einem neuen Fall aus.\n\n### Die gesperrten Fischgründe\n\nIm erfundenen Fall streiten die Modellländer Belun und Karo über ein Meeresgebiet. Beide beanspruchen das Recht, dort Fischfang zu erlauben. Die Küstenwache von Belun hat mehrere Fischerboote aus Karo festgesetzt. Karo kündigt an, seine nächsten Boote bewaffnet begleiten zu lassen.\n\nDeutsche Schiffe bringen über dieses Gebiet Lebensmittel in beide Länder. Ihre Kapitäne würden bei bewaffneten Zusammenstößen die Fahrten einstellen. Die Bundesregierung will solche Zusammenstöße verhindern. Beide Regierungen würden über vorläufige Fangregeln sprechen, wenn sie damit ihren Anspruch auf das Gebiet nicht aufgeben müssten.\n\nDie Bundesregierung erwägt drei Wege:\n\n- Sie bietet an, bei Gesprächen über vorläufige Fangregeln zu vermitteln.\n- Sie wirbt im Rat der EU für ein Verbot, Ersatzteile für die Küstenwache von Belun zu liefern. Belun bezieht diese Teile bisher ausschließlich aus der EU. Die Küstenwache hat Vorräte für mehrere Monate. Einige ihrer Boote retten auch Menschen aus Seenot.\n- Sie prüft eine Bitte aus Karo um Waffen für die Begleitschiffe. Im erfundenen Fall gilt für alle EU-Mitgliedstaaten ein Waffenembargo, das genau diese Lieferung verbietet.\n\n**a)** Unterscheide ein Ziel, ein deutsches Interesse und eine rechtliche Bindung. Erkläre jeweils die Bedeutung für diesen Fall.\n\n**b)** Erkläre, wer über den außenpolitischen Beschluss der EU zu den Ersatzteilen entscheidet und wie das Verbot auf Belun wirken könnte. Nenne eine mögliche Nebenfolge.\n\n**c)** Ein Berater behauptet: „Wenn die Küstenwache nächste Woche wieder Fischerboote festsetzt, wäre bewiesen, dass ein heute beschlossenes und sofort wirksames Ersatzteilverbot nichts bringt.“ Prüfe seinen Schluss. Welche spätere Beobachtung würde für eine Wirkung des Verbots sprechen?\n\n**d)** Empfiehl für die kommenden Tage einen der drei Wege. Wäge seinen stärksten Vorteil gegen den stärksten Grund für einen anderen zulässigen Weg ab. Nenne eine Veränderung, bei der du neu entscheiden würdest.\n\nStichpunkte oder kurze Sätze reichen. Wenn dir etwas unklar ist, etwa wie der Rat der EU entscheidet, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ziel, Interesse, Bindung**\n- **Ziel:** Es soll keine bewaffneten Zusammenstöße im Streitgebiet geben. Am besten einigen sich Belun und Karo dafür auf vorläufige Fangregeln.\n- **Deutsches Interesse:** Die deutschen Schiffe sollen weiter Lebensmittel in beide Länder bringen können. Bei Kämpfen würden die Kapitäne die Fahrten einstellen.\n- **Rechtliche Bindung:** Das EU-Waffenembargo verbietet genau die Waffenlieferung an Karo. Dieser Weg fällt also weg, auch wenn man meint, er würde Belun abschrecken.\n\n**b) Entscheidung und Wirkung**\n- Über den Beschluss entscheidet der **Rat der EU** in der Gemeinsamen Außen- und Sicherheitspolitik, also die Ministerinnen und Minister der Mitgliedstaaten, in der Regel **einstimmig**. Deutschland kann dafür werben, es aber nicht allein beschließen.\n- **Wirkung:** Belun bekommt die Teile nur aus der EU. Sind die Vorräte nach einigen Monaten aufgebraucht, fallen Boote aus. Dann kann die Küstenwache weniger Fischer festsetzen, oder Belun lenkt schon vorher ein, um das zu vermeiden.\n- **Nebenfolge:** Es fallen auch Boote aus, die Menschen aus Seenot retten. Außerdem könnte Belun Deutschlands Vermittlung dann ablehnen.\n\n**c) Der Berater**\nDer Schluss stimmt nicht. Belun hat Vorräte für mehrere Monate, deshalb kann das Verbot nächste Woche noch gar keine Boote lahmlegen. \"Sofort wirksam\" heißt nur, dass ab jetzt nicht mehr geliefert werden darf. Es könnte höchstens früh politischen Druck erzeugen, aber das muss nicht passieren.\nFür eine Wirkung spräche, wenn nach einigen Monaten Boote wegen fehlender Teile im Hafen bleiben und weniger Fischer festgesetzt werden, oder wenn Belun Gespräche anbietet, damit das Verbot aufgehoben wird. Man müsste aber prüfen, ob es nicht andere Gründe gibt, z. B. Wetter oder Schonzeit.\n\n**d) Empfehlung**\nIch empfehle die **Vermittlung**.\n- **Stärkster Vorteil:** Sie kann schon in den nächsten Tagen beginnen, und beide Seiten würden reden, wenn sie ihren Anspruch nicht aufgeben müssen. Das sollte man ausdrücklich so zusichern.\n- **Stärkster Grund für das Ersatzteilverbot:** Vermittlung übt keinen Druck aus. Belun könnte während der Gespräche weiter Boote festsetzen. Das Verbot setzt dagegen Belun unter Druck.\n- **Abwägung:** Das Verbot wirkt aber erst nach Monaten, und die bewaffnete Begleitung droht schon bald. Deshalb ist die Vermittlung jetzt wichtiger. Dabei sollte man Karo bitten, die Begleitung während der Gespräche auszusetzen, und Belun, keine Boote festzusetzen.\n- **Neu entscheiden** würde ich, wenn Belun die Gespräche ablehnt oder nur zum Schein führt und weiter Boote festsetzt. Dann würde ich im Rat für das Verbot werben, möglichst mit einer Ausnahme für Teile von Rettungsbooten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst! Damit ist **„Mittel deutscher Außenpolitik beurteilen“** aus meiner Sicht geschafft und gespeichert.\n\n- **a)** Ziel, Interesse und Bindung sind jetzt sauber getrennt, auch das, was vorhin noch vermischt war.\n- **b)** Du hast richtig gesehen, dass Deutschland im Rat nur mitentscheidet. Die Wirkung erklärst du über die Vorräte, und du nennst die Folge für die Seenotrettung.\n- **c)** Das ist der entscheidende Punkt: Ausbleibende Wirkung nach einer Woche beweist nichts, solange noch Vorräte da sind. Gut auch, dass du andere Ursachen wie Wetter oder Schonzeit prüfen willst.\n- **d)** Du wägst Zeit gegen Druck ab und sagst, wann du umschwenken würdest. Die Ausnahme für Rettungsboote begrenzt zugleich die Nebenfolge.\n\nAls Nächstes passt **„Einen Auslandseinsatz der Bundeswehr beurteilen“**. Dabei geht es darum, wann ein bewaffneter Einsatz zulässig ist, wann der Bundestag zustimmen muss und wie man die Erfolgsaussichten einschätzt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b9b8aa8-02f0-5c753-442a-767b3032e9f8",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7df74495-6d67-5638c-56d9-8f5bc783fb95"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Auslandseinsatz der Bundeswehr beurteilen\n\n**Der Fall:** Im Modellland Daro greifen bewaffnete Gruppen einen Flugplatz an, von dem Verletzte ausgeflogen werden. Der UN-Sicherheitsrat erlaubt einer UN-Truppe, ihn nötigenfalls mit Waffengewalt zu schützen. Die Bundesregierung will Soldaten zur Bewachung schicken. Darf sie das, und bringt es etwas?\n\nDafür stellst du vier Fragen.\n\n**1. Erlaubt es das Völkerrecht?**\n> Art. 42 UN-Charta: „Ist der Sicherheitsrat der Auffassung, dass die […] Maßnahmen unzulänglich sein würden oder sich als unzulänglich erwiesen haben, so kann er mit Luft-, See- oder Landstreitkräften die zur Wahrung oder Wiederherstellung des Weltfriedens und der internationalen Sicherheit erforderlichen Maßnahmen durchführen.“\n\nGemeint sind Maßnahmen ohne Waffengewalt (Art. 41). In Daro hat der Rat eine Friedensbedrohung festgestellt und diese Mittel für unzureichend erklärt. Sein **Mandat** deckt die Bewachung des Flugplatzes, aber keinen Angriff auf entfernte Lager.\n\n**2. Erlaubt es das Grundgesetz?**\n> Art. 87a Abs. 2 GG: „Außer zur Verteidigung dürfen die Streitkräfte nur eingesetzt werden, soweit dieses Grundgesetz es ausdrücklich zuläßt.“\n\n> Art. 24 Abs. 2 GG: „Der Bund kann sich zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit einordnen […]“\n\nNach dem Bundesverfassungsgericht erlaubt Art. 24 Abs. 2 auch bewaffnete Einsätze im Rahmen und nach den Regeln eines solchen Systems, etwa der UN.\n\n**3. Muss der Bundestag zustimmen?**\n> § 2 Abs. 1 Parlamentsbeteiligungsgesetz: „Ein Einsatz bewaffneter Streitkräfte liegt vor, wenn Soldatinnen oder Soldaten der Bundeswehr in bewaffnete Unternehmungen einbezogen sind oder eine Einbeziehung in eine bewaffnete Unternehmung zu erwarten ist.“\n\nDie Wachen sollen Angriffe bewaffnet abwehren, also ist es ein Einsatz. Die Regierung beantragt **vorher** die Zustimmung. Der Bundestag kann ja oder nein sagen, den Antrag aber nicht ändern. Bei Gefahr im Verzug gibt es Ausnahmen.\n\n**4. Hat der Einsatz Aussicht auf Erfolg?**\nDas ist eine eigene Frage, gemessen am Auftrag. Die Wachen können vielleicht den Flugplatz sichern. Liegt die einzige Zufahrt außerhalb ihres Auftrags und bleibt gesperrt, erreichen viele Verletzte den Flugplatz trotzdem nicht. **Erlaubt heißt also nicht wirksam.**\n\n**Jetzt du:** Angenommen, die Bundesregierung will in Daro zusätzlich mit Kampfflugzeugen die entfernten Lager der Gruppe angreifen und sagt: „Der Bundestag kann ja zustimmen, dann ist das in Ordnung.“ Was hältst du davon?\n\nWenn etwas unklar ist, frag zuerst. Danach kommt ein größerer Fall, in dem es auch um die Ausnahmen bei Eile geht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2422c74b-cb02-5e96-bda5-286993b0580f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. **„Mittel deutscher Außenpolitik beurteilen“** ist gespeichert. Den Auslandseinsatz haben wir erst begonnen, er ist noch nicht als geschafft vermerkt.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Auslandseinsatz der Bundeswehr beurteilen**\n\nEs geht darum, was Deutschland in einem Konflikt tun kann, und vor allem darum, wer darüber entscheiden darf.\n\n**Der Fall:** Im Modellland Daro greifen bewaffnete Gruppen einen Flugplatz an, von dem Verletzte ausgeflogen werden. Der UN-Sicherheitsrat erlaubt einer UN-Truppe, den Flugplatz nötigenfalls mit Waffengewalt zu schützen. Die Bundesregierung will Bundeswehrsoldaten zur Bewachung schicken. Die einzige Zufahrtsstraße zum Flugplatz gehört allerdings nicht zum Auftrag.\n\nDu prüfst dabei drei Dinge getrennt:\n\n1. **Darf Deutschland das?** (Völkerrecht und Grundgesetz)\n2. **Wer muss zustimmen?** (Bundestag)\n3. **Wird es funktionieren?** (Erfolgsaussichten, gemessen am Auftrag)\n\n**Was denkst du zuerst:** Darf die Regierung die Soldaten allein losschicken, und wäre damit den Verletzten schon geholfen? Eine Vermutung mit kurzer Begründung reicht.\n\nWenn das Thema neu für dich ist, erkläre ich dir die drei Schritte auch zuerst am Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2422c74b-cb02-5e96-bda5-286993b0580f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, allein darf die Regierung die Soldaten nicht losschicken, weil die Bundeswehr eine Parlamentsarmee ist und der Bundestag bei einem bewaffneten Einsatz zustimmen muss, auch wenn es ein UN-Mandat gibt. Den Verletzten ist damit auch noch nicht sicher geholfen, denn wenn die Zufahrtsstraße nicht geschützt wird, kommen sie vielleicht gar nicht bis zum Flugplatz.",
+   "coach": [
+    "Deine Vermutung trifft in beiden Punkten. Ein UN-Mandat ersetzt die Zustimmung des Bundestages nicht. Und du hast die rechtliche Erlaubnis von der Wirkung getrennt: Die Wachen können den Flugplatz sichern, obwohl viele Verletzte ihn wegen der Straße nicht erreichen.\n\n**Was noch dazugehört:** Bevor man nach dem Bundestag fragt, prüft man, ob der Einsatz überhaupt erlaubt ist, und zwar doppelt:\n\n- **Völkerrecht:** Nach Art. 42 UN-Charta kann der Sicherheitsrat militärische Maßnahmen ergreifen, wenn Mittel ohne Waffengewalt nicht ausreichen. Das Mandat legt fest, was wo und wie lange erlaubt ist.\n- **Grundgesetz:** Art. 87a Abs. 2 sagt: „Außer zur Verteidigung dürfen die Streitkräfte nur eingesetzt werden, soweit dieses Grundgesetz es ausdrücklich zuläßt.“ Art. 24 Abs. 2 erlaubt dem Bund, sich zur Wahrung des Friedens in ein System gegenseitiger kollektiver Sicherheit einzuordnen. Nach dem Bundesverfassungsgericht deckt das auch bewaffnete Einsätze im Rahmen und nach den Regeln eines solchen Systems, etwa der UN.\n\n**Jetzt ein neuer Fall: Die letzte Fähre von der Insel**\n\nIm Modellland Neris bedroht eine bewaffnete Gruppe die Bevölkerung einer Insel. Der UN-Sicherheitsrat hat eine Bedrohung des Friedens festgestellt und hält Maßnahmen ohne Waffengewalt für unzureichend. Eine UN-Truppe darf Menschen von der Insel retten und die Anlegestelle sowie die Fähren nötigenfalls bewaffnet schützen. Die Bundesregierung plant zwei Beiträge innerhalb dieser Mission:\n\n- **Sanitätsteam:** Es versorgt Verletzte in einem sicheren Krankenhaus auf dem Festland und führt Waffen nur zur Selbstverteidigung mit. Nichts deutet darauf hin, dass es an einer bewaffneten Unternehmung mitwirken wird.\n- **Marineeinheit:** Sie soll die letzte Fähre begleiten und Angriffe abwehren. Die Gruppe hat bereits andere Fähren angegriffen. Eine öffentliche Beratung vor der Abfahrt würde den geheimen Rettungsort verraten und Menschenleben gefährden. Die Regierung informiert den Bundestag vor und während der Fahrt vertraulich.\n\n**Aus dem Parlamentsbeteiligungsgesetz**\n\n> **§ 2 Abs. 1:** „Ein Einsatz bewaffneter Streitkräfte liegt vor, wenn Soldatinnen oder Soldaten der Bundeswehr in bewaffnete Unternehmungen einbezogen sind oder eine Einbeziehung in eine bewaffnete Unternehmung zu erwarten ist.“\n>\n> **§ 2 Abs. 2:** „Vorbereitende Maßnahmen und Planungen sind kein Einsatz im Sinne dieses Gesetzes. Sie bedürfen keiner Zustimmung des Bundestages. Gleiches gilt für humanitäre Hilfsdienste und Hilfsleistungen der Streitkräfte, bei denen Waffen lediglich zum Zweck der Selbstverteidigung mitgeführt werden, wenn nicht zu erwarten ist, dass die Soldatinnen oder Soldaten in bewaffnete Unternehmungen einbezogen werden.“\n>\n> **§ 5 Abs. 1:** „Einsätze bei Gefahr im Verzug, die keinen Aufschub dulden, bedürfen keiner vorherigen Zustimmung des Bundestages. Gleiches gilt für Einsätze zur Rettung von Menschen aus besonderen Gefahrenlagen, solange durch die öffentliche Befassung des Bundestages das Leben der zu rettenden Menschen gefährdet würde.“\n\n**Deine Aufgabe**\n\n**a)** Liegt die bewaffnete Begleitung im erlaubten Rahmen? Begründe getrennt nach UN-Charta und Grundgesetz.\n\n**b)** Vergleiche beide Beiträge: Ist es jeweils ein bewaffneter Einsatz im Sinne des Gesetzes, und muss der Bundestag vor Beginn zustimmen?\n\nDanach schauen wir, wie es für die Fähre weitergeht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ist die bewaffnete Begleitung erlaubt?**\n\n*UN-Charta:* Ja. Der Sicherheitsrat hat eine Bedrohung des Friedens festgestellt (Art. 39, das weiß ich noch aus dem Unterricht) und hält Maßnahmen ohne Waffengewalt für unzureichend. Damit darf er nach Art. 42 militärische Maßnahmen zulassen. Das Mandat erlaubt ausdrücklich, die Fähren nötigenfalls bewaffnet zu schützen. Die Begleitung der letzten Fähre passt also dazu, solange sie beim Schützen und Abwehren bleibt und z. B. nicht die Gruppe an Land angreift.\n\n*Grundgesetz:* Ja. Es geht nicht um Verteidigung, deshalb braucht es nach Art. 87a Abs. 2 eine Erlaubnis im Grundgesetz. Die liegt in Art. 24 Abs. 2: Die UN ist ein System kollektiver Sicherheit, und die Marine handelt im Rahmen der UN-Mission und nach deren Regeln.\n\n**b) Vergleich der beiden Beiträge**\n\n*Sanitätsteam:* Kein bewaffneter Einsatz. Es leistet humanitäre Hilfe, hat Waffen nur zur Selbstverteidigung, und es ist nicht zu erwarten, dass es in eine bewaffnete Unternehmung hineingezogen wird (§ 2 Abs. 2). Der Bundestag muss also nicht zustimmen, auch wenn das Team Teil derselben Mission ist.\n\n*Marineeinheit:* Bewaffneter Einsatz nach § 2 Abs. 1. Sie soll Angriffe abwehren, und weil die Gruppe schon Fähren angegriffen hat, ist eine Einbeziehung in eine bewaffnete Unternehmung zu erwarten. Grundsätzlich müsste der Bundestag also vorher zustimmen. Hier greift aber die Ausnahme in § 5 Abs. 1: Es geht um die Rettung von Menschen aus einer besonderen Gefahr, und eine öffentliche Beratung würde ihr Leben gefährden. Deshalb ist vor der Abfahrt keine Zustimmung nötig.\n\nDie Ausnahme gilt aber nur, solange diese Gefährdung besteht. Die vertrauliche Information ersetzt die Zustimmung nicht. Soweit ich weiß, muss die Regierung sie danach noch beim Bundestag einholen, und wenn er ablehnt, muss der Einsatz beendet werden.\n\nKurz geprüft: Beim Sanitätsteam braucht es keine Zustimmung, weil es gar kein Einsatz ist. Bei der Marine ist es ein Einsatz, nur die Zustimmung *vorher* entfällt.",
+   "coach": [
+    "Das ist sehr gut begründet. Du trennst Erlaubnis und Zustimmung sauber, achtest auf die Grenzen des Mandats und unterscheidest „gar kein Einsatz“ von „Einsatz ohne *vorherige* Zustimmung“. Auch mit dem Art. 39 liegst du richtig.\n\nBei deinem „soweit ich weiß“ kannst du sicher sein. § 5 Abs. 3 sagt: „Der Antrag auf Zustimmung zum Einsatz ist unverzüglich nachzuholen. Lehnt der Bundestag den Antrag ab, ist der Einsatz zu beenden.“ Damit ist auch Teil c im Kern gelöst.\n\nZwei Dinge fehlen noch.\n\n**d) Ein anderer Verlauf**\n\nNach dem Bundesverfassungsgericht gilt: Ist ein Einsatz vorbei, bevor der Bundestag frühestens beraten kann, entfällt die nachträgliche Abstimmung. Die Regierung muss dann grundsätzlich alle Abgeordneten unverzüglich über die tatsächlichen und rechtlichen Gründe sowie über Verlauf und Ergebnis informieren.\n\nIn Neris meldet die Regierung nach der Rettung allen Abgeordneten sofort die Gründe, den Verlauf und das Ergebnis. Eine Abstimmung findet nie statt.\n\n- Welche zeitliche Angabe könnte in diesem Bericht fehlen, die das Vorgehen rechtfertigen würde?\n- Die Fähre ist sicher angekommen. Warum beweist das allein nicht, dass die Marine einen Angriff verhindert hat?\n\n**e) Erfolgsaussichten vor der Abfahrt**\n\nNimm zusätzlich an: Viele Bedrohte wohnen im Inselinneren. Den einzigen Weg von dort zur Anlegestelle kontrolliert die bewaffnete Gruppe, und für diesen Weg hat niemand in der Mission Kräfte eingeplant.\n\nWie schätzt du die Erfolgsaussichten ein? Miss sie am Auftrag, und überlege, was die Marine leisten kann und was nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d) Ein anderer Verlauf**\n\n*Fehlende Angabe:* Es fehlt, **wann der Einsatz beendet war und wann der Bundestag frühestens hätte beraten können**. Nur wenn die Fahrt schon vorbei war, bevor eine Beratung möglich gewesen wäre, darf die Abstimmung entfallen. Dass die Regierung alle Abgeordneten informiert hat, reicht allein nicht. Wäre eine Beratung noch während des Einsatzes möglich gewesen, ohne die Menschen zu gefährden, hätte sie die Zustimmung unverzüglich beantragen müssen.\n\n*Sichere Ankunft:* Sie beweist nicht, dass die Marine einen Angriff verhindert hat, weil wir nicht wissen, was ohne sie passiert wäre. Vielleicht wollte die Gruppe diese Fähre gar nicht angreifen, kannte den geheimen Ort nicht oder war gerade woanders. Man bräuchte Hinweise, dass ein Angriff geplant oder versucht wurde und wegen der Begleitung abgebrochen oder abgewehrt wurde.\n\n**e) Erfolgsaussichten**\n\n*Maßstab:* Der Auftrag ist, Menschen von der Insel zu retten und dafür Anlegestelle und Fähren zu schützen.\n\n- **Was die Marine kann:** die letzte Fähre auf dem Wasser begleiten und Angriffe abwehren. Wer an Bord ist, hat damit bessere Chancen, sicher anzukommen, auch wenn es keine Garantie ist.\n- **Was sie nicht kann:** den Weg aus dem Inselinneren sichern. Den kontrolliert die Gruppe, und niemand hat dafür Kräfte eingeplant.\n\n*Urteil:* Für die Menschen, die schon an der Anlegestelle sind oder dorthin kommen, sind die Aussichten eher gut. Gemessen am ganzen Auftrag sind sie aber gering bis höchstens teilweise, weil viele Bedrohte die Fähre wahrscheinlich gar nicht erreichen. Und weil es die letzte Fähre ist, lässt sich das später nicht nachholen.\n\nVor der Abfahrt müsste man also klären, ob die UN-Truppe den Weg sichern oder ein sicherer Durchlass ausgehandelt werden kann. Bei einer bewaffneten Sicherung an Land müsste man außerdem neu prüfen, ob das Mandat und die Zustimmung das abdecken. Erlaubt heißt eben noch nicht wirksam.",
+   "coach": [
+    "**Das Lernziel „Einen Auslandseinsatz der Bundeswehr beurteilen“ ist meiner Einschätzung nach gemeistert und gespeichert.** 🎉\n\n- **Zu d):** Du hast die entscheidende Angabe gefunden: Der Einsatz muss beendet gewesen sein, *bevor* der Bundestag frühestens beraten konnte. Die bloße Unterrichtung aller Abgeordneten genügt dafür nicht. Beim Angriff fragst du richtig, was ohne die Marine passiert wäre.\n- **Zu e):** Du misst am ganzen Auftrag und nicht nur an der Überfahrt. Dass eine Sicherung an Land das Mandat und die Zustimmung neu aufwerfen würde, war ein starker zusätzlicher Gedanke.\n\nAls Nächstes würde die Prüfungsaufgabe **„Der Streit um das Kraftwerk von Navir“** die Einheit abschließen. Dort arbeitest du allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zum Auslandseinsatz bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7df74495-6d67-5638c-56d9-8f5bc783fb95",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "28b42814-3005-5352-a491-3c663d9b16d0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Der Streit um das Kraftwerk von Navir**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Durchgang ab. Rückmeldung bekommst du erst danach.\n\n---\n\n## Material zum erfundenen Fall\n\nIm Modellland Navir verkauft die Regierung Strom aus einem Wasserkraftwerk. Eine Miliz, also eine bewaffnete Gruppe außerhalb der staatlichen Streitkräfte, fordert einen Anteil der Einnahmen für die Gemeinden am Stausee. Sie griff das Kraftwerk mit unbemannten Fluggeräten an, sogenannten Drohnen. Als die Regierung den Gemeinden vorläufig Geld überwies, hörten die Angriffe auf. Nach dem Ende der Zahlungen begannen sie erneut.\n\nStromausfälle treffen Krankenhäuser und die einzige Fabrik, aus der deutsche Betriebe ein wichtiges Bauteil beziehen. Deutschland hat den Gemeinden in einem Abkommen zugesagt, sie vor eigenen Vermittlungsvorschlägen anzuhören.\n\nAnfang Juni stehen drei Möglichkeiten zur Wahl:\n\n- Regierung und Miliz sind zu Gesprächen über die Einnahmen bereit. Deutschland könnte vermitteln.\n- Deutschland könnte im Rat der EU für ein Lieferverbot für Drohnenmotoren werben. Die Miliz bezieht ihre Motoren bisher ausschließlich aus der EU, hat aber Vorräte für mehrere Monate.\n- Der UN-Sicherheitsrat hat eine Friedensbedrohung festgestellt und Maßnahmen ohne Waffengewalt für unzureichend erklärt. Er erlaubt einer UN-Truppe bis Ende Juni ausschließlich die bewaffnete Abwehr angreifender Drohnen über dem Kraftwerk. Die Bundesregierung möchte dafür ein Beobachtungsflugzeug der Bundeswehr entsenden. Seine unbewaffnete Besatzung soll während der Angriffe die Drohnen orten und die Abwehrkräfte unmittelbar zu ihnen führen. Der Bundestag kann rechtzeitig vorher beraten.\n\nBei Übungen mit dem Flugzeug gelang der UN-Truppe die Abwehr einzelner Drohnen zuverlässig. Bei gleichzeitigen Angriffen mehrerer Drohnen erreichten einige ihr Ziel. Die Miliz setzt häufig mehrere zugleich ein.\n\n## Rechtsgrundlagen\n\n**UN-Charta, Artikel 42:** „Ist der Sicherheitsrat der Auffassung, dass die […] Maßnahmen unzulänglich sein würden oder sich als unzulänglich erwiesen haben, so kann er mit Luft-, See- oder Landstreitkräften die zur Wahrung oder Wiederherstellung des Weltfriedens und der internationalen Sicherheit erforderlichen Maßnahmen durchführen.“\nDie ausgelassene Stelle verweist auf Artikel 41. Die dort genannten Maßnahmen kommen ohne Waffengewalt aus.\n\n**Grundgesetz, Artikel 87a Absatz 2:** „Außer zur Verteidigung dürfen die Streitkräfte nur eingesetzt werden, soweit dieses Grundgesetz es ausdrücklich zuläßt.“\n\n**Grundgesetz, Artikel 24 Absatz 2:** „Der Bund kann sich zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit einordnen […]“.\nNach der Auslegung des Bundesverfassungsgerichts erlaubt Artikel 24 Absatz 2 GG bewaffnete Einsätze im Rahmen und nach den Regeln eines solchen Systems. Die UN gehören dazu.\n\n**Parlamentsbeteiligungsgesetz**\n\n- **§ 1 Absatz 2:** „Der Einsatz bewaffneter deutscher Streitkräfte außerhalb des Geltungsbereichs des Grundgesetzes bedarf der Zustimmung des Bundestages.“\n- **§ 2 Absatz 1:** „Ein Einsatz bewaffneter Streitkräfte liegt vor, wenn Soldatinnen oder Soldaten der Bundeswehr in bewaffnete Unternehmungen einbezogen sind oder eine Einbeziehung in eine bewaffnete Unternehmung zu erwarten ist.“\n- **§ 3 Absatz 1:** „Die Bundesregierung übersendet dem Bundestag den Antrag auf Zustimmung zum Einsatz der Streitkräfte rechtzeitig vor Beginn des Einsatzes.“\n- **§ 3 Absatz 3:** „Der Bundestag kann dem Antrag zustimmen oder ihn ablehnen. Änderungen des Antrags sind nicht zulässig.“\n\n## Aufgaben\n\n**A.** Erschließe aus der Unterbrechung und der Wiederaufnahme der Angriffe, welcher Streit dahintersteht und was die jüngsten Angriffe ausgelöst haben könnte. Nenne eine andere mögliche Erklärung für die Angriffspause. Erkläre am Fall ein deutsches Ziel und ein deutsches Interesse. Wie bindet das Abkommen mit den Gemeinden die deutsche Vermittlung?\n\n**B.** Prüfe anhand von Artikel 42 der UN-Charta und beiden Artikeln des Grundgesetzes, ob die geplante Mitwirkung des Flugzeugs an der Abwehr im Juni rechtlich gedeckt ist. Die Bundesregierung möchte die Mitwirkung im Juli unverändert fortsetzen. Der Bundestag würde zustimmen. Prüfe, ob das für die Fortsetzung ausreicht. Begründe, welche Erlaubnis gegebenenfalls noch fehlt. Nenne das Organ, das sie erteilen kann.\n\n**C.** Ein Abgeordneter sagt: „Unsere Besatzung schießt nicht. Die Bundesregierung kann das Flugzeug deshalb ohne unsere Zustimmung entsenden.“ Beurteile die Behauptung anhand des Parlamentsbeteiligungsgesetzes. Erkläre dazu die Rolle der Besatzung bei einem Angriff und das erforderliche Verfahren vor Beginn. Darf der Bundestag den beantragten Einsatz selbst verkürzen?\n\n**D.** Beurteile zunächst getrennt von der Rechtsfrage, wie gut die UN-Truppe mit dem Flugzeug ihren Auftrag voraussichtlich erfüllen kann. Nutze beide Ergebnisse der Übungen und die bisherige Angriffsweise. Vergleiche dann alle drei deutschen Möglichkeiten für die kommenden Wochen. Erkläre jeweils, wie sie den Konflikt entschärfen oder seine Folgen begrenzen könnten. Empfiehl einen Schwerpunkt. Wäge dafür zwei entgegenstehende Gründe aus dem Material ab und benenne den Wert, der für deine Entscheidung ausschlaggebend ist. Nenne eine Veränderung, bei der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2422c74b-cb02-5e96-bda5-286993b0580f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Konflikt, Ziel und Interesse**\n\n- **Streit:** Es geht um die Verteilung der Stromeinnahmen. Die Miliz fordert einen Anteil für die Gemeinden am Stausee.\n- **Auslöser:** Mit den Zahlungen hörten die Angriffe auf, nach deren Ende begannen sie wieder. Wahrscheinlich hat also das Ende der Zahlungen die jüngsten Angriffe ausgelöst. Bewiesen ist das durch die zeitliche Abfolge allein nicht.\n- **Andere Erklärung für die Pause:** Der Miliz könnten vorübergehend Drohnen oder Teile gefehlt haben, oder sie musste sich neu organisieren.\n- **Deutsches Ziel:** Frieden in Navir und Schutz der Zivilbevölkerung, etwa damit die Krankenhäuser Strom haben.\n- **Deutsches Interesse:** eine sichere Lieferung des Bauteils, denn deutsche Betriebe beziehen es nur aus dieser Fabrik, und die braucht Strom.\n- **Abkommen:** Deutschland darf vermitteln, muss aber die Gemeinden anhören, *bevor* es eigene Vorschläge macht. Anhören heißt nicht, dass sie zustimmen müssen. Ein Vetorecht haben sie danach nicht.\n\n**B. Rechtliche Deckung**\n\n*Juni:*\n- **Art. 42 UN-Charta:** Der Sicherheitsrat hat eine Friedensbedrohung festgestellt, hält Maßnahmen ohne Waffengewalt für unzureichend und erlaubt die bewaffnete Drohnenabwehr über dem Kraftwerk. Das Orten und Heranführen gehört unmittelbar zu dieser Abwehr. Solange das Flugzeug nur dabei hilft, ist es gedeckt.\n- **Art. 87a Abs. 2 GG:** Es geht nicht um Verteidigung, also braucht es eine ausdrückliche Zulassung im Grundgesetz.\n- **Art. 24 Abs. 2 GG:** Diese liegt hier vor, weil der Einsatz im Rahmen und nach den Regeln der UN stattfindet.\n\nErgebnis: Im Juni ist die Mitwirkung gedeckt. Dazu kommt noch die Zustimmung des Bundestages (siehe C).\n\n*Juli:* Die Zustimmung des Bundestages reicht **nicht**. Das Mandat endet Ende Juni. Danach fehlt die Erlaubnis zur Gewaltanwendung nach der UN-Charta, und der Einsatz findet auch nicht mehr im Rahmen und nach den Regeln der UN statt, ist also nicht mehr über Art. 24 Abs. 2 GG gedeckt. Nötig ist ein neuer oder verlängerter Beschluss des **UN-Sicherheitsrats**. Auch der Bundestag müsste für den Juli zustimmen, aber er kann das Mandat nicht ersetzen.\n\n**C. Behauptung des Abgeordneten**\n\nDie Behauptung ist falsch. Nach § 2 Abs. 1 kommt es nicht darauf an, ob die Besatzung selbst schießt, sondern ob sie in eine bewaffnete Unternehmung einbezogen ist. Sie ortet während der Angriffe die Drohnen und führt die Abwehrkräfte unmittelbar zu ihnen. Damit ist sie Teil der bewaffneten Abwehr. Eine humanitäre Hilfsleistung ist das nicht.\n\n**Verfahren:** Der Einsatz ist außerhalb Deutschlands und braucht die Zustimmung des Bundestages (§ 1 Abs. 2). Die Bundesregierung muss den Antrag rechtzeitig vor Beginn übersenden (§ 3 Abs. 1), und der Bundestag muss vorher zustimmen. Eine Eilausnahme greift nicht, weil er rechtzeitig beraten kann.\n\n**Verkürzen:** Nein. Er kann nur zustimmen oder ablehnen, Änderungen sind nicht zulässig (§ 3 Abs. 3). Will er eine kürzere Dauer, kann er ablehnen, und die Regierung kann dann einen neuen, kürzeren Antrag stellen.\n\n**D. Erfolgsaussichten und Vergleich**\n\n*Erfolgsaussichten (Maßstab: angreifende Drohnen über dem Kraftwerk abwehren):* nur teilweise. Einzelne Drohnen wurden zuverlässig abgewehrt. Bei mehreren gleichzeitig kamen aber einige durch, und genau so greift die Miliz häufig an. Schäden und Ausfälle werden wahrscheinlich weniger, aber nicht verhindert. Es waren außerdem nur Übungen.\n\n*Die drei Möglichkeiten:*\n- **Vermittlung:** Sie setzt an der Ursache an, dem Streit um die Einnahmen. Eine Einigung oder wenigstens eine Waffenpause könnte die Angriffe beenden. Beide Seiten sind gesprächsbereit. Der Erfolg ist aber unsicher, und die Anhörung der Gemeinden braucht Zeit.\n- **Lieferverbot:** Es könnte der Miliz auf Dauer die Motoren nehmen und so die Angriffe begrenzen, weil sie bisher nur aus der EU kommen. In den nächsten Wochen wirkt es wegen der Vorräte für mehrere Monate aber nicht. Außerdem muss der Rat erst zustimmen (nach meinem Schulwissen einstimmig), und die Miliz könnte andere Quellen suchen.\n- **Flugzeug:** Es begrenzt die Folgen sofort, weil mehr Drohnen gefunden werden können. Es löst den Streit aber nicht, hilft bei Mehrfachangriffen nur begrenzt und ist nur bis Ende Juni gedeckt.\n\n*Empfehlung:* Der Schwerpunkt sollte auf der **Vermittlung** liegen, beginnend mit der Anhörung der Gemeinden.\n\n*Abwägung:*\n- Dafür spricht, dass beide Seiten zu Gesprächen bereit sind und die Angriffe während der Zahlungen aufhörten. Eine Lösung beim Geld hat also Aussicht.\n- Dagegen spricht, dass die Vermittlung nicht sofort schützt, während Angriffe die Krankenhäuser treffen. Das Flugzeug würde sofort etwas helfen.\n\nAusschlaggebend ist für mich der **Schutz von Menschenleben auf Dauer**. Das Flugzeug wehrt nur einen Teil der Angriffe ab und das höchstens bis Ende Juni. Eine Einigung könnte die Angriffe ganz beenden. Das Flugzeug könnte man im Juni zusätzlich entsenden, wenn der Bundestag zustimmt, aber nicht als Schwerpunkt.\n\n*Anders entscheiden würde ich,* wenn die Miliz die Gespräche ablehnt oder abbricht und weiter angreift. Dann wäre mein Schwerpunkt das Flugzeug, um die Krankenhäuser jetzt zu schützen, und daneben würde ich für das Lieferverbot werben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\n**Die Prüfungsaufgabe „Der Streit um das Kraftwerk von Navir“ ist meiner Bewertung nach gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Konflikt, Ziel, Interesse | 3 / 3 | Du erschließt den Streit um die Einnahmen und sagst klar, dass die zeitliche Abfolge die Ursache nicht beweist. Ziel und Interesse sind sauber getrennt, die Pflicht zur vorherigen Anhörung ist richtig erklärt, und du nennst eine andere Erklärung für die Pause. |\n| **B** Rechtliche Deckung | 3 / 3 | Art. 42, 87a und 24 greifen richtig ineinander. Für Juli erkennst du, dass der Bundestag das auslaufende UN-Mandat nicht ersetzen kann, und nennst den Sicherheitsrat. |\n| **C** Behauptung des Abgeordneten | 3 / 3 | Du stellst auf die Einbeziehung in die bewaffnete Abwehr ab statt auf eigene Schüsse. Verfahren und Änderungsverbot stimmen. |\n| **D** Erfolgsaussichten und Abwägung | 3 / 3 | Du nutzt beide Übungsergebnisse, prüfst alle drei Wege für die kommenden Wochen, wägst mit einem benannten Wert ab und sagst, wann du anders entscheiden würdest. |\n\n**Im Vergleich zur Musterlösung**\n\n- Sie gibt wie du der Vermittlung Vorrang, lässt aber auch die anderen beiden Wege gelten, wenn sie gut begründet sind.\n- **Ein Gedanke zum Lieferverbot:** Du sagst zu Recht, dass es wegen der Vorräte die Angriffe zunächst nicht verhindert. Es könnte trotzdem früher wirken: Die Aussicht, bald keine Motoren mehr zu bekommen, könnte die Miliz schon jetzt zu einer Angriffspause bewegen.\n- **Eine Feinheit zu A:** Gespräche nur zwischen Regierung und Miliz reichen nicht, um die Zusage an die Gemeinden zu erfüllen, falls Deutschland eigene Verteilungsvorschläge machen will.\n\nAls Nächstes käme **„Ursachen der weltweiten Umweltbelastung vergleichen“**. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+      "expectedStateVersion": 69,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2422c74b-cb02-5e96-bda5-286993b0580f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ursachen der weltweiten Umweltbelastung vergleichen**\n\nDie Einheit heißt „Europas Beitrag zum Klimaschutz“. Bevor man fragt, wer was beitragen kann, klärt man, wovon der Ausstoß überhaupt abhängt.\n\n**Der Fall:** Im Modellland Aru verbrauchen die Kraftwerke heute weniger Brennstoff für dieselbe Menge Strom als früher. Trotzdem stößt das Land mehr CO₂ aus. Im Nachbarland Belan wächst der Ausstoß ebenfalls. Die Daten liegen zehn Jahre auseinander:\n\n| Land und Zeitpunkt | Bevölkerung (Mio.) | Reales BIP je Kopf (Tausend €) | Tonnen CO₂ je Tausend € BIP |\n|---|---|---|---|\n| Aru früher | 8 | 3 | 1,0 |\n| Aru heute | 12 | 3 | 0,8 |\n| Belan früher | 8 | 9 | 0,5 |\n| Belan heute | 8 | 12 | 0,4 |\n\nDas BIP je Kopf steht hier für den Wohlstand. Die letzte Spalte zeigt, wie viel CO₂ bei gleicher Wirtschaftsleistung entsteht, und hängt unter anderem von der Technik ab.\n\n**Deine erste Idee:** Steigt der Ausstoß in beiden Ländern aus demselben Grund? Und wie könnte man aus den drei Spalten den Gesamtausstoß berechnen?\n\nEine Vermutung reicht. Wenn du lieber erst die Rechenmethode an einem Land erklärt bekommst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.1
+   }
+  }
+ ]
+}

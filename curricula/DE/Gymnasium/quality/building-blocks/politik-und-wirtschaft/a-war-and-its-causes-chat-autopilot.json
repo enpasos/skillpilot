@@ -1,0 +1,838 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "f6751a3f-c4ec-5e37-8813-b76363bf5ddd",
+ "label": "a-war-and-its-causes",
+ "title": "Ein Krieg und seine Ursachen",
+ "taskId": "8038ebec-3f08-54fb-b931-a50527410c53",
+ "contentSha256": "sha256:bc1551dfc3e34d5d772b9b3ff4cb2f7caad9e2b0bbb464c223192631b067fd4b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:01880af8cc06ff1a67006f61c1e285b74b84a1b5cd77b0adeff61affb49d928d",
+   "sha256": "sha256:f207329b8042e3cc91a9638eab4848ad47b2d7c904d8f61c8dd2c017741dd484",
+   "bytes": 472666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+   "chosenBy": "backend",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8038ebec-3f08-54fb-b931-a50527410c53",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aad2ab28a27c668c3cd88028faa6177b8c2c76eda484af2ae07b01c730f139de",
+    "rubricRevision": "sha256:5dab1237f093b46c7983e9f7101d52c09e98a4c7ac620bb578908212a0cdaa6c",
+    "fingerprint": "sha256:2ddc669f84ac228e78110315ea31806853894ddf5a8789e1cb847bb17bfab548",
+    "passedAt": "2027-01-01T11:21:51.549617Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aad2ab28a27c668c3cd88028faa6177b8c2c76eda484af2ae07b01c730f139de",
+    "rubricRevision": "sha256:5dab1237f093b46c7983e9f7101d52c09e98a4c7ac620bb578908212a0cdaa6c",
+    "fingerprint": "sha256:2ddc669f84ac228e78110315ea31806853894ddf5a8789e1cb847bb17bfab548",
+    "passedAt": "2027-01-01T11:21:51.549617Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+   "toTitle": "Das Sicherheitsdilemma erklären",
+   "to": {
+    "block": "two-views-of-world-politics",
+    "unitId": "e8eb9892-5fde-5d4c-8655-bc5934ce9c75"
+   },
+   "turn": 20,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "8038ebec-3f08-54fb-b931-a50527410c53",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:17:07.809Z",
+   "endedAt": "2027-01-01T11:18:06.190Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:20:07.830Z",
+   "endedAt": "2027-01-01T11:22:00.361Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1e4ba460-67a3-5c796-5a38-2f8d5bc72974": "Einen internationalen Konflikt untersuchen",
+  "af3a4ea0-68bd-5428-bf63-e91fccc263e3": "Ursachen eines Konflikts erklären",
+  "8038ebec-3f08-54fb-b931-a50527410c53": "Drei Staaten an einem Fluss",
+  "64a30a46-9065-5f36-94ae-4acfbb3c37d1": "Das Sicherheitsdilemma erklären",
+  "9b7e460d-097f-5faf-8645-871dc616f8f2": "Deren nach den Kämpfen am Pass und in der Hauptstadt",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.6318,
+  "learnerUsd": 0.133,
+  "totalUsd": 0.7648
+ },
+ "startedAt": "2027-01-01T11:17:07.809Z",
+ "finishedAt": "2027-01-01T11:22:00.361Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Konflikte im Frühjahr**\n\n| | Nordpass | Hauptstadt |\n|---|---|---|\n| Hauptparteien | Derens Regierung und Veskas Regierung | Derens Regierung und die Stadtfront |\n| Gegensätzliche Ziele | Beide wollen, dass der Pass zum eigenen Staatsgebiet gehört. | Die Stadtfront will die Regierung stürzen und selbst regieren, die Regierung will im Amt bleiben. |\n| Ein Mittel | Deren besetzt die Passstraße, um die Kontrolle über das Gebiet zu halten und damit seinen Anspruch durchzusetzen. | Die Stadtfront besetzt den Rundfunksender, vermutlich um die Information der Bevölkerung zu kontrollieren und die Regierung zu schwächen. |\n| Einordnung | zwischenstaatlich | rein innerstaatlich |\n\n- **Nordpass:** Zwei Staatsregierungen sind selbst die Hauptparteien und erheben unvereinbare Forderungen.\n- **Hauptstadt:** Hauptparteien sind die Regierung und eine nichtstaatliche Gruppe aus dem eigenen Land. Es kämpfen keine ausländischen Truppen mit. Die Waffenlieferung reicht nicht für eine Internationalisierung.\n- **Veskas Interesse:** Es erhofft sich von der Stadtfront günstigere Handelsbedingungen.\n\n**B. Die Herbstmeldung**\n\n- **Könnte der Einsatz den Regierungsstreit betreffen?** Ja. Der Streit dauert an, und Veska unterstützt die Stadtfront schon mit Waffen und hat ein Interesse an ihr. Eigene Soldaten wären also möglich.\n- **Belegt die Meldung das?** Nein. Einsatzort und Auftrag fehlen. Auch der Konflikt am Pass dauert an, die Soldaten könnten also dort kämpfen.\n- **Ergänzender Satz:** „Die Soldaten kämpfen in der Hauptstadt an der Seite der Stadtfront gegen Derens Armee.“\n- **Veskas Rolle dann:** Es wäre ein unterstützender Staat, der mit eigenen Truppen auf der Seite der Stadtfront eingreift. Die Hauptparteien bleiben Derens Regierung und die Stadtfront. Der Konflikt wäre dann internationalisiert innerstaatlich.\n- **Anderer Einsatzort:** die Passstraße am Nordpass. Dort ginge es nur um den Gebietsstreit. (Dass der Ort „in Deren“ heißt, ist beim umstrittenen Pass allerdings eine Frage der Sichtweise.)\n\n**C. Friedenslage und Aussage der Sprecherin**\n\n- **Negativer Frieden** (Abwesenheit direkter, personaler Gewalt): Er ist in Deren gegeben, weil die Waffen ruhen und es auch sonst keine direkte Gewalt gibt.\n- **Positiver Frieden** (auch Abwesenheit struktureller Gewalt): Er ist nicht erreicht. Nur der Westen darf wählen, und Kinder im Osten bekommen keine Schulbildung, obwohl es freie Plätze gibt und Busse sie hinbringen könnten. Der Verlust ist also vermeidbar.\n- **Aussage der Sprecherin:** Sie ist falsch. Bei Plan Wahl gilt für das nächste Schuljahr die alte Vergaberegel weiter. Die freien Plätze im Westen bleiben bis zum Schuljahresende für Westkinder reserviert. Der neue Ausschuss kann die Regel erst für das darauffolgende Jahr ändern, und ob er das tut, ist nicht sicher. Die Plätze sind also vorhanden, aber für Ostkinder im nächsten Jahr nicht nutzbar.\n- **Grenze des weiten Gewaltbegriffs:** Fast jede vermeidbare Benachteiligung kann als Gewalt gelten. Dadurch wird der Begriff unscharf, schwer messbar, und oft ist unklar, wer verantwortlich ist.\n\n**D. Welcher Plan zuerst?**\n\n- **Plan Plätze** stärkt unmittelbar die **soziale Gerechtigkeit**. Kinder aus dem Osten bekommen Bildung und Zukunftschancen. Das kann Benachteiligung und Unmut verringern, die sonst in neue Gewalt umschlagen könnten.\n- **Plan Wahl** stärkt unmittelbar die **demokratische Partizipation**. Der Osten kann seine Interessen gewaltfrei einbringen, und Entscheidungen werden eher als legitim anerkannt.\n- **Gegenseitige Stützung:** Wer mitwählt, kann eine gerechte Vergabe dauerhaft durchsetzen. Wer Bildung hat und sich nicht abgehängt fühlt, kann sich besser politisch beteiligen und vertraut eher den Verfahren.\n\n**Abwägung:**\n- Wird **Plan Plätze** aufgeschoben, verlieren die Kinder im Osten ohne Schulplatz mindestens ein weiteres Schuljahr. Das trifft sie persönlich und lässt sich schwer nachholen.\n- Wird **Plan Wahl** aufgeschoben, bleibt der ganze Ostbezirk weiter von der Entscheidung ausgeschlossen. Er kann über Regeln, die ihn betreffen, nicht mitbestimmen, und eine Verbesserung bei den Plätzen bliebe vom Wohlwollen anderer abhängig. Das kann das Vertrauen in friedliche Verfahren beschädigen.\n\n**Entscheidung:** Zuerst **Plan Plätze**. Der Schaden für die Kinder tritt sofort ein und ist kaum rückgängig zu machen, während Plan Wahl bei der Vergabe ohnehin erst ein Jahr später wirken könnte. Plan Wahl sollte aber verbindlich als nächster Schritt folgen.\n\n**Anders würde ich entscheiden,** wenn der neu gewählte Ausschuss die Vergaberegel schon für das nächste Schuljahr ändern könnte und eine Mehrheit dafür sicher wäre. Dann käme Plan Wahl zuerst, weil er beides zugleich verbessern würde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Vergleich im Frühjahr | 3/3 | Hauptparteien, Ziele, Mittel und beide Einordnungen stimmen. Die Waffenlieferung hast du richtig nicht als Kampfeinsatz gewertet, und Veskas Handelsinteresse ist genannt. |\n| **B** Herbstmeldung | 3/3 | Du trennst sauber zwischen „könnte zutreffen“ und „ist belegt“. Dein Ergänzungssatz zeigt genau das, was fehlt, und die Hauptparteien bleiben richtig unverändert. |\n| **C** Friedenslage | 3/3 | Negativer und positiver Frieden sind am Material belegt, auch die Vermeidbarkeit. Den Zeitfehler der Sprecherin hast du genau getroffen. |\n| **D** Reihenfolge | 3/3 | Du ordnest beide Bedingungen zu, zeigst ihre gegenseitige Stützung, wägst die Folgen des Wartens ab und nennst eine passende Bedingung für die umgekehrte Entscheidung. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Rundfunksender:** Dort heißt es, die Stadtfront könnte ihre Forderungen im Land verbreiten und Unterstützung gewinnen wollen. Deine Deutung (Information kontrollieren, Regierung schwächen) ist ebenso tragfähig.\n- **Reihenfolge:** Die Musterlösung entscheidet beispielhaft auch für Plan Plätze. Das Gegenteil wäre ebenfalls möglich: Der Ausschuss entscheidet über viele Jahrgänge, deshalb könnte dauerhafte Mitsprache schwerer wiegen.\n- **Noch etwas schärfer:** Dass Benachteiligung in neue Gewalt umschlagen *könnte*, ist eine plausible Annahme, aber im Material nicht belegt. Gut, dass du es vorsichtig formuliert hast.\n\nAls Nächstes käme **„Einen internationalen Konflikt untersuchen“**. Dort geht es um Streitpunkte, Interessen, Machtmittel, Verlauf und Folgen wie Flucht.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 22.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen internationalen Konflikt untersuchen\n\nAm Ende kannst du an einem Fall zeigen, wer worüber streitet, mit welchen Interessen und Machtmitteln, wie der Konflikt verläuft und was er für die Bevölkerung bedeutet, etwa Flucht und Vertreibung.\n\n**Die Einstiegsfrage: Wer regiert im Osten der Demokratischen Republik Kongo?**\n\n- **In Goma** hatte das Rebellenbündnis AFC/M23 laut einer UN-Expertengruppe bis Juni 2026 die staatlichen Steuerstellen übernommen.\n- **In Beni** unterstützte laut den Vereinten Nationen noch im September 2026 deren Mission MONUSCO die kongolesische Justiz.\n\nDrei Modelle von Staatlichkeit helfen beim Einordnen:\n\n- **Klassischer Nationalstaat:** Der Staat setzt in seinem Gebiet seine Entscheidungen selbst durch und bestimmt über seine Außenpolitik.\n- **Zerfallender Staat:** Staatliche Einrichtungen können grundlegende Aufgaben nicht mehr erfüllen.\n- **Transnational eingebundener Staat:** Der Staat erfüllt Aufgaben eng zusammen mit Einrichtungen über die Staatsgrenzen hinweg.\n\n**Deine erste Idee:** Jemand sagt: „Der Kongo ist einfach ein zerfallender Staat.“ Was spricht anhand von Goma und Beni dafür, und was stört dich an dem Wort „einfach“?\n\nEine grobe Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Frühere Gespräche sehe ich nicht: Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64a30a46-9065-5f36-94ae-4acfbb3c37d1"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Dafür spricht Goma: Laut UN-Expertengruppe hat dort das Rebellenbündnis AFC/M23 die Steuerstellen übernommen, der Staat kann also eine grundlegende Aufgabe nicht mehr selbst erfüllen. An „einfach“ stört mich, dass in Beni die staatliche Justiz offenbar noch arbeitet, wenn auch mit Unterstützung von MONUSCO. Es ist also je nach Gebiet verschieden, und Beni passt vielleicht eher zum transnational eingebundenen Staat.",
+   "coach": [
+    "Das trifft den Kern. Du belegst beide Seiten und schließt nicht von Goma auf das ganze Land. Auch Beni ordnest du passend ein: Die Justiz arbeitet **zusammen mit** einer Einrichtung von außerhalb. Der klassische Nationalstaat taugt dabei als Maßstab: In Goma kann die Regierung genau das nicht, was er voraussetzt, nämlich ihre Entscheidungen selbst durchsetzen.\n\nBevor du einen ganzen Konflikt untersuchst, drei Begriffe:\n\n- **Konfliktart:** Kämpft eine Regierung gegen eine bewaffnete Gruppe aus dem eigenen Land, ist das ein innerstaatlicher Konflikt. Greifen fremde Staaten militärisch ein, wird er internationalisiert. Entscheidend ist, **wer gegen wen** kämpft.\n- **Terrorismus** ist ein Mittel: Gewalt oder Drohung gegen Nichtkämpfende soll weitere Menschen einschüchtern und politische Ziele erzwingen.\n- **Binnenvertrieben** ist, wer vor Gewalt oder Zwang fliehen muss und dabei im eigenen Land bleibt.\n\nJetzt bist du dran, mit einem erfundenen Fall.\n\n### Wer bestimmt über die Straße zum Krankenhaus?\n\nIn Merin kämpfen seit Monaten die Regierungsarmee und der bewaffnete Küstenbund gegeneinander. Der Bund verlangt, dass die Küstenorte ihre Einnahmen aus dem Hafen selbst verwalten dürfen. Die Regierung will damit auch Schulen im Landesinneren bezahlen.\n\nIn der Hauptstadt arbeiten die staatlichen Gerichte weiterhin. An der Küste setzt der Bund eigene Entscheidungen durch. Er sperrt die einzige Straße zum Hafen, um die Regierung zu Verhandlungen zu zwingen.\n\nDie Regierung des Nachbarstaats Olan entscheidet selbst über den Einsatz ihrer Armee und kontrolliert ihr gesamtes Staatsgebiet. Auf Bitte der Regierung Merins schickt sie Soldaten, die gegen den Küstenbund kämpfen. Sie will den Hafen für die Ausfuhr von Waren aus Olan offen halten.\n\nEin gemeinsamer Gesundheitsdienst beider Staaten betreibt seit Jahren das Krankenhaus an der Straße. Beide Regierungen haben ihm die Entscheidung über den Einsatz der Krankenwagen übertragen.\n\nNach Beginn der Kämpfe an der Straße fliehen die Bewohnerinnen und Bewohner eines Dorfes in die Hauptstadt Merins. Später droht der Küstenbund öffentlich, gezielt unbewaffnete Fahrgäste von Bussen anzugreifen, bis die Regierung seiner Forderung nachgibt. Daraufhin fliehen weitere Familien über die Grenze nach Olan.\n\n**a)** Benenne den Streitpunkt. Arbeite für den Küstenbund und die beiden Regierungen je ein Interesse und ein Machtmittel heraus.\n\n**b)** Zeige an je einer Angabe, wo dir das Bild des klassischen Nationalstaats, das eines zerfallenden Staates und das eines transnational eingebundenen Staates hilft. Erkläre, warum ein einziges Bild für Merin nicht ausreicht.\n\n**c)** Eine Zeitung schreibt: „Seit Olan Soldaten geschickt hat, führen Merin und Olan Krieg gegeneinander.“ Prüfe die Aussage anhand des Verlaufs. Untersuche auch, welche Handlung des Küstenbundes sich als Terrorismus einordnen lässt und warum.\n\n**d)** In einer Liste stehen nur die Binnenvertriebenen aus dem Fall. Erschließe, welche der beiden Gruppen dort steht und welche fehlt. Erkläre für beide Gruppen, was sie zur Flucht veranlasst hat.\n\nStichpunkte in ganzen Gedanken reichen, und du kannst die Teile auch nacheinander schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Streitpunkt, Interessen, Machtmittel**\n\nStreitpunkt: Wer verfügt über die Einnahmen aus dem Hafen, die Küstenorte selbst oder der Gesamtstaat?\n\n- **Küstenbund:** Interesse ist, dass die Küstenorte die Hafeneinnahmen selbst verwalten. Machtmittel ist die Sperrung der einzigen Straße zum Hafen (außerdem seine bewaffneten Kämpfer).\n- **Regierung Merins:** Interesse ist, mit den Einnahmen auch Schulen im Landesinneren zu bezahlen. Machtmittel ist die Regierungsarmee, dazu die Bitte um Unterstützung durch Olan.\n- **Regierung Olans:** Interesse ist, den Hafen für die eigenen Warenausfuhren offen zu halten. Machtmittel sind die entsandten Soldaten.\n\n**b) Die drei Bilder**\n\n- **Klassischer Nationalstaat:** Er hilft bei Olan, das selbst über seine Armee entscheidet und sein ganzes Gebiet kontrolliert. Für Merin ist er eher der Maßstab: In der Hauptstadt arbeiten die staatlichen Gerichte noch.\n- **Zerfallender Staat:** An der Küste setzt der Bund eigene Entscheidungen durch. Dort kann der Staat eine grundlegende Aufgabe nicht erfüllen, nämlich seine Regeln durchzusetzen.\n- **Transnational eingebundener Staat:** Der gemeinsame Gesundheitsdienst beider Staaten entscheidet über die Krankenwagen. Merin erfüllt diese Aufgabe also zusammen mit Olan.\n\nEin Bild reicht nicht, weil es je nach Gebiet und Aufgabe verschieden ist: Die Gerichte in der Hauptstadt funktionieren, an der Küste fehlt die Durchsetzung, und die Gesundheitsversorgung ist grenzüberschreitend organisiert. Dass der Dienst gemeinsam ist, heißt auch nicht, dass der Staat zerfällt, denn beide Regierungen haben ihm die Entscheidung selbst übertragen und das schon seit Jahren.\n\n**c) Krieg zwischen Merin und Olan? Terrorismus?**\n\nDie Aussage stimmt nicht. Entscheidend ist, wer gegen wen kämpft: Olans Soldaten kommen auf Bitte der Regierung Merins und kämpfen gegen den Küstenbund, also **mit** Merin und nicht gegen Merin. Es ist ein innerstaatlicher Konflikt (Regierung gegen bewaffnete Gruppe aus dem eigenen Land), der durch Olans Eingreifen internationalisiert ist.\n\nAls Terrorismus lässt sich die öffentliche Drohung einordnen, gezielt unbewaffnete Fahrgäste von Bussen anzugreifen. Sie richtet sich gegen Nichtkämpfende, soll weitere Menschen einschüchtern und die Regierung zum Nachgeben zwingen. Dafür reicht schon die Drohung, ein Angriff muss nicht passiert sein. Die Straßensperre allein würde ich nicht so nennen: Sie soll zwar Verhandlungen erzwingen, aber im Fall steht nichts von Gewalt oder Drohung gegen Nichtkämpfende. Der Küstenbund ist deshalb auch nicht bei allem, was er tut, einfach \"Terrorismus\".\n\n**d) Wer steht in der Liste?**\n\n- **In der Liste:** die Bewohnerinnen und Bewohner des Dorfes. Sie sind in die Hauptstadt geflohen, also im eigenen Land geblieben. Auslöser war der Beginn der Kämpfe an der Straße.\n- **Es fehlen:** die weiteren Familien, die über die Grenze nach Olan geflohen sind. Sie sind nicht binnenvertrieben, weil sie das Land verlassen haben. Auslöser war die Drohung des Küstenbundes gegen Busfahrgäste.\n\nDie Liste zeigt also nur einen Teil der Folgen für die Bevölkerung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst: **Das Ziel „Einen internationalen Konflikt untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **Streit und Beteiligte:** Du hast den Streitpunkt klar benannt und für alle drei Seiten Interesse und Machtmittel getrennt.\n- **Staatlichkeit:** Besonders gut ist, dass du den gemeinsamen Gesundheitsdienst nicht als Zerfall deutest, weil beide Regierungen ihm die Aufgabe selbst übertragen haben.\n- **Verlauf und Gewalt:** Du hast die Zeitungsaussage daran geprüft, wer gegen wen kämpft, und die Drohung sauber von der Straßensperre unterschieden.\n- **Flucht:** Du hast beide Gruppen richtig zugeordnet, ihre Auslöser genannt und erkannt, was die Liste verschweigt.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte** fällig. Danach folgt **„Ursachen eines Konflikts erklären“**: Warum entsteht ein Konflikt, was löst ihn aus und was verschärft ihn?\n\nIst es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zum letzten Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Ergebnis zum internationalen Konflikt ist gespeichert.\n\nWenn du später weitermachst und der Zugang nicht mehr gilt (er läuft nach 24 Stunden ab), wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64a30a46-9065-5f36-94ae-4acfbb3c37d1"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "f6751a3f-c4ec-5e37-8813-b76363bf5ddd",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ursachen eines Konflikts erklären\n\nIn der Einheit „Ein Krieg und seine Ursachen“ geht es darum, warum ein Konflikt entsteht und warum er gerade dann ausbricht.\n\nEin Beispiel: Im Frühjahr 2012 erhoben sich im Osten der Demokratischen Republik Kongo Soldaten gegen ihre eigene Armeeführung. Aus ihren Reihen entstand die Rebellengruppe M23. Viele dieser Soldaten waren frühere Rebellen, und einige ihrer Beschwerden bestanden schon seit Jahren.\n\n**Was meinst du: Warum kam es gerade dann zum Aufstand und nicht schon Jahre früher?** Eine Vermutung reicht, du musst den Fall nicht kennen.\n\nWenn dir das Thema neu ist, erkläre ich dir zuerst an diesem Beispiel, wie man politische, wirtschaftliche und gesellschaftliche Ursachen, Auslöser und Verschärfung unterscheidet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64a30a46-9065-5f36-94ae-4acfbb3c37d1"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Unzufriedenheit allein reicht nicht, sonst hätte es ja schon früher geknallt. 2012 muss etwas dazugekommen sein, zum Beispiel dass die Regierung diese früheren Rebellen in der Armee anders einsetzen oder entmachten wollte und sie dadurch Posten und Einnahmen zu verlieren drohten.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du trennst das, was schon länger schwelte, von dem, was 2012 neu dazukam. Tatsächlich wollte die Armeeführung die früheren Rebelleneinheiten aufteilen und Offiziere versetzen. Zugleich wuchs der Druck, einen führenden Kommandeur festzunehmen.\n\nDaran lassen sich die Begriffe festmachen:\n\n- **Ursachen** erklären, warum ein Konflikt entstehen konnte:\n  - *politisch* (Macht und Entscheidungen): Die Kommandeure konnten ihren früheren Einheiten weiter eigene Befehle geben.\n  - *wirtschaftlich* (Einkommen und Güter): Einige hatten einträgliche Posten in Bergbaugebieten.\n  - *gesellschaftlich* (Zusammenleben): Teile der kongolesischen Tutsi erlebten Ausgrenzung, und die Rückkehr vieler Geflüchteter war ungeklärt.\n- Der **Auslöser** erklärt den Zeitpunkt: die drohenden Eingriffe von 2012.\n- Eine **Verschärfung** macht den Konflikt gefährlicher: Laut einer UN-Expertengruppe stärkte Militärhilfe aus Ruanda die Aufständischen. Ruanda bestritt den Einsatz eigener Truppen.\n\nJetzt bist du mit einem neuen, **erfundenen Fall** dran:\n\n> **Der Zaun auf dem Hochland**\n>\n> Im Hochland eines Modelllands nutzen mehrere Dörfer seit Langem dieselben Weiden. Über die Nutzung entscheidet ein Bezirksrat. Seit einer Änderung der Bezirksgrenzen haben die Dörfer im Westen dort keine Stimme mehr. Der Rat lehnt ihre Anträge auf feste Weidezeiten regelmäßig ab.\n>\n> Inzwischen verdienen immer mehr Betriebe im Osten Geld mit dem Verkauf von Wolle. Sie vergrößern ihre Herden. Für die Tiere aus dem Westen bleibt weniger Gras. Seit Jahren verbreiten einflussreiche Redner in beiden Teilen des Hochlands das Gerücht, die jeweils anderen hielten sich grundsätzlich nicht an Absprachen. Gemeinsame Treffen kommen kaum noch zustande. Belege für das Gerücht gibt es nicht.\n>\n> Am Dienstag lässt der Bezirksrat den letzten offenen Zugang zu den Weiden für die westlichen Dörfer einzäunen. Noch am Abend reißen einige Tierhalter aus dem Westen den Zaun nieder. Am Mittwoch schickt der Rat bewaffnete Wachen. Daraufhin stellen die westlichen Dörfer eigene bewaffnete Wachen auf. Am Donnerstag kommt es zum ersten Schusswechsel.\n\n**a)** Unterscheide je eine politische, wirtschaftliche und gesellschaftliche Ursache des Streits. Erkläre jeweils, wie sie zum Streit beiträgt.\n\n**b)** Ein Bericht beginnt mit dem Satz „Am Donnerstag standen sich plötzlich bewaffnete Gruppen gegenüber.“ Gehe vom Donnerstag aus rückwärts. Erkläre, wie es dazu kam, dass beide Seiten Waffen mitbrachten. Bestimme den Auslöser für das Niederreißen des Zauns."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ursachen**\n\n- **Politisch:** Seit der Änderung der Bezirksgrenzen haben die westlichen Dörfer im Bezirksrat keine Stimme mehr, obwohl der Rat über die Weiden entscheidet. Ihre Anträge auf feste Weidezeiten werden abgelehnt, und sie können ihre Interessen nicht auf friedlichem Weg durchsetzen.\n- **Wirtschaftlich:** Die Betriebe im Osten verdienen mit Wolle Geld und vergrößern deshalb ihre Herden. Dadurch bleibt für die Tiere im Westen weniger Gras, und deren Lebensgrundlage ist bedroht.\n- **Gesellschaftlich:** Das unbelegte Gerücht, die anderen hielten sich nie an Absprachen, zerstört das Vertrauen. Man trifft sich kaum noch, sodass eine Einigung immer schwerer wird.\n\n**b) Rückwärts vom Donnerstag**\n\n- Am Donnerstag kommt es zum Schusswechsel, weil auf beiden Seiten bewaffnete Wachen stehen.\n- Die westlichen Dörfer haben ihre Wachen aufgestellt, weil der Rat am Mittwoch bewaffnete Wachen geschickt hat. Sie fühlten sich vermutlich bedroht.\n- Der Rat hat die Wachen geschickt, weil einige Tierhalter aus dem Westen am Dienstagabend den Zaun niedergerissen haben.\n- Der **Auslöser** dafür war, dass der Rat am Dienstag den letzten offenen Zugang zu den Weiden einzäunen ließ. Damit kamen die Tiere aus dem Westen gar nicht mehr ans Gras.\n\n„Plötzlich“ stimmt also nur für den Blick auf den Donnerstag. Die Bewaffnung ist Schritt für Schritt entstanden, jede Seite hat auf die andere reagiert (Verschärfung). Dahinter liegen die älteren Ursachen aus a).\n\nKurz geprüft: Der Zaun erklärt, warum es gerade am Dienstag losging. Die Ursachen gab es schon vorher, ohne dass geschossen wurde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **„Ursachen eines Konflikts erklären“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n- **Ursachen:** Du hast alle drei sauber getrennt und jeweils erklärt, *wie* sie zum Streit beitragen, statt sie nur aufzuzählen.\n- **Auslöser:** Die Einzäunung hast du richtig als Auslöser für das Niederreißen bestimmt und von den älteren Ursachen abgegrenzt.\n- **Verschärfung:** Deine Kette rückwärts zeigt gut, dass jede Seite auf die andere reagiert hat. Gut ist auch, dass du das Motiv der westlichen Dörfer mit „vermutlich“ als Deutung gekennzeichnet hast, denn der Fall nennt es nicht.\n\nAls Nächstes käme die Prüfungsaufgabe **„Drei Staaten an einem Fluss“**. Dort arbeitest du allein und gibst alles auf einmal ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af3a4ea0-68bd-5428-bf63-e91fccc263e3",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8038ebec-3f08-54fb-b931-a50527410c53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8038ebec-3f08-54fb-b931-a50527410c53",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Staaten an einem Fluss\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **auf einmal** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\n### Material zum erfundenen Fall\n\nDer Fluss Nera fließt von Aru durch Bel nach Cor. Bei Trockenheit verlangt Bels Regierung mehr Wasser aus Arus Stausee. Arus Regierung lehnt das ab, um ihre Obsternte zu sichern. Bel kann mit elektrischen Pumpen Flusswasser auf seine Reisfelder leiten. Cor liefert als einziger Staat den Strom dafür. Seine Regierung verlangt eine Obergrenze für die Entnahme, um die Trinkwasserversorgung ihrer Städte zu sichern.\n\nSeit Jahren wächst in Bel die Anbaufläche für Reis, weil der Verkauf ins Ausland gute Einnahmen bringt. Deshalb steigt der Wasserbedarf. Eine gemeinsame Regel zur Wasserverteilung fehlt. In Cor verbreiten einflussreiche Vereine das unbelegte Gerücht, Menschen aus Bel würden jede Absprache brechen. Nach öffentlichen Aufrufen dieser Vereine sagen mehrere Städte gemeinsame Gespräche ab.\n\n### Bericht über den Kriegsbeginn\n\nAm Montag lässt Aru laut gemeinsam geprüften Messungen unverändert viel Wasser ab. Bel pumpt erheblich mehr ab als bisher. In Cor sinkt der Wasserstand unter die Öffnung eines Wasserwerks. Es fällt aus.\n\nDaraufhin unterbricht Cor die Stromlieferung, um die Pumpen stillzulegen. Bels Regierung schickt Soldaten über die Grenze, um die Stromversorgung in Cor gewaltsam wieder einzuschalten. Cors Armee eröffnet das Feuer. Bels Truppen schießen zurück. Die Kämpfe dauern an und erreichen auch Bel.\n\n### Aufzeichnungen einer Hilfsstelle\n\nFamilien aus dem Grenzort Lind in Bel fliehen vor dem Beschuss in eine Turnhalle in Ried, ebenfalls in Bel. Später zwingt Bels Armee sie, Ried zu verlassen, um dort Truppen unterzubringen. Die Familien finden bei Verwandten in Aru Schutz.\n\n---\n\n### Aufgaben\n\n**A.** Formuliere die beiden Streitfragen zur Verteilung des Wassers. Arbeite für jede der drei Regierungen ein Interesse und ein dazu passendes Machtmittel heraus. Belege deine Zuordnungen mit Angaben aus dem Material. Nenne die belegten Kriegsgegner und ordne ihre Kämpfe ein.\n\n**B.** Ein Kommentator schreibt: „Der Ausfall des Wasserwerks hat den Konflikt geschaffen. Damit ist der Krieg erklärt.“ Prüfe diese Behauptung. Erkläre dazu je eine politische, wirtschaftliche und gesellschaftliche Ursache mit ihrer Wirkung auf den Streit. Bestimme, welche Entscheidung der Ausfall unmittelbar auslöste. Nenne außerdem den Messbefund, der hilft, Arus Rolle am Montag einzuschätzen.\n\n**C.** Gehe vom ersten Schusswechsel aus rückwärts. Erkläre, wie es vom Grenzübertritt der Truppen zum Schusswechsel kam und wie die Stromsperre zum Grenzübertritt beitrug. Zeige für beide Entscheidungen, welches Ziel die jeweilige Regierung verfolgte und wie sie die Gefahr eines bewaffneten Zusammenstoßes erhöhte.\n\nVergleiche zwei Zeitpunkte für Verhandlungen zwischen Bel und Cor:\n- nach dem Ausfall des Wasserwerks, aber vor der Stromsperre\n- nach der Stromsperre, aber vor dem Grenzübertritt der Truppen\n\nWann war eine Einigung zur Verhinderung des Schusswechsels eher möglich? Wäge mit je einem Grund aus dem Bericht ab. Schlage für den gewählten Zeitpunkt eine konkrete Einigung vor.\n\n**D.** Nach der Ankunft der Familien in Aru streicht die Hilfsstelle ihre Namen aus der Liste der Binnenvertriebenen in Bel. Ein Mitarbeiter folgert: „Dann ist ihre Vertreibung wohl vorbei.“ Prüfe seinen Schluss. Erkläre für beide Ortswechsel, wodurch die Familien jeweils zum Aufbruch gezwungen wurden. Gib jeweils an, ob sie in Bel blieben oder eine Staatsgrenze überschritten. Nenne außerdem eine konkrete Information, die fehlt, um die Möglichkeit einer sicheren Rückkehr nach Lind zu beurteilen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8038ebec-3f08-54fb-b931-a50527410c53",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Streitfragen, Interessen, Machtmittel**\n\nStreitfragen:\n1. Wie viel Wasser muss Aru bei Trockenheit aus dem Stausee an Bel abgeben?\n2. Wie viel Wasser darf Bel aus dem Fluss entnehmen, braucht es also eine Obergrenze?\n\n| Regierung | Interesse | Machtmittel | Beleg aus dem Material |\n|---|---|---|---|\n| Aru | Obsternte sichern | Verfügung über den Stausee | Aru lehnt mehr Wasser ab, um die Ernte zu sichern. |\n| Bel | Wasser für den Reisanbau und die Exporteinnahmen | Pumpen am Fluss, später auch Soldaten | Bel leitet Wasser auf die Reisfelder und schickt Truppen. |\n| Cor | Trinkwasser für die Städte | Stromlieferung als einziger Lieferant | Cor unterbricht den Strom, um die Pumpen stillzulegen. |\n\nBelegte Kriegsgegner sind Bel und Cor. Es ist ein zwischenstaatlicher bewaffneter Konflikt, weil die Streitkräfte zweier Staaten gegeneinander kämpfen. Die Kämpfe dauern an und greifen auch auf Bel über. Aru ist am Streit beteiligt, aber nach dem Material keine Kriegspartei.\n\n**B. Prüfung des Kommentars**\n\nDie Behauptung stimmt nicht. Den Streit gab es schon vor dem Ausfall, und der Ausfall allein erklärt den Krieg nicht.\n\n- **Politisch:** Es fehlt eine gemeinsame Regel zur Wasserverteilung. Jede Regierung entscheidet nach eigenem Interesse, und es gibt kein vereinbartes Verfahren für Trockenzeiten.\n- **Wirtschaftlich:** Weil der Reisverkauf ins Ausland gute Einnahmen bringt, wächst in Bel die Anbaufläche. Damit steigt der Wasserbedarf, und die Konkurrenz ums Wasser wird schärfer.\n- **Gesellschaftlich:** Vereine in Cor verbreiten das unbelegte Gerücht, Menschen aus Bel würden jede Absprache brechen. Nach ihren Aufrufen sagen Städte Gespräche ab. Das Misstrauen wächst und eine Einigung wird schwerer.\n\nUnmittelbar ausgelöst hat der Ausfall die Entscheidung von Cors Regierung, den Strom zu sperren, nicht direkt den Krieg.\n\nMessbefund: Nach gemeinsam geprüften Messungen ließ Aru am Montag unverändert viel Wasser ab, während Bel erheblich mehr abpumpte. Das spricht dagegen, dass eine geänderte Abgabe Arus den Ausfall verursacht hat. Es heißt aber nicht, dass Aru mit dem Streit insgesamt nichts zu tun hat.\n\n**C. Rückwärts vom ersten Schusswechsel**\n\n- Geschossen wird, weil Cors Armee das Feuer eröffnet und Bels Truppen zurückschießen.\n- Dazu kommt es, weil Bels Soldaten über die Grenze gekommen sind. Bels Ziel war, den Strom gewaltsam wieder einzuschalten, damit die Pumpen laufen. Bewaffnete auf fremdem Gebiet, die dort etwas erzwingen sollen, machen einen Zusammenstoß mit Cors Armee sehr wahrscheinlich.\n- Die Soldaten wurden wegen der Stromsperre geschickt. Cors Ziel war, die Pumpen stillzulegen und so das Trinkwasser zu sichern. Die Sperre traf aber Bels Reisbau und setzte Bel unter Druck. Damit stieg die Gefahr einer Gegenreaktion. Zwingend war der Militäreinsatz trotzdem nicht, er war eine eigene Entscheidung Bels.\n\n**Vergleich der Zeitpunkte:** Eher möglich war eine Einigung **vor der Stromsperre**.\n- Dafür spricht: Zu diesem Zeitpunkt hatte laut Bericht noch keine Seite die andere unter Zwang gesetzt. Bel konnte weiter pumpen und hätte freiwillig drosseln können, ohne nachzugeben, nachdem ihm der Strom genommen wurde.\n- Für den späteren Zeitpunkt spricht: Nach der Sperre standen die Pumpen still, Cor hatte also mit dem Strom etwas anzubieten und weniger Zeitdruck wegen der Entnahme. Bel stand dann aber unter Druck und setzte laut Bericht auf Gewalt.\n- Schwierig war auch der frühere Zeitpunkt, weil das Wasserwerk schon ausgefallen war und Cor schnell handeln musste.\n\n**Vorschlag:** Bel senkt sofort die Entnahme so weit, dass der Wasserstand in Cor wieder über der Öffnung des Wasserwerks liegt. Dafür liefert Cor weiter Strom. Beide prüfen den Wasserstand täglich gemeinsam, schicken keine Soldaten an die Grenze und verhandeln danach mit Aru über eine dauerhafte Regel.\n\n**D. Schluss des Mitarbeiters**\n\nDer Schluss ist falsch. Die Familien stehen nicht mehr auf der Liste der Binnenvertriebenen, weil Binnenvertriebene im eigenen Land sind und sie Bel verlassen haben. Sie sind weiterhin vertrieben, jetzt aber über die Grenze, und können als Flüchtlinge Schutz brauchen.\n\n- **Lind → Ried:** Der Beschuss zwang sie zum Aufbruch. Sie blieben in Bel.\n- **Ried → Aru:** Bels Armee zwang sie, Ried zu verlassen, um Truppen unterzubringen. Sie überschritten die Staatsgrenze.\n\nFehlende Information für die Rückkehr: Wird Lind noch beschossen, oder liegt es noch im Kampfgebiet? (Auch wichtig wäre, ob dort Minen oder Blindgänger liegen.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Drei Staaten an einem Fluss“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Streitfragen, Interessen, Kriegsgegner | 3/3 | Abgabe und Entnahme sind klar getrennt, Interessen und Machtmittel passen zusammen und sind belegt. Nur Bel und Cor sind als Kriegsgegner genannt, der Konflikt ist richtig eingeordnet. |\n| **B** Kommentar prüfen | 3/3 | Alle drei Ursachen haben eine erklärte Wirkung. Auslöser der Stromsperre und Kriegsursache sind sauber unterschieden, der Messbefund stimmt. |\n| **C** Weg zum Schusswechsel | 3/3 | Beide Entscheidungen sind mit Ziel und Gefahr erklärt. Das Urteil ist abgewogen, der Vorschlag ist konkret. |\n| **D** Vertreibung | 3/3 | Du hast den Fehlschluss widerlegt, beide Ortswechsel erklärt und die fehlende Information genannt. |\n\n**Vergleich mit der Musterlösung**\n\n- **C:** Du hältst eine Einigung vor der Stromsperre für wahrscheinlicher. Das andere Urteil wäre ebenso vertretbar: Nach der Sperre hätte Cor anbieten können, wieder Strom zu liefern, wenn Bel weniger pumpt und seine Truppen zurückhält.\n- **Ein Tipp:** Dein Satz zum Drosseln, „ohne nachzugeben, nachdem ihm der Strom genommen wurde“, ist schwer verständlich. Klarer wäre: „Bel hätte weniger pumpen können, ohne dass es wie ein Nachgeben unter Zwang aussieht.“\n- **D:** Die Musterlösung betont, dass die Streichung von der Liste nur den Grenzübertritt belegt, nicht das Ende der Vertreibung. Genau so hast du argumentiert.\n\nAls Nächstes kommt **„Das Sicherheitsdilemma erklären“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8038ebec-3f08-54fb-b931-a50527410c53",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8038ebec-3f08-54fb-b931-a50527410c53",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8038ebec-3f08-54fb-b931-a50527410c53",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 22.1
+   }
+  }
+ ]
+}

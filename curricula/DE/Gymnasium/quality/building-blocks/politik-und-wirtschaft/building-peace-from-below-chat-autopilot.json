@@ -1,0 +1,1047 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "091a415c-66ea-55e4-af15-3c9598f9884a",
+ "label": "building-peace-from-below",
+ "title": "Frieden von unten aufbauen",
+ "taskId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+ "contentSha256": "sha256:558d6d651316a92f212306add8cd207de3a8f157d2220e17d4d60909c439a014",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 99,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-99.json",
+   "finalSha256": "sha256:dc824a2266ea33155862629b5d7ef4941610ed5f35ecd061c78c08211b92a26d",
+   "sha256": "sha256:541049dd4b4eaa7aaf6a9f1375e07ca187f62691fcee9bcec55dfc35a565d7b5",
+   "bytes": 442771,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 48,
+   "firstGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+   "chosenBy": "backend",
+   "startedInTurn": 47
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+     "completed": true,
+     "turn": 52,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+     "completed": true,
+     "turn": 56,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+     "completed": true,
+     "turn": 59,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 53,
+   "conversation": 11,
+   "stoppedAtGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 54,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:959b57675e9fe142cbe9d422098995cb76479e6701665373909f38e21fcb41c8",
+    "rubricRevision": "sha256:71f0fc0dce036855f5c8c281cd6bd28026cc4d1946b783068cc1095c2e80f1ec",
+    "fingerprint": "sha256:ace94e0f3ff1a27c78265c881c3b2fb1838e666a7691cfb5909331dc1315e8f2",
+    "passedAt": "2027-01-01T12:12:01.395912Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:959b57675e9fe142cbe9d422098995cb76479e6701665373909f38e21fcb41c8",
+    "rubricRevision": "sha256:71f0fc0dce036855f5c8c281cd6bd28026cc4d1946b783068cc1095c2e80f1ec",
+    "fingerprint": "sha256:ace94e0f3ff1a27c78265c881c3b2fb1838e666a7691cfb5909331dc1315e8f2",
+    "passedAt": "2027-01-01T12:12:01.395912Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+   "toTitle": "Ein internationales Regime beurteilen",
+   "to": {
+    "block": "why-climate-summits-are-so-difficult",
+    "unitId": "8a8c42f1-7e44-5212-8a95-2152445e66f9"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 47,
+   "goalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:08:47.271Z",
+   "endedAt": "2027-01-01T12:09:56.182Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:09:57.183Z",
+   "endedAt": "2027-01-01T12:12:07.800Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5e665935-2762-57493-0fc0-228fd40271f0": "Zivile Konfliktbearbeitung erklären",
+  "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd": "Hilfe für Polizei und Justiz einordnen",
+  "9a47fd86-7937-5c14e-14e7-19453dce02c9": "Ein Friedensprojekt beurteilen",
+  "5acb41db-d45a-54a4-ad9e-1d9d74881684": "Fünf Jahre nach dem Krieg an der Küste von Sela",
+  "eef18ee1-232a-5eeef-4443-0e55464bd632": "Ein internationales Regime beurteilen",
+  "7135617d-666a-5a44-aed3-15103d1c75bf": "Der Streit um die Durchfahrt zur Talinsee",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.7588,
+  "learnerUsd": 0.1682,
+  "totalUsd": 0.927
+ },
+ "startedAt": "2027-01-01T12:08:47.271Z",
+ "finishedAt": "2027-01-01T12:12:07.800Z",
+ "transcript": [
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Machtverschiebung**\n\n| Staat | Welt-BIP 2005 → 2015 → 2025 | Militärausgaben 2005 → 2015 → 2025 |\n|---|---|---|\n| Alden | 36 → 30 → 25 % | 46 → 38 → 30 % |\n| Belan | 8 → 16 → 23 % | 7 → 15 → 26 % |\n| Corin | 9 → 12 → 16 % | 8 → 12 → 17 % |\n| Doran | 6 → 10 → 14 % | 5 → 9 → 13 % |\n\n- **Verschiebung:** Alden hat wirtschaftlich und militärisch deutlich an Anteil verloren, liegt aber noch vorn. Belan ist am stärksten aufgestiegen, auch Corin und Doran haben zugelegt.\n- **Abstand Alden–Belan (BIP):** 2005 waren es 36 − 8 = 28 Prozentpunkte, 2025 sind es 25 − 23 = 2. Der Abstand ist also um 26 Prozentpunkte geschrumpft.\n- **Bündnisse:** 2005 waren Alden, Corin und Doran verbündet, Belan stand allein. Seit 2020 stehen Alden und Corin gegen Belan und Doran. Doran hat also die Seite gewechselt.\n- **Ordnung:** 2005 war die Lage unipolar mit Alden als Zentrum (36 % BIP, 46 % Militär, kein ähnlich starker Gegner). Heute liegen Alden und Belan nah beieinander und führen je ein Bündnis, was für Bipolarität spricht. Corin und Doran sind aber so stark gewachsen, dass man auch von Multipolarität sprechen kann.\n\n**B. Ende der Patrouillen im Norden**\n\n- **Realismus:** Staaten misstrauen einander und sichern sich selbst. Alden patrouilliert zum Schutz vor einer Überraschung. Wenn es rechtzeitig gewarnt wird und noch Schiffe schicken kann, kann es im Norden Kräfte und Kosten sparen, ohne seine Sicherheit aufzugeben.\n- **Institutionalismus:** Die gemeinsame Station liefert allen vier Staaten dieselben Informationen. Das senkt die Unsicherheit und macht Zurückhaltung möglich, obwohl der Konflikt weiterbesteht.\n- **Vergleich:** An beiden Zufahrten ist Belans Flotte gleich stark verdoppelt worden. Der Unterschied ist die Station, die es nur im Norden gibt, und nur dort enden die Patrouillen. Deshalb trifft der Institutionalismus den Unterschied besser. Der Realismus erklärt aber, warum Alden im Süden weiter patrouilliert und warum es wichtig ist, dass es noch rechtzeitig eingreifen kann.\n- **Beobachtung für den Realismus:** Alden braucht die Schiffe aus dem Norden dringend an einem anderen Ort und würde sie auch dann abziehen, wenn die Station ausfällt.\n\n**C. Belans Erklärung**\n\n- **„Die Reedereien zahlen“:** Das ändert nichts. Der Vertrag garantiert gebührenfreie Durchfahrt, egal wer die Gebühr trägt. Belan verstößt dagegen.\n- **„Der IStGH kann niemanden verurteilen“:** Das stimmt für diesen Fall, weil die Gebühren weder Völkermord, Verbrechen gegen die Menschlichkeit, Kriegsverbrechen noch Aggression sind. Es heißt aber nur, dass dieses Gericht nicht zuständig ist, nicht, dass die Gebühren erlaubt sind.\n- **Schluss:** Er ist falsch. Eine Änderung braucht die Zustimmung aller vier, und die fehlt. Der Vertrag gilt unverändert.\n- **Wirtschaftliches Mittel:**\n  1. Corin und Doran kündigen an, keine Ersatzmotoren mehr an Belan zu liefern, solange es Gebühren erhebt.\n  2. Belans Vorräte reichen nur wenige Monate. Danach könnten Patrouillenboote ausfallen. Dieser Nachteil kann Belan dazu bringen, die Gebühren aufzuheben.\n- **Bedingung für Wirkungslosigkeit:** Belan findet rechtzeitig einen anderen Lieferanten oder baut die Motoren selbst. Auch wenn Doran als Verbündeter Belans weiterliefert, bliebe der Druck aus.\n\n**D. Das kommende Jahrzehnt**\n\n**Bild 1: Zwei feste Blöcke**\n- **Beleg:** Seit 2020 gibt es zwei Beistandsbündnisse, deren Flottenübungen Alden und Belan leiten.\n- **Frieden:** Gegenseitige Abschreckung kann einen großen Krieg verhindern, es drohen aber Wettrüsten und Zwischenfälle, die sich auf beide Bündnisse ausweiten.\n- **Regeln:** Jeder Block deckt eher seine Seite. Verstöße wie Belans Gebühren werden dann schwer zu beenden sein, und Änderungen mit Zustimmung aller sind kaum möglich.\n\n**Bild 2: Mehrere eigenständige Zentren**\n- **Beleg:** Corin und Doran richten trotz verschiedener Bündnisse gemeinsam eine Station ein, die alle vier informiert.\n- **Frieden:** Zusammenarbeit über Bündnisgrenzen kann Spannungen senken. Wechselnde Partner machen das Verhalten aber schwerer berechenbar, was zu Fehleinschätzungen führen kann.\n- **Regeln:** Staaten können je nach Frage Koalitionen bilden und Regelbrecher unter Druck setzen. Das klappt aber nur, solange sich genug Partner finden.\n\n**Urteil:** Ich halte mehrere eigenständige Zentren für wahrscheinlicher. Corin und Doran haben zusammen 30 % des Welt-BIP und 30 % der Militärausgaben und sind beide gewachsen. Mit der Station handeln sie schon jetzt gemeinsam über die Blockgrenze hinweg. Für die Blöcke spricht, dass die Beistandsversprechen fester sind als eine einzelne Station und dass Alden und Belan zusammen 48 % des BIP und 56 % der Militärausgaben haben. Mein Urteil ist deshalb vorsichtig. Die Motorlieferungen zeigen nur eine Möglichkeit, Druck zu machen. Ob Corin und Doran sie nutzen, ist offen.\n\n**Was mein Urteil ändern würde:** Wenn Doran auf Belans Wunsch die gemeinsame Station mit Corin verlässt und sich beide auch in anderen Fragen geschlossen hinter ihre Bündnisführer stellen, würde ich zwei feste Blöcke erwarten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\nDie Prüfung **„Der Streit um die Durchfahrt zur Talinsee“** ist in meiner Bewertung bestanden und gespeichert. Die Grenze lag bei 10 Punkten.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Machtverschiebung** | 3 / 3 | Alle drei Jahre belegt, Bündniswandel einbezogen, unipolaren Ausgangspunkt und heutige Uneindeutigkeit erklärt. Der Abstand sank um 26 Prozentpunkte. |\n| **B. Patrouillen** | 3 / 3 | Beide Theorien angewendet, die Zufahrten sauber verglichen und eine passende Gegenbeobachtung genannt. |\n| **C. Belans Erklärung** | 3 / 3 | Gerichtszuständigkeit und Vertragsgeltung klar getrennt. Das Druckmittel ist in zwei Schritten erklärt, mit einer Bedingung für sein Scheitern. |\n| **D. Zukunft** | 3 / 3 | Beide Bilder mit Beleg sowie Folgen für Frieden und Regeln, abgewogen und mit einem Kriterium zum Umdenken. |\n\n**Im Vergleich zur Musterlösung**\n\n- **B:** Dein Realismus-Argument (Kräfte sparen, weil rechtzeitig gewarnt wird) stützt sich stark auf die Station und liegt damit nah am Institutionalismus. Die Musterlösung trennt schärfer: Belans größere Flotte erhöht das Risiko, Schiffe zu verlieren, deshalb schont Alden seine Kräfte. Als Gegenbeobachtung nennt sie, dass Belan nur im Norden Waffen hat, die Aldens Schiffe aus großer Entfernung gefährden.\n- **C:** Bei der Wirkungslosigkeit kannst du genauer werden. Eine eigene Motorproduktion nimmt den Druck vor allem dann, wenn sie rechtzeitig genug liefert und nicht teurer ist als der bisherige Einkauf.\n- **D:** Die Musterlösung kommt wie du zu mehreren Zentren, hält aber auch das Gegenteil für gut begründbar.\n\n**Wie es weitergehen kann:** Zuerst sind **15 Lernkarten** dieser Einheit fällig. Danach folgt das Thema **„Zivile Konfliktbearbeitung erklären“**.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7135617d-666a-5a44-aed3-15103d1c75bf",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 15,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 23.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Halbjahr (Q3) sind 15 Lernkarten fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du zurück bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 15,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a47fd86-7937-5c14e-14e7-19453dce02c9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "politics-economics-q3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 12,
+    "storedRatings": 12,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus diesem Halbjahr sind noch 3 Lernkarten fällig. Übe sie in der Kartenansicht und schreib mir dann „weiter“. Danach geht es mit deinem Lernziel zur zivilen Konfliktbearbeitung weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a47fd86-7937-5c14e-14e7-19453dce02c9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "politics-economics-q3",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zivile Konfliktbearbeitung erklären\n\nEs geht darum, wie man einen Streit ohne militärische Mittel bearbeiten kann und welche Methode in welcher Phase passt.\n\n**Ein Fall zum Einstieg:** Im Modellland Meran teilen sich zwei Dörfer einen großen Backofen. Im Krieg standen sie auf verschiedenen Seiten. Jetzt erzählt ein Müller, das andere Dorf wolle den Ofen für sich allein haben. Einige Leute wollen noch heute Nacht das Tor verriegeln. Gewalt hat es noch keine gegeben. Eine Frau ist in beiden Dörfern als Schlichterin anerkannt.\n\n**Was würdest du ihr raten, heute noch zu tun, und warum?** Eine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Phasen an diesem Fall.\n\nFalls du an diesem Lernziel schon einmal gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a47fd86-7937-5c14e-14e7-19453dce02c9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde ihr raten, noch heute Leute aus beiden Dörfern an einen Tisch zu holen, das Gerücht des Müllers gemeinsam zu prüfen und zu vereinbaren, dass bis dahin niemand das Tor verriegelt. Solange es noch keine Gewalt gibt, lässt sich eine Eskalation wahrscheinlich am leichtesten durch Reden und Vermitteln verhindern.",
+   "coach": [
+    "Das ist ein passender Vorschlag. Du setzt an, bevor Gewalt ausbricht: Das ist **Prävention**. Dein Gespräch hat auch einen klaren Zweck, nämlich das Gerücht zu prüfen, und die Absprache zum Tor verschafft dafür Zeit.\n\nOffen bliebe: Selbst wenn sich das Gerücht als falsch herausstellt, kann weiter strittig sein, wer wann backen darf.\n\nJetzt ein neuer Fall, in dem es schwieriger wird:\n\nIm Modellland Ondar erinnern zwei Vereine an Menschen, die im Krieg auf verschiedenen Seiten ums Leben kamen. Beide planen einen Gedenkzug durch dieselbe enge Straße. Ein Mitarbeiter eines Friedensprojekts hat Erfahrung mit Vermittlung, und beide Vereine vertrauen ihm.\n\n**a)** Am Morgen der Gedenkzüge greifen einzelne Teilnehmende die andere Gruppe an. Die Vereinsleitungen wollen die Züge fortsetzen. Sie lehnen ein gemeinsames Treffen ab, sind aber zu getrennten Gesprächen bereit. Entwirf für den Vermittler ein Vorgehen mit einem konkreten Ziel und begründe, zu welcher Phase des Konflikts es passt.\n\n**b)** Ein Jahr später gibt es ein Verfahren, mit dem beide Vereine vor jedem Gedenktag Einwände gegen die geplanten Wege vorbringen können. Welches Problem wollten die Beteiligten damit über den einzelnen Gedenktag hinaus lösen? Erkläre, warum diese Regel zugleich zu zwei Phasen passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Gewalt hat begonnen, also geht es nicht mehr nur um Prävention, sondern um **Deeskalation in der akuten Phase**. Konkretes Ziel: Heute gibt es keine weiteren Angriffe, und die Gruppen treffen nicht aufeinander.\n\nVorgehen:\n1. Der Vermittler spricht sofort getrennt mit beiden Vereinsleitungen und pendelt zwischen ihnen. Ein gemeinsames Treffen erzwingt er nicht.\n2. Er schlägt vor, dass die Züge zeitlich versetzt oder auf getrennten Wegen gehen, sodass beide gedenken können und keiner verzichten muss.\n3. Beide Leitungen benennen eigene Ordner, die gewaltbereite Teilnehmende zurückhalten, und sagen zu, bei neuen Angriffen den Zug zu stoppen.\n\nWenn die Angriffe trotzdem weitergehen, reicht Vermittlung allein nicht, dann müsste die Polizei die Gruppen trennen.\n\n**b)** Das Problem ist, dass der Streit um die Wege jedes Jahr wiederkommt und es bisher keinen geregelten Weg gab, Einwände vorher zu klären. Dann entlädt er sich erst auf der Straße.\n\nDie Regel passt zur **Nachsorge**, weil sie nach der Gewalt das Verhältnis der Vereine bearbeitet und eine dauerhafte Form schafft, miteinander umzugehen. Sie passt auch zur **Prävention**, weil Konflikte über die Wege vor dem nächsten Gedenktag erkannt und gelöst werden können, bevor es wieder eskaliert. Eine Garantie ist das aber nicht, weil beide Seiten das Verfahren auch wirklich nutzen und Ergebnisse akzeptieren müssen.",
+   "coach": [
+    "Stark gelöst. **„Zivile Konfliktbearbeitung erklären“ ist damit gemeistert und gespeichert.**\n\n- **Vorbeugen:** Beim Backofen hast du mit dem gemeinsamen Gespräch angesetzt, bevor Gewalt ausbrach, um das Gerücht zu prüfen.\n- **Akute Phase:** Du hast getrennte Gespräche mit Pendelvermittlung entworfen, passend zur Absage eines gemeinsamen Treffens, und ein klares Tagesziel genannt. Auch die Grenze stimmt: Bei anhaltender Gewalt reicht Vermittlung allein nicht.\n- **Dauerhafte Regel:** Du hast erklärt, warum sie zugleich der Nachbereitung und der Prävention dient und dass sie nur wirkt, wenn beide sie nutzen.\n\nZum Begriff: Was du „Deeskalation in der akuten Phase“ nennst, heißt hier **Konfliktmanagement**. Statt „Nachsorge“ steht hier „Nachbereitung“.\n\nAls Nächstes käme **„Hilfe für Polizei und Justiz einordnen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e665935-2762-57493-0fc0-228fd40271f0",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg ist gespeichert. Wenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu, da eine Lernsitzung nur 24 Stunden gilt. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hilfe für Polizei und Justiz einordnen\n\nEs geht um drei Fragen, wenn ein anderes Land bei Polizei und Gerichten hilft: **In welche Phase des Konflikts gehört die Hilfe? Was bewirkt sie? Woran kann sie scheitern?**\n\n**Die drei Phasen**\n- **Prävention:** Gewalt soll gar nicht erst ausbrechen.\n- **Konfliktmanagement:** Die Gewalt läuft und soll eingedämmt werden.\n- **Nachbereitung:** Nach dem Konflikt wird wieder aufgebaut, damit er nicht erneut ausbricht.\n\nEntscheidend ist die konkrete Aufgabe in ihrer Situation. „Polizeiausbildung“ kann je nach Lage in jede der drei Phasen gehören.\n\n**Ein Beispiel:** Nach dem Krieg in Liberia half die UN-Mission UNMIL, die nationale Polizei wieder aufzubauen, und unterstützte Gerichte bei der Aktenführung. 2017 leitete die liberianische Polizei selbst die Sicherung der Wahlen. Beim Ende der Mission fehlte aber die gesetzlich vorgesehene zivile Polizeiaufsicht noch, also eine Kontrolle der Polizei durch Stellen außerhalb der Polizei.\n\n**Deine erste Einschätzung:** Jemand sagt: „Die Polizei kann die Wahl sichern, also funktioniert in Liberia jetzt der Rechtsstaat.“ Was hältst du davon, und warum?\n\nEine erste Idee reicht. Wenn du lieber erst mehr erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a47fd86-7937-5c14e-14e7-19453dce02c9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich halte den Schluss für zu weit: Dass die Polizei 2017 die Wahl sichern konnte, zeigt, dass sie eine wichtige Aufgabe selbst übernehmen kann, aber noch keinen funktionierenden Rechtsstaat. Dazu müsste die Polizei auch selbst kontrolliert werden (die zivile Aufsicht fehlte noch) und die Gerichte müssten unabhängig und verlässlich arbeiten.",
+   "coach": [
+    "Das ist richtig, und gut begründet. Du trennst zwischen dem, was belegt ist (die Polizei konnte eine Aufgabe selbst übernehmen), und dem, was daraus nicht folgt. Mit der fehlenden Aufsicht und den unabhängigen Gerichten nennst du auch zwei Stellen, an denen es haken kann.\n\nJetzt wendest du das auf einen neuen Fall an, in dem du auch die Phase bestimmen und die Wirkung der Hilfe erklären musst.\n\n### Wer prüft die Festnahmen?\n\nIm Modellland Surin kommt es bei einem Streit um die Verteilung von Brennstoff täglich zu Angriffen. Die Polizei nimmt Menschen fest. Oft weiß das zuständige Gericht tagelang nichts davon. Angehörige versammeln sich vor den Wachen. Einige drohen, die Türen aufzubrechen.\n\nAuf Bitte der Regierung helfen Fachkräfte aus dem Ausland. Eine Polizeiausbilderin übt mit den Wachen, jede Festnahme mit Zeitpunkt und Grund zu erfassen und dem Gericht sofort zu melden. Ein Richter hilft dem Gericht, einen Dienst einzurichten, der Meldungen auch nachts prüft. Über die Haft entscheiden ausschließlich die örtlichen Gerichte. Der Polizeichef kündigt an, er werde Anordnungen zur Freilassung nur befolgen, wenn er sie selbst für richtig halte.\n\n**a)** Ordne beide Hilfen nach ihrem unmittelbaren Ziel einer Phase des Konflikts zu. Erkläre, wie sie zusammen die Gefahr vor den Wachen verringern könnten.\n\n**b)** Ein ausländischer Geldgeber will nur die Polizeiausbildung bezahlen. Erkläre aus der Sicht einer festgenommenen Person, welche Lücke dann trotz sofortiger Meldung bleiben kann. Prüfe auch, ob beide Hilfen zusammen diese Person sicher vor ungerechtfertigter Haft schützen.\n\n**c)** Nach einiger Zeit meldet das Gericht, dass es über alle nächtlichen Festnahmen noch in derselben Nacht entschieden hat. Nenne zwei Angaben, mit denen du prüfen kannst, wie lange die Betroffenen nach der gerichtlichen Anordnung auf ihre Freilassung warten mussten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Phase und Wirkung**\n\nBeide Hilfen gehören zum **Konfliktmanagement**. Die Gewalt läuft schon (tägliche Angriffe), und beide sollen unmittelbar verhindern, dass sie sich vor den Wachen weiter zuspitzt. Nachbereitung ist es nicht, weil der Konflikt noch nicht vorbei ist.\n\nZusammen wirken sie als Kette: Die Polizei erfasst Zeitpunkt und Grund und meldet die Festnahme sofort, und das Gericht prüft sie auch nachts. So verschwindet niemand tagelang ohne Kontrolle, und unbegründete Haft kann schnell beendet werden. Wenn die Angehörigen davon erfahren und dem Verfahren trauen, haben sie weniger Grund, die Türen aufzubrechen. Sicher ist das aber nicht, und der Streit um den Brennstoff ist damit auch nicht gelöst.\n\n**b) Nur Polizeiausbildung**\n\nAus Sicht der festgenommenen Person: Ihre Festnahme wird zwar sofort gemeldet, aber nachts liest oder prüft das vielleicht niemand. Sie sitzt dann weiter in Haft, bis jemand beim Gericht Zeit hat, auch wenn es keinen ausreichenden Grund gibt. Die Meldung allein ist noch keine Prüfung.\n\nAuch beide Hilfen zusammen schützen sie **nicht sicher**. Der Polizeichef will Freilassungen nur befolgen, wenn er sie selbst richtig findet. Dann entscheidet am Ende die Polizei und nicht das Gericht. Es müsste also durchgesetzt werden, dass die Anordnungen verbindlich sind, zum Beispiel durch die Regierung oder eine Aufsicht außerhalb der Polizei.\n\n**c) Zwei Angaben**\n\n1. Zeitpunkt, an dem das Gericht die Freilassung angeordnet hat\n2. Zeitpunkt, an dem die Person tatsächlich freigelassen wurde\n\nBeides braucht man für jede einzelne Person. Die Differenz ist die Wartezeit, z. B. Anordnung um 1 Uhr und Entlassung um 9 Uhr ergibt 8 Stunden (ausgedachte Zahlen). Wer noch nicht frei ist, muss mitgezählt werden, sonst sieht das Ergebnis zu gut aus. Dass „in derselben Nacht entschieden“ wurde, sagt darüber nämlich noch nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **„Hilfe für Polizei und Justiz einordnen“ hast du nach meiner Einschätzung sicher drauf, und das ist gespeichert.**\n\n- **Phase:** Du begründest das Konfliktmanagement mit den laufenden Angriffen und grenzt es von der Nachbereitung ab.\n- **Wirkung:** Du erklärst Meldung und Prüfung als Kette und behauptest nicht, dass damit der Brennstoffstreit gelöst wäre.\n- **Grenzen:** Du erkennst beide Lücken, die fehlende Prüfung in der Nacht und den Polizeichef, der Anordnungen nicht als verbindlich behandelt.\n- **Wartezeit:** Deine zwei Zeitpunkte sind genau richtig. Stark ist, dass du auch die noch Inhaftierten mitzählen willst.\n\nEine kleine Ergänzung zu b): Selbst wenn die Polizei alle Anordnungen befolgt, kann das Gericht falsch entscheiden, etwa wenn die Richter unter Druck stehen. Die richterliche Unabhängigkeit hattest du in deiner ersten Antwort schon genannt.\n\nAls Nächstes käme **„Ein Friedensprojekt beurteilen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec4cabf2-18ff-5b522-6a8b-a8d8933be1bd",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Friedensprojekt beurteilen\n\nNach Galtung heißt **negativer Frieden**, dass keine direkte Gewalt herrscht. **Positiver Frieden** verlangt mehr: Auch **strukturelle Gewalt** bleibt aus, also vermeidbare Benachteiligung, die in Regeln oder Einrichtungen steckt. Bei einem Projekt trennst du dann zwei Dinge: Was **soll** es bewirken, und was ist tatsächlich **belegt**?\n\n**Der Fall:** Im Modellland Belan sind Plätze in Lehrwerkstätten frei. Jugendliche aus den Dörfern jenseits des Flusses dürfen sich trotzdem nicht bewerben, weil der Werkstattrat nur Leute aus dem eigenen Bezirk annimmt. Eine ausländische Entwicklungsorganisation und die Gemeinden bezahlen eine Fähre. Beide Flussufer erhalten gleich viele Stimmen im Rat, und der neue Rat öffnet die Bewerbung für alle Dörfer.\n\nDie Tabelle zeigt, welcher Anteil eines Schuljahrgangs im folgenden Herbst eine Ausbildung beginnt (Modelldaten):\n\n| Dörfer | vorher | nachher |\n|---|---|---|\n| bisher ausgeschlossen, mit Projekt | 22 % | 43 % |\n| ähnliches Gebiet ohne Projekt | 21 % | 29 % |\n\n**Deine erste Einschätzung:** Was kann man dem Projekt anhand der Tabelle als Wirkung zuschreiben, und spricht das für einen Beitrag zum positiven Frieden?\n\nEin erster Ansatz reicht. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Dem Projekt kann man nicht die ganzen 21 Prozentpunkte zuschreiben, sondern nur etwa 13 (43 − 22 = 21, minus den Anstieg ohne Projekt von 29 − 21 = 8), falls sich beide Gebiete sonst ähnlich entwickelt hätten. Das spricht für einen Beitrag zum positiven Frieden, weil eine in den Regeln steckende Benachteiligung abgebaut wurde, beweist aber noch keinen Frieden insgesamt, und die Tabelle trennt auch nicht, wie viel an der Fähre und wie viel an der neuen Ratsregel liegt.",
+   "coach": [
+    "Das stimmt. Du rechnest den allgemeinen Anstieg heraus und nennst die Annahme, unter der die 13 Prozentpunkte gelten. Auch dein Urteil ist passend begrenzt: Beitrag ja, „jetzt herrscht Frieden“ nein.\n\nEine Schärfung: Die Benachteiligung lässt sich genau benennen. Es waren Plätze frei, aber eine Regel versperrte den Zugang, der Nachteil war also vermeidbar.\n\nPrüfe das jetzt an einem neuen Fall, bei dem die Befunde weniger eindeutig sind.\n\n### Was verrät ein gemeinsamer Geldtopf?\n\nIn Lofa County in Liberia unterstützte ein Programm von 2006 bis 2008 den gemeinschaftlichen Wiederaufbau. Gemeinden erhielten Geld und konnten über gemeinsame Vorhaben mitentscheiden. Das Los bestimmte 42 Dorfverbünde für das Programm. Weitere 41 bildeten die Vergleichsgruppe ohne Programm.\n\nIm Sommer 2008 erhielten Teilnehmende in einem Versuch Geld. Sie konnten es behalten oder für ein Gemeinschaftsprojekt geben. In gemischten Gruppen aus Programmorten gaben die Beteiligten mehr als in gemischten Gruppen aus Vergleichsorten. Bei Gruppen, die nur aus Frauen bestanden, zeigte sich kein solcher Effekt.\n\nBefragte aus Programmorten äußerten mehr Vertrauen in die örtliche Führung. Sie berichteten fast ebenso häufig von Spannungen, aber seltener davon, dass ein Streit gewaltsam wurde. Eine vertiefte Untersuchung von 2015 fand für die höheren Beiträge stärkere Hinweise darauf, dass es besser gelang, Menschen zum Mitmachen zu bewegen, als darauf, dass das Vertrauen gewachsen war.\n\n*Grundlage sind der Forschungsbericht vom Dezember 2008 und die vertiefte Analyse von 2015 zum gemeinschaftlichen Wiederaufbau in Lofa County.*\n\n**a)** Erkläre, warum die Auslosung für die Untersuchung hilfreich ist. Formuliere den Befund aus dem Versuch so, dass seine Reichweite erkennbar bleibt.\n\n**b)** Eine Projektleiterin sagt: „An den Beiträgen sehen wir, dass die Mitbestimmung allein das Vertrauen der Menschen gestärkt hat.“ Prüfe den Satz. Unterscheide dabei den Versuch von der Befragung.\n\n**c)** Beurteile mit Galtungs Friedensbegriffen, was die Angaben über den Frieden in den Programmorten aussagen. Nenne eine zusätzliche Beobachtung, mit der sich ein Beitrag zum positiven Frieden gezielter prüfen ließe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Auslosung und Befund**\n\nWeil das Los entschieden hat, sind sich die 42 Programm- und die 41 Vergleichsverbünde vor Beginn im Durchschnitt wahrscheinlich ähnlich. Das Programm ging also nicht gezielt an Orte, die schon vorher besser zusammengearbeitet haben. Spätere Unterschiede kann man deshalb eher dem Programm zuschreiben.\n\nBefund: Im Versuch im Sommer 2008 in Lofa County gaben **gemischte Gruppen** aus Programmorten mehr für ein Gemeinschaftsprojekt als gemischte Gruppen aus Vergleichsorten. Bei reinen Frauengruppen zeigte sich dieser Effekt nicht. Das sagt noch nichts darüber, ob es woanders oder Jahre später auch so ist.\n\n**b) Der Satz der Projektleiterin**\n\nDer Satz geht zu weit, aus drei Gründen:\n\n- **„Mitbestimmung allein“:** Die Programmorte bekamen Geld, Mitentscheidung und gemeinsame Vorhaben als Paket. Die Auslosung prüft das ganze Programm und trennt die Teile nicht.\n- **Versuch:** Er misst, wie viel Leute geben, also Verhalten, und nicht direkt das Vertrauen. Man kann auch mehr geben, weil man besser zum Mitmachen mobilisiert wird. Dafür fand die Analyse von 2015 stärkere Hinweise als für mehr Vertrauen.\n- **Befragung:** Dort äußerten die Leute mehr Vertrauen in die **örtliche Führung**. Das ist eine Selbstauskunft und nicht dasselbe wie Vertrauen der Menschen untereinander.\n\nBesser wäre: „In den Programmorten gaben gemischte Gruppen mehr, und Befragte äußerten mehr Vertrauen in die örtliche Führung.“\n\n**c) Frieden nach Galtung**\n\n*Negativer Frieden:* Dass seltener berichtet wird, ein Streit sei gewaltsam geworden, spricht für weniger direkte Gewalt. Es heißt aber nicht, dass es keine Gewalt mehr gibt. Spannungen wurden fast genauso oft berichtet, und es sind nur Angaben von Befragten.\n\n*Positiver Frieden:* Das ist damit noch nicht belegt. Mehr Beiträge und mehr Vertrauen in die Führung zeigen nicht, dass eine Benachteiligung in Regeln oder Einrichtungen abgebaut wurde. Die Führung könnte sogar Vertrauen genießen und trotzdem manche Gruppen ausschließen.\n\n*Zusätzliche Beobachtung:* Ich würde in Programm- und Vergleichsorten erfassen, ob Frauen und andere bisher wenig beteiligte Gruppen bei Entscheidungen über Gemeinschaftsgeld mit abstimmen und Vorschläge durchbringen können, und ob sie vom Ergebnis genauso profitieren. Am besten auch noch einige Zeit nach Programmende, um zu sehen, ob das bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **„Ein Friedensprojekt beurteilen“ hast du nach meiner Einschätzung sicher drauf, und das ist gespeichert.**\n\n- **Auslosung:** Du erklärst, warum sie den Vergleich aussagekräftig macht, und begrenzt den Befund auf gemischte Gruppen, Lofa County und den Sommer 2008.\n- **Behauptung der Projektleiterin:** Du trennst Paket und Einzelteil, Verhalten und Selbstauskunft und merkst, dass es um Vertrauen in die Führung ging.\n- **Frieden:** Du liest weniger berichtete Gewalt vorsichtig als Hinweis zum negativen Frieden und verlangst für den positiven Frieden mehr als gute Stimmung.\n- **Zusatzbeobachtung:** Mitentscheidung und Nutzen für bisher wenig Beteiligte zielen genau auf strukturelle Benachteiligung.\n\nAls Nächstes käme die Prüfungsaufgabe **„Fünf Jahre nach dem Krieg an der Küste von Sela“** mit 12 Punkten. Du bearbeitest sie allein und gibst alle Teile auf einmal ab, ohne Hilfen vorab. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9a47fd86-7937-5c14e-14e7-19453dce02c9",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fünf Jahre nach dem Krieg an der Küste von Sela\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile (A bis D) selbstständig und gib sie zusammen in einer Abgabe ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n### Material aus dem Modellland Sela\n\nFünf Jahre nach Kriegsende kann ein ausländischer Fonds nur eines der folgenden Projekte ein weiteres Jahr bezahlen. Alle kosten gleich viel. Ohne Förderung endet jeweils die Arbeit der Fachkräfte. Alle Zahlen sind Modelldaten.\n\n**Projekt Bucht.** Zwei Fischereigenossenschaften betreiben jeweils eine Flotte. Die Leitungen haben Liegezeiten vereinbart. Änderungen erreichen die Besatzungen auf See oft zu spät. Wenn deshalb Boote gleichzeitig denselben Platz beanspruchen, kommt es seit Tagen zu Angriffen. Alle Boote können mit dem Hafen funken. Beide Leitungen vertrauen einer Vermittlerin. Wie sie bei strittigen Änderungen vorgehen, ist ungeklärt.\n\n**Projekt Akten.** In einem inzwischen ruhigen Bezirk helfen ausländische Fachkräfte beim Wiederaufbau von Polizei und Gerichten. Es geht um Übergriffe während des Krieges. Ein Ermittler berichtet: „Jetzt lässt sich bei jedem Beweisstück von der Sicherstellung bis zur Übergabe ans Gericht verfolgen, wer es hatte.“ Eine Richterin sagt: „Auch nach einem Richterwechsel können wir sofort feststellen, welche Zeugen noch gehört werden müssen.“ Der Bezirkschef kann Richter wegen unerwünschter Urteile entlassen.\n\n**Projekt Kühlhaus.** Trotz freier Plätze durften nur Menschen mit altem Hafenausweis ihren Fang kühlen. Viele Rückkehrende hatten den Ausweis im Krieg verloren. Das Los bestimmte die Projektorte. Dort führten eine Entwicklungsorganisation und die Gemeinden sofort Ersatznachweise ein. Die übrigen Orte behielten die alte Regel. Erst nach der zweiten Erhebung beschlossen die Projektorte, Rückkehrenden Sitze im Kühlhausrat zu geben. Zuvor hatten sie dort keine Mitsprache.\n\nAnteil der zurückgekehrten Fischereihaushalte, denen im jeweiligen Erhebungsmonat ein Teil des Fangs verdarb:\n\n| Orte | vor Projektbeginn | ein Jahr später |\n|---|---|---|\n| mit Projekt | 49 % | 26 % |\n| ohne Projekt | 48 % | 36 % |\n\n### Aufgaben\n\n**A.** Entwickle für das Projekt Bucht zwei Schritte ziviler Konfliktbearbeitung. Erkläre, wie die Beteiligten jetzt Änderungen rechtzeitig an die Besatzungen weitergeben und nach den Angriffen dauerhaft mit strittigen Änderungen umgehen könnten. Ordne jeden Schritt einer Phase zu und begründe die Zuordnung mit dem jeweiligen Hindernis und der erwarteten Wirkung. Formuliere für den ersten Schritt eine konkrete Regel, mit der sich prüfen lässt, ob alle betroffenen Besatzungen die Änderung richtig verstanden haben.\n\n**B.** Schließe beim Projekt Akten von den beiden Berichten auf die mögliche Arbeit der ausländischen Fachkräfte zurück. Beschreibe für Polizei und Gericht jeweils eine passende Unterstützung und erkläre, was sie zur Aufarbeitung der Übergriffe beiträgt. Ordne den Wiederaufbau begründet einer Phase zu. Erkläre, woran trotz beider Fortschritte ein faires Verfahren scheitern kann. Erkläre für einen der Fortschritte, wie er auch ohne ausländische Hilfe zustande gekommen sein könnte.\n\n**C.** Die Leitung des Projekts Kühlhaus erklärt: „Allein durch die Mitsprache sank der Anteil der Haushalte, denen Fang verdarb. Damit ist der positive Frieden für die Rückkehrenden erreicht.“ Beurteile beide Aussagen. Erkläre dazu mit Galtungs Begriff des positiven Friedens, was die beiden Maßnahmen jeweils bewirken sollen. Schätze anhand beider Veränderungen die Wirkung des Projekts in Prozentpunkten. Begründe mit dem zeitlichen Ablauf, welcher Bestandteil den geschätzten zusätzlichen Rückgang erklären kann. Nenne eine Beobachtung, an der sich später erkennen ließe, ob Rückkehrende durch ihre Ratssitze tatsächlich Einfluss auf die Regeln nehmen.\n\n**D.** Empfiehl dem Fonds eines der drei Projekte zur weiteren Förderung. Stelle dem stärksten Grund für deine Wahl einen starken Grund für ein anderes Projekt gegenüber. Stütze beide Gründe auf das Material. Unterscheide dabei, welche Folgen einer weiteren Förderung zu erwarten sind und wie sicher diese Erwartungen sind. Begründe anhand eines ausdrücklich genannten Wertes, warum ein Grund schwerer wiegt. Nenne eine konkrete Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Projekt Bucht**\n\n*Schritt 1: Funkregel mit Rückmeldung (Konfliktmanagement)*\n\nDas Hindernis ist, dass Änderungen zu spät bei den Besatzungen ankommen, während die Angriffe laufen. Eine gemeinsame Funkstelle am Hafen, betreut von der Vermittlerin, gibt jede Änderung an beide Flotten durch.\n\nRegel: „Jede Änderung bekommt eine Nummer. Jedes betroffene Boot wiederholt über Funk in eigenen Worten Nummer, Liegeplatz, Beginn und Ende. Die Funkstelle hakt das Boot erst ab, wenn alles stimmt, sonst erklärt sie es erneut. Die Änderung gilt erst, wenn alle betroffenen Boote abgehakt sind. Bis dahin bleibt der alte Plan.“\n\nPrüfen lässt sich das an der Liste der betroffenen und der abgehakten Boote. Die erwartete Wirkung ist, dass nicht mehr zwei Boote denselben Platz für ihren halten und es dadurch weniger Anlässe für Angriffe gibt.\n\n*Schritt 2: Vereinbartes Verfahren für strittige Änderungen (Nachbereitung)*\n\nDas Hindernis ist, dass ungeklärt ist, was bei Streit passiert. Beide Leitungen und Vertreter der Besatzungen legen mit der Vermittlerin schriftlich fest: Einspruch innerhalb einer Frist, gemeinsames Gespräch, bis zur Einigung gilt der alte Plan, und für dringende Fälle wie Sturm oder Motorschaden ein fester Ausweichplatz. Das setzt nach den Angriffen an und soll verhindern, dass sie wiederkommen (damit hat es auch einen vorbeugenden Zweck). Weil beide Leitungen der Vermittlerin vertrauen, halte ich eine Einigung für möglich, aber nicht für sicher.\n\n**B. Projekt Akten**\n\n*Polizei:* Die Fachkräfte könnten Ermittler darin geschult haben, Beweisstücke zu nummerieren, sicher zu lagern und jede Übergabe mit Datum und Unterschrift festzuhalten. So lässt sich vor Gericht zeigen, dass ein Beweis zu einem Übergriff nicht vertauscht oder verändert wurde.\n\n*Gericht:* Sie könnten beim Aufbau einer Aktenführung geholfen haben, mit einer Liste je Verfahren, welche Zeugen gehört sind und welche noch nicht. So gehen bei einem Richterwechsel keine Aussagen unter und Verfahren können weitergehen.\n\n*Phase:* Nachbereitung, weil der Bezirk inzwischen ruhig ist, Taten aus dem Krieg aufgearbeitet und die Einrichtungen wieder aufgebaut werden, damit der Konflikt nicht erneut ausbricht.\n\n*Woran es scheitern kann:* Der Bezirkschef kann Richter wegen unerwünschter Urteile entlassen. Dann sind die Richter nicht unabhängig und könnten aus Angst Beschuldigte freisprechen oder verurteilen, wie er es will. Saubere Beweise und gute Akten helfen dagegen nicht.\n\n*Ohne ausländische Hilfe:* Eine erfahrene Gerichtsschreiberin aus dem Bezirk könnte selbst ein Zeugenverzeichnis eingeführt haben, etwa nach dem Vorbild der Akten von vor dem Krieg. Die beiden Berichte zeigen nur den Fortschritt, nicht wer ihn bewirkt hat.\n\n**C. Projekt Kühlhaus**\n\n*Wirkung:*\n- Mit Projekt: 49 − 26 = 23 Prozentpunkte Rückgang\n- Ohne Projekt: 48 − 36 = 12 Prozentpunkte Rückgang\n- Geschätzte Wirkung: 23 − 12 = **11 Prozentpunkte** zusätzlicher Rückgang\n\nProbe: Mit dem Trend von ohne Projekt hätte man 49 − 12 = 37 % erwartet, gemessen sind 26 %, also 11 weniger.\n\nDas gilt unter der Annahme, dass sich die ausgelosten Orte ohne Projekt wie die übrigen entwickelt hätten. Die Auslosung und die ähnlichen Startwerte sprechen dafür. Gemessen wurde aber nur je ein Erhebungsmonat.\n\n*Erste Aussage („allein durch die Mitsprache“):* Sie ist falsch. Die Sitze wurden erst nach der zweiten Erhebung beschlossen und können den bis dahin gemessenen Rückgang nicht erklären. Erklären können ihn die sofort eingeführten Ersatznachweise. Außerdem sind nicht die ganzen 23 Punkte dem Projekt zuzurechnen.\n\n*Zweite Aussage („positiver Frieden erreicht“):* Sie geht zu weit. Die Ersatznachweise sollen strukturelle Gewalt abbauen: Plätze waren frei, aber eine Regel schloss Menschen aus, die ihren Ausweis im Krieg verloren hatten. Die Ratssitze sollen bewirken, dass Rückkehrende über solche Regeln mitentscheiden und nicht wieder übergangen werden. Das ist ein Beitrag zum positiven Frieden, aber nicht dessen Erreichen. Noch 26 % hatten verdorbenen Fang, andere Benachteiligungen sind nicht untersucht, und ob die Sitze etwas ändern, weiß man noch nicht.\n\n*Beobachtung:* In den Ratsprotokollen nachsehen, ob Rückkehrende eigene Anträge zu Zugangs- oder Gebührenregeln einbringen und ob diese beschlossen und angewendet werden, auch gegen anfänglichen Widerspruch.\n\n**D. Empfehlung: Projekt Bucht**\n\n*Stärkster Grund:* Dort gibt es seit Tagen Angriffe, also akute direkte Gewalt. Funk und eine von beiden anerkannte Vermittlerin sind vorhanden, ein weiteres Jahr Fachkräfte kann daher schnell ansetzen. Die Wirkung ist plausibel, aber nicht erprobt. Es gibt keine Vergleichsdaten, und das Verfahren für Streitfälle fehlt noch.\n\n*Starker Grund für das Kühlhaus:* Hier ist die Wirkung am besten belegt (Auslosung, 11 Punkte weniger Haushalte mit verdorbenem Fang), und es geht um die Lebensgrundlage von Rückkehrenden. Allerdings belegt das die bisherige Arbeit. Die Ersatznachweise sind schon eingeführt, und wie viel ein weiteres Jahr zusätzlich bringt, ist unsicherer. Vermutlich hilft es, die Ratssitze mit Leben zu füllen, belegt ist das nicht.\n\n*Abwägung:* Für mich wiegt der Schutz von Leben und körperlicher Unversehrtheit am schwersten. Verletzungen durch Angriffe lassen sich nicht rückgängig machen und können zu weiterer Gewalt führen. Deshalb nehme ich die größere Unsicherheit beim Projekt Bucht in Kauf.\n\n*Bedingung:* Wenn die beiden Genossenschaften die Funkregel und ein Streitverfahren schon selbst eingeführt hätten und es seit mehreren Wochen keine Angriffe mehr gäbe, würde ich das Kühlhaus wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). „Fünf Jahre nach dem Krieg an der Küste von Sela“ ist damit nach meiner Bewertung gemeistert und gespeichert. Das ist eine sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Bucht | 3 / 3 | Beide Schritte sind praktikabel und am Hindernis begründet. Deine Funkregel ist überprüfbar, und du regelst auch, was bis zur Bestätigung gilt. |\n| **B** Akten | 3 / 3 | Du schließt aus beiden Berichten auf passende Hilfen, benennst die Entlassungsmacht als Risiko und gibst einen plausiblen Weg ohne ausländische Hilfe an. |\n| **C** Kühlhaus | 3 / 3 | Die 11 Prozentpunkte stimmen, samt Annahme. Du nutzt den zeitlichen Ablauf richtig und trennst Absicht, Wirkung und positiven Frieden. |\n| **D** Empfehlung | 3 / 3 | Du wägst zwei belegte Gründe nach ihrer Sicherheit ab, nennst den Wert und eine klare Bedingung. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Sie ordnet das dauerhafte Verfahren ebenfalls der Nachbereitung zu und sieht darin zugleich Prävention, wie du.\n- **C:** Ein Punkt zum Schärfen, ohne Abzug: Dass noch 26 % verdorbenen Fang hatten, belegt allein keine strukturelle Gewalt. Dafür müsste man wissen, ob dieser Verderb vermeidbar wäre und an Regeln oder Einrichtungen liegt.\n- **D:** Auch das Kühlhaus oder die Akten wären mit guter Begründung voll gewertet worden. Bei den Akten könnte man etwa mit drohendem Beweisverlust argumentieren, müsste aber die abhängigen Gerichte mitbedenken.\n\nAls Nächstes käme **„Ein internationales Regime beurteilen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5acb41db-d45a-54a4-ad9e-1d9d74881684",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eef18ee1-232a-5eeef-4443-0e55464bd632",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 23.3
+   }
+  }
+ ]
+}

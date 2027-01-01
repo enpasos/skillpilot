@@ -1,0 +1,1177 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ab62a44b-0bab-5875-a475-fbc1082c2b47",
+ "label": "what-makes-a-democracy",
+ "title": "Woran man Demokratie erkennt",
+ "taskId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+ "contentSha256": "sha256:b9493eeb947ed25a6856e8e37b6910026dd2831ec6bc3ac83ef9cfc7faa07e9a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:07b04866c5d646cc8c52d8a1c36cd6ae02c2195c81bac175f94d36b2aa040754",
+   "sha256": "sha256:d04802245b20574e0e72d468736332820ac83e38eb76d4694bd31377fe738a4a",
+   "bytes": 484908,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+     "completed": true,
+     "turn": 42,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+     "completed": true,
+     "turn": 46,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+     "completed": true,
+     "turn": 50,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+     "completed": true,
+     "turn": 54,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 47,
+   "conversation": 9,
+   "stoppedAtGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 48,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5afc0a107840608c7b4d6363a457b5ef09618ef641256287ea0878cd4ec85355",
+    "rubricRevision": "sha256:07863d35fd7fc556612c2e42da07b748b27421f1f319dbc6a4e9e9858547df1e",
+    "fingerprint": "sha256:94c00b3976aaff1d2edc38f122065dcaaf1c5eb255117c9a7537ae0198a4de04",
+    "passedAt": "2027-01-01T11:28:50.858998Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 55,
+   "taskCoverage": 1,
+   "handedInTurn": 56,
+   "evaluatedInTurn": 56,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 56,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 56,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5afc0a107840608c7b4d6363a457b5ef09618ef641256287ea0878cd4ec85355",
+    "rubricRevision": "sha256:07863d35fd7fc556612c2e42da07b748b27421f1f319dbc6a4e9e9858547df1e",
+    "fingerprint": "sha256:94c00b3976aaff1d2edc38f122065dcaaf1c5eb255117c9a7537ae0198a4de04",
+    "passedAt": "2027-01-01T11:28:50.858998Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+   "toTitle": "Die Wahlgrundsätze anwenden",
+   "to": {
+    "block": "from-votes-to-seats",
+    "unitId": "e9b1240d-224c-5a81-91ae-ae830de89d44"
+   },
+   "turn": 56,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:25:28.108Z",
+   "endedAt": "2027-01-01T11:26:54.586Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:26:55.338Z",
+   "endedAt": "2027-01-01T11:28:56.308Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d": "Demokratie und Diktatur unterscheiden",
+  "cf58ee2d-f164-51b2-8de8-c314a947057f": "Mehrheit und Schutz der Minderheit erklären",
+  "9de55616-78dc-57a1-bb7f-83f50513d613": "Grundentscheidungen des Grundgesetzes zuordnen",
+  "7aaeb8a4-3175-528d-afa2-bca0964a38a7": "Eine Diktatur untersuchen",
+  "90409099-d00d-5c79-a3e0-cd9a10f996f1": "Zwei Inselstaaten und der Streit um die Fähren",
+  "d9954223-eba2-5c99-900c-e9764f7b13ff": "Die Wahlgrundsätze anwenden",
+  "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43": "Ein Herz vor der Kinderklinik",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.795,
+  "learnerUsd": 0.1516,
+  "totalUsd": 0.9466
+ },
+ "startedAt": "2027-01-01T11:25:28.108Z",
+ "finishedAt": "2027-01-01T11:28:56.308Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Grundrechte und Konflikt**\n\n- **Versammlungsfreiheit, Art. 8 Abs. 1 GG:** Sie schützt die Teilnehmenden der Jugendgruppe, die alle Deutsche sind.\n- **Recht auf Leben und körperliche Unversehrtheit, Art. 2 Abs. 2 GG:** Es schützt jeden, hier das schwer kranke Kind im Rettungswagen.\n\nMerkmale von Art. 8 Abs. 1: Die Teilnehmenden sind Deutsche. Sie kommen mit einem gemeinsamen Zweck zusammen (Protest gegen die Schließung), also ist es eine Versammlung. Sie sind friedlich und ohne Waffen. Anmeldung oder Erlaubnis sind nach dem Grundgesetz nicht nötig.\n\nFür das Kind bedeutet die Aktion: Steht die Gruppe auf der Fahrbahn, kommt der Rettungswagen erst verzögert zur Notaufnahme. Das gefährdet die Gesundheit des Kindes und vielleicht sogar sein Leben.\n\nBeschränkbar ist die Kundgebung nach **Art. 8 Abs. 2 GG**, weil sie unter freiem Himmel stattfindet. Das Gesetz dafür ist hier das Versammlungsgesetz NRW.\n\n**B. Unmittelbare Gefahr**\n\nRückwärts gedacht: schwerer Gesundheitsschaden ← Behandlung beginnt zu spät ← Rettungswagen muss mehrere Minuten warten ← Fahrbahn ist nicht sofort frei ← alle stehen mit offenen Schirmen auf der einzigen Zufahrt ← geplante Aktion.\n\nDie Probe hat gezeigt, dass das Räumen mehrere Minuten dauert. Sie hat nicht gezeigt, dass schon ein Kind geschädigt wurde. Für morgen wird erwartet, dass während der Kundgebung ein Rettungswagen kommt, und die Ärztin sagt, dass die Verzögerung sehr wahrscheinlich schwer schadet. Damit ist ein Schaden für ein wichtiges Gut in nächster Zeit sehr wahrscheinlich. Es liegt also eine unmittelbare Gefahr nach § 13 Abs. 1 vor, auch wenn die Gruppe friedlich ist.\n\nDie Gefahr entfiele, wenn die Zufahrt durchgehend frei bleibt, also niemand auf der Fahrbahn steht. (Eine zweite, getrennte Zufahrt zur Notaufnahme würde auch helfen, die gibt es aber nicht.)\n\n**C. Rechtsschutz**\n\nDie Anordnung kommt von einer Behörde, also von der öffentlichen Gewalt. Die Veranstalterin kann geltend machen, dass sie in ihrer Versammlungsfreiheit verletzt ist. Nach Art. 19 Abs. 4 GG steht ihr deshalb der Rechtsweg offen. Beim **Verwaltungsgericht** kann sie mit der **Anfechtungsklage** (§ 42 Abs. 1 VwGO) die Aufhebung der Wiesenpflicht verlangen.\n\nDie Klage allein hilft nicht rechtzeitig: Normalerweise hätte sie aufschiebende Wirkung (§ 80 Abs. 1), die entfällt hier aber wegen der angeordneten sofortigen Vollziehung (§ 80 Abs. 2 Satz 1 Nr. 4). Die Beratung ist schon morgen, und ein Urteil kommt bis dahin nicht.\n\nEilantrag nach § 80 Abs. 5: „Ich beantrage, die aufschiebende Wirkung meiner Klage teilweise wiederherzustellen, und zwar für die Beschränkung auf die Wiese, soweit sie uns die Nutzung des Gehwegs verbietet. Die Pflicht, die Zufahrt frei zu halten, bleibt bestehen.“\n\nNur ein Teil soll ausgesetzt werden, weil die freie Zufahrt das Kind schützt. Würde alles ausgesetzt, dürfte die Gruppe vorerst wieder auf die Fahrbahn. Die Veranstalterin muss **nicht zuerst klagen**, der Antrag ist schon vorher möglich. Die Klage braucht sie aber trotzdem für die endgültige Entscheidung.\n\n**D. Urteil**\n\n*„Die Mehrheit will ein Verbot“:* Das reicht nicht. Grundrechte schützen gerade auch Minderheiten und unbeliebte Meinungen. Eine Umfrage ist keine Gefahr für die öffentliche Sicherheit.\n\n*„Die Gesundheit geht immer vor“:* Das ist so pauschal falsch. Die Gesundheit wiegt hier sehr schwer, aber man muss zuerst prüfen, ob man beide Rechte schützen kann. Das geht hier.\n\nNach § 13 Abs. 2 ist ein Verbot nur erlaubt, wenn die Gefahr nicht anders abgewehrt werden kann. Gehweg und Wiese halten die Zufahrt frei, also gibt es mildere Mittel. Ein Verbot wäre rechtswidrig bzw. unverhältnismäßig.\n\nDie Zufahrt muss trotz des Herzens frei bleiben, weil sie der einzige Weg zur Notaufnahme ist, das Räumen mehrere Minuten dauert und ein Gesundheitsschaden vielleicht nicht mehr gutzumachen ist. Das Herz kann man dagegen auch woanders oder in anderer Form zeigen.\n\n**Empfehlung: Gehweg.**\n- Vorteil Gehweg: Die Gruppe ist direkt am Haupteingang und kann der Klinikleitung persönlich Flugblätter geben.\n- Vorteil Wiese: Das ganze Herz ist möglich und vom Eingang gut sichtbar.\n\nDer Gehweg wiegt schwerer, weil die Gruppe die Leitung **vor der Beratung** erreichen und beeinflussen will. Das geht mit persönlichem Kontakt und Argumenten am besten, und auf der Wiese kommt die Leitung gar nicht vorbei. Dafür muss die Gruppe auf das Herz verzichten. Die Zufahrt ist bei beiden Orten frei.\n\n**Änderung, die meine Empfehlung ändern würde:** Wenn es der Gruppe vor allem darum ginge, ein großes sichtbares Bild zu zeigen, zum Beispiel für Pressefotos, und nicht um das persönliche Gespräch, würde ich die Wiese empfehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDas ist eine sehr starke Arbeit. **„Ein Herz vor der Kinderklinik“ ist damit geschafft und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Grundrechtskonflikt** | 3 / 3 | Beide Rechte mit Artikel und geschützten Personen, alle Merkmale von Art. 8 Abs. 1 und der Gefahr für das Kind, dazu Art. 8 Abs. 2 mit der Begründung „unter freiem Himmel“. |\n| **B. Unmittelbare Gefahr** | 3 / 3 | Deine Rückwärtskette ist lückenlos. Du trennst klar zwischen dem Ergebnis der Probe und der Erwartung für morgen. Die zweite Zufahrt ist die gesuchte Änderung. |\n| **C. Rechtsschutz** | 3 / 3 | Richtiges Gericht und richtige Klage, sofortige Vollziehung und Termin, ein genau begrenzter Eilantrag, der auch ohne vorherige Klage möglich ist. |\n| **D. Urteil** | 3 / 3 | Beide Gründe des Anwohners widerlegt, das Verbot an § 13 Abs. 2 geprüft, Vorteile abgewogen statt nur aufgezählt und ein verändertes Ziel genannt. |\n\n**Vergleich mit der Musterlösung**\n- **Gehweg oder Wiese:** Beide Empfehlungen sind möglich, entscheidend ist die Begründung. Für die Wiese hätte gesprochen, dass die Klinikleitung die gemeinsame Botschaft der ganzen Gruppe auf einen Blick erkennt.\n- **Zufahrt in B:** „Niemand steht auf der Fahrbahn“ ändert eigentlich die Aktion, nicht die Zufahrt. Die Frage zielte auf deinen Klammersatz mit der zweiten Zufahrt. In einer Prüfung würde ich diese Antwort deshalb nach vorn stellen und ergänzen, dass die Zufahrt ebenso schnell und durchgehend frei sein muss.\n\nAls Nächstes steht **„Demokratie und Diktatur unterscheiden“** an.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+      "expectedStateVersion": 22,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Demokratie und Diktatur unterscheiden\n\nEs geht um die Frage: **Woran erkennst du, ob ein Staat wirklich demokratisch regiert wird?** Denn gewählt wird auch in manchen Diktaturen.\n\nStell dir ein erfundenes Land vor:\n\n> In Nordhafen gibt es alle vier Jahre Wahlen, und drei Parteien stehen auf dem Stimmzettel. Vor jeder Wahl entscheidet aber die Regierung, welche Parteien antreten dürfen.\n\n**Was meinst du: Ist das demokratisch? Woran machst du das fest?**\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach. Und falls du an diesem Ziel schon gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9de55616-78dc-57a1-bb7f-83f50513d613"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das ist nicht demokratisch, weil die Regierung selbst bestimmt, wer gegen sie antreten darf. Dann haben die Leute keine echte Wahl und können die Regierung vielleicht gar nicht abwählen.",
+   "coach": [
+    "**Ja, genau.** Du hast nicht nur darauf geschaut, *ob* gewählt wird, sondern ob die Leute wirklich auswählen und die Regierung wieder abwählen können. In Nordhafen fehlt diese echte Wahl, das ist ein Kennzeichen einer **Diktatur**.\n\nDie Wahl ist aber nur ein Prüfstein. Dazu kommen **Opposition, Grundrechte, freie Medien und Machtkontrolle**. Außerdem bezeichnet „Demokratie“ zweierlei: eine **Herrschaftsform** (wie der Staat regiert wird) und eine **Lebensform** (wie Menschen im Alltag miteinander entscheiden).\n\nProbier das an einem neuen Fall aus:\n\n### Wer darf im Jugendhaus zusammenkommen?\n\nZwei erfundene Länder haben jeweils ein staatliches Jugendhaus.\n\n**Land Lindenbucht.** Mehrere Parteien treten bei freien und geheimen Wahlen an. Die Opposition darf für einen Regierungswechsel werben. Zeitungen berichten ohne Erlaubnis der Regierung. Die Leiterin des Jugendhauses verweigert einer Gruppe den Raum für ein Treffen, allein weil die Jugendlichen einer bestimmten Religion angehören. Eine Zeitung berichtet darüber. Ein unabhängiges Gericht stellt fest, dass die Leiterin die Jugendlichen wegen ihres Glaubens benachteiligt hat. Sie muss ihnen den Raum zu denselben Bedingungen anbieten wie anderen.\n\n**Land Steinbucht.** Die Regierung verbietet allen Jugendhäusern, Räume an Gruppen zu vergeben, die ihre Politik kritisieren. Wer trotzdem zu einem friedlichen Treffen gegen die Regierung aufruft, wird bestraft. Die Regierung bestimmt, wer zur Wahl antreten darf. Sie lässt keine Gegner zu. Zeitungen müssen ihre Berichte vor dem Druck vom Ministerium genehmigen lassen. Gerichte müssen den Anweisungen der Regierung folgen.\n\n**a)** Ordne jedem Land eine konkrete Menschenrechtsverletzung zu. Nenne jeweils eine besonders gefährdete Gruppe und erkläre, warum gerade sie gefährdet ist.\n\n**b)** Untersuche für beide Länder die Wahl, die Möglichkeiten der Opposition, die Medien und die Kontrolle durch Gerichte. Entscheide mit deinen Befunden, wie die beiden Länder regiert werden.\n\n**c)** Ein Schüler sagt: „In beiden Ländern hat der Staat Rechte verletzt. Also sind beide Diktaturen.“ Erkläre den Denkfehler. Zeige am Weg der Jugendlichen in Lindenbucht, was eine Demokratie leisten kann.\n\n**d)** In Steinbucht lässt eine Jugendgruppe alle Mitglieder über ihr Ferienprogramm mitentscheiden. Welche Bedeutung von Demokratie passt dazu? Was kannst du daraus über die Regierung schließen?\n\nStichpunkte oder kurze Sätze reichen. Wenn dir ein Begriff unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Lindenbucht:** Verletzt wird die Religionsfreiheit bzw. das Verbot, jemanden wegen seines Glaubens zu benachteiligen. Gefährdet sind Jugendliche einer religiösen Minderheit, weil sie wenige sind und einzelne Leute wie die Leiterin Vorurteile gegen sie haben können. Dann bekommen sie Dinge nicht, die andere bekommen.\n- **Steinbucht:** Verletzt werden die Meinungs- und Versammlungsfreiheit. Gefährdet sind vor allem Jugendliche, die die Regierung kritisieren, weil schon ein friedliches Treffen bestraft wird und die Gerichte ihnen nicht helfen.\n\n**b)**\n\n| | Lindenbucht | Steinbucht |\n|---|---|---|\n| Wahl | frei, geheim, mehrere Parteien | Regierung bestimmt, wer antritt, keine Gegner |\n| Opposition | darf für Regierungswechsel werben | nicht zugelassen, Kritik wird bestraft |\n| Medien | berichten ohne Erlaubnis | Berichte müssen vorher genehmigt werden (Zensur) |\n| Gerichte | unabhängig, korrigieren die Leiterin | müssen der Regierung folgen |\n\nLindenbucht wird also demokratisch regiert, weil man die Regierung abwählen kann und sie kontrolliert wird. Steinbucht ist eine Diktatur, weil es keine echte Wahl und keine unabhängige Kontrolle gibt.\n\n**c)** Der Denkfehler ist, dass eine einzelne Rechtsverletzung noch keine Diktatur macht. Rechte können auch in einer Demokratie verletzt werden. Wichtig ist, ob man sich dagegen wehren kann und ob die Verletzung von der Regierung so gewollt und abgesichert ist. In Lindenbucht berichtet eine Zeitung darüber, ein unabhängiges Gericht stellt die Benachteiligung fest und die Leiterin muss den Jugendlichen den Raum zu denselben Bedingungen anbieten. Die Demokratie verhindert also nicht jeden Fehler, aber sie kann ihn öffentlich machen und korrigieren. In Steinbucht ist das Verbot dagegen von der Regierung selbst, und es gibt keinen solchen Weg.\n\n**d)** Hier passt Demokratie als **Lebensform**, weil die Gruppe im Alltag gemeinsam entscheidet. Über die Regierung kann man daraus nichts Gutes schließen: Die Herrschaftsform bleibt eine Diktatur, auch wenn eine kleine Gruppe demokratisch abstimmt. Außerdem dürfte die Gruppe wahrscheinlich nichts beschließen, was die Regierung kritisiert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. „Demokratie und Diktatur unterscheiden“ ist damit gemeistert und gespeichert.**\n\n- **Prüfsteine:** Du hast Wahl, Opposition, Medien und Gerichte in beiden Ländern verglichen und daraus ein begründetes Urteil gezogen.\n- **Rechtsverletzungen:** Du hast sie jeweils mit einer gefährdeten Gruppe verbunden und erklärt, warum gerade diese gefährdet ist.\n- **Denkfehler:** Dein Punkt ist treffend: Eine Demokratie verhindert nicht jeden Fehler, kann ihn aber öffentlich machen und korrigieren.\n- **Lebensform und Herrschaftsform:** Beides hast du sauber getrennt.\n\nEine kleine Schärfung zu d): Aus der Abstimmung der Jugendgruppe selbst folgt **gar nichts** darüber, wie der Staat regiert wird, weder Gutes noch Schlechtes. Dass Steinbucht eine Diktatur ist, ergibt sich aus deinen Befunden in b).\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Thema **„Mehrheit und Schutz der Minderheit erklären“**.\n\n**Ist es okay, so weiterzumachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie direkt in der Kartenansicht und schreib danach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "ab62a44b-0bab-5875-a475-fbc1082c2b47",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mehrheit und Schutz der Minderheit erklären\n\nDu weißt schon, woran man eine Demokratie erkennt. Jetzt geht es um einen Streit mitten in ihr: **Darf, wer die Mehrheit hat, alles beschließen?**\n\n> In der erfundenen deutschen Stadt Feldhain entscheidet der gewählte Stadtrat, was auf einem freien Platz entsteht. 17 Mitglieder stimmen für einen Wochenmarkt, 12 für einen kleinen Park. Danach will die Mehrheit auch verbieten, dass die Gruppe „Grüner Platz“ weiter Flugblätter für den Park verteilt.\n\n**Was meinst du: Darf die Mehrheit beides beschließen? Begründe kurz.**\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9de55616-78dc-57a1-bb7f-83f50513d613"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, sie darf nur das eine. Über den Platz darf die Mehrheit entscheiden, weil der gewählte Stadtrat dafür zuständig ist und 17 mehr als 12 sind. Die Flugblätter darf sie aber nicht verbieten, weil die Meinungsfreiheit auch für die Minderheit gilt und diese weiter versuchen können muss, andere zu überzeugen und später selbst die Mehrheit zu bekommen.",
+   "coach": [
+    "**Ja, das trifft den Kern.** Du hast die beiden Beschlüsse klar getrennt: Über den Platz darf die Mehrheit entscheiden, die Meinungsfreiheit darf sie der Minderheit dabei nicht nehmen. Stark ist dein Gedanke, dass die Minderheit von heute die Möglichkeit behalten muss, später die Mehrheit zu werden.\n\nJetzt ein neuer Fall, in dem du genauer begründen kannst:\n\n### Wer darf beim nächsten Mal kandidieren?\n\nIm erfundenen Modellland Auenküste entscheidet ein gewähltes Jugendparlament über das Programm einer Jugendwoche. Alle Mitglieder haben eine gleichwertige Stimme. Nach den Regeln gewinnt der Vorschlag mit mehr Stimmen.\n\nEin Filmfest erhält 21 Stimmen, eine Theaterwoche 18. Das Geld reicht nur für eines der beiden Angebote.\n\nDanach beschließt dieselbe Mehrheit, dass alle, die für die Theaterwoche gestimmt haben, bei der nächsten Wahl zum Jugendparlament nicht mehr kandidieren dürfen. Die bisherigen Wahlregeln erlauben allen Mitgliedern, erneut anzutreten. Der einzige Grund für den Ausschluss ist ihre Stimme für die Theaterwoche.\n\n**a)** Erkläre, welches Programm stattfinden soll und warum eine Mehrheitsregel hier sinnvoll ist.\n\n**b)** Versetze dich in die Lage eines Mitglieds, das für die Theaterwoche gestimmt hat. Erkläre, welches Ergebnis es akzeptieren muss und gegen welchen Beschluss es sich mit welchem Recht wehren kann.\n\n**c)** Stell dir vor, der Ausschluss bleibt bestehen. Erkläre in zwei Schritten, wie die heutige Mehrheit sich dadurch einen Vorteil bei der nächsten Wahl verschaffen könnte.\n\n**d)** Eine Schülerin schlägt vor: „Dann müssen wir künftig so lange beraten, bis wirklich alle dasselbe wollen.“ Erkläre einen Vorteil dieses Vorschlags und ein Problem, das damit entstehen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Stattfinden soll das **Filmfest**, weil 21 mehr als 18 sind (39 Stimmen insgesamt, die Mehrheit beginnt bei 20). Eine Mehrheitsregel ist hier sinnvoll, weil das Geld nur für ein Angebot reicht und man sich entscheiden muss. Jede Stimme zählt gleich viel, und das Jugendparlament ist gewählt und für das Programm zuständig.\n\n**b)** Als Mitglied, das für die Theaterwoche gestimmt hat, muss ich akzeptieren, dass das Filmfest stattfindet, auch wenn ich enttäuscht bin. Gegen den Ausschluss von der Kandidatur kann ich mich wehren. Ich habe das Recht, wieder zu kandidieren (gleiches passives Wahlrecht), und das Recht, frei abzustimmen, ohne dafür bestraft zu werden. Die bisherigen Regeln erlauben allen, erneut anzutreten, und der einzige Grund für den Ausschluss ist meine Stimme. Das ist eine Benachteiligung wegen meiner Meinung.\n\n**c)**\n1. Die 18, die für die Theaterwoche gestimmt haben, dürfen nicht mehr antreten. Damit fallen die Konkurrenten der heutigen Mehrheit als Kandidaten weg.\n2. Bei der nächsten Wahl stehen dann eher Leute aus der Mehrheit oder solche zur Wahl, die ihr nahestehen. Sie gewinnt leichter wieder Sitze und kann erneut allein entscheiden. Außerdem trauen sich andere vielleicht nicht mehr, gegen sie zu stimmen.\n\n**d)** Ein Vorteil ist, dass alle Wünsche gehört werden und am Ende alle hinter dem Ergebnis stehen. Vielleicht findet man auch einen Kompromiss. Das Problem ist, dass schon eine einzige Person alles blockieren kann. Dann gibt es vielleicht bis zur Jugendwoche gar kein Programm, oder die anderen werden so lange unter Druck gesetzt, bis sie nachgeben. Man könnte trotzdem erst eine Weile beraten und dann mit Mehrheit abstimmen, wobei die Rechte der Minderheit geschützt bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gemacht. „Mehrheit und Schutz der Minderheit erklären“ ist damit gemeistert und gespeichert.**\n\n- **Mehrheit:** Du hast begründet, warum entschieden werden muss und warum die Mehrheit bei gleich gewichteten Stimmen den Ausschlag gibt.\n- **Grenze:** Du trennst sauber zwischen der verlorenen Abstimmung, die man hinnehmen muss, und dem Recht zu kandidieren, das die Mehrheit nicht einfach entziehen darf.\n- **Folgen:** Deine zwei Schritte zeigen, wie sich die Mehrheit durch den Ausschluss selbst absichern könnte.\n- **Einstimmigkeit:** Du hast Vorteil und Problem abgewogen und sogar eine sinnvolle Verbindung vorgeschlagen: erst beraten, dann mit Mehrheit abstimmen.\n\nAls Nächstes käme **„Grundentscheidungen des Grundgesetzes zuordnen“**. Dabei geht es darum, was Demokratie, Rechtsstaat, Sozialstaat und Bundesstaat bedeuten.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zum bisherigen Thema stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cf58ee2d-f164-51b2-8de8-c314a947057f",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Fortschritt ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundentscheidungen des Grundgesetzes zuordnen\n\nEs geht darum, was **Demokratie, Rechtsstaat, Sozialstaat und Bundesstaat** bedeuten und wo man sie in Artikel 20 des Grundgesetzes erkennt. Dass geteilte Macht und unabhängige Gerichte wichtig sind, hast du schon begründet. Daran kannst du anknüpfen.\n\n**Ein erfundener Fall:** Nach einem Hochwasser ist das Haus einer Familie vorerst unbewohnbar. Sie braucht Hilfe und stellt beim Amt einen Antrag. Das Amt lehnt ab, obwohl die Familie alle Bedingungen erfüllt.\n\n**Artikel 20 Grundgesetz (Auszug):**\n\n> (1) Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat.\n>\n> (2) Alle Staatsgewalt geht vom Volke aus. […]\n>\n> (3) Die Gesetzgebung ist an die verfassungsmäßige Ordnung, die vollziehende Gewalt und die Rechtsprechung sind an Gesetz und Recht gebunden.\n\n**Deine erste Idee:** Was kann die Familie gegen die Ablehnung tun, und welcher Satz in Artikel 20 hilft ihr dabei? Begründe kurz. Es muss noch nicht perfekt sein.\n\nWenn dir die vier Begriffe noch neu sind, sag einfach „erklär mir das“, dann gehen wir sie zuerst an Beispielen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7aaeb8a4-3175-528d-afa2-bca0964a38a7"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Familie kann Widerspruch einlegen und notfalls vor Gericht klagen. Dabei hilft ihr Absatz 3, weil das Amt zur vollziehenden Gewalt gehört und an Gesetz und Recht gebunden ist. Wenn sie alle Bedingungen erfüllt, darf es nicht einfach ablehnen, und unabhängige Gerichte können das prüfen (Rechtsstaat).",
+   "coach": [
+    "Das ist richtig, und gut begründet. Du verbindest den Fall mit der passenden Stelle: Das Amt gehört zur vollziehenden Gewalt und ist nach Absatz 3 an Gesetz und Recht gebunden. Ein unabhängiges Gericht kann prüfen, ob es sich daran gehalten hat. Das ist der **Rechtsstaat**.\n\nJetzt zu den anderen drei Grundsätzen. Eine Schulzeitung berichtet über erfundene Fälle in Deutschland:\n\n- **P:** Ein Bundesland beschließt mit einem eigenen Gesetz neue Regeln für seine Schulen. Ein anderes Bundesland behält seine bisherigen Regeln. Beide dürfen das in diesem Fall selbst entscheiden.\n- **Q:** Eine Schülerin erhält Geld für eine Klassenfahrt, weil ihre Familie die Fahrt nicht bezahlen kann. Ein staatliches Programm soll dafür sorgen, dass sie trotzdem mitfahren kann.\n- **S:** Die Wahlberechtigten wählen die Mitglieder des Parlaments, das über ein neues Schulgesetz beraten wird.\n\n**a)** Welchen Grundsatz zeigt jeder Fall besonders deutlich? Begründe jeweils mit einer Angabe aus dem Fall und einer passenden Stelle aus Artikel 20 (oben).\n\n**b)** Eine Redakteurin schreibt über Q die Überschrift: „Artikel 20 garantiert die Bezahlung jeder Klassenfahrt.“ Stimmt das? Begründe und formuliere eine genauere Überschrift."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **P: Bundesstaat.** Ein Bundesland macht ein eigenes Gesetz für seine Schulen, das andere behält seine Regeln. Die Länder dürfen hier also selbst entscheiden. Passende Stelle ist Absatz 1: „… ein demokratischer und sozialer **Bundesstaat**.“\n- **Q: Sozialstaat.** Die Familie kann die Fahrt nicht bezahlen, und ein staatliches Programm hilft, damit die Schülerin trotzdem mitfahren kann. Passende Stelle ist Absatz 1: „**sozialer** Bundesstaat“.\n- **S: Demokratie.** Die Wahlberechtigten wählen das Parlament, das über das Schulgesetz berät. Das Volk bestimmt also mit, wer entscheidet. Passende Stellen sind Absatz 2: „Alle Staatsgewalt geht vom Volke aus“, und Absatz 1: „demokratischer“.\n\n**b)** Nein, das stimmt so nicht. In Artikel 20 steht nur allgemein, dass Deutschland ein sozialer Staat ist. Von Klassenfahrten oder einem bestimmten Geldbetrag steht dort nichts. Der Staat muss sich um sozialen Ausgleich kümmern, aber wer genau was bekommt, regeln Gesetze oder Programme mit Bedingungen. Im Fall Q bekommt die Schülerin Geld, weil ihre Familie die Fahrt nicht bezahlen kann. Das heißt nicht, dass jede Fahrt für alle bezahlt wird.\n\nGenauere Überschrift: „Sozialstaat: Programm hilft Schülerin bei der Klassenfahrt, weil ihre Familie sie nicht bezahlen kann“",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Grundentscheidungen des Grundgesetzes zuordnen“ hast du damit gemeistert, und es ist gespeichert.**\n\n- **Alle vier Grundsätze:** Du hast jeden an einem Fall erklärt und die passende Stelle in Artikel 20 gezeigt.\n- **Sozialstaat:** Besonders gut ist deine Unterscheidung in b). Artikel 20 gibt den Auftrag zum sozialen Ausgleich, aber noch keinen Anspruch auf eine bestimmte Leistung. Den regeln erst Gesetze oder Programme.\n\nBevor es weitergeht, sind **2 Lernkarten** aus dieser Einheit fällig. Danach wäre „Eine Diktatur untersuchen“ dran.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Grundgesetz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9de55616-78dc-57a1-bb7f-83f50513d613",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt sind **2 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit dem nächsten Thema los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "ab62a44b-0bab-5875-a475-fbc1082c2b47",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Diktatur untersuchen\n\nHier geht es um drei Fragen: **Womit rechtfertigt eine Diktatur ihre Herrschaft, wem nützt sie, und wessen Rechte verletzt sie?**\n\n**Ein erfundener Fall:** Im Land Sonnenfels sagt die Regierungspartei: „Nur wir können das Land vor seinen Feinden schützen.“ Nur die Parteiführung darf bestimmen, wer die Sportverbände leitet. Die Leiterin eines Verbands fragt öffentlich, wo das Geld für neue Sporthallen geblieben ist. Die Regierung nennt sie daraufhin eine Feindin. Sie verliert ihre Stelle, und ein Unterstützer der Partei bekommt den Posten.\n\n**Deine erste Idee:** Was hat die Frage der Leiterin mit der Macht der Partei zu tun? Geh dabei auf die drei Fragen oben ein, so gut du kannst.\n\nWenn du erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9954223-eba2-5c99-900c-e9764f7b13ff"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Leiterin fragt nach dem Geld und damit, ob die Partei ihre Macht für alle nutzt. Die Partei rechtfertigt sich mit dem Schutz vor Feinden, nützen tut es ihr und ihren Unterstützern (Posten), und verletzt werden die Rechte der Leiterin, vor allem ihre Meinungsfreiheit, weil sie wegen ihrer Frage als Feindin bezeichnet wird und ihre Stelle verliert.",
+   "coach": [
+    "Das ist ein guter Anfang: Du hast **Rechtfertigung** (Schutz vor Feinden), **Nutzen** (Partei und Unterstützer) und **verletztes Recht** (Meinungsfreiheit) sauber getrennt.\n\nWie die Rechtfertigung wirkt und was die Partei für ihre Macht gewinnt, kannst du noch genauer zeigen. Probier das an einem neuen Fall aus.\n\n**Wer darf Bücher drucken?**\n\nIm erfundenen Land Tannenfels hat die Regierungspartei keine freien Wahlen zugelassen.\n\n**Rede des Regierungschefs bei der Eröffnung einer Buchmesse:**\n> „Alle Kinder sollen die Wahrheit lernen. Unsere Lehre beantwortet jede wichtige Frage richtig. Nur unsere Partei kann verhindern, dass falsche Gedanken die Kinder verwirren.“\n\n**Anweisung des Bildungsministeriums an die Druckereien:**\n> „Gedruckt werden dürfen nur Schulbücher, die der Vorstand der Regierungspartei freigegeben hat. Bücher, die eine andere politische Ordnung vorschlagen, erhalten keine Freigabe.“\n\n**Bericht über die Folgen:** Eine Autorin darf ihr Buch über verschiedene politische Ordnungen nicht veröffentlichen, weil sie darin freie Wahlen vorschlägt. Der Verlag des Parteivorstands erhält als einziger die bezahlten Aufträge für Schulbücher. In den Schulen gibt es nur noch Bücher dieses Verlags.\n\n**a)** Mit welchem Versprechen und welchem Anspruch begründet die Partei ihre Herrschaft? Beziehe dich auf die Rede.\n\n**b)** Unterscheide zwei Vorteile der Regelung. Wer verdient daran? Wie kann sie der Partei helfen, an der Macht zu bleiben?\n\n**c)** Welches Recht der Autorin wird verletzt, und welche Folge hat die Regelung für die Schulkinder?\n\n**d)** Ein Schüler liest nur den Bericht und sagt: „Wenn in allen Schulbüchern dasselbe steht, müssen alle Fachleute derselben Meinung sein.“ Wie kann es auch ohne diese Einigkeit dazu kommen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Das Versprechen ist Schutz: Nur die Partei könne verhindern, dass „falsche Gedanken“ die Kinder verwirren. Der Anspruch ist, dass sie allein die Wahrheit kennt („Unsere Lehre beantwortet jede wichtige Frage richtig“). Damit stellt sie Widerspruch als falsch oder sogar gefährlich dar, und sie tut so, als bräuchte es gar keine anderen Meinungen oder Wahlen.\n\n**b)**\n- **Geld:** Der Verlag des Parteivorstands verdient daran, weil nur er die bezahlten Aufträge für Schulbücher bekommt.\n- **Macht:** Die Partei bestimmt, was die Kinder lesen. Wenn Bücher mit anderen politischen Ordnungen fehlen, lernen sie Alternativen wie freie Wahlen in der Schule kaum kennen. Dann stellen weniger Leute die Herrschaft in Frage, und die Partei kann leichter an der Macht bleiben.\n\n**c)** Verletzt wird das Recht der Autorin auf freie Meinungsäußerung und Veröffentlichung (Pressefreiheit, keine Zensur), weil ihr Buch nur wegen des Vorschlags freier Wahlen nicht erscheinen darf. Die Schulkinder bekommen nur eine Sichtweise. Sie können schlechter vergleichen und sich kein eigenes Urteil bilden.\n\n**d)** Die Einheitlichkeit kommt hier durch die Freigabe zustande: Der Parteivorstand entscheidet, was gedruckt wird. Fachleute können ganz anderer Meinung sein, aber ihre Bücher erscheinen nicht, oder sie schreiben aus Angst vor Nachteilen gar nicht erst, was sie denken. Gleiche Bücher beweisen also keine Einigkeit.",
+   "coach": [
+    "Alle vier Teile stimmen. **Das Lernziel „Eine Diktatur untersuchen“ hast du damit gemeistert, und es ist gespeichert.**\n\n- **Rechtfertigung:** Du hast das Schutzversprechen mit dem Anspruch auf die alleinige Wahrheit verbunden.\n- **Nutzen:** Du trennst klar den Geldvorteil des Verlags vom Machtvorteil der Partei.\n- **Rechte und Folgen:** Du nennst die Zensur gegen die Autorin und erklärst, was sie für die Kinder bedeutet.\n- **d):** Stark erkannt: Gleiche Bücher beweisen keine Einigkeit, weil die Freigabe und die Angst vor Nachteilen andere Meinungen unsichtbar machen können.\n\nAls Nächstes kommt eine **Prüfungsaufgabe**: „Zwei Inselstaaten und der Streit um die Fähren“ (maximal 12 Punkte). Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfe und gibst einmal ab. Nimm dir dafür etwas Zeit.\n\nWollen wir mit der Prüfung starten, oder hast du vorher noch Fragen zu Diktatur und Demokratie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7aaeb8a4-3175-528d-afa2-bca0964a38a7",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Inselstaaten und der Streit um die Fähren\n\nDas ist die Prüfung (maximal 12 Punkte). Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\n**Zwei erfundene Inselstaaten**\n\nIn beiden Staaten fanden regelmäßig Parlamentswahlen statt. Seit vielen Jahren regiert jeweils dieselbe Partei.\n\n| | Westhafen | Ostkap |\n|---|---|---|\n| Wahl | Mehrere Parteien dürfen mit eigenen Vorschlägen antreten. Alle Wahlberechtigten können geheim und ohne Druck wählen. Die Mehrheit im Parlament bestimmt die Regierung. | Auf dem Stimmzettel stehen mehrere Parteien. Die Regierungspartei legt vorher fest, wie viele Sitze jede bekommt. Sie behält stets die Mehrheit. |\n| Kritik und Medien | Die Opposition veranstaltet öffentliche Kundgebungen. Sender entscheiden selbst, ob und wie sie über Fehler der Regierung berichten. | Die Regierung verbietet Kundgebungen ihrer Gegner und lässt nur Berichte zu, die sie vorher genehmigt hat. |\n| Gerichte | Unabhängige Gerichte können rechtswidrige Entscheidungen der Regierung aufheben. | Die Regierung schreibt den Gerichten die Entscheidungen vor. |\n\n**Die Fähren von Ostkap**\n\nDie Regierung erklärt: „Wer unsere Fährpreise kritisiert, hilft den Feinden der Insel. Nur unsere Partei kann die Versorgung sichern.“\n\nEine Gruppe fordert friedlich niedrigere Preise. Die Polizei löst ihr Treffen allein wegen dieser Forderung auf. Alle Fährbetriebe außer dem Betrieb der Parteiführung hatten die Forderung unterstützt. Die Regierung entzieht ihnen deshalb die Betriebsgenehmigung. Nur der Betrieb der Parteiführung darf weiter Tickets verkaufen. Über die tatsächliche Versorgungslage liegen keine Angaben vor.\n\n**Eine Abstimmung in Westhafen**\n\nDas Parlament darf zwischen zwei gleich teuren Fährplänen wählen. Jeder Abgeordnete hat eine Stimme. Für mehr Abendfahrten stimmen 31 Mitglieder, für mehr Morgenfahrten 24 (Modelldaten). Nur ein Plan ist möglich. Die Mehrheit beschließt zusätzlich, dass die Menschen, die öffentlich für Morgenfahrten geworben haben, keine staatlichen Fahrkarten zum ermäßigten Preis mehr bekommen. Sie erfüllen weiterhin alle üblichen Bedingungen. Einziger Grund ist ihre abweichende Meinung.\n\n**Ein Streit um Fahrtkosten in Deutschland (erfundener Fall)**\n\nNach einem Landesgesetz bekommen Jugendliche einen Zuschuss, wenn sie sich die Fähre zur Schule nicht leisten können. Das Land übernimmt damit einen Teil der Fahrtkosten. Die Höhe des Zuschusses steht in einer Tabelle im Landesgesetz. Mira erfüllt alle Bedingungen und bekommt den Zuschuss jeden Monat.\n\nDas Nachbarland stellt kostenlose Schulboote bereit. Beide Länder dürfen selbst regeln, wie sie den Schulweg über das Wasser ermöglichen. Der Landtag, das gewählte Parlament in Miras Bundesland, berät darüber, den Zuschuss durch kostenlose Schulboote zu ersetzen. Abgestimmt hat er noch nicht. Das Amt schreibt Mira: „Weil der Landtag bereits über kostenlose Schulboote berät, zahlen wir dir ab diesem Monat keinen Zuschuss mehr.“\n\n**Artikel 20 Grundgesetz (GG), Auszug:**\n\n> (1) Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat.\n>\n> (2) Alle Staatsgewalt geht vom Volke aus. […]\n>\n> (3) Die Gesetzgebung ist an die verfassungsmäßige Ordnung, die vollziehende Gewalt und die Rechtsprechung sind an Gesetz und Recht gebunden.\n\n---\n\n**A.** Eine Reporterin behauptet: „Beide Staaten sind Demokratien. Schließlich stehen in beiden mehrere Parteien auf dem Stimmzettel.“ Prüfe die Behauptung anhand der Tabelle. Vergleiche die Möglichkeit eines Regierungswechsels, die Rechte der Opposition, die Freiheit der Medien und die Kontrolle durch Gerichte. Entscheide begründet, wie jeder Staat regiert wird. Erkläre außerdem, warum die lange Regierungszeit derselben Partei allein für ein Urteil nicht genügt.\n\n**B.** In Ostkap verkauft am Ende nur noch ein Betrieb Fahrkarten. Erschließe ausgehend von diesem Ergebnis, durch welche Entscheidung es zustande kam und wem sie wirtschaftlich nützt. Wie rechtfertigt die Partei ihre Herrschaft? Belegt ihr Versprechen einen Auftrag der Bevölkerung? Erkläre, welches Recht der Gruppe verletzt wird und wie das Vorgehen gegen sie der Partei politisch nützen kann. Nenne eine Behauptung der Regierung, für die im Material ein Beleg fehlt.\n\n**C.** Ein Mitglied der Mehrheit in Westhafen sagt: „Wir haben die Abstimmung gewonnen. Also dürfen wir beide Beschlüsse fassen.“ Prüfe diese Aussage aus der Sicht einer Person, die öffentlich für Morgenfahrten geworben hat. Erkläre, warum die Mehrheit über den Fahrplan entscheiden darf und wozu die Mehrheitsregel hier dient. Beurteile den Entzug der Ermäßigung anhand eines passenden Rechts. Erkläre außerdem eine mögliche Folge für die nächste öffentliche Debatte.\n\n**D.** Darf das Amt Miras Zuschuss mit seiner Begründung schon in diesem Monat streichen? Prüfe den Brief mithilfe von Demokratie, Bundesstaat, Sozialstaat und Rechtsstaat. Erkläre dazu, woher der Landtag seinen Auftrag hat, für die Bevölkerung Gesetze zu beschließen, und warum das Land selbst über den Vorschlag entscheiden darf. Zeige, welche soziale Aufgabe beide Lösungen erfüllen können und was die Beratung im Landtag für Miras heutigen Anspruch bedeutet. Belege jeden Grundsatz mit dem Absatz und einem passenden Wort oder Satzteil aus Artikel 20 GG. Gib außerdem an, wo Mira die Höhe ihres Zuschusses nachlesen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sind beide Staaten Demokratien?**\n\nNein, die Behauptung stimmt nicht. Mehrere Parteien auf dem Stimmzettel reichen nicht.\n\n| | Westhafen | Ostkap |\n|---|---|---|\n| Regierungswechsel | möglich: freie, geheime Wahl, die Mehrheit bestimmt die Regierung | praktisch unmöglich: die Regierungspartei legt die Sitze vorher fest und behält immer die Mehrheit |\n| Opposition | darf antreten und Kundgebungen veranstalten | Kundgebungen sind verboten |\n| Medien | Sender entscheiden selbst | nur genehmigte Berichte |\n| Gerichte | unabhängig, können die Regierung stoppen | Regierung schreibt Urteile vor |\n\n**Urteil:** Westhafen wird nach diesen Merkmalen demokratisch regiert, Ostkap ist eine Diktatur. Dort kann das Volk die Regierung nicht abwählen, und niemand kann sie wirksam kritisieren oder kontrollieren.\n\nDie lange Regierungszeit allein sagt nichts aus. Eine Partei kann in freien Wahlen immer wieder gewinnen. Entscheidend ist, ob man sie abwählen *könnte*.\n\n**B. Die Fähren von Ostkap**\n\n- **Entscheidung:** Die Regierung hat allen Fährbetrieben, die die Forderung nach niedrigeren Preisen unterstützt haben, die Betriebsgenehmigung entzogen. Übrig bleibt nur der Betrieb der Parteiführung.\n- **Wirtschaftlicher Nutzen:** Er nützt der Parteiführung, weil nur ihr Betrieb Tickets verkaufen darf und sie ohne Konkurrenz daran verdient.\n- **Rechtfertigung:** Nur die Partei könne die Versorgung sichern, und wer die Preise kritisiert, helfe den Feinden der Insel.\n- **Auftrag der Bevölkerung:** Das Versprechen belegt keinen. Etwas zu behaupten ist keine Zustimmung. Ein Auftrag käme aus freien Wahlen, und die gibt es in Ostkap nicht.\n- **Verletztes Recht:** Die Gruppe hat sich friedlich getroffen und wurde nur wegen ihrer Forderung aufgelöst. Verletzt sind die Versammlungsfreiheit und die Meinungsfreiheit.\n- **Politischer Nutzen:** Andere werden abgeschreckt, selbst Kritik zu äußern. Außerdem sehen weniger Leute, dass viele unzufrieden sind, und die Kritiker können sich schlechter zusammenschließen. So bleibt die Partei leichter an der Macht.\n- **Ohne Beleg:** Dass nur die Partei die Versorgung sichern könne. Über die tatsächliche Versorgungslage gibt es keine Angaben. Auch dass die Kritiker Feinden helfen, wird nicht belegt.\n\n**C. Die Abstimmung in Westhafen**\n\nDie Aussage stimmt nur für den ersten Beschluss.\n\n- **Fahrplan:** 31 + 24 = 55 Stimmen, und 31 ist mehr als die Hälfte. Jeder hat eine Stimme, beide Pläne kosten gleich viel und nur einer ist möglich. Die Mehrheitsregel sorgt dafür, dass trotz Streit eine Entscheidung zustande kommt und alle Stimmen gleich zählen. Also mehr Abendfahrten.\n- **Ermäßigung:** Dieser Beschluss ist nicht in Ordnung. Wer für Morgenfahrten geworben hat, hat seine Meinungsfreiheit genutzt. Diese Personen erfüllen alle Bedingungen und werden nur wegen ihrer Meinung benachteiligt. Das verletzt die Meinungsfreiheit und die Gleichbehandlung (niemand darf wegen seiner politischen Anschauungen benachteiligt werden). Auch die Mehrheit muss die Rechte der Minderheit achten. Die unabhängigen Gerichte können so eine Entscheidung prüfen.\n- **Folge:** Bei der nächsten Debatte trauen sich vielleicht weniger Leute, eine andere Meinung zu sagen, aus Angst vor Nachteilen. Dann fehlen Argumente, und die Minderheit kann schwerer zur Mehrheit werden.\n\n**D. Miras Zuschuss**\n\n**Nein, das Amt darf den Zuschuss mit dieser Begründung nicht streichen.**\n\n- **Demokratie:** Der Landtag ist von der Bevölkerung gewählt und hat daher seinen Auftrag, Gesetze zu beschließen. Abs. 2: „Alle Staatsgewalt geht vom Volke aus“, Abs. 1: „demokratischer“.\n- **Bundesstaat:** Die Länder dürfen hier selbst regeln, wie der Schulweg ermöglicht wird. Deshalb kann das Nachbarland Schulboote anbieten und Miras Land einen Zuschuss zahlen oder das ändern. Abs. 1: „Bundesstaat“.\n- **Sozialstaat:** Zuschuss und kostenlose Boote können beide dafür sorgen, dass Jugendliche auch dann zur Schule kommen, wenn ihre Familie die Fähre nicht bezahlen kann. Abs. 1: „sozialer“. Artikel 20 schreibt aber nicht vor, welche der beiden Lösungen es sein muss.\n- **Rechtsstaat:** Das Amt ist vollziehende Gewalt und an das geltende Gesetz gebunden. Abs. 3: „an Gesetz und Recht gebunden“. Eine Beratung ist noch kein Gesetz. Der Landtag hat nicht abgestimmt, also gilt das alte Landesgesetz weiter. Mira erfüllt alle Bedingungen und hat deshalb auch diesen Monat Anspruch. Sie kann Widerspruch einlegen oder klagen.\n\nDie Höhe des Zuschusses kann Mira in der **Tabelle im Landesgesetz** nachlesen, nicht in Artikel 20.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Zwei Inselstaaten und der Streit um die Fähren“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Demokratie oder Diktatur | 3 / 3 | Du vergleichst alle vier Merkmale und entscheidest für beide Staaten begründet. Dass es auf die *Möglichkeit* der Abwahl ankommt, erklärt auch die lange Regierungszeit. |\n| **B** Fähren von Ostkap | 3 / 3 | Du erschließt den Entzug der Genehmigungen, trennst wirtschaftlichen und politischen Nutzen und erkennst, dass ein Versprechen kein Auftrag ist. |\n| **C** Abstimmung | 3 / 3 | Du trennst sauber zwischen dem zulässigen Mehrheitsbeschluss und der Benachteiligung der Minderheit und nennst eine Folge für die Debatte. |\n| **D** Miras Zuschuss | 3 / 3 | Alle vier Grundsätze sind am Fall angewendet und belegt. Entscheidend: Eine Beratung ändert das geltende Gesetz nicht. |\n\n**Vergleich mit der Musterlösung:** Deine Antworten treffen in allen Teilen den Kern. In B stützt sie sich vor allem auf die Versammlungsfreiheit, du hast zusätzlich die Meinungsfreiheit genannt. In C nennt sie als Folge, dass Menschen aus Angst vor höheren Fahrpreisen schweigen könnten. Deine Fassung meint dasselbe und führt den Gedanken noch weiter: Die Minderheit kann dann schwerer zur Mehrheit werden.\n\nAls Nächstes käme **„Die Wahlgrundsätze anwenden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90409099-d00d-5c79-a3e0-cd9a10f996f1",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9954223-eba2-5c99-900c-e9764f7b13ff",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 14.2
+   }
+  }
+ ]
+}

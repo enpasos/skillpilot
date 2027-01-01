@@ -1,0 +1,1165 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "30b1248a-c47c-5416-995f-ea0221013382",
+ "label": "competition-for-votes",
+ "title": "Wettbewerb um Stimmen",
+ "taskId": "6d940908-3724-5e94-becf-0648ff3fe108",
+ "contentSha256": "sha256:e49ac17015ab64a370b13081e77c9d0eee5d158ce2aa85d9e26e28f4c8fd33f7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 184,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/manual/walk-manual-transcript-184.json",
+   "finalSha256": "sha256:b6c3b7e7c1f1de3f3466adcfda6992aa82c815ed2ffdd3b915a6211c37c35b0d",
+   "sha256": "sha256:e2cceaea791eaa7321bb6dfbb9ab95b7f57a072bfbf71f7a676bdd15f839d581",
+   "bytes": 818288,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 133,
+   "firstGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 132
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+     "completed": true,
+     "turn": 135,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+     "completed": true,
+     "turn": 141,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 138,
+   "conversation": 23,
+   "stoppedAtGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 139,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6d940908-3724-5e94-becf-0648ff3fe108",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8f59370883654512d6e0a02d76ee9fe2ca61f4d507af2a44a0cb977cf451fbd",
+    "rubricRevision": "sha256:71ba5c36c3b1c7f309b2e640ea1a34d74546af12a962927b0709fe2c38159518",
+    "fingerprint": "sha256:35236d5d46881d0202d885e156bdb5cb3c77fe970004e8afa06e441ada554978",
+    "passedAt": "2027-01-01T12:35:30.074170Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 143,
+   "taskCoverage": 1,
+   "handedInTurn": 144,
+   "evaluatedInTurn": 144,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 144,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 144,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8f59370883654512d6e0a02d76ee9fe2ca61f4d507af2a44a0cb977cf451fbd",
+    "rubricRevision": "sha256:71ba5c36c3b1c7f309b2e640ea1a34d74546af12a962927b0709fe2c38159518",
+    "fingerprint": "sha256:35236d5d46881d0202d885e156bdb5cb3c77fe970004e8afa06e441ada554978",
+    "passedAt": "2027-01-01T12:35:30.074170Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+   "toTitle": "Digitale Beteiligung untersuchen",
+   "to": {
+    "block": "having-a-say-online",
+    "unitId": "f6c57373-3a83-59a1-8e8a-657ab1e7a9a1"
+   },
+   "turn": 145,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 132,
+   "goalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 137,
+   "goalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 143,
+   "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 145,
+   "goalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:32:32.466Z",
+   "endedAt": "2027-01-01T12:33:40.269Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:33:41.171Z",
+   "endedAt": "2027-01-01T12:35:50.446Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ea5fa847-c453-590d-831a-dc34952c1dda": "Demokratie als Wettbewerb um Stimmen beurteilen",
+  "a7376695-9699-5f73-ba43-5f15b5c53b18": "Politikverdrossenheit untersuchen",
+  "6d940908-3724-5e94-becf-0648ff3fe108": "Der Streit um die Abendzustellung und die Wahl im Modellland",
+  "bb128fd8-11ee-5c39f-175f-c2f6d698d863": "Digitale Beteiligung untersuchen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "7889e0d2-9b93-5943-bf47-8608d75a4b57": "Wirtschaftliche Interessen von Medien untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.8199,
+  "learnerUsd": 0.1157,
+  "totalUsd": 0.9356
+ },
+ "startedAt": "2027-01-01T12:32:32.466Z",
+ "finishedAt": "2027-01-01T12:35:50.446Z",
+ "transcript": [
+  {
+   "index": 132,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Demokratie als Wettbewerb um Stimmen beurteilen**\n\nDazu wieder ein Fall aus dem Modellland: Nora würde gern öfter mit ihren Kindern ins Museum gehen, aber der Eintritt ist ihr zu teuer. Leon hat eine Jahreskarte, doch nach der Arbeit sind die Museen schon zu.\n\n- Die regierende Liste **Arkaden** will die Öffnungszeiten verlängern.\n- Das **Forum Mosaik** will den Eintritt abschaffen.\n\nFür beides reicht das Geld nicht. Bald wird das Parlament neu gewählt, und die Partei mit der Mehrheit der Sitze bildet die Regierung.\n\nZwei Theorien fragen hier Verschiedenes:\n\n- **Konkurrenztheorie** (nach Joseph Schumpeter): Wer bekommt im freien Wettbewerb um Stimmen die Befugnis zu entscheiden?\n- **Identitätstheorie:** Wie entscheidet das Volk selbst darüber, was im gemeinsamen Interesse liegt?\n\n**Dein erster Gedanke dazu:** Angenommen, das Forum gewinnt die Wahl. Weiß man dann, dass die Mehrheit freien Eintritt will? Begründe kurz und sag, was der Wettbewerb um Stimmen hier trotzdem leisten könnte.\n\nWenn du lieber zuerst eine Erklärung beider Theorien am Museumsfall möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7376695-9699-5f73-ba43-5f15b5c53b18"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Demokratie als Wettbewerb um Stimmen beurteilen\n\nIm erfundenen Modellland würde **Nora** gern öfter mit ihren Kindern ins Museum gehen, aber der Eintritt ist ihr zu teuer. **Leon** hat eine Jahreskarte, doch wenn er Feierabend hat, sind die Museen schon zu.\n\nVor der Wahl verspricht die regierende **Liste Arkaden** längere Öffnungszeiten, das **Forum Mosaik** freien Eintritt. Für beides reicht das Geld nicht. Die Partei mit der Mehrheit der Sitze bildet die Regierung.\n\nAm Ende sollst du beurteilen können, was dieser Wettbewerb um Stimmen für die Demokratie leistet und was er offenlässt. Dazu vergleichst du zwei Sichtweisen: die **Konkurrenztheorie** (nach Schumpeter) und die **Identitätstheorie**, die du schon kennst.\n\n**Deine erste Einschätzung:** Angenommen, das Forum gewinnt die Wahl. Kann man dann sagen: „Die Mehrheit will freien Eintritt“? Warum oder warum nicht?\n\nDu darfst einfach vermuten. Wenn du lieber zuerst eine Erklärung der Konkurrenztheorie möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7376695-9699-5f73-ba43-5f15b5c53b18"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, nein: Wer das Forum wählt, kann das aus ganz anderen Gründen tun und den freien Eintritt gar nicht so wichtig finden. Man weiß eigentlich nur, dass das Forum mehr Stimmen bzw. Sitze bekommen hat, nicht, was die Mehrheit bei jeder einzelnen Frage will.",
+   "coach": [
+    "Ja, genau. Ein Wahlsieg zeigt, wer sich im Wettbewerb um die Stimmen durchgesetzt hat, aber nicht, was die Mehrheit zu jeder Einzelfrage will. Man wählt ein **Paket** aus Personen und Programm.\n\nNach Schumpeter ist Demokratie deshalb vor allem ein **Verfahren**: Wer politisch entscheiden darf, muss sich diese Befugnis im freien Wettbewerb um Stimmen holen. Die Gewählten entscheiden dann, die Wählenden können sie später wieder abwählen.\n\nPrüfe das jetzt an einem neuen Fall:\n\n> In einer Stadt im Modellland wird das Stadtparlament gewählt. **Liste A** will das Schwimmbad sanieren, **Liste B** will, dass die Busse öfter fahren. Für beides reicht das Geld nicht.\n>\n> Mira war zuerst fürs Schwimmbad. Dann zeigt Liste B im Wahlkampf, wie lange Schichtarbeiterinnen nachts auf den Bus warten, und Mira findet die Busse wichtiger. Liste A fürchtet nun die Niederlage und verspricht zusätzlich günstigere Bustickets. In einem Randviertel, in dem nur wenige wählen gehen, macht keine Liste Wahlkampf.\n\n1. Was verrät Miras Meinungswechsel darüber, wie die Konkurrenztheorie die **Wählenden** und die **Parteien** sieht? Gibt es nach ihr ein Gemeinwohl oder einen Volkswillen, der schon vor dem Wahlkampf feststeht?\n2. Was würde die **Identitätstheorie** anders sehen, vor allem dabei, wer über die Sache entscheiden soll und wie man zum Gemeinwohl kommt?\n3. Dein Urteil: Was **leistet** der Wettbewerb um Stimmen in diesem Fall, und was lässt er **offen**? Was wiegt für dich schwerer, und unter welcher Bedingung würdest du anders urteilen?\n\nAntworte gern in Stichpunkten, auch Schritt für Schritt. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Miras Meinungswechsel**\n\n- **Wählende:** Miras Meinung steht vorher nicht fest, sondern ändert sich im Wahlkampf durch das, was Liste B ihr zeigt. Die Wählenden entscheiden vor allem zwischen den Angeboten, die ihnen die Parteien machen.\n- **Parteien:** Sie werben um Stimmen und passen ihr Angebot an, wenn sie eine Niederlage fürchten (Liste A mit den Bustickets). Sie wollen die Wahl gewinnen.\n- **Gemeinwohl/Volkswille:** Nach Schumpeter gibt es keinen, der schon vorher feststeht. Was die Mehrheit „will“, entsteht erst im Wahlkampf mit und wird von den Parteien beeinflusst.\n\n**2. Identitätstheorie**\n\n- Es gibt ein Gemeinwohl bzw. einen gemeinsamen Willen (Rousseau: volonté générale), der dem Streit vorausgeht und den man erkennen muss.\n- Regierende und Regierte sollen identisch sein. Also entscheiden die Bürger selbst über Bad oder Busse, z. B. in einer Versammlung oder Abstimmung, und nicht gewählte Vertreter.\n- Zum Gemeinwohl kommt man, indem jeder fragt, was für alle gut ist, und nicht nach seinem eigenen Vorteil oder nach Parteien. Parteienwettbewerb würde eher als Spaltung durch Sonderinteressen gesehen.\n\n**3. Urteil**\n\n- **Leistet:** Die Nachtschichtarbeiterinnen werden sichtbar, beide Listen müssen sich um Stimmen bemühen, und man kann die Regierung später wieder abwählen.\n- **Lässt offen:** Das Randviertel wird ignoriert, weil sich Wahlkampf dort für die Listen nicht lohnt. Außerdem weiß man nach der Wahl nicht, ob die Mehrheit bei der Einzelfrage wirklich für Bad oder Busse ist. Und ob die Bustickets finanzierbar sind, ist auch unklar.\n- **Gewichtung:** Für mich wiegt die Leistung etwas schwerer, weil die Macht befristet ist und Parteien auf Anliegen reagieren müssen. Anders würde ich urteilen, wenn Viertel wie das Randviertel dauerhaft ignoriert werden, gerade wenn dort viele auf den Bus angewiesen sind. Dann wäre der Wettbewerb zwar frei, aber nicht alle Interessen hätten eine echte Chance.",
+   "coach": [
+    "**Das hast du sehr gut gelöst. Aus meiner Sicht beherrschst du das Lernziel jetzt, und es ist gespeichert.**\n\n- **Konkurrenztheorie:** Du hast richtig erklärt, dass Parteien um Stimmen werben, Wünsche mitprägen und auf eine drohende Niederlage reagieren, und dass kein fertiger Volkswille vorausgesetzt wird.\n- **Vergleich:** Du hast den Kern getroffen, nämlich wer entscheidet und ob das Gemeinwohl dem Streit vorausgeht.\n- **Urteil:** Deine Bedingung zum Randviertel ist stark. Sie trennt die Kontrolle der Macht von der Frage, wie gleich der Einfluss verteilt ist.\n\n**Ein Feinschliff für die Klausur:** Auch in der Identitätstheorie belegt eine Abstimmungsmehrheit allein noch nicht das Gemeinwohl. Wenn alle nach ihrem eigenen Vorteil stimmen, ergibt das bei Rousseau nur die Summe der Einzelwillen (*volonté de tous*), nicht die *volonté générale*.\n\nAus dieser Einheit ist **1 Karteikarte** fällig. Danach wäre „Politikverdrossenheit untersuchen“ als nächstes Thema dran. Ist es okay, mit der Karte weiterzumachen, oder hast du noch Fragen zum Wettbewerb um Stimmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea5fa847-c453-590d-831a-dc34952c1dda",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a7376695-9699-5f73-ba43-5f15b5c53b18"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 7
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karteikarte zum Wettbewerb um Stimmen ist bereit. Bearbeite und bewerte sie bitte in der Kartenansicht und schreib danach wieder „weiter“, dann geht es mit dem Lernen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "30b1248a-c47c-5416-995f-ea0221013382",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 78,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Politikverdrossenheit untersuchen\n\nIm erfundenen Modellland kürzt die Regierung das Geld für Jugendhäuser, und einige müssen schließen. Jugendliche protestieren vor dem Parlament gegen den zuständigen Minister. Eine Zeitung schreibt: **„Die Jugend hat genug von der Demokratie.“**\n\nDu lernst hier, so eine Behauptung mit Daten zu prüfen, Ursachen abzuwägen und zu beurteilen, ob eine Gegenmaßnahme passt. Das knüpft an den Wettbewerb um Stimmen an: Was bedeutet es, wenn Menschen sich von den Angeboten nicht mehr vertreten fühlen?\n\n**Deine erste Idee:** Warum ist der Schluss der Zeitung voreilig? Und was müsste man die Jugendlichen in einer Umfrage fragen, um herauszufinden, **womit genau** sie unzufrieden sind?\n\nEin paar Stichworte reichen. Wenn du lieber erst eine kurze Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7376695-9699-5f73-ba43-5f15b5c53b18"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bb128fd8-11ee-5c39f-175f-c2f6d698d863"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Demokratie als Wettbewerb um Stimmen beurteilen“ ist als beherrscht gespeichert. „Politikverdrossenheit untersuchen“ haben wir gerade erst begonnen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Politikverdrossenheit untersuchen\n\nIm erfundenen Modellland kürzt die Regierung das Geld für Jugendhäuser, und einige müssen schließen. Vor dem Parlament protestieren Jugendliche gegen den zuständigen Minister. Eine Zeitung schreibt: **„Die Jugend hat genug von der Demokratie.“**\n\nEin unabhängiges Institut hat danach Jugendliche im ganzen Land ausgelost und befragt. Alle haben jede Frage beantwortet:\n\n| Aussage | Zustimmung |\n|---|---|\n| Der Minister macht seine Arbeit schlecht. | 72 % |\n| Ich vertraue keiner politischen Partei. | 31 % |\n| Ich bin unzufrieden damit, wie die Demokratie hier funktioniert. | 56 % |\n| Ich befürworte die Demokratie als Regierungsform. | 87 % |\n\n**Was meinst du: Hat die Zeitung recht?** Überlege bei jeder Zahl, wem oder was die Zustimmung oder Kritik eigentlich gilt.\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bb128fd8-11ee-5c39f-175f-c2f6d698d863"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Nein, die Schlagzeile geht zu weit. Die 72 % kritisieren nur den Minister und 31 % misstrauen den Parteien, die 56 % sind unzufrieden damit, wie die Demokratie gerade funktioniert, aber 87 % befürworten sie als Regierungsform, also haben die meisten nicht genug von der Demokratie selbst.",
+   "coach": [
+    "Deine Vermutung trägt. Du hast auseinandergehalten, ob eine Antwort den **Minister**, die **Parteien**, die **demokratische Praxis** oder die **Demokratie als Regierungsform** betrifft. Die 87 % sprechen klar gegen die Schlagzeile. Zwei Dinge dazu:\n\n- Unzufrieden mit der Praxis zu sein und die Demokratie trotzdem zu befürworten, ist kein Widerspruch.\n- Die Umfrage sagt etwas über die Jugendlichen im Land insgesamt. Was die einzelnen Protestierenden denken, bleibt offen.\n\nJetzt kommen Wahldaten, Ursachen und Gegenmaßnahmen dazu. Probier es an einem neuen Fall.\n\n### Leere Parteibüros, volle Versammlungen\n\nIn einer erfundenen Stadt haben alle Parteien ihre Büros in den Außenbezirken geschlossen. Sie bieten stattdessen Gespräche per Video an. Gleichzeitig streitet der Bürgermeister öffentlich mit seiner eigenen Partei über einen neuen Gewerbepark. Eine Initiative organisiert dazu gut besuchte Versammlungen.\n\nDie Wahlleitung veröffentlicht die Beteiligung an den beiden letzten Stadtratswahlen. Ein unabhängiges Institut hat jeweils unmittelbar danach unter allen Wahlberechtigten neu ausgelost. Alle Ausgelosten haben sämtliche Fragen beantwortet. Alle Zahlen sind Modelldaten.\n\n| Merkmal | vor den Schließungen und dem Streit | danach |\n|---|---|---|\n| Wahlbeteiligung | 71 % | 74 % |\n| Mit der Arbeit des Bürgermeisters unzufrieden | 32 % | 59 % |\n| Keine Partei nimmt meine Anliegen ernst | 26 % | 41 % |\n| Mit dem Funktionieren der Demokratie in der Stadt unzufrieden | 39 % | 64 % |\n| Befürworte die Demokratie als Regierungsform | 81 % | 79 % |\n\nNach den Schließungen sagen in den Außenbezirken 57 %, keine Partei nehme ihre Anliegen ernst. In der Innenstadt, wo die Büros geöffnet blieben, sagen das 25 %. Wie die beiden Gebiete früher jeweils geantwortet haben, ist unbekannt. Über den Streit des Bürgermeisters berichtete die Stadtzeitung in allen Bezirken.\n\n**a)** Beschreibe für die Zeit nach den Schließungen, wem oder was die Kritik gilt. Berechne, wie viel Prozent der Befragten mindestens die Demokratie befürworten und zugleich mit ihrem Funktionieren in der Stadt unzufrieden sind.\n\n**b)** Eine Redakteurin meint: „Die Wahlbeteiligung ist gestiegen. Damit ist die zunehmende Unzufriedenheit widerlegt.“ Prüfe ihren Schluss. Erkläre auch, was die Versammlungen über einen allgemeinen Rückzug aus der Politik aussagen.\n\n**c)** Gehe von den unterschiedlichen Antworten über die Parteien in den beiden Gebieten aus. Wäge die Büroschließungen und den öffentlichen Streit als mögliche Ursachen dieses Unterschieds ab. Nenne eine fehlende Angabe, mit der du deine Erklärung prüfen könntest.\n\n**d)** Die Parteien wollen gemeinsam eine wöchentliche Sprechstunde vor Ort in den Außenbezirken anbieten. Beurteile, wie gut dieser Vorschlag zu deiner Erklärung passt. Formuliere eine Frage für eine spätere Umfrage, mit der sich eine erhoffte Wirkung prüfen ließe.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn du bei der Mindestrechnung oder beim Abwägen der Ursachen erst eine Erklärung möchtest, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Nach den Schließungen richtet sich die Kritik an verschiedene Adressaten: 59 % sind mit der Arbeit des Bürgermeisters unzufrieden (Person), 41 % sehen ihre Anliegen von keiner Partei ernst genommen (Parteien), und 64 % sind mit dem Funktionieren der Demokratie in der Stadt unzufrieden (Praxis). Die Demokratie als Regierungsform befürworten weiterhin 79 %.\n\nMindestanteil für beides: Die Überschneidung ist am kleinsten, wenn möglichst viele der Unzufriedenen zu den 21 % gehören, die die Demokratie nicht befürworten.\n64 % − 21 % = **43 %** (Probe: 79 + 64 − 100 = 43).\n\n**b)** Der Schluss stimmt nicht. Die Wahlbeteiligung zeigt, wie viele gewählt haben, aber nicht, wie zufrieden sie sind. Die Unzufriedenheit wird direkt erfragt und ist gestiegen. Man kann auch gerade wählen gehen, weil man unzufrieden ist, das belegen die Zahlen hier aber nicht.\nDie gut besuchten Versammlungen sprechen gegen einen allgemeinen Rückzug aus der Politik, weil sich dort Leute beteiligen. Sie zeigen aber nicht, dass sich niemand zurückzieht, und die Besucher stehen nicht unbedingt für alle Wahlberechtigten.\n\n**c)** Den Unterschied (57 % gegenüber 25 %) erkläre ich eher mit den Büroschließungen, weil sie nur die Außenbezirke treffen. Dort fehlt der Kontakt vor Ort, und Videogespräche erreichen vielleicht nicht alle. Über den Streit wurde in allen Bezirken berichtet, deshalb kann er eher den allgemeinen Anstieg erklären als den Unterschied. Er könnte aber in den Außenbezirken stärker wirken, z. B. wenn der Gewerbepark dort gebaut werden soll (das steht nicht im Text).\nSicher ist das nicht. Mir fehlen die früheren Werte für beide Gebiete: Wenn die Außenbezirke schon vorher bei etwa 57 % lagen, können die Schließungen den Unterschied kaum verursacht haben.\n\n**d)** Die Sprechstunde passt gut zu meiner Erklärung, weil sie den verlorenen Kontakt vor Ort ersetzt. Gegen den Streit und die Unzufriedenheit mit dem Bürgermeister hilft sie aber wahrscheinlich wenig. Außerdem wirkt sie nur, wenn die Leute hingehen und merken, dass mit ihren Anliegen etwas passiert.\nUmfragefrage: „Wie sehr stimmen Sie zu: Keine Partei nimmt meine Anliegen ernst?“ Man stellt sie vor dem Start und später wieder, in den Außenbezirken und in der Innenstadt. Sinkt der Wert nur außen, spricht das für eine Wirkung, auch wenn es noch kein Beweis ist.",
+   "coach": [
+    "Stark gelöst. Meiner Einschätzung nach ist das Lernziel **„Politikverdrossenheit untersuchen“** erreicht, und das ist jetzt gespeichert.\n\n- **a)** Du hast Person, Parteien, Praxis und Regierungsform sauber getrennt. Auch die 43 % Mindestüberschneidung stimmen, samt Begründung.\n- **b)** Du hast richtig erkannt, dass die Beteiligung keine Zufriedenheit misst, und die Aussagekraft der Versammlungen passend begrenzt.\n- **c)** Dass der Streit eher den allgemeinen Anstieg als den Gebietsunterschied erklären kann, ist gut abgewogen. Auch die früheren Werte je Gebiet sind genau die richtige Prüfangabe.\n- **d)** Du hast gezeigt, welchen Grund die Sprechstunde trifft und welchen nicht. Der Vergleich vorher/nachher zwischen außen und innen ist ein guter Prüfplan.\n\nEine Ergänzung zu c): Außenbezirke und Innenstadt können sich auch in anderem unterscheiden, etwa in Alter, Einkommen oder Verkehrsanbindung. Selbst ein neu entstandener Abstand würde die Büroschließungen deshalb noch nicht allein beweisen.\n\nZu dieser Einheit ist **1 Lernkarte** fällig. Danach wäre als Nächstes die Prüfungsaufgabe **„Der Streit um die Abendzustellung und die Wahl im Modellland“** dran.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a7376695-9699-5f73-ba43-5f15b5c53b18",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6d940908-3724-5e94-becf-0648ff3fe108"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist in der Lernkarten-Ansicht bereit. Deck sie dort auf und bewerte, wie gut du sie konntest.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit der Prüfungsaufgabe **„Der Streit um die Abendzustellung und die Wahl im Modellland“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "30b1248a-c47c-5416-995f-ea0221013382",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Streit um die Abendzustellung und die Wahl im Modellland\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Rückmeldung bekommst du erst nach der Abgabe. Du kannst schreiben oder sprechen.\n\n---\n\n### Material zum Modellland\n\nErfundener Fall mit Modelldaten. Alle sechs Jahre wird das Parlament frei gewählt. Es beschließt die Gesetze. Die Partei mit der Mehrheit der Sitze bildet die Regierung. Die Liste Dünenblick regierte bereits vor 2011 und gewann 2011 und 2017 erneut die Mehrheit. 2023 gewann das Forum Segel die Mehrheit und löste die Liste ab. Bis dahin hatte durchgehend derselbe Regierungschef die Regierung geführt.\n\nIm Wahlkampf 2023 warb die Vorsitzende des Forums in einer öffentlichen Rede um Stimmen.\n\n> „Die Liste will Paketzustellungen am Abend weiter erlauben. Wir wollen sie gesetzlich verbieten. Erst mit unserer Frage ‚Wem gehört der Feierabend?‘ haben wir viele für unseren Vorschlag gewonnen. Wie schwer freie Abende gegenüber bequemen Lieferzeiten wiegen, werden selbst gut informierte Menschen unterschiedlich beurteilen.“\n\nNach der Wahl begründeten die Wahlkampfleitungen beider Parteien vor der Presse ihre Gesprächsauswahl.\n\n> „Die Beschäftigten der Paketdienste wollten mit uns über ein Recht sprechen, Abendtouren abzulehnen. Wir haben beide die Einladung ausgeschlagen. In dieser Berufsgruppe war die Wahlbeteiligung seit Jahren gering. Wir wollten die Zeit dort einsetzen, wo wir mehr Stimmen erwarteten.“\n\nDie Wahlleitung meldet die Beteiligung. Die übrigen Angaben stammen aus Umfragen eines unabhängigen Instituts unmittelbar vor jeder Wahl. Es loste jeweils neu unter allen Wahlberechtigten aus. Alle Ausgelosten beantworteten alle Fragen.\n\n| Merkmal | 2011 | 2017 | 2023 |\n|---|---|---|---|\n| Wahlbeteiligung | 82 % | 76 % | 68 % |\n| Mit der Arbeit des bisherigen Regierungschefs unzufrieden | 29 % | 44 % | 62 % |\n| Vertraue keiner Partei | 19 % | 27 % | 38 % |\n| Mit dem Funktionieren der Demokratie im Land unzufrieden | 25 % | 36 % | 54 % |\n| Befürworte die Demokratie als Regierungsform | 91 % | 90 % | 91 % |\n\nNach der Wahl 2023 gaben dieselben Befragten an, ob sie gewählt hatten. Das Institut ordnete die Antworten nach den Angaben vor der Wahl.\n\n| Gruppe | Anteil der Gruppe, der nach eigener Angabe gewählt hat |\n|---|---|\n| Fand ein passendes Parteiangebot | 88 % |\n| Fand kein passendes Parteiangebot | 48 % |\n| Konnte das Wahllokal gut erreichen | 72 % |\n| Konnte das Wahllokal schwer erreichen | 62 % |\n\nDie Wahlleitung schlägt einen kostenlosen Fahrdienst zum Wahllokal vor.\n\n---\n\n### Aufgaben\n\n**A.** Erkläre, was der tatsächliche Wahlsieg des Forums über die Zustimmung zum Verbot aussagt. Zeige, wie die Vorsitzende für das Verbot wirbt und damit beeinflussen kann, was den Wählenden wichtig ist. Zitiere ihre Frage. Nimm nun an, beide Parteien hätten sich vor der Wahl auf dieselbe Zustellregel geeinigt, träten aber mit verschiedenen Kandidaten an. Was entscheiden die Wählenden nach Schumpeter weiterhin, auch wenn sie das Gemeinwohl verschieden beurteilen? Erkläre, wer nach der Identitätstheorie über das Gesetz entscheiden muss und woran sich diese Entscheidung orientieren soll.\n\n**B.** Beurteile, ob die Möglichkeit der Abwahl als Maßstab für die Demokratie im Modellland ausreicht. Erkläre im Sachurteil anhand des Wahlausgangs und der Gesprächsauswahl eine Leistung und eine Grenze des Wettbewerbs. Wäge im Werturteil die Kontrolle der Regierung und gleiche Chancen auf politischen Einfluss gegeneinander ab. Begründe, welcher Gesichtspunkt für dein Urteil den Ausschlag gibt. Nenne eine Veränderung im Modellland, die dein Urteil ändern könnte.\n\n**C.** Ein Kommentator schreibt nach der Wahl 2023: „Erst der Regierungswechsel hat der Demokratie als Regierungsform wieder die Unterstützung einer Mehrheit verschafft.“ Prüfe diese Behauptung. Beschreibe in Worten, wie sich die Wahlbeteiligung und jeder der vier Umfragewerte seit 2011 entwickelt haben. Unterscheide dabei, wem oder was die Kritik gilt. Erkläre, was die Wahlbeteiligung über die Haltung zur Demokratie aussagt und welche Schlüsse der Zeitpunkt der Befragungen über die Wirkung des Regierungswechsels zulässt. Nenne den genauen Anteil der Befragten, die 2023 die Demokratie als Regierungsform befürworteten.\n\n**D.** Gehe von der Nichtwahl im Jahr 2023 aus. Erkläre für ein fehlendes Parteiangebot und für einen schwierigen Weg zum Wahllokal jeweils, wie daraus Nichtwahl entstehen kann. Berechne für beide Gruppenvergleiche den Abstand der Beteiligung in Prozentpunkten. Beurteile anhand der Abstände, welches Merkmal in der Befragung stärker mit Nichtwahl zusammenhängt. Erläutere, was du daraus über die Ursachen schließen kannst und wo die Grenze liegt. Beurteile danach, wie gut der vorgeschlagene Fahrdienst zu den Befunden passt. Begründe, wem er helfen könnte und welches Hindernis er bestehen lässt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d940908-3724-5e94-becf-0648ff3fe108"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bb128fd8-11ee-5c39f-175f-c2f6d698d863"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Der Wahlsieg zeigt, dass das Forum die Mehrheit der Sitze und damit den Regierungsauftrag bekommen hat. Er zeigt nicht, dass eine Mehrheit das Verbot will. Man wählt ein ganzes Angebot, und die Wahl kann auch eine Abwahl des Regierungschefs gewesen sein (62 % Unzufriedene). Außerdem haben nur 68 % gewählt.\n\nDie Vorsitzende stellt die Frage „Wem gehört der Feierabend?“. Damit rückt sie freie Abende in den Vordergrund und die bequemen Lieferzeiten in den Hintergrund. So kann sie beeinflussen, was den Wählenden wichtig ist. Der Wille entsteht also teilweise erst im Wahlkampf. Sie sagt selbst, dass sie erst mit dieser Frage viele gewonnen habe, was aber ihre eigene Darstellung ist.\n\nNach Schumpeter entscheiden die Wählenden auch bei gleicher Zustellregel noch, **welche Personen** die Macht zum Regieren bekommen. Die Kandidaten konkurrieren um Stimmen, und dafür braucht es keine Einigkeit über das Gemeinwohl.\n\nNach der Identitätstheorie sind Regierende und Regierte identisch. Über das Gesetz müsste also das Volk selbst entscheiden, nicht ein davon getrenntes Parlament. Orientieren soll es sich am Gemeinwohl (Gemeinwille) und nicht an Einzelinteressen.\n\n**B. Sachurteil:** Eine Leistung des Wettbewerbs ist, dass eine lange regierende Partei samt Regierungschef friedlich abgelöst werden konnte. Unzufriedenheit hatte also eine Folge. Eine Grenze zeigt die Gesprächsauswahl: Beide Parteien luden die Paketbeschäftigten aus, weil sie dort wenige Stimmen erwarteten, obwohl gerade diese vom Thema betroffen sind. Wer selten wählt, wird weniger gehört und hat dann vielleicht noch weniger Grund zu wählen. Das Zweite ist eine Vermutung.\n\n**Werturteil:** Die Kontrolle der Regierung ist sehr wichtig, weil sie vor dauerhafter Macht schützt. Für mich reicht die Abwählbarkeit aber nicht aus. Den Ausschlag geben die gleichen Chancen auf Einfluss: Wenn beide Alternativen dieselbe Gruppe übergehen, kann diese durch einen Regierungswechsel ihr Anliegen (Abendtouren ablehnen) nicht voranbringen. Die Abwahl ist also notwendig, aber nicht genug.\n\nMein Urteil könnte sich ändern, wenn es ein verbindliches Anhörungsrecht für Betroffene vor Gesetzen gäbe, das ihnen tatsächlich Einfluss sichert. Dann würde ich den Wettbewerb zusammen mit diesem Recht eher für ausreichend halten.\n\n**C.** Die Behauptung ist falsch.\n\n- Wahlbeteiligung: 82 → 76 → 68 %, sinkt (−14 Punkte).\n- Unzufrieden mit dem Regierungschef (Person): 29 → 44 → 62 %, steigt stark (+33).\n- Kein Vertrauen in Parteien: 19 → 27 → 38 %, steigt (+19).\n- Unzufrieden mit dem Funktionieren der Demokratie (Praxis): 25 → 36 → 54 %, steigt (+29).\n- Befürwortung der Regierungsform: 91 → 90 → 91 %, praktisch stabil.\n\n2023 befürworteten genau **91 %** die Demokratie als Regierungsform. Die Mehrheit war also nie weg und musste nicht wiederhergestellt werden. Außerdem wurde **vor** jeder Wahl befragt. Die Werte von 2023 stammen aus der Zeit vor dem Regierungswechsel und können deshalb nichts über seine Wirkung sagen. Dafür bräuchte man eine spätere Befragung.\n\nDie sinkende Wahlbeteiligung allein zeigt keine Ablehnung der Demokratie. Nichtwahl kann viele Gründe haben, und die Befürwortung blieb hoch.\n\n**D.** *Fehlendes Angebot:* Wenn jemand seine Anliegen bei keiner Partei wiederfindet, erscheint die Wahl sinnlos, weil keine Stimme etwas Gewünschtes bewirkt. Er bleibt zu Hause.\n*Schwieriger Weg:* Wenn der Weg Zeit, Geld oder Kraft kostet, etwa ohne Bus oder bei eingeschränkter Mobilität, kann der Aufwand größer sein als der empfundene Nutzen.\n\nAbstände:\n\n- Parteiangebot: 88 − 48 = **40 Prozentpunkte**\n- Erreichbarkeit: 72 − 62 = **10 Prozentpunkte**\n\nDas passende Parteiangebot hängt in der Befragung also deutlich stärker mit der Nichtwahl zusammen. Das beweist aber keine Ursache. Die Gruppen können sich auch in anderem unterscheiden, etwa in politischem Interesse oder Alter. Die Wahlteilnahme ist zudem nur selbst angegeben. Wir kennen auch die Gruppengrößen nicht und wissen deshalb nicht, wie viele Nichtwähler insgesamt auf welches Merkmal entfallen. Ebenso wenig erklärt ein Vergleich innerhalb von 2023 allein den Rückgang seit 2011.\n\nDer Fahrdienst passt nur zum kleineren Befund. Er könnte Menschen helfen, die wählen wollen, aber schwer zum Wahllokal kommen, zum Beispiel Älteren oder Leuten mit Gehbehinderung. Das fehlende Parteiangebot bleibt bestehen. Wer niemanden wählen möchte, fährt auch kostenlos nicht hin.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\nEine sehr starke Arbeit. Meiner Bewertung nach ist die Prüfungsaufgabe damit gemeistert, und das ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n**A: 3 / 3**\n- Du trennst Sitzmehrheit und Zustimmung zum Verbot und belegst das gut.\n- Du zitierst die Frage und erklärst, wie sie die Gewichtung verschieben kann. Dass der Erfolg der Frage nur ihre eigene Darstellung ist, ist eine kluge Einschränkung.\n- Schumpeter (Auswahl der Personen) und Identitätstheorie (das Volk selbst, am Gemeinwillen orientiert) stimmen.\n\n**B: 3 / 3**\n- Leistung und Grenze sind am Fall erklärt, beide Werte abgewogen, das Urteil begründet und eine konkrete Änderung genannt.\n- Eine Ungenauigkeit ohne Punktabzug: Die Parteien haben die Beschäftigten nicht „ausgeladen“. Die Beschäftigten hatten eingeladen, und beide Parteien haben abgesagt.\n\n**C: 3 / 3**\n- Alle Verläufe stimmen, die Adressaten der Kritik sind getrennt, und die 91 % sind genannt.\n- Dein Argument mit dem Befragungszeitpunkt trifft den Kern: Die Werte von 2023 wurden vor dem Wechsel erhoben.\n\n**D: 3 / 3**\n- Beide Wege zur Nichtwahl, die Abstände von 40 und 10 Prozentpunkten und die Grenzen des Ursachenschlusses sind richtig.\n- Den Fahrdienst beurteilst du passend: Er hilft beim Weg, aber nicht beim fehlenden Angebot.\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt in B zum selben möglichen Urteil wie du, dass die Abwahl allein zu eng ist. Sie lässt aber auch das Gegenurteil gelten: Die wirksame Kontrolle wiegt schwerer, weil die Liste tatsächlich abtreten musste. Das ist ein guter Prüfstein für deine eigene Position.\n\nAls Nächstes schlage ich **„Digitale Beteiligung untersuchen“** vor. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "expectedStateVersion": 83,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bb128fd8-11ee-5c39f-175f-c2f6d698d863"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Digitale Beteiligung untersuchen\n\nSoll das Hallenbad in der erfundenen Stadt Birkenau **morgens früher öffnen oder abends länger**? Die Stadt lädt alle mit einer Jahreskarte zur Abstimmung im Internet ein. So sieht das Ergebnis aus (Modelldaten):\n\n| Kauf der Jahreskarte | Eingeladene | Teilnehmende | davon für morgens |\n|---|---|---|---|\n| im Internet | 350 | 84 | 63 |\n| an der Kasse | 350 | 42 | 7 |\n\nInsgesamt gewinnt „morgens“ mit 70 von 126 Stimmen. Die Stadt könnte also sagen: **„Die Mehrheit hat entschieden.“**\n\n**Was meinst du: Wie viel kann man diesem Ergebnis trauen?** Schau dir an, wer hier eigentlich mitgemacht hat.\n\nEine erste Vermutung genügt. Ich kann dir auch zuerst an diesem Beispiel erklären, worauf es bei digitaler Beteiligung ankommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7889e0d2-9b93-5943-bf47-8608d75a4b57"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb128fd8-11ee-5c39f-175f-c2f6d698d863",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2
+   }
+  }
+ ]
+}

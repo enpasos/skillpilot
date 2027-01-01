@@ -1,0 +1,1322 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "91665217-fafc-5d40-83d8-c85b9c0dfc1d",
+ "label": "the-federal-constitutional-court",
+ "title": "Das Bundesverfassungsgericht",
+ "taskId": "711b00d6-c139-5273-9889-42a0ee45034f",
+ "contentSha256": "sha256:16059b0eeb217c28ee050488b6250094836d788f6996779e2c7ee7f294c17678",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:83a5e6eb0d66aecff74902803204fe9a228a47ab9e9f2197a52ba0c5e4aba506"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 22,
+  "sequence": [
+   "what-the-basic-law-protects",
+   "freedom-and-security",
+   "the-federal-constitutional-court",
+   "parliament-and-government",
+   "who-shapes-a-law",
+   "the-federation-and-the-federal-states",
+   "a-democracy-that-defends-itself",
+   "political-parties-today",
+   "from-votes-to-government",
+   "deciding-by-referendum",
+   "having-a-say-between-elections",
+   "who-speaks-for-the-people",
+   "the-role-of-a-free-press",
+   "politics-on-stage",
+   "political-debate-online",
+   "interest-groups-and-lobbying",
+   "the-common-good",
+   "a-controversial-law",
+   "how-the-eu-makes-rules",
+   "who-has-the-final-say",
+   "how-democratic-is-the-eu",
+   "a-wider-or-a-more-closely-integrated-eu"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 306,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-gk/manual/walk-manual-transcript-306.json",
+   "finalSha256": "sha256:b9655c5ef4c6f8382c975de70a5454533d220992f2c669182a574f902f5485e6",
+   "sha256": "sha256:22c676fd99c42e70e0675b703c604831fb7af5a7f8e44a4272d67a7b5307b1dd",
+   "bytes": 1294898,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 26
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+     "completed": true,
+     "turn": 30,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+     "completed": true,
+     "turn": 37,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 5,
+   "stoppedAtGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "711b00d6-c139-5273-9889-42a0ee45034f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bf09c6ed84fb5a2d7ceaab81453e74f914d090d408227f27756a060ea3df74e",
+    "rubricRevision": "sha256:278dd0d06fee5875ffbc1ccd79ad060d3415a5a55d6cb5d51cdf86c3050258b8",
+    "fingerprint": "sha256:2055dc2254b68387934fd30f86d0e34cc0853c32444b08a8a821861049f2b386",
+    "passedAt": "2027-01-01T11:27:18.086782Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 0.965,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bf09c6ed84fb5a2d7ceaab81453e74f914d090d408227f27756a060ea3df74e",
+    "rubricRevision": "sha256:278dd0d06fee5875ffbc1ccd79ad060d3415a5a55d6cb5d51cdf86c3050258b8",
+    "fingerprint": "sha256:2055dc2254b68387934fd30f86d0e34cc0853c32444b08a8a821861049f2b386",
+    "passedAt": "2027-01-01T11:27:18.086782Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+   "toTitle": "Trennung und Verschränkung der Gewalten unterscheiden",
+   "to": {
+    "block": "parliament-and-government",
+    "unitId": "a2547b89-9660-56c8-a247-48f139d029f9"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 26,
+   "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 33,
+   "goalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 40,
+   "goalId": "711b00d6-c139-5273-9889-42a0ee45034f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 43,
+   "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:23:34.028Z",
+   "endedAt": "2027-01-01T11:25:06.605Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:25:07.520Z",
+   "endedAt": "2027-01-01T11:27:50.589Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa": "Die Aufgaben des Bundesverfassungsgerichts erklären",
+  "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c": "Einen Verfassungsstreit untersuchen",
+  "711b00d6-c139-5273-9889-42a0ee45034f": "Wie lange bleiben Verbindungsdaten gespeichert?",
+  "30829080-9f53-5b3e-9559-3891868a33b5": "Trennung und Verschränkung der Gewalten unterscheiden",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "mem_de_gym_powi_europe_integration": "Lernkarten - Europäische Union",
+  "d4c6153f-c437-5481-a623-52c5c25cdf4b": "Einfluss im Gesetzgebungsprozess untersuchen"
+ },
+ "cost": {
+  "coachUsd": 1.0164,
+  "learnerUsd": 0.1377,
+  "totalUsd": 1.1541
+ },
+ "startedAt": "2027-01-01T11:23:34.028Z",
+ "finishedAt": "2027-01-01T11:27:50.589Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Aufgaben des Bundesverfassungsgerichts erklären**\n\nBisher hast du Gesetzentwürfe selbst an Grundrechten geprüft. Jetzt geht es darum, wer so eine Prüfung verbindlich vornehmen lassen kann und was daraus für Parlament und Regierung folgt.\n\nEin erfundener Fall zum Einstieg:\n\n> Ein neues Bundesgesetz erlaubt einer Bundesbehörde, private Briefe zu öffnen. Die Behörde öffnet Neles Briefe. Nele sieht darin eine Verletzung ihres Briefgeheimnisses (Art. 10 Abs. 1 GG).\n\n**Wie könnte dieses Gesetz vor das Bundesverfassungsgericht kommen? Und was dürfte die Regierung nicht mehr, wenn das Gericht es für nichtig erklärt?**\n\nSchreib einfach, was du schon weißt oder vermutest. Wenn das Thema neu für dich ist, erkläre ich dir zuerst die verschiedenen Wege an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Aufgaben des Bundesverfassungsgerichts erklären\n\n**Zuerst zur Wahl:** 5 Lernkarten dieser Einheit sind fällig. Möchtest du damit anfangen, sag einfach „Karten“.\n\n**Oder wir steigen direkt ins Thema ein**, mit einem erfundenen Fall:\n\n> Eine Bundesbehörde lässt Neles private Briefe öffnen. Ein neues Bundesgesetz erlaubt das. Nele meint, die Regel verstoße gegen das Briefgeheimnis (Artikel 10 Absatz 1 Grundgesetz: „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“).\n\nEs geht darum, wer das Bundesverfassungsgericht auf welchem Weg anrufen kann, und was seine Entscheidung für Parlament und Regierung bedeutet.\n\n**Was denkst du:** Kann Nele das Gericht einschalten, und was müsste sie vielleicht vorher tun? Eine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Nele kann eine Verfassungsbeschwerde beim Bundesverfassungsgericht einlegen, weil sie selbst in ihrem Grundrecht aus Artikel 10 betroffen ist. Vorher müsste sie aber wahrscheinlich erst vor den normalen Gerichten klagen, also den Rechtsweg ausschöpfen.",
+   "coach": [
+    "**Ja, genau richtig.** Nele kann Verfassungsbeschwerde erheben, und du hast beide entscheidenden Punkte genannt: Sie ist **selbst in ihrem Grundrecht** betroffen, und sie muss **zuerst den Rechtsweg ausschöpfen**.\n\nEine Ergänzung: Gegen die letzte Gerichtsentscheidung hat sie in der Regel nur **einen Monat** Zeit, um die Beschwerde zu erheben und zu begründen.\n\nDie Verfassungsbeschwerde ist aber nicht der einzige Weg nach Karlsruhe. Finde die anderen selbst anhand der Vorschriften:\n\n> **Artikel 100 Absatz 1 GG (Auszug):** „Hält ein Gericht ein Gesetz, auf dessen Gültigkeit es bei der Entscheidung ankommt, für verfassungswidrig, so ist das Verfahren auszusetzen“ und die Entscheidung des Bundesverfassungsgerichts einzuholen.\n\n> **Artikel 94 Absatz 1 Nr. 2 GG (gekürzt):** Das Bundesverfassungsgericht entscheidet bei Meinungsverschiedenheiten oder Zweifeln, ob Bundes- oder Landesrecht mit dem Grundgesetz vereinbar ist, „auf Antrag der Bundesregierung, einer Landesregierung oder eines Viertels der Mitglieder des Bundestages“.\n\n**Neue Lage zum selben Gesetz:**\n\n1. Im Bundestag (hier: 630 Mitglieder) hält eine Oppositionsfraktion mit 150 Abgeordneten das Gesetz für verfassungswidrig. Kann sie es allein prüfen lassen? Was bräuchte sie?\n2. Eine Richterin hat einen Prozess, in dem es auf dieses Gesetz ankommt. Sie hat **Zweifel**, ob es verfassungsgemäß ist. Muss sie die Frage nach Karlsruhe schicken?\n\nBegründe beides kurz. Wie die beiden Verfahren heißen, kannst du dazuschreiben, wenn du es weißt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Oppositionsfraktion:** Nein, allein kann sie das nicht.\n- Rechnung: Ein Viertel von 630 ist 630 : 4 = 157,5, also braucht man mindestens 158 Abgeordnete.\n- Die Fraktion hat 150, ihr fehlen 8. Sie müsste also mindestens 8 weitere Abgeordnete für den Antrag gewinnen, zum Beispiel aus einer anderen Fraktion. Alternativ könnte eine Landesregierung oder die Bundesregierung den Antrag stellen.\n- Probe: 158 × 4 = 632, das sind mindestens 630. 157 × 4 = 628 würde nicht reichen.\n\nDas Verfahren heißt, glaube ich, **abstrakte Normenkontrolle**, weil es keinen konkreten Streitfall braucht.\n\n**2. Richterin:** Nein, bloße Zweifel reichen nicht. In Artikel 100 steht, dass das Gericht das Gesetz für verfassungswidrig **halten** muss. Sie muss also davon überzeugt sein, und es muss in ihrem Prozess auf das Gesetz ankommen. Dann setzt sie das Verfahren aus und legt die Frage in Karlsruhe vor. Das ist die **konkrete Normenkontrolle**.\n\nMir fällt auf, dass bei Artikel 94 dagegen \"Zweifel\" ausdrücklich genügen.",
+   "coach": [
+    "**Beides stimmt, und sehr sauber begründet.** 158 Abgeordnete sind nötig, es fehlen 8, und beide Verfahren hast du richtig benannt. Auch deine Beobachtung trifft: Für den Antrag nach Artikel 94 genügen Zweifel, ein Gericht muss für die Vorlage dagegen **überzeugt** sein.\n\nEs fehlt noch ein Teil: Was bedeutet eine Entscheidung aus Karlsruhe für die Politik?\n\n> **§ 31 Absatz 1 BVerfGG:** „Die Entscheidungen des Bundesverfassungsgerichts binden die Verfassungsorgane des Bundes und der Länder sowie alle Gerichte und Behörden.“\n\n> **§ 78 Satz 1 BVerfGG (gekürzt):** Kommt das Gericht zu der Überzeugung, dass Bundesrecht mit dem Grundgesetz unvereinbar ist, „so erklärt es das Gesetz für nichtig“.\n\n**Angenommen, das Gericht erklärt die Regel zum Öffnen der Briefe für nichtig.** Danach passiert Folgendes:\n\n1. Die Innenministerin sagt: „Bis es ein neues Gesetz gibt, öffnet die Behörde einfach weiter wie bisher.“\n2. Die Regierungsmehrheit im Bundestag sagt: „Wir sind die gewählte Mehrheit. Wir beschließen genau dieselbe Regel noch einmal.“\n3. Ein Abgeordneter schimpft: „Jetzt bestimmt das Gericht, welche Politik zur Briefkontrolle die richtige ist. Wir dürfen gar nichts mehr regeln.“\n\n**Prüfe alle drei Aussagen:** Was darf die Ministerin, was darf der Bundestag, und wo endet die Macht des Gerichts?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ministerin:** Das darf sie nicht. Nach § 31 BVerfGG bindet die Entscheidung alle Verfassungsorgane und Behörden, also auch die Regierung und die Bundesbehörde. Nichtig heißt, dass das Gesetz ungültig ist. Damit fehlt die Erlaubnis, und weil das Briefgeheimnis ein Grundrecht ist, darf die Behörde nicht ohne gesetzliche Grundlage Briefe öffnen. Eine Übergangszeit \"wie bisher\" kann die Ministerin nicht selbst festlegen.\n\n**2. Regierungsmehrheit:** Auch die Mehrheit steht unter dem Grundgesetz. Genau dieselbe Regel einfach noch einmal zu beschließen, würde aus meiner Sicht die Entscheidung missachten, und sie würde vermutlich wieder für nichtig erklärt. Ich bin mir aber nicht sicher, ob es dem Bundestag streng verboten ist, weil in § 31 \"Verfassungsorgane\" steht und der Bundestag ja eines ist, er aber trotzdem der Gesetzgeber bleibt. Gibt es da ein klares Verbot?\n\n**3. Abgeordneter:** Das stimmt so nicht. Das Gericht prüft nur, ob die Regel mit dem Grundgesetz vereinbar ist, und nicht, welche Politik am besten ist. Außerdem wird es nicht von selbst tätig, sondern nur auf Antrag, Vorlage oder Beschwerde. Der Bundestag darf die Briefkontrolle weiterhin regeln, wenn das neue Gesetz die Gründe des Urteils beachtet, zum Beispiel mit engeren Voraussetzungen oder einer richterlichen Anordnung. Artikel 10 Absatz 2 erlaubt ja, glaube ich, Beschränkungen aufgrund eines Gesetzes.",
+   "coach": [
+    "**Alle drei Aussagen hast du richtig geprüft:**\n- **Ministerin:** Sie ist gebunden, und ohne gültiges Gesetz fehlt die Erlaubnis zum Öffnen. Eine Übergangsfrist kann sie sich nicht selbst geben. Das Gericht kann aber in manchen Fällen selbst eine anordnen.\n- **Bundestag:** Auch die Mehrheit muss den festgestellten Verstoß vermeiden.\n- **Abgeordneter:** Das Gericht prüft die Verfassungsmäßigkeit, nicht die politisch beste Lösung, und es wird nicht von selbst tätig. Auch zu Artikel 10 Absatz 2 liegst du richtig.\n\n**Zu deiner Frage:** Ein striktes Verbot, eine gleiche Regel noch einmal zu beschließen, gibt es nach der neueren Rechtsprechung **nicht**. Die Bindung nach § 31 hindert den Gesetzgeber nicht daran, neu zu entscheiden. Das war allerdings umstritten, eine frühe Entscheidung sah es strenger. Das neue Gesetz muss aber dem Grundgesetz genügen. Wird dieselbe Regel ohne gute Gründe, etwa wesentlich veränderte Umstände, wiederholt, hat sie bei einer erneuten Prüfung schlechte Chancen.\n\n**Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.** Du hast die drei Verfahren an Fällen angewendet und die Grenzen für Regierung und Parlament erklärt.\n\nJetzt sind **6 Lernkarten** dieser Einheit fällig. Danach käme als nächstes Thema **„Einen Verfassungsstreit untersuchen“**.\n\n**Möchtest du mit den Karten weitermachen**, oder hast du noch Fragen zum Bundesverfassungsgericht?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du damit fertig bist, schreib wieder **„weiter“**. Dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zurück von den Karten. In dieser Einheit sind noch **5 Lernkarten** fällig.\n\n1. **„Karten“:** Du machst die fälligen Karten.\n2. **„Thema“:** Wir starten mit **„Einen Verfassungsstreit untersuchen“**. Dabei ordnest du die Argumente der Streitenden dem Grundgesetz zu und beurteilst, wie viel Entscheidungsspielraum das Gericht dem Gesetzgeber lässt.\n\nWas möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Verfassungsstreit untersuchen\n\nEben ging es darum, *wer* das Gericht anrufen kann und dass seine Entscheidungen binden. Jetzt geht es darum, *wie weit* es dem Gesetzgeber Vorgaben machen darf.\n\n**Ein erfundener Fall:** An einem Bahnhof droht jemand am Telefon mit einem Anschlag. Die Polizei weiß, von welchem öffentlichen Telefon der Anruf kam. Ein Landesgesetz erlaubt ihr, deshalb **alle öffentlichen Telefone der Stadt** abzuhören.\n\n- **Die Regierung** sagt: „Das Abhören ist gesetzlich erlaubt. Wer gedroht hat, könnte das Telefon wechseln, und dann verpassen wir eine Warnung.“\n- **Eine Reisende** sagt: „Auch meine Gespräche werden mitgehört, obwohl es keinen Hinweis gegen mich gibt.“\n\n> **Artikel 10 GG (Auszug):** (1) „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“ (2) „Beschränkungen dürfen nur auf Grund eines Gesetzes angeordnet werden.“\n\n**Dein erster Schritt:**\n1. Auf welchen Absatz stützt sich jede Seite, und was will sie damit erreichen?\n2. Reicht es für die Regierung schon, dass es ein Gesetz gibt? Was denkst du, und warum?\n\nEine erste Einschätzung genügt. Wenn du möchtest, erkläre ich dir vorher, wie man so einen Eingriff prüft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel zu den Aufgaben des Bundesverfassungsgerichts hast du heute geschafft, und es ist gespeichert. „Einen Verfassungsstreit untersuchen“ ist noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung bis dahin abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **5 Lernkarten fällig**. Du kannst zuerst die Karten üben oder gleich mit dem Lernziel weitermachen.\n\nDein aktives Lernziel: Einen Verfassungsstreit untersuchen\n\n**Der Fall (erfunden):** An einem Bahnhof droht jemand am Telefon mit einem Anschlag. Die Polizei weiß, von welchem öffentlichen Telefon der Anruf kam. Ein Landesgesetz erlaubt ihr deshalb, **alle** öffentlichen Telefone der Stadt abzuhören.\n\n**Art. 10 GG:**\n- **Absatz 1:** „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“\n- **Absatz 2, Anfang:** „Beschränkungen dürfen nur auf Grund eines Gesetzes angeordnet werden.“\n\nVor Gericht streiten die Regierung, die das Gesetz verteidigt, und eine Reisende, deren Gespräche mitgehört werden, obwohl gegen sie nichts vorliegt.\n\n**Deine erste Einschätzung:** Auf welchen Absatz kann sich jede der beiden stützen, und reicht es für die Regierung schon, dass es ein Gesetz gibt?\n\nEine vorläufige Idee genügt, und wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Reisende kann sich auf Absatz 1 stützen, weil ihr Fernmeldegeheimnis verletzt wird, und die Regierung auf Absatz 2, weil Beschränkungen durch Gesetz erlaubt sind. Ich glaube aber, ein Gesetz allein reicht nicht, denn es muss auch verhältnismäßig sein, und alle Telefone der Stadt abzuhören trifft viel zu viele Unbeteiligte, obwohl man den genauen Apparat kennt.",
+   "coach": [
+    "Das ist ein guter Start. Du hast beide Absätze richtig zugeordnet und erkannt, dass ein Gesetz allein nicht reicht. Dein Argument trifft den Kern: Viele Unbeteiligte werden belastet, obwohl der Apparat bekannt ist.\n\nZwei Ergänzungen:\n- **Eingriff oder Verletzung:** Durch das Abhören wird in das Fernmeldegeheimnis der Reisenden *eingegriffen*. *Verletzt* ist es erst, wenn der Eingriff nicht gerechtfertigt ist.\n- **Gegenargument:** Für die Regierung spricht, dass der Anrufer das Telefon wechseln und die Polizei so eine weitere Warnung verpassen könnte.\n\nNun zur zweiten Frage des Lernziels: Wie viel darf das Gericht dem Gesetzgeber vorschreiben? **Entscheidungsspielraum** heißt, dass der Gesetzgeber zwischen mehreren verfassungsgemäßen Lösungen wählen darf. Erklärt das Gericht eine Regel für **unvereinbar** mit dem Grundgesetz, muss er den Fehler beheben. Bis dahin darf die Regel grundsätzlich nur weiter angewandt werden, wenn das Gericht das ausdrücklich anordnet.\n\n### Neuer Fall: Wann erfahren Betroffene von der Kontrolle?\n\nEin erfundenes Bundesgesetz erlaubt der Polizei, bei konkreten Hinweisen auf eine schwere Straftat unter engen Voraussetzungen Telefongespräche heimlich mitzuhören. Ob diese Voraussetzungen ausreichen, ist nicht strittig. Gestritten wird darüber, wann die Betroffenen nachträglich davon erfahren.\n\n- **Innenministerin:** „Erfahren Betroffene zu früh davon, könnten sie andere Beteiligte warnen. Deshalb soll die Polizei selbst entscheiden, ob sie die Betroffenen jemals informiert.“\n- **Ein Betroffener:** „Wenn ich von der Kontrolle nie erfahre, kann ich kaum prüfen lassen, ob sie erlaubt war.“\n\nDas Bundesverfassungsgericht erklärt die Regel für unvereinbar mit dem Grundgesetz. Es verlangt, dass Betroffene informiert werden, sobald dadurch die Untersuchung nicht mehr gefährdet wird. Wie die Polizei die Gefahr regelmäßig überprüft und wie sie die Betroffenen informiert, darf der Gesetzgeber regeln. Eine weitere Anwendung der bisherigen Regel hat das Gericht nicht angeordnet. Eine besondere Ausnahme zum Schutz des Staates liegt nicht vor.\n\n**Aufgaben:**\n\n**a)** Ordne die beiden Stellungnahmen Art. 10 Abs. 1 und Abs. 2 Satz 1 GG zu. Erkläre, welches Ziel jede Seite verfolgt und wie die Information der Betroffenen dieses Ziel berührt.\n\n**b)** Vergleiche drei Möglichkeiten: Die Polizei informiert sofort, sie darf dauerhaft schweigen, oder sie wartet, bis die Untersuchung nicht mehr gefährdet ist. Erkläre für jede eine wichtige Folge.\n\n**c)** Ein Abgeordneter sagt: „Weil das Gericht die Regel nur für unvereinbar erklärt hat, darf die Polizei sie bis zur Neuregelung unverändert anwenden.“ Prüfe den Schluss.\n\n**d)** Lässt das Gericht dem Gesetzgeber angemessenen Spielraum? Wäge einen Grund für die Vorgabe gegen einen Einwand ab. Nenne außerdem eine zusätzliche Vorgabe, die du bei mehreren gleich wirksamen Lösungen für zu weitgehend halten würdest, und begründe deine Wahl.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung und Ziele**\n- **Innenministerin:** Sie stützt sich auf Art. 10 Abs. 2 Satz 1, weil das Fernmeldegeheimnis auf Grund eines Gesetzes beschränkt werden darf. Ihr Ziel ist, Straftaten aufzuklären und Untersuchungen nicht zu gefährden. Eine zu frühe Information könnte Beteiligte warnen. Das begründet aber nur einen Aufschub, nicht unbedingt, dass die Polizei allein entscheidet, ob überhaupt jemals informiert wird.\n- **Betroffener:** Er stützt sich auf Art. 10 Abs. 1. Sein Ziel ist, sein Fernmeldegeheimnis zu schützen und den Eingriff prüfen lassen zu können. Ohne Information weiß er gar nichts vom Eingriff und kann sich kaum vor Gericht wehren (ich denke auch an Art. 19 Abs. 4, den Rechtsweg).\n\n**b) Drei Möglichkeiten**\n- **Sofort informieren:** Der Betroffene kann sich früh wehren, aber Verdächtige könnten andere warnen oder Beweise vernichten, und das Mithören wäre dann fast nutzlos.\n- **Dauerhaft schweigen:** Die Untersuchung ist geschützt, aber rechtswidrige Kontrollen bleiben vielleicht unentdeckt, und die Polizei kontrolliert sich praktisch selbst.\n- **Warten, bis keine Gefahr mehr besteht:** Beide Ziele werden berücksichtigt, weil der Rechtsschutz nur verschoben wird. Der Nachteil ist, dass die Polizei die Gefahr lange bejahen könnte. Deshalb braucht es eine regelmäßige Überprüfung.\n\n**c) Aussage des Abgeordneten**\nDer Schluss ist falsch. „Unvereinbar“ heißt, dass die Regel gegen das Grundgesetz verstößt und der Gesetzgeber sie ändern muss. Bis dahin darf sie grundsätzlich nur weiter angewandt werden, wenn das Gericht das ausdrücklich anordnet. Das hat es hier nicht getan, und eine besondere Ausnahme liegt auch nicht vor. Also darf die Polizei sie nicht einfach unverändert anwenden.\n\n**d) Spielraum**\nIch finde den Spielraum angemessen. Für die Vorgabe spricht, dass ohne Information der Rechtsschutz praktisch leer läuft und diese Mindestgrenze deshalb nicht der Polizei überlassen werden darf. Ein Einwand ist, dass eigentlich das gewählte Parlament solche Abwägungen treffen soll und das Gericht mit „sobald“ den Zeitpunkt schon ziemlich festlegt. Ich halte die Vorgabe trotzdem für richtig, weil das Wie der Überprüfung und der Information offen bleibt.\n\nZu weitgehend wäre zum Beispiel die Vorgabe, dass die Information nur per Einschreiben erfolgen darf. Wenn ein persönliches Gespräch oder ein normaler Brief mit Empfangsbestätigung genauso gut und sicher informiert, ist das eine Wahl des Gesetzgebers und nicht vom Grundgesetz vorgeschrieben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Einen Verfassungsstreit untersuchen“ ist nach meiner Einschätzung erreicht und gespeichert.** Du hast die Argumente am neuen Fall selbstständig dem Grundgesetz zugeordnet und den Spielraum abgewogen beurteilt.\n\n- **a)** Die Zuordnung stimmt. Stark ist deine Unterscheidung, dass die Warngefahr nur einen Aufschub begründet, nicht aber, dass die Polizei allein über das „Ob“ entscheidet. Art. 19 Abs. 4 passt gut dazu.\n- **b)** Du hast alle drei Möglichkeiten mit einer passenden Folge verglichen und erkannt, warum das Warten eine regelmäßige Überprüfung braucht.\n- **c)** Richtig widerlegt. Eine Feinheit: Die „besondere Ausnahme“ im Fall betrifft die Information der Betroffenen, nicht die weitere Anwendung der Regel. Für deinen Schluss reicht schon, dass das Gericht keine Weiteranwendung angeordnet hat.\n- **d)** Du hast Grund und Einwand abgewogen und mit dem Einschreiben eine klare Grenze gezogen: Bei gleich wirksamen Wegen wählt der Gesetzgeber.\n\nIn dieser Einheit sind **5 Lernkarten fällig**, die du als Erstes üben kannst. Danach wäre die Prüfungsaufgabe **„Wie lange bleiben Verbindungsdaten gespeichert?“** an der Reihe. Sie läuft wie eine Klausur: Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nMöchtest du so weitermachen, oder hast du noch Fragen zum Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6467b6c8-8c0c-5fe9-b1c9-60a38750d66c",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "711b00d6-c139-5273-9889-42a0ee45034f"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht. Dieser erste Stapel hat 2 fällige Karten, in der ganzen Einheit sind es 5.\n\nWenn du damit fertig bist, schreib wieder **„weiter“**. Dann geht es mit den übrigen fälligen Karten oder mit der Prüfungsaufgabe **„Wie lange bleiben Verbindungsdaten gespeichert?“** weiter. Falls du keine Karten siehst oder lieber direkt zur Prüfungsaufgabe möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind noch **3 Lernkarten fällig**.\n\nMöchtest du sie jetzt üben, oder gleich mit der Prüfungsaufgabe **„Wie lange bleiben Verbindungsdaten gespeichert?“** beginnen? Bei der Prüfung arbeitest du allein und gibst alles einmal vollständig ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "711b00d6-c139-5273-9889-42a0ee45034f"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie lange bleiben Verbindungsdaten gespeichert?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib deine Lösung **einmal vollständig** ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n### Material zum Gesetz und zum Streit\nDer Fall ist erfunden. Alle Zahlen zum Fall sind Modelldaten.\n\nEin Bundesgesetz verpflichtet Telefonanbieter, für alle Anrufe die beiden Rufnummern und den Zeitpunkt für 84 Tage zu speichern. Gesprächsinhalte werden nicht gespeichert. Die Polizei darf die Daten direkt abrufen, wenn konkrete Tatsachen den Verdacht einer auch im Einzelfall schweren Straftat begründen. Das Gesetz enthält strenge Regeln zur Datensicherheit, zur Information der Betroffenen und zur gerichtlichen Überprüfung.\n\nEine Landesregierung und eine Gruppe von 153 der insgesamt 616 Bundestagsmitglieder halten die Speicherpflicht wegen ihres Inhalts für nichtig. Bei einer Sitzung fehlen einige Abgeordnete. Die Gruppe erklärt: „Für das erforderliche Viertel zählen nur die Mitglieder, die heute anwesend sind.“\n\nEin Kunde verlangt, dass sein Anbieter die Daten löscht. Für diesen Fall gilt folgende Regel: Der Anbieter muss die Daten auf Wunsch des Kunden löschen, sofern kein wirksames Gesetz die weitere Speicherung verlangt. Dafür kommt nur die umstrittene Vorschrift in Betracht. Der Anbieter lehnt die Löschung ab. Der Kunde klagt. Als das Gericht über die sofortige Löschung entscheiden muss, läuft die Speicherfrist noch. Das Gericht ist von einem Verstoß der Vorschrift gegen das Grundgesetz überzeugt.\n\n### Material aus der Anhörung\nDie Innenministerin erklärt: „Bei schweren Straftaten erfahren wir manchmal erst spät von einem wichtigen Anruf. Ohne gespeicherte Daten verlieren wir dann eine Spur.“\n\nDer Kunde erklärt: „Aus meinen regelmäßigen Anrufen kann man erkennen, welche Beratungsstellen ich aufsuche. Gegen mich gibt es keinen Verdacht.“\n\nEine Modellstudie untersucht 132 schwere Straftaten mit einer bekannten Telefonspur. In 117 Fällen hätte die Polizei die Verbindungsdaten spätestens 21 Tage nach dem Anruf anfordern können. In den übrigen 15 Fällen wäre dies erst später, aber innerhalb der 84 Tage möglich gewesen. Ob die Daten zur Aufklärung beigetragen hätten, wurde nicht untersucht.\n\n### Material zum Grundgesetz\n- **Art. 94 Abs. 1 GG** nennt für die Prüfung der Vereinbarkeit von Gesetzen mit dem Grundgesetz den „Antrag der Bundesregierung, einer Landesregierung oder eines Viertels der Mitglieder des Bundestages“.\n- **Art. 100 Abs. 1 GG** lautet auszugsweise: „Hält ein Gericht ein Gesetz, auf dessen Gültigkeit es bei der Entscheidung ankommt, für verfassungswidrig, so ist das Verfahren auszusetzen […]“. Hält das Gericht ein solches Gesetz für unvereinbar mit dem Grundgesetz, muss es die Entscheidung des Bundesverfassungsgerichts einholen.\n- **Art. 10 Abs. 1 GG:** „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“\n- **Art. 10 Abs. 2 Satz 1 GG:** „Beschränkungen dürfen nur auf Grund eines Gesetzes angeordnet werden.“\n- **Art. 94 Abs. 4 GG** lautet auszugsweise: „Die Entscheidungen des Bundesverfassungsgerichts binden die Verfassungsorgane […]“.\n\n### Material zur späteren Entscheidung\nDas Bundesverfassungsgericht stellt einen Verfassungsverstoß fest. Aus dem Ergebnis seiner Entscheidung sind folgende Einzelheiten bekannt:\n- Die Behörden dürfen die bisherige Vorschrift unter zusätzlichen Auflagen bis Ende Juni weiter anwenden. Bis dahin muss der Gesetzgeber den Fehler beheben.\n- Das Gericht hält die Dauer der Speicherung angesichts des Eingriffs in die Rechte aller Betroffenen für unzureichend begründet. Solange keine weiteren Erkenntnisse vorliegen, darf eine neue Regel höchstens 21 Tage vorsehen. Ob überhaupt gespeichert wird und ob eine kürzere Frist gelten soll, bleibt offen.\n\n---\n\n## Aufgaben\n\n**A.** Welches Verfahren kommt unabhängig von der Klage des Kunden in Betracht? Prüfe für die Landesregierung und die Gruppe getrennt, ob sie den Antrag stellen können. Prüfe dabei die Behauptung zur Anwesenheit am Wortlaut des Grundgesetzes. Berechne die Mindestzahl und gib an, wie viele Abgeordnete der Gruppe fehlen. Leite aus der Löschregel ab, ob der Kunde vor Ablauf der Speicherfrist bei gültiger und bei ungültiger Speicherpflicht die sofortige Löschung verlangen kann. Begründe damit und mit der Überzeugung des Gerichts, welches Verfahren es einleiten muss. Nenne seine nächsten Schritte.\n\n**B.** Schließe vom Ergebnis der späteren Entscheidung auf ihren Inhalt zurück. Welche Art von Erklärung über das Gesetz passt zur befristeten weiteren Anwendung? Welche zusätzliche Anordnung war dafür erforderlich? Erkläre, weshalb eine bloße Erklärung der Nichtigkeit das Ergebnis nicht erklären würde. Die Bundesregierung möchte die alte Regel bei einer Verzögerung bis Ende August weiter anwenden lassen. Der Bundestag möchte erst im Herbst entscheiden. Prüfe beide Vorhaben und nenne den letzten Monat, in dem die alte Regel unter den genannten Auflagen angewandt werden darf.\n\n**C.** Ein Abgeordneter sagt: „Wir speichern keine Gesprächsinhalte, und die Speicherung steht in einem Gesetz. Damit ist Artikel 10 vollständig eingehalten.“ Prüfe beide Gründe seiner Behauptung. Ordne dabei die Argumente des Kunden und der Ministerin jeweils einer passenden Aussage aus Artikel 10 zu. Erkläre, welche Frage zur Verhältnismäßigkeit trotz der gesetzlichen Grundlage offenbleibt. Nenne außerdem eine Schutzvorkehrung aus dem Gesetz, auf die sich die Ministerin zusätzlich stützen könnte.\n\n**D.** Ein anderes Mitglied des Bundestages sagt: „Mit einer genauen Obergrenze für die Speicherdauer tritt das Gericht an die Stelle des Parlaments.“ Beurteile diese Aussage für den vorliegenden Fall. Erkläre zunächst anhand beider Fallgruppen der Modellstudie, was eine Verkürzung bewirken könnte und was die Studie darüber nicht belegt. Wäge dann einen Grund für die gerichtliche Obergrenze gegen einen Grund für mehr Entscheidungsspielraum des Gesetzgebers ab. Beziehe dabei das Grundrecht und die verbleibenden Wahlmöglichkeiten des Parlaments ein. Begründe, welcher Grund für dein Urteil schwerer wiegt. Nenne zum Schluss eine neue Erkenntnis, die dein Urteil ändern könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "711b00d6-c139-5273-9889-42a0ee45034f",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "711b00d6-c139-5273-9889-42a0ee45034f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "711b00d6-c139-5273-9889-42a0ee45034f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Verfahren**\n\n*Unabhängig von der Klage:* In Betracht kommt die abstrakte Normenkontrolle nach Art. 94 Abs. 1 GG.\n\n- **Landesregierung:** Sie kann den Antrag stellen, weil sie im Wortlaut ausdrücklich genannt ist.\n- **Gruppe:** Verlangt wird ein Viertel „der Mitglieder des Bundestages“, nicht der Anwesenden. Die Behauptung ist also falsch. 616 : 4 = 154, und 154 − 153 = 1. Es fehlt **ein Mitglied**, die Gruppe allein kann den Antrag nicht stellen. Dass bei einer Sitzung Abgeordnete fehlen, ändert daran nichts.\n\n*Löschung vor Fristablauf:*\n- Ist die Speicherpflicht gültig, verlangt ein wirksames Gesetz die Speicherung, und der Kunde kann **keine** sofortige Löschung verlangen.\n- Ist sie ungültig, gibt es keinen Grund zur weiteren Speicherung, und er **kann** die Löschung verlangen.\n\nDas Urteil hängt also von der Gültigkeit der Vorschrift ab, und das Gericht hält sie für verfassungswidrig. Deshalb muss es die konkrete Normenkontrolle nach Art. 100 Abs. 1 GG einleiten. Es darf das Gesetz nicht selbst verwerfen.\n\n*Nächste Schritte:* Das Gericht setzt sein Verfahren aus, legt die Frage dem Bundesverfassungsgericht vor und begründet, warum es auf die Vorschrift ankommt und warum es sie für verfassungswidrig hält. Nach dessen Entscheidung setzt es das Verfahren fort und entscheidet über die Klage.\n\n**B. Inhalt der Entscheidung**\n\nZur befristeten Weiteranwendung passt eine **Unvereinbarkeitserklärung**. Zusätzlich brauchte es eine ausdrückliche **Anordnung der Weitergeltung**, hier unter Auflagen und bis Ende Juni. Eine bloße Nichtigerklärung würde das nicht erklären, weil ein nichtiges Gesetz von Anfang an unwirksam ist und dann nicht weiter angewandt wird.\n\n- **Bundesregierung (bis Ende August):** Das geht nicht. Die Anordnung endet Ende Juni, und die Entscheidung bindet die Verfassungsorgane (Art. 94 Abs. 4). Auch eine Verzögerung verlängert die Frist nicht von selbst.\n- **Bundestag (erst im Herbst):** Damit verpasst er die Frist zur Behebung des Fehlers. Er kann die Frist nicht selbst verschieben. Die alte Regel dürfte in der Zwischenzeit nicht angewandt werden.\n\nDer letzte Monat der Anwendung ist der **Juni**.\n\n**C. Behauptung zu Art. 10**\n\n1. *„Keine Inhalte“:* Das reicht nicht. Das Fernmeldegeheimnis schützt auch, wer wann mit wem telefoniert. Der Kunde zeigt, dass man daraus z. B. Besuche bei Beratungsstellen bzw. Kontakte zu ihnen erkennen kann, obwohl gegen ihn kein Verdacht besteht. Sein Argument gehört zu **Art. 10 Abs. 1**.\n2. *„Steht in einem Gesetz“:* Das Argument der Ministerin, dass ohne Daten Spuren bei schweren Straftaten verloren gehen, ist ein Grund für eine Beschränkung nach **Art. 10 Abs. 2 Satz 1**. Ein Gesetz ist dafür notwendig, aber nicht allein ausreichend.\n\n*Offen bleibt:* Ist es verhältnismäßig, die Daten **aller** Anrufe 84 Tage lang zu speichern? Ist das geeignet, erforderlich (würden weniger Tage genauso helfen?) und angemessen im Vergleich zum Eingriff bei vielen Unverdächtigen?\n\n*Schutzvorkehrung:* Die Ministerin kann zusätzlich darauf verweisen, dass die Polizei nur bei konkreten Tatsachen für den Verdacht einer auch im Einzelfall schweren Straftat abrufen darf (außerdem: Datensicherheit, Information, gerichtliche Überprüfung).\n\n**D. Obergrenze**\n\n*Wirkung einer Verkürzung auf 21 Tage:*\n- 117 von 132 Fällen (117 : 132 ≈ 88,6 %): Die Daten hätten auch bei 21 Tagen noch angefordert werden können.\n- 15 von 132 Fällen (≈ 11,4 %): Eine Anforderung wäre erst später möglich gewesen, die Daten wären dann schon gelöscht.\n- Probe: 117 + 15 = 132.\n\nDie Studie belegt **nicht**, dass die Daten bei der Aufklärung geholfen hätten. Man kann also weder sagen, dass 15 Taten unaufgeklärt blieben, noch dass 117 aufgeklärt würden.\n\n*Abwägung:* Für die Obergrenze spricht, dass die Speicherung alle trifft, auch Unverdächtige, und dass sich aus den Daten viel über das Leben ablesen lässt. Je länger gespeichert wird, desto schwerer ist der Eingriff, und die 84 Tage waren nicht ausreichend begründet. Für mehr Spielraum spricht, dass das gewählte Parlament Sicherheit und Freiheit abwägen soll und die 15 späteren Fälle gerade schwere Straftaten betreffen.\n\n*Urteil:* Ich finde, das Gericht tritt **nicht** an die Stelle des Parlaments. Schwerer wiegt für mich der Grundrechtsschutz aller Betroffenen, weil der Nutzen der längeren Speicherung bisher nicht belegt ist. Das Parlament kann immer noch entscheiden, ob überhaupt gespeichert wird und ob die Frist kürzer als 21 Tage ist. Außerdem gilt die Grenze nur, solange es keine weiteren Erkenntnisse gibt.\n\n*Was mein Urteil ändern könnte:* Eine Untersuchung, die zeigt, dass Daten, die älter als 21 Tage sind, bei besonders schweren Straftaten oft entscheidend für die Aufklärung sind und es keine andere Spur gibt. Dann fände ich eine starre Grenze von 21 Tagen zu eng.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfungsaufgabe mit 12 von 12 Punkten bestanden** (nötig waren 10). Nach meiner Einschätzung ist sie gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Verfahren** | 3/3 | Du hast die abstrakte und die konkrete Normenkontrolle sauber getrennt, auf alle Mitglieder statt der Anwesenden abgestellt (154, es fehlt 1) und beide Ausgänge der Löschklage abgeleitet. |\n| **B. Entscheidung** | 3/3 | Du hast Unvereinbarkeit und ausdrückliche Weitergeltung erschlossen, beide Vorhaben zurückgewiesen und Juni genannt. |\n| **C. Art. 10** | 3/3 | Du hast den Schutz der Verbindungsdaten erklärt, beide Argumente zugeordnet, die Verhältnismäßigkeit offengehalten und eine Schutzvorkehrung genannt. |\n| **D. Obergrenze** | 3/3 | Du hast beide Fallgruppen genutzt, die Grenze der Studie klar benannt, abgewogen und eine konkrete neue Erkenntnis genannt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Die Landesregierung braucht für ihren Antrag keinen einzelnen Rechtsstreit. Genau das unterscheidet ihren Weg von dem des Gerichts.\n- **B:** Die Frist zur Nachbesserung allein würde noch keine Weiteranwendung erlauben. Dafür braucht es die gesonderte Anordnung, die du genannt hast.\n- **D:** Auch das Gegenurteil wäre vertretbar: Die Studie belegt nicht, dass gerade 21 Tage die einzig zulässige Grenze sind. Das Gericht hätte die Festlegung der genauen Frist auch dem Gesetzgeber überlassen und nur eine bessere Begründung verlangen können.\n\nIn dieser Einheit sind **3 Lernkarten fällig**, die du als Erstes üben kannst. Danach ginge es mit **„Trennung und Verschränkung der Gewalten unterscheiden“** weiter.\n\nIst das für dich in Ordnung, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "711b00d6-c139-5273-9889-42a0ee45034f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "711b00d6-c139-5273-9889-42a0ee45034f",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "711b00d6-c139-5273-9889-42a0ee45034f",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 fälligen Lernkarten sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann machen wir mit **„Trennung und Verschränkung der Gewalten unterscheiden“** weiter. Falls du keine Karten siehst oder sie überspringen möchtest, schreib ebenfalls „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_europe_integration",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trennung und Verschränkung der Gewalten unterscheiden\n\n**Ein erfundener Fall:** Ein Bundesamt warnt bei Gefahr über Lautsprecher. Die Bundesregierung will gesetzlich vorschreiben, dass es jede Warnung auch als Text veröffentlichen muss.\n\n**Die Grundidee:**\n- **Gewaltenteilung:** Die Gesetzgebung beschließt Regeln, Regierung und Behörden (vollziehende Gewalt) setzen sie um, und unabhängige Gerichte entscheiden Streitfälle.\n- **Gewaltenverschränkung:** Nach festen Regeln wirken die Gewalten auch zusammen. Die Aufgaben bleiben trotzdem unterscheidbar.\n\n**Deine erste Idee:** An welchen Stellen arbeiten in diesem Fall Regierung und Parlament zusammen, und wer könnte später wie kontrollieren, ob alles richtig läuft?\n\nEine Vermutung genügt. Wenn du lieber erst den Weg des Gesetzes erklärt haben möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30829080-9f53-5b3e-9559-3891868a33b5"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4c6153f-c437-5481-a623-52c5c25cdf4b"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30829080-9f53-5b3e-9559-3891868a33b5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

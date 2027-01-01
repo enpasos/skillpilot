@@ -1,0 +1,840 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "aec4b5d5-6ef7-58c3-8650-7d8e2a60c4c3",
+ "label": "who-shapes-environmental-policy",
+ "title": "Wer Umweltpolitik macht",
+ "taskId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+ "contentSha256": "sha256:8d9ce3302c322c8ceb1efa9aac25da08975a522e8123880249673b56cf0268d5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b044370fdf1352ff1f239c47a9d8be7a4de6d8aa1e26e9c9d10d0f43b9e42b74"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "who-shapes-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e2/autopilot/walk-autopilot-transcript-12.json",
+   "finalSha256": "sha256:4f282a119fc6e477dd454d095174c8a6c1a786d199492b5e2e7964199732cdcc",
+   "sha256": "sha256:fd9bb3168f60bbddb10cca072511e995f4db162e37185e02928b2e1f6f392731",
+   "bytes": 49794,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 24,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ce1465241e1f588e7b0976ed0a6a2638bb3b02e21183872b471e2ea8fb964b3",
+    "rubricRevision": "sha256:a9c7bd26ea814c8888ddf1864d543b0f6b498f0486f876fdf11704d70c9ff97e",
+    "fingerprint": "sha256:ebd89940412d09fe3615658e7a10d4ff9cc4c45fb9d71d38d357a39b16d0f82a",
+    "passedAt": "2027-01-01T12:04:56.685554Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ce1465241e1f588e7b0976ed0a6a2638bb3b02e21183872b471e2ea8fb964b3",
+    "rubricRevision": "sha256:a9c7bd26ea814c8888ddf1864d543b0f6b498f0486f876fdf11704d70c9ff97e",
+    "fingerprint": "sha256:ebd89940412d09fe3615658e7a10d4ff9cc4c45fb9d71d38d357a39b16d0f82a",
+    "passedAt": "2027-01-01T12:04:56.685554Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+   "toTitle": "Externe Effekte erklären und internalisieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 8,
+   "goalId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:02:08.522Z",
+   "endedAt": "2027-01-01T12:02:46.318Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:02:47.073Z",
+   "endedAt": "2027-01-01T12:05:23.659Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ea3e6fd-0dad-5950-be28-49371b40d4ef": "Ebenen der Umweltpolitik unterscheiden",
+  "13f40f0b-f5b5-5187-93be-141414262e3f": "Die Brunnen im Grenztal",
+  "bad728f2-e375-5f98-8f65-511a9e2e6751": "Externe Effekte erklären und internalisieren",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "df17fd21-e9b7-598f-970e-8f541d059694": "Finanzierungsprobleme öffentlicher Güter erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5897,
+  "learnerUsd": 0.1366,
+  "totalUsd": 0.7263
+ },
+ "startedAt": "2027-01-01T12:02:08.522Z",
+ "finishedAt": "2027-01-01T12:05:23.659Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir weitermachen: **1 Lernkarte** aus „Wer Umweltpolitik macht“ ist fällig. Übe sie im Kartenfenster und melde dich danach, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "aec4b5d5-6ef7-58c3-8650-7d8e2a60c4c3",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Ebenen der Umweltpolitik unterscheiden\n\nEs geht um die Frage, **wer ein Umweltproblem lösen kann**: Gemeinde, Land, Bund, EU oder mehrere Staaten durch ein Abkommen. Dabei zählt, ob eine Maßnahme dort **wirkt** und ob die Entscheidung **demokratisch gerechtfertigt** ist.\n\nEin Beispiel zum Einstieg: Im erfundenen Dorf Weidenau steigt der Nitratgehalt im Grundwasser, vermutlich durch zu viel Dünger auf den Feldern. Das Wasser zum Dorfbrunnen fließt aber auch unter Feldern zweier Nachbargemeinden hindurch, die im selben Bundesland liegen. Der Gemeinderat von Weidenau darf nur örtliche Angelegenheiten regeln.\n\n**Was meinst du: Reicht es, wenn Weidenau selbst eine Regel für sparsames Düngen beschließt? Wer sollte sonst entscheiden, und warum?**\n\nEine erste Vermutung genügt. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Eine Regel nur von Weidenau reicht nicht, weil das Nitrat auch von den Feldern der Nachbargemeinden ins Grundwasser kommt und Weidenau dort nichts vorschreiben darf. Besser sollte das Land (oder Bund/EU) entscheiden, weil die Regel dann für alle betroffenen Felder gilt und die gewählten Vertreter auch alle Betroffenen repräsentieren.",
+   "coach": [
+    "Deine Vermutung überzeugt. Du hast die Ursache mit der Zuständigkeit verbunden: Das Nitrat kommt auch von Feldern, über die Weidenau nicht entscheiden darf. Auch die demokratische Seite hast du schon mitgedacht.\n\nNoch offen ist die Wahl zwischen „Land (oder Bund/EU)“. Die größere Ebene ist nicht automatisch die bessere. Es kommt darauf an, wer nach den Vorschriften entscheiden **darf** und wie weit das Problem reicht.\n\nProbier das jetzt selbst an einem neuen Fall aus:\n\n### Wessen Luft wird am Hafen sauberer?\n\nIm erfundenen Modellland liegen die Hafenstadt Südkai und die Gemeinde Lindenfeld im selben Bundesland. Schiffe lassen am Kai ihre Motoren laufen, um Strom zu erzeugen. Der Wind trägt einen Teil der Abgase nach Lindenfeld. Dort liegen eine Schule und viele Wohnungen nahe am Hafen. Auch am Südkai arbeiten Menschen im Bereich der Abgaswolke.\n\nDie Schiffe könnten Strom über Kabel vom Land beziehen. Das kostet die Reedereien, also die Unternehmen, die die Schiffe betreiben, zunächst Geld für den Umbau. An beiden Ufern gibt es Anschlüsse. Einige Liegeplätze gehören Südkai, die übrigen einer privaten Firma in Lindenfeld.\n\n**Vorschriften des Modelllands (vereinfacht)**\n\n- Der gewählte Gemeinderat bestimmt die Bedingungen für die Nutzung der gemeindeeigenen Liegeplätze.\n- Das gewählte Landesparlament darf für alle Liegeplätze im Land die Nutzung von Strom vom Land vorschreiben. Die Hafenbehörde des Landes kontrolliert die Einhaltung.\n- Der Bund darf die technischen Anforderungen an die Stromanschlüsse regeln. Die Anschlüsse erfüllen sie bereits.\n\n**a)** Beschreibe den Weg von der Ursache zu den Betroffenen. Nenne in beiden Orten je eine betroffene Gruppe und erkläre, wen die Umstellung Geld kostet.\n\n**b)** Nach einer Entscheidung prüft die Hafenbehörde auch an den privaten Liegeplätzen, ob Schiffe Strom vom Land beziehen. Erschließe, wer die Pflicht beschlossen haben muss. Begründe, warum eine Entscheidung des Bundes über die Anschlüsse allein dazu nicht ausreicht.\n\n**c)** Der Bürgermeister von Südkai sagt: „Wenn wir unsere Liegeplätze sauber halten, ist das Problem für beide Orte gelöst.“ Prüfe die Aussage. Erkläre auch, was geschehen könnte, wenn Schiffe wegen der neuen Pflicht häufiger die privaten Liegeplätze wählen.\n\n**d)** Entscheide, ob Südkai sofort eine eigene Regel einführen oder auf eine Regel des Landes warten sollte. Die eigene Regel könnte morgen gelten. Das Landesparlament braucht noch mehrere Monate. Wäge Wirkung und demokratische Mitsprache anhand der Vorschriften des Modelllands ab. Schlage vor, wen das Parlament vor seinem Beschluss anhören sollte und warum.\n\nStichpunkte oder kurze Sätze reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine erste Vermutung zu Weidenau war ein guter Start. Das Lernziel ist noch nicht abgeschlossen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ebenen der Umweltpolitik unterscheiden\n\nEs geht um die Frage: **Was kann ein Dorf für seinen Brunnen tun, und wo braucht es andere?**\n\n**Der Fall (erfunden):** Im Dorf Weidenau steigt der Nitratgehalt im Grundwasser. Wenn Betriebe mehr düngen, als die Pflanzen brauchen, kann Regen den Überschuss ins Grundwasser spülen. Eine Untersuchung zeigt, dass Wasser von Feldern in Weidenau **und in zwei Nachbargemeinden** zum Brunnen fließt. Alle drei Gemeinden liegen im selben Bundesland.\n\n**Der Rechtstext dazu (Art. 28 Abs. 2 Grundgesetz, vereinfacht):** Jede Gemeinde regelt örtliche Angelegenheiten im Rahmen der Gesetze selbst.\n\n**Deine erste Idee:** Der Gemeinderat von Weidenau beschließt, dass auf den eigenen Feldern sparsamer gedüngt wird. Reicht das, um den Brunnen zu schützen? Wen betrifft das Problem, und wer müsste deiner Meinung nach noch handeln?\n\nDu musst noch nicht alles wissen, eine Vermutung mit kurzer Begründung genügt. Wenn du lieber zuerst eine Erklärung zu Gemeinde, Land, Bund, EU und internationalen Abkommen möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das reicht nicht: Der Gemeinderat kann nach Art. 28 nur örtliche Angelegenheiten regeln, das Wasser kommt aber auch von Feldern der zwei Nachbargemeinden. Deshalb müssten die mitmachen, und wahrscheinlich braucht es auch Regeln vom Land oder Bund, die für alle gelten.",
+   "coach": [
+    "Das ist gut begründet. Du hast erkannt, dass die Wirkung eines Gemeinderatsbeschlusses an der Gemeindegrenze endet, das Problem aber nicht. Trotzdem kann Weidenau auf den eigenen Feldern schon etwas tun.\n\n**Was „Land oder Bund“ genauer heißt:**\n\n- **Reichweite:** Alle drei Gemeinden liegen im selben Bundesland. Um sie alle zu erreichen, würde also eine Landesregel räumlich genügen. Ob das Land sie erlassen darf, muss aber der Rechtstext zeigen.\n- **EU:** Die Nitratrichtlinie verpflichtet die Mitgliedstaaten, Gewässer zu überwachen und Aktionsprogramme mit verbindlichen Maßnahmen aufzustellen. Dabei müssen sie regionale Umweltbedingungen berücksichtigen.\n- **Bund und Länder:** Nach § 3 Abs. 4 Düngegesetz (vereinfacht) darf das zuständige Bundesministerium die Düngung durch Verordnung näher regeln, mit Zustimmung des Bundesrats. Die Länder organisieren hier Messungen und Kontrollen.\n- **Über Staatsgrenzen:** Käme Wasser aus einem Nachbarstaat und hätten beide das UNECE-Wasserübereinkommen geschlossen, müssten sie zusammenarbeiten. Das geht auch mit Staaten außerhalb der EU.\n\nEine größere Ebene ist aber nicht automatisch besser. Neben der Wirkung zählt, ob die Entscheidung **demokratisch gerechtfertigt** ist: Wer entscheidet, braucht die Befugnis und muss sich vor Gewählten oder Wählenden verantworten. Betroffene sollten Einwände vorbringen können.\n\n**Jetzt bist du dran, mit einem neuen Fall: Wessen Luft wird am Hafen sauberer?**\n\nIm erfundenen Modellland liegen die Hafenstadt Südkai und die Gemeinde Lindenfeld im selben Bundesland. Schiffe lassen am Kai ihre Motoren laufen, um Strom zu erzeugen. Der Wind trägt einen Teil der Abgase nach Lindenfeld. Dort liegen eine Schule und viele Wohnungen nahe am Hafen. Auch am Südkai arbeiten Menschen im Bereich der Abgaswolke.\n\nDie Schiffe könnten Strom über Kabel vom Land beziehen. Das kostet die Reedereien, also die Unternehmen, die die Schiffe betreiben, zunächst Geld für den Umbau. An beiden Ufern gibt es Anschlüsse. Einige Liegeplätze gehören Südkai, die übrigen einer privaten Firma in Lindenfeld.\n\n**Vorschriften des Modelllands (vereinfacht)**\n\n- Der gewählte Gemeinderat bestimmt die Bedingungen für die Nutzung der gemeindeeigenen Liegeplätze.\n- Das gewählte Landesparlament darf für alle Liegeplätze im Land die Nutzung von Strom vom Land vorschreiben. Die Hafenbehörde des Landes kontrolliert die Einhaltung.\n- Der Bund darf die technischen Anforderungen an die Stromanschlüsse regeln. Die Anschlüsse erfüllen sie bereits.\n\na) Beschreibe den Weg von der Ursache zu den Betroffenen. Nenne in beiden Orten je eine betroffene Gruppe und erkläre, wen die Umstellung Geld kostet.\n\nb) Nach einer Entscheidung prüft die Hafenbehörde auch an den privaten Liegeplätzen, ob Schiffe Strom vom Land beziehen. Erschließe, wer die Pflicht beschlossen haben muss. Begründe, warum eine Entscheidung des Bundes über die Anschlüsse allein dazu nicht ausreicht.\n\nc) Der Bürgermeister von Südkai sagt: „Wenn wir unsere Liegeplätze sauber halten, ist das Problem für beide Orte gelöst.“ Prüfe die Aussage. Erkläre auch, was geschehen könnte, wenn Schiffe wegen der neuen Pflicht häufiger die privaten Liegeplätze wählen.\n\nd) Entscheide, ob Südkai sofort eine eigene Regel einführen oder auf eine Regel des Landes warten sollte. Die eigene Regel könnte morgen gelten. Das Landesparlament braucht noch mehrere Monate. Wäge Wirkung und demokratische Mitsprache anhand der Vorschriften des Modelllands ab. Schlage vor, wen das Parlament vor seinem Beschluss anhören sollte und warum.\n\nDu kannst in Stichpunkten antworten und auch Teil für Teil vorgehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Weg von der Ursache zu den Betroffenen**\n- Schiffe lassen am Kai die Motoren laufen, um Strom zu erzeugen → Abgase entstehen → ein Teil bleibt am Hafen, ein Teil zieht mit dem Wind nach Lindenfeld.\n- Betroffen in Südkai: die Menschen, die im Bereich der Abgaswolke arbeiten.\n- Betroffen in Lindenfeld: Schulkinder und Anwohner der Wohnungen nahe am Hafen.\n- Die Umstellung kostet zunächst die Reedereien Geld, weil sie ihre Schiffe umbauen müssen. Ob sie die Kosten später an Kunden weitergeben, steht nicht im Fall.\n\n**b) Wer hat die Pflicht beschlossen?**\n- Es muss das Landesparlament gewesen sein. Nur es darf für *alle* Liegeplätze, also auch die privaten, Landstrom vorschreiben. Der Gemeinderat bestimmt nur über gemeindeeigene Liegeplätze. Dazu passt, dass die Hafenbehörde des Landes kontrolliert.\n- Eine Bundesentscheidung über die Anschlüsse reicht nicht, weil sie nur regelt, wie die Anschlüsse technisch sein müssen, nicht dass Schiffe sie benutzen. Außerdem erfüllen die Anschlüsse die Anforderungen schon, trotzdem können die Motoren weiterlaufen.\n\n**c) Aussage des Bürgermeisters**\n- Sie stimmt so nicht. Südkai kann nur für seine eigenen Liegeplätze Bedingungen festlegen. An den privaten Liegeplätzen in Lindenfeld dürften die Motoren weiterlaufen, und Lindenfeld liegt direkt bei Schule und Wohnungen.\n- Wenn Schiffe wegen der Pflicht auf die privaten Plätze ausweichen, verlagert sich das Problem nur. In Lindenfeld könnte die Luft dann sogar schlechter werden als vorher. Auch Südkai kann weiter etwas abbekommen, je nach Wind.\n- Die eigene Regel hilft trotzdem teilweise, soweit Schiffe bleiben und Landstrom nutzen.\n\n**d) Sofort handeln oder warten?**\nIch würde beides machen: Der Gemeinderat von Südkai beschließt sofort die Regel für seine Liegeplätze, und parallel bereitet das Land eine Regel für alle vor.\n- Wirkung: Die eigene Regel entlastet schon während der Monate, vor allem die Beschäftigten am Südkai. Sie hat aber die Lücke bei den privaten Plätzen und das Risiko, dass Schiffe ausweichen. Die Landesregel schließt diese Lücke, kommt aber später. Deshalb sollte man in der Zwischenzeit prüfen, ob Schiffe ausweichen, und sonst die Regel anpassen.\n- Mitsprache: Beide Wege sind demokratisch in Ordnung, weil Gemeinderat und Landesparlament gewählt sind und die Befugnis haben. Beim Gemeinderat von Südkai haben die Leute aus Lindenfeld aber kein Wahlrecht, obwohl sie von einem Ausweichen betroffen wären. Im Landesparlament sind beide Orte vertreten.\n- Anhören sollte das Parlament:\n  - Anwohner und Schule aus Lindenfeld, weil sie die Abgase abbekommen\n  - Beschäftigte am Südkai, wegen ihrer Gesundheit am Arbeitsplatz\n  - die Reedereien, weil sie die Umbaukosten tragen und sagen können, wie viel Zeit sie brauchen\n  - die private Firma und beide Gemeinden, weil ihre Liegeplätze betroffen sind\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Starke Lösung, alle vier Teile sind schlüssig beantwortet.**\n\n- **Zuständigkeit:** In b) hast du aus der Kontrolle an den privaten Liegeplätzen richtig auf das Landesparlament geschlossen. Du hast auch sauber getrennt: Wie ein Anschluss gebaut sein muss, ist etwas anderes als die Pflicht, ihn zu benutzen.\n- **Verlagerung:** In c) hast du erkannt, dass die Regel der Stadt eine Lücke hat und die Belastung nach Lindenfeld wandern kann.\n- **Demokratie:** Besonders gut ist dein Punkt, dass die Menschen in Lindenfeld den Gemeinderat von Südkai nicht wählen, obwohl seine Regel Folgen für sie haben kann. Dein Vorschlag, sofort zu handeln, die Landesregel vorzubereiten und das Ausweichen zu beobachten, ist gut abgewogen.\n\nEine kleine Ergänzung: Wer angehört wird, kann Einwände und Wissen einbringen, hat aber kein Vetorecht. Entscheiden muss das gewählte Parlament.\n\nDamit ist **diese Aufgabe** abgeschlossen. Für das ganze Lernziel fehlt noch ein Teil: Du sollst auch an Rechtstexten begründen, welche Rolle die **EU** und **internationale Abkommen** spielen. Dazu gab es im Hafenfall nichts zu tun.\n\nWollen wir das mit einem kurzen neuen Fall angehen, in dem ein Umweltproblem über Staatsgrenzen reicht? Wenn du vorher noch Fragen hast, beantworte ich sie gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung, das mit dem fehlenden Vetorecht merke ich mir. Ich möchte gern weitermachen, also her mit dem neuen Fall über Staatsgrenzen, damit wir auch die Rolle der EU und der internationalen Abkommen angehen.",
+   "coach": [
+    "Gern. Diesmal arbeitest du wieder allein, der Fall reicht über Staatsgrenzen.\n\n**Der Fall: Schaum auf der Launa** (Fluss und Staaten erfunden)\n\nDie Launa fließt von **Ostrien** über **Mittland** nach **Westland**. Mittland und Westland sind EU-Mitglieder, Ostrien nicht. Eine Papierfabrik in Ostrien und mehrere Textilfabriken in Mittland leiten denselben schwer abbaubaren Stoff in den Fluss. Messungen zeigen, dass beide ungefähr gleich viel zur Belastung beitragen. In Westland gewinnt eine Großstadt ihr Trinkwasser aus der Launa, und Fischer leben vom Fang.\n\n**Rechtstexte (vereinfacht)**\n\n- **EU-Vertrag, Umwelt (Art. 192 und 288 AEUV):** Das direkt gewählte Europäische Parlament und der Rat, in dem die Regierungen der Mitgliedstaaten sitzen, können Umweltvorschriften in der Regel gemeinsam beschließen. Eine Verordnung gilt unmittelbar in jedem Mitgliedstaat.\n- **UNECE-Wasserübereinkommen, Art. 2 Abs. 3 und Art. 9:** Wasserverschmutzung wird soweit möglich an der Quelle bekämpft. Die Anliegerstaaten schließen Vereinbarungen zur Zusammenarbeit mit gemeinsamen Gremien.\n\nAlle drei Staaten haben das Übereinkommen mit Zustimmung ihrer gewählten Parlamente angenommen.\n\n**Deine Aufgaben**\n\na) Eine Abgeordnete aus Westland sagt: „Eine EU-Verordnung mit strengem Grenzwert löst das Problem.“ Prüfe das.\n\nb) Erkläre, was das Übereinkommen hier leisten kann, was die EU-Verordnung nicht kann, und wo seine Grenzen liegen.\n\nc) Entscheide, auf welcher Ebene oder welchen Ebenen gehandelt werden sollte. Begründe, warum das wirksam **und** demokratisch gerechtfertigt ist.\n\nStichpunkte genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) „Eine EU-Verordnung mit strengem Grenzwert löst das Problem.“**\n- Sie löst es nur zum Teil. Eine Verordnung gilt unmittelbar in den Mitgliedstaaten, also in Mittland und Westland. Damit könnte man die Textilfabriken in Mittland verpflichten.\n- In Ostrien gilt sie nicht, weil es kein Mitglied ist. Die Papierfabrik könnte also weiter einleiten.\n- Weil beide ungefähr gleich viel beitragen, bleibt etwa die Hälfte der Belastung unberührt, selbst wenn Mittland sehr stark reduziert. Grobe Rechnung: 50 aus Ostrien + 50 aus Mittland = 100. Fällt der Anteil aus Mittland ganz weg, bleiben 50.\n- Ob das für sauberes Trinkwasser und die Fischer reicht, kann man aus dem Fall nicht sagen.\n\n**b) Was das Übereinkommen leisten kann**\n- Alle drei Staaten haben es angenommen, auch Ostrien. Damit ist auch die zweite Quelle erfasst.\n- Nach Art. 2 Abs. 3 soll die Verschmutzung an der Quelle bekämpft werden, also bei den Fabriken und nicht erst im Wasserwerk der Großstadt.\n- Nach Art. 9 schließen die Anliegerstaaten Vereinbarungen mit gemeinsamen Gremien. Dort könnte man zusammen messen und Grenzwerte oder Fristen aushandeln.\n- Grenzen: In den Artikeln steht kein konkreter Grenzwert für den Stoff. „Soweit möglich“ lässt Spielraum. Die genauen Regeln müssen erst vereinbart werden, und dafür muss Ostrien zustimmen. Anders als die EU-Verordnung gilt eine solche Absprache nach diesem Text nicht einfach unmittelbar für die Fabriken. Wie man sie durchsetzt, steht hier nicht.\n\n**c) Auf welchen Ebenen?**\n- Ich würde beides machen: eine EU-Verordnung für Mittland und Westland und gleichzeitig eine Vereinbarung aller drei Staaten (bzw. mit Beteiligung der EU, falls sie dafür zuständig ist) nach dem Übereinkommen, mit gleich strengem Grenzwert, gemeinsamen Messungen und einem gemeinsamen Gremium.\n- Wirksam: Die Verordnung ist in der EU verbindlich, die Vereinbarung erreicht zusätzlich die Quelle in Ostrien. So werden beide Hälften angegangen. Mittland muss nicht warten, bis Ostrien zugestimmt hat.\n- Demokratisch: Bei der Verordnung entscheiden das direkt gewählte Europäische Parlament und der Rat mit den Regierungen. Das Übereinkommen wurde von allen drei gewählten Parlamenten angenommen. Neue konkrete Pflichten aus der Vereinbarung sollten die Parlamente auch kontrollieren bzw. ihnen zustimmen, denn die frühere Zustimmung zum Rahmen heißt nicht unbedingt, dass sie jedem Grenzwert zugestimmt haben.\n- Betroffene anhören: die Großstadt, die Fischer und die Fabriken. Sie bringen Wissen und Einwände ein, entscheiden aber nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ich halte das Lernziel „Ebenen der Umweltpolitik unterscheiden“ für erreicht, und es ist als gemeistert gespeichert.**\n\nDas hast du gezeigt:\n\n- **Reichweite:** Du hast erkannt, dass die EU-Verordnung die Quelle in Ostrien nicht erreicht. Dass sich aus den Anteilen allein nicht ablesen lässt, ob das Wasser dann sauber genug ist, hast du richtig offengelassen.\n- **Abkommen:** Du hast die Stärke (auch Ostrien ist dabei) und die Grenzen (kein Grenzwert in den Artikeln, Zustimmung Ostriens nötig) klar getrennt.\n- **Demokratie:** Besonders gut ist, dass die Zustimmung der Parlamente zum Rahmen noch keine Zustimmung zu jedem späteren Grenzwert ist.\n\nAls Nächstes steht die Prüfungsaufgabe **„Die Brunnen im Grenztal“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, Hinweise gibt es dabei nicht.\n\nMöchtest du damit weitermachen, oder willst du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ea3e6fd-0dad-5950-be28-49371b40d4ef",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Brunnen im Grenztal\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab.\n\n---\n\n**Material zur erfundenen Modellregion Grenztal**\n\nIm deutschen Ort Feldrain sickert Wasser von Äckern durch sandigen Boden ins Grundwasser. Ein Teil fließt zum Brunnen von Feldrain. Der Rest fließt über die Staatsgrenze zum Brunnen von Auen im Modellland Osttal. Dorthin gelangt auch Wasser von Äckern in Osttal. Der Brunnen von Höhenwald wird aus einem getrennten Grundwasservorkommen gespeist.\n\nEine gemeinsame Untersuchung weist Nitrat aus der Düngung beiderseits der Grenze im Brunnen von Auen nach. Die Beiträge einzelner Höfe sind unbekannt. Beide Gemeinden lassen ihr Brunnenwasser inzwischen aufwendig aufbereiten. Auf beiden Seiten könnten Betriebe ihre Düngung besser an den Bedarf der Pflanzen anpassen.\n\nOsttal gehört der EU nicht an. Beide Staaten sind Vertragsparteien des UNECE-Wasserübereinkommens.\n\n**Aus der Chronik von Feldrain**\n\nDas Kreisamt prüft auf den Höfen, ob sie die Düngeverordnung einhalten. An den Messstellen des Landes wird weiter Nitrat nachgewiesen.\n\n**Zwei Vorschläge für eine zusätzliche Obergrenze für die Düngung**\n\nBeide Wege sind im Modell rechtlich möglich. Bestehende Pflichten gelten weiter.\n\n- **Gemeinsame Grenze.** Beide Staaten vereinbaren denselben strengen Höchstwert für das ganze Tal. Beide Parlamente müssen zustimmen. Zuvor hören sie gemeinsam Betriebe und Wasserwerke beider Seiten an.\n- **Getrennte Grenzen.** Beide Parlamente legen nach Anhörungen im eigenen Land eigene Höchstwerte fest. Osttal könnte auf seinen weniger durchlässigen Böden mehr Dünger zulassen. Das spart dort Kosten. Wie viel Nitrat bei dieser höheren Menge den Brunnen erreicht, ist noch unsicher.\n\n**Rechtstexte**\n\n**Grundgesetz, Artikel 28 Absatz 2, vereinfacht.** Gemeinden regeln örtliche Angelegenheiten im Rahmen der Gesetze in eigener Verantwortung. In Osttal gilt nach dem Recht des Modelllands für seine Gemeinden dieselbe Regel.\n\n**Grundgesetz, Artikel 83 und Artikel 84 Absatz 1, vereinfacht.** Die Länder führen Bundesgesetze in der Regel selbst aus. Dabei regeln sie grundsätzlich, welche Behörden die Aufgaben übernehmen.\n\n**Düngegesetz, § 3 Absatz 4, vereinfacht.** Das zuständige Bundesministerium darf durch Verordnung mit Zustimmung des Bundesrates näher regeln, wie Düngemittel angewendet werden.\n\n**Nitratrichtlinie der EU, Artikel 5 Absatz 6:**\n> Die Mitgliedstaaten sorgen für die Aufstellung und Durchführung geeigneter Überwachungsprogramme, damit die Wirksamkeit der in diesem Artikel vorgesehenen Aktionsprogramme beurteilt werden kann.\n\n**UNECE-Wasserübereinkommen, Artikel 2 Absatz 3:**\n> Maßnahmen zur Verhütung, Bekämpfung und Verringerung der Wasserverschmutzung werden, soweit möglich, an der Quelle getroffen.\n\n**UNECE-Wasserübereinkommen, Artikel 9 Absatz 1, vereinfacht.** Fehlt eine Vereinbarung zur Zusammenarbeit, müssen die Anrainerstaaten eine schließen. Bestehende Vereinbarungen passen sie bei Bedarf an.\n\n**UNECE-Wasserübereinkommen, Artikel 9 Absatz 2:**\n> Die in Absatz 1 genannten Übereinkünfte und sonstigen Vereinbarungen sehen die Schaffung gemeinsamer Gremien vor. Diese gemeinsamen Gremien haben unter anderem, unbeschadet bereits vorhandener einschlägiger Übereinkünfte oder Vereinbarungen, folgende Aufgaben: […] b) sie arbeiten gemeinsame Überwachungsprogramme in bezug auf die Wasserqualität und Wassermenge aus; […]\n\n---\n\n**Aufgaben**\n\n**A.** Erkläre für jeden der beiden Talbrunnen, von welchen Flächen Nitrat dorthin gelangen kann. Wen trifft die Belastung an jedem Brunnen und wie? Unterscheide für Auen, was die Untersuchung über die Herkunft des Nitrats aus beiden Staaten belegt und was über den Beitrag eines einzelnen Hofes offenbleibt. Erkläre außerdem, warum Höhenwald hinsichtlich dieser Einträge anders zu beurteilen ist.\n\n**B.** Arbeite von der Kontrolle auf dem Hof rückwärts. Begründe mit dem Grundgesetz und dem Düngegesetz, wer dem Kreisamt die Kontrolle übertragen darf und wer die kontrollierten Düngevorgaben durch Verordnung festlegen darf. Erkläre mit Artikel 5 Absatz 6 der Nitratrichtlinie, wozu das Land neben den Kontrollen Messungen braucht. Nenne außerdem das Organ, ohne dessen Zustimmung eine Änderung der deutschen Düngeverordnung scheitert.\n\n**C.** Die Bürgermeisterin von Auen erklärt: „Wenn beide Gemeinden ihr Brunnenwasser gründlich reinigen, erfüllen die beiden Staaten damit schon alle Pflichten aus den abgedruckten Vertragsstellen.“ Beurteile die Behauptung anhand von Artikel 2 und Artikel 9 des Wasserübereinkommens. Erkläre, was die Reinigung bewirkt. Begründe mit den Vorschriften für die Gemeinden, wo ihre Befugnisse enden. Nenne eine konkrete Aufgabe des gemeinsamen Gremiums aus dem Auszug.\n\n**D.** Entscheide, auf welcher Ebene die zusätzliche Obergrenze festgelegt werden sollte. Wäge zwei Gründe aus dem Material ab, die für verschiedene Vorschläge sprechen. Einer soll den Schutz des Brunnens in Auen betreffen, der andere die demokratische Rechtfertigung. Stütze einen der Gründe auf eine Aussage aus den Rechtstexten. Erkläre, welcher Grund schwerer wiegt. Nenne zum Schluss ein mögliches Ergebnis weiterer Messungen, bei dem du deine Entscheidung ändern würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Woher kommt das Nitrat, und wen trifft es?**\n- **Brunnen Feldrain:** Nach dem Material gelangt Wasser von den Äckern in Feldrain dorthin. Ein Zufluss von Äckern aus Osttal ist nicht beschrieben.\n- **Brunnen Auen:** Hier kommt Wasser von den Äckern in Feldrain (über die Grenze) und von den Äckern in Osttal an.\n- **Betroffene:** An beiden Brunnen trifft es die Menschen, die das Wasser trinken, und die Gemeinde bzw. das Wasserwerk, weil die Aufbereitung aufwendig ist. Vermutlich zahlen das am Ende die Gebührenzahler, das steht aber nicht im Material.\n- **Belegt für Auen:** Im Brunnen ist Nitrat aus der Düngung von beiden Seiten der Grenze nachgewiesen.\n- **Offen:** Wie viel ein einzelner Hof beiträgt. Man kann also keinem bestimmten Hof einen Anteil zuschreiben.\n- **Höhenwald:** Der Brunnen hat ein getrenntes Grundwasservorkommen, die Einträge von diesen Äckern erreichen ihn auf diesem Weg nicht. Ob er aus anderen Quellen belastet ist, sagt das Material nicht.\n\n**B. Von der Kontrolle rückwärts**\n- **Wer überträgt dem Kreisamt die Kontrolle?** Das Land. Die Düngeverordnung ist Bundesrecht, das die Länder nach Art. 83 GG in der Regel selbst ausführen. Nach Art. 84 Abs. 1 GG regeln sie dabei grundsätzlich, welche Behörde zuständig ist.\n- **Wer legt die Düngevorgaben fest?** Das zuständige Bundesministerium durch Verordnung mit Zustimmung des Bundesrates (§ 3 Abs. 4 DüngeG).\n- **Wozu Messungen?** Kontrollen zeigen nur, ob die Höfe die Regeln einhalten. Nach Art. 5 Abs. 6 Nitratrichtlinie soll überwacht werden, damit man beurteilen kann, ob die Aktionsprogramme *wirken*. Wird weiter Nitrat gemessen, kann das heißen, dass die Regeln nicht reichen. Es könnte aber auch an Verstößen liegen oder daran, dass Grundwasser verzögert reagiert (das Letzte ist mein Schulwissen).\n- **Organ:** Ohne die Zustimmung des Bundesrates scheitert die Änderung.\n\n**C. Behauptung der Bürgermeisterin**\n- Sie ist falsch.\n- **Reinigung:** Sie verringert das Nitrat im aufbereiteten Wasser und schützt so die Trinkenden. Am Eintrag von den Äckern und am Grundwasser ändert sie nichts.\n- **Art. 2 Abs. 3:** Maßnahmen sollen soweit möglich an der Quelle getroffen werden, also bei der Düngung. Das ist möglich, weil die Betriebe auf beiden Seiten sie besser an den Pflanzenbedarf anpassen können.\n- **Art. 9:** Die Staaten müssen eine Vereinbarung zur Zusammenarbeit schließen oder eine bestehende bei Bedarf anpassen, und diese muss gemeinsame Gremien vorsehen. Wasser zu reinigen erfüllt das nicht.\n- **Grenzen der Gemeinden:** Sie regeln nur örtliche Angelegenheiten im Rahmen der Gesetze (Art. 28 Abs. 2 GG, in Osttal genauso). Auen kann also nichts für die Äcker in Feldrain vorschreiben, und die Pflichten aus dem Abkommen treffen die Staaten.\n- **Aufgabe des Gremiums:** gemeinsame Überwachungsprogramme für Wasserqualität und Wassermenge ausarbeiten.\n\n**D. Entscheidung: gemeinsame Grenze**\n- **Grund Schutz (für die gemeinsame Grenze):** Der Brunnen in Auen bekommt Wasser von beiden Seiten. Bei getrennten Grenzen könnte Osttal mehr Dünger zulassen, und es ist unsicher, wie viel Nitrat dann ankommt. Ein gemeinsamer strenger Wert setzt auf beiden Seiten an der Quelle an (Art. 2 Abs. 3).\n- **Grund Demokratie (für getrennte Grenzen):** Jedes Parlament entscheidet für die eigenen Leute, die es gewählt haben, und kann Boden und Kosten vor Ort besser berücksichtigen.\n- **Abwägung:** Für mich wiegt der Schutz schwerer. Die Folgen der Osttaler Düngung treffen auch Auen und die Folgen der Feldrainer Düngung ebenfalls, und Feldrains Parlament wird von den Menschen in Auen nicht gewählt. Die gemeinsame Grenze bleibt außerdem demokratisch gerechtfertigt, weil beide Parlamente zustimmen müssen und vorher Betriebe und Wasserwerke beider Seiten anhören. Der Nachteil ist, dass Betriebe in Osttal höhere Kosten haben.\n- **Wann ich mich umentscheiden würde:** Wenn weitere Messungen zeigen, dass auch bei der höheren Düngermenge auf den Böden in Osttal nicht mehr Nitrat den Brunnen in Auen erreicht als beim strengen Wert und der Brunnen damit ausreichend geschützt ist. Dann wären getrennte Grenzen besser, weil sie Kosten sparen, ohne den Schutz zu schwächen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung hast du „Die Brunnen im Grenztal“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Herkunft und Betroffene | 3/3 | Beide Wege und die Betroffenen sind erklärt. Du trennst den Nachweis für beide Staaten klar vom unbekannten Anteil einzelner Höfe. Höhenwald ist richtig begründet. |\n| **B** Zuständigkeiten | 3/3 | Land und Bundesministerium sind korrekt hergeleitet. Du unterscheidest das *Einhalten* der Regeln von ihrer *Wirkung* und nennst den Bundesrat. |\n| **C** Behauptung der Bürgermeisterin | 3/3 | Du zeigst, was die Reinigung leistet und was sie offenlässt, und wo die Befugnisse der Gemeinden enden. Die Aufgabe des Gremiums stimmt. |\n| **D** Entscheidung | 3/3 | Zwei Gründe sind abgewogen und mit Art. 2 Abs. 3 gestützt. Deine Umkehrbedingung ist konkret und messbar. |\n\n**Ein Feinschliff ohne Punktabzug:** In D schreibst du „Feldrains Parlament“. Gemeint ist das deutsche Parlament, denn Feldrain ist ein Ort.\n\n**Zum Vergleich mit der Musterlösung**\n\n- In B weist sie darauf hin, dass ein einzelner Nitratnachweis noch keinen Anstieg oder Rückgang zeigt. Dafür muss man die Entwicklung über die Zeit verfolgen.\n- In D ist auch das Gegenurteil vertretbar: Solange unklar ist, ob Osttals höherer Wert die Belastung wirklich erhöht, kann die eigene Verantwortung jedes Parlaments schwerer wiegen.\n- Auch bei getrennten Grenzen verlangt Art. 9 Zusammenarbeit. Einen einheitlichen Höchstwert schreibt der Auszug aber nicht vor.\n\nDamit sind alle 4 Ziele in deinem aktuellen Lernbereich geschafft. Glückwunsch! Möchtest du jetzt einen neuen Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13f40f0b-f5b5-5187-93be-141414262e3f",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Und stimmt, ich meinte in D das deutsche Parlament.\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Thema weitermachen. Welchen Lernbereich empfiehlst du mir als nächsten Schritt? Den würde ich dann nehmen.",
+   "coach": [
+    "Ich habe **„Umwelt als gemeinsames Gut“** als Lernbereich eingestellt. Ich empfehle ihn, weil er direkt an das anschließt, was du gerade geschafft hast: Von der Frage, *wer* in der Umweltpolitik entscheidet, geht es nun dahin, *warum* der Markt allein manche Umweltschäden nicht berücksichtigt.\n\nDein aktives Lernziel: Externe Effekte erklären und internalisieren\n\n**Die Frage:** Nachts fahren Lkw an Modelldorf vorbei. Die Kunden bezahlen die Speditionen für die Fahrten, die Anwohner liegen wach und bekommen nichts. **Wer bezahlt den Lärm?** (Alle Zahlen sind erfunden und gelten für eine Nacht.)\n\n- Bei **150 Fahrten** ist eine weitere Fahrt den Kunden **250 Euro** wert.\n- Die Spedition kostet diese Fahrt ebenfalls **250 Euro**. Der Marktpreis ist 250 Euro.\n- Der Lärm jeder Fahrt schadet den Anwohnern zusätzlich im Wert von **60 Euro**.\n\n**Deine erste Idee:** Sind 150 Fahrten für alle zusammen die richtige Menge, oder sind es zu viele oder zu wenige? Begründe kurz, und überlege, warum der Markt trotzdem bei 150 landet.\n\nWenn dir Angebot, Nachfrage und Gesamtwohlfahrt nicht mehr ganz geläufig sind, sag Bescheid. Dann wiederhole ich das zuerst kurz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-gk:structure:ae3df52f-8f6b-52e4-94d1-c5ff07559505"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df17fd21-e9b7-598f-970e-8f541d059694"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 3.2
+   }
+  }
+ ]
+}

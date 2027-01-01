@@ -1,0 +1,991 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "1c7c4186-3e35-5551-9c3d-0d7aa9617490",
+ "label": "human-rights-and-cultural-diversity",
+ "title": "Menschenrechte und kulturelle Vielfalt",
+ "taskId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+ "contentSha256": "sha256:f665bb9cfdd88d67a5d4796d5acf7833cedf57005e6f1d03429d590b9804ae05",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:4bd9eec6195e3334728a2a99128d1302647af3848823552eea6fb7cedbd4bb62",
+   "sha256": "sha256:a40ecba5ff7768688665c1456ed5e3519e3ce52b7f4a62145cdf0888811dabc9",
+   "bytes": 530235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+     "completed": true,
+     "turn": 36,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+     "completed": true,
+     "turn": 41,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 38,
+   "conversation": 7,
+   "stoppedAtGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 39,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:672aace16d7a1360282332c3109fe414e02d6b997da4adec97c34026fb96c87a",
+    "rubricRevision": "sha256:613079baaccb6c2b53ddc0a75a4816c4572e094ca2c2a15797d06ee01cc73e79",
+    "fingerprint": "sha256:d766bb9834016bf8bd4537cbc6eff37c8e03d8650860d16ecc638543fd1a23fa",
+    "passedAt": "2027-01-01T12:07:01.364293Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 42,
+   "taskCoverage": 1,
+   "handedInTurn": 43,
+   "evaluatedInTurn": 43,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 43,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 43,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:672aace16d7a1360282332c3109fe414e02d6b997da4adec97c34026fb96c87a",
+    "rubricRevision": "sha256:613079baaccb6c2b53ddc0a75a4816c4572e094ca2c2a15797d06ee01cc73e79",
+    "fingerprint": "sha256:d766bb9834016bf8bd4537cbc6eff37c8e03d8650860d16ecc638543fd1a23fa",
+    "passedAt": "2027-01-01T12:07:01.364293Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+   "toTitle": "Eine Weltordnung beschreiben und beurteilen",
+   "to": {
+    "block": "a-new-world-order",
+    "unitId": "c9f1d80b-38b4-5e55-baf4-07daa1927bfe"
+   },
+   "turn": 44,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:04:07.092Z",
+   "endedAt": "2027-01-01T12:05:16.094Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:05:17.884Z",
+   "endedAt": "2027-01-01T12:07:26.305Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf": "Verfassungstext und Wirklichkeit vergleichen",
+  "1c2a4b6b-6fbf-5534-9643-209e7eca1004": "Kulturrelativistische Einwände zu Menschenrechten prüfen",
+  "538467cb-2abd-569e-8c61-2d174d29e2ff": "Wer darf Schiffe durch die Stromschnellen führen?",
+  "63616179-fd77-5e2f-8a07-add8ec91f744": "Eine Weltordnung beschreiben und beurteilen",
+  "5e665935-2762-57493-0fc0-228fd40271f0": "Zivile Konfliktbearbeitung erklären"
+ },
+ "cost": {
+  "coachUsd": 0.7499,
+  "learnerUsd": 0.132,
+  "totalUsd": 0.8819
+ },
+ "startedAt": "2027-01-01T12:04:07.092Z",
+ "finishedAt": "2027-01-01T12:07:26.305Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Verfassungstext und Wirklichkeit vergleichen**\n\nEine Verfassung kann Rechte versprechen. Ob sie im Alltag gelten, ist eine zweite Frage. Dazu wieder ein erfundener Fall:\n\n> Im Modellland Selva will die Journalistin Rika wissen, was die Regierung für den Bau einer Straße bezahlt hat. Das Ministerium verweigert die Auskunft, weil es Kritik an den hohen Kosten fürchtet.\n>\n> **Verfassung von Selva (vereinfacht)**\n> - **Art. 16:** „Jeder Mensch darf die Ausgaben des Staates einsehen. Angaben über das Privatleben einzelner Menschen sind zuvor unkenntlich zu machen.“\n> - **Art. 28:** „Wer keine Einsicht erhält, kann ein Gericht anrufen. Die Behörden müssen dessen Entscheidungen befolgen.“\n>\n> Rika klagt. Das Gericht ordnet die Herausgabe an, und das Ministerium legt die Abrechnung mit geschwärzten Privatanschriften vor.\n\n**Was meinst du: Wurde Rikas Recht hier geachtet? Und darf man daraus schon schließen, dass Selva eine Demokratie ist?**\n\nEine erste Einschätzung in eigenen Worten reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1c2a4b6b-6fbf-5534-9643-209e7eca1004"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verfassungstext und Wirklichkeit vergleichen\n\nEine Verfassung kann viel versprechen. Heute prüfst du, **ob ein Staat das Versprochene auch einhält** und was das über seine Herrschaft verrät.\n\n**Der Fall (erfunden):** Im Modellland Selva will die Journalistin Rika wissen, was die Regierung für den Bau einer Straße bezahlt hat. Das Ministerium verweigert die Auskunft, weil es Kritik an den hohen Kosten fürchtet.\n\n**Aus Selvas Verfassung**\n- **Artikel 16:** „Jeder Mensch darf die Ausgaben des Staates einsehen. Angaben über das Privatleben einzelner Menschen sind zuvor unkenntlich zu machen.“\n- **Artikel 28:** „Wer keine Einsicht erhält, kann ein Gericht anrufen. Die Behörden müssen dessen Entscheidungen befolgen.“\n\n**Zwei Berichte vom Jahresende**\n- Das **Ministerium** schreibt in einer Broschüre für die Bevölkerung, es habe Rika die Abrechnung zugänglich gemacht. Es will zeigen, wie offen es arbeitet.\n- Eine **Gerichtsreporterin** hat Schriftwechsel und Urteil gelesen. Sie berichtet in ihrer Zeitung, Rika habe erst nach einer Klage Einsicht erhalten. Das Gericht habe die Herausgabe angeordnet, und das Ministerium habe dann die Abrechnung mit geschwärzten Privatanschriften vorgelegt.\n\nDu gehst in zwei Schritten vor: Was verspricht der Text (**Rechtsnorm**)? Und was geschieht tatsächlich (**Rechtswirklichkeit**)?\n\n**Dein erster Versuch:** Widersprechen sich die beiden Berichte? Und wurde Rikas Recht aus deiner Sicht geachtet? Begründe kurz mit den Artikeln.\n\nEine erste Idee genügt. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1c2a4b6b-6fbf-5534-9643-209e7eca1004"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Berichte widersprechen sich eigentlich nicht, weil beide sagen, dass Rika die Abrechnung bekommen hat. Das Ministerium lässt aber weg, dass es erst nach Klage und Urteil war: Art. 16 wurde also zunächst verletzt (das Schwärzen der Adressen ist erlaubt), Art. 28 hat dann gewirkt, weil das Ministerium dem Gericht gefolgt ist.",
+   "coach": [
+    "Genau, das trifft es. Du hast erkannt, dass beide Berichte stimmen können und die Broschüre Entscheidendes weglässt. Du hast auch die Schritte sauber getrennt: erst der Verstoß gegen Art. 16, dann die Abhilfe über Art. 28. Das Schwärzen hast du richtig als erlaubt eingeordnet.\n\nOffen ist noch, wie belastbar Quellen sind und was man aus solchen Befunden über das politische System schließen darf. Das probierst du an einem neuen Fall.\n\n## Wahlkampf im öffentlichen Rundfunk\n\nIm erfundenen Modellland Taren steht eine Parlamentswahl bevor. Der öffentliche Rundfunk wird aus staatlichen Mitteln bezahlt. Seine Leitung entscheidet über das Programm.\n\n**Verfassung von Taren (erfunden und vereinfacht)**\n- **Artikel 11:** „Jede zur Wahl zugelassene Liste erhält im öffentlichen Rundfunk gleich viel Sendezeit für eigene Wahlbeiträge.“\n- **Artikel 19:** „Eine unabhängige Wahlkommission prüft Beschwerden. Sie kann vor der Wahl zusätzliche Sendezeit anordnen. Der Rundfunk muss ihre Anordnungen ausführen.“\n\n**Berichte mit Modelldaten**\n\nAm Abend vor der Wahl versichert der Rundfunkleiter dem Publikum, beide zugelassenen Listen hätten gleich viel Sendezeit erhalten. Er will Zweifel an der Fairness des Senders ausräumen.\n\nEine Gruppe, die die Wahl beobachtet, veröffentlicht nach der Wahl eine Auswertung aller aufgezeichneten Wahlbeiträge. Zunächst erhielt die regierende Liste Uferweg 36 Minuten und die Liste Waldtor 12 Minuten. Auf Beschwerde von Waldtor ordnete die Wahlkommission zusätzliche Sendezeit an. Am letzten Abend vor der Wahl sendete der Rundfunk weitere 24 Minuten von Waldtor. Die Beiträge von Uferweg liefen über mehrere Wochen verteilt.\n\n**Aufgaben**\n\na) Prüfe für beide Artikel, was zunächst geschah und was bis zur Wahl erreicht wurde. Rechne die Sendezeiten nach.\n\nb) Erkläre, wie die Aussage des Rundfunkleiters stimmen und trotzdem ein wichtiger Unterschied fehlen kann. Was lässt sich über die Wirkung dieses Unterschieds auf die Wahl sagen?\n\nc) Eine Beobachterin schreibt, die Regierung könne ihre Macht in Taren unmöglich verlieren. Prüfe, wie weit die Berichte diesen Schluss tragen. Nenne einen Befund zur Machtkontrolle und eine weitere Information, die du zum Zugang zur Macht brauchst.\n\nd) Im folgenden Wahlkampf erhält die Kommission keine Beschwerde über Sendezeiten. Entwickle zwei verschiedene Erklärungen und nenne eine Beobachtung, die für eine davon sprechen würde.\n\ne) Vergleiche die beiden Quellen: Wer äußert sich wann, für wen und mit welcher Absicht, und worauf stützt sich die Angabe jeweils?\n\nStichpunkte reichen, solange deine Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Was geschah?**\n\n*Art. 11 (gleiche Sendezeit)*\n- Zunächst: Uferweg 36 min, Waldtor 12 min. Differenz 36 − 12 = 24 min, also dreimal so viel für die Regierungsliste. Das verstößt gegen Art. 11.\n- Bis zur Wahl: Waldtor 12 + 24 = 36 min, Uferweg 36 min. Probe: 36 + 36 = 72 = 36 + 12 + 24. In der Summe ist Art. 11 also erfüllt.\n\n*Art. 19 (Kommission)*\n- Waldtor hat sich beschwert, die Kommission hat zusätzliche Zeit angeordnet und der Rundfunk hat sie gesendet. Art. 19 hat gewirkt.\n\n**b) Stimmt die Aussage?**\n- Ja, rechnerisch haben beide 36 min bekommen (falls er die Sendungen vom letzten Abend schon mitzählt).\n- Es fehlt aber, dass Waldtor zwei Drittel seiner Zeit (24 von 36 min) erst am letzten Abend bekam und erst nach Beschwerde. Uferweg war über Wochen zu sehen.\n- Zur Wirkung: Waldtor hatte vermutlich weniger Chancen, Leute früh zu erreichen, etwa Briefwähler, falls es die gibt. Ob das Stimmen gekostet hat, lässt sich aus den Berichten nicht sagen. Dafür bräuchte man z. B. Einschaltquoten oder Befragungen.\n\n**c) Kann die Regierung die Macht unmöglich verlieren?**\n- Dieser Schluss geht viel zu weit. Es gab eine Benachteiligung, sie wurde aber zumindest bei der Sendezeit ausgeglichen.\n- Machtkontrolle: Eine unabhängige Kommission hat eingegriffen, und der staatlich finanzierte Rundfunk hat ihr gehorcht.\n- Zum Zugang zur Macht bräuchte ich z. B. die Information, ob die Wahl frei ist und korrekt ausgezählt wird und ob eine unterlegene Regierung ihr Amt dann auch abgibt.\n\n**d) Keine Beschwerde im nächsten Wahlkampf**\n1. Der Rundfunk verteilt jetzt von Anfang an gleich, es gibt also keinen Anlass.\n2. Es ist weiter ungleich, aber die benachteiligte Liste beschwert sich nicht, z. B. weil sie Nachteile fürchtet oder glaubt, dass es zu spät etwas bringt.\n\nBeobachtung: Wenn die Aufzeichnungen zeigen, dass beide Listen jede Woche etwa gleich viel Zeit hatten, spricht das für Erklärung 1.\n\n**e) Quellenvergleich**\n\n| | Rundfunkleiter | Beobachtergruppe |\n|---|---|---|\n| Wann | am Abend vor der Wahl | nach der Wahl |\n| Für wen | Publikum | Öffentlichkeit |\n| Absicht | Zweifel an der Fairness ausräumen | vermutlich den Wahlkampf überprüfen (steht nicht ausdrücklich da) |\n| Grundlage | keine genannt | Auswertung aller aufgezeichneten Wahlbeiträge |\n\nDer Leiter hat ein eigenes Interesse, gut dazustehen. Die Auswertung ist besser nachprüfbar. Automatisch neutral ist die Gruppe aber auch nicht, dafür müsste man wissen, wer dahintersteht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gute Lösung. Aus meiner Sicht beherrschst du „Verfassungstext und Wirklichkeit vergleichen“, und das ist gespeichert.**\n\n- **Norm und Wirklichkeit:** Du hast die Sendezeiten richtig nachgerechnet. Außerdem hast du die erfüllte Summe von der ungleichen Verteilung über die Zeit getrennt.\n- **Grenzen der Schlüsse:** Die Wirkung auf das Wahlergebnis hast du offengelassen. Auch den Schluss, die Regierung könne unmöglich verlieren, hast du zu Recht zurückgewiesen.\n- **Quellen:** Du hast gesehen, dass der Leiter keine Grundlage nennt und dass auch die Beobachtergruppe nicht automatisch neutral ist.\n\n**Zwei Feinheiten zum Schärfen:**\n- **Zu c):** Dass die Kommission hier eingegriffen und der Sender gehorcht hat, belegt Kontrolle in *diesem* Streit. Ob die Kommission immer unabhängig handeln kann, hängt etwa davon ab, wer ihre Mitglieder ernennt und absetzen darf.\n- **Zu d):** Gleiche Sendezeit in jeder Woche spricht für deine erste Erklärung. Auch Sendeplätze zur selben Tageszeit wären einen Blick wert, denn gleich viele Minuten heißen nicht gleich viele Zuschauer.\n\nAls Nächstes schlage ich **„Kulturrelativistische Einwände zu Menschenrechten prüfen“** vor. Da geht es darum, ob Menschenrechte überall gelten oder ob kulturelle Traditionen Ausnahmen begründen können.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1c2a4b6b-6fbf-5534-9643-209e7eca1004"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 13
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kulturrelativistische Einwände zu Menschenrechten prüfen\n\nGelten Menschenrechte überall gleich, auch wenn eine Gemeinschaft aus Tradition anders lebt?\n\n**Der Fall (erfunden):** Im Modellland Merin beraten Familien gemeinsam, welchen Beruf ein junger Mensch erlernen soll. Eine Ausbilderin sagt, im Familienrat erfahre man, wer während der Ausbildung helfen könne. Ein junger Mann möchte gegen den Rat seiner Familie einen Beruf erlernen. Die staatliche Berufsschule verlangt aber die Zustimmung des Familienrats und begründet das mit der Tradition.\n\n**Der Maßstab:** Die Allgemeine Erklärung der Menschenrechte von 1948 sagt:\n- **Artikel 1:** „Alle Menschen sind frei und gleich an Würde und Rechten geboren. […]“\n- **Artikel 23 Absatz 1** nennt das Recht „auf freie Berufswahl“.\n\n**Zwei Positionen**\n- **Universelle Geltung:** Menschenrechte stehen jedem Menschen überall zu.\n- **Kulturrelativismus:** Wertvorstellungen muss man im Zusammenhang mit der Kultur betrachten, in der sie entstanden sind. Was Freiheit bedeutet, ist demnach nicht überall gleich.\n\n**Dein erster Versuch:** Nenne je **einen Grund für jede der beiden Positionen**, bezogen auf Merin. Wie würdest du vorläufig urteilen: Darf die Schule die Zustimmung verlangen?\n\nEine erste Idee genügt. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "63616179-fd77-5e2f-8a07-add8ec91f744"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Verfassungstext und Wirklichkeit vergleichen“ ist gespeichert. Beim neuen Thema zu den kulturrelativistischen Einwänden kannst du später einfach wieder einsteigen.\n\nStarte dafür am besten auf [skillpilot.com](https://skillpilot.com/) erneut mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kulturrelativistische Einwände zu Menschenrechten prüfen\n\nGelten Menschenrechte überall gleich, auch wenn eine kulturelle Tradition etwas anderes vorsieht? Das prüfen wir an einem Fall.\n\n**Der Fall:** Im erfundenen Modellland Merin beraten Familien gemeinsam, welchen Beruf ein junger Mensch erlernen soll. Eine Ausbilderin sagt, im Familienrat erfahre man, wer während der Ausbildung helfen könne. Ein junger Mann möchte gegen den Rat seiner Familie einen Beruf erlernen. Die staatliche Berufsschule verlangt aber die Zustimmung des Familienrats.\n\n**Zwei Bausteine dafür:**\n- **Universalismus:** Menschenrechte stehen jedem Menschen überall zu. Die Allgemeine Erklärung der Menschenrechte nennt in Artikel 23 Absatz 1 das Recht „auf freie Berufswahl“.\n- **Kulturrelativismus:** Wertvorstellungen muss man im Zusammenhang mit der Kultur betrachten, in der sie entstanden sind. Die eigenen Werte taugen deshalb nicht ohne Weiteres als Maßstab für andere.\n\n**Deine erste Einschätzung:** Darf die Schule die Zustimmung verlangen und das mit der Tradition begründen? Nenne, was aus deiner Sicht dafür und was dagegen spricht.\n\nEin paar Sätze reichen, es muss noch nicht ausgefeilt sein. Wenn du schon früher an diesem Ziel gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast. Und wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "63616179-fd77-5e2f-8a07-add8ec91f744"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich finde, die Schule darf die Zustimmung nicht verlangen: Dafür spricht zwar, dass die Tradition zur Kultur in Merin gehört und die Familie bei der Ausbildung helfen kann, aber dagegen, dass der junge Mann nach Artikel 23 ein Recht auf freie Berufswahl hat und eine staatliche Schule ihm das nicht nehmen darf. Beraten kann die Familie ja trotzdem, nur sollte sie kein Veto haben.",
+   "coach": [
+    "Das ist ein klares und begründetes Urteil. Besonders gut ist, dass du **Beratung und Veto trennst**: So kann die Hilfe der Familie bleiben, und der junge Mann entscheidet trotzdem selbst.\n\nSchärfen kannst du noch die beiden Grundpositionen:\n- **Für die Universalität:** Artikel 23 sagt, *welches* Recht er hat. Offen ist noch, *warum* es auch dort gelten soll, wo eine Kultur das anders sieht.\n- **Für den Einwand:** „Gehört zur Kultur“ ist noch nicht die stärkste Form. Ein Kulturrelativist würde erklären, was an einem Maßstab von außen problematisch ist.\n\nGenau das kannst du an einem neuen Fall zeigen:\n\n### Der gemeinsame Lohntopf\n\nIm erfundenen Modellland Daro reparieren Beschäftigte einer Stadt gemeinsam Fischerboote. Alle verrichten die gleiche Arbeit, arbeiten gleich lange und tragen dieselbe Verantwortung.\n\nFrüher legten die Beschäftigten einen Teil ihres Lohns zusammen. Aus diesem Topf erhielten Mitglieder der Werkstatt Hilfe, wenn sie in Schwierigkeiten gerieten.\n\nNun zahlt die Stadt allen, die außerhalb des Ortes geboren sind, für die gleiche Arbeit einen geringeren Lohn. Den Unterschied überweist sie in den gemeinsamen Topf. Alle Beschäftigten können daraus Hilfe erhalten.\n\nDer Werkstattleiter sagt: „Wer zu uns kommt, findet eine Gemeinschaft vor, die andere aufgebaut haben. Mit dem Beitrag erhält er diese Gemeinschaft für die Nächsten.“\n\nEine Beschäftigte sagt: „Ich bin hier geboren und möchte auch etwas einzahlen. Warum soll mein Geburtsort darüber entscheiden, wie viel meine Arbeit wert ist?“\n\nArtikel 23 Absatz 2 der Allgemeinen Erklärung der Menschenrechte lautet: „Jeder, ohne Unterschied, hat das Recht auf gleichen Lohn für gleiche Arbeit.“\n\n**a)** Prüfe die Lohnregel an den einzelnen Merkmalen des Artikels.\n\n**b)** Formuliere den stärksten kulturrelativistischen Einwand gegen eine Kritik an der Lohnkürzung. Erkläre, was der Geburtsort zeigen müsste, damit die Begründung des Leiters zur Lohnregel passt. Stelle dem Einwand einen Grund für die universelle Geltung des Rechts auf gleichen Lohn gegenüber.\n\n**c)** Ein Besucher schreibt, wer die neue Lohnregel ablehne, lehne auch die gegenseitige Hilfe ab. Prüfe seinen Schluss mit den beiden Aussagen.\n\n**d)** Entwickle eine Änderung, bei der der gemeinsame Topf erhalten bleiben kann. Begründe, warum sie mit dem genannten Recht vereinbar ist. Nenne eine mögliche Schwierigkeit deiner Lösung.\n\nBearbeite die Teile am besten in eigenen Worten. Wenn dir etwas an der Aufgabe unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich prüfe die Merkmale einzeln:\n- **„Jeder, ohne Unterschied“:** Das gilt auch für die außerhalb Geborenen. Die Regel unterscheidet aber genau nach dem Geburtsort.\n- **„Gleiche Arbeit“:** Liegt vor, weil Arbeit, Arbeitszeit und Verantwortung gleich sind.\n- **„Gleicher Lohn“:** Liegt nicht vor, weil die Zugezogenen weniger ausgezahlt bekommen. Dass das Geld in den Topf geht und sie selbst Hilfe bekommen können, macht den Lohn nicht gleich. Die Hilfe ist unsicher, und die anderen können sie auch bekommen, ohne den Abzug zu zahlen.\n\nAlso verletzt die Regel das Recht.\n\n**b)** **Stärkster Einwand:** In Daro ist Lohn vielleicht nicht nur Bezahlung für die einzelne Leistung, sondern auch ein Anteil an einer Gemeinschaft, in der man füreinander sorgt. Wer von außen „gleicher Lohn“ verlangt, setzt die Vorstellung vom einzelnen Arbeitnehmer als Maßstab, die in einem anderen Zusammenhang entstanden ist, und übersieht, was der Beitrag dort bedeutet.\n\n**Was der Geburtsort zeigen müsste:** Er müsste zeigen, dass die Zugezogenen noch nichts zum Topf und zur Gemeinschaft beigetragen haben und die hier Geborenen schon. Das tut er aber nicht. Ein junger Einheimischer, der neu anfängt, hat auch nichts aufgebaut, und jemand Zugezogenes kann schon seit 20 Jahren dort arbeiten. Die Begründung des Leiters passt deshalb nicht zur Regel.\n\n**Grund für die universelle Geltung:** Das Recht schützt die Würde jedes Menschen, und die hängt nicht davon ab, wo man geboren ist. Gerade wer neu und in der Minderheit ist, kann sich gegen eine Tradition schlecht wehren. Wenn jede Kultur selbst festlegen könnte, für wen das Recht gilt, würde es diese Leute nicht mehr schützen.\n\n**c)** Der Schluss stimmt nicht. Man kann die gegenseitige Hilfe gut finden und trotzdem ablehnen, dass nur eine Gruppe dafür weniger Lohn bekommt. Der Leiter begründet, warum es den Topf geben soll, aber nicht, warum nur die Zugezogenen zahlen sollen. Die Beschäftigte will sogar selbst einzahlen, sie lehnt also nur die Unterscheidung nach dem Geburtsort ab.\n\n**d)** **Änderung:** Alle bekommen den gleichen Lohn, und alle zahlen den gleichen Prozentsatz in den Topf ein, z. B. 3 %. Alle haben auch den gleichen Anspruch auf Hilfe.  \n**Vereinbarkeit:** Bei gleicher Arbeit sind Bruttolohn und Abzug gleich, also auch das, was ausgezahlt wird. Der Geburtsort spielt keine Rolle mehr.  \n**Schwierigkeit:** Manche Einheimische müssten jetzt zahlen und wollen das vielleicht nicht. Wenn man es freiwillig macht, kommt eventuell zu wenig in den Topf. Wenn es Pflicht ist, trifft der Abzug Leute mit wenig Geld stärker, auch wenn er für alle gleich ist.",
+   "coach": [
+    "Starke Lösung. In meiner Bewertung hast du das Lernziel **erreicht, und es ist gespeichert**.\n\n- **a)** Du hast die Merkmale sauber einzeln geprüft. Gut erkannt: Die Aussicht auf Hilfe aus dem Topf gleicht den geringeren Lohn nicht aus.\n- **b)** Der Einwand ist jetzt deutlich stärker, weil er den Maßstab von außen selbst angreift. Dein Gegenbeispiel mit dem neuen Einheimischen und den seit 20 Jahren dort Arbeitenden zeigt genau, warum der Geburtsort nicht zur Begründung passt. Auch das Warum der Universalität ist nun da: gleiche Würde und Schutz der Minderheit.\n- **c)** Du trennst richtig zwischen „Soll es den Topf geben?“ und „Wer soll einzahlen?“.\n- **d)** Deine Lösung wahrt gleichen Lohn und erhält die Hilfe, und du benennst den Haken ehrlich.\n\nEine Feinheit für die Prüfung: Die Allgemeine Erklärung ist rechtlich nicht verbindlich. „Verletzt das Recht“ heißt hier, dass die Regel diesem Maßstab widerspricht. Ob Daro auch eine verbindliche Pflicht bricht, müsste man gesondert prüfen, etwa anhand eines Vertrags.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Wer darf Schiffe durch die Stromschnellen führen?“** vor. Dort geht es um Berufszulassung, Verfassung, Menschenrechte und eine örtliche Tradition. Sie wird wie eine Klausur bearbeitet, also ohne Hilfen bis zur Abgabe.\n\n**Ist es okay, wenn wir dorthin weitergehen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c2a4b6b-6fbf-5534-9643-209e7eca1004",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "538467cb-2abd-569e-8c61-2d174d29e2ff"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer darf Schiffe durch die Stromschnellen führen?\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n## Material zum erfundenen Modellland Vela\n\nFlusslotsen helfen Schiffen durch gefährliche Stromschnellen. Wer sich zur Prüfung anmeldet, kann nur auf Einladung des Verkehrsministeriums teilnehmen. Nur das Ministerium darf die Berufserlaubnis erteilen.\n\n### Verfassung von Vela, erfunden und vereinfacht\n- **Artikel 14:** „Jeder Mensch darf seinen Beruf frei wählen. Über die Berufserlaubnis entscheidet allein die fachliche Eignung.“\n- **Artikel 31:** „Wer eine Ablehnung erhält, kann sie gerichtlich prüfen lassen. Das Ministerium muss das Urteil befolgen.“\n\n### Bericht einer Gerichtsreporterin nach Einsicht in Prüfungsakten und Urteil\nDie praktische Prüfung weist die fachliche Eignung vollständig nach. Nela und Ivo bestanden sie. Ivo erhielt die Erlaubnis. Das Ministerium lehnte Nela allein deshalb ab, weil sie eine Frau ist. Auf ihre Klage hin ordnete das Gericht an, Nela die Erlaubnis zu erteilen. Sie erhielt sie. Das Urteil betrifft ausdrücklich nur ihren Antrag.\n\nEin Jahr später meldet das Ministerium: „Seit dem Urteil erhielten alle, die die Prüfung bestanden, eine Erlaubnis.“\n\n### Öffentliche Anhörung vor dem Urteil\nDer Minister erklärt, traditionell hätten nur Männer den Beruf ausgeübt. „Um die Lebensweise am Fluss zu bewahren, will die Regierung weiterhin nur Männer zulassen.“\n\nEin erfahrener Lotse sagt: „Auf unseren gemeinsamen Lehrfahrten geben wir Warnrufe und das Wissen über Strömungen weiter. Wer zusammen gelernt hat, kann sich bei Gefahr aufeinander verlassen. Ich möchte die alte Ordnung erhalten.“\n\nNela sagt: „Mein Onkel hat mir die Warnrufe auf seinen Fahrten beigebracht. Ich will sie weitergeben. Weshalb soll ich das als Frau nicht dürfen?“\n\n### Zusammenarbeit nach der Berufszulassung\nDas ganze Jahr über werden aus Personen mit Berufserlaubnis neue Lotsenteams zusammengestellt. Gemeinsame Lehrfahrten stehen allen Teams offen. Sie finden nur im Frühjahr statt.\n\n### Allgemeine Erklärung der Menschenrechte\n- **Artikel 1:** „Alle Menschen sind frei und gleich an Würde und Rechten geboren. […]“\n- **Artikel 2:** „Jeder hat Anspruch auf alle in dieser Erklärung verkündeten Rechte und Freiheiten, ohne irgendeinen Unterschied, etwa nach […] Geschlecht, Sprache, Religion […]“\n- **Artikel 23 Absatz 1:** „Jeder hat das Recht auf Arbeit, auf freie Berufswahl, auf gerechte und befriedigende Arbeitsbedingungen sowie auf Schutz vor Arbeitslosigkeit.“\n\n---\n\n## Aufgaben\n\n**A.** Prüfe anhand des Berichts der Gerichtsreporterin für Nela und Ivo jeweils, ob das Ministerium Artikel 14 beachtet hat. Erkläre für beide, ob Artikel 31 greift und wie er gegebenenfalls umgesetzt wurde. Unterscheide die ursprüngliche Entscheidung und den Zustand nach dem Urteil. Gib an, für wen das Gericht ausdrücklich eine Erlaubnis angeordnet hat.\n\n**B.** Erkläre, welchen Schluss das Verfahren über die Machtkontrolle in Vela zulässt. Entwickle zwei Fälle, in denen die spätere Meldung des Ministeriums stimmt. In einem Fall haben Frauen und Männer gleiche Chancen auf eine Einladung zur Prüfung. Im anderen werden Frauen bei der Einladung benachteiligt. Nenne eine zusätzliche Beobachtung, die für eine der Erklärungen sprechen würde. Begründe an einer offenen Frage zu einem Merkmal der Herrschaft, warum die Berichte für eine Einordnung des gesamten politischen Systems nicht ausreichen.\n\n**C.** Ein Kommentator schreibt: „Wer die kulturellen Unterschiede ernst nimmt, muss die Forderung des Ministers als Auffassung der ganzen Gemeinschaft am Fluss anerkennen.“ Entwickle zunächst einen kulturrelativistischen Einwand gegen weltweit einheitliche Vorstellungen von Freiheit. Stelle ihm einen Grund für die universelle Geltung der Menschenrechte gegenüber. Prüfe dann den Schluss des Kommentators anhand der Aussagen des Lotsen und Nelas. Nenne dabei eine Gemeinsamkeit zwischen dem Lotsen und Nela.\n\n**D.** Beurteile anhand der drei Auszüge aus der Allgemeinen Erklärung, ob die bisherige Beschränkung auf Männer mit den Menschenrechten vereinbar ist. Gehe auf den stärksten Grund aus der Anhörung für die Bewahrung der Tradition ein. Entscheide anschließend, ob jedes neu zusammengestellte Lotsenteam vor seinem ersten gemeinsamen Einsatz eine Lehrfahrt machen soll. Wäge dazu je einen Grund für und gegen die Pflicht anhand der Angaben zu den Lehrfahrten und den Teams ab. Begründe, welcher schwerer wiegt. Nenne eine neue Erkenntnis, die dein Urteil zur Pflicht ändern könnte.\n\n---\n\nLass dir Zeit. Du kannst auch abgeben, was du hast, oder die Prüfung ohne Bewertung abbrechen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "63616179-fd77-5e2f-8a07-add8ec91f744"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\n*Ursprüngliche Entscheidung*\n- **Nela:** Sie hat die Prüfung bestanden, ist also fachlich geeignet. Abgelehnt wurde sie allein, weil sie eine Frau ist. Damit hat das Ministerium Art. 14 **nicht beachtet**: Es durfte allein die Eignung entscheiden, und ihre freie Berufswahl wurde verhindert.\n- **Ivo:** Er hat bestanden und die Erlaubnis bekommen. Bei der Entscheidung über seinen Antrag wurde Art. 14 **beachtet**.\n\n*Art. 31*\n- **Nela:** Art. 31 greift, weil sie eine Ablehnung erhalten hat. Sie hat geklagt, das Gericht hat die Erteilung angeordnet, und das Ministerium hat das Urteil befolgt, denn sie erhielt die Erlaubnis.\n- **Ivo:** Art. 31 greift nicht, weil er keine Ablehnung bekommen hat.\n\n*Nach dem Urteil* haben beide die Erlaubnis. Ausdrücklich angeordnet hat das Gericht sie nur für Nela.\n\n**Aufgabe B**\n\n**Machtkontrolle:** In diesem Fall hat sie funktioniert: Ein Gericht hat gegen das Ministerium entschieden, und das Ministerium hat sich daran gehalten. Mehr als diesen einen Fall zeigt das aber nicht, zumal das Urteil nur Nelas Antrag betrifft.\n\n**Zwei Fälle, in denen die Meldung stimmt** („alle, die bestanden, erhielten eine Erlaubnis“):\n1. Das Ministerium lädt unabhängig vom Geschlecht ein, Frauen und Männer haben gleiche Chancen. Alle, die bestehen, bekommen die Erlaubnis.\n2. Das Ministerium lädt fast nur Männer und kaum Frauen ein. Die wenigen Frauen, die bestehen, bekommen die Erlaubnis. Die Meldung stimmt trotzdem, die Benachteiligung passiert nur schon vor der Prüfung.\n\n**Zusätzliche Beobachtung:** Es bewerben sich z. B. 20 Frauen und 20 Männer mit gleichen Voraussetzungen, eingeladen werden aber 15 Männer (75 %) und 2 Frauen (10 %). Das würde für Fall 2 sprechen.\n\n**Offene Frage:** Kann die Regierung in freien und fairen Wahlen abgewählt werden? Darüber sagen die Berichte nichts. Ein befolgtes Urteil zu einer Berufserlaubnis reicht deshalb nicht, um das ganze politische System z. B. als Demokratie oder Autokratie einzuordnen.\n\n**Aufgabe C**\n\n**Kulturrelativistischer Einwand:** Was Freiheit bedeutet, hängt vom kulturellen Zusammenhang ab. Am Fluss könnte Freiheit vor allem heißen, die eigene Lebensweise gemeinsam weiterführen zu können und sich bei Gefahr aufeinander zu verlassen. Wer von außen die freie Berufswahl des Einzelnen als weltweiten Maßstab setzt, nimmt die eigene Vorstellung für die einzig richtige.\n\n**Grund für die universelle Geltung:** Jeder Mensch hat die gleiche Würde, auch wenn er innerhalb seiner Kultur anderer Meinung ist. Gerade diese Menschen brauchen ein Recht, das ihnen nicht mit Verweis auf die Tradition genommen werden kann.\n\n**Schluss des Kommentators:** Er stimmt nicht. Der Minister spricht für die Regierung, nicht automatisch für die Gemeinschaft. Der Lotse will die alte Ordnung erhalten, aber Nela gehört auch zu dieser Gemeinschaft: Sie hat die Warnrufe von ihrem Onkel gelernt und widerspricht. Es gibt also keine einheitliche Auffassung. Aus zwei Stimmen weiß man auch nicht, was die Mehrheit denkt. Kulturelle Unterschiede ernst nehmen heißt auch, Unterschiede innerhalb einer Kultur ernst zu nehmen.\n\n**Gemeinsamkeit:** Beiden ist wichtig, dass die Warnrufe und das Wissen der Lotsen weitergegeben werden.\n\n**Aufgabe D**\n\n**Beschränkung auf Männer:** Sie ist mit den Menschenrechten **nicht vereinbar**. Nach Art. 1 sind alle gleich an Würde und Rechten, Art. 2 verbietet ausdrücklich Unterschiede nach dem Geschlecht, und Art. 23 Abs. 1 gibt jedem das Recht auf freie Berufswahl. (Die Erklärung ist allerdings selbst nicht rechtlich verbindlich.)\n\n**Stärkster Grund für die Tradition:** Beim gemeinsamen Lernen entsteht Verlässlichkeit, und das schützt bei Gefahr. Das ist wichtig, begründet aber nur, dass man zusammen lernen soll, nicht, dass nur Männer das können. Nela zeigt, dass auch eine Frau die Warnrufe lernen und weitergeben kann.\n\n**Pflicht zur Lehrfahrt vor dem ersten Einsatz:**\n- **Dafür:** Die Teams werden immer neu zusammengestellt. Auf der Lehrfahrt lernen sie Warnrufe und Strömungen und können sich dann bei Gefahr besser aufeinander verlassen.\n- **Dagegen:** Lehrfahrten gibt es nur im Frühjahr, Teams entstehen aber das ganze Jahr. Ein im Sommer gebildetes Team dürfte fast ein Dreivierteljahr nicht zusammen arbeiten. Das trifft die Lotsen in ihrem Beruf, und Schiffen könnten Lotsen fehlen.\n\n**Urteil:** Ich bin unter den jetzigen Bedingungen **gegen die Pflicht**. Der Ausfall wäre sicher und lang, während nicht belegt ist, dass Teams ohne gemeinsame Fahrt gefährlicher fahren. Alle Mitglieder haben die praktische Prüfung bestanden, und die Lehrfahrten stehen den Teams freiwillig offen.\n\n**Neue Erkenntnis, die das ändern könnte:** Wenn Unfalldaten zeigen, dass neue Teams ohne gemeinsame Lehrfahrt deutlich häufiger Unfälle haben, wäre ich für die Pflicht. Dann müsste es die Fahrten aber das ganze Jahr geben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Bewertung ist die Prüfung damit erreicht und gespeichert. Starke Leistung!\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Berufszulassung | 3/3 | Ursprüngliche Entscheidung und Zustand nach dem Urteil sind sauber getrennt. Art. 31 hast du für beide geprüft und richtig angegeben, dass die Anordnung nur Nela betraf. |\n| **B** Machtkontrolle | 3/3 | Du ziehst den Schluss nur für den Einzelfall. Die zwei Fälle zeigen, dass die Meldung trotz Benachteiligung stimmen kann. Die Einladungsquoten und die Frage nach Wahlen passen genau. |\n| **C** Tradition und Universalität | 3/3 | Einwand und Gegengrund sind klar gegenübergestellt. Nelas Widerspruch widerlegt die angebliche Einigkeit, und du hast die Gemeinsamkeit mit dem Lotsen benannt. |\n| **D** Urteil | 3/3 | Die drei Artikel sind richtig genutzt. Den Wert des gemeinsamen Lernens hast du vom Ausschluss getrennt und die Lehrfahrt begründet abgewogen. |\n\n**Vergleich mit der Musterlösung**\n- **Lehrfahrt:** Die Musterlösung entscheidet sich beispielhaft für die Pflicht, weil Sicherheit schwerer wiege. Sie lässt aber ausdrücklich auch dein Nein gelten. Entscheidend ist die Begründung.\n- **Neue Erkenntnis:** Für ein Ja zur Pflicht nennt die Musterlösung einen weiteren möglichen Gegenbefund: Eine kurze Übung an Land könnte genauso gut vorbereiten. Das wäre auch für dein Urteil interessant, als Mittelweg ohne monatelanges Warten.\n- **Der Lotse:** Die Musterlösung hält fest, dass er offenlässt, ob er Frauen ausschließen will. „Die alte Ordnung erhalten“ kann sich auch vor allem auf die Lehrfahrten beziehen. Diese Unterscheidung kann dein Argument in C noch schärfen.\n\nAls Nächstes schlage ich **„Eine Weltordnung beschreiben und beurteilen“** vor. Dort geht es darum, wie sich die Macht zwischen Staaten verschoben hat.\n\n**Ist es okay, wenn wir dorthin weitergehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "538467cb-2abd-569e-8c61-2d174d29e2ff",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "63616179-fd77-5e2f-8a07-add8ec91f744"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 22.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Weltordnung beschreiben und beurteilen\n\n**Die Leitfrage:** Die Philippinen und China streiten darüber, wer im Südchinesischen Meer Rohstoffe nutzen darf. Kann China seine Ansprüche heute leichter durchsetzen, weil sich die Macht zwischen den Staaten verschoben hat?\n\n### Das Werkzeug\n- **Macht** heißt hier, andere Staaten zu etwas bewegen zu können, was sie sonst nicht täten.\n- **Unipolar** ist eine Ordnung mit einem vorherrschenden Machtzentrum, **bipolar** eine mit zwei, **multipolar** eine mit mehreren.\n- Zur **Weltordnung** gehören die Verteilung der Macht und die Regeln, die viele Staaten anerkennen.\n\n### Die Belege\n**Wirtschaft** (Anteil am Welt-BIP, nominal)\n\n| Staat | 1995 | 2010 | 2024 |\n|---|---|---|---|\n| USA | 24,38 % | 22,50 % | 26,18 % |\n| China | 2,36 % | 9,26 % | 16,73 % |\n\n**Militär** (Anteil an den weltweiten Militärausgaben 2024, SIPRI): USA rund 37 %, China rund 12 %.\n\n**Bündnisse:** Im Kalten Krieg standen sich zwei feste Blöcke gegenüber. Der Warschauer Pakt löste sich 1991 auf. Die NATO hatte 1989 16 Mitglieder und 2024 32.\n\n**Regeln:** 2016 entschied ein Schiedsgericht nach dem Seerechtsübereinkommen, dass China innerhalb der sogenannten Neun-Striche-Linie keine historischen Rechte an Rohstoffen geltend machen kann, die über den Vertrag hinausgehen. China hält das Gericht für unzuständig, der Spruch ist trotzdem bindend.\n\n*Stand Dezember 2026*\n\n### Dein erster Schritt\n1. **Beschreibe**, wie sich die Macht seit dem Kalten Krieg verschoben hat. Nutze je einen Beleg aus Wirtschaft, Militär und Bündnissen. Berechne dabei, wie sich der Abstand zwischen den USA und China beim BIP-Anteil von 1995 bis 2024 verändert hat.\n2. **Vermute:** Läuft es eher auf eine unipolare, bipolare oder multipolare Ordnung hinaus?\n\nDeine Vermutung darf vorläufig sein. Was sie für Frieden und Regeln bedeutet, nehmen wir danach in den Blick. Wenn du vorher etwas erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e665935-2762-57493-0fc0-228fd40271f0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63616179-fd77-5e2f-8a07-add8ec91f744",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

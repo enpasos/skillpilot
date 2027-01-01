@@ -1,0 +1,1033 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "e3b0f222-3823-5468-856e-9b582845ee4b",
+ "label": "rights-everyone-has",
+ "title": "Rechte, die jeder Mensch hat",
+ "taskId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+ "contentSha256": "sha256:87043a35aa9a16621b50d66fdfda640cce7d9d58cd7b0a4bf5bfdd860868e9b1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 149,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/manual/walk-manual-transcript-149.json",
+   "finalSha256": "sha256:952fa9d52d72d4e72752f66a2bb01fa9a55a65cd4a4b7ce912f52ccc6a59ae8a",
+   "sha256": "sha256:7718c13a13c6e271e06f3cae5da9c0f6390118e2feb44f29eb6f1dec8ac9b5ca",
+   "bytes": 563219,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca960486def646594faab28f0d3d4760780b28be1b3773e3083f115e518d244f",
+    "rubricRevision": "sha256:3baef2faeee423df2c0ad908a138ee082c9f095f38ff06bee40925d7fe0cf186",
+    "fingerprint": "sha256:98a83c6de02af2e935a90abc6cad266ced15f098a0382f20f8417480da309cba",
+    "passedAt": "2027-01-01T11:16:25.523154Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca960486def646594faab28f0d3d4760780b28be1b3773e3083f115e518d244f",
+    "rubricRevision": "sha256:3baef2faeee423df2c0ad908a138ee082c9f095f38ff06bee40925d7fe0cf186",
+    "fingerprint": "sha256:98a83c6de02af2e935a90abc6cad266ced15f098a0382f20f8417480da309cba",
+    "passedAt": "2027-01-01T11:16:25.523154Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+   "toTitle": "Den Sinn eines Grundrechts erklären",
+   "to": {
+    "block": "what-fundamental-rights-protect",
+    "unitId": "bc32947e-862e-547e-943c-bf325f4be88f"
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:14:00.667Z",
+   "endedAt": "2027-01-01T11:15:07.776Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:15:08.546Z",
+   "endedAt": "2027-01-01T11:16:45.750Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "793fa00f-1dce-5ead-b92e-e03176d4bc02": "Mit der Menschenwürde argumentieren",
+  "f54cd37a-ad58-5970-bf95-0ef4b8e00014": "Kinderrechte in der Wirklichkeit prüfen",
+  "fc2e7878-5b18-51e2-a8c9-08394e8b6a24": "Die Schülerzeitung prüft Berichte aus einem Gefängnis und zwei Schulen",
+  "4b26d891-28cf-5ef8-bd84-35a125829ce1": "Den Sinn eines Grundrechts erklären",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "f544a940-4316-5a1e-8bf3-0479a425e876": "Geteilte Macht und unabhängige Gerichte begründen"
+ },
+ "cost": {
+  "coachUsd": 0.6525,
+  "learnerUsd": 0.0818,
+  "totalUsd": 0.7343
+ },
+ "startedAt": "2027-01-01T11:14:00.667Z",
+ "finishedAt": "2027-01-01T11:16:45.750Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel ausgewählt, und wir können direkt loslegen.\n\n**Dein aktives Lernziel: Mit der Menschenwürde argumentieren**\n\nStell dir diesen erfundenen Fall vor:\n\n> Ein Mann sitzt wegen eines schweren Raubes im Gefängnis. Ein staatliches Labor will eine neue Hautcreme testen. Der Gefängnisleiter bestimmt, dass der Mann mitmachen muss. Selbst wenn die Creme Schmerzen verursacht, darf er den Versuch nicht abbrechen.\n\nDazu Artikel 1 Absatz 1 des Grundgesetzes:\n\n> „Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“\n\n**Was meinst du: Darf der Staat das verlangen? Und warum (nicht)?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "793fa00f-1dce-5ead-b92e-e03176d4bc02"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f54cd37a-ad58-5970-bf95-0ef4b8e00014"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, nein, das darf der Staat nicht, weil der Mann dann nur wie ein Versuchsobjekt benutzt wird und nicht mehr selbst über seinen Körper entscheiden darf. Auch als verurteilter Räuber behält er seine Würde, denn Artikel 1 sagt ja, dass sie unantastbar ist und der Staat sie achten und schützen muss.",
+   "coach": [
+    "Sehr gut, und du hast es selbst begründet. Du hast den entscheidenden Punkt erkannt: Der Mann wird **wie eine Sache** benutzt, sein eigener Wille soll nicht zählen. Und du hast richtig gesagt, dass er seine Würde auch als Räuber behält.\n\nEine Ergänzung: Nicht jeder Zwang verletzt die Würde. Eine Haftstrafe darf ein Gericht verhängen. Auch im Gefängnis bleibt der Mann aber eine Person mit eigenen Rechten.\n\nJetzt wende das auf einen schwierigeren Fall an:\n\n**Ein Flugzeug in Gefahr**\n\nAm 15. Februar 2006 entschied das Bundesverfassungsgericht über eine Regel im deutschen Luftsicherheitsgesetz. Dieses Gericht prüft unter anderem, ob Gesetze mit dem Grundgesetz vereinbar sind.\n\nEs ging um folgenden Fall: Ein Flugzeug ist in der Gewalt von Angreifern. Sie wollen es benutzen, um Menschen am Boden zu töten. An Bord sind auch unbeteiligte Menschen. Die gesetzliche Regel sollte dem Staat unter bestimmten Bedingungen erlauben, das Flugzeug abzuschießen, um die Menschen am Boden zu retten. Die unbeteiligten Menschen an Bord würden dabei sterben.\n\nArtikel 1 Absatz 1 Grundgesetz: „Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“\n\n**a)** Erkläre, welche Menschen der Staat hier schützen muss. Begründe, warum die Lage für ihn schwierig ist.\n\n**b)** Das Gericht erklärte die Erlaubnis zum Abschuss für ungültig. Erschließe aus dem Urteil und Artikel 1, wie das Gericht die Behandlung der unbeteiligten Menschen an Bord beurteilt hat.\n\n**c)** Jemand sagt: „Wenn am Boden viel mehr Menschen in Gefahr sind als an Bord, muss das Gericht anders entscheiden.“ Prüfe diesen Einwand mit Artikel 1. Erkläre auch, ob der Staat deshalb alle Rettungsversuche aufgeben muss."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Der Staat muss sowohl die Menschen am Boden als auch die unbeteiligten Menschen im Flugzeug schützen, denn alle haben Würde, und nach Artikel 1 muss der Staat sie achten und schützen. Schwierig ist das, weil er hier anscheinend nicht beides gleichzeitig schaffen kann: Schießt er ab, tötet er selbst die Unbeteiligten an Bord. Schießt er nicht ab, sterben vielleicht die Menschen am Boden durch die Angreifer.\n\nb) Das Gericht hat die Behandlung der Menschen an Bord offenbar als Verletzung ihrer Würde beurteilt. Sie würden wie eine Sache bzw. nur als Mittel benutzt, um andere zu retten: Der Staat entscheidet über ihr Leben, sie haben nichts getan und können sich nicht wehren. Das ist ähnlich wie bei dem Mann mit der Creme, nur noch schlimmer, weil es um das Leben geht.\n\nc) Der Einwand überzeugt mich mit Artikel 1 nicht. Die Würde ist \"unantastbar\", und jeder Mensch hat sie gleich, egal ob viele oder wenige betroffen sind. Man darf Menschenleben also nicht gegeneinander aufrechnen, z. B. 50 an Bord gegen 5000 am Boden, auch wenn sich das erst mal komisch anfühlt. Aufgeben muss der Staat die Rettung aber nicht, weil er die Menschen am Boden ja auch schützen muss. Er darf nur kein Mittel nehmen, das Unschuldige gezielt opfert. Er kann zum Beispiel das Flugzeug abfangen und begleiten, die Angreifer warnen oder zur Landung zwingen wollen, die Gebäude am Boden räumen und Angriffe vorher durch Kontrollen am Flughafen verhindern.",
+   "coach": [
+    "Sehr stark gelöst. **„Mit der Menschenwürde argumentieren“ hast du damit gemeistert, und das ist gespeichert.**\n\n- **a)** Du hast beide Gruppen genannt und das Dilemma klar erklärt.\n- **b)** Dein Schluss stimmt: Die Menschen an Bord würden zum bloßen Mittel gemacht, um andere zu retten. Das Gericht stützte sich dabei neben Artikel 1 auch auf das Recht auf Leben (Artikel 2).\n- **c)** Besonders gut: Du lehnst das Aufrechnen von Leben ab und unterscheidest das trotzdem vom Aufgeben. Der Staat muss weiter retten, darf dafür aber keine Unbeteiligten gezielt opfern.\n\nZum Weitermachen ist **1 Karteikarte** aus dieser Einheit fällig. Danach wäre **„Kinderrechte in der Wirklichkeit prüfen“** dran.\n\nWollen wir mit der Karteikarte weitermachen, oder hast du erst noch Fragen zur Menschenwürde?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "793fa00f-1dce-5ead-b92e-e03176d4bc02",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f54cd37a-ad58-5970-bf95-0ef4b8e00014"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karteikarte zu **„Rechte, die jeder Mensch hat“** ist gestartet. Beantworte und bewerte sie direkt im Kartenfenster, ich zeige oder bewerte sie nicht hier im Chat.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit **„Kinderrechte in der Wirklichkeit prüfen“** los. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "e3b0f222-3823-5468-856e-9b582845ee4b",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kinderrechte in der Wirklichkeit prüfen**\n\nLea ist gehörlos und verständigt sich in Gebärdensprache. An ihrer Schule in Deutschland bespricht die Klasse ein neues Lernprojekt. Alle sprechen durcheinander, und Lea versteht die Beiträge nicht.\n\nIm erfundenen Modellland Lumo ist Ben ebenfalls gehörlos. Dort übersetzt ein Dolmetscher die Beiträge für ihn in Gebärdensprache und seine Antworten für die Klasse. Die Lehrerin prüft seinen Vorschlag mit ihm.\n\n**Auszug aus der Kinderrechtskonvention (sinngemäß, Artikel 12):** Ein Kind, das sich eine eigene Meinung bilden kann, darf sie in allen Angelegenheiten, die es betreffen, frei äußern. Seine Meinung muss „angemessen und entsprechend seinem Alter und seiner Reife“ berücksichtigt werden.\n\nNach **Artikel 2** gelten diese Rechte ohne Diskriminierung, also auch ohne Benachteiligung wegen einer Behinderung.\n\n**Vergleiche: Wie gut ist Leas und Bens Recht auf Beteiligung jeweils verwirklicht?** Eine erste Einschätzung reicht. Du kannst dir das Ganze auch erst erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f54cd37a-ad58-5970-bf95-0ef4b8e00014"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b26d891-28cf-5ef8-bd84-35a125829ce1"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, schreib einfach „weiter“. Falls die Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kinderrechte in der Wirklichkeit prüfen\n\nLea ist gehörlos und verständigt sich in Gebärdensprache. An ihrer Schule in Deutschland bespricht die Klasse ein neues Lernprojekt. Alle reden durcheinander, und Lea versteht die Beiträge nicht.\n\nDazu passt **Artikel 12 der Kinderrechtskonvention**: Ein Kind, das sich eine eigene Meinung bilden kann, darf sie in allen Angelegenheiten, die es betreffen, frei äußern. Seine Meinung muss außerdem angemessen und entsprechend seinem Alter und seiner Reife berücksichtigt werden.\n\nDie Kinderrechtskonvention ist ein Vertrag zwischen Staaten. Wer sich daran gebunden hat, muss diese Rechte auch verwirklichen. Es genügt also nicht, dass sie auf dem Papier stehen.\n\n**Was meinst du: Hat Lea dieselbe Möglichkeit mitzureden wie die anderen?** Begründe kurz mit Artikel 12.\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b26d891-28cf-5ef8-bd84-35a125829ce1"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube nicht, denn Lea darf zwar auf dem Papier ihre Meinung sagen, aber wenn alle durcheinanderreden, versteht sie nicht, worum es gerade geht, und kann nicht richtig mitreden. Nach Artikel 12 soll sie sich frei äußern können und ihre Meinung soll berücksichtigt werden, dafür bräuchte sie z. B. eine Gebärdendolmetscherin und klare Gesprächsregeln.",
+   "coach": [
+    "Ja, das ist gut begründet. Du unterscheidest zwischen dem Recht **auf dem Papier** und der **Wirklichkeit**: Lea darf zwar sprechen, kann dem Gespräch aber nicht folgen. Deine Vorschläge, Gebärdendolmetscherin und Gesprächsregeln, setzen genau dort an.\n\nJetzt vergleichst du selbst zwei Länder, diesmal beim Recht auf Bildung.\n\n## Ein Platz in der Grundschule\n\nZwei erfundene Grundschulen berichten über das vergangene und das laufende Schuljahr. Eine liegt in Deutschland, die andere im Modellland Seno. Beide Staaten sind an die Kinderrechtskonvention gebunden.\n\n**Artikel 28 Absatz 1:** „Die Vertragsstaaten erkennen das Recht des Kindes auf Bildung an; um die Verwirklichung dieses Rechts auf der Grundlage der Chancengleichheit fortschreitend zu erreichen, werden sie insbesondere a) den Besuch der Grundschule für alle zur Pflicht und unentgeltlich machen; […] e) Maßnahmen treffen, die den regelmäßigen Schulbesuch fördern und den Anteil derjenigen, welche die Schule vorzeitig verlassen, verringern.“\n\n*Unentgeltlich* heißt kostenlos. *Chancengleichheit* heißt hier, dass alle Kinder eine faire Möglichkeit auf Bildung haben. *Fortschreitend* heißt, dass die Staaten Schritt für Schritt dafür sorgen müssen.\n\n**Artikel 2** verlangt, dass die Rechte „ohne jede Diskriminierung“ gelten, also zum Beispiel ohne Benachteiligung wegen einer Behinderung.\n\n| Schulbericht | Schule in Deutschland | Schule in Seno |\n|---|---|---|\n| Besuch der Grundschule | für alle Pflicht | für alle Pflicht |\n| Schulgeld im vergangenen Schuljahr | keines | alle mussten zahlen |\n| Schulgeld im laufenden Schuljahr | keines | keines |\n| Schulweg im laufenden Schuljahr | Ein Schulbus mit einer Rampe holt auch Kinder im Rollstuhl täglich ab. | Der einzige Schulbus hat Stufen. Zwei Kinder im Rollstuhl können deshalb nur an den Tagen kommen, an denen jemand sie fährt. |\n\n**a)** Formuliere aus Artikel 28 je eine Prüffrage zu Buchstabe a und zu Buchstabe e. Erfasse bei a sowohl die Schulpflicht als auch die Kosten und bei e den regelmäßigen Schulbesuch.\n\n**b)** Vergleiche die Schulen im laufenden Schuljahr. Belege für jede Schule, was gelingt und wo das Material eine Schwierigkeit zeigt oder offenlässt.\n\n**c)** Eine Schülerin schreibt: „In Seno hat sich nichts verbessert, denn einige Kinder fehlen immer noch.“ Prüfe den Satz mit dem Vergleich beider Schuljahre.\n\n**d)** Die Schule in Seno kann den Bus umbauen lassen. Erkläre mit dem Schutz vor Diskriminierung, warum eine Rampe zur Gleichberechtigung beitragen kann. Nenne eine Beobachtung nach dem Umbau, die zeigen würde, ob sich für die beiden Kinder etwas verbessert hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Prüffragen:\n- Zu a: Müssen alle Kinder in die Grundschule gehen, und kostet das die Familien wirklich kein Schulgeld?\n- Zu e: Können alle Kinder regelmäßig zur Schule kommen, und was tut die Schule dafür, dass niemand fehlt oder vorzeitig abbricht?\n\n**b)** Vergleich im laufenden Schuljahr:\n- **Deutschland:** Es gelingt, dass der Besuch Pflicht ist, kein Schulgeld kostet und der Bus mit Rampe auch Kinder im Rollstuhl täglich abholt. Offen bleibt, ob wirklich alle regelmäßig da sind, weil keine Fehlzeiten genannt werden. Man weiß auch nicht, ob im Unterricht alle gut mitmachen können.\n- **Seno:** Es gelingt auch, dass der Besuch Pflicht ist und kein Schulgeld verlangt wird. Die Schwierigkeit ist der Bus mit Stufen: Zwei Kinder im Rollstuhl kommen nur, wenn jemand sie fährt. Offen bleibt, wie oft das passiert und ob andere Kinder auch fehlen.\n\n**c)** Der Satz stimmt so nicht. Im vergangenen Jahr mussten in Seno alle Schulgeld zahlen, jetzt niemand mehr. Das ist eine Verbesserung bei Buchstabe a. Richtig ist aber, dass noch nicht alles erreicht ist, weil die zwei Kinder im Rollstuhl nicht regelmäßig kommen können. Ob sie früher öfter oder seltener da waren, steht nicht da. „Fortschreitend“ heißt, dass es Schritt für Schritt gehen darf, aber der Staat muss trotzdem weitermachen.\n\n**d)** Nach Artikel 2 sollen die Rechte ohne Benachteiligung wegen einer Behinderung gelten. Der Bus mit Stufen benachteiligt die beiden Kinder, weil die anderen damit zur Schule fahren können und sie nicht. Mit einer Rampe können sie denselben Bus nutzen und sind nicht mehr davon abhängig, dass jemand sie fährt.\nBeobachtung: Man zählt nach dem Umbau ein paar Wochen lang, an wie vielen Schultagen die beiden da sind, und vergleicht das mit vorher. Wenn sie viel seltener fehlen, hat es geholfen. Nur dass die Rampe eingebaut ist, reicht als Beweis nicht, denn sie könnte z. B. kaputt sein oder der Bus hält nicht in ihrer Nähe.",
+   "coach": [
+    "**Du hast das Lernziel „Kinderrechte in der Wirklichkeit prüfen“ gemeistert, und das ist gespeichert.**\n\n- **Prüffragen und Vergleich:** Du hast beide Schulen an denselben Anforderungen gemessen und mit dem Schulbericht belegt. Stark ist, dass du auch benannt hast, was offenbleibt, etwa die fehlenden Angaben zu Fehlzeiten.\n- **Verbesserung in Seno:** Du hast den Fortschritt beim Schulgeld von dem Problem auf dem Schulweg getrennt. „Hat sich nichts verbessert“ und „noch nicht alles erreicht“ sind eben zwei verschiedene Aussagen.\n- **Rampe:** Deine Begründung mit Artikel 2 passt. Besonders gut ist, dass du nicht die eingebaute Rampe als Beweis nimmst, sondern prüfst, ob die beiden Kinder tatsächlich öfter da sind.\n\nAls Nächstes ist eine Prüfung vorgeschlagen: **„Die Schülerzeitung prüft Berichte aus einem Gefängnis und zwei Schulen“**. Darin geht es um Menschenwürde, Folterverbot und noch einmal um die Kinderrechtskonvention. Du bearbeitest sie wie eine Klassenarbeit allein, ohne Hilfen, und gibst sie einmal vollständig ab.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f54cd37a-ad58-5970-bf95-0ef4b8e00014",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fc2e7878-5b18-51e2-a8c9-08394e8b6a24"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Schülerzeitung prüft Berichte aus einem Gefängnis und zwei Schulen\n\nDies ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile (A–D) allein und schick mir deine Antworten dann vollständig. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Schülerzeitung bereitet eine Ausgabe über Menschenrechte vor. Alle folgenden Fälle sind erfunden.\n\n## Berichte aus Deutschland\n\nEin Mann wurde wegen eines schweren Betrugs zu einer Haftstrafe verurteilt. Die Gefängnisleiterin will ihn zusätzlich auf dem Marktplatz vorführen lassen. Er soll ein Schild mit seiner Tat tragen und muss sich den Spott der Zuschauer gefallen lassen. Die Leiterin will damit andere vom Betrug abschrecken.\n\nIn einem anderen Fall sucht die Polizei einen vermissten Jungen, der dringend ein Medikament braucht. Ein Mann kennt sein Versteck und schweigt. Ein Polizeibeamter schlägt vor, ihm absichtlich schwere Schmerzen zuzufügen, bis er den Ort nennt.\n\n## Berichte aus zwei Schulen\n\nEine Schule liegt in Deutschland, die andere im Modellland Naro. Beide Staaten sind an die Kinderrechtskonvention gebunden.\n\n| Angebot | Schule in Deutschland | Schule in Naro |\n|---|---|---|\n| Beratung zur Wahl einer weiterführenden Schule | für alle | nur für Kinder mit besonders guten Noten |\n| Beratung zu Berufen | nur für Kinder, die schon einen Berufswunsch nennen können | für alle |\n\nAndere Beratungsangebote gibt es für die Kinder nicht.\n\nAn beiden Schulen wünschen sich die 15-Jährigen, Fragen zur Beratung auch ohne Namen einreichen zu können. Sie begründen ihren Wunsch mit der Angst, ausgelacht zu werden. Beide Schulen lehnen den Wunsch ab.\n\nIn Deutschland hörte die Schulleiterin die Jugendlichen vor der Entscheidung an. Sie besprach ihre Gründe mit ihnen und bot vertrauliche Einzelgespräche an, weil sie bei namenlosen Fragen nicht nachfragen könnte. In Naro stand die Entscheidung schon fest, bevor die Jugendlichen ihren Wunsch äußern durften. Danach befasste sich niemand mehr damit.\n\n## Rechtstexte\n\n**Artikel 1 Absatz 1 Grundgesetz:** „Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“\n\n**Artikel 3 Europäische Menschenrechtskonvention:** „Niemand darf der Folter oder unmenschlicher oder erniedrigender Behandlung oder Strafe unterworfen werden.“\n\nDie Europäische Menschenrechtskonvention ist ein für Deutschland verbindlicher Vertrag zum Schutz der Menschenrechte.\n\n**Artikel 28 Absatz 1 Kinderrechtskonvention:** „Die Vertragsstaaten erkennen das Recht des Kindes auf Bildung an; um die Verwirklichung dieses Rechts auf der Grundlage der Chancengleichheit fortschreitend zu erreichen, werden sie insbesondere […] d) Bildungs- und Berufsberatung allen Kindern verfügbar und zugänglich machen; […]“\n\n**Artikel 12 Absatz 1 Kinderrechtskonvention:** „Die Vertragsstaaten sichern dem Kind, das fähig ist, sich eine eigene Meinung zu bilden, das Recht zu, diese Meinung in allen das Kind berührenden Angelegenheiten frei zu äußern, und berücksichtigen die Meinung des Kindes angemessen und entsprechend seinem Alter und seiner Reife.“\n\n---\n\n## Aufgaben\n\n**A.** Prüfe mit Artikel 1, ob die Gefängnisleiterin den Mann wie geplant vorführen lassen darf. Erkläre am Zweck und am Ablauf der Vorführung, welche Rolle der Mann dabei spielen soll. Begründe, welche Bedeutung seine Verurteilung für seine Menschenwürde hat. Nenne außerdem eine Möglichkeit, öffentlich vor Betrug zu warnen, die seine Würde achtet.\n\n**B.** Ein Mitglied der Redaktion meint: „Wenn die Polizei sicher weiß, dass sie dem Jungen dadurch das Leben rettet, muss Folter erlaubt sein.“ Erkläre den stärksten Grund für den Vorschlag. Prüfe mit Artikel 1 des Grundgesetzes und Artikel 3 der Europäischen Menschenrechtskonvention, ob dieser Grund eine Ausnahme vom Folterverbot erlaubt. Begründe deine Antwort. Zitiere außerdem das Wort aus Artikel 3, das zeigt, für wen der Schutz gilt.\n\n**C.** Vergleiche mit Artikel 28, wie gut das Recht auf Beratung an beiden Schulen verwirklicht ist. Prüfe für jede Schule beide Arten der Beratung und benenne jeweils die Kinder, die keinen Zugang haben. Erkläre, ob eine Schule bei beiden Arten besser abschneidet. Nenne außerdem eine konkrete Änderung, mit der die Schule in Naro mehr Kindern die Beratung zur Schulwahl öffnen könnte.\n\n**D.** Die Redaktion plant die Überschrift „Wunsch zweimal abgelehnt, Kinderrecht zweimal verletzt“. Prüfe diese Deutung mit Artikel 12. Gehe vom gleichen Ergebnis an beiden Schulen aus und erschließe aus den Berichten, wie die Entscheidungen zustande kamen. Begründe für jede Schule, ob die Jugendlichen ausreichend beteiligt waren. Formuliere außerdem eine neue Überschrift, die den Unterschied zwischen den Fällen trifft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4b26d891-28cf-5ef8-bd84-35a125829ce1"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Nein, so darf sie ihn nicht vorführen lassen.\n- **Zweck und Ablauf:** Er soll andere abschrecken. Dafür steht er mit Schild auf dem Marktplatz und muss sich verspotten lassen. Er wird also als Mittel bzw. Ausstellungsstück benutzt, um auf andere zu wirken, und öffentlich bloßgestellt. Als Mensch, der selbst Achtung verdient, zählt er dabei nicht.\n- **Verurteilung:** Er darf bestraft werden, verliert dadurch aber seine Würde nicht. Art. 1 sagt, sie ist „unantastbar“, und sie gilt für jeden Menschen, auch für Straftäter. Die Gefängnisleiterin übt staatliche Gewalt aus und muss die Würde deshalb achten und schützen.\n- **Alternative:** Polizei oder Schule informieren öffentlich, wie die Betrugsmasche funktioniert und wie man sich schützt, ohne Namen und Bild des Mannes.\n\n**B.**\n- **Stärkster Grund:** Das Leben des Jungen ist in Gefahr, und der Staat soll ihn schützen. Art. 1 spricht auch vom Schützen, also geht es auch um die Würde und Rettung des Kindes. Der Mann könnte das durch eine Aussage sofort ermöglichen.\n- **Prüfung:** Trotzdem gibt es keine Ausnahme. Auch der schweigende Mann hat eine Würde, die unantastbar ist. Wenn man ihm absichtlich schwere Schmerzen zufügt, um ihn zum Reden zu zwingen, macht man ihn zum bloßen Mittel. Das ist Folter. Art. 3 verbietet sie und nennt keine Bedingung und keine Ausnahme, auch nicht zur Lebensrettung. Die Pflicht, den Jungen zu schützen, darf nur mit erlaubten Mitteln erfüllt werden, z. B. durch Suche, Befragung ohne Gewalt oder Zeugen. Das gilt auch, wenn die Polizei „sicher weiß“, dass es helfen würde.\n- **Wort:** „**Niemand**“\n\n**C.**\n\n| | Deutschland | Naro |\n|---|---|---|\n| Schulwahl | alle haben Zugang | Kinder ohne besonders gute Noten haben keinen |\n| Beruf | Kinder, die noch keinen Berufswunsch nennen können, haben keinen | alle haben Zugang |\n\nArt. 28 d verlangt, dass Bildungs- **und** Berufsberatung **allen** Kindern verfügbar und zugänglich ist. Beide Schulen erfüllen das nur bei jeweils einer Art. Deshalb schneidet keine bei beiden besser ab: Deutschland ist bei der Schulwahl besser, Naro bei den Berufen. In Deutschland fehlt die Berufsberatung gerade denen, die sie vermutlich besonders brauchen.\n\n**Änderung für Naro:** Die Notengrenze streichen, sodass sich jedes Kind für einen Termin zur Schulwahlberatung anmelden kann.\n\n**D.** Das Ergebnis ist gleich (keine namenlosen Fragen), aber Art. 12 verlangt nicht, dass jeder Wunsch erfüllt wird. Er verlangt, dass Kinder ihre Meinung frei äußern können und dass diese angemessen nach Alter und Reife berücksichtigt wird. Die Beratung betrifft die Jugendlichen, und mit 15 können sie sich eine eigene Meinung bilden.\n- **Deutschland:** Ausreichend beteiligt. Sie wurden vor der Entscheidung angehört, die Leiterin hat ihre Gründe mit ihnen besprochen und wegen der Angst vertrauliche Einzelgespräche angeboten. Die Meinung wurde also ernst genommen, auch wenn sie nicht durchgesetzt wurde. Ob die Einzelgespräche allen die Angst nehmen, bleibt aber offen.\n- **Naro:** Nicht ausreichend beteiligt. Die Entscheidung stand schon vorher fest und danach hat sich niemand damit befasst. Sie durften zwar etwas sagen, aber es konnte nichts mehr bewirken. Die Meinung wurde nicht berücksichtigt.\n\n**Neue Überschrift:** „Zweimal Nein, aber nur einmal wirklich zugehört“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung ist gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Vorführung | 3/3 | Der Mann würde als bloßes Mittel zur Abschreckung benutzt und behält trotz Verurteilung seine Würde. Deine Warnung ohne Name und Bild achtet sie. |\n| **B** Folterverbot | 3/3 | Du nimmst die Lebensrettung als Gegengrund ernst und begründest mit beiden Artikeln, warum es trotzdem keine Ausnahme gibt. „Niemand“ ist richtig zitiert. |\n| **C** Beratung | 3/3 | Du hast beide Beratungsarten an beiden Schulen geprüft, die ausgeschlossenen Kinder benannt und eine konkrete Änderung vorgeschlagen. |\n| **D** Beteiligung | 3/3 | Du trennst das gleiche Ergebnis vom unterschiedlichen Verfahren. Deine Überschrift trifft genau das. |\n\n**Im Vergleich zur Musterlösung** stimmen deine Ergebnisse in allen vier Teilen überein. Dort heißt die Überschrift „Gleiche Absage, aber nur eine Schule hört rechtzeitig zu“. Deine ist genauso gut, das Wort „rechtzeitig“ betont nur zusätzlich den Zeitpunkt.\n\n**Ein Tipp zu B, ohne Punktabzug:** Für das Leben des Jungen kannst du außer dem Schutzauftrag aus Artikel 1 auch das Recht auf Leben aus Artikel 2 Absatz 2 Grundgesetz nennen.\n\nAls Nächstes ist **„Den Sinn eines Grundrechts erklären“** vorgeschlagen. **Passt es, damit weiterzumachen, oder möchtest du erst noch etwas zur Prüfung fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc2e7878-5b18-51e2-a8c9-08394e8b6a24",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4b26d891-28cf-5ef8-bd84-35a125829ce1"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Sinn eines Grundrechts erklären\n\nHier ein erfundener Fall: Lucía (16) lebt in Deutschland und hat die spanische Staatsangehörigkeit. In ihrem Blog schreibt sie: „Der Bürgermeister spart falsch. Das Freibad muss bleiben!“ Das Rathaus verlangt: „Lösch das. Du bist nicht einmal Deutsche.“\n\n**Artikel 5 Absatz 1 Grundgesetz** beginnt so: „Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten […]“\n\nBei jedem Grundrecht helfen drei Fragen:\n1. **Was** schützt es?\n2. **Wen** schützt es?\n3. **Auf welche Erfahrung** in der Geschichte antwortet es?\n\n**Was meinst du: Muss Lucía ihren Beitrag löschen?** Begründe am Wortlaut. Wenn du schon eine Idee hast, welche geschichtliche Erfahrung dahintersteckt, nenn sie gern dazu.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f544a940-4316-5a1e-8bf3-0479a425e876"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b26d891-28cf-5ef8-bd84-35a125829ce1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

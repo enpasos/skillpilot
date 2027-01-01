@@ -1,0 +1,586 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "E1-E2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "gk",
+ "contentSha256": "sha256:761bbcd8eda7c26c723eeb3d6cff6a7cf8dc95a655f335413b508d30d6ac6003",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "E1",
+ "to": "E2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:761bbcd8eda7c26c723eeb3d6cff6a7cf8dc95a655f335413b508d30d6ac6003"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 164,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+   "title": "Fragestellungen von VWL und BWL unterscheiden",
+   "turn": 3,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+     "title": "Fragestellungen von VWL und BWL unterscheiden",
+     "savedInTurn": 4
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+     "title": "Fragestellungen von VWL und BWL unterscheiden",
+     "savedInTurn": 4
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+   "title": "Wer aufsteigt und wer nicht",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d684ef1029605ef825e995740bce51e5eacadca71f6bc642d4f3ba6c61dc4342",
+    "rubricRevision": "sha256:1e07b00b0b981b4f40d88b5fa2764f107b08e34067c0905838daef8cde91d42f",
+    "fingerprint": "sha256:8020b8f33e46486fdff59aea03f6f562e41dd67757f512ab6f9a3a05bd9b0aef",
+    "passedAt": "2027-01-01T12:08:22.203635Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+    "toTitle": "Fragestellungen von VWL und BWL unterscheiden",
+    "to": {
+     "block": "asking-economic-questions",
+     "unitId": "3ebde0d2-a70c-5b88-ac1b-4d7d6e9521bf"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:07:28.629Z",
+   "endedAt": "2027-01-01T12:09:14.039Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "26e2e2f7-074e-55f2-b9bd-71178e06bcfb": "Wer kommt an die Fachakademie?",
+  "72f45efc-459e-5407-b946-1bb1968135d2": "Fragestellungen von VWL und BWL unterscheiden",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "eee603d5-61d0-58e2-8f74-16de1e311630": "Mikroökonomische und makroökonomische Fragen unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.3882,
+  "learnerUsd": 0.066,
+  "totalUsd": 0.4542
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-gk-e1-e2/manual/walk-manual-transcript-5.json",
+  "finalSha256": "sha256:12da2cb28cfe5c1da0f473f9b1f7816c1ca89811493eadddbb849b472d90d7a9",
+  "sha256": "sha256:371008cad6658ebcd41f3d775485da2c99f7d76c249fafdb8c0ed07483bc9bf7",
+  "bytes": 38070,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2027-01-01T12:07:28.629Z",
+ "finishedAt": "2027-01-01T12:09:14.039Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wer kommt an die Fachakademie?\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie zusammen in einem Mal ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n**Material zur Arbeitswelt in Modellland**\n\nAlle Angaben sind Modelldaten. Das Statistikamt ordnet alle Beschäftigten jährlich nach ihrem Monatslohn in drei gleich große Lohndrittel ein. Alle hier beschriebenen Personen sind angestellt.\n\n- **Liv** leitete mit 28 Jahren eine Schicht und gehörte zum oberen Lohndrittel. Der Betrieb strich die Schicht. Liv verlor die zusätzliche Bezahlung für die Leitung. Mit 38 Jahren darf sie niemanden mehr anweisen und gehört zum mittleren Drittel. Ihr Vater gehörte mit 38 Jahren zum unteren Drittel.\n- **Ivo** lernte in einer vom Betrieb bezahlten Schulung, Spezialmaschinen zu bedienen. Dafür bekam er eine besser bezahlte Stelle. Zwischen 28 und 38 Jahren wechselte er vom unteren ins obere Lohndrittel. Er durfte nie andere anweisen.\n\n**Material zur staatlichen Fachakademie**\n\nDie Akademie bereitet Beschäftigte auf anspruchsvollere Stellen vor. Das Statistikamt erfasste für einen Aufnahmejahrgang alle, die die fachlichen Voraussetzungen erfüllten. Von ihnen bewarben sich 420 Personen. Eine Tabellenangabe fehlt.\n\n| Höchster Abschluss der Eltern | fachlich geeignet | beworben | Kurs begonnen |\n|---|---|---|---|\n| weder Berufs- noch Hochschulabschluss | 450 | ? | 81 |\n| Berufsabschluss | 300 | 165 | 99 |\n| Hochschulabschluss | 150 | 120 | 72 |\n\nDer Kurs findet während der Arbeitszeit statt. Für die Bewerbung muss der Betrieb zustimmen.\n\n**Selma** ist fachlich geeignet. Nur sie kann im Betrieb die Kühlanlage bedienen. Ihr Chef verweigert die Zustimmung, weil eine Vertretung fehlt. Ein Kollege würde einspringen, braucht aber eine Schulung. Der Betrieb könnte sie bezahlen, will die Kosten jedoch sparen.\n\nDie Regierung erwägt, Betrieben die Schulung einer Vertretung zu bezahlen. Dafür müsste sie andere berufliche Kurse kürzen.\n\n---\n\n**Aufgaben**\n\n**A.** Ordne Liv und Ivo jeweils mit 28 und mit 38 Jahren im bekannten Klassenmodell ein. Bestimme anhand der Lohndrittel für beide die Mobilität im eigenen Leben und für Liv zusätzlich die Mobilität zwischen den Generationen. Erkläre an Ivo, welche Veränderung das Klassenmodell verdeckt. Benenne an seinem Weg eine Chance und an Livs Weg eine Hürde für die berufliche Stellung. Kann Ivo so aufsteigen, obwohl die Lohnverteilung und damit die Lorenzkurve gleich bleiben? Begründe an einem möglichen Beispiel.\n\n**B.** Rekonstruiere die fehlende Zahl der Bewerbenden. Berechne dann für jede Herkunftsgruppe den Anteil der fachlich Geeigneten, die sich bewarben, und den Anteil der Bewerbenden, die den Kurs begannen. Erkläre anhand der beiden Reihen von Anteilen, an welchem Schritt sich die Herkunftsgruppen unterscheiden und an welchem nicht. Gib außerdem an, wie viele fachlich Geeignete aus der ersten Gruppe sich nicht bewarben.\n\n**C.** Der Leiter der Akademie sagt: „Um zu beurteilen, ob die Zustimmungspflicht eine Herkunftsgruppe benachteiligt, müssen wir nur vergleichen, welcher Anteil der Bewerbenden in jeder Gruppe den Kurs beginnt.“\nPrüfe die Behauptung anhand der Ergebnisse aus Teil B. Erkläre, welchen Schluss die Daten über die Wirkung der Zustimmungspflicht zulassen. Berechne für jede Gruppe den Anteil aller fachlich Geeigneten, die den Kurs begannen. Gib den größten Abstand in Prozentpunkten an. Beurteile die Durchlässigkeit dieses Bildungswegs für den untersuchten Aufnahmejahrgang. Erkläre über eine mögliche Reaktion der Betroffenen, wie sich die festgestellten Unterschiede auf den gesellschaftlichen Zusammenhalt auswirken könnten.\n\n**D.** Erkläre, was Selma selbst versuchen kann und welche Entscheidung sie dabei nicht in der Hand hat. Entscheide, ob die Regierung den Betrieben wie vorgeschlagen die Schulung von Vertretungen bezahlen sollte. Erkläre dazu, wie dieses Programm an der Ursache von Selmas Benachteiligung ansetzt. Wäge einen Grund der Chancengerechtigkeit gegen die Folge für andere Kurse ab und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine zusätzliche Angabe, mit der sich prüfen ließe, ob Selmas Hürde eine Herkunftsgruppe häufiger trifft als die anderen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26e2e2f7-074e-55f2-b9bd-71178e06bcfb"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72f45efc-459e-5407-b946-1bb1968135d2"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 20.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Liv und Ivo**\n\nIch nehme als Klassenmodell das, das nach Besitz an Produktionsmitteln, Anweisungsbefugnis und Qualifikation unterscheidet. Beide besitzen keinen Betrieb, sondern sind angestellt.\n\n| | mit 28 | mit 38 |\n|---|---|---|\n| Liv | Angestellte mit Anweisungsbefugnis (Zwischenlage) | Angestellte ohne Anweisungsbefugnis (Arbeitnehmerklasse) |\n| Ivo | Angestellter ohne Anweisungsbefugnis, ohne erkennbare Spezialqualifikation | qualifizierter Spezialist ohne Anweisungsbefugnis |\n\n- **Mobilität im eigenen Leben:** Liv steigt ab (oberes → mittleres Drittel), Ivo steigt auf (unteres → oberes Drittel).\n- **Mobilität zwischen den Generationen:** Liv ist gegenüber ihrem Vater aufgestiegen (beide mit 38: unteres → mittleres Drittel), obwohl sie im eigenen Leben abgestiegen ist.\n- **Was das Modell verdeckt:** Ivo bleibt abhängig beschäftigt und ohne Anweisungsbefugnis. Schaut man nur darauf, sieht man seinen großen Lohnaufstieg nicht.\n- **Chance bei Ivo:** die vom Betrieb bezahlte Schulung. **Hürde bei Liv:** die Streichung der Schicht, auf die sie keinen Einfluss hatte.\n- **Lorenzkurve:** Ja, Ivo kann aufsteigen, obwohl sie gleich bleibt. Beispiel: Ivo verdient erst 2.000 € und eine andere Person 4.000 €, später ist es umgekehrt. Es kommen dieselben Löhne gleich oft vor, nur die Personen haben die Plätze getauscht.\n\n**B. Zahlen**\n\nFehlende Zahl: 420 − 165 − 120 = **135**\n\n| Eltern | beworben / geeignet | begonnen / beworben |\n|---|---|---|\n| ohne Abschluss | 135/450 = 30 % | 81/135 = 60 % |\n| Berufsabschluss | 165/300 = 55 % | 99/165 = 60 % |\n| Hochschulabschluss | 120/150 = 80 % | 72/120 = 60 % |\n\nDie Gruppen unterscheiden sich bei der **Bewerbung** (30, 55, 80 %), nicht beim Schritt von der Bewerbung zum Kursbeginn (überall 60 %). Aus der ersten Gruppe haben sich 450 − 135 = **315** Geeignete nicht beworben.\n\n**C. Behauptung des Leiters**\n\nDie Behauptung ist falsch. Sein Vergleich zeigt überall 60 % und übersieht alle, die sich gar nicht beworben haben. Weil man für die Bewerbung die Zustimmung braucht, könnte die Hürde genau davor liegen.\n\nDie Daten beweisen aber nicht, dass die Zustimmungspflicht die Unterschiede verursacht. Wir wissen nicht, wer gefragt und eine Ablehnung bekommen hat. Andere Gründe wären möglich, etwa fehlende Information oder wenig Zutrauen.\n\nAnteil aller Geeigneten, die begonnen haben:\n- ohne Abschluss: 81/450 = 18 %\n- Berufsabschluss: 99/300 = 33 %\n- Hochschulabschluss: 72/150 = 48 %\n\nDer größte Abstand beträgt 48 − 18 = **30 Prozentpunkte**.\n\n**Durchlässigkeit:** Für diesen Jahrgang ist sie eingeschränkt. Der Weg steht zwar allen Gruppen offen, aber trotz fachlicher Eignung hängt der Kursbeginn deutlich mit dem Abschluss der Eltern zusammen.\n\n**Zusammenhalt:** Wer den Eindruck hat, dass Leistung allein nicht reicht, könnte das Vertrauen in faire Chancen verlieren und sich zurückziehen, sich also gar nicht mehr bewerben. Dann würden sich die Gruppen weiter voneinander entfernen.\n\n**D. Selma**\n\nSelma kann mit dem Chef sprechen, ihm einen Vertretungsplan mit dem Kollegen vorschlagen, den Betriebsrat einschalten (falls es einen gibt) oder einen späteren Kursbeginn anbieten. Ob der Chef zustimmt und die Schulung bezahlt wird, hat sie nicht in der Hand.\n\n**Entscheidung: Ja**, die Regierung sollte zahlen. Die Ursache ist, dass eine Vertretung fehlt, weil der Betrieb die Schulungskosten sparen will. Übernimmt der Staat sie, kann der Kollege einspringen und der Ablehnungsgrund fällt weg. Eine Zusage ist das aber noch nicht, deshalb sollte das Geld an die Zustimmung zur Bewerbung gebunden sein.\n\n**Abwägung:** Selma ist geeignet und scheitert an etwas, das nichts mit ihrer Leistung zu tun hat. Auf der anderen Seite verlieren durch die Kürzung andere Beschäftigte Kursplätze und damit auch Chancen. Für mich wiegt die Chancengerechtigkeit schwerer, weil Selma sonst trotz Eignung völlig vom Urteil des Betriebs abhängt. Das gilt aber nur, wenn das Geld gezielt in solche Fälle fließt und nicht vor allem bei Kursen für Leute gekürzt wird, die selbst wenig Chancen haben.\n\n**Zusätzliche Angabe:** für jede Herkunftsgruppe der Anteil der fachlich Geeigneten, die sich bewerben wollten, aber wegen fehlender Vertretung keine Zustimmung bekamen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Damit ist „Wer kommt an die Fachakademie?“ aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast beide richtig eingeordnet, Livs Abstieg und zugleich ihren Aufstieg gegenüber dem Vater erkannt und Chance und Hürde benannt. Der Lohntausch erklärt, warum die Lorenzkurve gleich bleiben kann. |\n| **B** | 3/3 | 135 rekonstruiert, alle Quoten mit der richtigen Bezugsgruppe berechnet, den Unterschied bei der Bewerbung verortet und die 315 angegeben. |\n| **C** | 3/3 | Du hast gesehen, dass der Vergleich des Leiters die Nicht-Beworbenen ausblendet und die Daten keine Ursache belegen. 18 %, 33 %, 48 % und 30 Prozentpunkte stimmen, und die Folge für den Zusammenhalt ist begründet. |\n| **D** | 3/3 | Du hast Selmas Grenze benannt, den Wirkungsweg des Programms erklärt, beide Gründe abgewogen und eine passende Prüfangabe genannt. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Die Musterlösung sagt ausdrücklich, dass Ivos Klasse gleich bleibt (lohnabhängig ohne Leitung), und genau das verdeckt seinen Lohnaufstieg. Bei dir steht das sinngemäß da. In einer Klausur würde ich den Satz „Seine Klasse bleibt gleich“ wörtlich hinschreiben, weil deine Bezeichnung „qualifizierter Spezialist“ sonst wie ein Klassenwechsel wirken kann.\n- **D:** Für ein Nein spricht noch ein Argument: Das Programm würde auch Betriebe bezahlen, die die Schulung selbst tragen könnten, so wie Selmas Betrieb (Mitnahmeeffekt). Damit könntest du deine Abwägung noch schärfen.\n- **Stark:** Deine Bedingung, das Geld an die Zustimmung zur Bewerbung zu knüpfen, geht über die Musterlösung hinaus.\n\nIn dieser Einheit ist außerdem **1 Karteikarte fällig**. Möchtest du damit weitermachen und danach zu „Fragestellungen von VWL und BWL unterscheiden“ gehen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "72f45efc-459e-5407-b946-1bb1968135d2"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 21.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte aus „Wer aufsteigt und wer nicht“ ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "0be5d749-fb2b-5f23-9712-196cd9a19c72",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fragestellungen von VWL und BWL unterscheiden\n\n**Ein Beispiel (erfunden):** Der Lieferdienst Kistenweise steht jeden Morgen im Stau. Die Fahrerin Nour kennt einen Umweg. Er spart 20 Minuten Arbeitszeit (bei 24 € je Stunde also 8 €) und kostet 3 € mehr Kraftstoff.\n\n- **BWL (Betriebswirtschaftslehre):** „Lohnt sich der Umweg für Kistenweise?“ Ja, er bringt 5 € je Fahrt. Die BWL untersucht Entscheidungen eines Betriebs, gemessen an dessen Zielen.\n- **VWL (Volkswirtschaftslehre):** „Wie verteilt eine Straßengebühr den Verkehr?“ Die VWL erklärt das Verhalten von Haushalten, Unternehmen und Staat, Märkte und die ganze Wirtschaft.\n\nDas Thema entscheidet also nicht, und die Größe auch nicht. Es kommt darauf an, **was die Antwort erklären oder entscheiden soll**. Oft braucht man beide: Nehmen viele den Umweg, wird er auch voll.\n\n---\n\n**Jetzt du: Wenn Kaffeebohnen teurer werden** (alle Zahlen erfunden)\n\nDie Kaffeeernte war schlecht, und Bohnen werden teurer. Das Café Morgenlicht verkauft im Monat 2.000 Tassen für je 3 €. Die Inhaberin überlegt, den Preis auf 3,30 € zu erhöhen. Sie schätzt, dass sie dann noch 1.800 Tassen verkauft. Bei beiden Preisen fällt je verkaufter Tasse 1 € an veränderlichen Kosten an. Die übrigen Kosten sind fest.\n\n1. Soll das Café Morgenlicht seinen Preis erhöhen?\n2. Wie ändert sich der Preis auf dem Kaffeemarkt nach einer schlechten Ernte?\n3. Trinken Haushalte mehr Tee, wenn Kaffee teurer wird?\n4. Soll eine Kette mit 800 Cafés ihre Bohnen bei einem anderen Händler kaufen?\n\n**a)** Ordne jede Frage der BWL oder der VWL zu und begründe jeweils in einem Satz.\n\n**b)** Beantworte Frage 1 mit einer Rechnung. Vergleiche dazu, was nach Abzug der veränderlichen Kosten übrig bleibt. Erkläre danach, was die VWL an der schlechten Ernte untersucht.\n\n**c)** Tarek sagt: „Warum erhöhen fast alle Cafés im Land zur gleichen Zeit ihre Preise? Hier geht es um Betriebe, also ist das BWL.“ Finde den Denkfehler.\n\n**d)** Jemand kommt zu dem Ergebnis: „Mit zwei statt drei Aushilfen am Montag sinken unsere Kosten, und die Gäste warten kaum länger.“ Formuliere die passende Frage und nenne das Fach. Ändere die Frage dann so, dass sie zum anderen Fach gehört.\n\nWenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72f45efc-459e-5407-b946-1bb1968135d2"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n\n1. **BWL:** Es geht um die Preisentscheidung eines einzelnen Betriebs, gemessen an seinem Ziel.\n2. **VWL:** Erklärt werden soll, wie sich der Preis auf dem ganzen Markt bildet.\n3. **VWL:** Es geht darum, wie sich Haushalte allgemein verhalten, wenn sich ein Preis ändert.\n4. **BWL:** Auch bei 800 Cafés ist es die Entscheidung eines Unternehmens über seinen Einkauf.\n\n**b) Rechnung**\n\nÜbrig nach Abzug der veränderlichen Kosten:\n- bei 3,00 €: 2.000 · (3,00 € − 1 €) = 4.000 €\n- bei 3,30 €: 1.800 · (3,30 € − 1 €) = 1.800 · 2,30 € = 4.140 €\n\nDas sind 140 € mehr im Monat. Weil die festen Kosten gleich bleiben, steigt auch der Gewinn um 140 €. Das Café sollte also erhöhen, wenn Gewinn sein Ziel ist und die Schätzung von 1.800 Tassen stimmt. Bei 4.000 € / 2,30 € ≈ 1.739 Tassen wäre man wieder beim alten Stand, viel Spielraum nach unten ist also nicht.\n\nDie VWL untersucht an der schlechten Ernte, wie das kleinere Angebot den Marktpreis für Bohnen steigen lässt und wie Cafés und Haushalte darauf reagieren, zum Beispiel ob weniger Kaffee gekauft wird.\n\n**c) Tareks Denkfehler**\n\nEr schließt nur daraus, dass es um Betriebe geht, auf BWL. Entscheidend ist aber, was erklärt werden soll. Hier soll erklärt werden, warum fast alle Cafés gleichzeitig erhöhen, also etwas am ganzen Markt, etwa die gestiegenen Bohnenpreise. Das ist VWL.\n\n**d) Montagsfrage**\n\n- **BWL:** „Soll unser Café montags nur noch zwei statt drei Aushilfen einsetzen?“\n- **VWL:** „Wie wirkt sich ein höherer Mindestlohn darauf aus, wie viele Aushilfen Cafés im Land beschäftigen?“",
+   "coach": [
+    "**Alles richtig.** „Fragestellungen von VWL und BWL unterscheiden“ ist damit aus meiner Sicht gemeistert und gespeichert.\n\n- **Zuordnung:** Du begründest mit dem, was erklärt oder entschieden werden soll, nicht mit Thema oder Größe. Frage 4 mit den 800 Cafés zeigt das gut.\n- **Rechnung:** 4.000 € gegen 4.140 € stimmt. Stark ist, dass du die Bedingungen nennst und ausrechnest, ab etwa 1.739 Tassen sich die Erhöhung nicht mehr lohnt. Genau genommen braucht es mindestens 1.740 Tassen, damit sie sich lohnt.\n- **Tarek:** Du hast den Fehlschluss von „Betriebe“ auf „BWL“ klar benannt.\n- **Montagsfrage:** Beide Fragen passen. Deine VWL-Frage bringt mit dem Mindestlohn eine neue Ursache ins Spiel. Das ist in Ordnung, weil es weiter um den Einsatz von Aushilfen geht.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Möchtest du sie jetzt machen und danach zu „Mikroökonomische und makroökonomische Fragen unterscheiden“ gehen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72f45efc-459e-5407-b946-1bb1968135d2",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eee603d5-61d0-58e2-8f74-16de1e311630"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.7
+   }
+  }
+ ]
+}

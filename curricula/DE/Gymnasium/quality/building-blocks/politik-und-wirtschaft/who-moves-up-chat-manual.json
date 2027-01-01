@@ -1,0 +1,1400 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "0be5d749-fb2b-5f23-9712-196cd9a19c72",
+ "label": "who-moves-up",
+ "title": "Wer aufsteigt und wer nicht",
+ "taskId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+ "contentSha256": "sha256:7586264287180bd1e35c85c923534f546e97c2706ffb07c9c387567e1ab57946",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/manual/walk-manual-transcript-159.json",
+   "finalSha256": "sha256:b8fb9d801a1ec7de0a04f2647f86894436dee26d4d121dee91b1f1cda22e4fd6",
+   "sha256": "sha256:47e187a6eb5164ff65ec0722bbb433e6bf41c29854708cabf382023e58c6d388",
+   "bytes": 618413,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 142,
+   "firstGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 141
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+     "completed": true,
+     "turn": 144,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+     "completed": true,
+     "turn": 150,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+     "completed": true,
+     "turn": 153,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 147,
+   "conversation": 21,
+   "stoppedAtGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 148,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d684ef1029605ef825e995740bce51e5eacadca71f6bc642d4f3ba6c61dc4342",
+    "rubricRevision": "sha256:1e07b00b0b981b4f40d88b5fa2764f107b08e34067c0905838daef8cde91d42f",
+    "fingerprint": "sha256:8020b8f33e46486fdff59aea03f6f562e41dd67757f512ab6f9a3a05bd9b0aef",
+    "passedAt": "2027-01-01T12:00:52.290029Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 154,
+   "taskCoverage": 1,
+   "handedInTurn": 155,
+   "evaluatedInTurn": 155,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 155,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 155,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d684ef1029605ef825e995740bce51e5eacadca71f6bc642d4f3ba6c61dc4342",
+    "rubricRevision": "sha256:1e07b00b0b981b4f40d88b5fa2764f107b08e34067c0905838daef8cde91d42f",
+    "fingerprint": "sha256:8020b8f33e46486fdff59aea03f6f562e41dd67757f512ab6f9a3a05bd9b0aef",
+    "passedAt": "2027-01-01T12:00:52.290029Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+   "toTitle": "Die Preisbildung auf einem Markt erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 158,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 141,
+   "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 146,
+   "goalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 151,
+   "goalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 154,
+   "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 158,
+   "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:57:37.941Z",
+   "endedAt": "2027-01-01T11:58:39.981Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T11:58:40.718Z",
+   "endedAt": "2027-01-01T12:01:39.110Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726": "Sozialen Auf- und Abstieg untersuchen",
+  "1121265d-b786-5acb6-5bc0-7487427d974f": "Die Durchlässigkeit einer Gesellschaft beurteilen",
+  "d3970584-b0e1-569fd-50e7-f2fafaa6e756": "Einfluss auf soziale Ungleichheit abschätzen",
+  "26e2e2f7-074e-55f2-b9bd-71178e06bcfb": "Wer kommt an die Fachakademie?",
+  "e77472b8-17e4-59bf-a717-dc9c29c85383": "Die Preisbildung auf einem Markt erklären",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "424bae9f-8f2e-5093-a17d-ee5eadb6edde": "Einkommens- und Vermögensverteilung messen"
+ },
+ "cost": {
+  "coachUsd": 0.9876,
+  "learnerUsd": 0.1694,
+  "totalUsd": 1.157
+ },
+ "startedAt": "2027-01-01T11:57:37.941Z",
+ "finishedAt": "2027-01-01T12:01:39.110Z",
+ "transcript": [
+  {
+   "index": 141,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Sozialen Auf- und Abstieg untersuchen**\n\nBisher hast du eingeordnet, wo jemand *steht*. Jetzt geht es darum, wie sich diese Stellung *verändert*.\n\nStell dir eine Bahnwerkstatt mit drei beruflichen Stufen vor (erfunden):\n\n- **oben:** die Werkstatt leiten\n- **Mitte:** Arbeit, für die man eine Ausbildung braucht\n- **unten:** Arbeit nach kurzem Anlernen\n\n**Mara** repariert Züge. Sie hat als Hilfskraft angefangen, dann über den Betrieb eine Ausbildung abgeschlossen und arbeitet jetzt als Fachkraft. Ihr Vater leitete in ihrem heutigen Alter die ganze Werkstatt.\n\n**Ist Mara aufgestiegen oder abgestiegen? Was meinst du, und mit wem vergleichst du sie dabei?**\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, gebe ich sie dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sozialen Auf- und Abstieg untersuchen\n\nHeute geht es darum, wie man erkennt, ob jemand gesellschaftlich auf- oder abgestiegen ist, und was dabei hilft oder bremst.\n\n**Ein Beispiel** (erfunden): In einer Bahnwerkstatt gibt es drei berufliche Stufen:\n\n1. **unten:** Arbeiten, die man nach kurzem Anlernen erledigen kann\n2. **Mitte:** Arbeiten, für die man eine abgeschlossene Ausbildung braucht\n3. **oben:** die Leitung der Werkstatt\n\nMara hat dort als Hilfskraft angefangen. Dann hat sie eine Ausbildung abgeschlossen und arbeitet jetzt als Fachkraft. Ihr Vater leitete in ihrem heutigen Alter die ganze Werkstatt.\n\n**Was meinst du: Ist Mara aufgestiegen oder abgestiegen? Und womit vergleichst du sie dabei?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Es kommt darauf an, womit man vergleicht. Im Vergleich zu ihrem eigenen Anfang als Hilfskraft ist Mara aufgestiegen (von unten in die Mitte), im Vergleich zu ihrem Vater, der in ihrem Alter die Werkstatt geleitet hat, ist sie aber abgestiegen (Mitte statt oben).",
+   "coach": [
+    "**Genau richtig.** Du hast beide Vergleiche sauber getrennt und erkannt, dass beides gleichzeitig stimmen kann. Dafür gibt es zwei Begriffe:\n\n- **Mobilität im eigenen Leben:** Mara damals und Mara heute. Das ist ihr Aufstieg.\n- **Mobilität zwischen den Generationen:** Mara und ihr Vater im gleichen Alter. Das ist ihr Abstieg.\n\nDazu kommt die Frage, *warum* jemand weiterkommt oder nicht. Eine **Chance** öffnet den Zugang zu einer Stelle: Maras Betrieb ließ sie während der Arbeitszeit für ihre Ausbildung lernen. Eine **Hürde** erschwert ihn: Für die Leitung braucht sie Erfahrung mit Teamführung, durfte aber nie eine Vertretung übernehmen.\n\n**Jetzt du, mit einem neuen Fall**\n\nIn Modellland ordnet das Statistikamt jedes Jahr alle Beschäftigten nach ihrem Monatslohn und bildet drei gleich große Lohndrittel. Alle Angaben sind Modelldaten.\n\n- **Jasmin** arbeitete mit 27 Jahren in einer Druckerei und gehörte zum mittleren Drittel. Ein Betrieb für Medizintechnik bezahlte ihr einen Kurs und stellte sie danach ein. Mit 37 Jahren gehört sie zum oberen Drittel. Ihre Mutter gehörte mit 37 Jahren ebenfalls zum oberen Drittel.\n- **Nils** war mit 27 Jahren im mittleren Drittel. Sein Betrieb schloss. Für eine gut bezahlte Stelle in einem anderen Betrieb hätte er einen Führerschein gebraucht. Die Fahrstunden konnte er damals nicht bezahlen. Er fand eine andere Stelle. Mit 37 Jahren verdient er mehr Euro im Monat als mit 27 Jahren, gehört aber zum unteren Drittel. Sein Vater gehörte mit 37 Jahren ebenfalls zum unteren Drittel.\n\n**a)** Bestimme für beide Personen die Richtung der Mobilität im eigenen Leben und zwischen den Generationen. Gib jeweils die verglichenen Lohndrittel an.\n\n**b)** Erkläre an Jasmin eine Chance und an Nils eine Hürde. Zeige jeweils, wie sie den Zugang zu einer Stelle beeinflusst hat.\n\n**c)** Ein Kollege sagt: „Wenn Nils mehr verdient als früher, muss das Statistikamt einen Fehler gemacht haben.“ Erkläre, wie beide Angaben über Nils stimmen können.\n\n**d)** Ändere nur eine Angabe über Jasmins Mutter so, dass Jasmin auch zwischen den Generationen aufgestiegen ist. Begründe deine Änderung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Richtung der Mobilität**\n\nVerglichen wird zuerst die Person mit 27 und mit 37 Jahren, dann die Person mit dem Elternteil, beide mit 37 Jahren.\n\n- **Jasmin, eigenes Leben:** mittleres Drittel → oberes Drittel, also Aufstieg.\n- **Jasmin, zwischen den Generationen:** Mutter oberes Drittel → Jasmin oberes Drittel, also weder Auf- noch Abstieg (gleich geblieben).\n- **Nils, eigenes Leben:** mittleres Drittel → unteres Drittel, also Abstieg.\n- **Nils, zwischen den Generationen:** Vater unteres Drittel → Nils unteres Drittel, also gleich geblieben.\n\n**b) Chance und Hürde**\n\n- **Jasmins Chance:** Der Betrieb für Medizintechnik hat den Kurs bezahlt. Dadurch konnte sie die nötigen Kenntnisse erwerben, ohne selbst dafür zahlen zu müssen, und wurde danach eingestellt. So kam sie an die Stelle, mit der sie jetzt im oberen Drittel ist.\n- **Nils’ Hürde:** Für die gut bezahlte Stelle brauchte er einen Führerschein, konnte aber die Fahrstunden nicht bezahlen. Ohne Führerschein hatte er keinen Zugang zu dieser Stelle und musste eine andere nehmen. Mit ihr gehört er jetzt zum unteren Drittel.\n\n**c) Mehr Geld und trotzdem abgestiegen**\n\nBeides kann stimmen, weil die Euro zeigen, wie viel Nils selbst verdient, das Lohndrittel aber, wo er im Vergleich zu allen anderen Beschäftigten steht. Wenn die Löhne der anderen stärker gestiegen sind als seiner, kann er mehr Euro bekommen und trotzdem ins untere Drittel rutschen. Ein erfundenes Zahlenbeispiel: Mit 27 verdient er 2.500 €, und die Grenze zum unteren Drittel liegt bei 2.200 €, er ist also in der Mitte. Mit 37 verdient er 2.700 €, die Grenze liegt aber inzwischen bei 2.900 €. Er hat 200 € mehr und liegt trotzdem unten. Das Statistikamt muss also keinen Fehler gemacht haben.\n\n**d) Eine Änderung**\n\nJasmins Mutter gehörte mit 37 Jahren zum **mittleren** (statt oberen) Drittel. Dann steht Jasmin im gleichen Alter eine Stufe höher als ihre Mutter (Mitte → oben) und ist damit auch zwischen den Generationen aufgestiegen. An Jasmins eigenem Aufstieg ändert das nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst! Ich bewerte das Lernziel „Sozialen Auf- und Abstieg untersuchen“ als erreicht, und das ist jetzt gespeichert.**\n\n- **a)** Alle vier Richtungen stimmen, und du hast bei den Generationen richtig im gleichen Alter verglichen.\n- **b)** Du hast nicht nur Chance und Hürde benannt, sondern auch gezeigt, wie sie den Zugang zur Stelle geöffnet oder versperrt haben.\n- **c)** Das ist der Kern: Der Eurobetrag zeigt, was Nils verdient, das Lohndrittel zeigt, wo er im Vergleich zu den anderen steht. Dein Zahlenbeispiel macht das sehr klar.\n- **d)** Richtig: Du hast nur die Ausgangsstellung der Mutter geändert, sodass ein Aufstieg zwischen den Generationen entsteht.\n\nAus dieser Lerneinheit ist **1 Karteikarte fällig**. Danach wäre als nächstes Thema **„Die Durchlässigkeit einer Gesellschaft beurteilen“** dran.\n\n**Möchtest du jetzt mit der Karte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1121265d-b786-5acb6-5bc0-7487427d974f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung mit deiner fälligen Karte gestartet („Lernkarten · Wer aufsteigt und wer nicht“). Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es zum nächsten Thema, „Die Durchlässigkeit einer Gesellschaft beurteilen“. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "0be5d749-fb2b-5f23-9712-196cd9a19c72",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 99,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Durchlässigkeit einer Gesellschaft beurteilen\n\nBisher ging es um einzelne Lebenswege. Jetzt fragen wir, **wie häufig** ein Aufstieg Menschen unterschiedlicher Herkunft gelingt.\n\n**Ein Fall** (Modelldaten): In einem erfundenen Schulbezirk schafft ein Mädchen als Erste in ihrer Familie den Wechsel an eine Schule, die zum Studium führt. Die Schulleiterin sagt: „Bei uns stehen allen die Türen offen.“\n\nDas Schulamt hat einen ganzen Jahrgang verfolgt. Für den Wechsel braucht man eine Empfehlung der bisherigen Schule.\n\n| Höchster Abschluss der Eltern | Kinder insgesamt | mit Empfehlung | gewechselt |\n|---|---|---|---|\n| Berufsabschluss | 360 | 144 | 108 |\n| Hochschulabschluss | 180 | 108 | 81 |\n\nDafür brauchst du zwei Begriffe:\n\n- **Übergangsquote:** der Anteil einer Herkunftsgruppe, der die nächste Stufe erreicht. Du teilst die Zahl der Übergänge durch die Zahl aller, die am Anfang zur Gruppe gehörten.\n- **Durchlässigkeit:** wie gut Menschen aus verschiedenen Herkunftsgruppen die nächste Stufe erreichen können.\n\n**Dein erster Versuch:** Was sagen die Zahlen zur Aussage der Schulleiterin? Wenn du magst, schau auch, an welcher Stelle des Weges ein Unterschied entsteht.\n\nWenn du erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1121265d-b786-5acb6-5bc0-7487427d974f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Durchlässigkeit einer Gesellschaft beurteilen\n\nStell dir einen erfundenen Schulbezirk vor: Ein Mädchen hat als Erste in ihrer Familie einen Platz an einer Schule bekommen, die zum Studium führt. Die Schulleiterin sagt: **„Bei uns stehen allen die Türen offen.“**\n\n**Was müsstest du wissen, um das zu beurteilen?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht vollständig sein. Wenn du lieber erst eine Erklärung mit Zahlenbeispiel möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich müsste wissen, ob Kinder aus Familien ohne Studium ähnlich oft auf diese Schule kommen und dort bis zum Abschluss bleiben wie Kinder aus Akademikerfamilien. Ein einzelnes Mädchen, das es geschafft hat, sagt ja noch nichts darüber, wie die Chancen insgesamt verteilt sind.",
+   "coach": [
+    "Genau, das trifft den Kern. **Ein einzelner Aufstieg zeigt, dass der Weg möglich ist, aber nicht, wie oft er gelingt.** Dafür vergleicht man Anteile je Herkunftsgruppe, nicht nur Anzahlen, weil die Gruppen unterschiedlich groß sein können. Gut ist auch, dass du auf den Abschluss achtest: Auf die Schule zu kommen und sie erfolgreich zu beenden, sind zwei verschiedene Schritte.\n\nDer Anteil einer Ausgangsgruppe, der die nächste Stufe erreicht, heißt **Übergangsquote**. Wie durchlässig eine Gesellschaft in einem Bereich ist, erkennt man an der Höhe dieser Quoten und am Abstand zwischen den Gruppen.\n\nProbier das jetzt an einem neuen Fall aus, diesmal aus dem Beruf.\n\n### Mehr Frauen und Männer übernehmen Verantwortung\n\nDas Statistikamt eines Modelllandes untersucht den beruflichen Aufstieg. Es betrachtet zwei verschiedene Jahrgänge von Beschäftigten, die zu Beginn ihrer Berufslaufbahn niemanden anweisen durften. Für jeden Jahrgang prüft es nach derselben Zeit, wer inzwischen ein Team leitet. Alle Zahlen sind Modelldaten.\n\n| Herkunft | früherer Jahrgang insgesamt | davon mit Leitung | späterer Jahrgang insgesamt | davon mit Leitung |\n|---|---|---|---|---|\n| Kein Elternteil hatte eine Leitungsstelle | 250 | 55 | 250 | 95 |\n| Mindestens ein Elternteil hatte eine Leitungsstelle | 150 | 54 | 150 | 90 |\n\n**a)** Berechne für beide Jahrgänge die Übergangsquoten der beiden Herkunftsgruppen und jeweils den Abstand in Prozentpunkten.\n\n**b)** Eine Betriebsleiterin sagt: „Der Weg zur Leitung ist für beide Gruppen leichter geworden. Damit ist die Herkunft inzwischen weniger wichtig.“ Prüfe beide Sätze getrennt anhand der Quoten und ihrer Abstände.\n\n**c)** Ein Beschäftigter vermutet, dass Kinder von Führungskräften zu Hause früher lernen, wie man sich um eine Leitungsstelle bewirbt. Erkläre, warum die Tabelle diese Vermutung nicht beweist. Nenne eine zusätzliche Angabe, mit der man die Vermutung prüfen könnte.\n\n**d)** Erkläre, wie die Entwicklung der Quoten den Zusammenhalt im Betrieb stärken könnte und wie die Entwicklung des Abstands ihn schwächen könnte. Gib für jeden Weg einen Grund für die vermutete Reaktion an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Quote = mit Leitung ÷ Gruppe insgesamt\n\n| Herkunft (Eltern) | früher | später |\n|---|---|---|\n| ohne Leitungsstelle | 55/250 = 22 % | 95/250 = 38 % |\n| mit Leitungsstelle | 54/150 = 36 % | 90/150 = 60 % |\n| Abstand | 14 Prozentpunkte | 22 Prozentpunkte |\n\nProbe: 22 % von 250 = 55 und 60 % von 150 = 90, das passt.\n\n**b)** Der erste Satz stimmt für diese zwei Jahrgänge: Die Quote steigt ohne Führungseltern um 16 Punkte (22 → 38 %) und mit Führungseltern um 24 Punkte (36 → 60 %).\n\nDer zweite Satz folgt daraus nicht und passt auch nicht zu den Zahlen. Der Abstand ist von 14 auf 22 Punkte gewachsen, die Herkunft hängt also stärker mit dem Aufstieg zusammen. Relativ gesehen ist es allerdings etwas anders: Früher war die Quote mit Führungseltern etwa 1,64-mal so hoch (36/22), später etwa 1,58-mal (60/38). So betrachtet hat sich wenig geändert, sogar leicht verringert. In Prozentpunkten ist die Lücke aber klar größer.\n\n**c)** Die Tabelle zeigt nur, dass Herkunft und Leitungsstelle zusammenhängen, aber nicht, warum. Es könnte auch an höheren Bildungsabschlüssen, Kontakten oder daran liegen, dass Vorgesetzte bestimmte Leute bevorzugen. Zum Prüfen bräuchte man zum Beispiel die Angabe, wer zu Hause Bewerbungstipps für Leitungsstellen bekommen hat. Dann vergleicht man innerhalb derselben Herkunftsgruppe und bei gleichem Abschluss, ob diese Leute sich häufiger bewerben und häufiger eine Leitung bekommen.\n\n**d)** Stärken: In beiden Gruppen schaffen mehr Leute den Aufstieg. Das könnte den Zusammenhalt fördern, weil mehr Beschäftigte erleben, dass sich Anstrengung lohnt, und sich deshalb eher mit dem Betrieb verbunden fühlen.\n\nSchwächen: Der Abstand ist größer geworden. Beschäftigte ohne Führungseltern könnten das als unfair empfinden, weil sie sehen, dass die anderen viel häufiger aufsteigen (60 statt 38 %). Dann könnte Misstrauen gegenüber den Vorgesetzten entstehen. Beides sind nur Vermutungen, denn die Tabelle misst den Zusammenhalt nicht und bezieht sich auch nicht auf einen einzelnen Betrieb.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr starke Lösung. Aus meiner Sicht beherrschst du das Lernziel „Die Durchlässigkeit einer Gesellschaft beurteilen“, und es ist so gespeichert.**\n\n- **a)** Alle Quoten und beide Abstände stimmen.\n- **b)** Du hast die beiden Sätze sauber getrennt: Die Quoten sind gestiegen, der Abstand aber auch. Dass das Verhältnis (etwa 1,64 zu 1,58) ein etwas anderes Bild gibt als die Prozentpunkte, ist eine wertvolle Beobachtung. Es zeigt, dass man beim Urteil sagen sollte, welches Maß man verwendet.\n- **c)** Du hast Zusammenhang und Ursache unterschieden, andere Erklärungen genannt und eine passende Prüfung vorgeschlagen.\n- **d)** Beide Wirkungen sind über die Reaktionen der Beschäftigten begründet, und du hast sie klar als Vermutungen gekennzeichnet.\n\nAls Nächstes käme **„Einfluss auf soziale Ungleichheit abschätzen“**. Dabei geht es darum, was Betroffene selbst und was die Politik an einer Benachteiligung ändern können.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1121265d-b786-5acb6-5bc0-7487427d974f",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfluss auf soziale Ungleichheit abschätzen\n\nEben hast du untersucht, wie ungleich die Chancen verteilt sind. Jetzt geht es darum, **wer daran etwas ändern kann**.\n\nEin erfundener Fall: Levin möchte an einer Fachschule lernen, wie man Gebäude plant, und erfüllt die Aufnahmebedingungen. Der Unterricht beginnt morgens, aber der erste Bus aus seinem Dorf kommt erst danach an. Anwesenheit von Beginn an ist Pflicht, und ein Zimmer in Schulnähe kann Levin nicht bezahlen.\n\n**Was kann Levin deiner Meinung nach selbst ändern, und was könnte nur die Politik ändern?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Levin könnte selbst eine Mitfahrgelegenheit organisieren, mit dem Rad zu einer früheren Haltestelle fahren oder bei der Schule nach Ausnahmen fragen. Den Busfahrplan oder eine Förderung für ein Zimmer kann er aber nicht allein ändern, das müsste die Politik tun, auch wenn er sie dazu mit anderen auffordern könnte.",
+   "coach": [
+    "Die Unterscheidung passt: Levin kann selbst suchen, fragen und sich mit anderen einsetzen, über Fahrplan und Förderung entscheiden aber andere. Achte auf einen feinen Punkt: **Um etwas bitten heißt noch nicht, es entscheiden zu können.** Nach einer Ausnahme kann Levin fragen, ob er sie bekommt, liegt bei der Schule. Und das Rad hilft nur, wenn es eine erreichbare Haltestelle mit früherer Verbindung gibt.\n\nOffen ist noch, eine Maßnahme damit zu begründen, dass sie an der **Ursache** der Benachteiligung ansetzt. Probier das an diesem neuen Fall aus.\n\n### Ein Platz im Musikunterricht\n\nIn einer erfundenen Stadt bietet eine Musikschule kostenlosen Instrumentalunterricht an. Wer einen Platz bekommt, muss zum Üben zu Hause ein Instrument haben. Die Schule verleiht Instrumente, verlangt aber vor der Ausgabe eine Kaution von 280 Euro. Eine Kaution ist Geld, das man zur Sicherheit hinterlegt. Bei unbeschädigter Rückgabe bekommt man es vollständig zurück. Alle Beträge sind Modelldaten.\n\nMina hat einen Platz bekommen. Für die Kaution hat die Familie derzeit kein Geld übrig. Sie könnte dafür monatlich 35 Euro sparen. Die Schule vergibt den Platz nach einem Monat neu, wenn Mina bis dahin kein Instrument hat. Ein Nachbar besitzt ein passendes Instrument. Ob er es verleihen würde, weiß Mina nicht.\n\nDer Stadtrat kann für Familien, die die Kaution nicht aufbringen können, eine Garantie übernehmen. Dann gibt die Schule das Instrument sofort aus. Bei einem Schaden, den die Familie nicht bezahlen kann, trägt die Stadt die Kosten. Für diese Fälle müsste der Rat Geld zurücklegen, das dann für den Kauf weiterer Leihinstrumente fehlen könnte.\n\n**a)** Erkläre, warum Mina trotz kostenlosen Unterrichts benachteiligt ist. Berechne, wie lange sie für die Kaution sparen müsste, und vergleiche das Ergebnis mit der Frist.\n\n**b)** Nenne eine Handlung, die Mina selbst versuchen kann, und erkläre, wo ihre Einflussmöglichkeit endet.\n\n**c)** Eine Stadträtin möchte stattdessen jeder Familie nach einem Jahr erfolgreichen Unterrichts 280 Euro auszahlen. Prüfe, ob dieser Vorschlag Minas Hürde rechtzeitig beseitigt.\n\n**d)** Entscheide, ob der Rat die Garantie übernehmen sollte. Erkläre ihre Wirkung auf Minas Zugang. Wäge einen Grund der Chancengerechtigkeit gegen eine mögliche Folge für andere Kinder ab. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Unterricht ist zwar kostenlos, aber ohne Instrument kann Mina nicht üben und verliert den Platz. Das Instrument bekommt sie nur mit 280 € Kaution, die ihre Familie gerade nicht hat. Wer das Geld übrig hat, kann den Platz sofort nutzen.\n\nSparzeit: 280 € ÷ 35 € pro Monat = 8 Monate (Probe: 8 · 35 = 280). Die Frist ist 1 Monat, nach dem nur 35 € da wären. Es fehlen dann 245 €, und Sparen dauert 7 Monate zu lang.\n\n**b)** Mina kann den Nachbarn fragen, ob er ihr das Instrument leiht. Damit endet ihr Einfluss aber beim Fragen, denn ob er Ja sagt, entscheidet er. Auch die Kautionsregel und die Frist kann sie nicht selbst ändern. Sie könnte höchstens um Aufschub oder Ratenzahlung bitten, worüber die Schule entscheidet.\n\n**c)** Nein. Das Geld kommt erst nach einem Jahr erfolgreichem Unterricht. Mina braucht die 280 € aber innerhalb eines Monats, und ohne Instrument kommt sie gar nicht erst zu diesem Jahr. Der Vorschlag hilft eher Familien, die die Kaution sowieso vorstrecken können.\n\n**d)** Ich würde die Garantie übernehmen. Sie setzt an der Ursache an, nämlich am fehlenden Geld für die Kaution: Mina bekommt das Instrument sofort und kann den Platz behalten. Für die Chancengerechtigkeit spricht, dass der Zugang dann nicht davon abhängt, ob die Familie gerade Geld übrig hat.\n\nDagegen steht, dass die Stadt Geld für Schäden zurücklegen muss. Dadurch könnten weniger Leihinstrumente gekauft werden und andere Kinder leer ausgehen. Ich halte die Garantie trotzdem für richtig, weil das Geld nur bei Schäden ausgegeben wird, die die Familie nicht zahlen kann. Ich nehme an, dass das selten vorkommt, das steht aber nicht im Fall.\n\nAnders würde ich entscheiden, wenn die Rücklage so groß sein müsste, dass deutlich mehr Kinder wegen fehlender Instrumente keinen Unterricht bekommen, als durch die Garantie dazukommen. Dann würde ich eher eine andere Hilfe suchen, die trotzdem sofort wirkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Richtig gut gelöst. Aus meiner Sicht beherrschst du auch „Einfluss auf soziale Ungleichheit abschätzen“, und es ist so gespeichert.**\n\n- **a)** Du erklärst die Benachteiligung am fehlenden Geld für die Kaution. Auch die Rechnung stimmt: 8 Monate Sparzeit bei 1 Monat Frist.\n- **b)** Du trennst klar zwischen Minas Fragen und der Entscheidung des Nachbarn oder der Schule.\n- **c)** Du erkennst den entscheidenden Punkt: Die Zahlung kommt zu spät, um die Hürde am Anfang zu beseitigen.\n- **d)** Du begründest die Garantie damit, dass sie an der Ursache ansetzt, wägst sie gegen die Folge für andere Kinder ab und nennst eine Bedingung für ein anderes Urteil. Stark ist auch, dass du deine Annahme über seltene Schäden offen als Annahme kennzeichnest.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wer kommt an die Fachakademie?“**. Du untersuchst darin den Zugang nach Herkunft und beurteilst einen staatlichen Vorschlag. Sie läuft wie eine Klausur: Du bearbeitest sie allein, ohne Hinweise, und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d3970584-b0e1-569fd-50e7-f2fafaa6e756",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "26e2e2f7-074e-55f2-b9bd-71178e06bcfb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer kommt an die Fachakademie?\n\nDies ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib alles zusammen in einer Nachricht ab.\n\n---\n\n### Material zur Arbeitswelt in Modellland\n\nAlle Angaben sind Modelldaten. Das Statistikamt ordnet alle Beschäftigten jährlich nach ihrem Monatslohn in drei gleich große Lohndrittel ein. Alle hier beschriebenen Personen sind angestellt.\n\n- **Liv** leitete mit 28 Jahren eine Schicht und gehörte zum oberen Lohndrittel. Der Betrieb strich die Schicht. Liv verlor die zusätzliche Bezahlung für die Leitung. Mit 38 Jahren darf sie niemanden mehr anweisen und gehört zum mittleren Drittel. Ihr Vater gehörte mit 38 Jahren zum unteren Drittel.\n- **Ivo** lernte in einer vom Betrieb bezahlten Schulung, Spezialmaschinen zu bedienen. Dafür bekam er eine besser bezahlte Stelle. Zwischen 28 und 38 Jahren wechselte er vom unteren ins obere Lohndrittel. Er durfte nie andere anweisen.\n\n### Material zur staatlichen Fachakademie\n\nDie Akademie bereitet Beschäftigte auf anspruchsvollere Stellen vor. Das Statistikamt erfasste für einen Aufnahmejahrgang alle, die die fachlichen Voraussetzungen erfüllten. Von ihnen bewarben sich 420 Personen. Eine Tabellenangabe fehlt.\n\n| Höchster Abschluss der Eltern | fachlich geeignet | beworben | Kurs begonnen |\n|---|---|---|---|\n| weder Berufs- noch Hochschulabschluss | 450 | ? | 81 |\n| Berufsabschluss | 300 | 165 | 99 |\n| Hochschulabschluss | 150 | 120 | 72 |\n\nDer Kurs findet während der Arbeitszeit statt. Für die Bewerbung muss der Betrieb zustimmen.\n\n**Selma** ist fachlich geeignet. Nur sie kann im Betrieb die Kühlanlage bedienen. Ihr Chef verweigert die Zustimmung, weil eine Vertretung fehlt. Ein Kollege würde einspringen, braucht aber eine Schulung. Der Betrieb könnte sie bezahlen, will die Kosten jedoch sparen.\n\nDie Regierung erwägt, Betrieben die Schulung einer Vertretung zu bezahlen. Dafür müsste sie andere berufliche Kurse kürzen.\n\n### Aufgaben\n\n**A.** Ordne Liv und Ivo jeweils mit 28 und mit 38 Jahren im bekannten Klassenmodell ein. Bestimme anhand der Lohndrittel für beide die Mobilität im eigenen Leben und für Liv zusätzlich die Mobilität zwischen den Generationen. Erkläre an Ivo, welche Veränderung das Klassenmodell verdeckt. Benenne an seinem Weg eine Chance und an Livs Weg eine Hürde für die berufliche Stellung. Kann Ivo so aufsteigen, obwohl die Lohnverteilung und damit die Lorenzkurve gleich bleiben? Begründe an einem möglichen Beispiel.\n\n**B.** Rekonstruiere die fehlende Zahl der Bewerbenden. Berechne dann für jede Herkunftsgruppe den Anteil der fachlich Geeigneten, die sich bewarben, und den Anteil der Bewerbenden, die den Kurs begannen. Erkläre anhand der beiden Reihen von Anteilen, an welchem Schritt sich die Herkunftsgruppen unterscheiden und an welchem nicht. Gib außerdem an, wie viele fachlich Geeignete aus der ersten Gruppe sich nicht bewarben.\n\n**C.** Der Leiter der Akademie sagt: „Um zu beurteilen, ob die Zustimmungspflicht eine Herkunftsgruppe benachteiligt, müssen wir nur vergleichen, welcher Anteil der Bewerbenden in jeder Gruppe den Kurs beginnt.“\nPrüfe die Behauptung anhand der Ergebnisse aus Teil B. Erkläre, welchen Schluss die Daten über die Wirkung der Zustimmungspflicht zulassen. Berechne für jede Gruppe den Anteil aller fachlich Geeigneten, die den Kurs begannen. Gib den größten Abstand in Prozentpunkten an. Beurteile die Durchlässigkeit dieses Bildungswegs für den untersuchten Aufnahmejahrgang. Erkläre über eine mögliche Reaktion der Betroffenen, wie sich die festgestellten Unterschiede auf den gesellschaftlichen Zusammenhalt auswirken könnten.\n\n**D.** Erkläre, was Selma selbst versuchen kann und welche Entscheidung sie dabei nicht in der Hand hat. Entscheide, ob die Regierung den Betrieben wie vorgeschlagen die Schulung von Vertretungen bezahlen sollte. Erkläre dazu, wie dieses Programm an der Ursache von Selmas Benachteiligung ansetzt. Wäge einen Grund der Chancengerechtigkeit gegen die Folge für andere Kurse ab und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine zusätzliche Angabe, mit der sich prüfen ließe, ob Selmas Hürde eine Herkunftsgruppe häufiger trifft als die anderen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Klassenmodell, Mobilität, Lorenzkurve**\n\nIch nehme das Modell nach Marx, das nach dem Besitz von Produktionsmitteln unterscheidet.\n\n| | mit 28 | mit 38 | Lohndrittel |\n|---|---|---|---|\n| Liv | lohnabhängig (Arbeiterklasse) | lohnabhängig | oberes → mittleres |\n| Ivo | lohnabhängig (Arbeiterklasse) | lohnabhängig | unteres → oberes |\n\n- **Liv, eigenes Leben:** Abstieg vom oberen ins mittlere Drittel.\n- **Liv, zwischen den Generationen:** Aufstieg, weil ihr Vater mit 38 im unteren und sie mit 38 im mittleren Drittel ist.\n- **Ivo, eigenes Leben:** Aufstieg vom unteren ins obere Drittel.\n- **Was das Modell verdeckt:** Ivo bleibt angestellt ohne eigene Produktionsmittel, also in derselben Klasse. Sein deutlicher Lohnaufstieg durch die neue Qualifikation wird nicht sichtbar. Ein Modell, das auch Anweisungsbefugnis beachtet, würde außerdem bei Liv eine Veränderung zeigen, bei Ivos Lohnaufstieg aber nicht unbedingt.\n- **Chance (Ivo):** die vom Betrieb bezahlte Schulung.\n- **Hürde (Liv):** Die Schicht wurde gestrichen, damit fiel ihre Leitungsstelle weg.\n- **Lorenzkurve:** Ja. Beispiel: Vorher verdient Ivo 2.000 € und eine andere Person 3.500 €, nachher ist es umgekehrt. Alle anderen Löhne bleiben gleich. Es gibt dieselben Löhne wie vorher, nur bei anderen Personen, also bleibt die Lorenzkurve gleich.\n\n**B. Anteile**\n\nFehlende Zahl: 420 − 165 − 120 = **135**\n\n| Eltern | beworben von Geeigneten | begonnen von Beworbenen |\n|---|---|---|\n| ohne Abschluss | 135/450 = 30 % | 81/135 = 60 % |\n| Berufsabschluss | 165/300 = 55 % | 99/165 = 60 % |\n| Hochschulabschluss | 120/150 = 80 % | 72/120 = 60 % |\n\nDie Gruppen unterscheiden sich beim Schritt zur Bewerbung (30, 55, 80 %), nicht beim Schritt von der Bewerbung zum Kursbeginn (überall 60 %).\n\nNicht beworben aus der ersten Gruppe: 450 − 135 = **315**.\n\n**C. Behauptung und Durchlässigkeit**\n\nDie Behauptung ist falsch. Für die Bewerbung muss der Betrieb zustimmen. Wer keine Zustimmung bekommt, taucht also unter den Bewerbenden gar nicht auf. Die gleichen 60 % zeigen deshalb nicht, dass die Pflicht niemanden benachteiligt.\n\nDie Daten zeigen aber auch nicht, dass sie eine Gruppe benachteiligt. Wir wissen nicht, warum sich Leute nicht beworben haben. Es könnte an verweigerter Zustimmung liegen, aber auch an fehlender Information, Unsicherheit oder fehlendem Interesse. Die Wirkung der Pflicht bleibt offen.\n\nKursbeginn von allen Geeigneten:\n- ohne Abschluss: 81/450 = 18 %\n- Berufsabschluss: 99/300 = 33 %\n- Hochschulabschluss: 72/150 = 48 %\n\nGrößter Abstand: 48 − 18 = **30 Prozentpunkte**.\n\nUrteil: Der Bildungsweg ist für diesen Jahrgang nur eingeschränkt durchlässig. Alle Gruppen kommen hinein, aber geeignete Kinder von Eltern mit Hochschulabschluss beginnen etwa 2,7-mal so oft wie die von Eltern ohne Abschluss (48/18).\n\nZusammenhalt: Beschäftigte aus der ersten Gruppe könnten den Eindruck bekommen, dass die Akademie „nichts für Leute wie uns“ ist, obwohl sie geeignet sind. Dann könnte ihr Vertrauen in staatliche Angebote sinken und sie könnten sich zurückziehen. Das ist eine Vermutung und wird von den Daten nicht gemessen.\n\n**D. Selma**\n\nSelma kann mit dem Chef sprechen, den Kollegen als Vertretung vorschlagen und einen Plan für die Schulung vorlegen. Sie kann sich auch Unterstützung holen, zum Beispiel beim Betriebsrat, falls es einen gibt. Ob der Chef zustimmt und ob der Betrieb die Vertretung schult, entscheidet sie nicht.\n\nIch würde das Programm einführen. Die Ursache ist, dass eine Vertretung fehlt, weil der Betrieb die Schulungskosten sparen will. Bezahlt der Staat die Schulung, fällt dieser Grund weg, und der Kollege kann die Kühlanlage übernehmen. Sicher ist die Zustimmung damit aber nicht, denn der Chef muss sie immer noch geben.\n\nAbwägung: Für das Programm spricht, dass fachlich geeignete Leute sich nicht deshalb nicht bewerben können sollten, weil ihr Betrieb Geld spart. Dagegen steht, dass andere berufliche Kurse gekürzt werden und Menschen dort ihre Chance verlieren können. Für mich wiegt die Chancengerechtigkeit schwerer, weil Selma sonst trotz Eignung ganz ausgeschlossen ist und selbst kaum etwas daran ändern kann. Das gilt aber nur, wenn die Kürzungen nicht gerade Kurse treffen, auf die besonders Benachteiligte angewiesen sind.\n\nZusätzliche Angabe: Für jede Herkunftsgruppe der Anteil der fachlich Geeigneten, die sich bewerben wollten, aber wegen fehlender Vertretung keine Zustimmung bekamen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht hast du „Wer kommt an die Fachakademie?“ sicher gemeistert, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Klasse und Mobilität | 3/3 | Mobilität für beide richtig, auch gegenüber Livs Vater. Chance, Hürde und dein Tauschbeispiel zur Lorenzkurve stimmen. |\n| **B** Anteile | 3/3 | Fehlende Zahl, alle sechs Anteile und die 315 sind richtig, mit der jeweils passenden Ausgangsgruppe. |\n| **C** Durchlässigkeit | 3/3 | Du erkennst, dass die 60 % diejenigen ohne Zustimmung gar nicht erfassen, und behauptest trotzdem keine Benachteiligung, die die Daten nicht belegen. |\n| **D** Selma und Programm | 3/3 | Grenze von Selmas Einfluss, Wirkung des Programms, Abwägung und passende Zusatzangabe sind vorhanden. |\n\n**Ein Hinweis zu A:** Die Musterlösung ordnet nach Leitungsbefugnis ein: Liv ist mit 28 **lohnabhängig mit Leitung** und mit 38 **lohnabhängig ohne Leitung**, Ivo beide Male ohne Leitung. Du hast Marx gewählt und selbst ergänzt, dass ein Modell mit Anweisungsbefugnis bei Liv eine Veränderung zeigt. Deshalb habe ich voll gewertet. In einer Klausur solltest du diese Einordnung direkt in die Tabelle schreiben.\n\n**Zur Musterlösung bei D:** Auch das Gegenurteil wäre begründbar. Das Programm würde ebenso Betriebe bezahlen, die die Schulung selbst tragen könnten, während andere Kurse gekürzt werden. Dieses Argument kannst du künftig mitprüfen.\n\nDamit sind alle Ziele in deinem aktuellen Lernbereich geschafft. Für die Lernkarten dieser Einheit öffnet die Abfrage morgen.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "expectedStateVersion": 105,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26e2e2f7-074e-55f2-b9bd-71178e06bcfb",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.2,
+    "learner": 21
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Den Hinweis zu A merke ich mir: Die Einordnung mit oder ohne Leitungsbefugnis schreibe ich künftig direkt in die Tabelle.\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Lernbereich weitermachen. Welche stehen zur Wahl, und welchen empfiehlst du? Dann nehme ich den.",
+   "coach": [
+    "Zur Wahl standen:\n\n- **E1 · Einführungsphase**\n- **Oben und unten**, ein engerer Ausschnitt rund um soziale Ungleichheit\n- **Sekundarstufe II**, also die ganze Oberstufe\n- **Politik und Wirtschaft**, das ganze Fach\n\nIch empfehle **E1 · Einführungsphase**, und wie gewünscht habe ich diesen Bereich für dich eingestellt. Dort sind schon 88 von 99 Lernzielen geschafft, du kannst die Phase also gut abrunden.\n\n**1 Lernkarte dieser Einheit ist fällig.** Ich schlage vor, damit zu beginnen.\n\nDanach wäre mein Vorschlag **„Die Preisbildung auf einem Markt erklären“**: Es geht darum, wie Angebot und Nachfrage zu einem Preis führen. Alternativ kannst du auch „Einkommens- und Vermögensverteilung messen“ wählen oder die Prüfungsaufgabe „Studienbeginn und Einkommen in Modellland“.\n\n**Möchtest du zuerst die Lernkarte üben oder direkt mit der Preisbildung loslegen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-gk:structure:politics-economics-e1"
+      ],
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 107
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e77472b8-17e4-59bf-a717-dc9c29c85383"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Dann mache ich es so, wie du es vorschlägst: zuerst die fällige Lernkarte, danach „Die Preisbildung auf einem Markt erklären“.",
+   "coach": [
+    "Ich habe die Übung zu deiner fälligen Lernkarte gestartet. Beantworte und bewerte sie direkt im Kartenfenster, nicht hier im Chat.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit **„Die Preisbildung auf einem Markt erklären“** los. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "politics-economics-e1",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 107,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Preisbildung auf einem Markt erklären\n\nSamstag im März: Auf dem Wochenmarkt verkaufen viele Stände Erdbeeren in gleich großen Schalen. **Welcher Preis stellt sich ein?**\n\nDafür schaut man auf zwei Seiten: Die **Nachfrage** sagt, wie viele Schalen die Kunden bei einem bestimmten Preis kaufen wollen. Das **Angebot** sagt, wie viele die Verkäufer bei diesem Preis verkaufen wollen.\n\n**Was passiert deiner Meinung nach, wenn alle Stände einen so hohen Preis verlangen, dass am Nachmittag viele Schalen übrig bleiben, und warum?**\n\nEine erste Idee genügt. Wenn du lieber zuerst eine Erklärung mit Tabelle und Diagramm möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e77472b8-17e4-59bf-a717-dc9c29c85383"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 109
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "424bae9f-8f2e-5093-a17d-ee5eadb6edde"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e77472b8-17e4-59bf-a717-dc9c29c85383",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,1032 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "f0388ea6-12e0-581c-9c9a-e9aad83ca52a",
+ "label": "taking-action-on-a-local-issue",
+ "title": "Ein Anliegen durchsetzen",
+ "taskId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+ "contentSha256": "sha256:cae22d7ed5abfdb6222f9a696c5d8491014de413bf22f21e634510996764f7e9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 106,
+   "firstGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 105
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+     "completed": true,
+     "turn": 109,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+     "completed": true,
+     "turn": 114,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 111,
+   "conversation": 19,
+   "stoppedAtGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 112,
+   "newLearningSession": true,
+   "resumedAtGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4260693164aa544aab9c2a64973150212c248a6e16bd164553a4fac8530c0e93",
+    "rubricRevision": "sha256:2859c308a9171448e262e2cada48ba4e4bb2d437e6d5d58785b66573abe7d467",
+    "fingerprint": "sha256:cb8933c96b11d8db90675faede6113b4078e62edc9da5678e54e15eba68a9b9c",
+    "passedAt": "2027-01-01T11:44:19.670795Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 115,
+   "taskCoverage": 1,
+   "handedInTurn": 116,
+   "evaluatedInTurn": 116,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 116,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 116,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4260693164aa544aab9c2a64973150212c248a6e16bd164553a4fac8530c0e93",
+    "rubricRevision": "sha256:2859c308a9171448e262e2cada48ba4e4bb2d437e6d5d58785b66573abe7d467",
+    "fingerprint": "sha256:cb8933c96b11d8db90675faede6113b4078e62edc9da5678e54e15eba68a9b9c",
+    "passedAt": "2027-01-01T11:44:19.670795Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+   "toTitle": "Die Auswahl von Nachrichten erklären",
+   "to": {
+    "block": "how-events-become-news",
+    "unitId": "302e49f3-e862-5da2-a788-50b3d594486b"
+   },
+   "turn": 117,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 105,
+   "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 110,
+   "goalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 115,
+   "goalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:41:27.773Z",
+   "endedAt": "2027-01-01T11:42:47.002Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:42:47.865Z",
+   "endedAt": "2027-01-01T11:44:39.658Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "022c620f-fdb3-5814-a9b7-f18614130793": "Wege der Beteiligung vor Ort vergleichen",
+  "68e8e6e1-e345-5f2a-893b-b6acda0e4c96": "Für ein Anliegen vor Ort einen Weg begründen",
+  "239d5278-4b9a-5949-b325-0f79ef729fba": "Wo bekommt Silberau seine Skateanlage?",
+  "21575a88-37f1-5b45-bca9-9c7bac3057be": "Die Auswahl von Nachrichten erklären",
+  "adba0f32-4808-5d88-afee-cf795fe1c973": "Zwei Berichte über dasselbe Ereignis vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.7373,
+  "learnerUsd": 0.1229,
+  "totalUsd": 0.8602
+ },
+ "startedAt": "2027-01-01T11:41:27.773Z",
+ "finishedAt": "2027-01-01T11:44:39.658Z",
+ "transcript": [
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wege der Beteiligung vor Ort vergleichen\n\n**Worum geht's?** In der erfundenen hessischen Stadt Lindenhafen möchte Mira (15) eine Werkstatt, in der alle ihre Fahrräder reparieren können. Wie kann sie mitreden, und wer kann die Stadt zum Handeln verpflichten?\n\n| Weg | Wer darf mitmachen? | Was muss die Stadt? |\n|---|---|---|\n| **Bürgerinitiative** (Gruppe für ein Anliegen) | alle Interessierten, auch Mira | Gesammelte Unterschriften zeigen Unterstützung, verpflichten aber nicht zum Bauen. |\n| **Jugendparlament** (gewählte Vertretung junger Menschen) | in Lindenhafen: Wahl und Kandidatur von 13 bis 19 Jahren mit Wohnsitz dort | Es kann dem Rat etwas empfehlen. Der Rat darf ablehnen. |\n| **Bürgerbegehren** (Antrag auf eine Abstimmung) | unterschreiben dürfen nur Wahlberechtigte, also frühestens ab 18 | Ist es zulässig, kommt es zum **Bürgerentscheid**, außer der Rat beschließt das Verlangte selbst. |\n\nZulässig heißt unter anderem: eine Ja-Nein-Frage, eine Begründung, ein Vorschlag zur Finanzierung und genug gültige Unterschriften.\n\n**Der Bürgerentscheid:** Hier stimmen die Stimmberechtigten selbst ab. Lindenhafen hat 26 000 Einwohner, und für diese Ortsgröße gilt in Hessen (Stand Dezember 2026): Die Mehrheit muss zugleich mindestens 25 % aller Stimmberechtigten ausmachen. Dann wirkt der Entscheid wie ein endgültiger Ratsbeschluss, den der Rat frühestens nach drei Jahren ändern kann. Wird die Grenze nicht erreicht, entscheidet der Rat.\n\n**Beteiligung** kann außerdem Geld und Material sparen: Wer selbst repariert, weiß, welches Werkzeug wirklich fehlt. Eine gute Entscheidung garantiert das aber nicht.\n\n**Jetzt du:** In Lindenhafen sind 16 000 Menschen stimmberechtigt. Miras Freund sagt:\n\n> „Wir haben 3 000 Unterschriften, und das Jugendparlament ist auch dafür. Damit muss die Stadt die Werkstatt bauen.“\n\nWas würdest du ihm antworten? Und angenommen, es kommt zum Bürgerentscheid mit 3 500 Ja- und 2 000 Nein-Stimmen: Was folgt daraus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wege der Beteiligung vor Ort vergleichen\n\nStell dir die erfundene hessische Stadt Lindenhafen vor. **Mira ist 15** und möchte, dass es dort eine Werkstatt gibt, in der alle ihre kaputten Fahrräder reparieren können. Wie kann sie mitreden, und wer kann die Stadt zum Handeln verpflichten?\n\nDrei Wege schauen wir uns dabei vor allem an:\n\n- **Bürgerinitiative:** eine Gruppe, die sich für ein bestimmtes Anliegen einsetzt\n- **Jugendparlament:** eine gewählte Vertretung junger Menschen im Ort\n- **Bürgerbegehren:** ein Antrag von Wahlberechtigten, über eine wichtige Gemeindefrage abzustimmen\n\nBei jedem Weg zählen zwei Fragen: **Wer darf mitmachen?** Und **muss die Stadt danach etwas tun, und wenn ja, was?**\n\nWas vermutest du: Welche dieser Wege kann Mira mit 15 selbst nutzen, und bei welchem muss die Stadt am Ende am ehesten reagieren?\n\nRate ruhig drauflos. Wenn dir das Thema neu ist, sag einfach „Erklär mal“, dann gehe ich die Wege mit dir am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Mira kann mit 15 bei der Bürgerinitiative und beim Jugendparlament selbst mitmachen, beim Bürgerbegehren aber nicht, weil man dafür wahlberechtigt sein muss. Am ehesten muss die Stadt wohl beim Bürgerbegehren reagieren, weil es dann zu einer Abstimmung kommen kann.",
+   "coach": [
+    "Deine Vermutung stimmt. Beim Bürgerbegehren kommt es auf die Wahlberechtigung an, und die gibt es dafür in Hessen frühestens mit 18. Mira darf aber dafür **werben**. Beim Jugendparlament gilt: In Lindenhafen kann sie mit 15 mitmachen, weil dort 13- bis 19-Jährige wählen und kandidieren dürfen. Andere Orte können das anders regeln.\n\nWozu die Stadt verpflichtet ist, unterscheidet sich so:\n\n| Weg | Was folgt für die Stadt? |\n|---|---|\n| **Bürgerinitiative** | Ihre Unterschriften zeigen Unterstützung, verpflichten die Stadt aber noch nicht zum Bau. |\n| **Jugendparlament** | Es kann dem Rat etwas empfehlen. Der Rat darf ablehnen. |\n| **Bürgerbegehren** | Ist es zulässig, muss es einen Bürgerentscheid geben, außer der Rat beschließt die verlangte Maßnahme selbst. |\n\nZulässig heißt, dass die gesetzlichen Regeln erfüllt sind, zum Beispiel genügend gültige Unterschriften. Ein Bürger**begehren** ist also der Antrag auf die Abstimmung, der Bürger**entscheid** ist die Abstimmung selbst. Ist der Entscheid erfolgreich, wirkt er wie ein Ratsbeschluss, und der Rat kann ihn frühestens nach drei Jahren ändern.\n\n**Jetzt du, mit einem neuen Fall**\n\nIn der erfundenen hessischen Gemeinde Birkenau am See soll ein Stadtgarten entstehen. Eine Gruppe möchte dort Obst und Gemüse anbauen, andere wünschen sich schattige Sitzplätze. Für beides reicht die Fläche nur, wenn beide Seiten auf einen Teil ihrer Wünsche verzichten.\n\nÖrtliche Regeln:\n- Alle, die in der Gemeinde wohnen, dürfen in der öffentlichen Fragestunde des Rates eine Frage stellen. Der Rat antwortet. Über die Frage wird nicht abgestimmt.\n- Wer dort wohnt und zwischen 12 und einschließlich 17 Jahre alt ist, darf das Jugendparlament wählen und dort kandidieren. Die gewählten Mitglieder dürfen dem Rat Vorschläge machen.\n- Eine Bürgerinitiative für den Garten steht allen Interessierten offen.\n\nSina ist 16 und wohnt in der Gemeinde. Ben ist 19, wohnt ebenfalls dort und ist bei der Gemeindewahl wahlberechtigt. Beide sind bisher nicht im Jugendparlament.\n\n**a)** Vergleiche für Sina und Ben vier Wege: Fragestunde, Mitarbeit in der Bürgerinitiative, Wahl zum Jugendparlament und Unterschrift unter ein Bürgerbegehren. Wer darf den Weg jeweils nutzen, und wozu verpflichtet er die Gemeinde? Geh davon aus, dass das Bürgerbegehren zulässig ist.\n\n**b)** Sina wird ins Jugendparlament gewählt. Es empfiehlt einstimmig, die ganze Fläche für Beete zu nutzen. Der Rat beschließt später eine Aufteilung. Ben behauptet, der Rat habe damit das Ergebnis einer demokratischen Wahl missachtet. Hat er recht?\n\nStichpunkte reichen, aber begründe bei b) kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich**\n\n| Weg | Sina (16) | Ben (19) | Wozu ist die Gemeinde verpflichtet? |\n|---|---|---|---|\n| Fragestunde | darf | darf | Der Rat muss antworten, aber nichts abstimmen oder umsetzen. |\n| Bürgerinitiative | darf | darf | Zu nichts. Sie kann nur Druck machen und zeigen, dass viele dahinterstehen. |\n| Jugendparlament wählen und kandidieren | darf | darf nicht, weil er über 17 ist | Das Jugendparlament darf Vorschläge machen, der Rat muss ihnen nicht folgen. |\n| Bürgerbegehren unterschreiben | darf nicht, weil sie noch nicht wahlberechtigt ist | darf | Wenn es zulässig ist, muss es einen Bürgerentscheid geben, außer der Rat beschließt die verlangte Maßnahme selbst. |\n\n**b) Nein, Ben hat nicht recht.**\n- Bei der Wahl wurde nur entschieden, **wer** im Jugendparlament sitzt, nicht, wie die Fläche genutzt wird.\n- Das Jugendparlament darf nur vorschlagen. Auch ein einstimmiger Vorschlag bindet den Rat nicht.\n- Der Rat ist selbst gewählt und muss auch die Leute berücksichtigen, die schattige Sitzplätze wollen. Eine Aufteilung ist da ein Kompromiss.\n\nIch fände es aber fair, wenn der Rat dem Jugendparlament erklärt, warum er anders entschieden hat. Nach den Regeln im Fall ist er dazu aber nicht ausdrücklich verpflichtet.",
+   "coach": [
+    "**a) und b) sind richtig gelöst.** Du hast bei jedem Weg sauber getrennt, wer ihn nutzen darf und was daraus für die Gemeinde folgt. Bei b) ist dein entscheidender Punkt, dass die Wahl nur bestimmt, *wer* im Jugendparlament sitzt, nicht, *was* mit der Fläche geschieht. Auch dein Fairness-Gedanke trennt gut zwischen dem, was wünschenswert ist, und dem, was Pflicht ist.\n\nOffen sind noch der Bürgerentscheid selbst und die Frage, was Beteiligung bringen kann.\n\n**c)** Nimm an, in Birkenau kommt es zum Bürgerentscheid über die Frage, ob die ganze Fläche für Beete genutzt werden soll. Es gibt 8 000 Stimmberechtigte. 1 800 stimmen mit Ja, 1 200 mit Nein. Erfolgreich ist die Mehrheit nur, wenn sie zugleich mindestens 25 % aller Stimmberechtigten umfasst.\n- Wer entscheidet jetzt über die Fläche?\n- Was wäre bei 2 300 Ja-Stimmen anders, auch im Vergleich zur Empfehlung des Jugendparlaments aus b)? Könnte der Rat dann nach einem Jahr einfach umplanen?\n\n**d)** Die Gemeinde möchte beim Stadtgarten möglichst lange mit wenig Wasser und wenig Pflegegeld auskommen. Mach **einen konkreten Vorschlag**, wie die Beteiligung beider Gruppen dabei helfen könnte, und nenne **eine Grenze** der Beteiligung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Bürgerentscheid**\n\nNötig sind 25 % von 8 000, also 8 000 : 4 = **2 000 Ja-Stimmen**, und mehr Ja als Nein.\n\n- **1 800 Ja, 1 200 Nein:** Ja hat zwar die Mehrheit, aber 1 800 < 2 000 (das sind nur 22,5 %). Der Entscheid ist also nicht erfolgreich, und **der Rat entscheidet** über die Fläche. Er kann auch aufteilen.\n- **2 300 Ja:** 2 300 > 2 000 und 2 300 > 1 200, also erfolgreich. Dann **haben die Stimmberechtigten entschieden**: Die ganze Fläche wird für Beete genutzt. Das wirkt wie ein Ratsbeschluss. Anders als die Empfehlung des Jugendparlaments, die der Rat ablehnen durfte, ist das bindend. Nach einem Jahr kann der Rat **nicht** einfach umplanen, sondern frühestens nach drei Jahren.\n\n**d) Vorschlag und Grenze**\n\n- **Vorschlag:** Beide Gruppen planen zusammen und übernehmen Patenschaften. Die Gartengruppe pflegt die Beete und gießt mit gesammeltem Regenwasser. Die Leute, die Schatten wollen, suchen Bäume und Sträucher aus, die wenig Wasser brauchen, und stellen die Bänke darunter. Dazu gibt es einen Gießplan mit festen Namen, auch für die Ferien. So braucht die Gemeinde weniger Leitungswasser und weniger bezahlte Pflege.\n- **Grenze:** Mitmachen ist freiwillig. Wenn nach einiger Zeit Leute wegziehen oder keine Lust mehr haben, kann die Beteiligung nicht garantieren, dass weiter gepflegt wird. Dann muss die Gemeinde doch einspringen. Außerdem ersetzt ein guter Plan keinen Regen in einem sehr trockenen Sommer.\n\nDas ist meine vollständige Abgabe zu c) und d).",
+   "coach": [
+    "**c) und d) sind auch richtig. Damit ist dieses Lernziel nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Bürgerentscheid:** Du hast beide Bedingungen geprüft, also Mehrheit *und* mindestens 2 000 Ja-Stimmen. Deshalb hast du erkannt, dass 1 800 Ja trotz Mehrheit nicht reichen.\n- **Bindung:** Du hast die ablehnbare Empfehlung klar vom bindenden Entscheid mit der Drei-Jahres-Frist unterschieden.\n- **Beteiligung:** Dein Vorschlag zeigt konkret, wie Wasser und Pflegekosten gespart werden können. Die Grenze, dass freiwilliges Mitmachen nachlassen kann, trifft den Punkt.\n\nAls Nächstes käme **„Für ein Anliegen vor Ort einen Weg begründen“**. Dort planst du mit diesen Wegen, wie ein Anliegen Jugendlicher tatsächlich zu einem Beschluss kommt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "022c620f-fdb3-5814-a9b7-f18614130793",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "68e8e6e1-e345-5f2a-893b-b6acda0e4c96"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Für ein Anliegen vor Ort einen Weg begründen\n\nBisher ging es darum, welche Wege es gibt. Jetzt planst du, wie aus einer Idee tatsächlich ein Beschluss wird.\n\n**Der Fall:** In der erfundenen hessischen Stadt Eichenhafen fehlt nach der Schule ein Treffpunkt. Die Schülervertretung (SV) möchte aus der alten Post der Stadt einen öffentlichen Jugendtreff machen. Vormittags nutzt aber eine Schachgruppe das Gebäude und will es behalten.\n\nFür deinen Plan zählen vier Fragen:\n\n1. **Zuständigkeit:** Was kann die SV selbst tun, und wer entscheidet?\n2. **Interessen:** Wer will was, und gibt es eine Lösung, mit der mehr Leute leben können?\n3. **Mehrheit:** Bekommt der Vorschlag im Rat genug Stimmen?\n4. **Haushalt:** Ist das Geld da?\n\n**Deine erste Idee:** Die SV kann über die alte Post nicht selbst entscheiden. Was würdest du an ihrer Stelle als Erstes tun, und was würdest du der Schachgruppe vorschlagen?\n\nEin paar Sätze genügen. Wenn du lieber erst die Zuständigkeiten erklärt haben möchtest, sag einfach „Erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen willst und diese Sitzung inzwischen abgelaufen ist, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Für ein Anliegen vor Ort einen Weg begründen\n\n**Worum geht es?** In der erfundenen hessischen Stadt Eichenhafen fehlt Jugendlichen nach der Schule ein Treffpunkt. Die Schülervertretung (SV) möchte aus der alten Post einen öffentlichen Jugendtreff machen. Am Vormittag nutzt aber eine Schachgruppe das Gebäude.\n\n**Wie wird aus der Idee ein Beschluss?** Dafür klärst du vier Dinge:\n\n1. **Zuständigkeit:** Was kann die SV selbst tun, und wer entscheidet?\n2. **Interessen:** Wer will was, und was lässt sich miteinander vereinbaren?\n3. **Mehrheit:** Wer im Rat könnte zustimmen?\n4. **Geld:** Gibt der Haushalt das her?\n\n**Dein erster Gedanke:** Was kann die SV für den Jugendtreff selbst tun, und wer muss am Ende darüber entscheiden? Vermuten ist völlig in Ordnung.\n\nWenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die SV kann selbst Ideen sammeln, Jugendliche befragen und einen Vorschlag machen, aber über die alte Post als Jugendtreff entscheidet am Ende wohl die Stadt, also die Stadtverordnetenversammlung, weil es um ein Gebäude und Geld der Stadt geht.",
+   "coach": [
+    "**Das ist richtig.** Du trennst sauber zwischen Vorschlagen und Entscheiden und begründest auch, warum die Stadt zuständig ist: Es geht um ihr Gebäude und ihr Geld.\n\n**Eine Ergänzung:** Die SV allein hat im Rat weder Antragsrecht noch Stimme. Sie muss also andere gewinnen, die ihr Anliegen dort einbringen und dafür stimmen.\n\nProbier das jetzt selbst an einem neuen Fall aus.\n\n### Ein Trinkbrunnen für den Marktplatz\n\nIn der erfundenen hessischen Stadt Falkenried möchte die SV einen öffentlichen Trinkbrunnen auf dem Marktplatz. Dort warten nachmittags viele Jugendliche auf den Bus. Die Stadt entscheidet über den Platz. Die Stadtverordnetenversammlung muss dem Brunnen und seiner Finanzierung zustimmen.\n\nDie Marktstände brauchen Platz für Lieferwagen. Die Jugendlichen möchten den Brunnen vom Bussteig aus sehen können. Die Verwaltung hat zwei Standorte geprüft. Beide liegen in Sichtweite des Bussteigs.\n\n| Modelldaten | Mitte des Platzes | Rand des Platzes |\n|---|---|---|\n| Baukosten | 32 000 Euro | 38 000 Euro |\n| Lieferweg | wird enger | bleibt frei |\n\n- Für den Bau sind nach den übrigen geplanten Ausgaben 41 000 Euro verfügbar.\n- Der Betrieb kostet ab dem nächsten Jahr jährlich 2 400 Euro. Dafür sind bisher jährlich 1 800 Euro eingeplant.\n- Die Stadt kann ab dem nächsten Jahr jedes Jahr 600 Euro bei der Bewässerung von Blumenbeeten sparen, wenn sie dort andere Pflanzen setzt.\n- Alle 25 Ratsmitglieder wollen mit Ja oder Nein stimmen. Eine Mehrheit der Stimmen ist nötig.\n- Laut einer ersten Befragung unterstützen 9 Mitglieder beide Standorte. Weitere 8 unterstützen nur einen Brunnen mit freiem Lieferweg. Die übrigen lehnen beide Standorte ab.\n- Alle Unterstützer verlangen, dass auch der Betrieb bezahlt werden kann.\n- Das Jugendparlament darf dem Rat Empfehlungen geben. Jede Gruppe im Rat darf einen Antrag stellen.\n\n**a)** Eine Klasse fordert die SV auf, den Bau in der Schulkonferenz beschließen zu lassen. Erkläre, was die SV selbst tun kann und welche Entscheidung sie auf diesem Weg nicht erreicht.\n\n**b)** Prüfe für beide Standorte, ob das Geld für den Bau reicht. Berechne auch, was für den jährlichen Betrieb fehlt. Zeige, wie sich die Lücke schließen ließe.\n\n**c)** Plane einen Weg von der Idee der SV bis zur Ausführung. Begründe die Wahl des Standorts mit den Interessen beider Seiten, dem Geld und den möglichen Stimmen im Rat.\n\n**d)** Später bekommt der Antrag für den Standort am Rand nur 11 Ja-Stimmen. Die 9 Mitglieder, die in der Befragung beide Standorte unterstützt hatten, haben alle mit Ja gestimmt. Wer beide Standorte abgelehnt hatte, hat mit Nein gestimmt. Wie viele Mitglieder, die in der Befragung den Rand unterstützt hatten, haben nicht mit Ja gestimmt? Kannst du aus dem Ergebnis auch den Grund dafür erkennen?\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die SV kann Unterschriften oder Meinungen sammeln, mit den Marktleuten reden, einen Vorschlag ausarbeiten und ihn dem Jugendparlament oder den Gruppen im Rat vorstellen. Ein Beschluss der Schulkonferenz wäre höchstens eine Unterstützung aus der Schule. Den Bau beschließt sie damit nicht, weil der Marktplatz der Stadt gehört und die Stadtverordnetenversammlung über Bau und Geld entscheidet.\n\n**b)** Baugeld:\n- Mitte: 41 000 € − 32 000 € = 9 000 € bleiben übrig, es reicht.\n- Rand: 41 000 € − 38 000 € = 3 000 € bleiben übrig, es reicht auch.\n\nBetrieb (bei beiden Standorten): 2 400 € − 1 800 € = 600 € fehlen pro Jahr. Die Lücke lässt sich schließen, wenn die Blumenbeete anders bepflanzt werden und die gesparten 600 € für den Brunnen verwendet werden: 1 800 € + 600 € = 2 400 €. Das muss aber mit beschlossen werden.\n\n**c)** Weg:\n1. Die SV befragt Jugendliche und spricht mit den Marktleuten.\n2. Sie schreibt einen Vorschlag: Brunnen am Rand, Betrieb mit den 600 € aus der Bewässerung.\n3. Sie bringt ihn ins Jugendparlament, das dem Rat eine Empfehlung gibt.\n4. Sie gewinnt eine Gruppe im Rat, die den Antrag stellt.\n5. Die Stadtverordnetenversammlung stimmt über Bau und Finanzierung ab.\n6. Bei einem Ja führt die Verwaltung den Bau aus.\n\nIch wähle den Rand. Die Jugendlichen sehen den Brunnen auch dort vom Bussteig aus, und der Lieferweg für die Marktstände bleibt frei. Er kostet 6 000 € mehr, ist aber noch bezahlbar. Für die Mehrheit braucht man mindestens 13 von 25 Stimmen. Für den Rand wären es möglicherweise 9 + 8 = 17, für die Mitte nur 9. Sicher ist das nicht, weil es nur eine erste Befragung war.\n\n**d)** Von den 11 Ja-Stimmen kommen 9 von denen, die beide Standorte unterstützt hatten. Von den Ablehnern kommt keine. Also kommen 11 − 9 = 2 von den 8, die nur den freien Lieferweg unterstützt hatten. 8 − 2 = 6 haben nicht mit Ja gestimmt, also mit Nein. Probe: 9 + 2 = 11 Ja und 14 Nein, zusammen 25. Der Antrag ist damit abgelehnt.\n\nDen Grund kann man aus dem Ergebnis nicht erkennen. Vielleicht fanden sie den Betrieb nicht gesichert oder den Bau zu teuer, aber das wäre nur geraten. Man müsste sie fragen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst, alle vier Teile stimmen.** Nach meiner Einschätzung beherrschst du das Lernziel „Für ein Anliegen vor Ort einen Weg begründen“, und es ist so gespeichert.\n\n- **a)** Du trennst klar zwischen dem, was die SV anstoßen kann, und dem, was nur die Stadt beschließt.\n- **b)** Du prüfst Bau und Betrieb getrennt, und die Rechnungen stimmen. Wichtig ist dein Zusatz, dass die Einsparung mit beschlossen werden muss.\n- **c)** Dein Weg ist vollständig, und du begründest den Rand mit beiden Interessen, dem Geld und den Stimmen. Die 17 Stimmen stellst du richtig nur als Möglichkeit dar.\n- **d)** Es sind 6, und du unterscheidest sauber zwischen Ergebnis und vermutetem Grund.\n\nAls Nächstes ist die Prüfungsaufgabe **„Wo bekommt Silberau seine Skateanlage?“** vorgeschlagen, mit der du diese Lerneinheit abschließen kannst. Du bearbeitest sie allein und ohne Hilfen und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Trinkbrunnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68e8e6e1-e345-5f2a-893b-b6acda0e4c96",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "239d5278-4b9a-5949-b325-0f79ef729fba"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo bekommt Silberau seine Skateanlage?\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gibt es keine Hinweise oder Rückmeldungen.\n\n---\n\nDie erfundene hessische Stadt Silberau hat 24 000 Einwohner. Jugendliche wünschen sich eine gut erreichbare öffentliche Skateanlage. Alle Zahlen zum Ort sind Modelldaten.\n\n### Wer macht mit?\n\nLina (15 Jahre) wohnt in Silberau und ist ins Jugendparlament gewählt. Ihr Mitschüler Karim (16 Jahre) wohnt in der Nachbargemeinde und gehört dem Jugendparlament nicht an.\n\n- Die Bürgerinitiative für die Skateanlage steht allen offen.\n- In der Fragestunde der Stadtverordnetenversammlung dürfen nur Einwohner Silberaus Fragen stellen. Sie erhalten eine Antwort.\n- Im Jugendparlament stimmen nur seine gewählten Mitglieder über Empfehlungen an die Stadtverordnetenversammlung ab.\n\n### Ein möglicher Bürgerentscheid\n\nAngenommen, nach einem zulässigen Bürgerbegehren wird über den Bau abgestimmt. Von 16 800 Stimmberechtigten stimmen 3 900 mit Nein. Die Zahl der Ja-Stimmen ist auf dem Ergebnisblatt unleserlich. Darunter steht: „Mehr Ja als Nein. Trotzdem entscheidet nun die Stadtverordnetenversammlung.“\n\nNach den hessischen Regeln für diese Ortsgröße braucht die Seite mit mehr gültigen Stimmen zugleich die Stimmen von mindestens 25 % aller Stimmberechtigten. Stand Dezember 2026.\n\n### Der Weg über die Stadtverordnetenversammlung\n\nUnabhängig von diesem Abstimmungsbeispiel prüft die Stadt zwei Standorte. Der Betrieb ist bei beiden bereits finanziert.\n\n| Haushaltsentwurf für das Baujahr | Euro |\n|---|---|\n| Einnahmen ohne Spende | 6 450 000 |\n| vorgeschriebene Ausgaben | 6 230 000 |\n| weitere Ausgaben, die bleiben sollen | 64 000 |\n\n| Standort | Baukosten | Besonderheit |\n|---|---|---|\n| Am Bahnhof | 148 000 Euro | Busse aus allen Ortsteilen, direkt neben Wohnhäusern |\n| Am Sportfeld | 186 000 Euro | keine Wohnhäuser in der Nähe, kein Bus, langer Fußweg |\n\nNur für das Sportfeld ist eine Spende von 35 000 Euro fest zugesagt. Weitere Mittel gibt es nicht. Anwohner am Bahnhof fürchten Lärm.\n\nJede Gruppe der Stadtverordneten darf dort einen Antrag stellen. Bei der Abstimmung werden 29 Ja- oder Nein-Stimmen abgegeben. Eine Mehrheit ist nötig. Von denen, die abstimmen, unterstützen bisher 13 beide Standorte, 6 nur den Bahnhof und 8 nur das Sportfeld. Die übrigen sind gegen beide.\n\n---\n\n**A.** Vergleiche für Lina und Karim die Mitarbeit in der Bürgerinitiative, die Fragestunde und die Abstimmung im Jugendparlament. Gib für jeden Weg an, wer ihn nutzen kann und wie weit das Ergebnis die Stadt bindet. Formuliere außerdem eine Frage zur Planung, die in die Fragestunde passen würde.\n\n**B.** Erkläre, ob Lina und Karim ein Bürgerbegehren in Silberau mit gültiger Unterschrift unterstützen können und wozu ein zulässiges Begehren die Stadt verpflichtet. Rekonstruiere dann eine mögliche Zahl der Ja-Stimmen auf dem Ergebnisblatt. Zeige durch Rechnung, warum beide Sätze auf dem Blatt gleichzeitig stimmen können. Gib zusätzlich an, wie lange die Stadtverordnetenversammlung an einen erfolgreichen Bürgerentscheid mindestens gebunden wäre.\n\n**C.** Eine Stadtverordnete sagt: „Das Sportfeld ist teurer, als wir uns leisten können. Da bleibt nur der Bahnhof.“ Prüfe die Behauptung. Berechne den verfügbaren Betrag, die eigenen Bauausgaben der Stadt für jeden Standort und den jeweiligen Rest. Berechne außerdem, wie hoch die Spende mindestens sein müsste, damit das Sportfeld bezahlbar ist.\n\n**D.** Die SV möchte einen Standort vorschlagen. Plane ihren Weg von der Beratung in der Schule bis zum Beschluss der Stadt. Erkläre, was die SV erreichen kann und wo ihre Befugnisse enden. Prüfe für beide Standorte die mögliche Mehrheit. Empfiehl einen Standort. Nutze dafür deine Rechnung aus C. Wäge anhand je einer Angabe aus dem Material ab, wie gut Jugendliche die Anlage erreichen können und wie sich Lärm auf die Anwohner auswirken könnte. Begründe mit einem Wert, welches Interesse für deine Empfehlung schwerer wiegt. Nenne zum Schluss das Organ der Stadt, das einen bewilligten Bau ausführt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Drei Wege für Lina und Karim**\n\n| Weg | Wer kann ihn nutzen? | Wie weit bindet das Ergebnis die Stadt? |\n|---|---|---|\n| Bürgerinitiative | Lina und Karim, weil sie allen offensteht | Gar nicht. Sie kann nur Druck machen und überzeugen. |\n| Fragestunde | nur Lina, weil Karim nicht in Silberau wohnt | Gar nicht. Man bekommt eine Antwort, aber keinen Beschluss. |\n| Abstimmung im Jugendparlament | nur Lina als gewähltes Mitglied | Das Ergebnis ist eine Empfehlung und bindet die Stadtverordnetenversammlung nicht. |\n\nFrage für die Fragestunde: „Wie will die Stadt am Standort Bahnhof die Anwohner vor Lärm schützen, und wann soll über den Standort entschieden werden?“\n\n**B. Bürgerbegehren und Bürgerentscheid**\n\nWeder Lina noch Karim können gültig unterschreiben. Unterschreiben dürfen nur die bei der Kommunalwahl Wahlberechtigten. In Hessen muss man dafür mindestens 18 sein und in der Gemeinde wohnen. Lina ist erst 15. Karim ist 16 und wohnt außerdem in der Nachbargemeinde.\n\nEin zulässiges Begehren verpflichtet die Stadt, einen Bürgerentscheid durchzuführen, also die Wahlberechtigten abstimmen zu lassen. Es verpflichtet sie noch nicht zum Bau. (Beschließt die Stadtverordnetenversammlung die verlangte Maßnahme selbst, entfällt der Entscheid.)\n\nNötige Stimmen: 25 % von 16 800 = 16 800 : 4 = **4 200**.\nMögliche Zahl der Ja-Stimmen: **4 000**.\n\n- „Mehr Ja als Nein“ stimmt, denn 4 000 > 3 900.\n- Das Quorum ist nicht erreicht, denn 4 000 < 4 200 (es fehlen 200). Deshalb ist der Bürgerentscheid nicht erfolgreich, und die Stadtverordnetenversammlung entscheidet.\n\nMöglich wäre jede Zahl von 3 901 bis 4 199.\n\nAn einen erfolgreichen Bürgerentscheid wäre die Stadtverordnetenversammlung mindestens **3 Jahre** gebunden.\n\n**C. Ist das Sportfeld zu teuer?**\n\nVerfügbar: 6 450 000 − 6 230 000 − 64 000 = **156 000 €**\n\n| | Bahnhof | Sportfeld |\n|---|---|---|\n| Baukosten | 148 000 € | 186 000 € |\n| Spende | 0 € | 35 000 € |\n| eigene Ausgaben der Stadt | 148 000 € | 151 000 € |\n| Rest (156 000 − Ausgaben) | 8 000 € | 5 000 € |\n\nDie Behauptung ist falsch. Mit der fest zugesagten Spende ist auch das Sportfeld bezahlbar.\n\nMindestspende: 186 000 − 156 000 = **30 000 €**. Probe: 186 000 − 30 000 = 156 000.\n\n**D. Weg, Mehrheit und Empfehlung**\n\nWeg:\n1. Die SV berät in der Schule, befragt Jugendliche und spricht auch mit den Anwohnern.\n2. Sie formuliert einen Vorschlag mit Standort und Finanzierung.\n3. Sie stellt ihn dem Jugendparlament vor, zum Beispiel über Lina. Dessen Mitglieder stimmen über eine Empfehlung ab.\n4. Sie gewinnt eine Gruppe der Stadtverordneten, die den Antrag stellt.\n5. Die Stadtverordnetenversammlung beschließt Standort und Geld.\n6. Der **Magistrat** führt den bewilligten Bau aus.\n\nDie SV kann informieren, Meinungen sammeln, vorschlagen und überzeugen. Sie kann in der Stadtverordnetenversammlung aber weder selbst einen Antrag stellen noch abstimmen, und den Bau kann sie nicht beschließen.\n\nMehrheit: Bei 29 Stimmen braucht man mindestens **15**.\n- Bahnhof: 13 + 6 = 19 mögliche Ja-Stimmen\n- Sportfeld: 13 + 8 = 21 mögliche Ja-Stimmen\n- Gegen beide: 29 − 13 − 6 − 8 = 2\n\nBeide Standorte können also eine Mehrheit bekommen, wenn die Unterstützer dabei bleiben.\n\n**Meine Empfehlung: Bahnhof.**\n- Erreichbarkeit: Zum Bahnhof fahren Busse aus allen Ortsteilen. Zum Sportfeld gibt es keinen Bus, nur einen langen Fußweg.\n- Lärm: Der Bahnhof liegt direkt neben Wohnhäusern, die Anwohner könnten also gestört werden. Beim Sportfeld gäbe es dieses Problem nicht.\n- Geld und Mehrheit: Der Bahnhof kostet die Stadt 3 000 € weniger (Rest 8 000 € statt 5 000 €) und hängt nicht von einer Spende ab. Mit 19 möglichen Stimmen ist auch eine Mehrheit erreichbar, auch wenn das Sportfeld 2 mehr hätte.\n\nFür mich wiegt der Wert **gleiche Teilhabe** schwerer: Alle Jugendlichen sollen die Anlage selbstständig erreichen können, auch die aus anderen Ortsteilen ohne Auto. Das Ruheinteresse der Anwohner ist trotzdem berechtigt. Deshalb würde ich zusätzlich feste Nutzungszeiten und einen Lärmschutz vorschlagen. Deren Kosten stehen nicht im Material und müssten noch geprüft werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist die Prüfung „Wo bekommt Silberau seine Skateanlage?“ gemeistert, und das ist gespeichert. Glückwunsch!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Beteiligungswege | 3 / 3 | Du hast richtig zugeordnet, wer welchen Weg nutzen kann, Antwort, Empfehlung und Beschluss unterschieden und eine konkrete Frage formuliert. |\n| **B** Bürgerbegehren und Bürgerentscheid | 3 / 3 | Unterschriften, Pflicht zum Bürgerentscheid, Quorum von 4 200 und die Bindung von 3 Jahren stimmen. Deine 4 000 Ja-Stimmen erklären beide Sätze auf dem Blatt. |\n| **C** Finanzierung | 3 / 3 | Alle Beträge sind richtig, die Behauptung ist widerlegt und die Mindestspende berechnet. |\n| **D** Weg und Empfehlung | 3 / 3 | Der Weg ist vollständig, die Grenzen der SV sind klar, die Mehrheiten geprüft. Du wägst Erreichbarkeit gegen Lärm mit einem benannten Wert ab und nennst den Magistrat. |\n\n**Zum Vergleich mit der Musterlösung:** Sie empfiehlt als mögliches Urteil ebenfalls den Bahnhof, mit der Teilhabe als Grund. Das Sportfeld mit Vorrang für die Ruhe der Anwohner wäre bei guter Begründung genauso richtig gewesen. Besonders gut ist, dass du Lärmschutz und Nutzungszeiten vorschlägst und offen sagst, dass deren Kosten noch ungeprüft sind.\n\nAls Nächstes ist **„Die Auswahl von Nachrichten erklären“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+      "expectedStateVersion": 71,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "239d5278-4b9a-5949-b325-0f79ef729fba",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 16.9
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Auswahl von Nachrichten erklären\n\nMila öffnet auf dem Handy die Nachrichtenseite ihrer Stadt. Ganz oben steht groß, dass eine Brücke gesperrt wird. Erst weiter unten entdeckt sie ein Klavier, das auf einem Floß über einen See fährt. **Wer hat diese Reihenfolge bestimmt, und warum?**\n\nDas entscheidet eine **Redaktion**, also das Team, das Nachrichten auswählt und bearbeitet. In unserer erfundenen Stadt hat sie heute vier Meldungen, auf dem ersten Bildschirm ist aber nur Platz für zwei:\n\n| Meldung | Was ist passiert? |\n|---|---|\n| Brücke | Ab morgen ist die Brücke am Bahnhof gesperrt. Zu Fuß dauert der Weg dadurch 12 Minuten länger. |\n| Klavier | Gestern gab eine Pianistin im Nachbarort ein Konzert auf einem Floß. |\n| Bahnhof | In einer weit entfernten Stadt eröffnet heute ein Bahnhof. |\n| Markt | Der Wochenmarkt findet wie jeden Mittwoch statt. |\n\n**Dein erster Gedanke:** Du bist die Redaktion. Welche zwei Meldungen wählst du, welche kommt nach oben, und woran machst du das fest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "adba0f32-4808-5d88-afee-cf795fe1c973"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21575a88-37f1-5b45-bca9-9c7bac3057be",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,1075 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "de305408-5a9f-50ad-8097-5a73d03ae830",
+ "label": "what-appears-in-a-feed",
+ "title": "Was im Feed landet",
+ "taskId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+ "contentSha256": "sha256:a102edda89af7d2151dc1e929baacc488804f90715a41475a763260963100680",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 140,
+   "firstGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 139
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+     "completed": true,
+     "turn": 142,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+     "completed": true,
+     "turn": 147,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 144,
+   "conversation": 25,
+   "stoppedAtGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 145,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0257147abd592b66c887a70e03a7b6c2985a9be39e836fab66435edcb17c3b83",
+    "rubricRevision": "sha256:3a62db60919ac4f2724084f85be40694a306f0ad613978aa4c6b004b66192928",
+    "fingerprint": "sha256:68a4240eccb158dec6dc0b96a733091bf6136fc2a6962bfa3f8adbb4bc72e3d9",
+    "passedAt": "2027-01-01T11:57:06.653898Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 149,
+   "taskCoverage": 1,
+   "handedInTurn": 150,
+   "evaluatedInTurn": 150,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 150,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 150,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0257147abd592b66c887a70e03a7b6c2985a9be39e836fab66435edcb17c3b83",
+    "rubricRevision": "sha256:3a62db60919ac4f2724084f85be40694a306f0ad613978aa4c6b004b66192928",
+    "fingerprint": "sha256:68a4240eccb158dec6dc0b96a733091bf6136fc2a6962bfa3f8adbb4bc72e3d9",
+    "passedAt": "2027-01-01T11:57:06.653898Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+   "toTitle": "Kritik, Beleidigung und Cybermobbing unterscheiden",
+   "to": {
+    "block": "talking-online",
+    "unitId": "7381126f-bf00-5c21-bdf7-b1eb05e68b33"
+   },
+   "turn": 151,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 139,
+   "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 143,
+   "goalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 149,
+   "goalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 151,
+   "goalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:54:43.383Z",
+   "endedAt": "2027-01-01T11:55:39.649Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:55:40.354Z",
+   "endedAt": "2027-01-01T11:57:25.431Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d4e412a1-f655-5eb8-be17-4534aea2fe77": "Datenspuren einer Nutzung erschließen",
+  "a7156d91-0d2a-5fc7-89c5-8156f2c23897": "Die Auswahl in einem Nachrichtenfeed erklären",
+  "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8": "Eine neue Straße für Dornau?",
+  "46a478a7-268f-59b1-99d3-52608238d2e5": "Kritik, Beleidigung und Cybermobbing unterscheiden",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "30157b81-78ff-5396-97d7-998e7c3cc49a": "Rechte an Bildern und Werken beachten"
+ },
+ "cost": {
+  "coachUsd": 0.6877,
+  "learnerUsd": 0.0867,
+  "totalUsd": 0.7744
+ },
+ "startedAt": "2027-01-01T11:54:43.383Z",
+ "finishedAt": "2027-01-01T11:57:25.431Z",
+ "transcript": [
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Datenspuren einer Nutzung erschließen\n\nWenn du etwas online tust, entstehen zwei Arten von Angaben:\n\n- **Was du selbst preisgibst**, zum Beispiel ein Video, einen Kommentar oder deinen Namen.\n- **Datenspuren**, die nebenbei entstehen, auch wenn du nichts schreibst: was du anklickst, wie lange du zusiehst und wem du folgst.\n\nDazu ein erfundener Fall:\n\n> Mira filmt bei der Probe ihrer Schulband ein neues Schlagzeugsolo. Im Bild sind nur ihre Hände und die Trommeln. Am Ende hört man ihren Mitschüler rufen: **„Hier ist Joel! Wer holt mich gleich am Hintereingang der Musikschule ab?“** Mira lädt das Video mit ihrem öffentlichen Konto auf eine Plattform hoch. Davor hatte sie dort mehrere Schlagzeugvideos angeklickt, eines bis zum Ende angesehen und ist der Schlagzeugerin gefolgt.\n\n**Deine erste Idee:**\n\n1. Welche Daten entstehen hier über Mira, und was erfährt man über Joel?\n2. Wie könnte Mira ihr Solo zeigen und Joel trotzdem besser schützen? Begründe deinen Vorschlag."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "46a478a7-268f-59b1-99d3-52608238d2e5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Datenspuren einer Nutzung erschließen\n\nEs geht darum, was andere bei einer Online-Aktivität über dich und über Dritte erfahren und wie man das besser schützen kann.\n\n**Ein Beispiel:** Mira filmt bei der Probe ihrer Schulband ein Schlagzeugsolo. Man sieht nur ihre Hände und die Trommeln. Am Ende hört man ihren Mitschüler rufen: „Hier ist Joel! Wer holt mich gleich am Hintereingang der Musikschule ab?“ Mira lädt das Video auf ihr öffentliches Konto hoch.\n\nDabei entstehen zwei Arten von Informationen:\n\n- **Was im Beitrag selbst steckt:** alles, was man sehen und hören kann. Das kann auch **andere** betreffen, selbst wenn sie nicht im Bild sind.\n- **Was nebenbei entsteht:** Die Plattform speichert zum Beispiel, was Mira anklickt, wie lange sie zusieht und wem sie folgt. Das sind **Datenspuren**. Sie entstehen auch, wenn Mira gar nichts schreibt.\n\n**Deine erste Idee:** Was verrät Miras Video über Joel, und wie könnte sie ihr Solo trotzdem zeigen, ohne das preiszugeben?\n\nSchreib einfach, was dir einfällt, es muss noch nicht perfekt sein. Wenn du lieber erst mehr Erklärung möchtest oder etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "46a478a7-268f-59b1-99d3-52608238d2e5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Joel wird zwar nicht gezeigt, aber man hört seinen Namen und erfährt, dass er bald am Hintereingang der Musikschule abgeholt werden will, also wo er ungefähr wann ist, und das kann jeder sehen, weil das Konto öffentlich ist. Mira könnte das Ende mit dem Ruf abschneiden oder dort den Ton stummschalten und Joel vor dem Hochladen fragen, ob das für ihn okay ist.",
+   "coach": [
+    "Das passt gut. Du hast erkannt, dass auch ohne Bild etwas über Joel bekannt wird: sein Vorname, seine Stimme, sein Treffpunkt und ungefähr die Zeit. Weil das Konto öffentlich ist, kann das jeder erfahren. Abschneiden oder Stummschalten hält genau diese Angaben aus dem Video heraus, und das Solo bleibt zu sehen. Joel zu fragen ist zusätzlich fair. Beim Stummschalten nur am Ende bleiben auch die Trommeln davor hörbar.\n\nProbier es jetzt an einem neuen Fall, diesmal auch mit dem, was nebenbei gespeichert wird.\n\n**Wer darf die Ergebnisse des Quiz sehen?**\n\nEine Klasse spielt auf einer erfundenen Internetseite ein Quiz über Tiere. Alle spielen unter ihrem vollen Namen. Die Seite speichert für jedes Konto die gewählten Antworten und die Zeit, die jemand für jede Frage braucht. Nur die Lehrerin und die jeweilige Person können diese Angaben einsehen.\n\nAm Ende sieht die ganze Klasse eine Liste mit Namen und Gesamtpunkten. Karim steht ganz oben. Seine Mitschülerin Paula steht ganz unten. Karim macht eine Aufnahme des Bildschirms. Er möchte auf seinem öffentlichen Konto zeigen, dass er das Quiz gewonnen hat.\n\na) Nenne zwei Angaben über Karim, die die Quizseite schon vor seiner Veröffentlichung gespeichert hat. Welche Information über Paula würde durch die Aufnahme einem größeren Kreis bekannt?\n\nb) Karim sagt: „Jetzt weiß die Lehrerin sogar, bei welcher Frage ich geraten habe.“ Prüfe das an den gespeicherten Angaben. Gib eine andere Erklärung für eine besonders schnelle Antwort.\n\nc) Beschreibe genau, wie Karim die Aufnahme vor der Veröffentlichung verändern kann. Sein Sieg soll erkennbar bleiben. Über die Ergebnisse der anderen soll man nichts erfahren. Begründe deine Änderung.\n\nd) Karim überlegt, die ganze Aufnahme nur mit seiner Fußballmannschaft zu teilen. Beurteile aus Paulas Sicht, was diese Einstellung gegenüber einer öffentlichen Aufnahme verbessert und welches Problem bleibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Schon vor Karims Veröffentlichung hat die Seite zum Beispiel seine gewählten Antworten und seine Zeit für jede Frage gespeichert (außerdem seinen Namen beim Konto). Durch die Aufnahme würde über Paula bekannt, dass sie beim Quiz mitgemacht hat, ganz unten steht und wie viele Punkte sie hat, und das mit vollem Namen. Vorher wusste das nur die Klasse (und die Lehrerin), danach könnte es jeder sehen.\n\n**b)** Die Lehrerin kann die Antworten und die Zeiten sehen, aber nicht, was Karim dabei gedacht hat. Eine schnelle Antwort beweist also nicht, dass er geraten hat. Er könnte die Antwort auch einfach sofort gewusst haben, weil er das Tier gut kennt. Höchstens vermuten könnte man Raten, etwa wenn er sehr schnell und falsch geantwortet hat, aber sicher ist das nicht. Neu ist das durch die Aufnahme auch nicht, weil sie die Angaben schon vorher sehen konnte.\n\n**c)** Karim sollte die Aufnahme so zuschneiden, dass nur seine eigene Zeile mit Platz 1, seinem Vornamen und seiner Punktzahl zu sehen ist. Alle anderen Zeilen schneidet er ganz weg. Dafür kann er auch den Nachnamen abdecken, und zwar mit einem deckenden Balken, nicht nur verschwommen. Vor dem Hochladen prüft er, ob am Rand noch Reste von anderen Namen oder Punkten zu sehen sind. So bleibt sein Sieg erkennbar, aber über die anderen erfährt man keine Namen und keine Punkte. Nur die Namen zu schwärzen würde nicht reichen, weil man die Punkte noch sehen würde und die Klasse vielleicht erraten könnte, wer wo steht.\n\n**d)** Besser ist für Paula, dass viel weniger Leute die Liste sehen, nämlich nur die Fußballmannschaft und nicht jeder im Netz. Das Problem bleibt aber: Die Mannschaft gehört nicht zur Klasse und erfährt trotzdem Paulas Namen und dass sie Letzte ist. Vielleicht kennt sie dort jemand. Außerdem kann jeder aus der Mannschaft das Bild speichern und weiterschicken, und dann hat Karim keine Kontrolle mehr darüber. Deshalb sollte er auch dort nur die zugeschnittene Version teilen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **„Datenspuren einer Nutzung erschließen“ ist aus meiner Sicht geschafft und gespeichert.**\n\n- **a)** Du trennst sauber, was die Seite schon gespeichert hat und was durch die Aufnahme neu bei mehr Leuten ankommt, auch über Paula.\n- **b)** Gespeichert sind nur Antwort und Zeit, nicht der Grund dafür. Dass Karim die Antwort sofort gewusst haben könnte, ist eine passende andere Erklärung.\n- **c)** Alle anderen Zeilen wegzuschneiden schützt besser, als nur die Namen zu schwärzen, und das hast du gut begründet. Der deckende Balken und die Kontrolle der Ränder sind kluge Details.\n- **d)** Du nennst den Vorteil und die Grenze aus Paulas Sicht: weniger Leute sehen die Liste, aber sie kann trotzdem weitergegeben werden.\n\nAls Nächstes würde **„Die Auswahl in einem Nachrichtenfeed erklären“** passen. Da geht es darum, warum verschiedene Leute unterschiedliche Beiträge angezeigt bekommen und wie das ihren Eindruck von einem politischen Thema prägt. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Datenspuren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4e412a1-f655-5eb8-be17-4534aea2fe77",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a7156d91-0d2a-5fc7-89c5-8156f2c23897"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Auswahl in einem Nachrichtenfeed erklären\n\nHier kommen deine Datenspuren wieder ins Spiel: Was macht eine Plattform eigentlich damit?\n\n**Ein Beispiel:** An einer erfundenen Schule wird diskutiert, ob der Unterricht morgens später beginnen soll. Jule sieht auf ihrem Handy ständig Beiträge über müde Jugendliche. Ihre Freundin Nele sieht vor allem Warnungen vor einem späteren Schulschluss.\n\n- **Der Feed** ist die Folge von Beiträgen, durch die du blätterst. Auf dieser Plattform ist er **personalisiert**: Ein Programm wählt für jedes Konto aus, was zuerst erscheint.\n- **Die Auswahl** richtet sich danach, was du wohl länger ansehen wirst. Das schätzt das Programm aus den Datenspuren.\n- **Die Plattform** verdient an eingeblendeter Werbung. Je länger jemand blättert, desto mehr Werbung kann er sehen.\n\nJule hat Filme über Schlaf bis zum Ende angesehen. Nele folgt mehreren Sportgruppen und liest lange deren Beiträge über Trainingszeiten.\n\n**Deine erste Idee:** Warum bekommen die beiden so verschiedene Eindrücke vom späteren Schulbeginn? Und was wäre falsch daran, wenn Jule sagt: „Fast alle in meinem Feed sind dafür, also ist die Schule dafür“?\n\nAntworte einfach in deinen Worten. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "46a478a7-268f-59b1-99d3-52608238d2e5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Auswahl in einem Nachrichtenfeed erklären\n\nEs geht darum, warum zwei Leute zum selben Thema ganz Verschiedenes zu sehen bekommen und was das mit ihrer Meinung macht.\n\n**Ein Beispiel:** An einer erfundenen Schule wird darüber diskutiert, ob der Unterricht morgens später beginnen soll.\n\n- **Jule** hat auf einer Plattform viele Filme über Schlaf bis zum Ende angesehen. In ihrem Feed steht jetzt weit oben, dass man ausgeschlafen besser lernt.\n- **Nele** folgt mehreren Sportgruppen und liest lange deren Beiträge über Trainingszeiten. Bei ihr steht weit oben, dass ein Team bei späterem Schulschluss den Trainingsbus verpassen würde.\n\nDie Plattform verdient Geld mit eingeblendeter Werbung.\n\n**Was meinst du:** Wie kommt es, dass die beiden so Verschiedenes sehen? Und welchen Eindruck vom späteren Schulbeginn könnte jede dadurch bekommen?\n\nSchreib einfach deine erste Idee in eigenen Worten, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "46a478a7-268f-59b1-99d3-52608238d2e5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Plattform merkt sich, was die beiden lange anschauen oder wem sie folgen, und zeigt ihnen dann mehr davon, damit sie länger bleiben und mehr Werbung sehen. Jule könnte dadurch denken, dass späterer Beginn vor allem gut ist (besser lernen), und Nele, dass er eher Probleme macht (Bus verpassen), obwohl beide nur einen Teil der Diskussion sehen.",
+   "coach": [
+    "Das ist eine gute erste Erklärung. Du verbindest drei Dinge richtig: Das bisherige Verhalten der beiden beeinflusst die Auswahl, die Plattform hat wegen der Werbung ein Interesse daran, und jede bekommt nur einen Ausschnitt der Diskussion zu sehen.\n\nProbier das jetzt an einem neuen Fall aus.\n\n**Kann das alte Kino bleiben?**\nIn der erfundenen Stadt Birkenhafen soll das alte Kino abgerissen werden. Auf dem Grundstück könnte die Stadt Wohnungen bauen. Eine Gruppe Jugendlicher will das Kino als Treffpunkt erhalten. Entscheiden wird der Gemeinderat.\n\n- **Farid** folgt der Kinogruppe und schaut ihre Filme oft mehrmals an. Auf seinem Bildschirm erscheinen zuerst viele kurze Filme von gut besuchten Kinoabenden.\n- **Leni** liest häufig Beiträge über die Wohnungssuche. Ihr Feed beginnt mit Berichten von Menschen, die schon lange eine bezahlbare Wohnung suchen.\n\nAußerhalb des Feeds gibt es noch:\n- die **Website der Stadt** mit Bauplan und geschätzten Kosten,\n- die **örtliche Onlinezeitung** mit einem Artikel, für den sie die Kinogruppe und Menschen auf Wohnungssuche befragt hat,\n- eine **Onlinepetition** der Kinogruppe, mit der man den Erhalt des Kinos durch seine Unterschrift unterstützen kann.\n\n**Deine Aufgabe:**\n1. Welchen Eindruck vom Abriss könnten Farid und Leni jeweils gewinnen, und warum?\n2. Farid möchte gezielt die Sicht finden, die in seinem Feed zu kurz kommt. Wohin sollte er gehen? Begründe, warum gerade dieser Weg dafür besser taugt als die anderen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Eindruck vom Abriss**\n\n- **Farid:** Er könnte denken, dass das Kino sehr beliebt ist und viele gegen den Abriss sind. Er folgt der Kinogruppe und schaut die Filme mehrmals an, deshalb zeigt ihm der Feed vermutlich mehr davon. Gut besuchte Kinoabende sagen aber nicht, wie viele Leute in der Stadt das wirklich so sehen.\n- **Leni:** Sie könnte denken, dass der Abriss sinnvoll oder sogar dringend ist, weil viele lange eine Wohnung suchen. Sie liest oft solche Beiträge, also bekommt sie mehr davon.\n\n**2. Wohin Farid gehen sollte**\n\nZur örtlichen Onlinezeitung. Ihm fehlt die Sicht der Wohnungssuchenden, und für den Artikel wurden sie befragt, neben der Kinogruppe. So kann er beide Seiten vergleichen.\n\nDie anderen Wege taugen dafür weniger:\n- Die Website der Stadt zeigt Bauplan und Kosten. Das ist nützlich für die Fakten, aber dort erfährt er wahrscheinlich nicht, wie es den Wohnungssuchenden geht und warum ihnen das wichtig ist.\n- Die Petition kommt von der Kinogruppe und ist zum Unterschreiben da. Das ist dieselbe Seite, die er schon kennt.",
+   "coach": [
+    "Sehr gut, das Lernziel **„Die Auswahl in einem Nachrichtenfeed erklären“** ist gemeistert und gespeichert. 🎉\n\n- **Eindrücke:** Du erklärst für beide, wie ihr Verhalten die Auswahl lenkt und welches Bild vom Abriss daraus entstehen kann.\n- **Grenze des Feeds:** Stark ist dein Hinweis, dass gut besuchte Kinoabende nicht zeigen, wie die ganze Stadt denkt.\n- **Suchweg:** Du wählst die Onlinezeitung, weil dort die Wohnungssuchenden selbst befragt wurden, und begründest, warum Website und Petition weniger helfen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Eine neue Straße für Dornau?“**.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zum Feed?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a7156d91-0d2a-5fc7-89c5-8156f2c23897",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkartenübung zu „Was im Feed landet“ ist gestartet, mit **1 fälligen Karte**. Beantworte und bewerte sie direkt im Kartenfenster, ich zeige die Karte nicht hier im Chat.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es zur Abschlussaufgabe **„Eine neue Straße für Dornau?“**. Falls bei dir kein Kartenfenster zu sehen ist, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "de305408-5a9f-50ad-8097-5a73d03ae830",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 88,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine neue Straße für Dornau?\n\nDas ist die Abschlussaufgabe, sie läuft wie eine schriftliche Arbeit mit höchstens **12 Punkten**. Bearbeite alle Teile (A–D) allein und gib sie am besten zusammen in einer Nachricht ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nIn der erfundenen Stadt Dornau soll eine Umgehungsstraße den Verkehr um die Innenstadt herumführen. Die geplante Strecke führt durch Wiesen am Bach. Entschieden ist noch nichts. Auf der Website der Stadt stehen unter „Straßenplanung“ die Stellungnahmen der Gruppen, die bei einer öffentlichen Sitzung gesprochen haben.\n\n**Eine Nachricht im Klassenchat**\n\nBen schreibt unter seinem vollen Namen in einen Chat, den nur seine Klasse lesen kann.\n\n> „Ich helfe samstags in der einzigen Bäckerei am Markt. Die Inhaberin hat mir im Vertrauen erzählt, dass sie gegen die Umgehungsstraße ist. Sie befürchtet, dass dann weniger Leute auf der Durchfahrt anhalten und bei ihr einkaufen.“\n\nBen möchte das wirtschaftliche Problem auch in einem öffentlichen Beitrag ansprechen.\n\n**Zwei Feeds auf einer anderen Plattform**\n\nDie Plattform speichert für jedes Konto, welche Beiträge es öffnet und wie lange sie geöffnet bleiben. Oben stehen Beiträge, bei denen das Programm eine lange Betrachtungszeit erwartet. Beim Weiterblättern erscheint immer wieder Werbung. Für jede eingeblendete Anzeige bekommt die Plattform Geld.\n\n- Oben in **Alinas Feed** werben viele Filme der Gruppe „Ruhige Innenstadt“ mit Bildern von Lastwagen vor der Schule für die neue Straße. Die Folgen für die Bachwiesen kommen in ihrem Feed kaum vor.\n- Im Feed von **Cem** stehen oben viele Beiträge der Gruppe „Wiesen am Bach“. Sie zeigen, welche Wiesen für die Straße verschwinden würden, und werben gegen den Bau.\n\nZu den beiden Konten gehören diese früheren Datenspuren. Die Namen fehlen auf den Zetteln.\n\n- **Zettel Grün** nennt viele lange geöffnete Beiträge über Tiere auf den Bachwiesen.\n- **Zettel Blau** nennt viele lange geöffnete Beiträge über Verkehr auf Schulwegen.\n\n---\n\n**A.** Nenne eine persönliche Angabe über Ben aus dem Klassenchat. Erkläre, wie Menschen aus Dornau trotz des fehlenden Namens herausfinden könnten, von wem Ben berichtet. Welche persönliche Ansicht erfahren sie dann über diese Person? Gib außerdem an, wer Bens Nachricht im Chat direkt lesen kann.\n\n**B.** Schreibe für Ben einen öffentlichen Beitrag von höchstens drei Sätzen. Er soll die mögliche Folge für Geschäfte verständlich machen, ohne Bens Tätigkeit, die Inhaberin oder ihr Geschäft erkennbar zu machen. Begründe an einer konkreten Änderung, wie du die Person schützt. Erkläre außerdem, wie sicher sich die Folge anhand des Materials vorhersagen lässt.\n\n**C.** Geh von den beiden Feeds aus rückwärts. Ordne jedem Konto den Zettel zu, der am besten zur Auswahl passt. Erkläre für beide Konten den Weg von der Datenspur über die Auswahl bis zum Eindruck von der Straße. Erkläre auch, warum sich diese Art der Auswahl für die Plattform lohnt. Prüfe an einem Beispiel, ob die lange Öffnungszeit eines Beitrags Zustimmung beweist.\n\n**D.** Die Schülerzeitung will über die Meinung in Dornau berichten. Ein Mitglied schlägt vor: „Wir zählen in Alinas Feed die Beiträge für und gegen den Bau. Dann wissen wir, welche Seite in der Stadt die Mehrheit hat.“ Beurteile den Vorschlag mit zwei Gründen aus dem Material. Beschreibe dann einen konkreten Weg, auf dem die Redaktion unabhängig von Alinas Feed eine dort wenig sichtbare Position findet. Begründe, warum dieser Weg passt. Formuliere eine Frage, die die Redaktion mit dieser Position klären möchte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "46a478a7-268f-59b1-99d3-52608238d2e5"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Klassenchat**\n\n- **Persönliche Angabe über Ben:** Er hilft samstags in der einzigen Bäckerei am Markt.\n- **Wie man die Person findet:** Ihr Name fehlt zwar, aber es gibt nur eine Bäckerei am Markt. Wer aus Dornau ist, weiß also, wem sie gehört, oder kann das leicht herausfinden.\n- **Was man dann erfährt:** Die Inhaberin ist gegen die Umgehungsstraße. Das hatte sie Ben im Vertrauen erzählt.\n- **Wer direkt lesen kann:** nur Bens Klasse. Jemand könnte die Nachricht aber kopieren oder als Screenshot weiterschicken.\n\n**B. Öffentlicher Beitrag**\n\n„Bei der Planung der Umgehungsstraße sollten wir auch an die Geschäfte in der Innenstadt denken. Wenn weniger Leute durchfahren, halten dort vielleicht auch weniger zum Einkaufen an. Bitte prüft das, bevor entschieden wird.“\n\n- **Schutz durch eine Änderung:** Statt von der „einzigen Bäckerei am Markt“ spreche ich allgemein von „Geschäften in der Innenstadt“. Dadurch zeigt der Text nicht mehr auf ein bestimmtes Geschäft und seine Inhaberin. Auch dass Ben dort arbeitet und was sie ihm erzählt hat, fällt weg.\n- **Wie sicher ist die Folge?** Nicht sicher. Im Material steht nur eine Befürchtung, es gibt keine Zahlen oder Untersuchung. Es könnte auch sein, dass bei weniger Verkehr mehr Leute gern in der Innenstadt einkaufen.\n\n**C. Die beiden Feeds**\n\n- **Alina: Zettel Blau.** Sie hat viele Beiträge über Verkehr auf Schulwegen lange geöffnet. Das Programm erwartet deshalb, dass sie ähnliche Beiträge wieder lange ansieht, und setzt die Filme mit Lastwagen vor der Schule nach oben. Sie könnte den Eindruck bekommen, dass die Straße dringend nötig ist, damit Kinder sicher sind, und kaum Nachteile hat.\n- **Cem: Zettel Grün.** Er hat viele Beiträge über Tiere auf den Bachwiesen lange geöffnet. Deshalb stehen bei ihm die Beiträge von „Wiesen am Bach“ oben. Er könnte den Eindruck bekommen, dass die Straße vor allem Natur zerstört und man dagegen sein sollte.\n- **Warum es sich für die Plattform lohnt:** Wenn die Beiträge lange angesehen werden, blättern die Leute vermutlich länger weiter. Dann wird mehr Werbung eingeblendet, und für jede Anzeige bekommt die Plattform Geld.\n- **Beweist lange Öffnungszeit Zustimmung?** Nein. Cem könnte zum Beispiel einen Film *für* die Straße lange offen haben, weil er sich darüber ärgert und ihn genau prüft. Oder er hat das Handy einfach weggelegt.\n\n**D. Schülerzeitung**\n\n**Beurteilung:** Der Vorschlag taugt nicht, um die Mehrheit in Dornau zu bestimmen.\n1. Alinas Feed ist nach ihren Betrachtungszeiten ausgewählt. Er zeigt vor allem, was sie vermutlich lange ansieht, und die Folgen für die Bachwiesen kommen kaum vor.\n2. Gezählt würden Beiträge und nicht Menschen. Eine Gruppe wie „Ruhige Innenstadt“ kann viele Filme einstellen, ohne dass deshalb die meisten in der Stadt ihrer Meinung sind.\n\n**Anderer Weg:** Die Redaktion geht auf die Website der Stadt unter „Straßenplanung“ und liest dort die Stellungnahme der Gruppe „Wiesen am Bach“, falls diese bei der Sitzung gesprochen hat, sonst die einer anderen Gruppe, die sich zu den Wiesen äußert.\n\n**Warum das passt:** Die Seite hängt nicht davon ab, was Alina angesehen hat, und die Gruppen erklären dort ihre Position selbst. Es sind aber nur die Gruppen, die gesprochen haben, also erfährt man auch so nicht, wie die Mehrheit denkt.\n\n**Frage:** „Welche Folgen hätte die geplante Strecke genau für die Bachwiesen, und gibt es eine Lösung, die die Schulwege entlastet und die Wiesen schont?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 Die Abschlussaufgabe **„Eine neue Straße für Dornau?“** ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Klassenchat** | 3/3 | Du zeigst, wie die einzige Bäckerei am Markt zur Inhaberin führt und damit ihre vertrauliche Ablehnung der Straße offenlegt. Du nennst auch, dass nur die Klasse direkt mitliest. |\n| **B. Öffentlicher Beitrag** | 3/3 | Drei Sätze, die Folge ist verständlich, und alle Hinweise auf Ben und die Inhaberin sind weg. Du begründest auch, warum die Folge nur eine Befürchtung ist. |\n| **C. Feeds** | 3/3 | Zettel richtig zugeordnet, der Weg von der Datenspur zum Eindruck ist für beide erklärt, ebenso der Werbenutzen. Dein Beispiel zeigt, dass lange Öffnungszeit keine Zustimmung beweist. |\n| **D. Schülerzeitung** | 3/3 | Zwei tragfähige Gründe, ein konkreter und begründeter Weg außerhalb von Alinas Feed und eine passende Frage. |\n\n**Zum Vergleich mit der Musterlösung**\n- **D, erster Grund:** Dort wird zusätzlich auf Cem verwiesen: Bei ihm stehen ganz andere Beiträge oben. Je nachdem, wessen Feed man auszählt, käme also etwas Gegensätzliches heraus. Das ist ein anschauliches Argument, das du ergänzen könntest.\n- **D, anderer Weg:** Falls „Wiesen am Bach“ nicht auf der Website vertreten ist, schlägt die Musterlösung vor, deren Gruppenkonto direkt aufzurufen. Dein Ausweichweg über eine andere Gruppe, die sich zu den Wiesen äußert, funktioniert auch.\n\nAls Nächstes käme **„Kritik, Beleidigung und Cybermobbing unterscheiden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Abschlussaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+      "expectedStateVersion": 90,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fba3f8a6-7fc5-51f1-89ed-7e79257dd2e8",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "46a478a7-268f-59b1-99d3-52608238d2e5"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 14.1
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kritik, Beleidigung und Cybermobbing unterscheiden\n\nNach dem Feed geht es jetzt darum, wie Menschen im Netz miteinander reden: Was muss man aushalten, wo ist eine Grenze erreicht, und was kann man dann tun?\n\n**Ein Beispiel:** Nora schlägt im Schulforum vor, das Mittagessen nur noch per App zu bestellen. Darauf kommen diese Antworten:\n\n1. „Der Plan ist völlig daneben. Ohne Smartphone kann ich dann kein Essen bestellen.“\n2. „Nora, du bist einfach zu blöd, irgendetwas zu planen.“\n\nEinige Tage später beschimpft eine Gruppe Nora jeden Abend, auch unter ihren Beiträgen zu ganz anderen Themen. Nora öffnet das Forum kaum noch.\n\n**Was meinst du?**\n- Worin unterscheiden sich die beiden Antworten?\n- Was ist nach einigen Tagen neu hinzugekommen?\n\nSchreib deine erste Idee in eigenen Worten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30157b81-78ff-5396-97d7-998e7c3cc49a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46a478a7-268f-59b1-99d3-52608238d2e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

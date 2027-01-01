@@ -1,0 +1,697 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "1b1bc6cf-5ff7-5767-b405-1735bdefafd4",
+ "label": "protecting-young-people-in-the-media",
+ "title": "Jugendschutz in Medien",
+ "taskId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+ "contentSha256": "sha256:0fb227bb295325684a988db3e607732568f1f0154cd506eee4a1c18379aad146",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "forms-of-protest",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 163,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/autopilot/walk-autopilot-transcript-163.json",
+   "finalSha256": "sha256:e2763c5132d728f8ba1cdb05fe925c48274ec9b5973fc7f63d16df212cc9cec4",
+   "sha256": "sha256:25d968859276eb674b113eafaeaa09426baa739bbf4194541cc03b2d64f16509",
+   "bytes": 713041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+   "chosenBy": "backend",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+     "completed": true,
+     "turn": 52,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 11,
+   "stoppedAtGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4d23b895f50eaa27682769ff96120edc3567986b1e159497a912ec4a7418d0bc",
+    "rubricRevision": "sha256:f272966923e0d7957ac72650970916acfa04c6f2af0128375edac54119210e22",
+    "fingerprint": "sha256:8e083a73ada7e5e1f43f4e27a74ded8cb61edc8e21088424d30f94d2ffabf761",
+    "passedAt": "2027-01-01T12:25:58.129866Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 53,
+   "taskCoverage": 1,
+   "handedInTurn": 54,
+   "evaluatedInTurn": 54,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 54,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 54,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4d23b895f50eaa27682769ff96120edc3567986b1e159497a912ec4a7418d0bc",
+    "rubricRevision": "sha256:f272966923e0d7957ac72650970916acfa04c6f2af0128375edac54119210e22",
+    "fingerprint": "sha256:8e083a73ada7e5e1f43f4e27a74ded8cb61edc8e21088424d30f94d2ffabf761",
+    "passedAt": "2027-01-01T12:25:58.129866Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+   "toTitle": "Ein politisches Organ vor Ort untersuchen",
+   "to": {
+    "block": "exploring-local-politics",
+    "unitId": "c0e3d268-0746-538c-8b40-cf06f54fb896"
+   },
+   "turn": 54,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:23:38.818Z",
+   "endedAt": "2027-01-01T12:24:07.575Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:24:08.507Z",
+   "endedAt": "2027-01-01T12:26:05.698Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ff1a42a1-506f-5f95-aae5-203af2eed1eb": "Regeln des Jugendmedienschutzes beurteilen",
+  "5f00206a-3648-571a-a0c4-4092e2bbc757": "Wer darf im Wolkenhafen mitspielen?",
+  "f250bce0-045e-59ee-b782-fae30e1ba695": "Ein politisches Organ vor Ort untersuchen",
+  "ae787cc8-4a44-59d2-9977-ac16d7a0685a": "Ein Schwimmbad und ein Flugplatz am Grenzfluss"
+ },
+ "cost": {
+  "coachUsd": 0.5497,
+  "learnerUsd": 0.1489,
+  "totalUsd": 0.6986
+ },
+ "startedAt": "2027-01-01T12:23:38.818Z",
+ "finishedAt": "2027-01-01T12:26:05.698Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Was die Zusammenarbeit ermöglicht**\n- Allein kann Brückfeld nur das Dach bezahlen und Sandwerth nur die Wasseranlage. Für die Wiedereröffnung braucht es beides, also ergänzen sich die Beiträge.\n- Zeit im Wasser im Landesinneren: 125 − 75 − 15 = **35 Minuten**\n- Zeit im Wasser in Brückfeld: 65 − 15 − 15 = **35 Minuten**\n- Zeitgewinn für andere Fächer: 125 − 65 = **60 Minuten je Schwimmtag**. Probe: 75 − 15 = 60 Minuten weniger Weg.\n- Die kürzere Fahrt bringt also nicht mehr Schwimmzeit, sondern mehr Zeit für andere Fächer. Das gilt nur, wenn Brückfeld die Zeiten freigibt und eine passende Aufsicht da ist.\n\n**B. Aufsicht**\n\nNötig sind zwei Anerkennungen: die vom Bad und die vom Schulamt der Stadt, aus der die Klasse kommt.\n- **Jule** darf Brückfelds Klasse betreuen, hat also die Anerkennung vom Bad und vom Schulamt Brückfeld. Sandwerths Klasse darf sie nicht betreuen. Da sie die vom Bad schon hat, fehlt ihr die vom Schulamt Sandwerth.\n- **Karim** hat die Anerkennung vom Bad und vom Schulamt Sandwerth. Ihm fehlt die vom Schulamt Brückfeld.\n- **Problem:** Im Plan hat jeder Tag nur eine Person. Montags darf Sandwerths Stunde deshalb nicht betreut werden, dienstags Brückfelds Stunde nicht. Weil die Klassen nicht wechseln können, würde jeweils eine Stunde ausfallen.\n\n| Tag | Stunde Brückfeld | Stunde Sandwerth |\n|---|---|---|\n| Montag | Jule | Karim |\n| Dienstag | Jule | Karim |\n\nBeide übernehmen je 2 Stunden, und alle 4 Stunden sind erlaubt besetzt.\n\n**C. Die Stellungnahmen**\n\n*Stadtratsmitglied:*\n- Weg: Die Menschen in Brückfeld sollen schlafen können. Deshalb gibt es die Schulzeiten nur bei späterem Start. Sandwerth will den kurzen Weg, schließt sich also dem Widerspruch an, und gemeinsam setzt man den späten Start durch.\n- Unausgesprochene Annahme: Sandwerth ist der kurze Weg wichtiger als die pünktlichen Ersatzteile.\n- Prüfung: Das ist zweifelhaft. Die Teile werden dringend gebraucht, und Sandwerth kann weiter ins Landesinnere fahren, mit gleich viel Zeit im Wasser. Es verliert aber 60 Minuten je Schwimmtag.\n\n*Vertreterin der Betriebe:*\n- Weg: Die Betriebe wollen pünktlich liefern, also soll der Flug früh bleiben. Als Ausgleich gibt es Fenster für Brückfeld und Schulzeiten für Sandwerth, weil es mitbezahlt hat.\n- Unausgesprochene Annahme: Mit den Fenstern ist den Betroffenen in Brückfeld geholfen.\n- Prüfung: Das stimmt nur zum Teil. Die Fenster gibt es nur im Uferquartier, das Parkviertel wird weiter geweckt. Auch gelten die Zeiten nicht automatisch ab dem ersten Tag, weil Brückfeld laut Vereinbarung vor jedem Halbjahr entscheidet.\n\n*Gemeinsamer Widerspruch:* Er kann der Forderung mehr Gewicht geben. Er entscheidet aber nichts, denn allein die Luftfahrtbehörde von Ost bestimmt die Startzeit. Sie muss Brückfeld nur anhören.\n\n*Sperre:* Sie trifft unmittelbar Sandwerths Schulklassen, nicht die Behörde und nicht die Betriebe. Die Klassen müssten weiter ins Landesinnere fahren und hätten je Schwimmtag 60 Minuten weniger für andere Fächer.\n\n**D. Meine Vereinbarung für das kommende Jahr**\n1. Brückfeld sagt schon jetzt die Schulzeiten für beide Halbjahre zu, unabhängig von der Startzeit. Es gilt der neue Einsatzplan.\n2. Das gemeinsame Geld geht verbindlich in den **Lastwagen**, egal wie die Behörde entscheidet.\n3. Beide Städte schlagen der Behörde gemeinsam den späteren Start vor.\n\n**Maßstab:** Der Nachtschlaf möglichst aller Betroffenen geht vor Schnelligkeit, solange der Schaden für die Lieferungen begrenzt wird. Wer geweckt wird, kann dem kaum ausweichen.\n\n| | Was erreicht wird | Was als Nachteil bleibt |\n|---|---|---|\n| Später Start | Beide Viertel schlafen, die am Abend fertigen Teile kommen pünktlich, die Schulzeiten gelten | Nachts fertige Teile kommen einen Tag später |\n| Früher Start | Alle Teile kommen pünktlich, die Schulzeiten gelten | Beide Viertel werden geweckt, das Geld für den Lastwagen hat nichts gebracht |\n\n**Abwägung:**\n- Für den späten Start spricht, dass Menschen in *beiden* Vierteln geweckt werden.\n- Für den frühen Start spricht, dass die Teile dringend gebraucht werden und es nur einen Anschlussflug gibt. Der Lastwagen fängt das nur teilweise auf.\n- Für die Fenster spricht, dass sie im Uferquartier auch bei frühem Start sicher helfen. Sie helfen aber nicht im Parkviertel.\n\nSandwerth kann zustimmen, weil es feste Schulzeiten bekommt und ein Teil der Lieferungen gesichert ist. Brückfeld kann zustimmen, weil es Unterstützung für den Schlaf in beiden Vierteln bekommt.\n\n**Stärkster Einwand:** „Bleibt der Flug früh, hat Brückfeld gar keinen Lärmschutz. Mit den Fenstern wäre wenigstens das Uferquartier sicher geschützt.“\nAntwort: Das stimmt, dieses Risiko gehe ich ein. Dafür besteht die Chance, beide Viertel zu schützen, und die Fenster hätten das Parkviertel ganz leer ausgehen lassen. Weil der Lastwagen den Schaden eines späten Starts verkleinert, kann der gemeinsame Vorschlag die Behörde eher überzeugen. Sicher ist das aber nicht.\n\n**Änderung der Umstände:** Wenn fast alle dringenden Teile erst nachts fertig würden, könnte der Lastwagen kaum helfen. Dann würde ich die Fenster wählen, den frühen Start mittragen und für das Parkviertel weiter nach einer Lösung suchen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Damit ist „Ein Schwimmbad und ein Flugplatz am Grenzfluss“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zusammenarbeit | 3 / 3 | Beide Beiträge sind für die Wiedereröffnung nötig. Du hast mit je 35 Minuten im Wasser belegt, dass die gesparten 60 Minuten anderen Fächern zugutekommen. |\n| **B** Aufsicht | 3 / 3 | Du hast aus erlaubten und ausgeschlossenen Einsätzen auf die Anerkennungen geschlossen, das Problem erklärt und einen passenden Plan erstellt. |\n| **C** Stellungnahmen | 3 / 3 | Für beide hast du den Weg vom Interesse zum Vorschlag rekonstruiert und je eine Annahme geprüft. Du hast auch Anhörung und Entscheidung sauber getrennt. |\n| **D** Vereinbarung | 3 / 3 | Deine Vereinbarung deckt beide Startzeiten ab, hat einen begründeten Maßstab und beantwortet den Einwand. Sie hält auch die vorab bindende Geldentscheidung ein. |\n\n**Vergleich mit der Musterlösung**\n- Dein Vorschlag (Lastwagen und gemeinsamer Einsatz für den späten Start) entspricht der ersten Lösung dort.\n- Genauso gut begründbar wäre das Gegenteil: Fenster und früher Start. Der Maßstab wäre dann, was die Städte mit eigenen Mitteln sicher erreichen können, ohne auf die Behörde angewiesen zu sein.\n\n**Kleine Anregung ohne Punktabzug:** In A kannst du den Nutzen für jede Stadt ausdrücklich nennen: Brückfeld bekommt sein Hallenbad zurück, Sandwerth Schwimmunterricht in der Nähe.\n\nAls Nächstes käme **„Regeln des Jugendmedienschutzes beurteilen“**. Ist es für dich in Ordnung weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae787cc8-4a44-59d2-9977-ac16d7a0685a",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 31.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regeln des Jugendmedienschutzes beurteilen\n\n**Ein erfundener Fall:** Den Krimi „Die Nachtwache“ gibt es als Film und als Onlinespiel, mit derselben Geschichte und denselben Bildern. Der **Film** ist **ab 12** freigegeben, das **Spiel** erst **ab 16**.\n\nIm Spiel muss deine Gruppe auch nachts Wache halten. Wer sich nicht rechtzeitig anmeldet, verliert den Fortschritt der ganzen Gruppe.\n\nIm Jugendschutzgesetz heißt es dazu in § 14 Absatz 1:\n\n> „Filme und Spielprogramme dürfen nicht für Kinder und Jugendliche freigegeben werden, wenn sie für Kinder und Jugendliche in der jeweiligen Altersstufe entwicklungsbeeinträchtigend sind.“\n\n„Entwicklungsbeeinträchtigend“ heißt: Das Angebot kann es jungen Menschen erschweren, selbstständig und verantwortlich mit anderen zu leben.\n\n**Was meinst du:** Warum könnte das Spiel strenger eingestuft sein als der Film, obwohl man dieselben Bilder sieht? Und wovor sollen Jugendliche dabei geschützt werden?\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f250bce0-045e-59ee-b782-fae30e1ba695"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim Spiel sieht man nicht nur zu, sondern handelt selbst, und die Nachtwache mit Fortschrittsverlust für die ganze Gruppe setzt Druck, auch nachts online zu sein. Davor sollen Jugendliche geschützt werden, weil das Schlaf, Schule und die freie Entscheidung, wann man aufhört, beeinträchtigen kann.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du erklärst den Unterschied mit dem **eigenen Handeln** und dem **Druck durch die Gruppe**, nicht mit den Bildern, und sagst auch, was darunter leiden kann. Solche Risiken durch Spielfunktionen darf die zuständige Stelle nach § 10b JuSchG mitprüfen. Ob der Druck tatsächlich so wirkt, müsste man allerdings beobachten.\n\nJetzt geht es darum, ob der Schutz **angemessen** ist und **in der Praxis funktioniert**. Für den Zugang gilt § 5 Absatz 1 Jugendmedienschutz-Staatsvertrag: Bei entwicklungsbeeinträchtigenden Angeboten müssen Anbieter dafür sorgen, dass\n\n> „[…] Kinder oder Jugendliche der betroffenen Altersstufen sie üblicherweise nicht wahrnehmen.“\n\nDer Anbieter der „Nachtwache“ (ab 16) macht dazu diesen Vorschlag:\n\n1. Beim ersten Start erscheint die Frage „Bist du mindestens 16?“. Wer auf „Ja“ klickt, kann auf diesem Gerät ab dann immer spielen.\n2. Von 22 bis 6 Uhr wird das Spiel für **alle** gesperrt, auch für Erwachsene. In dieser Zeit geht kein Fortschritt verloren.\n\n**Deine Aufgabe:** Beurteile beide Maßnahmen einzeln:\n\n- Lässt sie sich praktisch durchsetzen? Wie könnte man das überprüfen?\n- Ist sie für die Betroffenen angemessen? Nenne deinen Maßstab und wäge ab, wer dadurch was gewinnt oder verliert.\n\nWenn du eine Maßnahme für ungeeignet hältst, schlag gern eine bessere vor."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch nicht abgeschlossen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regeln des Jugendmedienschutzes beurteilen\n\n**Der Fall (erfunden):** „Die Nachtwache“ ist ein Krimi, den es als Film und als Onlinespiel gibt. Geschichte und Bilder sind gleich. Der Film ist **ab 12** freigegeben, das Spiel erst **ab 16**. Im Spiel muss die Gruppe auch nachts Wache halten. Wer sich nicht rechtzeitig anmeldet, verliert den Fortschritt der ganzen Gruppe.\n\n**Die Regel** (§ 14 Absatz 1 Jugendschutzgesetz):\n\n> „Filme und Spielprogramme dürfen nicht für Kinder und Jugendliche freigegeben werden, wenn sie für Kinder und Jugendliche in der jeweiligen Altersstufe entwicklungsbeeinträchtigend sind.“\n\n„Entwicklungsbeeinträchtigend“ heißt: Das Angebot kann es jungen Menschen erschweren, selbstständig und verantwortlich mit anderen zu leben.\n\nBei einem Spiel kommt etwas hinzu: Nach § 10b Absatz 3 prüft die zuständige Stelle, ob trotz Schutzmaßnahmen erhebliche Risiken bleiben.\n\n**Deine erste Idee:** Warum könnte das Spiel eine höhere Altersfreigabe bekommen als der Film, obwohl man dasselbe sieht? Wovor sollen Jugendliche hier geschützt werden?\n\nEin erster Gedanke in ein paar Sätzen reicht. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f250bce0-045e-59ee-b782-fae30e1ba695"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es liegt daran, dass man beim Spiel nicht nur zuschaut, sondern selbst handeln muss: Wegen der Nachtwachen und weil sonst der Fortschritt der ganzen Gruppe weg ist, entsteht Druck, nachts online zu sein. Jugendliche sollen also vermutlich vor Schlafmangel, Gruppenzwang und exzessivem Spielen geschützt werden, nicht vor den Bildern selbst.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Der Druck entsteht durch das, was das Spiel von dir **verlangt**. Wer aussteigt, schadet der ganzen Gruppe, und darunter kann der Schlaf leiden.\n\nZwei Ergänzungen:\n\n- Die Bilder sind nicht egal, auch die Freigabe des Films ab 12 beruht ja auf einer Prüfung. Beim Spiel kommt die Funktion mit dem Gruppenverlust *zusätzlich* hinzu.\n- Ob sie wirklich zu exzessivem Spielen führt, ist zunächst eine begründete Befürchtung. Das müsste man beobachten.\n\n**Jetzt bist du dran: Wirkt der Schutz auch in der Praxis?**\n\nNach § 5 Jugendmedienschutz-Staatsvertrag müssen Anbieter bei entwicklungsbeeinträchtigenden Angeboten dafür sorgen, dass „[…] Kinder oder Jugendliche der betroffenen Altersstufen sie üblicherweise nicht wahrnehmen.“ Dafür können sie zum Beispiel den Zugang wesentlich erschweren.\n\nDer Anbieter der „Nachtwache“ verlangt beim **ersten** Start einen Elterncode. Ein Test zeigt: Haben die Eltern ihn einmal eingegeben und wird das Spiel am selben Gerät neu gestartet, kommt keine neue Abfrage. Auf dem Gerät spielt auch das 13-jährige Kind der Familie.\n\nEine Elterngruppe fordert deshalb: **Das Spiel soll für alle von 22 bis 6 Uhr gesperrt sein.** Der Fortschritt bleibt dabei erhalten.\n\nBeurteile beides:\n\n1. Ist der einmalige Elterncode in diesem Fall ein wirksamer Schutz?\n2. Ist die nächtliche Sperre angemessen und praktisch durchsetzbar? Denk an die verschiedenen Betroffenen, nenne deinen Maßstab und entscheide dich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Der einmalige Elterncode**\n\nMein Maßstab ist der Satz aus § 5: Kinder der betroffenen Altersstufe sollen das Angebot *üblicherweise* nicht wahrnehmen.\n\nDas ist hier nicht erfüllt. Nach der ersten Eingabe kommt am selben Gerät keine Abfrage mehr, also kann das 13-jährige Kind einfach starten, obwohl das Spiel erst ab 16 ist. Das ist kein seltener Trick, sondern der normale Ablauf in einer Familie mit gemeinsamem Gerät. Der Code ist deshalb **nicht wirksam**. Besser wäre eine Abfrage bei jedem Start oder getrennte Profile, bei denen nur das freigeschaltete Profil spielen kann.\n\n**2. Die Sperre von 22 bis 6 Uhr für alle**\n\nMein Maßstab: Ist sie geeignet, erforderlich (gibt es kein milderes, ähnlich wirksames Mittel?) und angemessen für die Betroffenen?\n\n- **Geeignet:** Ja. Wenn nachts niemand spielen kann und der Fortschritt bleibt, fällt der Druck zur Nachtwache weg. Vor exzessivem Spielen am Tag schützt sie aber nicht.\n- **Erforderlich:** Eher nein. Man könnte den Gruppenverlust bei verpasster Anmeldung abschaffen oder die Nachtsperre nur für Konten von Minderjährigen einrichten.\n- **Angemessen:** Jugendliche und ihre Eltern hätten einen Vorteil beim Schlaf. Erwachsene, z. B. jemand im Schichtdienst, dürften aber nachts nicht spielen, obwohl der Jugendschutz sie gar nicht betrifft. Auch der Anbieter wird stark eingeschränkt.\n- **Durchsetzbar:** Technisch leicht, wenn der Anbieter nachts seine Server abschaltet. Schwierig könnte es bei ausländischen Anbietern oder anderen Zeitzonen werden. Eine Sperre nur für Minderjährige bräuchte eine verlässliche Alterskontrolle.\n\n**Mein Urteil:** Die Sperre für alle lehne ich ab, weil sie unverhältnismäßig ist. Ich würde stattdessen verlangen, dass nachts kein Fortschritt verloren gehen kann, und dazu den Zugang bei jedem Start prüfen. Anders würde ich vielleicht entscheiden, wenn Beobachtungen zeigen, dass viele Jugendliche trotzdem nachts spielen.",
+   "coach": [
+    "**Das Lernziel „Regeln des Jugendmedienschutzes beurteilen“ hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n**Was stark war:**\n- Du hast den Elterncode am Wortlaut von § 5 („üblicherweise“) gemessen und mit dem gemeinsamen Familiengerät begründet.\n- Bei der Nachtsperre hast du Eignung, Erforderlichkeit und Angemessenheit sauber getrennt.\n- Du hast die Erwachsenen als Betroffene mitgedacht und gesagt, welche Beobachtung dein Urteil ändern könnte.\n\n**Zum Schärfen:**\n- Getrennte Profile helfen nur, wenn das Kind nicht einfach ins freigeschaltete Profil wechseln kann. Das Elternprofil bräuchte also selbst einen Code.\n- Dass die Abschaffung des Gruppenverlusts „ähnlich wirksam“ ist wie eine Sperre, ist eine Annahme. Ohne Verlust kann man trotzdem nachts weiterspielen wollen. Dein Beobachtungsvorbehalt setzt genau hier an.\n\nAls Nächstes steht die Prüfung **„Wer darf im Wolkenhafen mitspielen?“** an (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab. Rückmeldung gibt es erst danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ff1a42a1-506f-5f95-aae5-203af2eed1eb",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer darf im Wolkenhafen mitspielen?\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile (A–D) allein und gib sie zusammen in einer vollständigen Abgabe ab. Rückmeldung bekommst du erst danach.\n\n---\n\n## Material zum erfundenen Onlinespiel „Wolkenhafen“\n\nTeams bauen fliegende Schiffe. Die Bilder sind harmlos. Die zuständige oberste Landesbehörde hat das Spiel ab 16 Jahren freigegeben. Ein Absatz ihrer Begründung fehlt.\n\nEin Test mit Jugendlichen im Alter von 14 bis 17 Jahren ergab Folgendes. Die Ergebnisse sind nicht nach Alter getrennt. Beide Funktionen gehören dauerhaft zum Spiel.\n\n- Im offenen Chat planen die Teams ihre Flugrouten. Fremde fragten wiederholt nach Wohnanschriften. Einige Jugendliche sperrten die Absender, ohne zu antworten. Eine Sperre verhindert weitere Nachrichten dieser Person.\n- Gegen echtes Geld gibt es verschlossene Kaufkisten. Der Preis jeder Kiste ist sichtbar. Erst nach dem Kauf zeigt sich, welches Segel darin liegt. Das Spiel meldet im Chat jeden Gewinn eines seltenen Sternensegels. Alle anderen Ergebnisse bleiben unsichtbar. Manche Jugendliche kauften trotz eines Warnhinweises immer weitere Kisten, weil sie das Sternensegel suchten.\n\nDas Spiel ist rund um die Uhr zugänglich. Beim Start steht deutlich „ab 16“. Wer ein niedrigeres Alter eingibt, wird abgewiesen. Die Eingabe lässt sich sofort beliebig ändern. Weitere Zugangshürden und ein auslesbares Alterskennzeichen gibt es nicht.\n\nZwei Nachrichten werben mit denselben Worten: „Überzeugt die Eltern eurer Teammitglieder, den Hafenpass zu kaufen!“ Rot geht ausschließlich an Jugendliche im Alter von 16 und 17 Jahren, Blau ausschließlich an erwachsene Teamleitungen.\n\n## Zwei Stellungnahmen zur Anhörung über den Jugendmedienschutz\n\n**Ein Verband von Spieleanbietern schreibt:**\n\n> „Wer sein Alter ehrlich angibt, kommt zu jung nicht ins Spiel. Zusammen mit der sichtbaren Altersgrenze genügt das dem Gesetz. Weitere Hürden treffen ganze Teams, wenn ein Mitglied beim Start hängen bleibt. Im Test haben Jugendliche selbst Kontakte gesperrt. Geben wir ihnen Hinweise und lassen wir sie entscheiden.“\n\n**Eine Jugendschutzstelle schreibt:**\n\n> „An jeder Kiste steht der Preis. Doch wer weiß vor dem ersten Kauf, wie teuer das ersehnte Segel am Ende wird? Manche haben trotz Warnung weitergekauft. Der Schutz gehört ins Spiel selbst. Solange der Anbieter solche Kaufanreize bestehen lässt, sollte er vor jedem Spielstart einen verlässlichen Altersnachweis verlangen.“\n\n## Auszüge aus den Regeln\n\n**Jugendschutzgesetz, § 14 Absatz 1:** „Filme und Spielprogramme dürfen nicht für Kinder und Jugendliche freigegeben werden, wenn sie für Kinder und Jugendliche in der jeweiligen Altersstufe entwicklungsbeeinträchtigend sind.“\n\n**Nach § 10b Absatz 2** können Umstände der Nutzung berücksichtigt werden, „[…] wenn diese auf Dauer angelegter Bestandteil des Mediums sind und eine abweichende Gesamtbeurteilung über eine Kennzeichnung nach § 14 Absatz 2a hinaus rechtfertigen.“\n\n**§ 10b Absatz 3:** „Insbesondere sind nach konkreter Gefahrenprognose als erheblich einzustufende Risiken für die persönliche Integrität von Kindern und Jugendlichen, die im Rahmen der Nutzung des Mediums auftreten können, unter Einbeziehung etwaiger Vorsorgemaßnahmen im Sinne des § 24a Absatz 1 und 2 angemessen zu berücksichtigen.“\n\n**Jugendmedienschutz-Staatsvertrag, § 5 Absatz 1:** Anbieter müssen dafür sorgen, dass „[…] Kinder oder Jugendliche der betroffenen Altersstufen sie üblicherweise nicht wahrnehmen.“ Gemeint sind Angebote, die deren Entwicklung beeinträchtigen können. Nach Absatz 3 Nummer 1 und 2 gilt vereinfacht: Der Anbieter kann den Zugang verhindern oder wesentlich erschweren. Er kann auch ein Alterskennzeichen verwenden, das geeignete Jugendschutzprogramme auslesen können.\n\n**Nach § 6 Absatz 2 Nummer 2 desselben Staatsvertrags** darf Werbung nicht „[…] Kinder oder Jugendliche unmittelbar auffordern, ihre Eltern oder Dritte zum Kauf der beworbenen Waren oder Dienstleistungen zu bewegen, […]“.\n\n---\n\n## Aufgaben\n\n**A.** Prüfe für beide Nachrichten, ob das Verbot aus § 6 Absatz 2 Nummer 2 greift. Begründe dein Ergebnis jeweils mit dem Wortlaut und dem Empfängerkreis. Erkläre, wovor das Verbot Jugendliche schützen soll. Zitiere die entscheidenden Wörter der Werbung.\n\n**B.** Rekonstruiere den fehlenden Absatz der Landesbehörde. Begründe mit §§ 10b und 14, warum die beiden Funktionen trotz der Schutzmaßnahmen mehr als einen Zusatzhinweis nach § 14 Absatz 2a rechtfertigen können. Erkläre dabei, wie sich der Kaufanreiz durch das Zusammenspiel beider Funktionen selbst verstärken könnte. Trenne Beobachtung und Vermutung. Ergibt sich die genaue Altersstufe aus den Vorschriften allein? Formuliere zusätzlich einen kurzen Hinweis für die Spielbeschreibung, der beide Gefahren nennt.\n\n**C.** Erschließe aus jeder Stellungnahme, welche Verantwortung sie Jugendlichen und Anbietern zuschreibt und welche unausgesprochene Annahme über Jugendliche ihre Begründung trägt. Prüfe beide Argumentationen an den Testbeobachtungen und an § 5. Entscheide getrennt, ob der Betreiber seine Pflicht erfüllt und ob es in diesem Fall angemessen ist, dass das Gesetz eine wesentliche Erschwerung genügen lässt. Wäge für das zweite Urteil die stärksten gegensätzlichen Gründe ab. Nenne außerdem eine Grenze der Aussagekraft des Tests für die Altersgruppe unter 16 Jahren.\n\n**D.** Entwirf für Jugendliche im Alter von 16 und 17 Jahren eine Regelung für Chat und Kaufkisten nach dem Spielstart. Wähle und begründe selbst einen Maßstab für deine Entscheidung. Verbinde mindestens drei Angaben aus dem Material, die bei deiner Entscheidung in verschiedene Richtungen weisen. Prüfe die Durchsetzbarkeit deiner Regelung an einem selbst erdachten Versuch, sie zu umgehen. Beantworte den stärksten Einwand gegen deinen Entwurf. Nenne zum Schluss eine konkrete Beobachtung, die dich veranlassen würde, ihn zu ändern."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Wer darf im Wolkenhafen mitspielen?\n\n## A. Die beiden Werbenachrichten\n\nEntscheidende Wörter: **„Überzeugt die Eltern eurer Teammitglieder, den Hafenpass zu kaufen!“**\n\n**Rot (16 und 17 Jahre): Das Verbot greift.**\n- Die Empfänger sind noch minderjährig, also Jugendliche.\n- „Überzeugt …!“ ist eine unmittelbare Aufforderung in Befehlsform.\n- Sie sollen „die Eltern“ zum Kauf bewegen. Eltern und Dritte sind im Wortlaut erfasst.\n- Dass das Spiel ab 16 freigegeben ist, ändert daran nichts.\n\n**Blau (erwachsene Teamleitungen): Das Verbot greift nicht.**\nDie Wörter sind gleich, aber es werden weder Kinder noch Jugendliche aufgefordert. Das gilt, solange die Nachricht wirklich nur Erwachsene erreicht. Bei der leicht änderbaren Altersangabe wäre ich da nicht sicher.\n\n**Schutzzweck:** Jugendliche sollen nicht als Verkäufer gegenüber Eltern eingesetzt werden. Ihre geringere Erfahrung und der Gruppendruck sollen nicht ausgenutzt werden, und es sollen keine Konflikte entstehen, weil das Team „den Pass braucht“.\n\n## B. Der fehlende Absatz der Landesbehörde\n\n> „Die Bilder des Spiels sind für sich genommen harmlos. Der offene Chat und die kostenpflichtigen Kaufkisten sind jedoch auf Dauer angelegte Bestandteile. Im Test fragten Fremde wiederholt nach Wohnanschriften. Daraus ergibt sich ein erhebliches Risiko für die persönliche Integrität. Die Sperrfunktion wirkt erst, nachdem der Kontakt schon stattgefunden hat, und nur gegen diese eine Person. Manche Jugendliche kauften trotz Warnhinweis immer weiter. Ein bloßer Zusatzhinweis reicht deshalb nicht, das Spiel wird ab 16 freigegeben.“\n\n**Begründung:** Nach § 10b Abs. 2 dürfen dauerhafte Nutzungsumstände eine abweichende Gesamtbeurteilung über einen Hinweis hinaus rechtfertigen. § 10b Abs. 3 verlangt, erhebliche Integritätsrisiken unter Einbeziehung der Vorsorge zu berücksichtigen. Das passt vor allem zum Chat, die Kaufkisten würde ich eher unter Abs. 2 fassen. Nach § 14 Abs. 1 darf dann nicht für eine Altersstufe freigegeben werden, die dadurch beeinträchtigt wird.\n\n**Selbstverstärkung:**\n- *Beobachtet:* Nur Sternensegel werden im Chat gemeldet, und manche kauften immer weiter.\n- *Vermutet:* Man sieht nur Gewinne und keine Nieten und hält das Segel deshalb für häufiger, als es ist. Also kauft man mehr Kisten. Mehr Käufe führen zu mehr Gewinnmeldungen, und diese regen wieder andere zum Kauf an. Ob die Meldungen wirklich die Ursache der Käufe sind, zeigt der Test nicht.\n\n**Genaue Altersstufe:** Sie ergibt sich nicht allein aus den Vorschriften. Diese nennen die Kriterien, aber ob 16 oder eine andere Stufe richtig ist, verlangt eine Einschätzung der Gefahr und der Reife.\n\n**Hinweis für die Spielbeschreibung:** „Offener Chat: Fremde können dich kontaktieren und nach persönlichen Daten fragen. Kaufkisten gegen echtes Geld mit Zufallsinhalt: Du kannst viel ausgeben, ohne das gewünschte Segel zu bekommen.“\n\n## C. Die Stellungnahmen\n\n**Anbieterverband**\n- *Verantwortung:* Jugendliche sollen ehrlich sein und selbst entscheiden. Anbieter sollen nur kennzeichnen und Hinweise geben.\n- *Annahme:* Jugendliche geben ihr Alter richtig an, erkennen Risiken und handeln dann vernünftig.\n- *Prüfung:* Die Eingabe lässt sich sofort ändern, das ist keine Hürde. Einige sperrten Fremde, aber das sagt nichts über alle. Manche kauften trotz Warnung weiter, Hinweise allein reichen also nicht bei allen.\n\n**Jugendschutzstelle**\n- *Verantwortung:* Vor allem der Anbieter muss schützen, und zwar im Spiel selbst. Jugendlichen wird wenig zugetraut.\n- *Annahme:* Jugendliche können die Gesamtkosten nicht überblicken und sich dem Anreiz trotz Information nicht verlässlich entziehen.\n- *Prüfung:* Das Weiterkaufen stützt die Annahme teilweise, aber nur für „manche“. Ein Nachweis bei jedem Start geht über „wesentlich erschweren“ hinaus. Außerdem hält er zu Junge fern, schützt aber 16- und 17-Jährige nicht vor den Kisten.\n\n**Urteil 1: Erfüllt der Betreiber seine Pflicht? Nein.** Die Freigabe ab 16 bedeutet, dass das Spiel für Jüngere als beeinträchtigend gilt. Wer abgewiesen wird, gibt einfach ein anderes Alter ein. Ein auslesbares Alterskennzeichen gibt es auch nicht. Damit ist nicht gesichert, dass Jüngere das Spiel „üblicherweise nicht wahrnehmen“.\n\n**Urteil 2: Ist es angemessen, dass eine wesentliche Erschwerung genügt? Ja, hier schon.**\n- *Stärkster Grund dagegen:* Bei Anschriften und echtem Geld kann schon ein einzelner Durchgekommener großen Schaden haben.\n- *Stärkster Grund dafür:* Eine völlige Verhinderung bräuchte sehr strenge Kontrollen bei allen, auch bei Erwachsenen, mit vielen Daten, und wäre trotzdem nicht lückenlos.\n- *Abwägung:* Mir genügt die wesentliche Erschwerung, wenn sie wirklich wesentlich ist (z. B. eine einmalige verlässliche Altersprüfung mit geschütztem Konto) und die Risiken zusätzlich im Spiel verringert werden.\n\n**Grenze des Tests:** Die Ergebnisse sind nicht nach Alter getrennt. Man weiß also nicht, ob die unter 16-Jährigen häufiger Adressen preisgaben oder weiterkauften. Über unter 14-Jährige sagt der Test gar nichts.\n\n## D. Meine Regelung für 16- und 17-Jährige\n\n**Maßstab:** Jugendliche sollen so viel selbst entscheiden, wie sie dabei die Folgen überblicken können. Wo ein Schaden schwer rückgängig zu machen ist, darf der Schutz nicht erst von ihrer Reaktion abhängen.\n\n**Regelung**\n1. Der Teamchat bleibt offen. Fremde außerhalb des Teams können nur eine Anfrage schicken, die man erst annehmen muss.\n2. Nachrichten mit Adressen werden vor dem Absenden blockiert, und es gibt einen Knopf zum Sperren und Melden.\n3. Keine Zufallskisten gegen echtes Geld. Segel, auch das Sternensegel, werden zum sichtbaren Festpreis verkauft. Dazu kommt ein monatliches Ausgabenlimit.\n\n**Angaben, die in verschiedene Richtungen weisen**\n- Teams planen im Chat ihre Routen: spricht dafür, ihn zu behalten.\n- Einige sperrten Fremde selbst: spricht für Eigenverantwortung.\n- Fremde fragten wiederholt nach Anschriften: spricht für Einschränkung.\n- Manche kauften trotz Warnung weiter: spricht gegen bloße Hinweise.\n\n**Umgehungsversuch:** Eine 17-Jährige ändert beim Start ihr Alter auf 18 und bekommt wieder alle Funktionen. Mit der jetzigen Eingabe wäre meine Regel also nicht durchsetzbar. Deshalb gilt die geschützte Einstellung für jedes Konto, bis die Volljährigkeit einmal verlässlich nachgewiesen ist. Ein zweiter Trick wäre, die Adresse verschlüsselt zu schreiben („Linden Str. drei“). Den erkennt ein Filter nicht sicher, deshalb bleibt das Melden nötig.\n\n**Stärkster Einwand:** „Mit 16 oder 17 darf man über sein Geld selbst entscheiden, ein Kistenverbot ist Bevormundung.“ Meine Antwort: Kaufen dürfen sie weiterhin. Nur wissen sie jetzt vorher, was sie für welchen Preis bekommen. Das stärkt die Entscheidung eher. Der Anbieter verliert allerdings wahrscheinlich Einnahmen.\n\n**Änderungsgrund:** Wenn Teams nach Einführung der Regel in großem Umfang in externe, ungeschützte Chats wechseln und dort nach Adressen gefragt werden, würde ich die Anfrage-Regel lockern und stattdessen Schutz und Meldewege im eigenen Chat verbessern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (bestanden ab 10). Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was trägt |\n|---|---|---|\n| **A** Werbung | 3/3 | Rot und Blau trotz gleichen Wortlauts nach Empfängerkreis unterschieden, Schutz vor Druck erklärt, Werbung zitiert. |\n| **B** Altersfreigabe | 3/3 | Mit §§ 10b und 14 begründet, Rückkopplung als Vermutung gekennzeichnet, Altersstufe offen gehalten, Hinweis nennt beide Gefahren. |\n| **C** Stellungnahmen | 3/3 | Annahmen beider Seiten offengelegt, Pflichtverstoß und Gesetzesmaßstab getrennt beurteilt, Testgrenze benannt. |\n| **D** Eigene Regelung | 3/3 | Klarer Maßstab, Angaben in beide Richtungen, Umgehungsversuch mit Konsequenz, Einwand beantwortet, Änderungsgrund genannt. |\n\n**Woran du noch feilen kannst (ohne Punktabzug):**\n- **A:** Dein Zweifel, ob Blau wirklich nur Erwachsene erreicht, ist bedenkenswert. Das Material sagt aber „ausschließlich“, du müsstest also erklären, wie die Altersangabe diesen Versand beeinflusst.\n- **C:** Beim Gegenargument hätte ein konkreter Punkt geholfen: Eine preisgegebene Anschrift lässt sich kaum zurückholen.\n- **D:** Das monatliche Ausgabenlimit begründest du nicht eigens. Nach dem Wegfall der Zufallskisten wäre interessant, welches Problem es noch lösen soll.\n\n**Vergleich mit der Musterlösung**\n- Bei C hält eine Variante die wesentliche Erschwerung für angemessen, weil ein Nachweis vor jedem Start auch Berechtigte ausbremst. Das Gegenurteil, dass sie wegen der Adressgefahr nicht reicht, ist ebenso vertretbar.\n- Bei D stellt ein Entwurf den Schutz voran: Kontakt nur nach beidseitiger Zustimmung, feste Preise, keine automatischen Gewinnmeldungen. Ein anderer setzt auf Selbstständigkeit: offener Chat mit Sperre, selbst gesetzte Ausgabengrenze, auch Nieten werden sichtbar. Du liegst nah am ersten.\n\nAls Nächstes käme **„Ein politisches Organ vor Ort untersuchen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f00206a-3648-571a-a0c4-4092e2bbc757",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 31.9
+   }
+  }
+ ]
+}

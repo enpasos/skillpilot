@@ -1,0 +1,1011 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "96262a6a-f084-5753-97b1-3ccef7a88c44",
+ "label": "comparing-two-central-banks",
+ "title": "Zwei Zentralbanken im Vergleich",
+ "taskId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+ "contentSha256": "sha256:137b7ae35bb0d70f87ecb00411a18a46bba0ca9e6ac997c252751b86f7e089a7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:65efa1e1012b6a2301f58505022d4aae5e3a8f30eb5cd90618489f5dde67b18d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "comparing-two-central-banks",
+   "policy-for-the-future-of-work",
+   "comparing-welfare-states",
+   "economic-stimulus-programmes-in-retrospect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 44,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q2-lk/manual/walk-manual-transcript-44.json",
+   "finalSha256": "sha256:3b84f871361fa8fa613824e065e061dc47f3e82ce70d453803f18a82a2ff721d",
+   "sha256": "sha256:a77932a1591d2e0030100e69ab22f37b4645358c4311d836cf2894262779b1e5",
+   "bytes": 173276,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:087b0c99e5bab6b9d4c7df0da82767f42629a919a3256fc84767e71adde79a75",
+    "rubricRevision": "sha256:cb2f1602620cb96fae3e14f5616aacf81d77ac26007b005f30c847bcc8657393",
+    "fingerprint": "sha256:aee398d45cb84f17906e84baa4dd80138f8540bc80d7cfd131558d2e3caf919a",
+    "passedAt": "2027-01-01T11:59:16.997427Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:087b0c99e5bab6b9d4c7df0da82767f42629a919a3256fc84767e71adde79a75",
+    "rubricRevision": "sha256:cb2f1602620cb96fae3e14f5616aacf81d77ac26007b005f30c847bcc8657393",
+    "fingerprint": "sha256:aee398d45cb84f17906e84baa4dd80138f8540bc80d7cfd131558d2e3caf919a",
+    "passedAt": "2027-01-01T11:59:16.997427Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+   "toTitle": "Politik für den Wandel der Arbeit beurteilen",
+   "to": {
+    "block": "policy-for-the-future-of-work",
+    "unitId": "76207c76-3f11-5d3f-91f8-1afa5fbe037a"
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 12,
+   "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:56:38.093Z",
+   "endedAt": "2027-01-01T11:57:16.240Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:57:17.098Z",
+   "endedAt": "2027-01-01T11:59:51.617Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "511aa266-8d32-5cd2-8c5b-3fa0f952af58": "Geldpolitik im internationalen Vergleich erklären",
+  "c60acf3e-5a26-56ee-92cb-59f40a43c53a": "Zwei Wirtschaftsräume vor der nächsten Zinsentscheidung",
+  "732f004e-bdd3-58b45-78bb-95e74f345714": "Politik für den Wandel der Arbeit beurteilen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "9994346b-5096-5617d-d013-4b3c1945f891": "Die Rolle von Gewerkschaften und Betriebsräten heute beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6642,
+  "learnerUsd": 0.091,
+  "totalUsd": 0.7552
+ },
+ "startedAt": "2027-01-01T11:56:38.093Z",
+ "finishedAt": "2027-01-01T11:59:51.617Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet, jetzt geht es los.\n\n**Dein aktives Lernziel: Geldpolitik im internationalen Vergleich erklären**\n\n**8 Lernkarten dieser Einheit sind fällig.** Wenn du die zuerst machen möchtest, sag einfach „Karten“. Sonst steigen wir direkt hier ein:\n\nEine Möbelfabrik will eine neue Halle bauen. Ob sich das lohnt, hängt auch vom Zins für den Kredit ab. Zwei Modellländer reagieren ganz unterschiedlich: **Auen senkt** den Leitzins, **Fels erhöht** ihn.\n\nBeide Zentralbanken streben mittelfristig 2 % Inflation an. Die Prognosen gelten, falls sie ihre Politik nicht ändern (alles Modelldaten):\n\n| Merkmal | Auen | Fels |\n|---|---|---|\n| Auftrag | Preise und Beschäftigung gleich wichtig | Vorrang für stabile Preise |\n| Inflation heute | 2,8 % | 2,8 % |\n| Prognose in einem Jahr | 2,3 % | 3,4 % |\n| Arbeitslosenquote | steigt von 6,1 % auf 7,8 % | sinkt von 4,7 % auf 4,1 % |\n\n**Deine erste Idee:** Die Preise steigen heute in beiden Ländern gleich schnell. Warum kann es trotzdem sinnvoll sein, dass die eine Bank den Zins senkt und die andere ihn erhöht?\n\nEs muss noch nicht perfekt sein. Wenn das Thema neu für dich ist, sag „Erklär mir das“, dann gehen wir es gemeinsam an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "511aa266-8d32-5cd2-8c5b-3fa0f952af58"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "732f004e-bdd3-58b45-78bb-95e74f345714"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Weil die Prognosen auseinandergehen: In Fels steigt die Inflation ohne Eingreifen auf 3,4 % und die Arbeitslosigkeit sinkt, da kann die Bank bremsen; in Auen geht die Inflation wohl von selbst Richtung 2 % zurück, während die Arbeitslosigkeit stark steigt, also stützt eine Zinssenkung die Nachfrage und Beschäftigung. Außerdem hat Auen die Beschäftigung gleichrangig im Auftrag, Fels stellt die Preise nach vorn.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast Lage, Prognose und Auftrag sauber verbunden. Eine Ergänzung: Auch 2,3 % liegen noch über dem Ziel. Senkt Auen den Zins, kann die Inflation länger darüber bleiben. Die Bank nimmt das in Kauf, weil sie die stark steigende Arbeitslosigkeit hier schwerer gewichtet.\n\nNeben dem Zins gibt es noch einen zweiten Weg, die **Geldmenge** (Bargeld und Kontoguthaben der Haushalte und Betriebe):\n\n- Kauft die Zentralbank einem **Haushalt** eine Anleihe (einen handelbaren Schuldschein) für 900 € ab, wächst dessen Kontoguthaben. Die Geldmenge steigt zunächst um 900 €.\n- Verkauft eine **Geschäftsbank** ihre eigene Anleihe, steigt nur ihr Guthaben bei der Zentralbank. Das zählt nicht zur Geldmenge.\n- Mehr Geld heißt nicht automatisch mehr Inflation: Es kann auch einfach liegen bleiben.\n\nJetzt du, an einem neuen Fall:\n\n### Zwei Zentralbanken geben ihren Jahresbericht heraus\n\nIn den Modellländern Linde und Moor hat Preisstabilität Vorrang. Beide Zentralbanken streben mittelfristig 2 % Inflation an. Die Prognosen entstanden vor den Beschlüssen und unterstellen eine unveränderte Geldpolitik.\n\n| Merkmal | Linde | Moor |\n|---|---|---|\n| Inflation heute | 1,6 % | 1,6 % |\n| Inflation laut Prognose in einem Jahr | 0,9 % | 2,1 % |\n| Aufträge der Betriebe | gehen stark zurück | nehmen wieder zu |\n| Leitzins vor und nach dem Beschluss | 2,8 % auf 2,3 % | bleibt bei 2,8 % |\n| Anleihebestand zu Jahresbeginn | 83 Milliarden Euro | 76 Milliarden Euro |\n| Rückzahlungen aus fälligen Anleihen im Jahr | 17 Milliarden Euro | 14 Milliarden Euro |\n| Käufe im Jahr | 26 Milliarden Euro | 11 Milliarden Euro |\n\nBeide Zentralbanken kaufen ausschließlich Anleihen aus dem Besitz von Geschäftsbanken. Das sind die Banken, bei denen Haushalte und Betriebe ihre Konten führen. Die Zentralbanken verkaufen keine Anleihen. Andere Änderungen der Anleihebestände gibt es nicht.\n\n**a)** Berechne für jede Zentralbank den Anleihebestand am Jahresende und seine Veränderung. Erkläre, wie ein Bestand trotz Käufen sinken kann.\n\n**b)** Erkläre mit den Aufträgen und den Prognosen, warum der unterschiedliche Zinsbeschluss zum gemeinsamen Auftrag passen kann. Zeige für Linde den Weg vom Zins bis zu den Preisen.\n\n**c)** Ein Journalist schreibt: „In Linde haben die Käufe allein den Haushalten und Betrieben zusätzliche 26 Milliarden Euro auf ihre Konten gebracht.“ Prüfe die Aussage. Erkläre, was unmittelbar bei den Geschäftsbanken geschieht.\n\n**d)** Ändere gedanklich nur die Auswahl der Verkäufer in Linde. Wie müsste die Zentralbank ihre Käufe verteilen, damit durch die Käufe unmittelbar 13 Milliarden Euro zusätzlich auf den Konten der Haushalte liegen und kein Betrieb Geld erhält? Gib die Beträge für beide Verkäufergruppen an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Lernziel ist noch nicht als gemeistert gespeichert, du kannst also später damit weitermachen. Starte dafür auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geldpolitik im internationalen Vergleich erklären\n\nWie möchtest du weitermachen?\n\n1. **Lernkarten:** In dieser Einheit sind 8 Lernkarten fällig.\n2. **Beim Lernziel weitermachen:** Eine Zentralbank senkt den Leitzins, eine andere erhöht ihn, obwohl die Preise in beiden Ländern gerade gleich schnell steigen. Wir klären, wie das zusammenpasst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "732f004e-bdd3-58b45-78bb-95e74f345714"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut, wir machen mit dem Lernziel weiter, zuerst mit dem **Zins** und danach mit der **Geldmenge**.\n\nZwei erfundene Länder, Auen und Fels. Beide Zentralbanken wollen mittelfristig 2 % Inflation erreichen.\n\n| Merkmal | Auen | Fels |\n|---|---|---|\n| Auftrag (Mandat) | Preise und Beschäftigung gleich wichtig | Vorrang für stabile Preise |\n| Inflation heute | 2,8 % | 2,8 % |\n| Prognose in einem Jahr, ohne Änderung der Politik | 2,3 % | 3,4 % |\n| Arbeitslosenquote | steigt von 6,1 % auf 7,8 % | sinkt von 4,7 % auf 4,1 % |\n| Beschluss zum Leitzins | Senkung | Erhöhung |\n\nEchte Beispiele für die beiden Arten von Auftrag: Bei der Europäischen Zentralbank (EZB) hat Preisstabilität Vorrang. Die US-Notenbank Fed soll stabile Preise und maximale Beschäftigung fördern, außerdem moderate langfristige Zinsen.\n\n**Deine erste Idee:** Warum kann es sinnvoll sein, dass Auen den Zins senkt und Fels ihn erhöht, obwohl die Preise heute gleich schnell steigen? Und wie könnte sich der Zins in Fels auf die Preise auswirken?\n\nEin paar Stichworte reichen. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es kommt auf die Prognose und die Lage am Arbeitsmarkt an: In Auen sinkt die Inflation wohl von allein fast auf 2 % und die Arbeitslosigkeit steigt, in Fels drohen dagegen 3,4 %, und Preisstabilität hat dort Vorrang. Der höhere Zins macht in Fels Kredite teurer, dadurch wird weniger investiert und konsumiert, die Nachfrage sinkt und die Preise steigen mit etwas Verzögerung langsamer.",
+   "coach": [
+    "Deine Idee trägt. Du verbindest Prognose, Arbeitsmarkt und Auftrag und erklärst den Weg vom höheren Zins über weniger Nachfrage zu langsamer steigenden Preisen. Zu Auen gehört noch die Kehrseite: Die Zinssenkung stützt die Beschäftigung, kann die Inflation aber länger über 2 % halten. Auen muss also abwägen.\n\nJetzt das zweite Werkzeug, die **Geldmenge**. Hier meint sie Bargeld und Kontoguthaben der Haushalte und Betriebe. Eine Zentralbank kann Anleihen (handelbare Schuldscheine) kaufen. Sie kann ihren Bestand auch schrumpfen lassen: Wird eine Anleihe zurückgezahlt, legt sie das Geld nicht neu an.\n\n**Neuer Fall:** Auch Sund und Berg wollen 2 % Inflation.\n\n| Merkmal | Sund | Berg |\n|---|---|---|\n| Prognose für die Inflation | 0,9 % | 3,5 % |\n| Anleihebestand zu Jahresbeginn | 60 Mrd. € | 50 Mrd. € |\n| Rückzahlungen im Jahr | 12 Mrd. € | 9 Mrd. € |\n| Käufe im Jahr | 20 Mrd. € | keine |\n\nAndere Änderungen am Bestand gibt es nicht.\n\n1. Wie verändert sich jeweils der Anleihebestand, und was will jede Zentralbank damit bei den Preisen erreichen?\n2. Was passiert unmittelbar mit der Geldmenge, wenn Sund die 20 Mrd. € von Haushalten kauft? Und was, wenn die Geschäftsbanken eigene Anleihen verkaufen?\n3. Jemand sagt: „Mehr Geld bedeutet immer mehr Inflation.“ Stimmt das?\n\nWenn du bei einem Punkt hängst, erkläre ich ihn dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anleihebestand**\n- Sund: 60 − 12 + 20 = 68 Mrd. €, also 8 Mrd. € mehr (Probe: 20 Käufe − 12 Rückzahlungen = +8). Die Zentralbank will die Inflation von 0,9 % in Richtung 2 % anheben: Durch die Käufe sollen die Zinsen sinken, die Nachfrage steigen und die Preise etwas schneller wachsen.\n- Berg: 50 − 9 = 41 Mrd. €, also 9 Mrd. € weniger. Die Zentralbank will die Inflation von 3,5 % in Richtung 2 % bremsen: höhere Zinsen, weniger Nachfrage.\n\n**2. Geldmenge unmittelbar**\n- Kauf von Haushalten: Die Haushalte geben Anleihen ab und bekommen dafür Guthaben auf dem Konto. Die Geldmenge steigt um 20 Mrd. €.\n- Verkauf durch Geschäftsbanken: Die Banken bekommen Guthaben bei der Zentralbank. Das zählt nach deiner Definition nicht zur Geldmenge, weil es weder Haushalten noch Betrieben gehört. Die Geldmenge bleibt also erst einmal gleich. Sie steigt nur, wenn die Banken danach zum Beispiel mehr Kredite vergeben.\n\n**3. „Mehr Geld bedeutet immer mehr Inflation“**\nNein, nicht immer. Preise steigen vor allem dann, wenn das Geld auch ausgegeben wird und die Nachfrage stärker wächst als das Angebot. Wenn die Leute aus Unsicherheit sparen oder die Betriebe freie Kapazitäten haben, passiert bei den Preisen vielleicht wenig. Auf Dauer kann sehr starkes Geldmengenwachstum aber schon die Inflation antreiben, glaube ich.",
+   "coach": [
+    "Das war stark, und du hast es selbstständig gelöst:\n\n- **Bestände:** Beide Rechnungen stimmen (Sund +8, Berg −9 Mrd. €). Du hast die jeweilige Richtung auch richtig mit dem Ziel von 2 % begründet.\n- **Geldmenge:** Du trennst sauber zwischen dem Kontoguthaben der Haushalte und dem Guthaben der Banken bei der Zentralbank.\n- **Denkfehler:** Richtig, es kommt darauf an, ob das Geld ausgegeben wird und ob die Betriebe ihre Produktion ausweiten können. Dein vorsichtiger Nachsatz ist vertretbar: Anhaltend starkes Geldmengenwachstum kann die Inflation antreiben, aber nicht automatisch und nicht in festem Verhältnis.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Geldpolitik im internationalen Vergleich erklären“**. Es ist als erreicht gespeichert.\n\nIn dieser Einheit sind **8 Lernkarten fällig**, die würde ich dir zuerst anbieten. Danach käme die Prüfungsaufgabe „Zwei Wirtschaftsräume vor der nächsten Zinsentscheidung“.\n\nWollen wir mit den Lernkarten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "511aa266-8d32-5cd2-8c5b-3fa0f952af58",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c60acf3e-5a26-56ee-92cb-59f40a43c53a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten-Übung ist gestartet. Beantworte und bewerte die Karten direkt in der Kartenansicht. In diesem Stapel sind gerade 3 Karten fällig.\n\nWenn du fertig bist, schreib mir einfach „weiter“. Falls bei dir keine Karten erscheinen, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "politics-economics-q2",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind noch **5 Lernkarten fällig**.\n\nMöchtest du zuerst die Karten machen oder direkt zur Prüfungsaufgabe **„Zwei Wirtschaftsräume vor der nächsten Zinsentscheidung“** gehen? Sie baut auf der Geldpolitik auf, die du gerade geübt hast: Du bearbeitest sie allein und ohne Hilfen und gibst alles auf einmal ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c60acf3e-5a26-56ee-92cb-59f40a43c53a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Wirtschaftsräume vor der nächsten Zinsentscheidung\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\n## Material aus den Modellländern Küste und Hochland\n\nAlle Angaben sind Modelldaten. Für das Frühjahr steht zum Vergleich ein drittes Modellland namens Seenland in der Tabelle. Alle drei Zentralbanken streben mittelfristig 2 % Inflation an.\n\n### Die Beschlüsse im Frühjahr\n\nDie Prognosen gelten für eine unveränderte Geldpolitik vor den Beschlüssen. Die Arbeitslosenquoten zeigen die Entwicklung im vergangenen Jahr.\n\n| Merkmal | Küste | Hochland | Seenland |\n|---|---|---|---|\n| Auftrag | Vorrang für Preisstabilität | Preisstabilität und möglichst hohe Beschäftigung gleichrangig | Vorrang für Preisstabilität |\n| Inflation im Frühjahr | 3,1 % | 3,1 % | 3,1 % |\n| Inflationsprognose in einem Jahr | 3,6 % | 2,2 % | 2,2 % |\n| Arbeitslosenquote | 4,8 % auf 3,9 % | 6,2 % auf 8,1 % | 6,2 % auf 8,1 % |\n| Leitzins vor dem Beschluss | 2,25 % | 3,25 % | 3,25 % |\n| Leitzins nach dem Beschluss | 3,00 % | 3,00 % | unverändert |\n\n### Die Konten im folgenden Monat\n\nKüste verkauft ausschließlich Anleihen, Hochland kauft ausschließlich Anleihen. Handelspartner sind Haushalte und Geschäftsbanken. Die Anleihebestände ändern sich ausschließlich um die gezahlten Kauf- und Verkaufspreise. Alle Beträge stehen in Milliarden der jeweiligen Landeswährung.\n\n| Merkmal | Küste | Hochland |\n|---|---|---|\n| Anleihebestand der Zentralbank zu Monatsbeginn | 94 | 64 |\n| Anleihebestand der Zentralbank zu Monatsende | 69 | 91 |\n| Änderung aller Kontoguthaben von Haushalten und Betrieben | +8 | +8 |\n| Davon Änderung durch alle anderen Vorgänge außer den Anleihegeschäften der Zentralbank | +22 | −11 |\n\nDie Bargeldbestände bleiben gleich. Alle Anleihegeschäfte werden über Konten bezahlt.\n\n### Neue Lage in Hochland im Herbst\n\nTeurere Rohstoffe erhöhen die Kosten der Betriebe. Die Zentralbank veröffentlicht neue Prognosen für das kommende Jahr. Beide Varianten berücksichtigen die bisherigen Beschlüsse.\n\n| Politik ab Herbst | Inflation | Arbeitslosenquote |\n|---|---|---|\n| Leitzins und Anleihebestand unverändert lassen | 2,9 % | 7,4 % |\n| Wie Küste im Frühjahr den Leitzins erhöhen und Anleihen verkaufen | 2,2 % | 8,3 % |\n\n## Aufgaben\n\n**A.** Vergleiche die Zinsbeschlüsse von Küste und Hochland im Frühjahr. Berechne die Änderung beider Leitzinsen in Prozentpunkten. Erkläre für jedes Land über Kreditkosten, Ausgaben und Nachfrage, wie der Beschluss auf die Preisentwicklung wirken soll. Prüfe dabei die Aussage, der gleiche Leitzins nach dem Beschluss bedeute den gleichen Anstoß für die Nachfrage.\n\n**B.** Rekonstruiere aus den Kontodaten für jedes Land, wie die Anleihegeschäfte allein die Geldmenge der Haushalte und Betriebe unmittelbar verändert haben. Zeige deinen Rechenweg. Erkläre, wie die Geschäfte über die Nachfrage auf den Preisdruck wirken können und warum die gesamte Guthabenänderung die unmittelbare Geldmengenwirkung verdeckt. Berechne außerdem, für welchen Betrag jede Zentralbank mit Geschäftsbanken gehandelt hat.\n\n**C.** Eine Wirtschaftsjournalistin schreibt über Küste und Hochland im Frühjahr: „Die Inflation war gleich. Also können nur die verschiedenen Aufträge die unterschiedlichen Zinsentscheidungen erklären.“ Beurteile diese Erklärung. Wähle aus den drei Ländern ein Paar mit gleichem Auftrag und ein Paar mit gleichen Wirtschaftsdaten und gleichem Ausgangszins. Erkläre für jedes Paar mit passenden Daten, wie sich die unterschiedlichen Beschlüsse begründen lassen und was der Vergleich über die Behauptung zeigt. Nenne außerdem den Leitzins in Seenland nach dem Beschluss.\n\n**D.** Soll Hochland im Herbst den geldpolitischen Kurs übernehmen, den Küste im Frühjahr gewählt hat? Vergleiche zunächst in einem Sachurteil die erwarteten Folgen beider Varianten für Inflation und Arbeitslosigkeit. Wäge dann für deine Entscheidung einen Grund der Preisstabilität gegen einen Grund der Beschäftigung ab. Stütze beide auf die neuen Prognosen und begründe, welches Ziel in dieser Lage schwerer wiegt. Nenne eine konkrete Änderung der Prognose, bei der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "732f004e-bdd3-58b45-78bb-95e74f345714"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zinsbeschlüsse im Frühjahr**\n\n- Küste: 3,00 − 2,25 = **+0,75 Prozentpunkte** (Erhöhung)\n- Hochland: 3,00 − 3,25 = **−0,25 Prozentpunkte** (Senkung)\n\n*Küste:* Kredite werden teurer. Haushalte und Betriebe nehmen weniger Kredite auf, konsumieren und investieren weniger, die Nachfrage wächst schwächer. Dadurch soll der Preisauftrieb gebremst werden, der laut Prognose sonst auf 3,6 % stiege.\n\n*Hochland:* Kredite werden etwas billiger. Das stützt Ausgaben und Nachfrage. Die Preise werden dadurch tendenziell etwas stärker steigen als ohne Senkung. Weil die Prognose aber nur bei 2,2 % liegt, ist das eher vertretbar, und die Beschäftigung wird gestützt.\n\n*Aussage „gleicher Zins, gleicher Anstoß“:* Das stimmt nicht. Beide landen bei 3,00 %, aber Küste kommt von unten und bremst zusätzlich, Hochland kommt von oben und lockert. Der Anstoß ergibt sich aus der Änderung gegenüber vorher. Außerdem zählt, wie hoch der Zins im Vergleich zur erwarteten Inflation ist: grob 3,00 − 3,6 = −0,6 in Küste und 3,00 − 2,2 = +0,8 in Hochland (Prognosen vor dem Beschluss, also nur ein Anhaltspunkt). Derselbe Zins kann also unterschiedlich stark belasten.\n\n**B. Konten**\n\nRechnung: Wirkung der Anleihegeschäfte = gesamte Guthabenänderung − alle anderen Vorgänge. Weil das Bargeld gleich bleibt, ist das auch die Änderung der Geldmenge.\n\n- Küste: 8 − 22 = **−14 Mrd.** (Probe: −14 + 22 = 8)\n- Hochland: 8 − (−11) = **+19 Mrd.** (Probe: 19 − 11 = 8)\n\nHandel mit Geschäftsbanken:\n\n- Küste: Verkauf insgesamt 94 − 69 = 25 Mrd. Davon zahlen Haushalte 14 Mrd., also Geschäftsbanken 25 − 14 = **11 Mrd.**\n- Hochland: Kauf insgesamt 91 − 64 = 27 Mrd. Davon gehen 19 Mrd. an Haushalte, also Geschäftsbanken 27 − 19 = **8 Mrd.**\n\nNur die Geschäfte mit Haushalten ändern unmittelbar die Geldmenge. Bei Banken ändert sich nur deren Guthaben bei der Zentralbank.\n\n*Wirkung auf die Preise:* Küste verkauft Anleihen. Das vergrößert das Angebot an Anleihen, ihre Kurse sinken eher und die Zinsen steigen. Finanzierung wird teurer, die Nachfrage und damit der Preisdruck sinken. Hochland kauft Anleihen: Die Zinsen sinken eher, Finanzierung wird billiger, Nachfrage und Preisdruck nehmen tendenziell zu. Beides ist nicht automatisch und wirkt verzögert.\n\n*Warum die Gesamtänderung täuscht:* In beiden Ländern steht +8, obwohl die Zentralbanken Gegenteiliges tun. In Küste überdecken die anderen Vorgänge (+22, zum Beispiel neue Kredite) den Entzug von 14. In Hochland ziehen sie 11 ab und verdecken so einen Teil der Zufuhr von 19.\n\n**C. Urteil über die Journalistin**\n\n*Gleicher Auftrag: Küste und Seenland* (beide Vorrang für Preisstabilität). Beide haben 3,1 % Inflation. Küste hat aber eine Prognose von 3,6 % und sinkende Arbeitslosigkeit (4,8 auf 3,9 %), deshalb ist eine Erhöhung begründet. Seenland hat eine Prognose von 2,2 % und steigende Arbeitslosigkeit (6,2 auf 8,1 %), deshalb kann es abwarten. Unterschiedliche Beschlüsse sind also auch bei gleichem Auftrag möglich.\n\n*Gleiche Daten und gleicher Ausgangszins: Hochland und Seenland* (3,1 %, 2,2 %, 6,2 auf 8,1 %, 3,25 %). Hochland senkt, weil die Beschäftigung gleichrangig zählt und die Inflation voraussichtlich nahe ans Ziel zurückgeht. Seenland hält den Zins, weil Preisstabilität Vorrang hat und 2,2 % noch über 2 % liegen. Hier kann der Auftrag den Unterschied erklären.\n\n**Seenland nach dem Beschluss: 3,25 %.**\n\n*Urteil:* Die Behauptung ist so nicht haltbar. Der Auftrag kann eine Rolle spielen, ist aber nicht die einzige mögliche Erklärung. Die gleiche heutige Inflation heißt nicht, dass die Lage gleich ist, denn Prognosen und Arbeitsmarkt unterscheiden sich zwischen Küste und Hochland deutlich.\n\n**D. Hochland im Herbst**\n\n*Sachurteil:* Ohne Änderung liegen die Inflation bei 2,9 % und die Arbeitslosigkeit bei 7,4 %. Mit dem Küste-Kurs sind es 2,2 % und 8,3 %. Die Straffung bringt also 0,7 Prozentpunkte weniger Inflation, kostet aber 0,9 Prozentpunkte mehr Arbeitslosenquote.\n\n*Entscheidung:* Hochland sollte den Kurs **nicht** übernehmen, sondern Leitzins und Anleihebestand vorerst unverändert lassen.\n\n- Für die Preisstabilität spricht: 2,9 % liegen 0,9 Punkte über dem Ziel, mit der Straffung wären es nur 0,2. Bleibt die Inflation hoch, können sich höhere Preiserwartungen und Lohnforderungen festsetzen.\n- Für die Beschäftigung spricht: Mit Straffung wäre die Arbeitslosenquote mit 8,3 % höher als die zuletzt genannten 8,1 %, ohne Änderung könnte sie auf 7,4 % sinken.\n\nFür mich wiegt die Beschäftigung hier schwerer. Beide Ziele sind in Hochland gleichrangig, die Arbeitslosigkeit ist schon hoch, und der Preisschub kommt von teureren Rohstoffen. Der Leitzins macht diese nicht billiger, sondern wirkt nur über eine schwächere Nachfrage. 2,9 % halte ich für vorübergehend hinnehmbar, die Zentralbank sollte die Entwicklung aber beobachten.\n\n*Anders entscheiden würde ich*, wenn die Prognose ohne Änderung zum Beispiel 4,5 % statt 2,9 % Inflation zeigte und die Straffung sie deutlich Richtung 2 % senken könnte, bei sonst gleichen Arbeitsmarktfolgen. Dann wäre die Gefahr für die Preisstabilität so groß, dass ich den Zins erhöhen würde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du „Zwei Wirtschaftsräume vor der nächsten Zinsentscheidung“. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zinsbeschlüsse | 3 / 3 | +0,75 und −0,25 Prozentpunkte, beide Wirkungswege, und du trennst Höhe und Änderung des Zinses. |\n| **B** Kontodaten | 3 / 3 | −14 und +19 Mrd., Bankgeschäfte von 11 und 8 Mrd., dazu die Erklärung, warum „+8“ die Wirkung verdeckt. |\n| **C** Journalistin | 3 / 3 | Beide Vergleichspaare passend gewählt, das „nur“ widerlegt, Seenland mit 3,25 %. |\n| **D** Urteil | 3 / 3 | Folgen verglichen, Ziele gewichtet und eine konkrete Bedingung für die Umkehr genannt. |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Die Musterlösung geht direkter vor: Haushalte in Küste bezahlen die Anleihen aus ihrem Guthaben und geben deshalb vielleicht weniger aus. In Hochland ist es umgekehrt. Dein Weg über Kurse und Zinsen ist ebenfalls richtig. Beides zusammen wäre besonders vollständig.\n- **A:** Dein Zusatz zum Zins im Vergleich zur erwarteten Inflation geht über die Lösung hinaus. Er zeigt auch, dass der Zins in Küste trotz Erhöhung noch unter der erwarteten Inflation liegt.\n- **D:** Das Gegenurteil, also die Straffung zum Schutz der Kaufkraft, wäre mit guter Abwägung genauso viel wert gewesen.\n\nIn dieser Einheit sind **5 Lernkarten fällig**, die biete ich dir zuerst an. Danach käme **„Politik für den Wandel der Arbeit beurteilen“**.\n\nWollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c60acf3e-5a26-56ee-92cb-59f40a43c53a",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "732f004e-bdd3-58b45-78bb-95e74f345714"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 20.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten-Übung ist gestartet, mit **5 fälligen Karten**. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“. Dann geht es mit **„Politik für den Wandel der Arbeit beurteilen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "politics-economics-q2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Politik für den Wandel der Arbeit beurteilen\n\n**Der Fall:** Nora prüft in einer Geschirrfabrik Teller auf Risse. Jetzt erkennt eine KI die Risse auf Kamerabildern, und ein Roboter nimmt verdächtige Teller vom Band. Nora könnte künftig schwierige Fälle prüfen, braucht dafür aber einen Kurs.\n\nIn der Fabrik brauchen **48 Beschäftigte** eine neue Aufgabe. Wer bis Jahresende keine findet, verliert die Stelle. Das Modellland prüft zwei Pläne (alles Modelldaten):\n\n| Plan | Beschäftigte mit neuer Aufgabe bis Jahresende | Ausgabe des Staates |\n|---|---|---|\n| Keine Hilfe | 14 | keine |\n| Kurs | 32 | 24 Kursplätze zu je 1.350 € |\n| Übergangsgeld | 14 | einmalig 900 € je Person, die ihre Stelle verliert |\n\n**Deine erste Einschätzung:**\n\n1. Was bewirkt jeder Plan gegenüber „keine Hilfe“, und was kostet er?\n2. Welchen Plan hältst du für gerechter, und warum?\n\nRechne, was dir sinnvoll erscheint. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "732f004e-bdd3-58b45-78bb-95e74f345714"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9994346b-5096-5617d-d013-4b3c1945f891"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "732f004e-bdd3-58b45-78bb-95e74f345714",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,889 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "e0bc61e6-1896-5ea6-a469-62576c4f5bed",
+ "label": "the-media-as-watchdogs",
+ "title": "Medien als Wächter",
+ "taskId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+ "contentSha256": "sha256:8355ac5afccebd0393d6bc72b78199404fefc729f1f6d496f8fe37bb224dd5bc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 23,
+   "firstGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+   "chosenBy": "backend",
+   "startedInTurn": 22
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+     "completed": true,
+     "turn": 29,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 5,
+   "stoppedAtGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5094f152fc891a94d80a570f99605406e197f46fdf5c978bd1667b3d9a55fd3",
+    "rubricRevision": "sha256:16cbb77bdf370af63dd280cc08f199324578f2b00dfab811f8c0ec348fd62d64",
+    "fingerprint": "sha256:f34b8f22a410128903b7232134b1c7efbcd68ef24d340d8b832037cb46f0d582",
+    "passedAt": "2027-01-01T11:24:40.740629Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5094f152fc891a94d80a570f99605406e197f46fdf5c978bd1667b3d9a55fd3",
+    "rubricRevision": "sha256:16cbb77bdf370af63dd280cc08f199324578f2b00dfab811f8c0ec348fd62d64",
+    "fingerprint": "sha256:f34b8f22a410128903b7232134b1c7efbcd68ef24d340d8b832037cb46f0d582",
+    "passedAt": "2027-01-01T11:24:40.740629Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+   "toTitle": "Extremismus an Merkmalen erkennen",
+   "to": {
+    "block": "when-democracy-comes-under-attack",
+    "unitId": "e6d55123-7bd0-5fd3-b9d3-268f6510e09e"
+   },
+   "turn": 32,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 22,
+   "goalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 13
+  },
+  {
+   "turn": 32,
+   "goalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:22:19.111Z",
+   "endedAt": "2027-01-01T11:22:47.282Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:22:48.323Z",
+   "endedAt": "2027-01-01T11:24:46.529Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "550318d2-f633-50b42-63ca-170fd52ea9f6": "Die Aufgaben freier Medien in der Demokratie erklären",
+  "7c2fee7f-f2fb-59eb-833f-d4862848fa7f": "Die neue Schulwegbrücke und die „Brückenpost“",
+  "7ba29a66-3441-553a-a6c1-fa7d4e08ce62": "Extremismus an Merkmalen erkennen",
+  "36dbf392-7530-5ae2-850f-82a1a9443eb5": "Licht für den Schulweg am Fluss",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.6388,
+  "learnerUsd": 0.1115,
+  "totalUsd": 0.7503
+ },
+ "startedAt": "2027-01-01T11:22:19.111Z",
+ "finishedAt": "2027-01-01T11:24:46.529Z",
+ "transcript": [
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welcher Weg?**\n\n| Weg | Aufwand | Erreichbare Menschen | Verbindliches Ergebnis |\n|---|---|---|---|\n| Petition | gering (Text schreiben, einreichen, Unterschriften sammeln) | Unterzeichnende und der Petitionsausschuss | Sie muss geprüft und beantwortet werden, aber der Landtag muss den Entwurf nicht als Gesetzentwurf behandeln. |\n| Demonstration | mittel (anmelden, organisieren) | Menschen vor Ort, über die Presse mehr | keines |\n| Volksbegehren | hoch (sehr viele Unterschriften in einer Frist) | Wahlberechtigte im ganzen Land | Bei genug Unterschriften muss sich der Landtag mit dem Entwurf befassen. |\n| Mitarbeit in einer Partei | hoch und langwierig | Parteimitglieder, später Wählerinnen und Wähler | keines, auch ein Programmbeschluss verpflichtet den Landtag nicht |\n\n**Empfehlung: Volksbegehren.** Es ist von diesen vier Wegen der einzige, mit dem die Initiative erzwingen kann, dass der Landtag ihren eigenen Entwurf behandelt. Der Aufwand ist groß, aber der begründete Entwurf mit Kostenschätzung liegt schon vor. Der Zeitungsbericht macht den Entwurf bekannt und kann beim Sammeln helfen, er zählt aber nicht als Unterschrift. Das Parteiangebot kann Helfer und Aufmerksamkeit bringen, ersetzt aber das Volksbegehren nicht, und ob der Parteitag zustimmt, ist offen. Behandeln heißt auch nicht, dass der Landtag das Gesetz beschließen muss.\n\n**Bitte an die Parteimitglieder:** „Könnt ihr uns helfen, Unterschriften für unser Volksbegehren zu sammeln, zum Beispiel mit Infoständen in euren Orten?“\n\n**B. „Die Lichterkette hat uns alle neuen Lampen gebracht“**\n\nDie Überschrift stimmt so nicht. Bei Winterbeginn leuchten Lampen an der Unterführung und in der Kurve.\n\n- **Unterführung:** Der Rat hat sie im **Juni** beschlossen, das war auch der erste Lampenbeschluss. Petition (September), Lichterkette (Oktober) und Gespräch kamen später und scheiden deshalb als Auslöser aus. Was den Beschluss ausgelöst hat, steht nicht im Material.\n- **Kurve:** Laut Ratsbericht führte die **Petition** zur Besichtigung. Im **Gespräch** vor Ort zeigte die Initiative, dass man Fahrräder dort sehr spät sieht, und deshalb wurden die Lampen beschlossen. Die **Demonstration** wird nicht als Grund genannt. Ein Einfluss ist also nicht belegt, ganz ausschließen kann man ihn aber auch nicht.\n- **Ziel:** Nur **teilweise** erreicht. Der ganze Weg sollte beleuchtet sein, aber der übrige Weg ist dunkel.\n\n**C. Beurteilung der Demonstration**\n\n**Unbeabsichtigte Folge:** Der Durchlass war für Rollstühle zu eng, deshalb mussten Betroffene einen Umweg nehmen, und zwei Jugendliche verpassten den Bus. Das war unbeabsichtigt, weil die Gruppe zeigen wollte, wie dunkel es ist, und den engen Durchlass übersehen hatte.\n\n**Dafür:** Meinungs- und Versammlungsfreiheit. Die Kette mit Taschenlampen machte die Dunkelheit sichtbar, und die Zeitung druckte das Foto mit der Forderung.\n\n**Dagegen:** Gleichberechtigung und Rücksicht. Gerade Menschen im Rollstuhl wurden ausgeschlossen, und ihr Schulweg wurde erschwert.\n\n**Weniger Nachteile:** Die Jugendlichen hätten sich am Rand aufstellen oder eine ausreichend breite Lücke lassen können. Auch dann wäre ein Foto mit Taschenlampen im Dunkeln möglich gewesen.\n\n**Urteil:** In dieser Form war die Aktion nicht angemessen. Den Satz, der Umweg sei für ein gutes Foto zumutbar, finde ich falsch: Ein Foto wiegt für mich nicht so schwer wie der Nachteil für Leute, die nicht mitentscheiden konnten, und es ging auch anders. Ich würde anders urteilen, wenn ein breiter, für Rollstühle passierbarer Durchlass frei geblieben wäre.\n\n**D. Petition**\n\n**Überschrift:** Umleitung am Uferweg schon an der Weggabelung ankündigen\n\n**An:** Städtisches Bauamt\n\n**Forderung:** Das Bauamt möge im Schilderplan ein zusätzliches Hinweisschild an der letzten Weggabelung vor der Sperre vorsehen („Uferweg gesperrt, hier Umleitung folgen“). Es soll ab Beginn der Bauarbeiten stehen.\n\n**Begründung:** Bisher steht der einzige Hinweis direkt an der Sperre. Wer dort ankommt, muss bis zur Gabelung zurück. Mit einem Schild an der Gabelung kann man gleich richtig abbiegen und spart sich den Hin- und Rückweg.\n\n**Bitte zeichnet mit, damit das Umleitungsschild schon an der Gabelung steht!**\n\n**Warum das Bauamt:** Es bestimmt die Standorte der Schilder. Die Baufirma stellt sie nur nach seinem Plan auf.\n\n**Unterstützung:** Ich würde Schülerinnen und Schüler ansprechen, die den Uferweg als Schulweg nutzen, über die Schülervertretung und Aushänge mit QR-Code in den Schulen (nach Erlaubnis der Schulleitung). So erreiche ich sie dort, wo sie jeden Tag sind. Es kann sie interessieren, weil sie sonst morgens umkehren müssen und vielleicht zu spät kommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Prüfung „Licht für den Schulweg am Fluss“ ist gemeistert und gespeichert (Bestehensgrenze: 10 Punkte).\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Beteiligungsweg | 3/3 | Alle vier Wege verglichen, das Volksbegehren mit der verbindlichen Befassung begründet, Zeitung und Parteiangebot richtig eingeordnet, passende Bitte formuliert |\n| **B** Wirkung des Protests | 3/3 | Die Überschrift für beide Stellen widerlegt, Beiträge von Petition, Gespräch und Demonstration getrennt, „teilweise erreicht“ und Juni genannt |\n| **C** Urteil zur Aktion | 3/3 | Folge erklärt, Freiheit gegen Gleichberechtigung abgewogen, mildere Form geprüft, klare Bedingung genannt |\n| **D** Petition | 3/3 | Richtige Stelle mit Begründung, konkrete Änderung, Überschrift, Aufruf und ein passender Weg zur Zielgruppe |\n\n**Vergleich mit der Musterlösung**\n\n- **Zu A:** Eine Ergänzung: Übernimmt der Landtag den Entwurf aus einem erfolgreichen Volksbegehren nicht rechtzeitig unverändert, folgt ein **Volksentscheid**. Dann stimmen die Wahlberechtigten selbst darüber ab. Das macht den Weg noch stärker. In deiner Antwort hat dafür kein Punkt gefehlt.\n- **Zu B:** Die Musterlösung sieht es wie du: Ob das Foto den Ratsbeschluss beeinflusst hat, bleibt offen.\n- **Zu C:** Auch das Gegenurteil wäre möglich: Der Umweg wäre bei einer einmaligen Aktion gerade noch zumutbar, weil sie auf eine tägliche Gefahr hinweist. Entscheidend ist die Begründung, und deine ist stimmig.\n\nAls Nächstes kommt **„Die Aufgaben freier Medien in der Demokratie erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36dbf392-7530-5ae2-850f-82a1a9443eb5",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Aufgaben freier Medien in der Demokratie erklären\n\nWir starten mit einem erfundenen Fall. Das Bildungsministerium im Modellland meldet: **„Jetzt haben alle Schulen schnelles Internet.“** An Leas Schule dauert es aber immer noch ewig, bis ein kurzes Video lädt.\n\nHat die Ministerin gelogen? Das lässt sich so noch nicht sagen, denn ein langsames Video kann viele Ursachen haben. Hier setzt eine Reporterin mit **journalistischer Recherche** an, sie sammelt und prüft also gezielt Informationen.\n\n**Deine erste Idee:** Was sollte die Reporterin prüfen oder wen sollte sie fragen, bevor sie etwas darüber schreibt? Und wozu könnte das, was sie herausfindet, den Menschen nützen?\n\nDu darfst einfach drauflos vermuten. Wenn du lieber erst eine Erklärung hören möchtest oder an diesem Thema schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ba29a66-3441-553a-a6c1-fa7d4e08ce62"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde vermuten, die Reporterin sollte an Leas Schule selbst nachmessen und Schülerinnen, Lehrkräfte und die IT-Betreuung fragen, außerdem beim Ministerium nachhaken, was genau mit „schnell“ gemeint ist und für welche Schulen das gilt. So erfahren die Leute, ob die Aussage wirklich stimmt, können sich eine eigene Meinung bilden und Druck machen, falls noch etwas fehlt.",
+   "coach": [
+    "Gute Ansätze. Du willst selbst nachprüfen, verschiedene Seiten fragen und klären, was „schnell“ überhaupt heißt. Das ist wichtig, weil man sonst leicht aneinander vorbeiredet. Auch deine Richtung beim Nutzen stimmt: erfahren, was los ist, sich eine Meinung bilden, Druck machen.\n\nEine Ergänzung: Eine Zeitung kann der Ministerin **nichts befehlen**. Sie deckt auf, und erst dadurch können andere nachfragen und handeln.\n\nProbier das jetzt allein an einem neuen erfundenen Fall:\n\n> In der Stadt Talbrück sagt der Bürgermeister: „Der Umbau des Schwimmbads bleibt im Kostenplan.“ Eine Reporterin findet in Unterlagen des Stadtrats, dass der Umbau inzwischen fast doppelt so teuer werden soll. Ihre Zeitung berichtet darüber. Dazu kommen zwei Stimmen: Ein Schwimmverein will das Bad trotzdem, ein Elternbeirat will das Geld lieber für Schulgebäude.\n>\n> Danach ordnet der Bürgermeister an: Die Ämter dürfen dieser Zeitung keine Auskünfte mehr geben.\n\n1. Erkläre an diesem Fall, wie die Zeitung **informiert**, wie sie zur **Meinungsbildung** beiträgt und wie sie **Macht kontrolliert**. Wer könnte nach dem Bericht was tun?\n2. Wie wirkt sich die Anordnung auf diese drei Aufgaben aus? Wie **schwer** wiegt sie deiner Meinung nach, und was könnte ihre Wirkung abschwächen?\n\nStichpunkte oder ein paar Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein Lernziel ist noch nicht abgeschlossen. Du hattest schon gute Ideen dazu, was die Reporterin prüfen sollte und wozu das den Menschen nützt.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Sag dann gern kurz, dass du beim Beispiel mit der Schulnetz-Recherche schon überlegt hattest, was die Reporterin prüfen sollte. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Aufgaben freier Medien in der Demokratie erklären\n\nStell dir diesen erfundenen Fall vor: Das Bildungsministerium meldet: **„Jetzt haben alle Schulen schnelles Internet.“** An Leas Schule dauert es aber immer noch ewig, bis ein kurzes Video lädt.\n\nEine Reporterin will wissen, was dahintersteckt. Dass ein Video langsam lädt, beweist noch nicht, dass die Meldung falsch ist, denn das kann viele Ursachen haben. Sie muss also **recherchieren**, das heißt, gezielt Informationen sammeln und prüfen.\n\nAn diesem Fall kannst du erarbeiten, was freie Medien für eine Demokratie leisten und was passiert, wenn jemand die Pressefreiheit angreift.\n\n**Deine erste Idee:** Was sollte die Reporterin prüfen, und wem könnte es nützen, wenn sie das Ergebnis veröffentlicht?\n\nDu darfst einfach vermuten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ba29a66-3441-553a-a6c1-fa7d4e08ce62"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde vermuten, die Reporterin sollte nachprüfen, ob wirklich alle Schulen schnelles Internet haben, also z. B. an Schulen wie Leas nachfragen, Messungen ansehen und beim Ministerium nachhaken, was mit „schnell“ gemeint ist. Wenn sie das veröffentlicht, nützt es den Schülern und Lehrern und auch allen Bürgern, weil sie dann wissen, ob die Regierung die Wahrheit sagt, und Druck machen können.",
+   "coach": [
+    "Das ist ein guter Anfang:\n\n- **Prüfen:** Du verlässt dich nicht auf eine einzige Quelle und fragst auch, was mit „schnell“ gemeint ist. Davon hängt ab, ob die Meldung stimmt.\n- **Nutzen:** Die Menschen erfahren, ob die Angaben der Regierung zutreffen, und können darauf reagieren.\n\nFalls die Angaben nicht stimmen, heißt das übrigens noch nicht, dass absichtlich gelogen wurde. Das müsste man extra belegen.\n\nJetzt geht der Fall weiter: Die Reporterin findet heraus, dass das Ministerium auch Schulen mitgezählt hat, die erst einen **Vertrag** für schnelles Internet unterschrieben haben. Dazu gibt es zwei Stimmen:\n\n- **Ministerin:** „Mit den Verträgen ist das Geld für die Anschlüsse gesichert. Das ist der entscheidende Erfolg.“\n- **Schülersprecher:** „Zählen darf nur, wo das schnelle Netz auch funktioniert.“\n\n1. Die Zeitung druckt **beide** Aussagen zusammen mit ihrem Rechercheergebnis. Was haben die Leserinnen und Leser davon, auch im Vergleich dazu, wenn die Zeitung nur eine Seite bringen würde?\n2. Du schreibst, die Bürger können „Druck machen“. Beschreib an diesem Fall, wie daraus eine **Kontrolle** der Ministerin werden kann: Wer könnte was tun? Und was kann die Zeitung selbst *nicht*?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Leser sehen, was die Recherche ergeben hat, und beide Deutungen dazu: Die Ministerin sagt, das Geld ist mit den Verträgen gesichert, der Schülersprecher sagt, es zählt nur, was funktioniert. So können sie selbst abwägen und sich eine eigene Meinung bilden. Vielleicht stimmt ja beides teilweise: Ein Vertrag ist ein Fortschritt, aber eben noch kein schnelles Internet. Würde nur eine Seite gedruckt, wüssten die Leser nicht, dass man das auch anders sehen kann, und würden leichter in eine Richtung gelenkt.\n\n2. Die Zeitung macht öffentlich, dass auch Schulen mit bloßem Vertrag mitgezählt wurden. Dann könnten Abgeordnete, vor allem aus der Opposition, im Parlament eine Anfrage stellen und verlangen, dass die Ministerin die echten Zahlen nennt und erklärt, wann die Anschlüsse funktionieren. Eltern und Schülervertretungen könnten Briefe schreiben oder protestieren, und bei der nächsten Wahl können die Bürger das berücksichtigen.\nDie Zeitung selbst kann die Ministerin aber nicht zwingen, etwas zu ändern, sie nicht absetzen und auch keine Gesetze oder Geld beschließen. Sie kann nur informieren und nachfragen.",
+   "coach": [
+    "Beides ist sehr gut gelöst. Du hast gezeigt, wie die Leser durch zwei Positionen selbst abwägen können. Du hast auch sauber getrennt: Die Zeitung deckt auf und fragt nach, handeln oder entscheiden müssen aber andere.\n\nJetzt fehlt noch, was passiert, wenn jemand die Pressefreiheit angreift. Dazu ein neuer, erfundener Fall:\n\nEine Lokalzeitung recherchiert, warum die Sanierung einer Schulturnhalle viel teurer wird als angekündigt. Daraufhin weist der Bürgermeister alle städtischen Ämter an: **„Diese Zeitung bekommt von uns keine Auskünfte mehr.“** Andere Medien erhalten weiterhin Antworten.\n\nEin Ratsmitglied meint: „Halb so wild. Die Zeitung darf ja weiterhin schreiben, was sie will.“\n\n**Was hältst du davon?** Erkläre, wie sich die Anweisung auf die Aufgaben der Zeitung auswirken kann, und beurteile, wie schwer der Angriff wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich finde, das ist nicht „halb so wild“. Die Zeitung darf zwar noch schreiben, aber sie bekommt von der Stadt die Informationen nicht mehr, die sie dafür braucht. Bei der Turnhalle kann sie dann schlechter prüfen, warum es teurer wird, und die Sicht der Stadt fehlt oder lässt sich nicht nachfragen. Damit kann sie die Leser schlechter informieren und den Bürgermeister schlechter kontrollieren. Die Bürger erfahren vielleicht nicht, ob Steuergeld verschwendet wurde, und können sich schwerer eine Meinung bilden.\n\nIch halte den Angriff für schwer, weil gezielt nur diese eine Zeitung ausgeschlossen wird, und zwar direkt nachdem sie kritisch recherchiert hat. Das wirkt wie eine Bestrafung. Andere Medien könnten sich dann auch nicht mehr trauen, kritisch nachzufragen, damit ihnen nicht dasselbe passiert. Es ist aber nicht so schlimm wie ein Verbot der Zeitung, weil sie weiter erscheinen und andere Quellen nutzen kann, z. B. Ratsmitglieder, Baufirmen oder Unterlagen aus öffentlichen Sitzungen.\n\nIch glaube auch, dass der Bürgermeister das gar nicht darf, weil Behörden der Presse Auskunft geben müssen und Medien nicht einfach ungleich behandeln dürfen. Die Zeitung könnte sich dann vor Gericht wehren. Stimmt das so?",
+   "coach": [
+    "Ja, im Kern stimmt das. **Damit ist das Ziel „Die Aufgaben freier Medien in der Demokratie erklären“ aus meiner Sicht erreicht und gespeichert.**\n\nDu hast die Folgen für Information, Meinungsbildung und Kontrolle am Fall erklärt. Dein Urteil wägt ab: Der gezielte Ausschluss wiegt schwer, ist aber weniger als ein Verbot, weil der Zeitung andere Quellen bleiben. Auch an die abschreckende Wirkung auf andere Medien hast du gedacht.\n\n**Zu deiner Rechtsfrage:** Behörden müssen der Presse grundsätzlich Auskunft geben. Das regeln die Pressegesetze der Länder. Außerdem dürfen sie eine Zeitung nicht einfach wegen kritischer Berichte schlechter behandeln als andere. Eine pauschale Anweisung wie in unserem Fall wäre deshalb unzulässig, und die Zeitung könnte vor dem Verwaltungsgericht dagegen vorgehen.\n\nDas Auskunftsrecht hat aber Grenzen: Einzelne Angaben darf eine Behörde zurückhalten, etwa zum Schutz privater Daten oder wegen Geheimhaltungsvorschriften.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach kannst du dir dein nächstes Thema aussuchen. Wollen wir mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "550318d2-f633-50b42-63ca-170fd52ea9f6",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7c2fee7f-f2fb-59eb-833f-d4862848fa7f"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Karteikarte** aus dieser Einheit ist fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "e0bc61e6-1896-5ea6-a469-62576c4f5bed",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt, ich habe dein nächstes Thema geladen: eine Prüfung.\n\nDein aktives Lernziel: Die neue Schulwegbrücke und die „Brückenpost“\n\nDas läuft wie eine Klassenarbeit mit **höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gibt es keine Hinweise und keine Rückmeldung.\n\n---\n\nDie Stadt Hafenried in Nordrhein-Westfalen ist erfunden. Eine neue Fußgängerbrücke soll den Schulweg verkürzen. Die Stadt hat die Firma Bogenbau mit dem Bau beauftragt.\n\n**Mitteilung der Stadt an die Bevölkerung**\n„Wir haben Bogenbau gewählt, weil nur diese Firma zugesagt hat, die Brücke vor Schulbeginn fertigzustellen.“\n\n**Aus dem Bericht der Tageszeitung „Brückenpost“**\nEine Reporterin hat die beiden einzigen schriftlichen Angebote geprüft. Beide Firmen haben zugesagt, die Brücke vor Schulbeginn fertigzustellen. Stegwerk verlangt weniger Geld. Nur Bogenbau sagt in seinem Angebot ein Ersatzteam für Personalausfälle zu.\n\nDer Elternbeirat, die gewählte Vertretung der Eltern, begrüßt das zugesagte Ersatzteam, weil es Bogenbau helfen kann, den zugesagten Termin einzuhalten. Die Jugendvertretung der Stadt möchte wissen, warum die Stadt für denselben zugesagten Termin mehr Geld ausgibt.\n\n**Nach der Veröffentlichung**\nDer Stadtrat, die gewählte Vertretung der Bevölkerung, fordert wegen des Berichts die Unterlagen zur Auswahl der Firma an. Er will die öffentliche Begründung der Stadt prüfen.\n\nDer Bürgermeister weist alle städtischen Ämter an: „Wegen dieses Berichts beantwortet ihr der Brückenpost ab sofort überhaupt keine Fragen mehr. Zur Strafe streichen wir auch alle bezahlten Anzeigen der Stadt in dieser Zeitung.“\n\nBeide Anweisungen werden umgesetzt. Weil Einnahmen fehlen, kürzt die Zeitung die Arbeitszeit für Recherchen. Eine Woche später erscheint trotzdem ein weiterer kritischer Artikel über den Bau. Dafür hat die Reporterin öffentlich zugängliche Baustellenberichte ausgewertet.\n\n**Rechtsgrundlagen, Stand Dezember 2026**\nArtikel 5 Absatz 1 Grundgesetz: „[…] Die Pressefreiheit und die Freiheit der Berichterstattung durch Rundfunk und Film werden gewährleistet. […]“\n\n§ 4 Absatz 3 Pressegesetz Nordrhein-Westfalen: „Allgemeine Anordnungen, die einer Behörde Auskünfte an die Presse überhaupt, an diejenige einer bestimmten Richtung oder an ein bestimmtes periodisches Druckwerk verbieten, sind unzulässig.“\n\nEin periodisches Druckwerk ist etwa eine regelmäßig erscheinende Zeitung. Die Pressefreiheit schützt Redaktionen auch vor dem Versuch einer Stadt, mit bezahlten Anzeigen die Berichterstattung zu beeinflussen.\n\n---\n\n**A.** Erkläre an einer überprüften Angabe zu den Kosten oder zum Ersatzteam, wie die „Brückenpost“ informiert. Zeige dann an den beiden Stellungnahmen im Bericht, welche Gründe die Lesenden gegeneinander abwägen können und wie ihnen das bei einem eigenen Urteil hilft. Gib außerdem an, wen die Stadt mit ihrer ursprünglichen Mitteilung erreichen und wovon sie diese Menschen überzeugen wollte.\n\n**B.** Der Stadtrat verlangt die Unterlagen. Welcher Widerspruch im Bericht hat ihn dazu veranlasst? Erkläre, wie die Reporterin diesen Widerspruch überprüfen konnte. Erkläre daran, wie die Zeitung Macht kontrolliert und wo ihre eigene Entscheidungsbefugnis endet. Nenne außerdem ein weiteres Schriftstück neben den Angeboten, das dem Rat helfen könnte, den tatsächlichen Grund für die Auswahl zu erfahren.\n\n**C.** Der Bürgermeister verteidigt sich: „Solange andere Zeitungen Antworten bekommen, dürfen wir der Brückenpost jede Auskunft verweigern. Und wenn die Stadt für Anzeigen bezahlt, darf sie damit auch bestimmen, wie über sie berichtet wird.“ Prüfe beide Aussagen anhand der Rechtsgrundlagen und der Anweisungen des Bürgermeisters. Vergleiche die Sperre damit, dass die Stadt nach § 4 Absatz 2 Nr. 3 bei einer einzelnen Anfrage schutzwürdige private Angaben zurückhalten darf. Nenne außerdem einen sachlichen Grund, nach dem die Stadt eine Zeitung für eine Anzeige auswählen könnte.\n\n**D.** Ein Mitglied des Stadtrats sagt: „Der zweite kritische Artikel ist erschienen. Also kann die Brückenpost ihre drei Aufgaben weiterhin genauso gut erfüllen wie vorher.“ Beurteile diese Aussage für die nächsten Monate. Erkläre für jede der drei Aufgaben eine mögliche Folge des Drucks. Unterscheide dabei, was bereits feststeht und was du vermutest. Wäge einen Grund für die Einschätzung des Ratsmitglieds gegen einen Grund ab, der dagegenspricht. Begründe, wie schwer die Beeinträchtigung deiner Ansicht nach wiegt. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c2fee7f-f2fb-59eb-833f-d4862848fa7f"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7c2fee7f-f2fb-59eb-833f-d4862848fa7f"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ba29a66-3441-553a-a6c1-fa7d4e08ce62"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Information und Meinungsbildung**\n\nDie „Brückenpost“ informiert mit einer überprüften Angabe: Die Reporterin hat beide schriftlichen Angebote gelesen und festgestellt, dass **beide** Firmen den Termin vor Schulbeginn zugesagt haben und Stegwerk weniger Geld verlangt. So erfahren die Leser etwas, das in der Mitteilung der Stadt anders bzw. gar nicht stand.\n\nDie zwei Stellungnahmen zeigen zwei Gründe zum Abwägen:\n- Elternbeirat: Das Ersatzteam von Bogenbau macht es sicherer, dass der Termin auch bei Personalausfällen eingehalten wird (Sicherheit für den Schulweg).\n- Jugendvertretung: Für denselben zugesagten Termin wird mehr Geld ausgegeben (Kosten).\n\nDie Leser können sich fragen, ob ihnen die zusätzliche Absicherung den höheren Preis wert ist. Weil sie beide Seiten kennen, kommen sie zu einem eigenen Urteil und übernehmen nicht nur eine Sicht.\n\nDie Stadt wollte mit ihrer Mitteilung die Bevölkerung von Hafenried erreichen und sie davon überzeugen, dass die Wahl von Bogenbau richtig war, sogar die einzige Möglichkeit, damit die Brücke rechtzeitig fertig wird.\n\n**B. Kontrolle**\n\nDer Widerspruch: Die Stadt sagt, **nur** Bogenbau habe den Termin zugesagt. Laut Bericht haben ihn **beide** Firmen zugesagt. Die Reporterin konnte das prüfen, indem sie die beiden einzigen schriftlichen Angebote verglichen hat.\n\nDie Zeitung kontrolliert Macht, weil sie die Begründung der Stadt nachprüft und den Widerspruch öffentlich macht. Dadurch wird der Stadtrat aktiv und fordert die Unterlagen an. Die Zeitung selbst kann aber nichts entscheiden: Sie kann weder den Auftrag ändern noch eine andere Firma wählen oder den Bürgermeister zu etwas verurteilen.\n\nEin weiteres hilfreiches Schriftstück wäre der Vergabevermerk bzw. das Protokoll der Auswahl, in dem steht, nach welchen Kriterien die Angebote bewertet wurden. Vielleicht war z. B. das Ersatzteam der wirkliche Grund.\n\n**C. Die Aussagen des Bürgermeisters**\n\n*Erste Aussage: falsch.* § 4 Absatz 3 verbietet allgemeine Anordnungen, Auskünfte an ein bestimmtes Druckwerk zu verweigern. Die Anweisung an alle Ämter, der „Brückenpost“ überhaupt keine Fragen mehr zu beantworten, ist genau so eine Anordnung. Dass andere Zeitungen Antworten bekommen, macht es nicht besser, sondern zeigt die gezielte Benachteiligung.\n\nVergleich: Nach § 4 Absatz 2 Nr. 3 darf die Stadt bei **einer einzelnen Anfrage** bestimmte **schutzwürdige private Angaben** zurückhalten. Der Grund liegt im Inhalt, nämlich dem Schutz einer Person. Die Sperre gilt dagegen für alle Fragen und Themen, nur für diese Zeitung, und ist eine Strafe für einen Bericht.\n\n*Zweite Aussage: auch falsch.* Die Pressefreiheit (Art. 5 Absatz 1 GG) schützt Redaktionen auch davor, dass eine Stadt mit Anzeigen die Berichterstattung beeinflussen will. Wer für eine Anzeige bezahlt, kauft den Platz für die Anzeige und nicht den Inhalt der Berichte. Der Bürgermeister sagt selbst „Zur Strafe“ und „wegen dieses Berichts“.\n\nEin sachlicher Grund für die Auswahl einer Zeitung wäre, dass sie besonders viele Menschen aus der Zielgruppe erreicht, z. B. die meisten Leser in Hafenried, oder dass die Anzeige dort pro Leser günstiger ist.\n\n**D. Folgen für die nächsten Monate**\n\nFest steht: Die Auskunftssperre und der Anzeigenstopp werden umgesetzt, die Recherchezeit wurde gekürzt, und trotzdem ist eine Woche später ein kritischer Artikel erschienen. Die folgenden Folgen sind Vermutungen:\n- **Information:** Ohne Antworten der Stadt und mit weniger Zeit könnte es weniger oder lückenhaftere Berichte geben, und Fehler oder Änderungen beim Bau werden später bekannt.\n- **Meinungsbildung:** Die Sicht und die Begründungen der Stadt könnten in den Artikeln fehlen. Dann können die Leser schlechter abwägen.\n- **Kontrolle:** Für aufwendige Prüfungen wie den Vergleich von Unterlagen reicht die Zeit vielleicht nicht mehr. Vielleicht wird die Redaktion auch vorsichtiger, um nicht noch mehr zu verlieren.\n\nFür das Ratsmitglied spricht, dass der zweite Artikel zeigt, dass die Zeitung noch kritisch berichten kann, weil es öffentlich zugängliche Baustellenberichte gibt. Dagegen spricht, dass ein einzelner Artikel nach einer Woche nichts über die nächsten Monate sagt. Nicht alles steht in öffentlichen Berichten, und die fehlenden Einnahmen wirken dauerhaft. Den Gegengrund finde ich stärker, deshalb stimmt „genauso gut wie vorher“ nicht.\n\nIch halte die Beeinträchtigung für **schwer**, weil zwei Druckmittel gleichzeitig eingesetzt werden (Informationen und Geld), ausdrücklich als Strafe, und das auch andere Redaktionen abschrecken könnte. Sie ist aber kein Verbot, die Zeitung erscheint weiter. Anders würde ich urteilen, wenn die Stadt beides schnell zurücknimmt (z. B. nach einer Gerichtsentscheidung) und die Recherchezeit wieder aufgestockt wird. Dann hielte ich die Folgen für begrenzt, auch wenn die Anweisung trotzdem unzulässig war.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Die Prüfung ist **bestanden: 12 von 12 Punkten.** Aus meiner Sicht hast du „Die neue Schulwegbrücke und die ‚Brückenpost‘“ damit gemeistert, und das ist gespeichert. Starke Leistung!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Information und Meinungsbildung | 3/3 | Du belegst die Information mit den geprüften Angeboten, wägst Sicherheit gegen Kosten ab und nennst Zielgruppe und Absicht der Stadt. |\n| **B** Kontrolle | 3/3 | Du benennst den Widerspruch und den Prüfweg, trennst Aufdecken von Entscheiden und nennst den Vergabevermerk. |\n| **C** Bürgermeister | 3/3 | Du widerlegst beide Aussagen mit den Rechtsgrundlagen, ziehst den Vergleich mit der Einzelanfrage und nennst mit der Reichweite ein sachliches Kriterium. |\n| **D** Folgen | 3/3 | Du erklärst für jede Aufgabe eine Folge, trennst Feststehendes von Vermutungen, wägst ab und nennst eine Bedingung für ein anderes Urteil. |\n\n**Vergleich mit der Musterlösung**\n- Deine Antworten treffen in allen Teilen den Kern der Musterlösung.\n- Sie weist in B zusätzlich auf eine wichtige Grenze hin: Der Widerspruch zeigt, dass die Begründung nicht stimmt, aber noch **nicht, dass die Stadt absichtlich falsch informiert hat**. Das war nicht verlangt, macht ein Urteil aber noch genauer.\n- Bei D ist auch ein milderes Urteil möglich, wenn man erwartet, dass die öffentlichen Baustellenberichte die meisten Fragen beantworten. Entscheidend ist die Begründung.\n\nAls Nächstes wäre **„Extremismus an Merkmalen erkennen“** dran. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c2fee7f-f2fb-59eb-833f-d4862848fa7f",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba29a66-3441-553a-a6c1-fa7d4e08ce62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 17.2
+   }
+  }
+ ]
+}

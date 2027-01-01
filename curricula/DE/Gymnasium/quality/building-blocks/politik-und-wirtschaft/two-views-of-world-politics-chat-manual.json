@@ -1,0 +1,1147 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "e8eb9892-5fde-5d4c-8655-bc5934ce9c75",
+ "label": "two-views-of-world-politics",
+ "title": "Zwei Blicke auf die Weltpolitik",
+ "taskId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+ "contentSha256": "sha256:4bc0103f8e29ba721de3fb424bb8d749b9c6dd1a63d553064da4defe1b41c700",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 140,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/manual/walk-manual-transcript-140.json",
+   "finalSha256": "sha256:0151064dc15c3656e8b75bf6cc9ed0b94a6d1b7612b14cc119a466f99a2338c9",
+   "sha256": "sha256:65ec4e753ec1414cc1669c4409556680eff6d7c97928d16348295cd483099974",
+   "bytes": 559132,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+     "completed": true,
+     "turn": 28,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+     "completed": true,
+     "turn": 34,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 31,
+   "conversation": 5,
+   "stoppedAtGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 32,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:44fae64f8628f1fef9e50dcaecb9d77974b7690bc8e669513c7d273d41fb1363",
+    "rubricRevision": "sha256:29a572b284a0382035b5c9df80c46e4f3c64fa6347a06a6592468f529468b64f",
+    "fingerprint": "sha256:ce47af5e4aed98b7f50d7bda8ca0bf61c838c41e09887f6c55e2d8194c121c4a",
+    "passedAt": "2027-01-01T11:25:12.523507Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 1,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:44fae64f8628f1fef9e50dcaecb9d77974b7690bc8e669513c7d273d41fb1363",
+    "rubricRevision": "sha256:29a572b284a0382035b5c9df80c46e4f3c64fa6347a06a6592468f529468b64f",
+    "fingerprint": "sha256:ce47af5e4aed98b7f50d7bda8ca0bf61c838c41e09887f6c55e2d8194c121c4a",
+    "passedAt": "2027-01-01T11:25:12.523507Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+   "toTitle": "Sicherheitsrisiken mit einem weiten Begriff untersuchen",
+   "to": {
+    "block": "threats-to-security",
+    "unitId": "df579c3c-4f52-57e8-bd5e-367dd10aab56"
+   },
+   "turn": 38,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:22:16.949Z",
+   "endedAt": "2027-01-01T11:23:30.603Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:23:31.625Z",
+   "endedAt": "2027-01-01T11:25:34.070Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "64a30a46-9065-5f36-94ae-4acfbb3c37d1": "Das Sicherheitsdilemma erklären",
+  "a336a572-ece2-5917-a356-fffa0c60ed11": "Einen Konflikt aus zwei Theorien deuten",
+  "c472b910-1d13-5f1d-859e-e9b97e556652": "Neue Abwehranlagen in Eska und Meven",
+  "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d": "Sicherheitsrisiken mit einem weiten Begriff untersuchen",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit",
+  "9733dfc3-e2ca-517d1-1491-4553bae768f5": "Fragile Staatlichkeit prüfen"
+ },
+ "cost": {
+  "coachUsd": 0.8202,
+  "learnerUsd": 0.1021,
+  "totalUsd": 0.9223
+ },
+ "startedAt": "2027-01-01T11:22:16.949Z",
+ "finishedAt": "2027-01-01T11:25:34.070Z",
+ "transcript": [
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Das Sicherheitsdilemma erklären**\n\nBisher ging es darum, warum ein Konflikt entsteht und eskaliert. Jetzt kommt ein besonders tückischer Fall: Zwei Staaten wollen keinen Krieg und rüsten trotzdem gegeneinander auf.\n\n**Der Fall (erfunden):** Zwischen den Staaten Reka und Tovin fließt ein breiter Fluss. Beide Regierungen wollen einen Krieg vermeiden. Über ihnen gibt es aber keine Macht, die ihnen bei einem Angriff sicher zu Hilfe kommt.\n\nRekas Regierung kauft für ihre Armee Brücken, die sich auf Lastwagen transportieren lassen. So können Soldaten die eigenen Grenzdörfer auch dann erreichen, wenn eine Straße gesperrt ist. Die Brücken reichen allerdings auch über den Grenzfluss. Tovin kennt Rekas Einsatzpläne nicht.\n\n**Deine erste Idee:** Wie wird Tovins Regierung wahrscheinlich reagieren, und warum könnte sich daraus eine Spirale entwickeln, obwohl keine Seite Krieg will?\n\nÜberlege einfach drauflos. Wenn du lieber erst eine Erklärung möchtest oder zu diesem Thema schon etwas bearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das Sicherheitsdilemma erklären\n\nDie Leitfrage dazu: **Wie können zwei Staaten immer weiter aufrüsten, obwohl keiner von beiden Krieg will?**\n\nNimm zwei erfundene Staaten, **Reka** und **Tovin**, zwischen denen ein breiter Grenzfluss liegt. Beide wollen Frieden. Wird aber einer angegriffen, kann er sich nicht darauf verlassen, dass ihm jemand hilft.\n\nReka kauft nun **bewegliche Brücken**, die man mit Lastwagen an verschiedene Stellen bringen kann. Damit sollen Soldaten die eigenen Grenzdörfer auch dann erreichen, wenn eine Straße gesperrt ist. Die Brücken sind allerdings lang genug, um auch den Grenzfluss zu überqueren.\n\n**Was denkst du: Wie wird die Regierung von Tovin das sehen, was könnte sie tun, und wie wirkt das wiederum auf Reka?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch zuerst. Und falls du schon einmal daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Tovin kann nicht sicher wissen, ob die Brücken nur für die eigenen Dörfer gedacht sind, weil man damit auch über den Grenzfluss käme. Deshalb rüstet Tovin vielleicht selbst auf, etwa mit mehr Soldaten oder Waffen am Ufer, und Reka sieht das dann als Bedrohung und legt wieder nach, obwohl beide eigentlich nur sicher sein wollen.",
+   "coach": [
+    "Das trifft den Kern. Du hast die ganze Kette erklärt: Tovin sieht, was die Brücken **können**, weiß aber nicht sicher, was Reka damit **vorhat**. Tovins Schutz wirkt dann auf Reka wieder wie eine Bedrohung. Das ist das **Sicherheitsdilemma**. Verschärft wird es dadurch, dass im Ernstfall keiner der beiden auf Hilfe zählen kann.\n\nOffen ist noch, was diese Entwicklung beeinflussen kann: Abkommen und gegenseitige Abhängigkeit. Probier das an einem neuen Fall.\n\n### Neue Flugplätze am Waldrand\n\nDie erfundenen Staaten **Falin** und **Weda** grenzen in einem großen Waldgebiet aneinander. Beide Regierungen wollen Frieden. Niemand kann ihnen im Fall eines Angriffs Schutz garantieren.\n\nFalin baut einen Militärflugplatz nahe der Grenze. Von dort können seine Flugzeuge schneller auf fremde Flugzeuge reagieren, die ohne Erlaubnis in das eigene Gebiet fliegen. Von dort aus könnten sie aber auch in kurzer Zeit wichtige Orte in Weda erreichen.\n\nWeda verlegt daraufhin eigene Kampfflugzeuge an die Grenze. Die Flugzeit bis zu wichtigen Orten in Falin verkürzt sich ebenfalls. Falins Regierung lässt nun einen weiteren Militärflugplatz an der Grenze bauen.\n\nBeide Länder tauschen bisher täglich Meldungen über Waldbrände aus. Bei Wind aus Falin ist Weda auf frühe Warnungen aus Falin angewiesen. Bei umgekehrtem Wind gilt das Gleiche für Falin. In einer schweren militärischen Krise würden beide Regierungen den Austausch einstellen.\n\n**1. Abkommen:** Entwirf für die Flugplätze ein Abkommen mit einer konkreten Beschränkung und einer Möglichkeit, ihre Einhaltung zu prüfen. Erkläre, welche Sorge dadurch kleiner werden könnte und welche bleibt.\n\n**2. Abhängigkeit:** Weda kann Waldbrände in Falin künftig selbst früh erkennen. Falin braucht weiterhin die Meldungen aus Weda. Erkläre, wie sich damit der Anreiz beider Regierungen verändert, eine militärische Krise wegen der Brandgefahr zu vermeiden.\n\nDu kannst beides zusammen beantworten oder mit der ersten Frage anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abkommen**\n\nFalin und Weda vereinbaren, dass in einem Streifen von z. B. 100 km beiderseits der Grenze keine Kampfflugzeuge stationiert werden. Der erste Flugplatz darf nur kleine Aufklärungsflugzeuge ohne Waffen nutzen, und der zweite wird nicht militärisch in Betrieb genommen. Zur Prüfung darf jede Seite mit kurzer Ankündigung, etwa 24 Stunden vorher, Inspektoren auf die Flugplätze der anderen schicken.\n\nKleiner würde die Sorge vor einem Überraschungsangriff, weil Flugzeuge von weiter hinten länger brauchen und man mehr Vorwarnzeit hat. Dadurch gibt es auch weniger Grund, selbst nachzulegen. Es bleibt aber die Sorge, dass die Flugzeuge in einer Krise schnell zurückverlegt werden können oder dass in der Zeit zwischen Ankündigung und Besuch etwas versteckt wird. Auch die Absichten kennt man weiterhin nicht sicher. Außerdem kann Falin unerlaubte Überflüge dann langsamer abfangen.\n\n**2. Abhängigkeit**\n\nVorher waren beide aufeinander angewiesen: Eine schwere Krise hätte beiden geschadet, weil die Warnungen wegfallen. Wenn Weda die Brände in Falin nun selbst früh erkennt, braucht es Falins Meldungen nicht mehr, auch nicht bei Wind aus Falin. Weda verliert durch eine Krise wegen der Brandgefahr also kaum etwas und hat aus diesem Grund weniger Anreiz, sie zu vermeiden. Für Falin bleibt der Anreiz dagegen hoch. Weda könnte das sogar als Druckmittel nutzen, und Falin könnte sich dadurch noch unsicherer fühlen. Das heißt aber nicht, dass Weda jetzt eine Krise will, denn andere Gründe dagegen, wie die Kosten eines Krieges, bleiben ja.",
+   "coach": [
+    "**Du beherrschst „Das Sicherheitsdilemma erklären“, und das ist gespeichert.**\n\n- **Dilemma:** Du hast erklärt, wie sich die Schutzmaßnahmen beider Seiten gegenseitig hochschaukeln, obwohl beide nur sicher sein wollen.\n- **Abkommen:** Deine Beschränkung und die Inspektionen passen zusammen. Du hast auch die Grenzen gesehen, etwa die schnelle Rückverlegung, und den Preis: Falin kann unerlaubte Überflüge langsamer abfangen.\n- **Abhängigkeit:** Stark ist, dass du beide Seiten verglichen hast. Wedas Anreiz sinkt, Falins bleibt hoch, und aus der Abhängigkeit kann ein Druckmittel werden. Richtig ist auch deine Einschränkung, dass Weda deshalb noch keine Krise will.\n\nAus dieser Einheit ist jetzt **1 Karteikarte fällig**. Danach wäre als nächstes Thema **„Einen Konflikt aus zwei Theorien deuten“** dran.\n\nMöchtest du mit der Karteikarte weitermachen, oder hast du vorher noch Fragen zum Sicherheitsdilemma?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "64a30a46-9065-5f36-94ae-4acfbb3c37d1",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a336a572-ece2-5917-a356-fffa0c60ed11"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte zu „Zwei Blicke auf die Weltpolitik“ ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es zum nächsten Thema, **„Einen Konflikt aus zwei Theorien deuten“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "e8eb9892-5fde-5d4c-8655-bc5934ce9c75",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 26,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Konflikt aus zwei Theorien deuten\n\nZwei Theorien schauen auf dasselbe Geschehen und achten auf Unterschiedliches. Beide gehen davon aus, dass es über den Staaten keine Regierung gibt, die allen Schutz garantiert.\n\n- **Realismus:** Er fragt vor allem nach **Macht und Sicherheit**. Jeder Staat muss letztlich selbst für sein Überleben sorgen, auch wenn er Verbündete hat.\n- **Institutionalismus:** Er fragt, wie Staaten trotzdem zusammenarbeiten können, nämlich durch **gemeinsame Regeln und feste Verfahren**, die Zusagen überprüfbar und verlässlicher machen.\n\n**Probier es an einem Fall aus:** Die erfundenen Staaten Avel und Belun beanspruchen beide einen Gebirgspass. Avel hat die Straße dort gesperrt, weil es in Beluns Lastwagen Waffen vermutet. Belun verlangt freie Fahrt für seine Lebensmittel.\n\nNun zieht Belun Truppen am Pass zusammen. Außerdem vereinbaren beide Staaten, dass gemischte Teams die Ladungen prüfen. Danach gibt Avel die Straße frei.\n\n**Wie würde ein Realist diese Öffnung erklären, und wie ein Institutionalist?**\n\nEine erste Idee reicht. Wenn du lieber zuerst ein durchgerechnetes Beispiel zu beiden Sichtweisen möchtest, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a336a572-ece2-5917-a356-fffa0c60ed11"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls deine Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Konflikt aus zwei Theorien deuten\n\nEs geht darum, **denselben Konflikt aus zwei Blickwinkeln** zu erklären.\n\n**Der Fall (erfunden):** Die Staaten Avel und Belun beanspruchen beide einen Gebirgspass. Avel hat die Straße dort gesperrt, weil es in Lastwagen aus Belun Waffen für dessen Truppen vermutet. Belun verlangt freie Fahrt für seine Lebensmittel. Dann gibt Avel die Straße plötzlich wieder frei.\n\n**Warum?** Darauf schauen zwei Theorien verschieden:\n\n- **Realismus:** Er fragt vor allem nach Macht und Sicherheit. Über den Staaten steht keine Regierung, die allen Schutz garantiert (*Anarchie*). Jeder muss also selbst für sein Überleben sorgen (*Selbsthilfe*), auch wenn er Bündnisse schließt.\n- **Institutionalismus:** Er fragt, wie Staaten trotzdem zusammenarbeiten können, nämlich durch gemeinsame Regeln und feste Verfahren, die Zusagen überprüfbar machen.\n\n**Deine erste Idee:** Stell dir vor, Belun zieht Truppen am Pass zusammen, und kurz darauf lässt Avel einige Lastwagen durch. Wie würde ein Realist das erklären? Und was müsste stattdessen passiert sein, damit du eher an die Erklärung des Institutionalismus denkst?\n\nAntworte ruhig in deinen eigenen Worten, es muss noch nicht perfekt sein. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag Bescheid. Falls du an diesem Lernziel schon früher gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Realist würde sagen: Avel gibt nach, weil Beluns Truppen die Macht am Pass verschieben und eine Eskalation für Avels Sicherheit zu riskant wäre, Avel reagiert also auf Druck und nicht auf Vertrauen. An den Institutionalismus würde ich eher denken, wenn es vorher eine Vereinbarung gäbe, zum Beispiel dass neutrale Kontrolleure die Lastwagen auf Waffen prüfen, und Avel öffnet, nachdem sie bestätigt haben, dass nur Lebensmittel geladen sind.",
+   "coach": [
+    "Das ist dir gut gelungen. Du erklärst dieselbe Entscheidung auf beide Arten und trennst klar zwischen **Nachgeben unter Druck** und **Öffnen, weil sich die Zusage prüfen lässt**. Genau auf diesen Unterschied kommt es an.\n\nJetzt fehlt noch, welche **Wege zum Frieden** die beiden Theorien sehen. Probier das an einem neuen Fall:\n\n> Der Staat Karst staut einen Fluss, von dem das Nachbarland Lumen sein Trinkwasser bekommt, und lässt nur noch wenig Wasser durch. Lumen verlegt Soldaten an die Grenze. Kurz darauf lässt Karst wieder mehr Wasser fließen.\n>\n> Einige Monate später richten beide eine gemeinsame Kommission ein: Fachleute beider Länder messen den Wasserstand, und für Streitfälle gibt es ein festes Verfahren. Lumen zieht seine Soldaten ab. Das Wasser fließt auch danach zuverlässig.\n\n**Deine Aufgabe, jeweils für Realismus und Institutionalismus:**\n\n1. Auf welche Beobachtung im Fall würde sich die Theorie vor allem stützen, und warum?\n2. Welchen Weg zu dauerhaftem Frieden würde sie Karst und Lumen empfehlen, und wie soll dieser Weg wirken?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Realismus**\n\n1. Er würde sich vor allem darauf stützen, dass Karst kurz nach dem Truppenaufmarsch wieder mehr Wasser fließen lässt. Das zeigt, dass Druck und Macht das Verhalten verändert haben: Karst wollte keinen militärischen Konflikt riskieren.\n2. Er würde Frieden durch ein Machtgleichgewicht und Abschreckung empfehlen. Lumen sollte stark genug bleiben, selbst oder mit Verbündeten, damit sich für Karst ein erneutes Abdrehen des Wassers nicht lohnt. Auch Karst sichert sich so, dass keiner den anderen angreift, weil das Risiko zu hoch ist.\n\n**Institutionalismus**\n\n1. Er würde sich vor allem darauf stützen, dass nach der Einrichtung der Kommission die Soldaten abgezogen werden und das Wasser trotzdem zuverlässig fließt. Die Zusammenarbeit hält also auch ohne militärischen Druck.\n2. Er würde die gemeinsame Kommission empfehlen. Die Messungen machen überprüfbar, ob Karst sich an die Zusage hält, sodass Lumen weniger misstrauisch sein muss. Das feste Streitverfahren sorgt dafür, dass man einen Konflikt klären kann, ohne gleich zu drohen. Weil man immer wieder miteinander zu tun hat, lohnt es sich für beide, die Regeln einzuhalten.\n\nEine Frage habe ich noch: Ein Realist könnte ja auch sagen, die Kommission hält nur, weil Lumen jederzeit wieder Soldaten schicken könnte. Kann man anhand des Falls überhaupt entscheiden, welche Theorie recht hat?",
+   "coach": [
+    "Stark, dieses Lernziel hast du **gemeistert, und es ist gespeichert**. Du hast für beide Theorien den passenden Beleg gewählt und den Weg zum Frieden samt Wirkungsweise erklärt: Abschreckung und Machtgleichgewicht auf der einen Seite, überprüfbare Zusagen und Streitverfahren auf der anderen.\n\n**Zu deiner Frage:** Allein mit diesem Fall lässt sich das nicht sicher entscheiden, und dein Einwand trifft. Dass die Soldaten abgezogen sind, heißt nicht, dass der Druck weg ist, denn Lumen kann sie zurückschicken. „Die Zusammenarbeit hält auch ohne militärischen Druck“ müsste man also vorsichtiger formulieren: ohne *sichtbaren* Druck.\n\nUm die Theorien zu trennen, bräuchte man eine Lage, in der sie Verschiedenes erwarten lassen. Angenommen, Lumen kann nicht mehr glaubhaft drohen, etwa weil ein wichtiger Verbündeter abspringt:\n\n- **Karst dreht bald das Wasser ab:** Das spricht eher für den Realismus.\n- **Karst hält sich weiter an die Regeln, obwohl ein Bruch sich militärisch lohnen könnte:** Das spricht eher für den Institutionalismus.\n\nAuch das wäre ein starkes Indiz und kein Beweis. Oft erklären beide Theorien verschiedene Teile: Der Druck kann erklären, warum überhaupt verhandelt wird, und die Kommission, warum die Einigung hält.\n\nIn dieser Einheit ist außerdem **1 Lernkarte fällig**. Die würde ich dir als Nächstes anbieten, danach folgt die Prüfungsaufgabe „Neue Abwehranlagen in Eska und Meven“.\n\nMöchtest du mit der Karte weitermachen, oder hast du erst noch Fragen dazu?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a336a572-ece2-5917-a356-fffa0c60ed11",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c472b910-1d13-5f1d-859e-e9b97e556652"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte ist in der Lernkarten-Ansicht geöffnet. Decke sie dort auf und bewerte selbst, wie gut du die Antwort wusstest.\n\nWenn du fertig bist, schreib einfach „weiter“. Danach geht es mit „Neue Abwehranlagen in Eska und Meven“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "e8eb9892-5fde-5d4c-8655-bc5934ce9c75",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neue Abwehranlagen in Eska und Meven\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie möglichst zusammen in einem Mal ab. Rückmeldung bekommst du erst nach der vollständigen Abgabe.\n\n---\n\n### Material zum erfundenen Fall\n\nDie Regierungen von Eska und Meven wollen Krieg vermeiden. Keine übergeordnete Macht garantiert ihnen Schutz. Beide Staaten besitzen Raketen. Selbst nach einem Angriff könnte der getroffene Staat mit Raketen zurückschlagen. Beide Regierungen glauben, dass die Aussicht auf diesen Gegenschlag die andere Seite von einem Angriff abhält.\n\nAbwehranlagen können anfliegende Raketen abfangen. Sie können selbst keine Ziele im Nachbarland angreifen. Je besser die eigene Abwehr ist, desto weniger Schäden erwartet eine Regierung bei einem Gegenschlag.\n\nEska baut zum Schutz seiner Städte weitere Abwehranlagen. Meven fürchtet nun stärker als zuvor einen Angriff aus Eska und erweitert seine eigene Abwehr. Daraufhin bestellt Eska erneut Anlagen.\n\nBeide Staaten brauchen für ihre Kraftwerke Ersatzteile, die jeweils nur der andere Staat liefert. Bei akuter Kriegsgefahr schließen beide den einzigen Grenzübergang. Ohne Nachschub müssten bald Kraftwerke abgeschaltet werden.\n\nSpäter vereinbaren die Regierungen einen Baustopp. Bei Verdacht auf einen Verstoß dürfen Fachleute beider Staaten gemeinsam das betreffende Gelände untersuchen.\n\nAls eine Zeitung über eine angeblich geheime Abwehranlage in Meven berichtet, bereitet Eska eine neue Bestellung vor. Aus den Akten der Regierung von Eska stammen zwei Vermerke.\n\n**Montag:** „Unser Bündnispartner hat uns erstmals öffentlich militärische Hilfe bei einem Angriff zugesagt. Die Regierung von Meven hält die Zusage ebenso wie wir für glaubwürdig. Wir halten vorerst an der geplanten Bestellung fest.“\n\n**Mittwoch:** „Der gemeinsame Besuch hat ergeben, dass auf dem gemeldeten Gelände ein Warenlager entsteht. Wir verschieben die Bestellung, solange keine weiteren verdächtigen Baustellen gemeldet werden.“\n\n### Aufgaben\n\n**A.** Erkläre mit dem Sicherheitsdilemma die Abfolge vom ersten Ausbau in Eska bis zur erneuten Bestellung dort. Zeige für beide Regierungen, wie die stärkere Abwehr der Gegenseite die bisherige Wirkung eines möglichen Gegenschlags verändert und weshalb die Regierung darauf mit eigener Aufrüstung reagieren kann. Nenne außerdem die technische Grenze der Abwehranlagen, die du bei deiner Erklärung beachten musst.\n\n**B.** Vor dem Baustopp warnten beide Wirtschaftsministerien jeweils die eigene Regierung: „Mit der nächsten eigenen Bestellung könnten wir unsere eigene Stromversorgung gefährden.“ Rekonstruiere den Weg von der Bestellung bis zum befürchteten Ergebnis. Erkläre, weshalb die gegenseitige Abhängigkeit die Bereitschaft zum Baustopp fördern konnte und welchen zusätzlichen Grund für Zurückhaltung die vereinbarten Kontrollen schaffen. Nenne eine Änderung bei der Beschaffung der Ersatzteile, durch die Meven bei geschlossener Grenze länger auskäme, während Eska weiter auf Lieferungen aus Meven angewiesen bliebe.\n\n**C.** Erkläre Eskas Entscheidung, die Bestellung zu verschieben, aus der Sicht des Realismus und des Institutionalismus. Wähle für jede Deutung einen Beleg aus dem Material und begründe seine Bedeutung. Beurteile anhand der beiden Vermerke, was den Aufschub unmittelbar ausgelöst haben dürfte und was sich über den Beitrag des Bündnisses sagen lässt. Nenne außerdem die Bedingung, unter der Eska die Bestellung weiter aufschiebt.\n\n**D.** Eska kann im kommenden Jahr nur einen der folgenden Vorschläge zusätzlich finanzieren. Die bisherigen Zusagen und Kontrollen bleiben bei beiden Vorschlägen bestehen.\n\n- **Vorschlag Schutz:** Eska und sein Bündnispartner üben gemeinsam, wie sie Eska bei einem Angriff verteidigen würden. Meven wird über die Übungen informiert.\n- **Vorschlag Auskunft:** Eska und Meven richten eine gemeinsame Stelle ein. Dort legen beide vor Beginn größerer Bauarbeiten ihre Pläne vor. Die Stelle klärt widersprüchliche Angaben mit beiden Regierungen.\n\nEin Abgeordneter sagt: „Beide Vorschläge beruhen auf Zusammenarbeit. Also folgen beide der gleichen Theorie des Friedens.“\n\nPrüfe die Behauptung, indem du jeden Vorschlag nach seiner beabsichtigten Wirkung einer Theorie zuordnest. Entscheide dann, welcher Vorschlag den Frieden zwischen Eska und Meven besser sichern könnte. Was würde jeder Vorschlag über die bestehende Zusage oder Kontrolle hinaus leisten? Wäge die beiden Vorteile am Fall ab und begründe, welcher zusätzliche Nutzen für den Frieden schwerer wiegt. Nenne eine Bedingung, unter der du dich anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c472b910-1d13-5f1d-859e-e9b97e556652"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sicherheitsdilemma**\n\nBeide wollen keinen Krieg, aber niemand garantiert ihnen Schutz. Bisher hält die Aussicht auf einen schmerzhaften Gegenschlag beide von einem Angriff ab.\n\n1. Eska baut seine Abwehr aus, um seine Städte zu schützen.\n2. Aus Mevens Sicht würde Mevens Gegenschlag jetzt weniger Schaden in Eska anrichten. Eska müsste ihn weniger fürchten und könnte eher angreifen. Deshalb baut Meven seine Abwehr aus, auch um selbst weniger verwundbar zu sein.\n3. Nun richtet Eskas Gegenschlag weniger Schaden in Meven an. Eskas Abschreckung wirkt schwächer, Eska fürchtet einen Angriff aus Meven eher und bestellt erneut.\n\nWas der eine zum Schutz tut, macht den anderen unsicherer, und am Ende ist keiner sicherer.\n\nTechnische Grenze: Die Anlagen fangen nur Raketen ab und können keine Ziele im Nachbarland angreifen. Bedrohlich sind sie also nicht allein, sondern zusammen mit den eigenen Raketen, weil sie das Risiko eines Angriffs senken.\n\n**B. Wirtschaft und Kontrollen**\n\nWeg: eigene neue Bestellung → die Gegenseite fühlt sich stärker bedroht und reagiert → akute Kriegsgefahr → beide schließen den einzigen Grenzübergang → Ersatzteile fehlen → eigene Kraftwerke müssen abgeschaltet werden.\n\nWeil beide voneinander abhängen, schadet eine Eskalation beiden auch selbst. Ein Baustopp durchbricht die Kette am Anfang und kann sich deshalb für beide lohnen. Eine Garantie für Frieden ist die Abhängigkeit aber nicht.\n\nDie Kontrollen geben einen zusätzlichen Grund: Ein heimlicher Verstoß kann bei Verdacht entdeckt werden, und dann wäre mit Gegenmaßnahmen zu rechnen. Außerdem kann sich ein falscher Verdacht klären, sodass man nicht vorsorglich nachrüsten muss.\n\nÄnderung: Meven legt einen großen Vorrat an Ersatzteilen aus Eska an, Eska aber nicht an denen aus Meven. Dann käme Meven bei geschlossener Grenze länger aus.\n\n**C. Der Aufschub**\n\n*Realismus:* Beleg ist die Zusage des Bündnispartners vom Montag, die auch Meven glaubt. Sie stärkt Eskas Abschreckung, weil Meven bei einem Angriff mit mehr Gegenwehr rechnen muss. Eska ist damit weniger auf zusätzliche eigene Anlagen angewiesen.\n\n*Institutionalismus:* Beleg ist der gemeinsame Besuch, der ein Warenlager statt einer Abwehranlage ergibt. Das vereinbarte Verfahren macht die Zusage überprüfbar und räumt den Verdacht aus.\n\nUnmittelbarer Auslöser dürfte der Besuch gewesen sein. Am Montag war die Zusage schon bekannt, und Eska hielt trotzdem vorerst an der Bestellung fest. Erst nach dem Befund am Mittwoch wird verschoben. Das Bündnis könnte dazu beigetragen haben, weil Eska sich dadurch einen Aufschub eher leisten kann. Das lässt sich mit den Vermerken aber weder belegen noch ausschließen. Allein hat es jedenfalls bis Montag nicht gereicht.\n\nBedingung für den weiteren Aufschub: Es werden keine weiteren verdächtigen Baustellen gemeldet.\n\n**D. Die Vorschläge**\n\nDie Behauptung stimmt so nicht. Zusammenarbeit allein legt die Theorie nicht fest, es kommt darauf an, wie sie wirken soll.\n\n- *Schutz* gehört zum Realismus: Die Zusammenarbeit mit dem Bündnispartner soll Eskas Macht und die Abschreckung gegenüber Meven stärken. Dass Meven informiert wird, ändert diesen Zweck nicht.\n- *Auskunft* gehört zum Institutionalismus: Regeln und ein festes Verfahren zwischen den Gegnern sollen Misstrauen abbauen.\n\nZusätzlicher Nutzen:\n\n- *Schutz:* Die bisher nur öffentliche Zusage würde praktisch eingeübt. Die Hilfe wäre im Ernstfall besser organisiert und noch glaubwürdiger.\n- *Auskunft:* Die Kontrolle greift erst bei Verdacht, also wenn schon gebaut wird. Die Stelle würde Pläne schon vor Baubeginn offenlegen und Widersprüche klären, bevor eine Seite vorsorglich bestellt.\n\nIch entscheide mich für **Auskunft**. Meven hält die Zusage laut Vermerk schon für glaubwürdig, deshalb bringen Übungen für die Abschreckung vermutlich nur wenig dazu. Außerdem könnte Meven sie trotz Information als Bedrohung verstehen. Die Gefahr im Fall entsteht dagegen vor allem aus Misstrauen über Bauarbeiten: Schon ein Zeitungsbericht hat gereicht, damit Eska eine Bestellung vorbereitet. Genau dort setzt die Stelle an. Ihre Grenze ist, dass Meven falsche oder unvollständige Pläne vorlegen könnte, aber die Kontrollen bleiben ja bestehen.\n\nAnders würde ich mich entscheiden, wenn Meven anfinge, an der Hilfe des Bündnispartners zu zweifeln, etwa weil dieser seine Zusage relativiert. Dann wäre die Abschreckung das größere Problem und *Schutz* wichtiger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Bewertung ist die Prüfungsaufgabe damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Sicherheitsdilemma** | 3/3 | Du hast für beide Seiten gezeigt, wie die bessere Abwehr des anderen den eigenen Gegenschlag entwertet, und die technische Grenze richtig eingeordnet. |\n| **B. Wirtschaft und Kontrollen** | 3/3 | Die Kette bis zum Stromproblem, das beiderseitige Risiko, der Nutzen der Kontrollen und der einseitige Vorrat sind alle da. |\n| **C. Aufschub** | 3/3 | Beide Deutungen sind belegt. Du hast sauber getrennt zwischen dem unmittelbaren Auslöser und dem, was offen bleibt. |\n| **D. Vorschläge** | 3/3 | Du hast nach der Wirkungsweise zugeordnet, nur den *zusätzlichen* Nutzen verglichen und eine konkrete Bedingung genannt. |\n\n**Ein Feinschliff zu B:** Der Schritt von „die Gegenseite reagiert“ zu „akute Kriegsgefahr“ war knapp. Genauer wäre: Rüstet die Gegenseite nach, kann man darin eine Angriffsvorbereitung sehen und selbst erwägen, zuerst zuzuschlagen. Erst dann wird die Lage akut und die Grenze geschlossen.\n\n**Zum Vergleich mit der Musterlösung:** Bei D gibt sie ebenfalls „Auskunft“ als ein mögliches Urteil an, hält „Schutz“ aber für genauso vertretbar: Eine glaubwürdige Zusage stellt noch nicht sicher, dass die Verteidigung im Ernstfall funktioniert. Als Anlass für einen Wechsel nennt sie wiederholt entdeckte geheime Anlagen. Deine Bedingung, Zweifel an der Zusage, ist ebenso schlüssig.\n\nAls Nächstes käme **„Sicherheitsrisiken mit einem weiten Begriff untersuchen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfungsaufgabe bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c472b910-1d13-5f1d-859e-e9b97e556652",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sicherheitsrisiken mit einem weiten Begriff untersuchen\n\nVorab: In dieser Einheit sind **2 Lernkarten fällig**.\n\nMöchtest du mit den Karten beginnen oder direkt ins neue Thema einsteigen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9733dfc3-e2ca-517d1-1491-4553bae768f5"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9fcbb47-be3e-5902b-45b8-1e5d06bf1e7d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,825 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "df7d926b-b7f5-58c6-ac44-f6bfcab29ec2",
+ "label": "globalisation-in-everyday-life",
+ "title": "Globalisierung im Alltag",
+ "taskId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+ "contentSha256": "sha256:dcd31b86f0203ba82f3df665ee709dddfa7622768740a18830b9c898efd646c9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 92: set_skillpilot_mastery answered CAPABILITY_MISMATCH, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 93,
+   "firstGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+   "chosenBy": "backend",
+   "startedInTurn": 92
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+     "completed": true,
+     "turn": 98,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 96,
+   "conversation": 19,
+   "stoppedAtGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 97,
+   "newLearningSession": true,
+   "resumedAtGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01cb939ef79feabd8869a503299a01cadfe59d6813cbdb1c16b4810155c30e32",
+    "rubricRevision": "sha256:1568862f3235e8403717f7d4f8db73bae901f56e64213fcd82bc3dab49eb052a",
+    "fingerprint": "sha256:b79a892877aad8f6675e7c902196af4eb20d231d01d493681b1f71d793171678",
+    "passedAt": "2027-01-01T11:42:09.075974Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 99,
+   "taskCoverage": 1,
+   "handedInTurn": 100,
+   "evaluatedInTurn": 100,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 100,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 100,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01cb939ef79feabd8869a503299a01cadfe59d6813cbdb1c16b4810155c30e32",
+    "rubricRevision": "sha256:1568862f3235e8403717f7d4f8db73bae901f56e64213fcd82bc3dab49eb052a",
+    "fingerprint": "sha256:b79a892877aad8f6675e7c902196af4eb20d231d01d493681b1f71d793171678",
+    "passedAt": "2027-01-01T11:42:09.075974Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+   "toTitle": "Gemeinsames Handeln der Staaten begründen",
+   "to": {
+    "block": "taking-climate-action-together",
+    "unitId": "c7443bda-ff56-551a-9170-e11494928e7f"
+   },
+   "turn": 100,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 92,
+   "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 98,
+   "goalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 100,
+   "goalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:40:15.392Z",
+   "endedAt": "2027-01-01T11:40:58.626Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:40:59.503Z",
+   "endedAt": "2027-01-01T11:42:15.571Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "da95ca7b-49e0-59d8-a85f-d33b11746e8d": "Seiten der Globalisierung untersuchen",
+  "193f8512-c785-5bf3-8db2-70ca11d50dcd": "Eine Schulband auf den Handys der Welt",
+  "b642f7ae-eab8-53af-9a5e-420f6083637c": "Gemeinsames Handeln der Staaten begründen",
+  "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693": "Wer macht Musik am Birkenkai?",
+  "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd": "Ziele und Ergebnisse der europäischen Einigung beurteilen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.5867,
+  "learnerUsd": 0.0771,
+  "totalUsd": 0.6638
+ },
+ "startedAt": "2027-01-01T11:40:15.392Z",
+ "finishedAt": "2027-01-01T11:42:15.571Z",
+ "transcript": [
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Musik machen:** Lina ist Mitglied und spielt in einer Band. Oskar ist noch nicht drin. Er will beitreten und könnte zahlen, aber sein Handy kann die App nicht öffnen, und anmelden geht zurzeit nur per App. Deshalb hat er im Verein gerade keine Möglichkeit, Musik zu machen.\n- **Entscheidungen:** Als Mitglied darf Lina über Auftritte mitentscheiden. Weil sie die schnellen Gespräche oft nicht versteht, kann sie das aber nur eingeschränkt nutzen.\n- **Schluss:** Er stimmt so nicht. Dass Lina in einer Band spielt, sagt nur, dass sie teilnimmt, nicht, wie sie sich fühlt. Sie könnte sich trotzdem außen vor fühlen. Oskar könnte sich auch ohne Mitgliedschaft zugehörig fühlen, z. B. durch Freunde dort.\n- **Fehlende Auskunft:** Wie zugehörig sich beide selbst fühlen. Man müsste sie fragen.\n\n**B.**\n- **Lina** kann die App nutzen, das Büro nicht, weil sie während der ganzen Bürozeit Unterricht hat.\n- **Oskar** kann ins Büro gehen, weil er mittwochnachmittags Zeit hat. Die App geht auf seinem Handy nicht.\n- **App fällt weg:** Lina könnte sich nicht anmelden.\n- **Büro fällt weg:** Oskar könnte sich nicht anmelden.\n- **Zusätzliche Bürozeit:** z. B. mittwochs am Abend, da hat Lina Zeit.\n\n**C.**\n1. Neles Vater bekommt weniger bezahlte Stunden, dadurch hat die Familie weniger Geld, und nach den nötigen Ausgaben bleiben nur 4 € für den Beitrag.\n2. Der Beitrag ist 16 €, es fehlen 16 − 4 = 12 €. Deshalb kann sie nicht beitreten und weder in einer Band des Vereins spielen noch über Auftritte mitentscheiden.\n\n- **Zuschuss nach Bedarf:** 4 € + 12 € = 16 €. Nele bekommt den Beitrag zusammen. Lina und Oskar bekommen nichts, können den Beitrag aber zahlen.\n- **Gleiche Anteile:** 12 € : 3 = 4 € pro Person. Nele hat 4 € + 4 € = 8 €. Das reicht nicht, **es fehlen noch 8 €**.\n\nNach dem Maßstab Gleichheit ist die zweite Verteilung gerecht, weil alle gleich viel angeboten bekommen. Nach dem Bedarf ist der Zuschuss gerechter, weil Nele als Einzige Geld braucht. Bei gleichen Anteilen bekäme Lina 4 €, obwohl sie schon zahlt. Oskar kann sich gar nicht anmelden, deshalb würde sein Anteil wohl verfallen.\n\n**D.**\n\n| | Sprachcafé | Zuschuss |\n|---|---|---|\n| Lina | kann Vorschläge vorher in Ruhe verstehen und besser mitentscheiden | unverändert, versteht oft nicht |\n| Oskar | unverändert, kommt nicht rein | unverändert, kommt nicht rein |\n| Nele | unverändert, kann nicht beitreten | kann beitreten (sie hat die App) |\n| David | gibt einen Teil seiner Probenzeit ab | unverändert |\n\n- **Grund für das Sprachcafé:** Lina ist zwar Mitglied, aber Mitbestimmung bringt wenig, wenn man die Vorschläge nicht versteht.\n- **Grund für den Zuschuss:** Nele ist sonst ganz ausgeschlossen.\n\n**Ich entscheide mich für den Zuschuss.** Mein Wert ist Chancengerechtigkeit: Das Geld der Eltern soll nicht darüber entscheiden, ob jemand überhaupt mitmachen kann. Das wiegt für mich schwerer, weil Lina schon Musik macht und wenigstens teilweise dabei ist, Nele aber gar nicht. Der Nachteil ist, dass Linas Problem bleibt. Man sollte in der Band trotzdem langsamer sprechen oder Vorschläge aufschreiben. Für Oskar braucht es außerdem wieder eine Anmeldung ohne App.\n\n**Anders entscheiden würde ich**, wenn Nele die fehlenden 12 € anders bekäme, z. B. durch eine Beitragsermäßigung des Vereins. Dann würde ich das Sprachcafé wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Die Speicherung hat beim ersten Versuch nicht geklappt, jetzt ist alles gesichert.\n\n# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Wer macht Musik am Birkenkai?“** ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Du trennst Mitmachen und Zugehörigkeitsgefühl sauber, nennst die Mitentscheidung über Auftritte und sagst, dass man beide selbst fragen müsste. |\n| **B** | 3 / 3 | Du erklärst beide Wegfälle mit dem jeweiligen Hindernis und nennst eine passende zusätzliche Bürozeit. |\n| **C** | 3 / 3 | Die zwei Schritte sind klar, beide Rechnungen stimmen (16 € und 8 €, es fehlen 8 €), und du vergleichst Gleichheit mit Bedarf. |\n| **D** | 3 / 3 | Du vergleichst beide Pläne für alle vier, wägst mit dem Wert Chancengerechtigkeit ab und nennst eine Bedingung für ein anderes Urteil. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt in D ebenfalls auf den Zuschuss, hält aber auch das Sprachcafé für gut begründbar, wenn man die Mitsprache aller Mitglieder höher gewichtet. Sie nennt außerdem einen möglichen Nutzen für David: Er könnte im Café lernen, welche Erklärungen der Gruppe helfen. Das ist eine Ergänzung, kein Fehler bei dir.\n\nAls Nächstes sind **3 Lernkarten** aus der Einheit „Eine Welt“ fällig. Danach käme das Thema **„Seiten der Globalisierung untersuchen“**.\n\n**Wollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "CAPABILITY_MISMATCH",
+      "message": "Reload the active exam task and get its evaluation again before grading and saving."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da95ca7b-49e0-59d8-a85f-d33b11746e8d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8a2abeb-339a-5bc7-a2fb-0e9b4a9c4693",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Von dieser Einheit sind **3 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir, wenn du fertig bist, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "ad4b21a6-92ff-505d-9e92-468d53431b56",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Seiten der Globalisierung untersuchen\n\nJule hört auf dem Heimweg mit ihrem Handy ein Lied. Was verbindet sie dabei mit Menschen auf vier Kontinenten? Die Länder in diesem erfundenen Fall liegen jeweils auf einem anderen Kontinent:\n\n- In **Land A** fördern Bergleute Kupfer für die Leitungen im Handy. Beim Ausbau der Mine wird eine Wiese mit Gestein zugeschüttet, auf der bisher die Ziegen einer Bergfrau weideten.\n- In **Land B** baut eine Fabrik das Handy.\n- In **Land C** entwickelt ein Betrieb die Musik-App.\n- In **Land D** kauft Jule das Handy und bezahlt monatlich für die App.\n\nWenn Menschen und Betriebe weltweit immer enger miteinander verbunden sind, spricht man von **Globalisierung**. Sie hat mehrere Seiten: eine wirtschaftliche, eine soziale, eine politische, eine kulturelle und eine ökologische.\n\n**Deine erste Idee:** Welche dieser Seiten erkennst du in Jules Fall schon, und woran? Und wer hat dabei einen Vorteil, wer eine Last?\n\nDu musst noch nicht alles wissen. Wenn du lieber erst eine Erklärung der fünf Seiten möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich sehe vor allem die wirtschaftliche Seite (Kupfer, Fabrik, App und Verkauf verteilen sich auf vier Länder) und die ökologische, weil in Land A eine Wiese zugeschüttet wird; kulturell vielleicht auch, weil Jule darüber Musik hört. Einen Vorteil haben Jule und die Betriebe, die daran verdienen, die Last trägt vor allem die Bergfrau, die die Weide für ihre Ziegen verliert.",
+   "coach": [
+    "Gut gesehen:\n\n- **Wirtschaftlich** passt: Arbeit, Herstellung und Verkauf sind über vier Länder verteilt.\n- **Ökologisch** passt auch: Die Wiese wird zugeschüttet, in der Natur verändert sich also etwas.\n- **Kulturell** ist ein guter Ansatz. Musik zu hören allein reicht aber noch nicht. Entscheidend ist, dass sich Musik, Sprache oder Bräuche **über Länder hinweg verbreiten und verändern**.\n- **Vorteil und Last:** Die Bergfrau trägt klar eine Last. Auch Beschäftigte, etwa in der Mine, können durch bezahlte Arbeit einen Vorteil haben.\n\nZwei Seiten fehlen noch: Bei der **sozialen** geht es darum, wie Menschen leben und miteinander umgehen. Bei der **politischen** geht es darum, wer gemeinsame Regeln festlegt.\n\n**Jetzt ein neuer Fall (erfunden):**\n\nEin großer Hof in Land E züchtet Rosen für einen Händler in Land F. Zur Erntezeit ziehen viele Frauen aus Land G nach E, ihre Kinder bleiben bei den Großeltern. Die Regierungen von E und F vereinbaren, welche Schutzkleidung auf Rosenhöfen Pflicht ist. Junge Leute in E verschenken neuerdings Rosen zum Valentinstag, den sie aus Serien aus F kennen, und verbinden das mit den Liedern ihres alten Frühlingsfests. Der Händler kann auch in anderen Ländern einkaufen. Die Erntehelferinnen finden kurzfristig keine andere Arbeit.\n\n1. Wo erkennst du die **soziale, politische und kulturelle** Seite? Begründe jeweils kurz, was sich verändert.\n2. **Vergleiche** den Händler und die Erntehelferinnen: Wer hat welche Vorteile und Lasten, und wer hat mehr Macht? Warum?\n3. Die Rosen können nur per Flugzeug oder Schiff von E nach F gelangt sein. In der Lieferwoche fuhr kein Schiff. **Was folgt daraus**, und warum ist der Schluss sicher?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte einfach wieder über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Seiten der Globalisierung untersuchen\n\nJule hört auf dem Heimweg mit ihrem Handy ein Lied. Was verbindet sie dabei mit Menschen auf vier Kontinenten? In diesem erfundenen Fall liegt jedes der Länder A, B, C und D auf einem anderen Kontinent.\n\n- In **A** fördern Bergleute Kupfer. Für den Ausbau der Mine wird eine Wiese mit Gestein zugeschüttet. Dort weideten bisher die Ziegen einer Bergfrau. Eine andere Weide gibt es nicht.\n- Eine Fabrik in **B** baut das Handy. Eine Technikerin ist für diese Arbeit von A nach B gezogen und sieht ihre Kinder meist nur per Video.\n- Ein Betrieb in **C** entwickelt die Musik-App. Jules Band spielt ein Lied aus C, das sie dort entdeckt hat, mit einem neuen Rhythmus.\n- Jule kauft das Handy in **D** und bezahlt jeden Monat für die App.\n- Die Regierungen von A und B vereinbaren, wie sie die Kupferminen gemeinsam kontrollieren.\n\nWenn Menschen und Betriebe weltweit immer enger miteinander verbunden sind, spricht man von **Globalisierung**. Sie hat fünf Seiten:\n\n| Seite | Worum geht es? |\n|---|---|\n| wirtschaftlich | Arbeit, Handel und Geld |\n| sozial | wie Menschen leben und miteinander umgehen |\n| politisch | wer gemeinsame Regeln festlegt |\n| kulturell | wie sich Musik, Sprache oder Bräuche verbreiten und verändern |\n| ökologisch | was mit der Natur geschieht |\n\n**Dein erster Versuch:**\n1. Ordne jeder der fünf Seiten eine Beobachtung aus dem Fall zu und begründe kurz. Manche Beobachtungen passen vielleicht zu mehr als einer Seite.\n2. Wer hat in diesem Fall einen Vorteil, und wer trägt eine Last? Vergleiche mindestens zwei Beteiligte.\n\nSchreib einfach, was du denkst, Stichpunkte reichen für den Anfang. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e11aa2d2-b0fd-51534-a439-cfc28f30f7cd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die fünf Seiten:**\n- **Wirtschaftlich:** Jule kauft in D das Handy und zahlt jeden Monat für die App. Das Kupfer kommt aus A und das Handy wird in B gebaut. Da geht es überall um Arbeit, Handel und Geld.\n- **Sozial:** Die Technikerin ist von A nach B gezogen und sieht ihre Kinder meist nur per Video. Das verändert, wie die Familie zusammenlebt.\n- **Politisch:** Die Regierungen von A und B vereinbaren, wie sie die Kupferminen kontrollieren. Sie legen also gemeinsam Regeln fest.\n- **Kulturell:** Jules Band spielt das Lied aus C mit einem neuen Rhythmus. Die Musik verbreitet sich und wird dabei verändert.\n- **Ökologisch:** In A wird eine Wiese mit Gestein zugeschüttet, dadurch geht Natur verloren.\n\nDie Wiese passt eigentlich auch zu sozial und wirtschaftlich, weil die Bergfrau dort ihre Ziegen hatte und davon vielleicht lebt.\n\n**2. Vorteil und Last:**\n- **Jule** hat vor allem einen Vorteil: Sie hat ein Handy, kann Musik hören und neue Lieder für ihre Band entdecken. Ihre Last ist eher klein, nämlich dass sie für das Handy und die App bezahlen muss.\n- **Die Bergfrau** in A trägt eine große Last: Ihre Weide ist weg und es gibt keine andere. Ob sie auch etwas davon hat, zum Beispiel Lohn aus der Mine, steht nicht richtig da. Sie wird zwar „Bergfrau“ genannt, also arbeitet sie vielleicht dort und verdient Geld.\n- **Die Technikerin** hat beides: Sie hat Arbeit (Vorteil), ist aber von ihren Kindern getrennt (Last).\n\nIch finde, die Vorteile und Lasten sind ungleich verteilt, weil Jule am meisten davon hat und kaum etwas von den Problemen in A mitbekommt.",
+   "coach": [
+    "**Das war gut gelöst. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **Fünf Seiten:** Du hast jeder Seite eine passende Beobachtung zugeordnet und erklärt, warum sie passt.\n- **Überschneidung:** Stark ist, dass die Wiese für dich auch sozial und wirtschaftlich ist. Ein Vorgang kann mehrere Seiten haben.\n- **Vorteile und Lasten:** Du hast mehrere Beteiligte verglichen und gesehen, dass man wie die Technikerin beides zugleich haben kann.\n- **Offene Frage:** Du hast richtig vorsichtig formuliert. Ob die Bergfrau in der Mine arbeitet und Lohn bekommt, sagt der Fall nicht. Das Wort „Bergfrau“ allein reicht dafür nicht als Beleg.\n\nDein Urteil zur ungleichen Verteilung ist nachvollziehbar. Genauer wird es, wenn du auch fragst, **wer ausweichen kann**: Jule könnte wohl leichter auf die App verzichten als die Bergfrau auf ihre Weide.\n\nAls Nächstes käme **„Eine Schulband auf den Handys der Welt“**. Das ist eine Prüfungsaufgabe mit 12 Punkten zum selben Thema, die du allein bearbeitest und einmal vollständig abgibst.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Globalisierung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da95ca7b-49e0-59d8-a85f-d33b11746e8d",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Schulband auf den Handys der Welt\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile A bis D allein und schicke mir deine Lösung vollständig in einem Mal.\n\n---\n\n**Eine Serie in drei Modellländern.** Alle Zahlen sind Modelldaten. In K dreht ein Filmteam mit Handys eine Serie über eine Schulband. Ein Videodienst aus L zeigt sie im Internet in K, L und M.\n\n**Aus dem ersten Jahr**\n- Der Videodienst zahlt dem Filmteam für jede Staffel, also für eine Reihe zusammengehöriger Folgen.\n- Jugendliche in M übernehmen einen Gruß aus der Serie und wandeln ihn in ihrer Sprache ab.\n- Die Regierungen der drei Länder vereinbaren gemeinsame Regeln für die Arbeitszeiten jugendlicher Darsteller.\n- Für zusätzliche Drehtage laufen Stromerzeuger mit Diesel. Ihre Abgase verschmutzen die Luft.\n- Jugendliche aus L und M lernen sich über die Serie kennen. Sie helfen einander inzwischen bei Schulaufgaben.\n\n**Die Stimmen der Figuren.** Für die erste Staffel nahm ein Tonstudio in M die Gespräche in der Sprache von M auf. Für die zweite Staffel wählte der Videodienst genau eines von zwei Angeboten, das des bisherigen Studios oder ein günstigeres aus L. Nur das gewählte Studio erhielt Geld. Alle Rechnungen sind bezahlt. In M sahen mehr Menschen die zweite Staffel als die erste. Sie hörten die Figuren wieder in ihrer Sprache. Das Studio in M erhielt für die zweite Staffel nichts.\n\n**Nach dem Dreh.** Ein Händler aus L überlässt einem Jugendclub in K alle 48 Drehhandys. So spart er den Rücktransport. Der Club verleiht die 35 funktionierenden Geräte kostenlos. Die übrigen landen auf einem ungesicherten Müllplatz. Schadstoffe gelangen von dort in einen Bach. Ein Dorf in K muss deshalb Wasser von weiter her holen.\n\n---\n\n**A.** Ordne den fünf Meldungen aus dem ersten Jahr jeweils eine andere Seite der Globalisierung zu. Begründe jede Zuordnung kurz mit dem, was sich verändert oder entschieden wird. Gib außerdem an, aus welchem Land in welches Land die Zahlung für die Staffeln fließt.\n\n**B.** Rekonstruiere aus den Angaben zu den Stimmen, welches Studio den Aufnahmeauftrag für die zweite Staffel erhielt. Begründe deinen Schluss mit der Auswahl und der Bezahlung. Erkläre dann, warum ein größeres Publikum in M dem Studio dort keinen Auftrag sichert, auch wenn die Figuren weiterhin die Sprache von M sprechen. Was lässt sich über den Preis als Grund für die Auswahl sagen?\n\n**C.** Vergleiche die Folgen der Weitergabe der Handys für den Händler, die Jugendlichen im Club und die Menschen im Dorf. Erkläre dabei, wie aus einer ökologischen Folge eine soziale Last wird. Berechne außerdem, wie viele Geräte auf dem Müllplatz landen.\n\n**D.** Der Händler erklärt: „Die Handys kosten den Club nichts. Also ist die Weitergabe aller Geräte eine gute Lösung für die Menschen in K.“ Prüfe diese Begründung. Wäge einen Vorteil und einen Nachteil für Menschen in K anhand des Materials gegeneinander ab. Entscheide, ob der Club die nächste Lieferung unter denselben Bedingungen annehmen sollte. Begründe, welche Folge für dein Urteil schwerer wiegt. Nenne eine Änderung bei der Lieferung oder vor Ort, die dein Urteil beeinflussen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Fünf Meldungen, fünf Seiten**\n1. **Wirtschaftlich:** Der Videodienst bezahlt das Filmteam für jede Staffel. Hier geht es um Geld für eine Arbeit. Das Geld fließt **von L nach K**, weil der Dienst aus L ist und das Team in K dreht.\n2. **Kulturell:** Jugendliche in M übernehmen den Gruß und wandeln ihn ab. Ein Brauch oder eine Sprechweise verbreitet sich und verändert sich dabei.\n3. **Politisch:** Drei Regierungen vereinbaren Regeln zu den Arbeitszeiten. Es wird gemeinsam entschieden, was für die jugendlichen Darsteller gilt.\n4. **Ökologisch:** Die Abgase der Diesel-Stromerzeuger verschmutzen die Luft, also verändert sich die Umwelt.\n5. **Sozial:** Jugendliche aus L und M lernen sich kennen und helfen sich bei Schulaufgaben. Ihr Umgang miteinander verändert sich.\n\n**B. Die Stimmen**\nDen Auftrag für die zweite Staffel bekam **das Studio aus L**. Es wurde genau eines von zwei Angeboten gewählt, nur das gewählte Studio bekam Geld, und alle Rechnungen sind bezahlt. Das Studio in M bekam nichts. Also wurde es nicht gewählt, denn sonst hätte es bezahlt werden müssen. Dann bleibt nur das Studio aus L.\n\nEin größeres Publikum sichert dem Studio in M keinen Auftrag, weil der Videodienst entscheidet, wer aufnimmt, und nicht die Zuschauer. Die Figuren können auch dann die Sprache von M sprechen, wenn ein Studio aus einem anderen Land das aufnimmt. Dass mehr Leute in M zuschauen, heißt also nicht, dass in M mehr Geld oder Arbeit ankommt.\n\nZum Preis: Man weiß, dass das Angebot aus L günstiger war. Dass es **deswegen** gewählt wurde, steht aber nicht da. Der Preis ist ein möglicher Grund, aber es könnte zum Beispiel auch an der Qualität oder an Terminen gelegen haben.\n\n**C. Die Handys**\nRechnung: 48 − 35 = **13 Geräte** landen auf dem Müllplatz. Probe: 35 + 13 = 48.\n\n- **Händler (L):** Er hat einen Vorteil, weil er den Rücktransport spart. Auch um die kaputten Geräte muss er sich nicht mehr kümmern. Eine Last für ihn wird nicht genannt.\n- **Jugendliche im Club (K):** Sie können 35 Handys kostenlos ausleihen.\n- **Dorf (K):** Es hat eine Last und laut Material keinen Vorteil.\n\nSo wird aus der ökologischen Folge eine soziale: Die 13 Geräte liegen auf einem ungesicherten Müllplatz, Schadstoffe gelangen in den Bach (ökologisch), und deshalb müssen die Menschen Wasser von weiter her holen. Das kostet Zeit und Kraft und verändert ihren Alltag (sozial).\n\n**D. Urteil**\nDie Begründung des Händlers reicht nicht. „Kostet den Club nichts“ betrifft nur den Preis für den Club. Nicht alle Geräte funktionieren, und „die Menschen in K“ sind nicht nur der Club. Das Dorf trägt Kosten, auch wenn es sie nicht mit Geld bezahlt.\n\nVorteil: Jugendliche können 35 Geräte kostenlos nutzen, auch wenn sie sich selbst vielleicht keins leisten könnten. Nachteil: Das Dorf muss sein Wasser von weiter her holen.\n\nIch finde, der Club sollte die nächste Lieferung **unter denselben Bedingungen nicht annehmen**. Das Wasser wiegt für mich schwerer, weil man es jeden Tag braucht und die Menschen im Dorf nicht einfach darauf verzichten können. Auf ein Leihhandy kann man eher verzichten. Außerdem hat das Dorf von den Handys laut Material nichts.\n\nMein Urteil würde sich ändern, wenn der Händler die Geräte vorher prüft, nur funktionierende liefert und später kaputte wieder zurücknimmt und fachgerecht entsorgt. Dann würde ich für die Annahme stimmen. Der schon entstandene Schaden am Bach wäre damit aber noch nicht behoben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung beherrschst du dieses Ziel, und es ist gespeichert.\n\n| Teil | Punkte | Was gelungen ist |\n|---|---|---|\n| **A** | 3 / 3 | Alle fünf Seiten passen und sind am jeweiligen Vorgang begründet. Die Zahlung fließt richtig von L nach K. |\n| **B** | 3 / 3 | Du hast das Studio in L sauber aus Auswahl und Bezahlung erschlossen. Du hast erklärt, warum ein größeres Publikum M keinen Auftrag sichert, und den Preis als möglichen, aber unbelegten Grund erkannt. |\n| **C** | 3 / 3 | Du hast Händler, Club und Dorf verglichen, den Weg vom Müll über den Bach zum längeren Wasserholen erklärt und 13 Geräte richtig berechnet. |\n| **D** | 3 / 3 | Du hast die Begründung des Händlers geprüft, Vorteil und Nachteil gewichtet, klar entschieden und eine konkrete Änderung genannt. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich liegst du sehr nah daran. Sie zeigt auch, dass in D das Gegenteil vertretbar wäre: annehmen, weil der kostenlose Zugang zu Handys Jugendlichen Möglichkeiten eröffnet, die sie sonst vielleicht nicht hätten. Das Dorf hat immerhin noch eine andere Wasserquelle. Ablehnen müsste man dann etwa, wenn die Menschen dort trotz des weiteren Wegs zu wenig Wasser bekämen. Entscheidend ist die Begründung, nicht welche Seite man wählt.\n\nBesonders stark fand ich deinen Hinweis, dass bessere Bedingungen bei künftigen Lieferungen den schon entstandenen Schaden am Bach nicht beheben.\n\nAls Nächstes käme **„Gemeinsames Handeln der Staaten begründen“**. Dabei geht es am Beispiel Klimaschutz darum, was ein Staat allein regeln kann und wofür Staaten sich einigen müssen.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "193f8512-c785-5bf3-8db2-70ca11d50dcd",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b642f7ae-eab8-53af-9a5e-420f6083637c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 11.8
+   }
+  }
+ ]
+}

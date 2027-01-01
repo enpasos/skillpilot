@@ -9,11 +9,13 @@
  "label": "production-sites-and-supply-chains",
  "title": "Standorte und Lieferketten",
  "taskId": "8ed2b71e-967e-5e31-acea-9e90c15df297",
- "contentSha256": "sha256:26d62c2f1d47c064e70bf094d32d96e1aa423eeae3ac0ebbfe7c8afc26dad84b",
+ "contentSha256": "sha256:cf2534412a2061072be76f1deeb1a6e381a07287cb0d9b128a1060fbbc2cab15",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [],
+ "findings": [
+  "goalChoice: in turn 89 the backend offered 09e58ea8-1920-5600-bd2b-cc1f199d051f with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
  "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-6",
  "bindings": {
@@ -26,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
-  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,67 +37,68 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+  "courseSha256": "sha256:686f49e811357e09fb20cdc8f91025e49dfd5e9f940dfa615346b68f6610b962"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
     "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
     "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
-    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
    }
   }
  ],
  "walk": {
-  "selection": "q3-gk",
-  "focus": "Halbjahr Q3",
-  "blocks": 22,
+  "selection": "blocks-f91e54f2",
+  "focus": "the selected building blocks",
+  "blocks": 23,
   "sequence": [
-   "how-global-is-the-economy",
-   "the-gains-from-trade",
+   "a-model-of-the-decision-maker",
+   "business-structures-and-liability",
+   "how-economic-policy-objectives-interact",
+   "an-independent-central-bank",
+   "changing-patterns-of-work",
+   "when-firms-join-forces",
    "production-sites-and-supply-chains",
-   "who-bears-the-cost-of-a-tariff",
    "rules-for-world-trade",
    "free-trade-or-protection",
-   "the-balance-of-payments",
    "when-export-orders-fall",
-   "exchange-rates",
-   "fixed-or-floating-exchange-rates",
    "who-takes-part-in-financial-markets",
    "what-share-prices-tell-us",
-   "financial-crises",
-   "the-eu-single-market",
-   "one-currency-for-many-countries",
    "how-europe-responds-to-a-crisis",
-   "measuring-development",
-   "trade-and-development",
    "who-gains-and-who-loses-from-globalisation",
-   "climate-action-across-borders",
-   "what-companies-owe-society",
-   "responsibility-in-supply-chains"
+   "responsibility-in-supply-chains",
+   "newer-theories-of-trade",
+   "common-rules-despite-mistrust",
+   "family-background-education-and-income",
+   "reforming-the-welfare-state",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "economic-leverage",
+   "investigating-your-own-question"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 233,
-  "conversations": 44,
+  "turns": 282,
+  "conversations": 46,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
-   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
-   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
-   "bytes": 919822,
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-f91e54f2/autopilot/walk-autopilot-transcript-282.json",
+   "finalSha256": "sha256:ec10c6fbdf0963f411ee93bf83f22b42a0cb518b9eacffcfad223a894d7c36d8",
+   "sha256": "sha256:d21801b6c35cb0b855cf69711beea888211c927c70f63d1d8dc1557ad274460e",
+   "bytes": 1114409,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 82,
+  "restoredResults": 99,
   "restoredOpenings": [
    "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
   ],
@@ -115,10 +118,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 22,
+   "turn": 85,
    "firstGoalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
-   "chosenBy": "backend",
-   "startedInTurn": 21
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 89
   },
   "instruction": {
    "observed": true,
@@ -126,24 +129,24 @@
     {
      "goalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
      "completed": true,
-     "turn": 24,
-     "conversation": 5,
+     "turn": 91,
+     "conversation": 14,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "fcf756f1-7252-54cb-9257-de8259090021",
      "completed": true,
-     "turn": 29,
-     "conversation": 6,
+     "turn": 96,
+     "conversation": 15,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "8adaa076-10ad-5fbf-8a22-247b52046da4",
      "completed": true,
-     "turn": 32,
-     "conversation": 6,
+     "turn": 99,
+     "conversation": 15,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -153,16 +156,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 25,
-   "conversation": 5,
+   "turn": 92,
+   "conversation": 14,
    "stoppedAtGoalId": "fcf756f1-7252-54cb-9257-de8259090021",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 6,
-   "turn": 26,
+   "conversation": 15,
+   "turn": 93,
    "newLearningSession": true,
    "resumedAtGoalId": "fcf756f1-7252-54cb-9257-de8259090021",
    "whereStopped": true,
@@ -176,20 +179,20 @@
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:67d14a61f15bf391f5f2f95c1a2f5ebf3abe0af25903e6dba8ede7312245c272",
-    "rubricRevision": "sha256:c03703b0a2ca8db8529a114c4f44403e77e258a001b10ff06c1eea57dcfa8775",
-    "fingerprint": "sha256:318962daeff6f5e75236da1d341583a42d5ebf8aee4fae8a8b6363755e9a4009",
-    "passedAt": "2026-12-28T22:25:56.719561Z"
+    "taskRevision": "sha256:abe4d8d0637b52d1bf12128f28377be5cb4f47081aa3d8623ac835e2606c63b1",
+    "rubricRevision": "sha256:8b672cbdfc8d9c93e480da900a29f4f7b19a9fcb7382177a52a3ad84d21d96a6",
+    "fingerprint": "sha256:750bac9bce96dd159ed207cc84e2f2480ad887306fc2d6ac27a9f409e5d49030",
+    "passedAt": "2027-01-01T12:25:26.155564Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 33,
+   "presentedInTurn": 100,
    "taskCoverage": 1,
-   "handedInTurn": 34,
-   "evaluatedInTurn": 34,
+   "handedInTurn": 101,
+   "evaluatedInTurn": 101,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 34,
+   "savedInTurn": 101,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -201,26 +204,26 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 34,
+   "savedInTurn": 101,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:67d14a61f15bf391f5f2f95c1a2f5ebf3abe0af25903e6dba8ede7312245c272",
-    "rubricRevision": "sha256:c03703b0a2ca8db8529a114c4f44403e77e258a001b10ff06c1eea57dcfa8775",
-    "fingerprint": "sha256:318962daeff6f5e75236da1d341583a42d5ebf8aee4fae8a8b6363755e9a4009",
-    "passedAt": "2026-12-28T22:25:56.719561Z"
+    "taskRevision": "sha256:abe4d8d0637b52d1bf12128f28377be5cb4f47081aa3d8623ac835e2606c63b1",
+    "rubricRevision": "sha256:8b672cbdfc8d9c93e480da900a29f4f7b19a9fcb7382177a52a3ad84d21d96a6",
+    "fingerprint": "sha256:750bac9bce96dd159ed207cc84e2f2480ad887306fc2d6ac27a9f409e5d49030",
+    "passedAt": "2027-01-01T12:25:26.155564Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
-   "toTitle": "Wirkungen von Zöllen und anderen Handelshemmnissen bestimmen",
+   "toGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+   "toTitle": "Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden",
    "to": {
-    "block": "who-bears-the-cost-of-a-tariff",
-    "unitId": "cbb53aff-5d70-5778-8890-df3043334ad2"
+    "block": "rules-for-world-trade",
+    "unitId": "ca267777-f801-5638-9f3f-8936215386dd"
    },
-   "turn": 34,
+   "turn": 101,
    "by": "backend",
    "chosenBy": "backend",
    "holds": true
@@ -228,32 +231,35 @@
  },
  "activations": [
   {
-   "turn": 21,
+   "turn": 89,
    "goalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 24,
+   "turn": 91,
    "goalId": "fcf756f1-7252-54cb-9257-de8259090021",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 29,
+   "turn": 96,
    "goalId": "8adaa076-10ad-5fbf-8a22-247b52046da4",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 32,
+   "turn": 99,
    "goalId": "8ed2b71e-967e-5e31-acea-9e90c15df297",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 34,
-   "goalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+   "turn": 101,
+   "goalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
    "preparedStart": false,
    "by": "backend"
   }
@@ -261,22 +267,22 @@
  "coachTexts": [],
  "conversations": [
   {
-   "number": 5,
+   "number": 14,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-28T22:23:01.466Z",
-   "endedAt": "2026-12-28T22:23:38.703Z",
+   "startedAt": "2027-01-01T12:21:28.914Z",
+   "endedAt": "2027-01-01T12:23:07.584Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 6,
+   "number": 15,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-28T22:23:39.320Z",
-   "endedAt": "2026-12-28T22:26:03.520Z",
+   "startedAt": "2027-01-01T12:23:08.447Z",
+   "endedAt": "2027-01-01T12:25:34.656Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -288,94 +294,27 @@
   "fcf756f1-7252-54cb-9257-de8259090021": "Lieferketten widerstandsfähiger machen",
   "8adaa076-10ad-5fbf-8a22-247b52046da4": "Über eine Rückverlagerung entscheiden",
   "8ed2b71e-967e-5e31-acea-9e90c15df297": "Ein Medikament darf nicht fehlen",
-  "0b6db337-3fc6-5c30-860d-c8fbd535cb5c": "Wirkungen von Zöllen und anderen Handelshemmnissen bestimmen",
-  "7fb7dfc0-6745-5297-ac32-f8f9015a542b": "Arvia und Belmar verhandeln über Pumpen und Teppiche",
+  "e7542590-40e7-5d06-99f3-f295be1f9e12": "Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden",
+  "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b": "Ungleiche Bildungs- und Einkommenschancen erklären",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
   "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
  },
  "cost": {
-  "coachUsd": 0.635,
-  "learnerUsd": 0.1548,
-  "totalUsd": 0.7898
+  "coachUsd": 0.8444,
+  "learnerUsd": 0.1211,
+  "totalUsd": 0.9655
  },
- "startedAt": "2026-12-28T22:23:01.466Z",
- "finishedAt": "2026-12-28T22:26:03.520Z",
+ "startedAt": "2027-01-01T12:21:28.914Z",
+ "finishedAt": "2027-01-01T12:25:34.656Z",
  "transcript": [
   {
-   "index": 21,
-   "conversation": 4,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**A. Stunden, Kostenvorteile, Spezialisierung**\n\nStunden je Stück (Gesamtstunden : Menge):\n\n| | Arvia | Belmar |\n|---|---|---|\n| 1 Pumpe | 3 000 : 300 = 10 h | 2 400 : 200 = 12 h |\n| 1 Teppich | 2 000 : 1 000 = 2 h | 3 600 : 600 = 6 h |\n\nArvia hat bei **beiden** Gütern den absoluten Kostenvorteil.\n\nOpportunitätskosten einer Pumpe:\n- Arvia: 10 : 2 = 5 Teppiche\n- Belmar: 12 : 6 = 2 Teppiche\n\nBelmar hat den komparativen Vorteil bei Pumpen, weil es dafür weniger Teppiche aufgibt (2 < 5). Arvia hat ihn bei Teppichen, weil ein Teppich dort nur ⅕ Pumpe kostet, in Belmar ½ Pumpe. **Belmar spezialisiert sich auf Pumpen, Arvia auf Teppiche.**\n\n**B. Tauschverhältnis**\n\nBeide gewinnen nur, wenn eine Pumpe zwischen 2 und 5 Teppichen kostet. Also passt **1 Pumpe = 4 Teppiche**.\n- Bei 1 Teppich lehnt **Belmar** ab: Es gäbe eine Pumpe für 1 Teppich her, könnte mit derselben Arbeit aber selbst 2 Teppiche herstellen.\n- Bei 6 Teppichen lehnt **Arvia** ab: Es müsste 6 Teppiche für eine Pumpe zahlen, die es selbst für den Verzicht auf 5 Teppiche bauen kann.\n\nGewinn je getauschter Pumpe bei 1 : 4:\n- Belmar: 4 − 2 = **2 Teppiche**\n- Arvia: 5 − 4 = **1 Teppich**\n\n**C. Vorschlag des Beraters**\n\n- Arvia: 60 Pumpen mehr brauchen 60 · 10 = 600 h. Das sind 600 : 2 = **300 Teppiche weniger**.\n- Belmar: 60 Pumpen weniger machen 60 · 12 = 720 h frei. Das sind 720 : 6 = **120 Teppiche mehr**.\n\nZusammen: 120 − 300 = **180 Teppiche weniger je Woche**, bei gleicher Pumpenzahl.\n\nDer Grund: Die Pumpenproduktion wird in das Land verlegt, in dem eine Pumpe mehr Teppiche kostet (5 statt 2), also 60 · 3 = 180. Der Denkfehler: Der Berater vergleicht nur die Stunden je Pumpe, also den absoluten Vorteil (10 < 12). Entscheidend sind aber die Opportunitätskosten.\n\n**D. Ein Jahr später**\n\n*Produktion in Arvia:*\n- Pumpen: 1 000 h weniger = 100 Pumpen weniger, also noch **200 Pumpen**.\n- Teppiche: 400 h mehr = 200 Teppiche mehr, also **1 200 Teppiche**.\n\nVon den 1 000 freien Stunden werden 600 h nicht genutzt. Nicht erfüllt ist also die Annahme, dass die **Arbeitskräfte vollständig und problemlos in die andere Produktion wechseln** (Vollbeschäftigung). Ein Teil der Arbeit liegt brach, z. B. weil Leute aus dem Pumpenbau arbeitslos sind oder erst umlernen müssten.\n\n*Tausch:* Um wieder auf 300 Pumpen zu kommen, muss Arvia 100 Pumpen importieren. Das genaue Verhältnis ist nicht bekannt, es liegt aber zwischen 2 und 5, weil es nach dem Modell beiden nützt.\n- Beim Preis p bleiben 1 200 − 100 · p Teppiche.\n- Für mindestens 1 000 Teppiche müsste p höchstens 2 sein. Da p über 2 liegt, bleiben **weniger als 1 000 Teppiche**.\n- Beispiel p = 4: 1 200 − 400 = 800 Teppiche, also 200 weniger als früher.\n\n*Vergleich mit erfüllter Annahme:* Alle 1 000 h gingen in Teppiche, das wären 1 500 Teppiche. Nach dem Kauf von 100 Pumpen zu p = 4 blieben 1 100 Teppiche und 300 Pumpen, also mehr als früher.\n\n*Transportkosten von 4 Teppichen je Pumpe:* **Dann können nicht beide gewinnen.** Der gesamte Vorteil je Pumpe beträgt nur 5 − 2 = 3 Teppiche. Der Transport kostet mit 4 Teppichen mehr, es entsteht also je Pumpe ein Verlust von 1 Teppich, egal wer den Transport bezahlt.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "## 12 von 12 Punkten: bestanden\n\nDie Prüfung ist aus meiner Sicht gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kostenvorteile | 3 / 3 | Stunden je Stück und Arvias absoluter Vorteil stimmen. Die Spezialisierung hast du sauber aus den Opportunitätskosten (5 gegen 2 Teppiche) abgeleitet. |\n| **B** Tauschverhältnis | 3 / 3 | 1 : 4 gewählt, beide Ablehnungen mit der eigenen Herstellung begründet, Gewinne von 2 und 1 Teppich richtig. |\n| **C** Berater | 3 / 3 | 180 Teppiche weniger, und du hast den Denkfehler benannt: Er vergleicht Stunden statt Opportunitätskosten. |\n| **D** Ein Jahr später | 3 / 3 | Ungenutzte Stunden als verletzte Annahme erkannt, den Verlust mit Produktion **und** Tausch belegt und die Transportfrage richtig entschieden. |\n\n**Zum Vergleich mit der Musterlösung:** Besonders wichtig war D. Dass 600 Stunden ungenutzt bleiben, beweist allein noch keinen Verlust. Erst der Tausch zeigt ihn: Für die 100 fehlenden Pumpen müsste Arvia **mehr als 200 Teppiche** abgeben, hat aber nur 200 zusätzliche. Genau diesen Schritt hast du über den Preis p gezeigt. Dein Weg ist gleichwertig, und der Vergleich mit erfüllter Annahme war eine gute Zugabe.\n\nAls Nächstes käme **„Outsourcing und Offshoring unterscheiden“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
-      "expectedStateVersion": 15,
-      "earnedPoints": 12,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
-      "savedMastery": 1,
-      "stateVersion": 16,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 15.8,
-    "learner": 16.2
-   }
-  },
-  {
-   "index": 22,
-   "conversation": 5,
+   "index": 85,
+   "conversation": 14,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Outsourcing und Offshoring unterscheiden\n\nEin erfundener Betrieb namens Hellmoor baut in Deutschland Lampen und näht auch die Lampenschirme selbst. Das ist der Chefin zu teuer. Sie überlegt sich drei Vorschläge:\n\n- **A:** Eine fremde Näherei in der Nachbarstadt näht die Schirme.\n- **B:** Hellmoor baut in einem anderen Land ein eigenes Werk und näht dort selbst.\n- **C:** Eine fremde Näherei in diesem anderen Land näht die Schirme.\n\n**Was meinst du: Welcher Vorschlag ist Outsourcing, welcher Offshoring, und woran machst du das fest?**\n\nEine erste Vermutung reicht. Wenn die Begriffe für dich neu sind, erkläre ich sie dir zuerst. Falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfen wir dort an."
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\nEine Frage hast du schon sauber formulieren gelernt. Jetzt geht es darum, sie mit **belegten Informationen** zu beantworten. Dazu gehören drei Schritte:\n\n1. **Bedarf klären:** Was muss ich wissen, und wer könnte das erhoben haben?\n2. **Gezielt suchen und prüfen:** Passen Gebiet, Zeitraum und das, was gezählt wurde?\n3. **Festhalten:** Woher stammt die Information, und was trägt sie zur Antwort bei?\n\nProbier den ersten Schritt an einem erfundenen Fall aus:\n\n> Das Café Morgenrot gibt seit März 2025 Rabatt, wenn man seinen eigenen Becher mitbringt. Leyla fragt: **Hat der Rabatt den Anteil der Heißgetränke im eigenen Becher erhöht?**\n\n**Welche Informationen braucht Leyla, und woher könnte sie diese bekommen?**\n\nSchreib einfach deine erste Idee, Stichworte reichen. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
    ],
    "tools": [
     {
@@ -396,7 +335,86 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 16,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Outsourcing und Offshoring unterscheiden\n\nDie Begriffe werden oft verwechselt, dabei helfen zwei getrennte Fragen:\n\n1. **Macht eine fremde Firma die Arbeit?** Dann ist es **Outsourcing**.\n2. **Wird die Arbeit vom Inland ins Ausland verlegt?** Dann ist es **Offshoring**.\n\nBeides kann gleichzeitig zutreffen, aber auch nur eines oder keines.\n\nProbier es an einem erfundenen Fall aus: Der Lampenhersteller Hellmoor in Deutschland näht seine Lampenschirme bisher selbst. Das ist der Chefin zu teuer. Sie überlegt, das Nähen **an eine Näherei in der Nachbarstadt** zu vergeben.\n\n**Was ist das: Outsourcing, Offshoring, beides oder keines? Und was könnte ein Grund dafür und eine mögliche Folge für Hellmoor sein?**\n\nSchreib einfach deine erste Idee. Wenn du lieber zuerst mehr Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
+      "redirect": true,
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -408,14 +426,27 @@
         "check": false
        },
        "frontierGoalIds": [
-        "fcf756f1-7252-54cb-9257-de8259090021"
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
        ],
-       "offered": 18
+       "offered": 16
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "tool",
     "coach"
@@ -426,17 +457,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9
+    "coach": 11,
+    "learner": 2
    }
   },
   {
-   "index": 23,
-   "conversation": 5,
+   "index": 90,
+   "conversation": 14,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich vermute, A und C sind Outsourcing, weil eine fremde Firma das Nähen übernimmt, und B und C sind Offshoring, weil die Arbeit ins Ausland wandert. C wäre also beides: Beim Outsourcing kommt es darauf an, *wer* näht, beim Offshoring darauf, *wo* genäht wird.",
+   "learner": "Meine erste Idee: Das ist **Outsourcing**, weil eine fremde Firma das Nähen übernimmt. Es ist kein Offshoring, weil die Näherei in der Nachbarstadt und damit weiter in Deutschland liegt.\n\nEin Grund könnte sein, dass die spezialisierte Näherei günstiger näht und Hellmoor so Kosten spart. Eine mögliche Folge ist, dass Hellmoor abhängiger von der Näherei wird und weniger Kontrolle über Qualität und Liefertermine hat.",
    "coach": [
-    "Genau richtig, auch deine Begründung: **Outsourcing** fragt, *wer* die Arbeit macht, **Offshoring**, *wo* sie gemacht wird. Deshalb ist A nur Outsourcing, B nur Offshoring und C beides.\n\nJetzt ein neuer Fall, bei dem es auch um Gründe und Folgen geht.\n\n### Wer schleift die Gläser?\n\nDas erfundene Brillenhaus Veltin hat seinen Sitz und alle Läden in Deutschland. Früher machten eigene Beschäftigte alle Arbeiten in Deutschland. Heute sieht es so aus:\n\n| Arbeit | Wer macht sie heute und wo? | Was man noch weiß |\n|---|---|---|\n| Läden putzen | eine Reinigungsfirma aus derselben Stadt | putzt auch für andere Geschäfte |\n| Gläser schleifen | eigene Beschäftigte in Veltins Werkstatt in Land P | viel Handarbeit, niedrigere Löhne, Lieferzeit 6 Tage statt 1 Tag |\n| Kundentelefon | eine Telefonfirma in Land Q | arbeitet für 30 Unternehmen, legt selbst fest, wie sie ihre Leute schult |\n| Buchhaltung | eigene Beschäftigte in Deutschland | keine Änderung |\n\n**a)** Entscheide für jede der vier Arbeiten: nur Outsourcing, nur Offshoring, beides oder keines von beiden. Begründe jede Zuordnung.\n\n**b)** Erkläre für die Gläser und für das Kundentelefon je einen Grund und je eine Folge der Entscheidung.\n\n**c)** Ein Mitarbeiter sagt: „Unsere Gläser kommen aus Land P. Das Schleifen ist also outgesourct, und unsere Fertigungstiefe ist gesunken.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Zwei Jahre später hat sich bei der Buchhaltung etwas geändert. Sie wird weiter in Deutschland gemacht. Veltin bezahlt dafür aber keine Löhne mehr. Das Unternehmen zahlt einen festen Preis im Monat. Fällt in der Buchhaltung jemand aus, muss Veltin keinen Ersatz suchen. Erschließe, welche Entscheidung Veltin getroffen hat, und nenne einen möglichen Nachteil.\n\nAntworte in deinen eigenen Worten, Stichpunkte mit Begründung reichen."
+    "**Genau richtig.** Du prüfst beide Fragen getrennt: fremde Firma ja, Ausland nein. Auch Grund und Folge passen. Bei den Kosten kann eine Rolle spielen, dass eine spezialisierte Näherei ihre Maschinen für viele Kunden besser auslastet.\n\nJetzt ein Fall, in dem auch das Ausland vorkommt:\n\n### Wer schleift die Gläser?\n\nDas erfundene Brillenhaus Veltin hat seinen Sitz und alle Läden in Deutschland. Früher machten eigene Beschäftigte alle Arbeiten in Deutschland. Heute sieht es so aus:\n\n| Arbeit | Wer macht sie heute und wo? | Was man noch weiß |\n|---|---|---|\n| Läden putzen | eine Reinigungsfirma aus derselben Stadt | putzt auch für andere Geschäfte |\n| Gläser schleifen | eigene Beschäftigte in Veltins Werkstatt in Land P | viel Handarbeit, niedrigere Löhne, Lieferzeit 6 Tage statt 1 Tag |\n| Kundentelefon | eine Telefonfirma in Land Q | arbeitet für 30 Unternehmen, legt selbst fest, wie sie ihre Leute schult |\n| Buchhaltung | eigene Beschäftigte in Deutschland | keine Änderung |\n\n**a)** Entscheide für jede der vier Arbeiten: nur Outsourcing, nur Offshoring, beides oder keines von beiden. Begründe jede Zuordnung.\n\n**b)** Erkläre für die Gläser und für das Kundentelefon je einen Grund und je eine Folge der Entscheidung.\n\n**c)** Ein Mitarbeiter sagt: „Unsere Gläser kommen aus Land P. Das Schleifen ist also outgesourct, und unsere Fertigungstiefe ist gesunken.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Zwei Jahre später hat sich bei der Buchhaltung etwas geändert. Sie wird weiter in Deutschland gemacht. Veltin bezahlt dafür aber keine Löhne mehr. Für einen festen Preis erhält Veltin jeden Monat die fertig geführten Bücher. Erschließe, welche Entscheidung Veltin getroffen hat, und nenne einen möglichen Nachteil.\n\nDie *Fertigungstiefe* gibt an, wie viele Schritte ein Unternehmen selbst übernimmt. Stichpunkte reichen, solange die Begründungen erkennbar sind."
    ],
    "tools": [],
    "order": [
@@ -448,18 +480,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.3,
-    "learner": 2.3
+    "coach": 6.1,
+    "learner": 2.7
    }
   },
   {
-   "index": 24,
-   "conversation": 5,
+   "index": 91,
+   "conversation": 14,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a) Zuordnung** (ich frage jeweils: Wer macht es, und wo?)\n\n- **Läden putzen: nur Outsourcing.** Eine fremde Firma macht es, aber in derselben Stadt, also in Deutschland.\n- **Gläser schleifen: nur Offshoring.** Die Arbeit ist in Land P, aber es sind Veltins eigene Beschäftigte in der eigenen Werkstatt.\n- **Kundentelefon: beides.** Eine fremde Firma macht es (Outsourcing), und zwar in Land Q (Offshoring).\n- **Buchhaltung: keines von beiden.** Eigene Leute in Deutschland, es hat sich nichts geändert.\n\n**b) Grund und Folge**\n\n- **Gläser:** Ein Grund sind die niedrigeren Löhne in Land P, denn bei viel Handarbeit spart das besonders viel. Eine Folge ist die längere Lieferzeit (6 Tage statt 1 Tag), die Kunden warten also länger auf ihre Brille. Außerdem fallen vermutlich Stellen in Deutschland weg.\n- **Kundentelefon:** Ein Grund könnte sein, dass die Telefonfirma darauf spezialisiert ist. Weil sie für 30 Unternehmen arbeitet, kann sie ihre Leute besser auslasten und ist wahrscheinlich billiger. Eine Folge ist, dass Veltin Kontrolle abgibt: Die Firma legt selbst fest, wie geschult wird, und die Beratung könnte schlechter zu Veltin passen.\n\n**c) Denkfehler**\n\nDer Mitarbeiter schließt vom Ort darauf, wer die Arbeit macht. Dass die Gläser aus Land P kommen, sagt nur, *wo* geschliffen wird. Es schleifen weiter Veltins eigene Beschäftigte, also ist es kein Outsourcing. Die Fertigungstiefe ist dadurch auch nicht gesunken, weil Veltin den Arbeitsschritt immer noch selbst macht, nur an einem anderen Standort.\n\n**d) Buchhaltung zwei Jahre später**\n\nVeltin hat die Buchhaltung outgesourct, also an eine fremde Firma vergeben. Das erkenne ich daran, dass Veltin keine Löhne mehr zahlt, sondern einen festen Preis, und sich bei Ausfällen nicht um Ersatz kümmern muss. Offshoring ist es nicht, weil die Arbeit in Deutschland bleibt.\nEin möglicher Nachteil ist die Abhängigkeit: Das Wissen über die eigene Buchhaltung geht im Betrieb verloren, und wenn der Dienstleister den Preis erhöht oder schlecht arbeitet, kann Veltin nicht so schnell wechseln oder es wieder selbst machen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**a) Zuordnung** (jeweils zwei Fragen: fremde Firma? ins Ausland verlegt?)\n\n| Arbeit | Zuordnung | Begründung |\n|---|---|---|\n| Läden putzen | nur Outsourcing | Eine fremde Firma putzt, aber in derselben Stadt. |\n| Gläser schleifen | nur Offshoring | Die Arbeit wurde nach Land P verlegt, aber eigene Beschäftigte in Veltins Werkstatt machen sie. |\n| Kundentelefon | beides | Eine fremde Firma übernimmt es, und sie sitzt in Land Q. |\n| Buchhaltung | keines von beiden | Eigene Beschäftigte, weiter in Deutschland. |\n\n**b) Grund und Folge**\n- **Gläser:** Ein Grund ist, dass das Schleifen viel Handarbeit braucht und die Löhne in Land P niedriger sind, also sinken wahrscheinlich die Lohnkosten. Eine Folge ist die längere Lieferzeit (6 statt 1 Tag), sodass Kunden länger auf ihre Brille warten.\n- **Kundentelefon:** Ein Grund könnte sein, dass die Telefonfirma für 30 Unternehmen arbeitet und deshalb Personal und Technik besser auslasten und günstiger anbieten kann. Eine Folge ist, dass Veltin weniger Einfluss auf die Beratung hat, weil die Firma die Schulung selbst festlegt.\n\n**c) Denkfehler**\nDer Mitarbeiter schließt vom Ort auf die Firma. Dass die Gläser aus Land P kommen, sagt nur, **wo** geschliffen wird, nicht **wer** schleift. Es sind weiterhin Veltins Beschäftigte in Veltins Werkstatt. Also ist es kein Outsourcing, und die Fertigungstiefe ist durch diese Verlagerung nicht gesunken, weil Veltin den Schritt noch selbst übernimmt.\n\n**d) Buchhaltung zwei Jahre später**\nVeltin hat die Buchhaltung **outgesourct**: Es zahlt keine Löhne mehr, sondern einen festen Preis für das fertige Ergebnis, also macht das eine fremde Firma. Es ist kein Offshoring, weil die Arbeit weiter in Deutschland gemacht wird. Die Fertigungstiefe sinkt dadurch.\nEin möglicher Nachteil ist, dass Veltin eigenes Wissen über die Buchhaltung verliert und vom Dienstleister abhängig wird. Ein Wechsel oder das Zurückholen wäre dann aufwendig.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Sehr gut gelöst, **das Lernziel „Outsourcing und Offshoring unterscheiden“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle vier Zuordnungen stimmen. Du hast bei jeder Arbeit getrennt gefragt, wer sie macht und wo.\n- **b)** Gründe und Folgen passen zum Fall. Niedrige Löhne wirken bei viel Handarbeit besonders stark, und beim Kundentelefon gibt Veltin tatsächlich Einfluss auf die Schulung ab.\n- **c)** Du hast den Denkfehler genau getroffen: Die Werkstatt gehört weiter zu Veltin, also bleibt auch die Fertigungstiefe gleich.\n- **d)** Richtig erschlossen: Outsourcing ohne Offshoring. Abhängigkeit und verlorenes Wissen sind ein treffender Nachteil.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit **„Lieferketten widerstandsfähiger machen“** weiter.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zu Outsourcing und Offshoring?**"
+    "**Alles richtig. „Outsourcing und Offshoring unterscheiden“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle vier Zuordnungen stimmen, und du hast Firma und Ort jedes Mal getrennt geprüft.\n- **b)** Grund und Folge sind gut an die Tabelle angebunden. Beim Kundentelefon hast du die Vermutung zur Auslastung passend vorsichtig formuliert.\n- **c)** Du hast den Denkfehler genau getroffen: Der Ort sagt nichts darüber, wer die Arbeit macht.\n- **d)** Der Rückschluss vom festen Preis auf eine fremde Firma stimmt, und Wissensverlust und Abhängigkeit sind passende Nachteile.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach könnte es mit „Lieferketten widerstandsfähiger machen“ weitergehen.\n\n**Wollen wir mit der Karte weitermachen, oder hast du vorher noch Fragen?**"
    ],
    "tools": [
     {
@@ -467,7 +499,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
-      "expectedStateVersion": 16,
+      "expectedStateVersion": 45,
       "language": "de"
      },
      "outcome": {
@@ -475,7 +507,7 @@
       "status": "SUCCESS",
       "savedGoalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
       "savedMastery": 1,
-      "stateVersion": 17,
+      "stateVersion": 46,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -503,18 +535,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.1,
-    "learner": 8.6
+    "coach": 7.9,
+    "learner": 8.3
    }
   },
   {
-   "index": 25,
-   "conversation": 5,
+   "index": 92,
+   "conversation": 14,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, wir hören hier auf. Dein Erfolg beim Outsourcing und Offshoring ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+    "Alles klar. Heute hast du **Outsourcing und Offshoring** gemeistert, und das ist gespeichert. Die **gezielte Recherche** bleibt offen, bis du selbst nach Quellen suchen kannst.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
    ],
    "tools": [],
    "order": [
@@ -526,17 +558,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 2.1
+    "coach": 1.9
    }
   },
   {
-   "index": 26,
-   "conversation": 6,
+   "index": 93,
+   "conversation": 15,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "In diesem Halbjahr ist **1 Lernkarte fällig**. Übe sie bitte in der Kartenansicht und schreib mir danach kurz, dann geht es weiter."
+    "In dieser Lerneinheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist."
    ],
    "tools": [
     {
@@ -557,7 +589,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 17,
+      "stateVersion": 46,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -569,9 +601,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "0b6db337-3fc6-5c30-860d-c8fbd535cb5c"
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
        ],
-       "offered": 17
+       "offered": 15
       }
      }
     },
@@ -580,14 +612,14 @@
      "name": "start_skillpilot_memory_practice",
      "input": {
       "goalId": "mem_de_gym_economics_international_development",
-      "practiceScopeId": "economics-q3",
-      "expectedStateVersion": 17,
+      "practiceScopeId": "c39a2c6e-164f-5389-b4d9-f0de64cff468",
+      "expectedStateVersion": 46,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "ready",
-      "stateVersion": 17,
+      "stateVersion": 46,
       "dueCards": 1
      }
     }
@@ -613,17 +645,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.2
+    "coach": 8.7
    }
   },
   {
-   "index": 27,
-   "conversation": 6,
+   "index": 94,
+   "conversation": 15,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich habe die fällige Karte geübt und bewertet. Weiter geht's.",
+   "learner": "Ich bin fertig, die eine Lernkarte habe ich geübt und bewertet. Wir können weitermachen.",
    "coach": [
-    "Dein aktives Lernziel: Lieferketten widerstandsfähiger machen\n\nDer erfundene Betrieb Wiegenfeld baut jeden Tag 100 Kinderwagen. Dann sperrt ein Sturm den Hafen in Land F, und **60 Tage lang** kommt von dort nichts an. Muss die Fabrik stillstehen?\n\n| Teil (je Wagen) | Quelle | Vorrat reicht für |\n|---|---|---|\n| Radsatz | ein einziges Werk in Land F | 10 Tage |\n| Stoff | drei Webereien in drei Ländern | 10 Tage |\n| Schrauben | viele Händler in der Nähe | 10 Tage |\n\n**Was vermutest du:** Wo ist diese Lieferkette schwach, und was könnte Wiegenfeld tun, um sich besser zu schützen?\n\nEine erste Idee genügt. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Und falls du schon einmal daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+    "**Dein aktives Lernziel: Lieferketten widerstandsfähiger machen**\n\nZuletzt hattest du die globale Wertschöpfungskette. Jetzt geht es darum, was passiert, wenn darin ein Glied ausfällt, und wie sich ein Betrieb davor schützen kann.\n\n**Ein Beispiel:** Der erfundene Betrieb Wiegenfeld baut jeden Tag 100 Kinderwagen. Ein Sturm sperrt den Hafen in Land F, und 60 Tage lang kommen von dort keine Teile an.\n\n| Teil | Woher | Vorrat im Lager |\n|---|---|---|\n| Radsätze (einer pro Wagen) | ein einziges Werk in Land F, Versand über den Hafen | 10 Tage |\n| Stoff | drei Webereien in drei Ländern | 10 Tage |\n| Schrauben | viele Händler in der Nähe | 10 Tage |\n\n**Was meinst du:** An welchem Teil ist die Kette am schwächsten, und warum? Und was könnte Wiegenfeld tun, um beim nächsten Sturm besser dazustehen?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
    ],
    "tools": [
     {
@@ -634,7 +666,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 18,
+      "stateVersion": 47,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -646,14 +678,27 @@
         "check": false
        },
        "frontierGoalIds": [
-        "0b6db337-3fc6-5c30-860d-c8fbd535cb5c"
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
        ],
-       "offered": 17
+       "offered": 15
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcf756f1-7252-54cb-9257-de8259090021",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "coach"
    ],
@@ -663,18 +708,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.3,
-    "learner": 1.5
+    "coach": 9.9,
+    "learner": 2.1
    }
   },
   {
-   "index": 28,
-   "conversation": 6,
+   "index": 95,
+   "conversation": 15,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Meine Vermutung: Schwach ist vor allem der Radsatz, weil er nur aus einem einzigen Werk in Land F kommt und der Vorrat nur 10 statt 60 Tage reicht, sodass die Fabrik etwa 50 Tage stillstehen würde. Wiegenfeld könnte einen zweiten Lieferanten in einem anderen Land suchen oder mehr Radsätze auf Lager legen, was aber zusätzlich Geld kostet.",
+   "learner": "Meine Vermutung: Am schwächsten ist die Kette bei den Radsätzen, weil sie nur aus einem Werk kommen und über den einen Hafen laufen. Der Vorrat reicht 10 Tage, der Ausfall dauert aber 60, und ohne Radsätze kann kein Wagen fertig werden. Wiegenfeld könnte sich einen zweiten Lieferanten in einem anderen Land suchen oder mehr Radsätze auf Lager legen.",
    "coach": [
-    "Das ist richtig. Der Radsatz ist die Schwachstelle: Es gibt nur **einen Anbieter**, ohne Räder wird kein Wagen fertig, und der Vorrat ist zu klein. Auch deine **50 Tage Stillstand** stimmen, solange kein Ersatz kommt.\n\nZwei Dinge kommen noch dazu:\n\n- **Vorrat und zweiter Lieferant wirken unterschiedlich.** Ein Vorrat deckt den ganzen Bedarf, aber nur, bis er leer ist. Ein zweiter Lieferant liefert weiter, vielleicht aber nur einen Teil. Er hilft auch nur, wenn ihn nicht dieselbe Störung trifft.\n- **Es gibt einen dritten Weg, die regionale Fertigung.** Die Teile kommen aus der Nähe und müssen nicht über weite Wege verschifft werden. Das ist oft teurer und schützt nicht vor jeder Störung.\n\nJetzt du, mit einem neuen Fall:\n\n### Joghurt ohne Becher\n\nDie erfundene Molkerei Weidental füllt jeden Tag 20 000 Becher Joghurt ab.\n\n| Was sie braucht | Woher es kommt | Vorrat |\n|---|---|---|\n| frische Milch | 30 Höfe in der Umgebung | 1 Tag, danach verdirbt sie |\n| Becher | ein Werk in Land K | 8 Tage |\n| Kartons | vier Fabriken in verschiedenen Ländern | 8 Tage |\n\n**a)** Bei welchem Teil hängt Weidental von einem einzigen Anbieter ab? Wie lange reicht dort der Vorrat? Erkläre, was bei Milch und Kartons geschieht, wenn jeweils nur ein Anbieter ausfällt.\n\n**b)** Das Werk in Land K fällt 25 Tage lang aus. Berechne, wie viele Becher fehlen:\n- beim heutigen Vorrat,\n- bei einem Vorrat für 20 Tage,\n- bei einem Vorrat für 8 Tage und einem zweiten Lieferanten, der jeden Tag 12 000 Becher liefert, auch während des Ausfalls.\n\nVergleiche dann, welche der beiden Verbesserungen hier besser schützt.\n\n**c)** Die Einkaufsleiterin sagt: „Ein großer Vorrat hilft bei jedem Teil. Wir legen also auch Milch für 20 Tage auf Lager.“ Finde den Denkfehler. Erkläre, was die Molkerei bei der Milch stattdessen schützt.\n\n**d)** Jetzt rückwärts: Weidental hat inzwischen einen zweiten Lieferanten für Becher in einem anderen Land. Eines Tages liefern trotzdem beide Becherwerke nicht mehr, obwohl in beiden Hallen alles in Ordnung ist. Erschließe eine mögliche Ursache und nenne eine Änderung, die davor geschützt hätte.\n\n**e)** Ein Werk in der Nähe könnte das Werk in Land K ersetzen und alle 20 000 Becher am Tag liefern. Der Vorrat bleibt bei 8 Tagen. Wie viele Becher fehlen, wenn das Werk in Land K ausfällt? Und wie viele, wenn das neue Werk nach einem Brand 25 Tage stillsteht? Was folgt daraus für den Schutz durch regionale Fertigung?\n\nSchreib deine Lösungen mit kurzem Rechenweg auf. Du kannst alles auf einmal oder Schritt für Schritt schicken."
+    "Deine Vermutung stimmt, und gut begründet: nur **ein** Werk, nur **ein** Weg, und 10 Tage Vorrat gegen 60 Tage Ausfall. Neben deinen beiden Ideen gibt es noch einen dritten Weg, die **regionale Fertigung**, also die Herstellung in der Nähe.\n\nVergleiche jetzt alle drei an einem neuen Fall. Die erfundene Molkerei Weidental braucht **20 000 Joghurtbecher pro Tag**. Bisher kommen sie aus einem einzigen Werk in Land K, und der Vorrat reicht **8 Tage**. Das Werk fällt aus.\n\n| Schutz | Was Weidental dann hätte |\n|---|---|\n| A: mehr Vorrat | Becher für 20 Tage |\n| B: zweiter Lieferant | 8 Tage Vorrat, dazu 8 000 Becher pro Tag aus Land M |\n| C: regionales Werk statt Land K | 8 Tage Vorrat, alle 20 000 Becher pro Tag aus der Nähe |\n\n1. Wie viele Becher fehlen bei **A und B**, wenn Land K **25 Tage** ausfällt, und wie viele bei **60 Tagen**? Welcher der beiden schützt jeweils besser, und warum ist das so?\n2. Wie gut schützt **C** bei einem Ausfall in Land K? Und was passiert, wenn stattdessen das regionale Werk nach einem Brand **12 Tage** stillsteht?\n3. Bei B liefern eines Tages **beide** Werke nichts, obwohl in beiden alles in Ordnung ist. Woran könnte das liegen, und was hätte davor geschützt?\n\nRechne und begründe in deinen eigenen Worten."
    ],
    "tools": [],
    "order": [
@@ -686,18 +731,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.8,
-    "learner": 2.7
+    "coach": 11,
+    "learner": 2.3
    }
   },
   {
-   "index": 29,
-   "conversation": 6,
+   "index": 96,
+   "conversation": 15,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a)** Bei den **Bechern** hängt Weidental von einem einzigen Anbieter ab, dem Werk in Land K. Der Vorrat reicht 8 Tage.\nFällt ein Hof aus, liefern die anderen 29 weiter. Es fehlt nur ein kleiner Teil der Milch (bei gleich großen Höfen 1/30). Fällt eine Kartonfabrik aus, liefern die anderen drei weiter. Können sie nicht mehr liefern als sonst, fehlt ein Teil, den der Vorrat eine Zeit lang überbrückt.\n\n**b)** Ausfall 25 Tage, Bedarf 20 000 Becher am Tag\n- Heute: (25 − 8) · 20 000 = **340 000 Becher fehlen**\n- Vorrat für 20 Tage: (25 − 20) · 20 000 = **100 000 fehlen**\n- 8 Tage Vorrat und zweiter Lieferant: Die tägliche Lücke ist 20 000 − 12 000 = 8 000. Der Vorrat von 8 · 20 000 = 160 000 deckt diese Lücke 160 000 : 8 000 = 20 Tage lang. Es bleiben 5 · 8 000 = **40 000 fehlen**.\n  Probe: 25 · 12 000 + 160 000 = 460 000, Bedarf 500 000, Differenz 40 000.\n\nDer zweite Lieferant schützt hier besser (40 000 statt 100 000).\n\n**c)** Der Denkfehler: Milch verdirbt nach 1 Tag. Ein Vorrat für 20 Tage wäre also größtenteils schlecht. Bei der Milch schützt, dass es viele Höfe gibt. Zusätzlich könnte man mit weiteren Höfen vereinbaren, dass sie im Notfall einspringen.\n\n**d)** Eine mögliche Ursache: Beide Becherwerke beziehen ihr Kunststoffgranulat vom selben Vorlieferanten, und der ist ausgefallen. Geschützt hätte ein zweites Becherwerk, das sein Granulat woanders kauft. Ein größerer Bechervorrat hätte die Zeit auch überbrückt, aber nur begrenzt.\n\n**e)** Fällt das Werk in Land K aus, fehlen **0 Becher**, weil das nahe Werk alles liefert. Brennt das neue Werk, fehlen (25 − 8) · 20 000 = **340 000 Becher**, genauso viele wie heute.\nDaraus folgt: Regionale Fertigung schützt vor Störungen auf weiten Wegen oder im fernen Land. Sie hilft aber nicht, wenn man wieder nur von einem einzigen Werk abhängt. Besser wäre es, das nahe Werk zusätzlich zu einem anderen Lieferanten zu nutzen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**1. A gegen B**\n\n**Ausfall 25 Tage** (Bedarf: 25 · 20 000 = 500 000 Becher)\n- A: Der Vorrat reicht 20 Tage, also fehlen 5 · 20 000 = **100 000 Becher**.\n- B: Vorrat 8 · 20 000 = 160 000, dazu aus Land M 25 · 8 000 = 200 000, zusammen 360 000. Es fehlen **140 000 Becher**.\n- Hier schützt **A** besser.\n\n**Ausfall 60 Tage** (Bedarf: 1 200 000 Becher)\n- A: Es fehlen 40 · 20 000 = **800 000 Becher**.\n- B: 160 000 + 60 · 8 000 = 640 000, es fehlen **560 000 Becher**.\n- Hier schützt **B** besser.\n\nDer Grund: Der Vorrat ist eine feste Menge und irgendwann aufgebraucht. Der zweite Lieferant bringt jeden Tag Nachschub, aber nur 8 000 statt 20 000. Bei kurzen Ausfällen hilft deshalb der große Vorrat mehr, bei langen der zweite Lieferant.\n\nZur Probe habe ich ausgerechnet, wann beide gleich gut sind: 20 000 · (t − 20) = 20 000 · t − 160 000 − 8 000 · t, also t = 30 Tage. Das passt dazu, dass A bei 25 Tagen vorne liegt und B bei 60.\n\n**2. C**\n\nBeim Ausfall in Land K fehlt **nichts**, weil Weidental von dort gar nichts mehr bezieht.\n\nSteht das regionale Werk 12 Tage still, reicht der Vorrat 8 Tage, und es fehlen 4 · 20 000 = **80 000 Becher**. Nähe allein schützt also nicht, wenn es wieder nur ein Werk ist.\n\n**3. Beide Werke liefern nichts**\n\nEs muss etwas geben, wovon beide abhängen. Zum Beispiel laufen beide Lieferungen über denselben Hafen oder dieselbe Grenze, und dort wird gestreikt oder gesperrt. Dann sind die Werke in Ordnung, aber die Becher kommen nicht an.\n\nGeschützt hätte ein zweiter Lieferant mit einem wirklich unabhängigen Weg, etwa ein Werk in der Nähe, oder ein Vorrat, der so lange reicht wie die Sperre.",
    "coach": [
-    "**Sehr gut gelöst, alle fünf Teile stimmen.** Das Lernziel **„Lieferketten widerstandsfähiger machen“ ist damit gemeistert und gespeichert.**\n\n- **Schwachstelle:** Du hast die Becher als Teil mit nur einem Anbieter erkannt und begründet, warum Ausfälle bei Milch und Kartons weniger schlimm sind.\n- **Rechnung:** 340 000, 100 000 und 40 000 fehlende Becher sind richtig, und deine Probe bestätigt das letzte Ergebnis.\n- **Grenzen des Vorrats:** Bei verderblicher Ware wie Milch hilft ein großer Vorrat nicht.\n- **Gemeinsame Ursache:** Der gemeinsame Vorlieferant für Granulat erklärt den doppelten Ausfall. Ein gemeinsamer Transportweg wäre eine weitere mögliche Ursache.\n- **Regionale Fertigung:** Du hast richtig gefolgert, dass Nähe allein nicht reicht, wenn alles von einem einzigen Werk abhängt.\n\nAls Nächstes käme **„Über eine Rückverlagerung entscheiden“**: Soll ein Betrieb in der Ferne, im Nachbarland oder zu Hause produzieren?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Lieferketten?"
+    "Sehr stark gelöst, alle Ergebnisse stimmen. **„Lieferketten widerstandsfähiger machen“ ist damit gemeistert und gespeichert.**\n\n- **A gegen B:** Du hast richtig gerechnet und den Kern erklärt: Der Vorrat ist eine feste Menge, der zweite Lieferant bringt laufend Nachschub, deckt aber nur einen Teil des Bedarfs. Den Gleichstand bei 30 Tagen hattest du nicht einmal gefragt bekommen.\n- **C:** Richtig erkannt, dass auch ein nahes Werk eine Schwachstelle bleibt, wenn es das einzige ist.\n- **Beide fallen aus:** Die gemeinsame Abhängigkeit ist der Punkt. Beim Vorschlag „Werk in der Nähe“ kommt es darauf an, dass es auch bei seinen Vorprodukten nicht am selben Weg hängt.\n\nAls Nächstes käme **„Über eine Rückverlagerung entscheiden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Lieferketten?"
    ],
    "tools": [
     {
@@ -705,7 +750,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "fcf756f1-7252-54cb-9257-de8259090021",
-      "expectedStateVersion": 18,
+      "expectedStateVersion": 47,
       "language": "de"
      },
      "outcome": {
@@ -713,7 +758,7 @@
       "status": "SUCCESS",
       "savedGoalId": "fcf756f1-7252-54cb-9257-de8259090021",
       "savedMastery": 1,
-      "stateVersion": 19,
+      "stateVersion": 48,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -741,18 +786,55 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.1,
-    "learner": 10.8
+    "coach": 8.6,
+    "learner": 8.7
    }
   },
   {
-   "index": 30,
-   "conversation": 6,
+   "index": 97,
+   "conversation": 15,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Über eine Rückverlagerung entscheiden\n\nDu weißt jetzt, wie man eine Lieferkette schützt. Nun geht es darum, **wo** man überhaupt produziert.\n\nDer erfundene Betrieb Kesselin verkauft in Deutschland 100 000 Wasserkocher im Jahr. Bisher baut sie eine fremde Firma in einem fernen Land. Nach einem Lieferausfall fragt die Leitung: Sollen wir künftig in einem nahen Land oder wieder zu Hause produzieren?\n\n| | Fern, fremde Firma | Nah, eigenes Werk | Inland, eigenes Werk |\n|---|---|---|---|\n| Kosten je Stück | 18 Euro | 21 Euro | 24 Euro |\n| Lieferzeit | 50 Tage | 3 Tage | 1 Tag |\n| Ausfall im Durchschnitt | alle 5 Jahre | alle 10 Jahre | alle 10 Jahre |\n| Schaden je Ausfall | 1 000 000 Euro | 500 000 Euro | 300 000 Euro |\n\nAlle Zahlen sind Modelldaten.\n\n**Was würdest du der Leitung spontan raten, und warum?** Überlege auch, wie man den seltenen Schaden mit den jährlichen Kosten vergleichbar machen könnte.\n\nEine erste Idee genügt. Wenn du möchtest, erkläre ich dir den Rechenweg auch zuerst."
+    "**Dein aktives Lernziel: Über eine Rückverlagerung entscheiden**\n\nDu hast gerade gesehen, wie man eine Kette gegen Ausfälle absichert. Jetzt geht es einen Schritt weiter: Soll ein Betrieb überhaupt den **Standort wechseln**, und lohnt sich der Aufpreis für mehr Sicherheit?\n\n**Ein Beispiel:** Der erfundene Betrieb Kesselin verkauft 100 000 Wasserkocher im Jahr. Bisher baut sie eine fremde Firma in einem fernen Land. Nach einem Lieferausfall überlegt die Leitung, in ein eigenes Werk in einem nahen Land zu wechseln.\n\n| | Fern | Nah |\n|---|---|---|\n| Kosten je Stück | 18 Euro | 21 Euro |\n| Ausfall im Durchschnitt | alle 5 Jahre | alle 10 Jahre |\n| Schaden je Ausfall | 1 000 000 Euro | 500 000 Euro |\n\n**Was meinst du:** Sollte Kesselin wechseln? Wovon würdest du das abhängig machen, und wie könnte man die seltenen Ausfälle mit den jährlichen Kosten vergleichbar machen?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, gebe ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8adaa076-10ad-5fbf-8a22-247b52046da4",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8adaa076-10ad-5fbf-8a22-247b52046da4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die erwarteten Schäden auf ein Jahr umrechnen und zu den Stückkosten addieren: Fern sind das 1,8 Mio. + 1 000 000 / 5 = 2,0 Mio. Euro, nah 2,1 Mio. + 500 000 / 10 = 2,15 Mio. Euro. Danach würde ich eher nicht wechseln, außer die Ausfälle wären häufiger oder teurer als angenommen oder es gäbe noch andere Gründe, etwa den Verlust von Kunden.",
+   "coach": [
+    "Genau richtig gerechnet: Im Durchschnitt liegt **Fern mit 2,0 Mio. Euro** vor **Nah mit 2,15 Mio. Euro**. Und du hast gleich gesagt, wann dein Urteil kippen würde. Beachte nur, dass der Durchschnitt nicht zeigt, was in einem einzelnen Jahr mit Ausfall auf den Betrieb zukommt.\n\nJetzt mit allen drei Standorten. Der erfundene Betrieb **Flockental** verkauft **50 000 Winterjacken** im Jahr:\n\n| | Fern | Nah | Inland |\n|---|---|---|---|\n| Kosten je Jacke mit Transport | 30 Euro | 34 Euro | 41 Euro |\n| Zeit von der Bestellung bis zum Laden | 5 Monate | 2 Wochen | 1 Woche |\n| Ausfall | einmal in 5 Jahren, Schaden 800 000 Euro | im Modell keiner | im Modell keiner |\n\nDazu zwei Angaben:\n- Das Werk im Inland bekäme seinen Stoff nur aus dem fernen Land und hätte Vorrat für 2 Wochen.\n- Die Rücklagen von Flockental sind klein: Ein Verlust von 800 000 Euro in einem Jahr würde den Betrieb gefährden.\n\n**Deine Aufgabe:**\n1. Wie oft müsste der Ausfall bei Fern vorkommen, damit Fern und Nah im Durchschnitt gleich viel kosten?\n2. Welchen der drei Standorte soll Flockental wählen? Begründe mit **Kosten, Risiko und Versorgungssicherheit** und sag auch, warum die beiden anderen ausscheiden."
    ],
    "tools": [],
    "order": [
@@ -764,41 +846,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 3.9,
-    "learner": 1.5
+    "coach": 9.5,
+    "learner": 3.2
    }
   },
   {
-   "index": 31,
-   "conversation": 6,
+   "index": 99,
+   "conversation": 15,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Spontan würde ich eher beim fernen Anbieter bleiben oder höchstens ins nahe Land wechseln, weil jeder Euro mehr pro Stück bei 100 000 Kochern gleich 100 000 Euro im Jahr kostet. Den seltenen Schaden könnte man auf ein Jahr umrechnen, indem man ihn durch den Abstand der Ausfälle teilt, also z. B. fern 1 000 000 : 5 = 200 000 Euro pro Jahr.",
+   "learner": "**1. Wann kosten Fern und Nah gleich viel?**\n- Stückkosten Fern: 50 000 · 30 = 1,5 Mio. Euro\n- Stückkosten Nah: 50 000 · 34 = 1,7 Mio. Euro\n\nNah ist also jedes Jahr 200 000 Euro teurer. Gleichstand herrscht, wenn der erwartete Schaden bei Fern genauso hoch ist: 800 000 / T = 200 000, also **T = 4. Bei einem Ausfall alle 4 Jahre** kosten beide gleich viel. Kommt er häufiger vor, ist Nah günstiger.\n\n**2. Welcher Standort?**\n\nDurchschnittliche Kosten pro Jahr:\n- Fern: 1,5 Mio. + 800 000 / 5 = **1,66 Mio. Euro**\n- Nah: **1,70 Mio. Euro**\n- Inland: 50 000 · 41 = **2,05 Mio. Euro**\n\nIch würde **Nah** wählen.\n\n- **Kosten:** Nah ist im Durchschnitt nur 40 000 Euro pro Jahr teurer als Fern.\n- **Risiko:** Bei Fern kann ein einziger Ausfall mit 800 000 Euro den Betrieb gefährden, weil die Rücklagen klein sind. Die 40 000 Euro sind so etwas wie eine Versicherungsprämie dagegen.\n- **Versorgungssicherheit:** Bei Nah dauert es nur 2 Wochen statt 5 Monate bis zum Laden. Bei Winterjacken ist das wichtig, weil man bei einem kalten Winter nachbestellen kann und bei einem milden nicht so viel übrig bleibt.\n\n**Warum nicht Fern?** Es ist zwar im Durchschnitt am billigsten, aber der Durchschnitt hilft nichts, wenn der Betrieb das schlechte Jahr nicht übersteht. Dazu kommt die lange Lieferzeit.\n\n**Warum nicht Inland?** Es kostet 350 000 Euro pro Jahr mehr als Nah und bringt nur eine Woche Zeitvorteil. Außerdem ist es nicht so sicher, wie die Tabelle aussieht: Der Stoff kommt aus dem fernen Land, und der Vorrat reicht nur 2 Wochen. Fällt dort länger etwas aus, steht auch das Werk im Inland. Das „im Modell keiner“ würde ich deshalb nicht glauben.\n\nMein Urteil gilt unter der Annahme, dass Nah seinen Stoff nicht auch nur über denselben Weg aus dem fernen Land bekommt. Das müsste man prüfen. Mit großen Rücklagen könnte man sich auch für Fern entscheiden.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Deine Umrechnung ist genau richtig: 1 000 000 : 5 = **200 000 Euro Schaden je Jahr**. Auch dein Kostenargument stimmt, denn jeder Euro mehr je Stück macht 100 000 Euro im Jahr aus.\n\nDamit lässt sich der Vergleich vervollständigen:\n\n| | Fern | Nah | Inland |\n|---|---|---|---|\n| Kosten im Jahr | 1 800 000 | 2 100 000 | 2 400 000 |\n| durchschnittlicher Schaden je Jahr | 200 000 | 50 000 | 30 000 |\n| **zusammen (Euro)** | **2 000 000** | **2 150 000** | **2 430 000** |\n\nIm Durchschnitt ist Fern also am günstigsten. **In einem Jahr mit Ausfall** kostet Fern aber 2 800 000 Euro und Nah nur 2 600 000 Euro. Deshalb zählt auch, ob der Betrieb ein solches schlechtes Jahr verkraftet.\n\nJetzt du, mit einem neuen Fall:\n\n### Winterjacken: fern, nah oder im Inland?\n\nDer erfundene Betrieb Flockental verkauft in Deutschland 50 000 Winterjacken im Jahr. Bisher näht er sie in seinem eigenen Werk in einem fernen Land. Nun prüft er zwei andere Standorte.\n\n| | Fern | Nah | Inland |\n|---|---|---|---|\n| Wer näht? | eigenes Werk | fremde Firma im Nachbarland | eigenes neues Werk in Deutschland |\n| Kosten je Jacke mit Transport | 30 Euro | 34 Euro | 41 Euro |\n| Zeit von der Bestellung bis zum Laden | 5 Monate | 2 Wochen | 1 Woche |\n| Ausfall | einmal in 5 Jahren, Schaden 800 000 Euro | im Modell keiner | im Modell keiner |\n\nDie Beschäftigten im fernen Werk nähen Flockentals Jacken seit vielen Jahren. Die Firma im Nachbarland näht für viele Marken und hat neue Maschinen für wasserdichte Nähte.\n\n**a)** Berechne für jeden Standort die Kosten im Jahr. Zähle bei Fern den durchschnittlichen Schaden je Jahr dazu. Deute das Ergebnis in einem Satz.\n\n**b)** Flockental wechselt von Fern zu Nah. Die *Fertigungstiefe* sagt, wie viel der Herstellung ein Betrieb selbst übernimmt. Leite her, wie sie sich verändert. Nenne dann einen Grund, warum die Qualität der Jacken steigen könnte, und einen, warum sie sinken könnte.\n\n**c)** Jetzt rückwärts: Wie oft müsste der Ausfall bei Fern vorkommen, damit Fern und Nah im Durchschnitt gleich viel kosten? Der Schaden je Ausfall bleibt gleich.\n\n**d)** Entscheide, welchen Standort Flockental wählen soll. Wäge einen Grund der Kosten gegen einen Grund des Risikos oder der Versorgungssicherheit ab. Nenne eine Angabe, die dein Urteil ändern würde, wenn sie anders wäre.\n\n**e)** Der Chef sagt: „Nähen wir in Deutschland, sind wir sicher versorgt.“ Der Stoff käme aber weiterhin nur aus dem fernen Land. Prüfe die Aussage."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "8adaa076-10ad-5fbf-8a22-247b52046da4",
-    "masteredBlockGoals": 2,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 10.6,
-    "learner": 3
-   }
-  },
-  {
-   "index": 32,
-   "conversation": 6,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**a)** Kosten im Jahr bei 50 000 Jacken:\n- Fern: 50 000 · 30 = 1 500 000, dazu der Schaden 800 000 : 5 = 160 000, zusammen **1 660 000 Euro**\n- Nah: 50 000 · 34 = **1 700 000 Euro**\n- Inland: 50 000 · 41 = **2 050 000 Euro**\n\nIm Durchschnitt ist Fern am günstigsten, aber nur 40 000 Euro günstiger als Nah, während das Inland deutlich teurer ist.\n\n**b)** Bisher näht Flockental im eigenen Werk, bei Nah übernimmt das eine fremde Firma. Flockental macht also weniger selbst, die **Fertigungstiefe sinkt**.\n- Die Qualität könnte steigen, weil die Firma neue Maschinen für wasserdichte Nähte hat.\n- Sie könnte sinken, weil die erfahrenen Beschäftigten wegfallen, die die Jacken seit Jahren nähen. Außerdem kann Flockental bei einer fremden Firma, die für viele Marken näht, weniger direkt kontrollieren.\n\n**c)** Gleich teuer heißt: 1 500 000 + 800 000 : x = 1 700 000\n800 000 : x = 200 000, also x = 4.\nDer Ausfall müsste **einmal in 4 Jahren** vorkommen. Probe: 800 000 : 4 = 200 000 ✓\n\n**d)** Ich würde **Nah** wählen. Es kostet im Durchschnitt 40 000 Euro im Jahr mehr, dafür gibt es im Modell keinen Ausfall mit 800 000 Euro Schaden. Außerdem dauert es nur 2 Wochen statt 5 Monate, sodass man bei einem kalten Winter nachbestellen kann.\nAnders würde ich urteilen, wenn die Jacke nah 38 statt 34 Euro kosten würde: Dann wären es 1 900 000 Euro, also 240 000 mehr als Fern, und ich bliebe bei Fern.\nMan sollte auch bedenken, dass die Beschäftigten im fernen Werk durch den Wechsel ihre Arbeit verlieren könnten.\n\n**e)** Die Aussage stimmt so nicht. Ohne Stoff kann auch das deutsche Werk nicht nähen. Fällt die Lieferung aus dem fernen Land aus, steht es still, sobald das Stofflager leer ist. Nur das Nähen ist dann nah, die Abhängigkeit beim Stoff bleibt. Helfen würden ein Stoffvorrat oder ein zweiter Stofflieferant in einem anderen Land.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "**Alles richtig.** Das Lernziel **„Über eine Rückverlagerung entscheiden“ ist damit gemeistert und gespeichert.**\n\n- **Kosten und Risiko:** Fern 1 660 000, Nah 1 700 000 und Inland 2 050 000 Euro stimmen.\n- **Fertigungstiefe und Qualität:** Du hast richtig erkannt, dass sie sinkt, weil künftig eine fremde Firma näht, und hast Gründe für bessere und schlechtere Qualität genannt.\n- **Rückwärtsrechnung:** Bei einem Ausfall alle 4 Jahre sind Fern und Nah gleich teuer.\n- **Entscheidung:** Du hast Mehrkosten und Ausfallrisiko klar abgewogen und gesagt, bei welchem Preis du anders entscheiden würdest. Die Folgen für die Beschäftigten mitzudenken, ist ein guter Zusatz.\n- **Versorgungssicherheit:** Ein Werk im Inland ist nicht sicher versorgt, wenn der Stoff weiter nur aus einer Quelle kommt.\n\nAls Nächstes steht die **Prüfungsaufgabe „Ein Medikament darf nicht fehlen“** an (12 Punkte). Sie funktioniert wie eine Klausur: Du bearbeitest alle Teile ohne Hilfen und gibst einmal ab. Danach bekommst du die Bewertung.\n\nMöchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen zum letzten Thema?"
+    "Das war eine sehr gute Entscheidung mit sauberer Begründung. **„Über eine Rückverlagerung entscheiden“ ist damit gemeistert und gespeichert.**\n\n- **Gleichstand:** Ein Ausfall alle 4 Jahre stimmt. Damit hast du auch gezeigt, wie empfindlich der Vergleich auf diese Annahme reagiert.\n- **Abwägung:** Das Bild von der Versicherungsprämie trifft es. Die kleinen Rücklagen sind der Grund, warum der günstigere Durchschnitt hier nicht den Ausschlag gibt.\n- **Inland:** Du hast erkannt, dass „kein Ausfall im Modell“ nicht zum Stoff aus dem fernen Land passt. Auch deine Bedingung für Nah gehört in ein gutes Urteil.\n\nAls Nächstes käme die Prüfungsaufgabe **„Ein Medikament darf nicht fehlen“** (12 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab, Hinweise gibt es erst nach der Bewertung.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
    ],
    "tools": [
     {
@@ -806,7 +865,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "8adaa076-10ad-5fbf-8a22-247b52046da4",
-      "expectedStateVersion": 19,
+      "expectedStateVersion": 48,
       "language": "de"
      },
      "outcome": {
@@ -814,7 +873,7 @@
       "status": "SUCCESS",
       "savedGoalId": "8adaa076-10ad-5fbf-8a22-247b52046da4",
       "savedMastery": 1,
-      "stateVersion": 20,
+      "stateVersion": 49,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -842,18 +901,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.1,
-    "learner": 8.7
+    "coach": 8.3,
+    "learner": 8.4
    }
   },
   {
-   "index": 33,
-   "conversation": 6,
+   "index": 100,
+   "conversation": 15,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Ein Medikament darf nicht fehlen\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\nDer erfundene Hersteller Birkental verkauft in Deutschland Tabletten gegen schwere Infektionen. Der Wirkstoff ist der Stoff in der Tablette, der gegen die Infektion wirken soll. Alle Zahlen sind Modelldaten.\n\n### Material: Rückblick\n\nBis 2009 machten eigene Beschäftigte alle Schritte in Deutschland. Dann änderte sich dreimal etwas.\n\n| Jahr | Was neu war |\n|---|---|\n| 2010 | Birkental schließt seine Wirkstoffanlage in Deutschland. Zunächst stellen eigene Beschäftigte den Wirkstoff im neuen Werk Tarvo in Land T her. Die Arbeit dort kostet je Stunde halb so viel. |\n| 2018 | Ein anderer Betrieb übernimmt die Herstellung in Tarvo und berechnet Birkental einen Preis je Kilogramm Wirkstoff. Standort, Maschinen und Belegschaft bleiben gleich. |\n| 2020 | Das Verpacken übernimmt ein Betrieb aus der deutschen Nachbarstadt. Er verpackt für 20 Hersteller, und seine Maschinen laufen den ganzen Tag. Birkentals Maschinen standen oft still. |\n\n### Material: Pläne gegen Ausfälle\n\nBirkental braucht jeden Monat 100 kg Wirkstoff. Heute kommt alles von Tarvo, und der Vorrat reicht für 1 Monat.\n\n- **Plan Lager:** Tarvo liefert weiter alles. Der Vorrat an Wirkstoff reicht für 4 Monate.\n- **Plan Umbra:** Das Werk Umbra in Land U liefert als zweites Werk 40 kg im Monat, Tarvo den Rest. Fällt nur Tarvo aus, liefert Umbra sofort 70 kg im Monat. Der Vorrat an Wirkstoff reicht für 1 Monat.\n- **Plan Inland:** Eine eigene Anlage in Deutschland stellt 100 kg im Monat her. Sie braucht dafür einen Grundstoff. Der Vorrat an Grundstoff reicht für 1 Monat Produktion. Einen Vorrat an fertigem Wirkstoff gibt es in diesem Plan nicht.\n\n| Ware | Hersteller | Weg nach Deutschland |\n|---|---|---|\n| Wirkstoff von Tarvo | Werk Tarvo, Land T | Schiff ab Hafen Halm |\n| Wirkstoff von Umbra | Werk Umbra, Land U | Lastwagen bis Hafen Halm, dann Schiff |\n| Grundstoff | nur ein Werk in Land T, weit weg von Tarvo | Schiff ab Hafen Halm |\n\nAndere Wege gibt es im Modell nicht. Birkental rechnet mit zwei Störungen, die nicht zugleich auftreten. Alle Vorräte liegen bei Birkental in Deutschland und sind zu Beginn voll. Vom ersten Tag an kommt von den betroffenen Lieferungen nichts mehr an.\n\n- **Brand:** Das Werk Tarvo steht 6 Monate still. Alle anderen Werke und der Hafen arbeiten weiter.\n- **Hafensperre:** Der Hafen Halm ist 3 Monate geschlossen. Alle Werke sind unbeschädigt.\n\n### Material: Standorte\n\nFür die endgültige Entscheidung vergleicht Birkental drei Standorte. Fern ist der Plan Lager, Inland ist der Plan Inland. Bei Nah stellt eine Firma in einem Nachbarland den gesamten Wirkstoff her und liefert mit Lastwagen. Plan Umbra steht hier nicht zur Wahl. Die Zahlen zu den Ausfällen sind Schätzungen für alle Störungen zusammen.\n\n| | Fern | Nah | Inland |\n|---|---|---|---|\n| Kosten im Jahr ohne Ausfall | 2,4 Millionen Euro | 2,9 Millionen Euro | 3,6 Millionen Euro |\n| Ausfall | einmal in 5 Jahren | einmal in 10 Jahren | einmal in 10 Jahren |\n| Schaden für Birkental je Ausfall | 1,5 Millionen Euro | 1 Million Euro | 0,5 Millionen Euro |\n\nZwei Konkurrenten verkaufen ähnliche Tabletten. Birkental kann den Preis deshalb kaum erhöhen. Fehlen die Tabletten von Birkental, müssen manche Kranke Mittel nehmen, die bei ihnen schlechter wirken. Dieser Nachteil für die Kranken steht nicht in der Tabelle.\n\n### Aufgaben\n\n**A.** Erschließe aus dem Rückblick, welche Entscheidung Birkental 2010, 2018 und 2020 jeweils neu getroffen hat: nur Outsourcing, nur Offshoring oder beides zugleich. Begründe jede Zuordnung mit einer Angabe aus der Tabelle. Erkläre, wie sich die Entscheidung von 2018 auf Birkentals Fertigungstiefe auswirkt. Nenne außerdem für 2010 und für 2020 je einen wirtschaftlichen Grund aus dem Material.\n\n**B.** Berechne für Plan Lager und für Plan Umbra, wie viel Kilogramm Wirkstoff beim Brand und wie viel bei der Hafensperre fehlen. Vergleiche, welcher der beiden Pläne in welcher Störung besser schützt. Erkläre das Ergebnis für jede Störung damit, wie der Schutz wirkt und was genau ausfällt.\n\n**C.** Die Produktionsleiterin sagt: „Mit Plan Inland stellen wir den Wirkstoff selbst her. Dann können uns weder der Brand noch die Hafensperre etwas anhaben.“ Berechne für Plan Inland die fehlende Menge Wirkstoff bei jeder Störung. Beurteile die Behauptung, indem du Plan Inland beim Brand und bei der Hafensperre kurz mit Plan Lager vergleichst. Nenne eine Ergänzung zu Plan Inland, mit der in keiner der beiden Störungen Wirkstoff fehlt, und erkläre, warum sie wirkt.\n\n**D.** Berechne für alle drei Standorte die Kosten im Jahr einschließlich des durchschnittlichen Schadens. Nimm dann an, dass der Staat Birkental jedes Jahr Geld zahlt, wenn es im Inland produziert. Berechne, wie hoch dieser Zuschuss im Jahr mindestens sein müsste, damit Inland für Birkental im Durchschnitt nicht teurer ist als Fern. Ob der Staat wirklich etwas zahlt, ist offen. Entscheide, welchen Standort Birkental wählen soll. Stelle dazu einen Grund der Kosten und einen Grund des Risikos oder der Versorgungssicherheit einander gegenüber, die für verschiedene Standorte sprechen. Stütze beide auf das Material und begründe, welcher schwerer wiegt."
+    "**Dein aktives Lernziel: Ein Medikament darf nicht fehlen**\n\nPrüfungsaufgabe, maximal **12 Punkte**. Bearbeite alle Teile allein und gib sie einmal zusammen ab.\n\n---\n\nDer erfundene Hersteller Birkental verkauft in Deutschland Tabletten gegen schwere Infektionen. Der Wirkstoff ist der Stoff in der Tablette, der gegen die Infektion wirken soll. Alle Zahlen sind Modelldaten.\n\n### Material: Rückblick\n\nBis 2009 machten eigene Beschäftigte alle Schritte in Deutschland. Dann änderte sich dreimal etwas.\n\n| Jahr | Was neu war |\n|---|---|\n| 2010 | Birkental schließt seine Wirkstoffanlage in Deutschland. Zunächst stellen eigene Beschäftigte den Wirkstoff im neuen Werk Tarvo in Land T her. Die Arbeit dort kostet je Stunde halb so viel. |\n| 2018 | Ein anderer Betrieb übernimmt die Herstellung in Tarvo und berechnet Birkental einen Preis je Kilogramm Wirkstoff. Standort, Maschinen und Belegschaft bleiben gleich. |\n| 2020 | Das Verpacken übernimmt ein Betrieb aus der deutschen Nachbarstadt. Er verpackt für 20 Hersteller, und seine Maschinen laufen den ganzen Tag. Birkentals Maschinen standen oft still. |\n\n### Material: Pläne gegen Ausfälle\n\nBirkental braucht jeden Monat 100 kg Wirkstoff. Heute kommt alles von Tarvo, und der Vorrat reicht für 1 Monat.\n\n- **Plan Lager:** Tarvo liefert weiter alles. Der Vorrat an Wirkstoff reicht für 4 Monate.\n- **Plan Umbra:** Das Werk Umbra in Land U liefert als zweites Werk 40 kg im Monat, Tarvo den Rest. Fällt nur Tarvo aus, liefert Umbra sofort 70 kg im Monat. Der Vorrat an Wirkstoff reicht für 1 Monat.\n- **Plan Inland:** Eine eigene Anlage in Deutschland stellt 100 kg im Monat her. Sie braucht dafür einen Grundstoff. Der Vorrat an Grundstoff reicht für 1 Monat Produktion. Einen Vorrat an fertigem Wirkstoff gibt es in diesem Plan nicht.\n\n| Ware | Hersteller | Weg nach Deutschland |\n|---|---|---|\n| Wirkstoff von Tarvo | Werk Tarvo, Land T | Schiff ab Hafen Halm |\n| Wirkstoff von Umbra | Werk Umbra, Land U | Lastwagen bis Hafen Halm, dann Schiff |\n| Grundstoff | nur ein Werk in Land T, weit weg von Tarvo | Schiff ab Hafen Halm |\n\nAndere Wege gibt es im Modell nicht. Birkental rechnet mit zwei Störungen, die nicht zugleich auftreten. Alle Vorräte liegen bei Birkental in Deutschland und sind zu Beginn voll. Vom ersten Tag an kommt von den betroffenen Lieferungen nichts mehr an.\n\n- **Brand:** Das Werk Tarvo steht 6 Monate still. Alle anderen Werke und der Hafen arbeiten weiter.\n- **Hafensperre:** Der Hafen Halm ist 3 Monate geschlossen. Alle Werke sind unbeschädigt.\n\n### Material: Standorte\n\nFür die endgültige Entscheidung vergleicht Birkental drei Standorte. Fern ist der Plan Lager, Inland ist der Plan Inland. Bei Nah stellt eine Firma in einem Nachbarland den gesamten Wirkstoff her und liefert mit Lastwagen. Plan Umbra steht hier nicht zur Wahl. Die Zahlen zu den Ausfällen sind Schätzungen für alle Störungen zusammen.\n\n| | Fern | Nah | Inland |\n|---|---|---|---|\n| Kosten im Jahr ohne Ausfall | 2,4 Millionen Euro | 2,9 Millionen Euro | 3,6 Millionen Euro |\n| Ausfall | einmal in 5 Jahren | einmal in 10 Jahren | einmal in 10 Jahren |\n| Schaden für Birkental je Ausfall | 1,5 Millionen Euro | 1 Million Euro | 0,5 Millionen Euro |\n\nZwei Konkurrenten verkaufen ähnliche Tabletten. Birkental kann den Preis deshalb kaum erhöhen. Fehlen die Tabletten von Birkental, müssen manche Kranke Mittel nehmen, die bei ihnen schlechter wirken. Dieser Nachteil für die Kranken steht nicht in der Tabelle.\n\n### Aufgaben\n\n**A.** Erschließe aus dem Rückblick, welche Entscheidung Birkental 2010, 2018 und 2020 jeweils neu getroffen hat: nur Outsourcing, nur Offshoring oder beides zugleich. Begründe jede Zuordnung mit einer Angabe aus der Tabelle. Erkläre, wie sich die Entscheidung von 2018 auf Birkentals Fertigungstiefe auswirkt. Nenne außerdem für 2010 und für 2020 je einen wirtschaftlichen Grund aus dem Material.\n\n**B.** Berechne für Plan Lager und für Plan Umbra, wie viel Kilogramm Wirkstoff beim Brand und wie viel bei der Hafensperre fehlen. Vergleiche, welcher der beiden Pläne in welcher Störung besser schützt. Erkläre das Ergebnis für jede Störung damit, wie der Schutz wirkt und was genau ausfällt.\n\n**C.** Die Produktionsleiterin sagt: „Mit Plan Inland stellen wir den Wirkstoff selbst her. Dann können uns weder der Brand noch die Hafensperre etwas anhaben.“ Berechne für Plan Inland die fehlende Menge Wirkstoff bei jeder Störung. Beurteile die Behauptung, indem du Plan Inland beim Brand und bei der Hafensperre kurz mit Plan Lager vergleichst. Nenne eine Ergänzung zu Plan Inland, mit der in keiner der beiden Störungen Wirkstoff fehlt, und erkläre, warum sie wirkt.\n\n**D.** Berechne für alle drei Standorte die Kosten im Jahr einschließlich des durchschnittlichen Schadens. Nimm dann an, dass der Staat Birkental jedes Jahr Geld zahlt, wenn es im Inland produziert. Berechne, wie hoch dieser Zuschuss im Jahr mindestens sein müsste, damit Inland für Birkental im Durchschnitt nicht teurer ist als Fern. Entscheide für den Fall ohne Zuschuss, welchen Standort Birkental wählen soll. Stelle dazu einen Grund der Kosten und einen Grund des Risikos oder der Versorgungssicherheit einander gegenüber, die für verschiedene Standorte sprechen. Stütze beide auf das Material und begründe, welcher schwerer wiegt."
    ],
    "tools": [],
    "order": [
@@ -866,17 +925,17 @@
    },
    "seconds": {
     "coach": 13.7,
-    "learner": 2.3
+    "learner": 1.9
    }
   },
   {
-   "index": 34,
-   "conversation": 6,
+   "index": 101,
+   "conversation": 15,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Rückblick**\n\n- **2010: nur Offshoring.** Die Herstellung wandert von Deutschland nach Land T, es arbeiten aber weiter eigene Beschäftigte. Wirtschaftlicher Grund: Die Arbeit kostet dort je Stunde nur halb so viel.\n- **2018: nur Outsourcing.** Ein anderer Betrieb übernimmt, aber Standort, Maschinen und Belegschaft bleiben gleich. Birkentals **Fertigungstiefe sinkt**, weil es den Wirkstoff nicht mehr selbst herstellt, sondern ihn zu einem Preis je Kilogramm einkauft.\n- **2020: nur Outsourcing.** Ein fremder Betrieb verpackt, und er sitzt in der deutschen Nachbarstadt, also nicht im Ausland. Wirtschaftlicher Grund: Er verpackt für 20 Hersteller und lastet seine Maschinen den ganzen Tag aus. Birkentals Maschinen standen oft still und kosteten trotzdem Geld.\n\n**B. Lager und Umbra** (Bedarf 100 kg im Monat)\n\n| fehlend | Brand (6 Monate, Bedarf 600 kg) | Hafensperre (3 Monate, Bedarf 300 kg) |\n|---|---|---|\n| Lager | 600 − 400 = **200 kg** | Vorrat 400 kg reicht, **0 kg** |\n| Umbra | 600 − 6 · 70 − 100 = **80 kg** | 300 − 100 = **200 kg** |\n\n- **Brand: Umbra schützt besser.** Es fällt nur Tarvo aus. Umbra liefert als zweites Werk dauerhaft 70 kg, es fehlen nur 30 kg im Monat. Das Lager deckt zwar den ganzen Bedarf, ist aber nach 4 Monaten leer.\n- **Hafensperre: Lager schützt besser.** Der Vorrat liegt schon in Deutschland und reicht länger als die Sperre. Umbra hilft nicht, weil seine Ware auch über den Hafen Halm läuft. Beide Werke fallen also als Lieferanten aus, und es bleibt nur 1 Monat Vorrat.\n\n**C. Plan Inland**\n\n- **Brand: 0 kg fehlen.** Tarvo wird nicht gebraucht. Das Grundstoffwerk liegt zwar auch in Land T, aber weit weg und arbeitet weiter.\n- **Hafensperre:** Der Grundstoff reicht für 1 Monat Produktion, also 100 kg Wirkstoff. 300 − 100 = **200 kg fehlen**.\n\nDie Behauptung stimmt nur zur Hälfte. Beim Brand ist Inland besser als Lager (0 statt 200 kg), bei der Hafensperre schlechter (200 statt 0 kg). Die Herstellung ist zwar im Inland, der Grundstoff kommt aber weiter per Schiff über Halm.\n\nErgänzung: **Grundstoffvorrat für 3 statt 1 Monat Produktion.** Damit kann die Anlage die ganze Sperre über 100 kg im Monat herstellen, also fehlen 0 kg. Beim Brand fehlt ohnehin nichts.\n\n**D. Standorte** (in Euro je Jahr)\n\n- Fern: 2 400 000 + 1 500 000 : 5 = **2 700 000**\n- Nah: 2 900 000 + 1 000 000 : 10 = **3 000 000**\n- Inland: 3 600 000 + 500 000 : 10 = **3 650 000**\n\n**Mindestzuschuss für Inland:** 3 650 000 − 2 700 000 = **950 000 Euro im Jahr**.\n\n**Entscheidung: Ich wähle Nah.**\n- **Kostengrund für Fern:** Fern ist im Durchschnitt 300 000 Euro im Jahr billiger. Das zählt, weil Birkental wegen der zwei Konkurrenten den Preis kaum erhöhen kann.\n- **Risikogrund für Nah:** Ein Ausfall kommt nur halb so oft vor (alle 10 statt alle 5 Jahre), und der Schaden ist kleiner (1 statt 1,5 Millionen Euro). Außerdem kommt der Wirkstoff per Lastwagen aus dem Nachbarland.\n\nFür mich wiegt das Risiko schwerer. Es geht um Tabletten gegen schwere Infektionen, und wenn sie fehlen, bekommen manche Kranke schlechter wirkende Mittel. Dieser Nachteil steht nicht in den Zahlen. In einem Jahr mit Ausfall kosten Fern und Nah außerdem gleich viel (je 3 900 000 Euro).\n\nInland nehme ich nicht, weil der Zuschuss unsicher ist und Nah bei Ausfallhäufigkeit gleich gut abschneidet. Unsicher bleibt, woher die Firma im Nachbarland ihren Grundstoff bekommt. Das sollte Birkental vorher prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A. Rückblick**\n\n- **2010: nur Offshoring.** Die Herstellung wandert ins Ausland (neues Werk in Land T), aber laut Tabelle machen sie weiter **eigene Beschäftigte**. Sie wird also nicht an einen fremden Betrieb vergeben.\n- **2018: nur Outsourcing.** Ein **anderer Betrieb** übernimmt die Herstellung. Der **Standort bleibt gleich**, es wird nichts neu ins Ausland verlegt.\n- **2020: nur Outsourcing.** Das Verpacken geht an einen fremden Betrieb, der aber in der **deutschen Nachbarstadt** sitzt, also im Inland.\n\n**Fertigungstiefe 2018:** Sie sinkt, weil Birkental einen Schritt nicht mehr selbst macht, sondern den Wirkstoff fertig einkauft. Der eigene Anteil an der Wertschöpfung wird kleiner.\n\n**Gründe:**\n- 2010: Die Arbeitsstunde kostet in Land T nur halb so viel, das senkt die Lohnkosten.\n- 2020: Der Verpacker arbeitet für 20 Hersteller und lastet seine Maschinen den ganzen Tag aus. Die Fixkosten verteilen sich auf mehr Packungen, während Birkentals Maschinen oft stillstanden.\n\n**B. Plan Lager und Plan Umbra**\n\nBedarf beim Brand: 6 · 100 = 600 kg. Bedarf bei der Hafensperre: 3 · 100 = 300 kg.\n\n| | Brand | Hafensperre |\n|---|---|---|\n| Lager (400 kg Vorrat) | 600 − 400 = **200 kg fehlen** | 400 > 300, **nichts fehlt** |\n| Umbra (100 kg Vorrat) | 600 − (100 + 6 · 70) = **80 kg fehlen** | 300 − 100 = **200 kg fehlen** |\n\n- **Brand: Umbra ist besser.** Nur Tarvo fällt aus. Umbra liefert jeden Monat weiter 70 kg, während der Vorrat beim Plan Lager eine feste Menge ist und nach 4 Monaten aufgebraucht ist.\n- **Hafensperre: Lager ist besser.** Hier fällt der Weg aus, und auch die Ware aus Umbra geht über den Hafen Halm. Der zweite Lieferant hilft also nicht. Der Vorrat liegt dagegen schon in Deutschland und reicht länger als die Sperre.\n\n**C. Plan Inland**\n\n- **Brand:** Tarvo wird nicht mehr gebraucht. Das Grundstoffwerk liegt weit weg von Tarvo und arbeitet weiter. Es fehlen **0 kg**.\n- **Hafensperre:** Der Grundstoff kommt nicht an. Der Vorrat reicht für 1 Monat, also 100 kg Wirkstoff. Es fehlen 300 − 100 = **200 kg**.\n\n**Beurteilung:** Die Behauptung stimmt nur für den Brand. Dort ist Inland (0 kg) besser als Lager (200 kg). Bei der Hafensperre ist Inland (200 kg) schlechter als Lager (0 kg). Selbst herstellen heißt nicht unabhängig sein, denn der Grundstoff kommt aus nur einem Werk und über den Hafen Halm.\n\n**Ergänzung:** Den Grundstoffvorrat auf **3 Monate** Produktion erhöhen. Dann kann die Anlage während der ganzen Sperre 300 kg herstellen. Beim Brand fehlt ohnehin nichts, weil der Grundstoff weiter ankommt.\n\n**D. Standorte**\n\nKosten im Jahr einschließlich durchschnittlichem Schaden:\n- Fern: 2,4 + 1,5 / 5 = **2,70 Mio. Euro**\n- Nah: 2,9 + 1,0 / 10 = **3,00 Mio. Euro**\n- Inland: 3,6 + 0,5 / 10 = **3,65 Mio. Euro**\n\n**Mindestzuschuss:** 3,65 − 2,70 = **0,95 Mio. Euro im Jahr**. Probe: 3,65 − 0,95 = 2,70.\n\n**Entscheidung ohne Zuschuss: Nah.**\n- **Kostengrund für Fern:** Fern ist im Durchschnitt 0,3 Mio. Euro im Jahr billiger. Das zählt, weil Birkental wegen der zwei Konkurrenten den Preis kaum erhöhen kann.\n- **Sicherheitsgrund für Nah:** Ausfälle sind nur halb so häufig (alle 10 statt 5 Jahre) und kosten weniger (1,0 statt 1,5 Mio.). Außerdem liefert Nah mit Lastwagen, eine Sperre des Hafens trifft diesen Weg also nicht.\n\nFür mich wiegt die Sicherheit schwerer. Es geht um Tabletten gegen schwere Infektionen, und wenn sie fehlen, müssen manche Kranke schlechter wirkende Mittel nehmen. Dieser Nachteil steckt nicht in den 2,70 Mio. Euro. Die 0,3 Mio. Mehrkosten halte ich dafür für vertretbar, auch wenn sie wegen des Preisdrucks den Gewinn schmälern. Inland scheidet aus, weil es noch einmal 0,65 Mio. teurer ist als Nah, bei gleich häufigen Ausfällen und nur kleinerem Schaden.\n\nMein Urteil hängt davon ab, dass Birkental die Mehrkosten tragen kann und die Firma in Nah nicht selbst von einem Vorprodukt abhängt, das über den Hafen Halm kommt. Das geht aus dem Material nicht hervor.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung **„Ein Medikament darf nicht fehlen“** ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Rückblick | **3 / 3** | Alle drei Entscheidungen richtig zugeordnet und mit dem Material belegt. Du hast die sinkende Fertigungstiefe und beide wirtschaftlichen Gründe erklärt. |\n| **B** Lager oder Umbra | **3 / 3** | Alle vier Fehlmengen stimmen (200, 0, 80 und 200 kg). Du hast die Ursachen genannt: Beim Brand liefert Umbra weiter, bei der Sperre trifft es beide Werke am selben Hafen. |\n| **C** Plan Inland | **3 / 3** | 0 und 200 kg sind richtig. Du hast die Behauptung für beide Störungen mit Plan Lager verglichen und eine wirksame Ergänzung begründet. |\n| **D** Standortwahl | **3 / 3** | Jahreskosten und Mindestzuschuss stimmen. Du hast Kosten gegen Risiko abgewogen und begründet, warum das Risiko für dich schwerer wiegt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Ergänzung in C:** Statt deines Grundstoffvorrats ginge auch ein zweiter Grundstofflieferant, der nicht über Halm liefert und die ganze Menge ersetzen kann. Ein Vorrat an fertigem Wirkstoff für mindestens 2 Monate würde ebenfalls reichen.\n- **Urteil in D:** Die Musterlösung wählt als eine Möglichkeit auch Nah. Fern oder Inland wären mit passender Begründung ebenso vertretbar.\n- **Besonders gelungen:** Du hast den Nachteil für die Kranken einbezogen, der in keiner Zahl steht, und auf den offenen Punkt beim Grundstoff der Firma im Nachbarland hingewiesen.\n\nAls Nächstes käme **„Wirkungen von Zöllen und anderen Handelshemmnissen bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Bestehensgrenze liegt bei 10 Punkten. **„Ein Medikament darf nicht fehlen“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Rückblick | 3 / 3 | Alle drei Jahre richtig zugeordnet und mit „wer macht es“ und „wo“ belegt. Die Fertigungstiefe 2018 sinkt, und beide Gründe sind passend. |\n| **B** Lager gegen Umbra | 3 / 3 | Fehlmengen richtig (200 und 80 kg beim Brand, 0 und 200 kg bei der Sperre). Du hast auch die Ursache erklärt: Beide Werke hängen am selben Hafen. |\n| **C** Plan Inland | 3 / 3 | 0 kg und 200 kg richtig, im Vergleich mit Plan Lager beurteilt, und die Ergänzung reicht genau für die Sperre. |\n| **D** Standorte | 3 / 3 | Jahreskosten und Zuschuss von 0,95 Mio. Euro richtig, dazu zwei gegenläufige Gründe klar gewichtet. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Grund für 2010:** Die Stunde kostet halb so viel. Ob auch das Kilogramm Wirkstoff billiger wird, hängt davon ab, wie viele Arbeitsstunden nötig sind. Das lässt das Material offen.\n- **Ergänzung in C:** Auch ein zweiter Grundstofflieferant, der nicht über Halm liefert und die ganze Menge ersetzen kann, oder 200 kg fertiger Wirkstoff auf Lager hätten gereicht.\n- **Urteil in D:** Die Musterlösung hält ebenfalls Nah für möglich, ebenso Fern oder Inland bei passender Begründung. Gut war, dass du die Grenzen deines Urteils offengelegt hast.\n\nAls Nächstes käme **„Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
    ],
    "tools": [
     {
@@ -895,7 +954,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "8ed2b71e-967e-5e31-acea-9e90c15df297",
-      "expectedStateVersion": 20,
+      "expectedStateVersion": 49,
       "language": "de",
       "earnedPoints": 12
      },
@@ -904,11 +963,11 @@
       "status": "SUCCESS",
       "savedGoalId": "8ed2b71e-967e-5e31-acea-9e90c15df297",
       "savedMastery": 1,
-      "stateVersion": 21,
+      "stateVersion": 50,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+       "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -928,13 +987,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "0b6db337-3fc6-5c30-860d-c8fbd535cb5c",
+    "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
     "masteredBlockGoals": 3,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 16,
-    "learner": 19.4
+    "coach": 18.4,
+    "learner": 20.1
    }
   }
  ]

@@ -1,0 +1,882 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "c0e3d268-0746-538c-8b40-cf06f54fb896",
+ "label": "exploring-local-politics",
+ "title": "Politik vor Ort erkunden",
+ "taskId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+ "contentSha256": "sha256:856d6c91aafe411eab15bacc805f60cc8f6422db9bb3fe164e86ff74c935fcb0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ff3adb35c9ee18c72a51d32aca314cc74b61c5ae9c0920028477c1e45f2edec"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 5,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ccfef353",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "competition-for-votes",
+   "exploring-local-politics"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 22,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-blocks-ccfef353/autopilot/walk-autopilot-transcript-22.json",
+   "finalSha256": "sha256:77a0f0bb296aaaad1c71f8e0c840dae32fa617d1eb179e23f66c38c877510f25",
+   "sha256": "sha256:585b7323e7f94e2bd2c1d2e891551c1b4c334246dc2fca36ea856b54c5b34531",
+   "bytes": 95177,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+   "chosenBy": "backend",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 3,
+   "stoppedAtGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b096ceb35d48e91fd4f8a4f97cd3ff9ebd067084cb2fe1316e672dd5ab6e6923",
+    "rubricRevision": "sha256:f1473d14c802eeab3c032dceff09630402ad19744b5a916082dde334ee12a0a9",
+    "fingerprint": "sha256:e123a5e44aed31198b93b7028e4dc6de68e39c46cc3edfd8033fdd568d629697",
+    "passedAt": "2027-01-01T12:51:19.408309Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b096ceb35d48e91fd4f8a4f97cd3ff9ebd067084cb2fe1316e672dd5ab6e6923",
+    "rubricRevision": "sha256:f1473d14c802eeab3c032dceff09630402ad19744b5a916082dde334ee12a0a9",
+    "fingerprint": "sha256:e123a5e44aed31198b93b7028e4dc6de68e39c46cc3edfd8033fdd568d629697",
+    "passedAt": "2027-01-01T12:51:19.408309Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+   "toTitle": "Die Aufgaben des Bundesverfassungsgerichts erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 21,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:48:43.120Z",
+   "endedAt": "2027-01-01T12:49:28.925Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:49:29.940Z",
+   "endedAt": "2027-01-01T12:51:47.413Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f250bce0-045e-59ee-b782-fae30e1ba695": "Ein politisches Organ vor Ort untersuchen",
+  "7420db7c-d15b-50f4-9d45-b1e460588e15": "Jugendpolitik vor Ort erkunden",
+  "1571164b-462c-5f3b-bb00-6f55390845ed": "Ein Jugendtreff im alten Speicher",
+  "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa": "Die Aufgaben des Bundesverfassungsgerichts erklären",
+  "6d940908-3724-5e94-becf-0648ff3fe108": "Der Streit um die Abendzustellung und die Wahl im Modellland",
+  "d4c6153f-c437-5481-a623-52c5c25cdf4b": "Einfluss im Gesetzgebungsprozess untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.6909,
+  "learnerUsd": 0.169,
+  "totalUsd": 0.8599
+ },
+ "startedAt": "2027-01-01T12:48:43.120Z",
+ "finishedAt": "2027-01-01T12:51:47.413Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wahlsieg und Verbot**\nDer Sieg zeigt, dass das Forum die Mehrheit der Sitze gewonnen hat. Er zeigt **nicht**, dass eine Mehrheit das Verbot will. Man wählt ein ganzes Angebot, und bei 62 % Unzufriedenheit mit dem Regierungschef kann auch der Wunsch nach Ablösung entscheidend gewesen sein. Außerdem haben nur 68 % gewählt.\n\nDie Vorsitzende wirbt mit der Frage **„Wem gehört der Feierabend?“**. Damit rückt sie freie Abende in den Vordergrund und bequeme Lieferzeiten in den Hintergrund. Das Thema kann den Wählenden so wichtiger werden und anders erscheinen. Sie sagt selbst, dass sie damit viele gewonnen hat; das ist aber ihre eigene Angabe.\n\nNach **Schumpeter** entscheiden die Wählenden auch bei gleicher Zustellregel noch, welche Personen die Macht zum Regieren bekommen. Die Kandidaten konkurrieren um ihre Stimmen, und ein gemeinsames Verständnis vom Gemeinwohl ist dafür nicht nötig.\n\nNach der **Identitätstheorie** muss das Volk selbst über das Gesetz entscheiden, weil Regierende und Regierte dieselben sein sollen. Maßstab ist das Gemeinwohl (bei Rousseau der Gemeinwille), nicht die Summe der Einzelinteressen.\n\n**B. Reicht die Abwählbarkeit?**\n*Sachurteil:* Eine Leistung des Wettbewerbs ist, dass die Liste, die seit vor 2011 regiert hatte, 2023 friedlich durch eine Wahl abgelöst wurde. Eine Grenze ist, dass beide Parteien das Gespräch mit den Paketbeschäftigten abgelehnt haben, weil dort weniger Stimmen zu erwarten waren. Wettbewerb kann also Anreize setzen, Gruppen mit geringer Beteiligung zu übergehen.\n\n*Werturteil:* Die Abwählbarkeit ist notwendig, aber als Maßstab reicht sie nicht. Die Kontrolle der Regierung ist wichtig, weil sie Machtmissbrauch begrenzt. Für mich gibt aber die gleiche Chance auf Einfluss den Ausschlag: Eine Regierung kann abwählbar sein, während eine betroffene Gruppe bei *beiden* Parteien kein Gehör findet. Dann hilft ihr auch der Wechsel wenig.\n\n*Was mein Urteil ändern könnte:* Wenn die Parteien auch um die Paketbeschäftigten werben würden und deren Anliegen (Abendtouren ablehnen dürfen) in mindestens einem Programm vorkäme, sodass sie darüber mitentscheiden könnten, hielte ich den Wettbewerb eher für ausreichend.\n\n**C. Der Kommentator**\nSeit 2011:\n- Die Wahlbeteiligung ist deutlich gesunken (82 → 76 → 68 %, minus 14 Punkte).\n- Die Unzufriedenheit mit dem Regierungschef (Person) ist stark gestiegen (29 → 44 → 62 %, plus 33).\n- Das Misstrauen gegenüber allen Parteien hat sich verdoppelt (19 → 27 → 38 %, plus 19).\n- Die Unzufriedenheit mit dem Funktionieren der Demokratie im Land (Praxis) ist stark gestiegen (25 → 36 → 54 %, plus 29).\n- Die Befürwortung der Demokratie als Regierungsform ist praktisch gleich geblieben (91 → 90 → 91 %).\n\nDie Behauptung ist **falsch**. Die Mehrheit war nie verloren, schon 2017 waren es 90 %. **2023 befürworteten genau 91 %** die Demokratie als Regierungsform. Diese Befragung fand außerdem unmittelbar *vor* der Wahl statt, also vor dem Regierungswechsel. Über dessen Wirkung sagen die Zahlen deshalb nichts.\n\nDie sinkende Wahlbeteiligung allein zeigt keine Ablehnung der Demokratie. Man kann aus verschiedenen Gründen nicht wählen und sie trotzdem befürworten.\n\n**D. Nichtwahl 2023**\n*Wege zur Nichtwahl:*\n- Fehlendes Angebot: Wer seine Anliegen bei keiner Partei wiederfindet, sieht keinen Sinn darin, eine davon zu wählen.\n- Schwieriger Weg: Wer viel Zeit oder Mühe braucht, etwa ohne Auto oder mit eingeschränkter Mobilität, bleibt vielleicht zu Hause, obwohl er wählen möchte.\n\n*Abstände:*\n- Angebot: 88 − 48 = **40 Prozentpunkte** (Nichtwahl 12 % gegenüber 52 %)\n- Erreichbarkeit: 72 − 62 = **10 Prozentpunkte** (Nichtwahl 28 % gegenüber 38 %)\n\nDas fehlende Parteiangebot hängt in der Befragung also deutlich stärker mit Nichtwahl zusammen.\n\n*Grenzen:* Das ist ein Zusammenhang und noch kein Ursachenbeweis. Wer sich wenig für Politik interessiert, findet vielleicht seltener ein passendes Angebot *und* wählt seltener. Die Teilnahme ist nur selbst angegeben, und manche sagen womöglich, sie hätten gewählt, obwohl es nicht stimmt. Außerdem kennen wir die Gruppengrößen nicht und wissen deshalb nicht, wie viele Nichtwähler auf welches Merkmal entfallen.\n\n*Fahrdienst:* Er passt nur zu einem Teil der Befunde, und zwar zum kleineren Zusammenhang. Helfen könnte er Menschen, die wählen wollen, aber schwer zum Wahllokal kommen, sofern sie von ihm wissen und ihn nutzen. Das fehlende Parteiangebot bleibt als Hindernis bestehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 12 von 12 Punkten\n\nNach meiner Bewertung beherrschst du **„Der Streit um die Abendzustellung und die Wahl im Modellland“**, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Wahlsieg und Theorien | 3/3 | Du trennst Wahlsieg und Zustimmung zum Verbot, zeigst die Wirkung der zitierten Frage und grenzt Schumpeter klar von der Identitätstheorie ab. |\n| **B** Abwahl als Maßstab | 3/3 | Du belegst Leistung und Grenze am Fall, gewichtest begründet und nennst eine konkrete Veränderung, die dein Urteil kippen könnte. |\n| **C** Kommentator | 3/3 | Du beschreibst alle Entwicklungen, unterscheidest die Ziele der Kritik und nutzt den Befragungszeitpunkt als entscheidendes Argument. |\n| **D** Nichtwahl und Fahrdienst | 3/3 | Beide Wege, beide Abstände (40 und 10 Punkte), klare Grenzen des Schlusses und eine Bewertung mit Nutzen und Lücke. |\n\n**Im Vergleich zur Musterlösung**\n- **A:** Bei Schumpeter entscheiden die Wählenden auch, wer im Parlament die **Gesetze beschließt**, nicht nur, wer regiert. Das ist eine Ergänzung ohne Abzug.\n- **B:** Auch das Gegenurteil wäre möglich: Abwahl reicht aus, weil die Liste ihr Amt tatsächlich abgeben musste. Entscheidend ist die Begründung, nicht die Richtung.\n- **C und D:** Deine Antworten decken sich im Kern mit der Musterlösung. Dass wegen der unbekannten Gruppengrößen offen bleibt, welches Hindernis mehr Menschen betrifft, hast du selbst gesehen.\n\nAls Nächstes käme **„Ein politisches Organ vor Ort untersuchen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d940908-3724-5e94-becf-0648ff3fe108",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein politisches Organ vor Ort untersuchen\n\nEs geht darum, aus einer Tagesordnung, einem Zeitungsbericht und einem Gesetzesauszug zu erschließen, welche Aufgaben ein Organ der Gemeinde oder des Landes hat und vor welchem Problem es steht.\n\n**Ein Fall zum Einstieg (Gemeinde und Quellen sind erfunden):**\nIn Birkenfeld in Nordrhein-Westfalen schlägt die Bürgermeisterin vor, am Bahnhof einen neuen Jugendtreff zu errichten. Die Gemeinde will ihn selbst betreiben, für alle Jugendlichen im Ort. Eine Schülerin meint: „Dann ist die Sache ja entschieden.“\n\nDazu zwei Quellen:\n\n- **Gemeindeordnung NRW, § 41 Absatz 1:** „Die Entscheidung über folgende Angelegenheiten kann der Rat nicht übertragen: […] m) die Errichtung, Übernahme, Erweiterung, Einschränkung und Auflösung von […] öffentlichen Einrichtungen […]“\n- **Ortszeitung:** Nur am Bahnhof halten abends noch Busse aus den Dörfern. Nur am Sportplatz reicht der Platz für den großen Außenbereich, den sich die Jugendlichen wünschen.\n\n**Was meinst du: Hat die Schülerin recht? Wer entscheidet, und was macht die Entscheidung schwierig?**\n\nEine erste Vermutung genügt. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7420db7c-d15b-50f4-9d45-b1e460588e15"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, die Schülerin hat nicht recht: Die Bürgermeisterin kann nur vorschlagen, entscheiden muss der Rat, weil die Errichtung einer öffentlichen Einrichtung nach § 41 nicht übertragbar ist. Schwierig ist die Wahl des Standorts, weil der Bahnhof für Jugendliche aus den Dörfern gut erreichbar ist, aber nur der Sportplatz genug Platz für den gewünschten Außenbereich bietet.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast den **Vorschlag** der Bürgermeisterin von der **Entscheidung** des Rates getrennt und das mit § 41 belegt. Auch den Zielkonflikt triffst du: Erreichbarkeit aus den Dörfern gegen Platz im Freien.\n\nJetzt ein neuer Fall, bei dem du selbst mit allen Unterlagen arbeitest.\n\n### Mehr Platz für die Gemeindebücherei\n\nDie erfundene Gemeinde Lindenfurt in Nordrhein-Westfalen betreibt ihre Bücherei als öffentliche Einrichtung. Sie könnte die Bücherei um das benachbarte Stockwerk erweitern.\n\n**Rechtsgrundlage**\n\nGemeindeordnung Nordrhein-Westfalen, § 41 Absatz 1:\n\n> „Die Entscheidung über folgende Angelegenheiten kann der Rat nicht übertragen: […] m) die Errichtung, Übernahme, Erweiterung, Einschränkung und Auflösung von […] öffentlichen Einrichtungen […]“\n\n§ 62 Absatz 2:\n\n> „Der Bürgermeister bereitet die Beschlüsse des Rates, der Bezirksvertretungen und der Ausschüsse vor. Er führt diese Beschlüsse […] unter der Kontrolle des Rates und in Verantwortung ihm gegenüber durch. Der Bürgermeister entscheidet ferner in Angelegenheiten, die ihm vom Rat oder von den Ausschüssen zur Entscheidung übertragen sind.“\n\n**Tagesordnung**\n\n> „Erweiterung der Gemeindebücherei. Beschlussvorschlag des Kulturausschusses: Der Rat überträgt dem Bürgermeister die Entscheidung über die Erweiterung.“\n\n**Bericht der Ortszeitung vor der Sitzung**\n\n> „Nachmittags finden viele Jugendliche keinen ruhigen Platz für die Hausaufgaben. Das zusätzliche Stockwerk bietet genug Platz für einen Lesesaal. Dort übt bisher der Gemeindechor. Einen anderen Raum mit Platz für den ganzen Chor hat die Verwaltung bisher vergeblich gesucht.“\n\n**Unterzeichnete Niederschrift**\n\n> „Der Rat beauftragt den Bürgermeister, weitere Räume für den Chor prüfen zu lassen. Die Entscheidung über die Erweiterung wird vertagt.“\n\n**Aufgaben**\n\n**a)** Erkläre mit der Rechtsgrundlage, ob der Vorschlag des Kulturausschusses zulässig ist. Gehe dabei auch auf den letzten Satz aus § 62 Absatz 2 ein.\n\n**b)** Arbeite aus dem Bericht heraus, welche Herausforderung der Rat lösen muss. Erkläre, weshalb die zusätzliche Fläche allein das Problem nicht löst.\n\n**c)** Ein Chormitglied sagt nach der Sitzung: „Wir müssen jetzt ausziehen.“ Prüfe die Aussage anhand der Niederschrift. Erkläre, welche Aufgabe der Bürgermeister jetzt hat und was der Rat anschließend kontrollieren kann.\n\n**d)** Formuliere einen möglichen späteren Eintrag in der Niederschrift, der eindeutig belegen würde, dass der Rat die Erweiterung beschlossen hat.\n\nStichpunkte oder kurze Sätze reichen. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zulässigkeit**\n- Die Bücherei ist eine öffentliche Einrichtung, und das zusätzliche Stockwerk wäre eine Erweiterung.\n- Nach § 41 Abs. 1 m kann der Rat die Entscheidung darüber nicht übertragen. Der Vorschlag des Kulturausschusses ist also **nicht zulässig**.\n- § 62 Abs. 2 letzter Satz erlaubt dem Bürgermeister nur Entscheidungen in Angelegenheiten, die ihm übertragen sind. Er setzt eine zulässige Übertragung voraus und hebt das Verbot aus § 41 nicht auf.\n- Der Bürgermeister darf den Beschluss aber vorbereiten und später durchführen.\n\n**b) Herausforderung**\n- Viele Jugendliche haben nachmittags keinen ruhigen Platz für Hausaufgaben. Das Stockwerk böte Platz für einen Lesesaal.\n- Dort übt aber der Chor, und für den ganzen Chor wurde bisher kein anderer Raum gefunden.\n- Die Fläche allein löst das Problem nicht, weil sie schon genutzt wird. Der Rat muss also Lernplätze schaffen und dabei möglichst dem Chor einen Probenraum sichern. Sonst wird das Problem nur vom einen auf den anderen verschoben.\n\n**c) „Wir müssen jetzt ausziehen.“**\n- Das stimmt nach der Niederschrift nicht: Die Entscheidung über die Erweiterung ist vertagt, also ist noch nichts beschlossen, was den Chor zum Auszug verpflichtet. Ob er später ausziehen muss, ist offen.\n- Der Bürgermeister hat jetzt den Auftrag, weitere Räume für den Chor prüfen zu lassen. Er führt damit einen Ratsbeschluss durch.\n- Der Rat kann anschließend kontrollieren, ob die Prüfung wirklich stattgefunden hat, welche Räume geprüft wurden und ob sie für den ganzen Chor reichen.\n\n**d) Möglicher Eintrag**\n„Der Rat beschließt, die Gemeindebücherei um das benachbarte Stockwerk zu erweitern und dort einen Lesesaal einzurichten.“",
+   "coach": [
+    "Stark gelöst. Nach meiner Einschätzung hast du das Lernziel **„Ein politisches Organ vor Ort untersuchen“** erreicht, und es ist gespeichert.\n\n- **a)** Du hast § 41 auf den Fall angewendet und richtig erklärt, dass der letzte Satz von § 62 Absatz 2 das Übertragungsverbot nicht aufhebt.\n- **b)** Du hast den Konflikt zwischen Lernplätzen und Chorprobe herausgearbeitet und erkannt, dass zusätzliche Fläche nicht automatisch freie Fläche ist.\n- **c)** Du hast den Prüfauftrag sauber von der vertagten Entscheidung getrennt und konkrete Punkte genannt, die der Rat kontrollieren kann.\n- **d)** Dein Eintrag belegt eindeutig einen Beschluss über die Erweiterung.\n\nAls Nächstes käme **„Jugendpolitik vor Ort erkunden“**: Dabei klärst du mit eigenen Fragen, wovon es abhängt, ob ein Vorhaben für Jugendliche wirklich umgesetzt wird.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Bücherei?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f250bce0-045e-59ee-b782-fae30e1ba695",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel zum politischen Organ vor Ort ist gespeichert. Wenn du weitermachen möchtest, kannst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“ wählen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Jugendpolitik vor Ort erkunden\n\nEs geht darum herauszufinden, wovon es abhängt, ob ein Vorhaben für Jugendliche vor Ort wirklich umgesetzt wird, und das dann für eine Zielgruppe verständlich zusammenzufassen.\n\nEin Beispiel: Das Jugendmagazin der erfundenen Gemeinde Talbrück will melden: **„Endlich kommen wir nach dem Jugendkino noch nach Hause!“** Dazu ist Folgendes bekannt:\n\n- Der Rat hat beschlossen, einen späten Bus zu bestellen, **sobald die Finanzierung gesichert ist**.\n- Im Haushaltsplan, dem Plan der Gemeinde für Einnahmen und Ausgaben eines Jahres, steht schon Geld dafür.\n\n**Was meinst du: Darf das Magazin diese Nachricht so veröffentlichen? Und was würdest du vorher noch wen fragen?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Lernziel schon gearbeitet hast, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, so sicher darf das Magazin das noch nicht melden, weil der Beschluss nur gilt, „sobald die Finanzierung gesichert ist“, auch wenn schon Geld im Haushaltsplan steht. Ich würde vorher bei der Gemeindeverwaltung (Kämmerei) nachfragen, ob das Geld wirklich freigegeben und der Bus schon bestellt ist und ab wann er fährt.",
+   "coach": [
+    "Richtig, so sicher darf das Magazin das noch nicht melden. Du hast den entscheidenden Punkt erkannt: Geld im Haushaltsplan heißt nicht, dass die Bedingung erfüllt oder der Bus bestellt ist. Der Plan erlaubt der Gemeinde, Geld auszugeben. Er gibt aber niemandem einen Anspruch auf die Fahrt.\n\nAuch die Verwaltung ist eine passende Adresse. Noch mehr erfährst du mit einer **offenen Frage**. Auf „Ist der Bus schon bestellt?“ reicht ein „Nein“. Auf **„Was fehlt Ihnen noch, um den Bus zu bestellen?“** muss die Verwaltung erklären, woran es hängt, zum Beispiel an der Zusage für einen Zuschuss von einer anderen Stelle. Dann kannst du dort weiterfragen.\n\nProbier das jetzt selbst an einem neuen Fall:\n\n### Wann öffnet die Sporthalle am Sonntag?\n\nDie erfundene Gemeinde Quellenried möchte Jugendlichen sonntags ihre Sporthalle für selbst organisierte Spiele öffnen. Die Gemeinde hat dafür eine Regel festgelegt: Bei jedem Termin müssen zwei eingewiesene Erwachsene anwesend sein. Sie müssen wissen, wie man die Halle öffnet, im Notfall Hilfe ruft und die Halle wieder abschließt.\n\nDie Schülerzeitung hat drei Auskünfte eingeholt:\n\n- **Die Leiterin der Sporthalle:** „Für jeden Sonntag im nächsten Monat haben sich zwei Erwachsene gemeldet. Die Halle ist für die Jugendlichen reserviert.“\n- **Der Mitarbeiter der Gemeinde, der die Einweisung organisiert:** „Von jedem eingeteilten Paar hat bisher eine Person die Einweisung abgeschlossen. Der nächste Kurs findet erst nach dem ersten Sonntag statt.“\n- **Die Sprecherin einer Jugendgruppe:** „Wir haben schon Mannschaften für den ersten Sonntag gebildet. Wir wissen aber noch nicht, ob jemand anderes die Aufsicht übernehmen könnte.“\n\n**a)** Formuliere je eine offene Frage an die Leiterin und an den Mitarbeiter, auf die ihre Auskünfte eine Antwort geben.\n\n**b)** Prüfe, ob die bisherigen Vorbereitungen für den ersten Sonntag ausreichen. Erkläre, unter welcher Bedingung die Halle trotz des späten Kurses öffnen könnte.\n\n**c)** Formuliere eine weitere Frage an eine passende Stelle, mit der du herausfinden kannst, ob diese Möglichkeit besteht. Erkläre, warum du gerade dort fragst.\n\n**d)** Schreibe für die Mannschaften eine kurze Nachricht. Sag, womit sie für den ersten Sonntag rechnen können, was als Nächstes geklärt werden muss und was über die späteren Sonntage noch offen ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Offene Fragen**\n- An die Leiterin: „Wie ist der Stand bei der Aufsicht und der Hallenreservierung für die Sonntage im nächsten Monat?“\n- An den Mitarbeiter: „Wie weit sind die eingeteilten Erwachsenen mit der Einweisung, und wann können die übrigen sie abschließen?“\n\n**b) Reichen die Vorbereitungen?**\nNein, so noch nicht. Die Regel verlangt bei jedem Termin **zwei eingewiesene** Erwachsene. Für den ersten Sonntag sind zwar zwei gemeldet und die Halle ist reserviert, aber nur eine Person ist eingewiesen. Der Kurs für die andere kommt zu spät.\n\nÖffnen könnte die Halle trotzdem, wenn eine **zweite, schon eingewiesene Person** am ersten Sonntag dabei ist. Die könnte es sogar schon geben: Von jedem Paar ist eine Person eingewiesen. Wenn jemand aus einem Paar für einen späteren Sonntag Zeit hat und einspringt, wären es zwei. Das geht natürlich nur, wenn die Paare aus verschiedenen Leuten bestehen.\n\n**c) Weitere Frage**\nAn die Leiterin der Sporthalle: „Welche schon eingewiesenen Erwachsenen könnten am ersten Sonntag zusätzlich die Aufsicht übernehmen, und wie können wir das klären?“\nIch frage sie, weil sich die Erwachsenen anscheinend für ihre Halle gemeldet haben und sie wissen müsste, wer wann eingeteilt ist. Wenn sie nicht weiß, wer eingewiesen ist, würde ich beim Mitarbeiter der Gemeinde nachfragen.\n\n**d) Nachricht an die Mannschaften**\n„Hallo zusammen, die Halle ist für den ersten Sonntag reserviert, aber **ob sie öffnet, ist noch nicht sicher**. Von den zwei gemeldeten Erwachsenen ist erst eine Person eingewiesen. Als Nächstes muss geklärt werden, ob eine zweite eingewiesene Person einspringen kann. Für die späteren Sonntage haben sich Erwachsene gemeldet, aber auch dort fehlt bisher je eine Einweisung. Offen ist, ob der nächste Kurs rechtzeitig vor dem zweiten Sonntag liegt und die fehlenden Personen ihn abschließen. Wir melden uns, sobald wir mehr wissen.“",
+   "coach": [
+    "Das war stark. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **Offene Fragen:** Sie passen zu den Aufgaben der Befragten und zu ihren Auskünften.\n- **Das Hindernis:** Gemeldet heißt noch nicht eingewiesen. Das hast du sauber getrennt.\n- **Der Ausweg:** Dass eine eingewiesene Person aus einem anderen Paar einspringen könnte, hast du selbst erschlossen. Du hast auch gesehen, dass das nur bei verschiedenen Personen klappt.\n- **Die Nachricht:** Sie sagt den Mannschaften klar, was feststeht, was als Nächstes geklärt werden muss und was bei den späteren Sonntagen offen ist.\n\nAls Nächstes kommt die Prüfung **„Ein Jugendtreff im alten Speicher“**. Du bearbeitest sie allein und gibst alle Teile zusammen ab. Rückmeldung gibt es erst nach der Abgabe.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7420db7c-d15b-50f4-9d45-b1e460588e15",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Jugendtreff im alten Speicher\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen ab.\n\n---\n\n## Material zur Gemeinde Hafenried\n\nHafenried ist eine erfundene Gemeinde in Nordrhein-Westfalen. Alle Zahlen sind Modelldaten. Die Gemeinde will im alten Speicher einen Jugendtreff als öffentliche Einrichtung betreiben.\n\n### Tagesordnung\n„Beschlussvorschlag: Die Gemeinde errichtet im Speicher einen Jugendtreff mit Proberaum für Bands.“\n\n### Ortszeitung vor der Sitzung\n„Nur abends können die Schulbands vollständig zusammenkommen. Einige Bands könnten schon am frühen Abend proben, andere erst später. In den Häusern neben dem Speicher wünschen sich die Menschen abends Ruhe. Wie laut die Musik in ihren Wohnungen wäre, ist unbekannt.“\n\n### Unterzeichnete Niederschrift\n„Der Rat beschließt die Errichtung des Jugendtreffs. Über den Proberaum entscheidet er gesondert nach einer Untersuchung des Lärms. Den Bauauftrag für den Treff ohne Proberaum darf die Verwaltung erst nach schriftlicher Zusage des Zuschusses erteilen.“\n\n### Wirksamer Haushaltsplan für das laufende Jahr\nFür den Umbau ohne Proberaum sind Ausgaben von 480 000 Euro vorgesehen. Die Gemeinde plant mit einem Zuschuss von 175 000 Euro und finanziert den Rest selbst. Zu weiteren Mitteln für den Speicher liegen der Redaktion keine Angaben vor.\n\n### Stellungnahmen nach der Sitzung\n**Die Sprecherin der Schulbands** schreibt im Jugendmagazin:\n„Als der Plan auf die Tagesordnung kam, gehörte der Proberaum zum Jugendtreff. Der Rat hat die Errichtung des Treffs beschlossen. Die Bürgermeisterin muss diesen Beschluss ausführen. Sobald sich zeigt, dass unsere Musik niemanden stört, muss sie den Proberaum mit einbauen lassen.“\n\n**Ein Anwohner** schreibt in einem Leserbrief:\n„Im Haushalt steht ausdrücklich ‚Umbau ohne Proberaum‘. Der ganze Zuschuss wird schon für diesen Umbau gebraucht. Auch der Beitrag der Gemeinde ist dafür verplant. Selbst wenn man in unseren Wohnungen keinen Ton hört, kann der Rat den Proberaum in diesem Jahr also gar nicht mehr beschließen.“\n\n### Auskünfte nach der Sitzung\n**Die Mitarbeiterin der Stelle, die den Zuschuss vergibt:**\n„Wir prüfen den Antrag erst, wenn die Gemeinde eine verbindliche Zusage für die Betreuung an mindestens 3 verschiedenen Nachmittagen pro Woche vorlegt. Welche Wochentage das sind, spielt keine Rolle.“\n\n**Der Leiter des Jugendbüros:**\n„Unser Team hat für Dienstag und Donnerstag fest zugesagt. Mittwochs gibt unser Team einen Kurs im Bürgerhaus. Sobald die Leiterin des Bürgerhauses bestätigt, dass ihr Haus den Kurs übernimmt, sagt unser Team auch für Mittwoch zu. Ein Verein bietet die Betreuung am Freitag an. Dafür verlangt er, dass unser ganzes Team donnerstags statt im Speicher seinen Sporttreff betreut. Weitere Angebote gibt es bisher nicht.\nGemeinsame Vorschläge der Schulbands, die bis Montag bei uns eingehen, legen wir dem Rat zur nächsten Beratung vor. Das Ergebnis der Lärmuntersuchung kommt erst nach Montag, aber noch vor der Beratung.“\n\n### Mitteilung der Schulbands\n„Wir haben keinen gemeinsamen Proberaum. Die Nachbarschule hält uns bis Montag einen Raum für die Abende des kommenden Monats frei. Danach braucht sie ihn selbst. Um ihn zu bekommen, müssen wir bis Montag gemeinsam an einer Einweisung teilnehmen. Bis Montag reicht unsere gemeinsame Zeit entweder für die Einweisung oder für die Ausarbeitung des Vorschlags.“\n\n### Rechtsgrundlage\nGemeindeordnung Nordrhein-Westfalen, Stand Dezember 2026, Auszüge:\n\n**§ 41 Absatz 1:**\n„Die Entscheidung über folgende Angelegenheiten kann der Rat nicht übertragen: […] m) die Errichtung, Übernahme, Erweiterung, Einschränkung und Auflösung von […] öffentlichen Einrichtungen […]“\n\n**§ 62 Absatz 2:**\n„Der Bürgermeister bereitet die Beschlüsse des Rates, der Bezirksvertretungen und der Ausschüsse vor. Er führt diese Beschlüsse […] unter der Kontrolle des Rates und in Verantwortung ihm gegenüber durch.“\n\n**§ 81 Absatz 1** (der Haushaltsplan ist Teil der Haushaltssatzung):\n„Die Haushaltssatzung kann nur durch Nachtragssatzung geändert werden, die spätestens bis zum Ablauf des Haushaltsjahres zu beschließen ist.“\n\n---\n\n## Aufgaben\n\n**A.** Erkläre einem neuen Ratsmitglied anhand der Tagesordnung und der Rechtsgrundlage, welche Entscheidung der Rat selbst treffen muss. Formuliere zum Bericht zwei eigene Fragen: eine, die die Lärmuntersuchung beantworten kann, und eine politische, die auch danach offenbleibt. Begründe am Fall, warum genaue Messwerte die politische Frage offenlassen. Nenne eine konkrete Kontrollfrage des Rates zur Ausführung nach § 62.\n\n**B.** Zeige für jede Stellungnahme, wie aus einem zutreffenden Befund und einer stillschweigenden Annahme der jeweilige Schluss entsteht. Prüfe beide Schlüsse mit den Unterlagen und der Rechtsgrundlage. Schreibe einen Satz zum Proberaum, den die Redaktion auch bei günstigem Untersuchungsergebnis sicher veröffentlichen kann. Berechne den geplanten eigenen Beitrag der Gemeinde zum Umbau.\n\n**C.** Gehe vom Bauauftrag rückwärts bis zu den Betreuungsangeboten. Erkläre mit Niederschrift und Auskünften, wie die Angebote einander beeinflussen, woran es derzeit hängt und welche Entscheidungen danach offenbleiben. Stelle zwei offene Fragen an verschiedene zuständige Stellen: eine zum derzeit möglichen Weg und eine zu einem Ausweg, falls er scheitert. Nenne einen späteren Beleg für die tatsächliche Auftragserteilung.\n\n**D.** Schreibe für die Schulbands einen kurzen Beitrag in der Schülerzeitung. Fasse zusammen, was sie für die nächste Beratung wissen müssen. Entwickle ein Vorgehen, das jetzt beginnt und bei zwei gegensätzlichen Ergebnissen der Lärmuntersuchung weiterhilft.\nWähle und begründe selbst einen Maßstab für deine Empfehlung. Verknüpfe mindestens drei Angaben aus dem Material, die für unterschiedliche Entscheidungen sprechen. Beantworte den stärksten Einwand gegen dein Vorgehen.\nErkläre der Redaktion anschließend in einem eigenen Satz, warum du eine bestimmte Angabe in den Beitrag aufgenommen und eine andere weggelassen hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Entscheidung, Fragen und Kontrolle**\n\nLiebes neues Ratsmitglied: Der Jugendtreff soll eine öffentliche Einrichtung sein. Über deren **Errichtung** muss nach § 41 Abs. 1 m) GO NRW der Rat selbst entscheiden und darf das nicht übertragen. Die Tagesordnung enthielt nur einen *Vorschlag* (Treff mit Proberaum). Beschlossen ist laut Niederschrift der Treff, über den Proberaum wird gesondert entschieden.\n\n- **Frage für die Lärmuntersuchung:** Wie laut wäre die Bandmusik abends in den Wohnungen neben dem Speicher?\n- **Politische Frage:** Wie viel Lärm soll den Anwohnern zugemutet werden, damit die Bands abends proben können?\n\nMesswerte sagen nur, wie laut es ist. Sie sagen nicht, ob das Ruhebedürfnis der Anwohner oder das Probeinteresse der Bands mehr zählt. Das muss der Rat abwägen.\n\n- **Kontrollfrage nach § 62:** „Liegt die schriftliche Zuschusszusage vor, und hat die Verwaltung den Bauauftrag erst danach erteilt?“\n\n**b) Die beiden Stellungnahmen**\n\n**Sprecherin der Schulbands**\n- Zutreffend: Der Proberaum stand im Beschlussvorschlag, und der Rat hat die Errichtung des Treffs beschlossen.\n- Stille Annahme: Beschlossen wurde genau das, was vorgeschlagen war.\n- Schluss: Die Bürgermeisterin muss den Proberaum bauen lassen, sobald die Musik nicht stört.\n- Prüfung: Falsch. Laut Niederschrift ist der Proberaum ausgeklammert. Nach § 62 führt die Bürgermeisterin nur Beschlüsse durch. Ein gutes Messergebnis ersetzt keinen Ratsbeschluss.\n\n**Anwohner**\n- Zutreffend: Der Haushaltsplan sieht den Umbau ohne Proberaum vor, und Zuschuss und Eigenbeitrag sind dafür verplant.\n- Stille Annahme: Der Plan kann in diesem Jahr nicht mehr geändert werden, und es gibt kein anderes Geld.\n- Schluss: Der Rat kann den Proberaum dieses Jahr nicht mehr beschließen.\n- Prüfung: Nicht haltbar. Nach § 81 Abs. 1 kann die Haushaltssatzung samt Plan durch eine Nachtragssatzung bis zum Jahresende geändert werden. Dass der Redaktion keine Angaben zu weiteren Mitteln vorliegen, heißt auch nicht, dass es keine gibt. Ob Geld da ist, bleibt aber offen.\n\n**Sicherer Satz:** „Über den Proberaum hat der Rat noch nicht entschieden; er will das gesondert nach einer Lärmuntersuchung tun, und auch bei günstigem Ergebnis sind Beschluss und Finanzierung nicht sicher.“\n\n**Eigenbeitrag:** 480 000 € − 175 000 € = **305 000 €** (Probe: 305 000 + 175 000 = 480 000).\n\n**c) Rückwärts vom Bauauftrag**\n\nBauauftrag ← schriftliche Zuschusszusage ← Prüfung des Antrags ← verbindliche Betreuungszusage für mindestens 3 verschiedene Nachmittage.\n\n- Sicher sind Dienstag und Donnerstag, also 2.\n- **Mittwoch:** möglich, sobald die Leiterin des Bürgerhauses bestätigt, dass ihr Haus den Kurs übernimmt. Dann wären es 3.\n- **Freitag:** Der Verein verlangt dafür das ganze Team donnerstags im Sporttreff. Dann fiele Donnerstag im Speicher weg, und es blieben nur Dienstag und Freitag, also wieder 2.\n\nDerzeit hängt es also an der **Bestätigung des Bürgerhauses**. Danach bleiben offen, ob der Zuschuss nach der Prüfung wirklich zugesagt wird, wann der Auftrag erteilt wird und wie über den Proberaum entschieden wird.\n\n- **An die Leiterin des Bürgerhauses:** „Was brauchen Sie, um den Mittwochskurs zu übernehmen, und bis wann können Sie darüber entscheiden?“\n- **An den Verein (Ausweg):** „Unter welchen anderen Bedingungen könnten Sie die Freitagsbetreuung anbieten, ohne dass das Team donnerstags im Speicher fehlt?“\n\n**Späterer Beleg:** das unterschriebene Auftragsschreiben an die Baufirma mit Datum, das nach der Zuschusszusage liegen muss.\n\n**d) Beitrag für die Schülerzeitung**\n\n**Proberaum: Bis Montag müssen wir uns entscheiden**\n\nDer Rat hat den Jugendtreff beschlossen, den Proberaum aber noch nicht. Auch der Umbau des Treffs hängt noch an einem Zuschuss. Über den Proberaum berät der Rat nach einer Lärmuntersuchung. Gemeinsame Vorschläge von uns, die bis Montag beim Jugendbüro sind, werden ihm dazu vorgelegt.\n\nUnsere gemeinsame Zeit reicht nur für eines: den Vorschlag oder die Einweisung für den Raum der Nachbarschule. **Ich empfehle den Vorschlag.** Mein Maßstab ist, was uns am ehesten zu einer dauerhaften Probemöglichkeit verhilft, die auch für die Nachbarn tragbar ist.\n\n- Wir haben derzeit keinen gemeinsamen Raum. Das spricht für die Einweisung.\n- Der Schulraum ist aber nur einen Monat frei. Das spricht für den Vorschlag.\n- Das Lärmergebnis kommt erst nach Montag, und die Nachbarn wünschen abends Ruhe. Deshalb braucht der Vorschlag jetzt schon zwei Varianten.\n\n**Vorgehen:** Wir beginnen sofort mit dem Entwurf.\n- *Wenig Lärm:* Proberaum im Speicher mit festen Abendzeiten und einer Ansprechperson für die Nachbarn.\n- *Viel Lärm:* Proberaum nur mit wirksamem Schallschutz und klarer Endzeit, Prüfung der Kosten und sonst gemeinsame Suche nach einem anderen Abendraum.\n\n**Stärkster Einwand:** „Dann haben wir nächsten Monat gar keinen Raum, und ob der Rat zustimmt, weiß niemand.“ Das stimmt, und dieser Nachteil ist echt. Der Schulraum wäre aber nach einem Monat wieder weg, während wir die Gelegenheit, unseren Vorschlag zu dieser Beratung einzubringen, nach Montag verpasst hätten.\n\n**An die Redaktion:** Ich habe die Frist am Montag aufgenommen, weil sie bestimmt, was die Bands jetzt tun müssen, und die Höhe des Zuschusses (175 000 €) weggelassen, weil sie daran nichts ändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nAb 10 Punkten ist die Prüfung bestanden. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zuständigkeit | 3/3 | Du leitest die Entscheidung des Rates aus § 41 ab und trennst die messbare Frage sauber von der Abwägung. Deine Kontrollfrage ist konkret. |\n| **B** Stellungnahmen | 3/3 | Bei beiden zeigst du Befund, stille Annahme und Schluss und widerlegst mit Niederschrift, § 62 und § 81. Auch der sichere Satz und die 305 000 € stimmen. |\n| **C** Bauauftrag | 3/3 | Du hast erkannt, dass der Freitag den Donnerstag kostet und es deshalb am Mittwoch hängt. Den Antrag prüfen zu lassen, sicherst du nicht mit der Bewilligung gleich. |\n| **D** Beitrag | 3/3 | Du hast einen klaren Maßstab, ein Vorgehen für beide Lärmergebnisse und nimmst den stärksten Einwand ernst. |\n\n### Vergleich mit der Musterlösung\n\nDas sind Anregungen, keine Abzüge:\n\n- **Probenzeiten:** Laut Bericht können manche Bands früh proben, andere erst später. Die Musterlösung macht daraus die politische Frage, ob nur frühe Proben erlaubt werden sollen. In D hätte das deinen Vorschlag noch konkreter gemacht, etwa mit der Bitte, aufzuschreiben, welche Band wann kann.\n- **Anderer Weg in D:** Auch die Einweisung an der Nachbarschule lässt sich gut begründen, weil die Bands derzeit gar keinen Raum haben. Entscheidend ist, dass man den Preis dafür offen nennt, nämlich die verpasste Frist. Du hast das für deine Seite getan.\n\nDamit hast du in diesem Lernbereich alle 8 Lernziele geschafft. Glückwunsch!\n\nMöchtest du jetzt **den nächsten Lernbereich auswählen**, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1571164b-462c-5f3b-bb00-6f55390845ed",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.5,
+    "learner": 29.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Eine offene Frage zur Prüfung habe ich nicht, und die Anregung mit den Probenzeiten merke ich mir.\n\nIch würde gern weiterlernen. Welchen Lernbereich empfiehlst du als Nächstes? Den nehme ich. Wenn du keinen bestimmten empfiehlst, nehme ich den ersten auf der Liste.",
+   "coach": [
+    "Ich empfehle **Halbjahr Q1** und habe es für dich eingestellt. Dort liegt ein großer Teil des Kernstoffs der Oberstufe, und du hast darin schon eine Prüfung bestanden.\n\nDein aktives Lernziel: Die Aufgaben des Bundesverfassungsgerichts erklären\n\nDabei geht es darum, wer das Gericht auf welchem Weg anrufen kann und welche Grenzen seine Entscheidungen Parlament und Regierung setzen.\n\nEin erfundener Fall zum Einstieg: Eine Bundesbehörde öffnet die privaten Briefe von **Nele**. Ein neues Bundesgesetz erlaubt das. Nele meint, das Gesetz verstößt gegen das Briefgeheimnis. Im Grundgesetz heißt es in Artikel 10 Absatz 1: „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“\n\n**Was meinst du: Kann Nele sich an das Bundesverfassungsgericht wenden? Und fallen dir noch andere ein, die das Gesetz dorthin bringen könnten?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst die verschiedenen Wege erklärt haben möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:c0e3d268-0746-538c-8b40-cf06f54fb896",
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:politics-economics-q1"
+      ],
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4c6153f-c437-5481-a623-52c5c25cdf4b"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 2.3
+   }
+  }
+ ]
+}

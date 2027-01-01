@@ -1,0 +1,887 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "529dca29-b626-552a-96a5-c81c7279e992",
+ "label": "utopias-dystopias-and-forecasts",
+ "title": "Utopien und Prognosen",
+ "taskId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+ "contentSha256": "sha256:2436ea20ba8afd7fbd73c74418f501572e839e1b0332e2fa3c03614dce722db9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+   "chosenBy": "backend",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+     "completed": true,
+     "turn": 32,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+     "completed": true,
+     "turn": 37,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 33,
+   "conversation": 7,
+   "stoppedAtGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 34,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:84ff6250a680b269c55597d3b467d6270105d8dcc50f82206f57ca2c313d77ce",
+    "rubricRevision": "sha256:0832e1825ce0ea6d90df13dfb503b3c45cea923bab647d54ec7fae9ad344e14f",
+    "fingerprint": "sha256:a5098075adcd0e61e1feebefd2fadfc1bd5cc1bf542772c2b21d6ba9708e7c48",
+    "passedAt": "2027-01-01T12:06:49.009496Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 1,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:84ff6250a680b269c55597d3b467d6270105d8dcc50f82206f57ca2c313d77ce",
+    "rubricRevision": "sha256:0832e1825ce0ea6d90df13dfb503b3c45cea923bab647d54ec7fae9ad344e14f",
+    "fingerprint": "sha256:a5098075adcd0e61e1feebefd2fadfc1bd5cc1bf542772c2b21d6ba9708e7c48",
+    "passedAt": "2027-01-01T12:06:49.009496Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+   "toTitle": "Verfassungswandel an einem Beispiel beurteilen",
+   "to": {
+    "block": "how-constitutions-change",
+    "unitId": "406814ba-e1e3-5d97-a411-cdaeb3efb134"
+   },
+   "turn": 41,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 32,
+   "goalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:03:09.579Z",
+   "endedAt": "2027-01-01T12:03:45.368Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:03:46.216Z",
+   "endedAt": "2027-01-01T12:06:58.657Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c": "Utopie, Dystopie und Prognose unterscheiden",
+  "cb2824b0-59f4-57825-b904-172fbb571d69": "Eine Utopie oder Dystopie politisch auswerten",
+  "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54": "Einen Zukunftsentwurf an demokratischen Werten prüfen",
+  "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50": "Unterwegs in der Stadt von 2080",
+  "e49d7463-2b4b-5f2d-a445-99e356a08e02": "Verfassungswandel an einem Beispiel beurteilen",
+  "d6a893be-1baf-514c-ab5a-dbad52214514": "Eine autofreie Mitte für Erlenhafen?"
+ },
+ "cost": {
+  "coachUsd": 0.7197,
+  "learnerUsd": 0.1992,
+  "totalUsd": 0.9189
+ },
+ "startedAt": "2027-01-01T12:03:09.579Z",
+ "finishedAt": "2027-01-01T12:06:58.657Z",
+ "transcript": [
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Deliberative Theorie und Bürgerrat**\n\nIm öffentlichen Austausch erfährt man Tatsachen und Sichtweisen, die man vorher nicht kannte, und muss die eigene Position begründen. Gründe können geprüft und widerlegt werden, sodass sich Urteile ändern. Eine Entscheidung ist dann besser gerechtfertigt, weil sie nicht nur auf Mehrheit oder Macht beruht, sondern auf Gründen, die auch Unterlegene nachvollziehen und kritisieren können.\n\n- **Lieferfahrer:** Er wird gehört, sein Grund (lange Wege mit schweren Kisten) wird geprüft und verändert die Empfehlung. Das entspricht dem Anspruch gut.\n- **Hotelbeschäftigte:** Sie darf zwar sprechen, ihr Grund (kein Bus nach der Spätschicht) wird aber nicht geprüft. Die Forderung nach einer Untersuchung beendet die Beratung, statt sie anzustoßen. Die Zahl der Betroffenen kann wichtig sein, aber der Bürgerrat versucht nicht einmal, sie zu klären. Hier wird er dem Anspruch nicht gerecht.\n\n**Zugangsregel:** Bei allen drei Verfahren können Betroffene den Entwurf vor der Entscheidung öffentlich schriftlich oder mündlich kommentieren.\n\n**B. Der Schluss des Lesers**\n\nVom Ergebnis „Text unverändert beschlossen“ kann man nicht sicher auf die Ursache zurückschließen, weil verschiedene Wege dahin führen.\n\n- **Verlauf 1:** Im Rat wird bezweifelt, dass die Lieferausnahme nötig ist. Man prüft die Entfernungen nach, die Zweifelnden sind überzeugt, und der Rat stimmt zu.\n- **Verlauf 2:** Die Ratsmehrheit hat sich vorher abgesprochen, den Text zu übernehmen, um vor der nächsten Wahl keinen Streit mit dem Händlerverband zu bekommen. Die Argumente des Bürgerrats spielen keine Rolle.\n\n**Zusätzliche Quelle:** Das Wortprotokoll der Ratsberatungen samt der öffentlichen Antwort auf die Empfehlung. Man könnte sehen, ob Gründe geprüft wurden und sich Positionen dabei geändert haben. Beweisen würde auch das nicht alles, weil Gründe nachgeschoben sein können.\n\n**C. Wechsel von „Rat“ zu „Abstimmung“**\n\n- **Identitätstheorie:** Das Volk ist die Gesamtheit der Bürger mit einem Gemeinwillen. Vertretungen sieht sie kritisch, und Sonderinteressen sollen hinter dem gemeinsamen Besten zurückstehen. Weil statt des Ratsbeschlusses alle Stimmberechtigten selbst entscheiden, wird das Verfahren demokratischer. Grenze: Den Text schreibt die Verwaltung und niemand kann ihn ändern, und eine Mehrheit ist nicht automatisch der Gemeinwille.\n- **Pluralismustheorie:** Das Volk besteht aus Menschen und Gruppen mit verschiedenen berechtigten Interessen. Vertretungen und Verbände sind nötig, um diese einzubringen und auszugleichen. Weil die Verhandlungen mit Verbänden und Unorganisierten und die Änderbarkeit wegfallen, wird das Verfahren eher weniger demokratisch. Ein Kompromiss wie eine Lieferzeit am Morgen ist nicht mehr möglich. Zwar hat jede Person eine gleiche Stimme, aber eine kleine Gruppe kann einfach überstimmt werden.\n- **Deliberative Theorie:** Das Volk sind Menschen, die ihre Urteile im öffentlichen Austausch bilden. Vertretungen sind sinnvoll, wenn sie dort Gründe prüfen und sich rechtfertigen. Unterschiedliche Interessen sollen als Gründe vorgebracht und geprüft werden. Weil niemand den Entwurf nach Einwänden ändern kann und die Ratsverhandlungen entfallen, ist der Wechsel eher ein Verlust. Die öffentliche Debatte bleibt aber möglich und kann das Ja oder Nein beeinflussen.\n\n**Nicht wählbare Änderung:** eine Ausnahme vom Fahrverbot für ambulante Pflegedienste.\n\n**D. Empfehlung: Bürgerrat**\n\nIm Innenstadtstreit kann er Anliegen sichtbar machen und den Text verbessern, wie bei der Lieferausnahme. Nachteile: Das Verfahren dauert einen Monat länger, und die Auswahl garantiert nicht, dass jeder Einwand geprüft wird (Hotelbeschäftigte).\n\nMeine Maßstäbe sind die **öffentliche Prüfung von Gründen** und die **politische Gleichheit**.\n\n- **Für den Bürgerrat (Prüfung von Gründen):** Es gibt eine zusätzliche öffentliche Beratung, ein Grund hat dort den Text verändert, und der Rat muss öffentlich antworten. Danach kann er immer noch verhandeln und ändern.\n- **Starker Grund für „Rat“ (politische Gleichheit):** Der Rat ist von den Stimmberechtigten gewählt, der Bürgerrat nur ausgelost. Der Rat hört schon heute öffentlich auch Menschen ohne Verband an und ist schneller.\n- **Starker Grund für „Abstimmung“ (politische Gleichheit):** Alle Stimmberechtigten haben eine gleich zählende Stimme und entscheiden verbindlich.\n\n**Abwägung:** Für mich gibt den Ausschlag, dass bei einem Verkehrsverbot sehr verschiedene Alltagslagen betroffen sind und man den Text daran anpassen können muss. Das geht bei der Abstimmung nicht. Gegenüber dem Rat allein bringt der Bürgerrat eine weitere Gelegenheit, solche Gründe zu prüfen. Die gleiche Wahl bleibt erhalten, weil am Ende der gewählte Rat entscheidet. Dafür nehme ich den Monat in Kauf.\n\n**Bedingung für eine Änderung:** Wenn sich zeigt, dass der Bürgerrat wiederholt Anliegen wie das der Hotelbeschäftigten ungeprüft übergeht und der Rat nur formal antwortet, würde ich das Verfahren „Rat“ empfehlen, weil der zusätzliche Monat dann keinen Gewinn bringt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung „Eine autofreie Mitte für Erlenhafen?“ ist nach meiner Bewertung gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Deliberation** | 3 / 3 | Urteilswandel und Rechtfertigung erklärt, die ungleiche Prüfung beider Beiträge klar herausgearbeitet, Zugangsregel genannt |\n| **B. Schluss des Lesers** | 3 / 3 | Zwei vereinbare Verläufe, einmal ein geprüfter Grund, einmal Wahltaktik; passende Quelle mit ihrer Grenze |\n| **C. Drei Theorien** | 3 / 3 | Jedes Urteil mit Volk, Vertretung, Interessen und einer konkreten Änderung begründet; neue Ausnahme für Pflegedienste |\n| **D. Empfehlung** | 3 / 3 | Wirkung und Nachteil, Abwägung gegen beide Alternativen, klare Bedingung für einen Wechsel |\n\n**Vergleich mit der Musterlösung**\n- **A:** Die Musterlösung betont, dass alle ihre Gründe **gleichberechtigt** vorbringen können müssen. Du zeigst das am Beispiel, könntest das Wort aber schon in die Erklärung der Theorie aufnehmen.\n- **C:** Bei der Identitätstheorie kommt sie wie du zu dem Ergebnis, dass die Abstimmung die Selbstbestimmung stärkt. Das ist kein Widerspruch zu deiner Antwort im Feiertagsfall: Dort entschied das Volk schon vorher selbst, hier kommt die Entscheidung erst durch den Wechsel zu ihm.\n- **D:** Sie empfiehlt ebenfalls den Bürgerrat, lässt die anderen Verfahren aber bei guter Begründung genauso gelten.\n\n**Ein Tipp zum Schärfen:** In D ist dein Gegengrund „gewählt statt ausgelost“ der schwächere, denn auch beim Bürgerrat entscheidet am Ende der gewählte Rat, wie du selbst bemerkst. Stärker ist der Punkt, dass der Rat ohne zusätzlichen Monat direkt auf Einwände reagieren und den Text ändern kann.\n\nAls Nächstes käme **„Utopie, Dystopie und Prognose unterscheiden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6a893be-1baf-514c-ab5a-dbad52214514",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 24.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Utopie, Dystopie und Prognose unterscheiden\n\nWer wird in Zukunft noch einen Garten haben? In der erfundenen Stadt Sonnenfeld kann man bei der Stadt ein Stück Land zum Gärtnern mieten. Dazu gibt es drei Texte aus dem Jahr 2036 (alle Zahlen sind Modelldaten):\n\n**Text A:** „Ende 2032 standen 118 Haushalte auf der Warteliste, Ende 2036 waren es 154. Wenn die Liste in den nächsten vier Jahren um ebenso viele Haushalte wächst, erwarten wir Ende 2040 insgesamt 190 wartende Haushalte.“\n\n**Text B:** „Im Jahr 2040 versteigert die Stadt jeden frei werdenden Garten. Wer am meisten bietet, bekommt ihn. Die Kinder aus unserer Straße kennen Kirschbäume nur noch von der anderen Seite des Zauns.“\n\n**Text C:** „Im Jahr 2040 teilen wir die Gärten. Wer wenig Zeit hat, übernimmt ein Beet. Wer gerade erst hergezogen ist, kann gleich mitmachen.“\n\nAlle drei nennen das Jahr 2040, sie sprechen aber nicht auf dieselbe Weise über die Zukunft.\n\n**Was meinst du:**\n1. Welcher Text ist eine Prognose, welcher eine Utopie und welcher eine Dystopie? Woran im Wortlaut erkennst du das jeweils?\n2. Such dir einen der drei aus: Wozu könnte er Menschen in Sonnenfeld politisch anregen?\n\nEin erster Versuch reicht völlig. Wenn dir die Begriffe noch nichts sagen, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Text A ist die Prognose, weil er mit Zahlen und „Wenn …, erwarten wir“ rechnet (154 − 118 = 36, 154 + 36 = 190). B ist eine Dystopie (Versteigerung, Kinder ausgeschlossen) und C eine Utopie (alle teilen und können mitmachen), und B könnte die Leute in Sonnenfeld dazu anregen, sich schon jetzt gegen eine Versteigerung und für eine faire Vergabe der Gärten einzusetzen.",
+   "coach": [
+    "Sehr gut, alle drei Zuordnungen stimmen und sind am Text begründet. **„Utopie, Dystopie und Prognose unterscheiden“ ist damit gemeistert und gespeichert.**\n\n- **A, Prognose:** Du hast die Daten, die Bedingung („Wenn …“) und die Rechnung erfasst. Entscheidend ist die offengelegte Annahme, dass der Zuwachs gleich bleibt. Zahlen allein machen noch keine Prognose, denn auch eine erfundene Geschichte kann voller Zahlen sein.\n- **B, Dystopie, und C, Utopie:** B entwirft eine bedrohliche Gesellschaft, in der die Kinder ausgeschlossen bleiben. C entwirft eine wünschenswerte, in der alle mitmachen können.\n- **Politische Wirkung:** Aus der Warnung in B hast du eine Forderung für heute abgeleitet, nämlich eine faire Vergabe der Gärten. Auch C könnte anregen, etwa zu der Forderung, das Teilen städtischer Gärten zu erlauben.\n\nAls Nächstes käme **„Eine Utopie oder Dystopie politisch auswerten“**. Dabei arbeitest du heraus, welche heutige Entwicklung so eine Geschichte aufgreift, und leitest daraus eine politische Maßnahme ab.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2bf4401-2af7-59f1b-aa93-5cf7b21ad84c",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein gemeistertes Lernziel von heute ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls die heutige Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Utopie oder Dystopie politisch auswerten\n\nDie Leitfrage: **Wie wird aus einer erfundenen Zukunft eine Idee dafür, was die Politik heute tun kann?** Dafür helfen drei Schritte:\n\n1. **Heute:** Welche Veränderung, die schon läuft, greift die Geschichte auf? Belegen muss das eine Quelle außerhalb der Geschichte.\n2. **Zukunft:** Was führt die Geschichte weiter oder spitzt sie zu, und welche Folge soll dadurch auffallen?\n3. **Maßnahme:** Was könnte eine zuständige Stelle konkret beschließen, und warum würde das helfen?\n\n**Probier es an diesem Fall**\n\nIn einer Zukunftsgeschichte über die erfundene Stadt Hainbrück sagt eine Schwimmerin:\n\n> „Ich habe Geld für den Eintritt. Aber mein Telefon ist kaputt. Ohne die Buchung auf dem Bildschirm öffnet sich die Tür nicht. Einen Schalter gibt es längst nicht mehr. Selbst die Stadtbücherei und das Bürgerbüro haben solche Türen.“\n\nDer heutige Bericht der Stadt sagt: Früher gab es alle Schwimmbadkarten an der Kasse. Inzwischen kann man immer mehr Schwimmzeiten nur noch im Internet buchen. Die Bestätigung kann man aber noch ausdrucken und am Eingang vorzeigen.\n\n**Welche heutige Entwicklung greift die Geschichte auf, und worin geht sie über den Stand von heute hinaus?**\n\nAntworte einfach in deinen eigenen Worten, ein erster Versuch reicht. Über die Maßnahme sprechen wir danach. Wenn du lieber erst ein vorgemachtes Beispiel sehen möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Geschichte greift auf, dass man Schwimmzeiten immer öfter nur online buchen kann, das steht auch im heutigen Bericht der Stadt. Sie geht aber weiter: In Hainbrück geht ohne Buchung auf dem Bildschirm gar nichts mehr, es gibt weder Ausdruck noch Schalter, und das gilt auch für Bücherei und Bürgerbüro. So soll auffallen, dass Menschen ohne funktionierendes Handy von öffentlichen Einrichtungen ausgeschlossen werden, obwohl sie bezahlen könnten.",
+   "coach": [
+    "Das sitzt. Du hast die **Entwicklung** (immer mehr nur online buchbar) mit dem Stadtbericht belegt und von der **Zuspitzung** in der Geschichte getrennt: kein Ausdruck, kein Schalter, mehr betroffene Einrichtungen. Auch die Folge hast du genau benannt: Menschen werden ausgeschlossen, obwohl sie bezahlen könnten.\n\nJetzt der Schritt zur Politik. Stell dir vor, du berätst den Stadtrat von Hainbrück:\n\n**Welche konkrete Maßnahme sollte er heute beschließen, und warum würde sie genau diesen Ausschluss verhindern?** Nenne auch einen Haken, also etwas, das die Maßnahme kostet oder das man vorher noch prüfen müsste."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Stadtrat sollte beschließen, dass alle öffentlichen Einrichtungen (Schwimmbad, Bücherei, Bürgerbüro) immer auch einen Zugang ohne Handy und Internet anbieten müssen, also eine besetzte Kasse oder einen Schalter, an dem man buchen und bar bezahlen kann. Ein Teil der Plätze sollte dafür freigehalten werden, damit online nicht schon alles ausgebucht ist.\n\nDas verhindert den Ausschluss, weil der Eintritt dann nicht mehr von einem funktionierenden Gerät abhängt. Nur den Ausdruck zu behalten, würde nicht reichen, denn dafür muss man vorher trotzdem online buchen.\n\nDer Haken: Personal an den Schaltern kostet Geld, und freigehaltene Plätze könnten leer bleiben. Vorher sollte die Stadt prüfen, wie viele Menschen den analogen Zugang brauchen und zu welchen Zeiten, um danach die Öffnungszeiten der Kasse und die Zahl der Plätze festzulegen.",
+   "coach": [
+    "Sehr gut begründet. Deine Maßnahme setzt genau an der Ursache an, der Abhängigkeit vom Gerät. Dass ein Ausdruck allein nicht reicht und online schon alles ausgebucht sein könnte, sind zwei starke Gedanken. Auch den Haken hast du mit einem sinnvollen Prüfschritt verbunden.\n\nDie Dystopie hast du damit ausgewertet. Jetzt kommt die Gegenrichtung, eine **Utopie**: Sie zeigt keine Warnung, sondern einen wünschenswerten Zustand.\n\n### Ein zweites Leben für die Schultische\n\nDie erfundene Stadt Eichenried kauft die Möbel für ihre Schulen. Der Stadtrat legt fest, welche Bedingungen die Hersteller bei einem Verkauf an die Stadt erfüllen müssen.\n\n**Aus dem heutigen Bericht der städtischen Werkstatt**\n\n> „Früher konnten wir beschädigte Tischplatten meist einzeln austauschen. In den letzten Jahren kaufen die Schulen immer häufiger Tische, bei denen die Platte fest mit dem Gestell verklebt ist. Beim Ablösen geht oft das Gestell kaputt. Für manche älteren Tische mit Schrauben gibt es keine passenden Ersatzplatten mehr. Wir müssen immer mehr ganze Tische ersetzen.“\n\n**Aus einer Geschichte des Werkstattleiters für die nächste Ratssitzung**\n\n> „Ein Schultag weit in der Zukunft. Die Klasse kommt aus der Pause zurück. Auf dem alten Gestell sitzt schon eine neue Platte. Die passenden Teile liegen im Regal. Überall in unserer Stadt bauen wir Möbel so, dass aus einem kleinen Schaden kein Berg von Abfall wird. Die Werkstatt zeigt in jedem Viertel, wie man die Teile wechselt.“\n\n**a)** Nenne die heutige Entwicklung und belege sie mit einer Stelle aus dem Bericht. Erkläre, was der Werkstattleiter mit seiner Geschichte beim Rat erreichen könnte.\n\n**b)** Arbeite aus dem Bericht zwei verschiedene Gründe dafür heraus, dass die Stadt ganze Tische ersetzt. Zeige jeweils, welche Einzelheit der Geschichte eine Lösung erkennen lässt.\n\n**c)** Ein Ratsmitglied schlägt vor: „Wir bestellen künftig nur noch Tische mit angeschraubten Platten. Dann haben wir das Problem gelöst.“ Prüfe den Vorschlag: Was setzt er stillschweigend voraus? Ergänze ihn um eine weitere Bedingung für den Kauf und erkläre, wie beide Bedingungen zusammen wirken.\n\n**d)** Nenne eine Angabe, die der Rat zusätzlich braucht, um zu beurteilen, ob die Stadt mit dem Vorschlag Geld spart.\n\nStichpunkte oder kurze Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Entwicklung: Die Schulen kaufen immer häufiger verklebte Tische, die man schlecht reparieren kann, und deshalb fällt mehr Ersatz ganzer Tische an. Beleg: „In den letzten Jahren kaufen die Schulen immer häufiger Tische, bei denen die Platte fest mit dem Gestell verklebt ist.“\n\nMit der Geschichte will der Werkstattleiter dem Rat zeigen, wie es sein könnte, wenn man reparierbare Möbel kauft. So kann er ihn dafür gewinnen, beim Einkauf Bedingungen für die Hersteller festzulegen.\n\n**b)**\n- Grund 1: Die Platte ist verklebt, und beim Ablösen geht oft das Gestell kaputt. In der Geschichte sitzt auf dem **alten Gestell** schon eine neue Platte. Die Platte lässt sich also wechseln, ohne das Gestell zu zerstören.\n- Grund 2: Für manche älteren Schraubtische gibt es keine passenden Ersatzplatten mehr. In der Geschichte **liegen die passenden Teile im Regal**.\n\n**c)** Der Vorschlag setzt stillschweigend voraus, dass es für angeschraubte Platten später auch passende Ersatzplatten gibt. Die alten Schraubtische zeigen, dass das nicht sicher ist. Außerdem muss jemand die Platten wechseln können.\n\nZusätzliche Bedingung: Die Hersteller müssen passende Ersatzplatten für eine feste Zeit liefern, zum Beispiel 10 Jahre. Die Schrauben sorgen dafür, dass man die kaputte Platte lösen kann, ohne das Gestell zu beschädigen. Die Liefergarantie sorgt dafür, dass es auch eine neue Platte zum Draufschrauben gibt. Nur beides zusammen rettet das Gestell.\n\n**d)** Der Rat braucht den Vergleich der Gesamtkosten über die Nutzungsdauer: Was kosten die reparierbaren Tische in der Anschaffung plus Ersatzplatten und Arbeitszeit, verglichen mit den verklebten Tischen plus komplettem Ersatz? Dafür muss man vor allem wissen, wie oft Platten überhaupt beschädigt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. Dieses Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **a)** Du hast die Entwicklung mit der passenden Stelle belegt und die Absicht der Geschichte mit den Einkaufsbedingungen verbunden, über die der Rat wirklich entscheidet.\n- **b)** Beide Gründe hast du sauber getrennt und jedem die passende Einzelheit zugeordnet.\n- **c)** Das war der stärkste Teil. Du hast die versteckte Annahme erkannt und erklärt, warum erst Schrauben und Liefergarantie zusammen das Gestell retten.\n- **d)** Gesamtkosten über die Nutzungsdauer und Häufigkeit der Schäden sind genau die richtigen Angaben.\n\nEin kleiner Zusatz zu c): Du sagst richtig, dass jemand die Platten wechseln können muss. Auch dafür liefert die Geschichte eine Idee, nämlich die Werkstatt, die in jedem Viertel den Wechsel zeigt.\n\nAls Nächstes kommt **„Einen Zukunftsentwurf an demokratischen Werten prüfen“**. Dabei entwirfst du selbst Regeln für eine künftige Gesellschaft und testest sie.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cb2824b0-59f4-57825-b904-172fbb571d69",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Zukunftsentwurf an demokratischen Werten prüfen\n\nBisher hast du fremde Zukunftsgeschichten ausgewertet. Jetzt schreibst du die Regeln selbst und prüfst, ob sie etwas taugen. Vier Fragen helfen dabei:\n\n- **Machbarkeit:** Reichen Zuständigkeit, Zeit, Platz, Geld und Personal, und regelt der Entwurf auch Grenzfälle?\n- **Freiheit:** Kann man ohne Druck seine Meinung äußern und selbst entscheiden, ob man mitmacht?\n- **Gleichheit:** Haben alle dieselben Rechte und eine faire Möglichkeit, sie zu nutzen?\n- **Beteiligung:** Haben die Betroffenen Einfluss auf die Entscheidung?\n\n### Eine Zeitung für die ganze Schule\n\nAn einer erfundenen Schule soll künftig eine Zeitung erscheinen, in der Schülerinnen und Schüler über das Zusammenleben in der Schule streiten können. Für jede Ausgabe hat die Schule Platz für 6 gleich lange Beiträge. Sie kann keine zusätzlichen Seiten drucken. Für diese Ausgabe liegen 12 Beiträge vor. Die Angaben sind Modelldaten.\n\nEine Gruppe schlägt folgende Regeln vor:\n\n- Alle dürfen zu einem Thema ihrer Wahl schreiben. Die Beiträge müssen die gleichen Rechte anderer achten.\n- Alle eingereichten Texte hängen mit dem Namen der Verfasserin oder des Verfassers in der Eingangshalle.\n- Während einer Mittagspause darf jedes Mitglied der Schülerschaft einen Klebepunkt neben einen Beitrag setzen. Die 6 Beiträge mit den meisten Punkten erscheinen.\n- In der Mittagspause betreut ein Teil der älteren Schülerinnen und Schüler die jüngeren in einem anderen Gebäude. Diese Aufgabe wechselt von Woche zu Woche.\n\nDie Redaktion darf die Regeln ändern. Sie kann verschlossene Stimmenzettel eine Woche lang sammeln und auszählen. Sie kann die Beiträge auch ohne Namen aushängen.\n\n**a)** Prüfe, ob sich der Vorschlag mit dem verfügbaren Platz umsetzen lässt und ob die Auswahlregel den letzten der 6 Plätze immer eindeutig vergibt.\n\n**b)** Wen schließt die Abstimmung in der Mittagspause aus? Erkläre, warum diese Personen ihre Stimme nicht abgeben können.\n\n**c)** Die Redaktion erfährt nach einer Ausgabe: „Mehrere Schülerinnen und Schüler wollten über einen Streit mit ihrer Klasse schreiben. Sie haben dann doch keinen Text abgegeben.“ Nenne eine mögliche Erklärung aus den Regeln und eine andere denkbare Ursache. Erkläre, warum die Mitteilung keine der beiden Ursachen beweist.\n\n**d)** Denk dir diese Schule im Jahr 2060. Beschreibe in zwei oder drei Sätzen, was sich dort im Alltag verändert hat. Vielleicht lernen dann viele an manchen Tagen zu Hause. Entwirf für diese Zukunft eigene Regeln, nach denen Beiträge in die Zeitung kommen. Auch 2060 ist in jeder Ausgabe nur Platz für 6 Beiträge. Prüfe, ob sich deine Regeln in diesem Alltag umsetzen lassen. Erkläre an ihnen je eine konkrete Folge für Freiheit, Gleichheit und Beteiligung.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn du bei etwas unsicher bist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Platz und Auswahlregel**\n- Platz: Das lässt sich umsetzen. Von 12 Beiträgen werden 6 gedruckt, zusätzliche Seiten braucht man nicht.\n- Eindeutigkeit: Nicht immer. Bekommen zum Beispiel der 6. und der 7. Beitrag beide 20 Punkte, ist offen, wer den letzten Platz erhält. Es fehlt eine Regel für Gleichstand, etwa ein Losentscheid.\n\n**b) Wer ist ausgeschlossen?**\nAusgeschlossen sind die älteren Schülerinnen und Schüler, die in dieser Woche Betreuungsdienst haben, und die jüngeren, die sie betreuen. Sie sind in der Mittagspause in einem anderen Gebäude und können deshalb keinen Punkt in der Eingangshalle kleben. Bei den Älteren wechselt es, wen es trifft. Bei den Jüngeren kann es jedes Mal dieselben treffen, wenn sie immer dort betreut werden.\n\n**c) Keine Texte zum Klassenstreit**\n- Erklärung aus den Regeln: Die Texte hängen mit Namen in der Halle. Die Schüler könnten Angst gehabt haben, dass die Klasse sie dafür schneidet.\n- Andere Ursache: Sie hatten wegen Klausuren keine Zeit, oder der Streit war inzwischen geklärt.\n- Kein Beweis: Die Mitteilung sagt nur, *dass* sie nichts abgegeben haben, aber nicht, *warum*. Dafür müsste man nachfragen, am besten anonym.\n\n**d) Schule 2060**\nAlltag: Die meisten lernen zwei Tage pro Woche zu Hause, und die Tage sind je nach Gruppe verschieden. Es sind also nie alle gleichzeitig im Haus.\n\nRegeln:\n1. Beiträge kann man online oder in einen Briefkasten in der Schule abgeben. Sie müssen die gleichen Rechte anderer achten. Lehnt die Redaktion einen Text ab, muss sie das begründen, und man kann bei einem gewählten Schülergremium widersprechen.\n2. Die Texte erscheinen zur Abstimmung ohne Namen, online und als Aushang.\n3. Alle haben eine Woche Zeit und eine geheime Stimme, online oder auf einem verschlossenen Stimmzettel. Eine Wählerliste verhindert, dass jemand doppelt abstimmt.\n4. Die 6 Beiträge mit den meisten Stimmen erscheinen, bei Gleichstand entscheidet das Los.\n5. Einmal im Jahr stimmt die Schülerschaft über diese Regeln ab, und alle können Änderungen vorschlagen.\n\nUmsetzbarkeit: Es bleibt bei 6 Beiträgen. Die Schule braucht aber Leihgeräte und jemanden, der die Wählerliste führt und die Online- und Papierstimmen zusammen auszählt. Das kostet Zeit.\n\n- **Freiheit:** Weil die Namen fehlen und die Wahl geheim ist, kann man eher über einen Klassenstreit schreiben, ohne Druck zu fürchten. Ganz sicher ist das nicht, weil man Personen am Inhalt erkennen kann.\n- **Gleichheit:** Durch die Wochenfrist und die zwei Wege können auch Leute im Heimunterricht, im Betreuungsdienst oder ohne eigenes Gerät abstimmen. Wer nur selten in der Schule ist, braucht dafür das Leihgerät.\n- **Beteiligung:** Durch die jährliche Abstimmung entscheiden die Betroffenen selbst mit, nach welchen Regeln ausgewählt wird, und nicht nur die Redaktion.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr überzeugend. Auch dieses Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **Platz und Gleichstand:** Du hast beides getrennt geprüft und die Lücke mit einem Losentscheid geschlossen.\n- **Ausschluss:** Du hast auch an die betreuten Jüngeren gedacht und erkannt, dass es bei ihnen immer dieselben treffen kann.\n- **Ursachen:** Du hast klar unterschieden, was die Mitteilung sagt und was sie offenlässt.\n- **Entwurf 2060:** Deine Regeln passen zum veränderten Alltag, und du benennst auch ihre Grenzen: Aufwand, Leihgeräte und erkennbare Inhalte.\n\nEin Tipp für deine Regel 3: Bei einer geheimen Wahl sollte die Wählerliste nur festhalten, **wer** abgestimmt hat, getrennt davon, **wofür**. Sonst wäre das Wahlgeheimnis gefährdet, vor allem online.\n\nAls Nächstes steht die Prüfung **„Unterwegs in der Stadt von 2080“** an. Sie hat maximal 12 Punkte und läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal, bearbeitest sie ohne Hilfe und gibst einmal vollständig ab. Plane dafür in Ruhe Zeit ein.\n\nMöchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec348160-ccdb-5d44f-12a3-a7cb4aaabe54",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 15
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unterwegs in der Stadt von 2080\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Aufgaben (A–D) allein und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n## Material aus der erfundenen Stadt Weidenhafen\n\nWir schreiben das Jahr 2060. Alle Zahlen sind Modelldaten.\n\n### I. Bericht des Verkehrsamts an den Stadtrat\n\n„2050 zählten wir im gesamten Stadtgebiet im Durchschnitt 12 400 Busfahrten von Fahrgästen je Werktag, 2060 waren es 13 600. Jede Fahrt einer Person zählt einzeln. Falls der Zuwachs je Jahrzehnt gleich bleibt, erwarten wir 2080 im Durchschnitt 16 000 solcher Fahrten je Werktag.“\n\n### II. Aus einer öffentlichen Lesung\n\n„Weidenhafen 2080. Zum ersten Mal kann ich eine Stelle danach auswählen, welche Arbeit mir gefällt. Aus jedem Viertel komme ich mit dem Bus zu jedem Schichtbeginn ins Werk und nach Feierabend wieder heim. Selbst wer kein Auto hat, kann überall in der Stadt arbeiten.“\n\n### III. Aus derselben Lesung\n\n„Weidenhafen 2080. Zuerst strich die Stadt unseren schwach besetzten Frühbus zum Werk. Am Werkstor hing bald eine Liste mit Namen und freien Plätzen in Autos. Fast alle aus der Frühschicht fahren seither gemeinsam hin und zurück. Gestern fuhr auch der Nachmittagsbus vom Werk zum letzten Mal. Er war zuletzt fast leer. Heute hängt am Werkstor eine zweite Liste. Wer keinen Platz im Auto findet, kann die Stelle kaum noch behalten.“\n\n### Der Fahrplan von heute\n\nBei immer mehr Linien prüft der Stadtrat jede Abfahrt für sich. Eine Fahrt mit durchschnittlich weniger als 10 Fahrgästen entfällt beim nächsten jährlichen Fahrplanwechsel. Das gilt inzwischen auch für die Linie zum Werk.\n\nAn jedem Werktag nehmen dieselben 8 Menschen den Frühbus zum Werk. Von ihnen fahren 6 mit dem Nachmittagsbus zurück. Dieser hat insgesamt 14 Fahrgäste je Werktag.\n\nFür das kommende Jahr kann der Rat eine Hilfe wählen und ihre Bedingungen festlegen. Er erhält entweder ausnahmsweise den Frühbus oder bezuschusst die Mitnahme in privaten Autos. Für beides reicht das Geld nicht. Für den Nachmittagsbus gilt weiter die bisherige Regel.\n\n### Zwei Reden im Stadtrat nach der Lesung\n\nDie Angaben zu den freien Plätzen und den neuen Beschäftigten sind überprüft.\n\n**Rätin Seidel:** „In der Zählwoche blieben in den Autos, die vor Beginn der Frühschicht am Werk ankamen, jeden Morgen insgesamt 11 Plätze frei. Im Frühbus sitzen 8 Menschen. Bezuschussen wir jede Mitnahme zum Werk und zurück. So sichern wir allen den Arbeitsweg und bezahlen nur für Plätze, die tatsächlich jemand nutzt.“\n\n**Ratsherr Kern:** „Gleich nach dem Fahrplanwechsel beginnen im Werk 5 neue Beschäftigte in der Frühschicht. Wenn der Bus dann fehlt, müssen sie ihren Arbeitsweg von Anfang an anders organisieren. Erhalten wir den Frühbus für ein Jahr. Bei der nächsten Prüfung wird er die nötige Fahrgastzahl aus eigener Kraft erreichen.“\n\n### Ein weiteres Vorhaben für die Stadt der Zukunft\n\nEin umgebauter Bus soll kostenlose Reparaturkurse in den Vierteln Nord und Süd anbieten. Die Interessierten können nur in ihrem eigenen Viertel teilnehmen.\n\nDie Stadt plant jeweils für vier Wochen. Geld und Arbeitszeit des Teams reichen für 4 Nachmittagskurse. Ein Abendkurs beansprucht so viel Geld und Arbeitszeit wie zwei Nachmittagskurse. Pro Woche findet insgesamt höchstens ein Kurs statt. Für jeden Kurs gibt es Material für die Reparatur von Fahrrädern oder von Kleidung.\n\nIn Nord haben doppelt so viele Menschen Interesse gemeldet wie in Süd. Nur Nord hat bereits einen anderen kostenlosen Reparaturkurs am Nachmittag. In beiden Vierteln können manche Interessierte nur nachmittags teilnehmen, andere wegen ihrer Schicht nur abends. Wie groß diese Gruppen sind, weiß die Stadt noch nicht.\n\nVor jedem Planungszeitraum kann die Stadt in beiden Vierteln vertraulich telefonisch und auf Papier Wünsche zu Ort, Zeit und Thema entgegennehmen und auszählen.\n\n---\n\n## Aufgaben\n\n**A.** Eine Zeitung schreibt über die drei Texte: „Die Rechnung des Verkehrsamts bestätigt die Zukunft aus II und widerlegt die Zukunft aus III.“ Prüfe diese Deutung. Bestimme dazu die Textart und die Funktion jedes Textes anhand einer passenden Stelle. Rekonstruiere die Rechnung bis 2080 und trenne Beobachtung und Annahme. Erkläre für jede Geschichte, wie sie zur Zahl des Amts passen könnte. Wie viele Fahrten zählt das Amt, wenn eine Person für Hinweg und Rückweg je einen Bus nimmt?\n\n**B.** Erschließe für beide Reden, wie das Ratsmitglied von einer gesicherten Angabe über eine unausgesprochene Annahme zu seinem Antrag gelangt. Zeige für jeden Antrag, wie eine der Geschichten dafür politisch genutzt werden könnte und wo ihre Beweiskraft endet. Verwende dabei beide Geschichten. Formuliere zu einer der beiden Annahmen eine konkrete Frage an die Beschäftigten, mit der sich die Annahme prüfen ließe.\n\n**C.** Gehe vom fast leeren Nachmittagsbus in III rückwärts. Erkläre, wie die Geschichte eine heutige Entwicklung fortführt und wie der geschilderte Vorgang weitere Fahrten erfassen könnte. Untersuche, wie jeder der beiden Anträge diesen Ablauf beeinflussen könnte. Leite daraus eine eigene Regel für die Hilfe im kommenden Jahr ab. Begründe, wie sie innerhalb der finanziellen Grenzen wirken soll und woran sie am ehesten scheitern könnte. Berechne außerdem, wie viele der heutigen Fahrgäste dem Nachmittagsbus täglich mindestens fehlen müssten, damit er entfällt, wenn sonst niemand hinzukommt.\n\n**D.** Entwirf für die mobile Werkstatt Regeln für Standort, Uhrzeit, Kurswahl und spätere Änderungen. Entscheide selbst, was bei einem Konflikt Vorrang haben soll. Begründe deinen Maßstab, indem du mindestens drei Angaben aus dem Material gegeneinander abwägst. Prüfe deinen Entwurf auf Machbarkeit, Freiheit, Gleichheit und Beteiligung. Erprobe ihn an einem selbst erdachten Grenzfall und beantworte den stärksten Einwand gegen deine Lösung. Gib außerdem an, wie viele Wochen im ersten Planungszeitraum nach deinem Entwurf ohne Kurs bleiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Deutung der Zeitung**\n\n**Textarten und Funktionen:**\n- **I** ist ein Sachbericht mit Prognose. Er soll den Stadtrat informieren und die Planung stützen: „… erwarten wir 2080 im Durchschnitt 16 000 solcher Fahrten je Werktag.“\n- **II** ist eine Utopie. Sie zeigt einen wünschenswerten Zustand: „Selbst wer kein Auto hat, kann überall in der Stadt arbeiten.“\n- **III** ist eine Dystopie. Sie warnt vor den Folgen von Streichungen: „Wer keinen Platz im Auto findet, kann die Stelle kaum noch behalten.“\n\n**Rechnung:**\n- Beobachtet: 12 400 Fahrten (2050) und 13 600 (2060), also +1 200 in zehn Jahren.\n- Annahme: Der Zuwachs bleibt je Jahrzehnt gleich.\n- 2070: 13 600 + 1 200 = 14 800. 2080: 14 800 + 1 200 = 16 000.\n\n**Prüfung:** Die Deutung stimmt nicht. Das Amt zählt Fahrten im ganzen Stadtgebiet. Das sagt nichts darüber, auf welchen Linien und zu welchen Zeiten Busse fahren.\n- II passt dazu, wenn die zusätzlichen Fahrten auf ein Netz treffen, das jeden Schichtbeginn und Feierabend abdeckt.\n- III passt dazu, wenn die Fahrten auf anderen Linien zunehmen, während die Werkslinie gestrichen wird.\n\nDie Rechnung bestätigt also II nicht und widerlegt III nicht.\n\nHin- und Rückweg einer Person zählen als **2 Fahrten**. 16 000 Fahrten sind daher nicht 16 000 Personen.\n\n**B. Die beiden Reden**\n\n**Seidel:**\n- Gesichert: In der Zählwoche waren morgens 11 Plätze in den Autos frei, und im Frühbus sitzen 8 Menschen.\n- Unausgesprochene Annahme: Diese Plätze passen zu den 8, also bei Wohnort und Zeit, die Fahrer nehmen sie mit, und es gibt auch eine Rückfahrt.\n- Folgerung: Mit dem Zuschuss ist allen der Arbeitsweg gesichert.\n- Haken: Mit den 5 Neuen könnten es 13 Menschen sein, bei nur 11 freien Plätzen. Über die Rückfahrt sagt die Zählung nichts.\n- Nutzung einer Geschichte: Seidel könnte III anführen, weil dort fast alle aus der Frühschicht gemeinsam fahren. Die Grenze: Das ist erfunden. Außerdem heißt es nur „fast alle“, und die zweite Liste zeigt, dass manche keinen Platz finden könnten.\n\n**Kern:**\n- Gesichert: 5 Neue beginnen in der Frühschicht.\n- Unausgesprochene Annahme: Genug von ihnen fahren regelmäßig mit dem Frühbus. Bleiben die 8, müssen mindestens 2 dazukommen, damit er auf 10 kommt.\n- Folgerung: Nach einem Jahr trägt sich der Bus selbst.\n- Nutzung einer Geschichte: Kern könnte II anführen, weil der Bus dort auch Menschen ohne Auto jede Stelle ermöglicht. Die Grenze: II beweist nicht, dass die Neuen den Bus nehmen oder dass sich ein dichter Takt bezahlen lässt.\n\n**Frage an die neuen Beschäftigten (zu Kern):** „An wie vielen Werktagen pro Woche würden Sie den Frühbus zum Werk nehmen, wenn er nach dem Fahrplanwechsel fährt?“\n\n**C. Rückwärts vom leeren Nachmittagsbus**\n\n**Ablauf rückwärts:** Der Nachmittagsbus ist fast leer. Das liegt daran, dass die Leute auch zurück im Auto fahren. Dazu kam es durch die Liste am Werkstor, und diese entstand, weil der Frühbus gestrichen wurde. Er war schwach besetzt und wurde für sich allein geprüft.\n\nDie heutige Entwicklung ist also die Einzelprüfung jeder Abfahrt bei immer mehr Linien. Sie übersieht, dass Hin- und Rückfahrt zusammenhängen. Nach demselben Muster könnten weitere Fahrten Fahrgäste verlieren und entfallen, etwa zu anderen Schichten.\n\n**Rechnung:** Weniger als 10 heißt bei ganzen Personen höchstens 9. 14 − 9 = **5 Fahrgäste** müssten täglich mindestens fehlen. Von den 8 aus dem Frühbus fahren 6 nachmittags zurück. Steigen diese 6 ganz aufs Auto um, bleiben 8, und der Bus entfällt.\n\n**Die Anträge:**\n- Seidels Antrag kann den Ablauf beschleunigen. Der Frühbus fällt weg, und der Zuschuss für Hin- und Rückweg lockt auch nachmittags ins Auto.\n- Kerns Antrag hält den Ablauf für ein Jahr auf, weil die Rückfahrer ihren Hinweg behalten. Dauerhaft löst er ihn nur, wenn der Frühbus dann 10 erreicht.\n\n**Meine Regel:** Der Frühbus bleibt ausnahmsweise ein Jahr.\n- Die 5 Neuen werden vor Arbeitsbeginn über den Bus informiert.\n- Die Stadt zählt jeden Monat Früh- und Nachmittagsbus.\n- Nach sechs Monaten wird offen beraten. Liegt der Frühbus unter 10, wird für das Folgejahr eine Mitnahme vorbereitet, die Hin- **und** Rückfahrt abdeckt.\n- Eine zweite Verlängerung gibt es nicht automatisch.\n\nDas bleibt im Rahmen, weil nur eine Hilfe bezahlt wird. Am ehesten scheitert die Regel daran, dass weniger als 2 der Neuen regelmäßig fahren oder einige der 8 ins Auto wechseln.\n\n**D. Die mobile Werkstatt**\n\n**Vorrang:** Möglichst beide Viertel und beide Zeitgruppen sollen eine Chance bekommen. Die reine Zahl der Interessierten kommt danach.\n\n**Abwägung:**\n- Nord hat doppelt so viel Interesse.\n- Nord hat aber schon einen Nachmittagskurs, Süd nicht.\n- Manche können nur abends, und ein Abendkurs kostet doppelt.\n\nVier Nachmittagskurse würden alle ausschließen, die nur abends können. Zwei Abendkurse würden alle ausschließen, die nur nachmittags können. Deshalb mische ich.\n\n**Regeln:**\n1. **Standort und Uhrzeit im ersten Zeitraum:** 1 Abendkurs in Nord und 2 Nachmittagskurse in Süd. Das sind 2 + 2 = 4 Einheiten und 3 Kurse, also **bleibt 1 Woche ohne Kurs**.\n2. **Zweiter Zeitraum:** 1 Abendkurs in Süd, 1 Nachmittagskurs in Süd und 1 in Nord.\n3. **Kurswahl:** Die Wünsche werden vertraulich per Telefon und auf Papier gesammelt. Das häufigere Thema gewinnt. Bei zwei Kursen in einem Viertel gibt es je einen zu Fahrrad und Kleidung. Bei Gleichstand entscheidet das Los.\n4. **Änderungen:** Sie gelten ab dem nächsten Zeitraum. Zeigen die Wünsche, dass die reine Abendgruppe in Süd größer ist, darf der Abendkurs schon früher nach Süd. Kein Viertel bekommt ihn aber zweimal nacheinander, wenn es im anderen Abendinteresse gibt. Die Regeln werden jährlich mit den Interessierten überprüft.\n\n**Prüfung:**\n- **Machbarkeit:** Budget und die Grenze von einem Kurs pro Woche sind eingehalten. Für jeden Kurs muss passendes Material da sein.\n- **Freiheit:** Die Teilnahme ist freiwillig, und Wünsche werden vertraulich geäußert.\n- **Gleichheit:** Nicht alle sind sofort gleich gut versorgt. Wer in Süd nur abends kann, muss bis zum zweiten Zeitraum warten.\n- **Beteiligung:** Die Wünsche beeinflussen Ort, Zeit und Thema, und die Regeln stehen jährlich zur Debatte.\n\n**Grenzfall:** In Nord meldet niemand, dass er nur abends kann, in Süd sind es viele. Dann geht der erste Abendkurs nach Süd, und Nord erhält die 2 Nachmittagskurse. Es bleibt bei 4 Einheiten und 1 freien Woche.\n\n**Stärkster Einwand:** „Nord hat doppelt so viel Interesse und bekommt anfangs nur einen Kurs.“ Meine Antwort: Nord hat zusätzlich das andere Nachmittagsangebot, und Süd hätte ohne meine Regel vielleicht gar nichts. Der Einwand bleibt aber teilweise berechtigt, wenn der andere Kurs in Nord voll ist oder andere Themen anbietet. Das müsste die Stadt prüfen und dann die Verteilung ändern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nDie Prüfung ist nach meiner Bewertung mit voller Punktzahl bestanden und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zukunftstexte | 3 / 3 | Textarten mit Belegen, saubere Trennung von Beobachtung und Annahme, Zeitungsdeutung klar widerlegt, 2 Fahrten richtig |\n| **B** Zwei Reden | 3 / 3 | Beide Annahmen aufgedeckt, beide Geschichten genutzt und begrenzt, prüfbare Frage |\n| **C** Nachmittagsbus | 3 / 3 | Kette richtig rückwärts erklärt, beide Anträge untersucht, eigene Regel mit Risiko, 5 Fahrgäste richtig |\n| **D** Werkstatt | 3 / 3 | Klarer Vorrang mit Abwägung, Mittel eingehalten, Grenzfall und Einwand behandelt, 1 freie Woche richtig |\n\n### Was noch stärker ginge (ohne Punktabzug)\n\n- **B:** III ist eine Warnung. Seidels stärkstes Argument daraus wäre deshalb: Wer kein Auto hat, darf nicht seine Stelle verlieren, also muss die Stadt helfen, Plätze zu finden. Dass in der Geschichte viele gemeinsam fahren, trägt weniger.\n- **C:** Die Musterlösung nennt auch eine andere Regel: Die Mitnahme am Morgen bezahlen, den Rückweg aber nur, wenn kein passender Bus fährt. So lockt der Zuschuss niemanden aus dem Nachmittagsbus. Ein Risiko bliebe, dass Fahrer nur beide Wege gemeinsam vereinbaren wollen.\n- **D:** Im ersten Zeitraum bekommen in Nord auch diejenigen keinen Werkstattkurs, die nur nachmittags können. Das gehört in deine Gleichheitsprüfung. Das andere Angebot in Nord gleicht es nur aus, wenn dort Platz ist und das Thema passt.\n\nAls Nächstes kommt **„Verfassungswandel an einem Beispiel beurteilen“**: wie gesellschaftlicher Wandel das Grundgesetz verändert und wie weit das Bundesverfassungsgericht es auslegen darf.\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3fe3a0b-891c-5bc0-89bc-22b8bf9b2b50",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e49d7463-2b4b-5f2d-a445-99e356a08e02",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.4,
+    "learner": 47.3
+   }
+  }
+ ]
+}

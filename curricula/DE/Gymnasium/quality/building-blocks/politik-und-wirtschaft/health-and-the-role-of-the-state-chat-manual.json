@@ -1,0 +1,1401 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ac1c72e2-8dc7-5181-8b18-76d5cef53f71",
+ "label": "health-and-the-role-of-the-state",
+ "title": "Gesundheit als Aufgabe der Politik",
+ "taskId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+ "contentSha256": "sha256:ca0ed6783f63191fa5ce600ec5c6b42d79298d6ea4c39a1e6ce3ea779703a77c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 96,
+   "firstGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 95
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+     "completed": true,
+     "turn": 98,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+     "completed": true,
+     "turn": 102,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+     "completed": true,
+     "turn": 108,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+     "completed": true,
+     "turn": 111,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 104,
+   "conversation": 19,
+   "stoppedAtGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 105,
+   "newLearningSession": true,
+   "resumedAtGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:298a0f5e477bcc2119549363227407054c1f9f064ac5fcedc3448bf07cd622cc",
+    "rubricRevision": "sha256:6e545d982c7daebfab42880e7d73112c6c444ce4dcffde9622162bf33d86b066",
+    "fingerprint": "sha256:8ad4bb9ef87a2477ea5292a19d2b06f3f11708a6a1337641dcedc578568ba8a1",
+    "passedAt": "2027-01-01T12:43:32.444134Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 112,
+   "taskCoverage": 0.986,
+   "handedInTurn": 113,
+   "evaluatedInTurn": 113,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 113,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 113,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:298a0f5e477bcc2119549363227407054c1f9f064ac5fcedc3448bf07cd622cc",
+    "rubricRevision": "sha256:6e545d982c7daebfab42880e7d73112c6c444ce4dcffde9622162bf33d86b066",
+    "fingerprint": "sha256:8ad4bb9ef87a2477ea5292a19d2b06f3f11708a6a1337641dcedc578568ba8a1",
+    "passedAt": "2027-01-01T12:43:32.444134Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+   "toTitle": "Recht als Grenze und Schutz der Freiheit erklären",
+   "to": {
+    "block": "law-and-justice",
+    "unitId": "29cd87cb-31a5-545d-8df1-e8a23fa8921d"
+   },
+   "turn": 114,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 95,
+   "goalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 99,
+   "goalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 109,
+   "goalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 112,
+   "goalId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 114,
+   "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:39:15.389Z",
+   "endedAt": "2027-01-01T12:41:03.113Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:41:04.063Z",
+   "endedAt": "2027-01-01T12:43:52.802Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f80f41b1-bd79-584c-bf6a-90129e07e7b7": "Einflüsse auf die Gesundheit unterscheiden",
+  "cecd3964-b74c-5d82-b777-6d43d2bdbe53": "Gesundheit und soziale Lage untersuchen",
+  "40bbc18a-1b77-5353-ae5d-bece1166773d": "Grenzen staatlicher Vorsorge begründen",
+  "871c1733-3cbf-51d5-97ce-c9802c1d5d1d": "Gesundheits- und Verbraucherschutz beurteilen",
+  "c7dc6c15-2f15-55da-a66e-60012e6a9976": "Die Mittagspause an den Schulen von Brückenfeld",
+  "8229996a-217e-55fca-12fd-28122583ba1a": "Recht als Grenze und Schutz der Freiheit erklären",
+  "25b2b3a6-5e19-5af7-b850-a680b11e0bd5": "Recht und Gerechtigkeit unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 1.1339,
+  "learnerUsd": 0.1889,
+  "totalUsd": 1.3228
+ },
+ "startedAt": "2027-01-01T12:39:15.389Z",
+ "finishedAt": "2027-01-01T12:43:52.802Z",
+ "transcript": [
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse auf die Gesundheit unterscheiden\n\n**Ist man gesund, nur weil keine Krankheit festgestellt wurde?**\n\nMira arbeitet in einer Bäckerei. Seit sie die Frühschicht übernimmt, muss sie lange vor Sonnenaufgang aufstehen. Ihre Wohnung liegt über einer Gaststätte, und abends hört sie die Gäste durch die Decke. Oft schaut sie noch lange Filme, weil sie bei dem Lärm ohnehin nicht einschlafen kann.\n\nMorgens ist sie erschöpft. Sie fürchtet inzwischen, bei der Arbeit einen Fehler zu machen. Zum Chor geht sie kaum noch, weil die Proben spät enden. Ihr fehlen die Gespräche mit den anderen.\n\nDie Weltgesundheitsorganisation (WHO) versteht unter Gesundheit mehr als das Fehlen von Krankheit. Sie bezieht **körperliches, seelisches und soziales** Wohlbefinden ein.\n\n**Deine erste Idee:**\n1. Wo zeigen sich bei Mira diese drei Seiten?\n2. Was an ihrer Lage ist ihr eigenes **Verhalten**, und was sind **Lebensumstände**, also Bedingungen, unter denen sie lebt und handelt?\n\nEine kurze Vermutung reicht. Du kannst mich auch bitten, es dir zuerst zu erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40bbc18a-1b77-5353-ae5d-bece1166773d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse auf die Gesundheit unterscheiden\n\nEs geht darum, was alles zur Gesundheit gehört und woran es liegen kann, wenn es jemandem nicht gut geht. Dazu ein Fall:\n\n> Mira arbeitet in einer Bäckerei. Seit sie die Frühschicht übernimmt, muss sie lange vor Sonnenaufgang aufstehen. Ihre Wohnung liegt über einer Gaststätte, und abends hört sie die Gäste durch die Decke. Oft schaut sie noch lange Filme, weil sie bei dem Lärm ohnehin nicht einschlafen kann.\n>\n> Morgens ist Mira erschöpft. Sie fürchtet inzwischen, bei der Arbeit einen Fehler zu machen. Zum Chor geht sie kaum noch, weil die Proben spät enden. Ihr fehlen die Gespräche mit den anderen.\n\n**Was meinst du: Ist Mira gesund, solange bei ihr niemand eine Krankheit festgestellt hat? Warum?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40bbc18a-1b77-5353-ae5d-bece1166773d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass Mira automatisch gesund ist, nur weil niemand eine Krankheit festgestellt hat. Sie ist erschöpft, hat Angst vor Fehlern und vermisst den Kontakt im Chor, also geht es ihr körperlich, seelisch und sozial nicht gut, und zur Gesundheit gehört doch auch das Wohlbefinden.",
+   "coach": [
+    "Genau richtig: Gesundheit ist mehr als das Fehlen von Krankheit. Du hast auch alle drei Seiten getroffen: Die Erschöpfung ist körperlich, die Angst vor Fehlern seelisch und der fehlende Kontakt im Chor sozial. Genau genommen wissen wir damit noch nicht, ob Mira krank ist oder wie es ihr insgesamt geht, nur dass ihr Wohlbefinden an diesen drei Stellen beeinträchtigt ist.\n\nJetzt kommt die zweite Frage dazu: Woran liegt so etwas? Am **Verhalten** (was jemand tut oder lässt) und an den **Lebensumständen** (den Bedingungen, unter denen jemand lebt). Probier das an einem neuen Fall aus:\n\n> Im erfundenen Ort Lindenau fährt der letzte Bus in die umliegenden Dörfer kurz vor Ende des Handballtrainings. Jan fährt mit diesem Bus. Er verlässt das Training früh und rennt zur Haltestelle. Danach tun ihm oft die Beine weh. Schon während des Trainings hat er Angst, den Bus zu verpassen.\n>\n> Die Mannschaft bespricht nach dem Training die nächsten Spiele. Jan fehlt dabei. Er sagt: „Ich habe immer weniger das Gefühl, dazuzugehören.“ Manchmal bleibt er inzwischen ganz zu Hause. Dann muss er sich um die Rückfahrt keine Sorgen machen.\n\n1. Unterscheide Jans Verhalten von seinen Lebensumständen. Erkläre, wie beides **zusammen** dazu beitragen kann, dass er sich der Mannschaft weniger verbunden fühlt.\n2. Eine Mitspielerin sagt: „Wenn Jan zu Hause bleibt, geht es ihm doch besser.“ Prüfe die Aussage an zwei Seiten seiner Gesundheit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verhalten und Lebensumstände**\n\nJans Verhalten: Er verlässt das Training früh, rennt zur Haltestelle und bleibt manchmal ganz zu Hause. Seine Lebensumstände: Er wohnt in einem Dorf und ist auf den Bus angewiesen, und der letzte fährt schon kurz vor Trainingsende. Die Trainingszeit und den Fahrplan hat er ja nicht selbst gewählt.\n\nZusammen führt das dazu, dass er wegen des Fahrplans früher gehen muss und deshalb bei der Besprechung nach dem Training fehlt. Er bekommt weniger mit und kann bei den nächsten Spielen nicht mitreden. Bleibt er dann auch noch ganz weg, sieht er die anderen noch seltener und fühlt sich noch weniger zugehörig. Sein Verhalten ist also zum Teil eine Reaktion auf die Umstände, verstärkt das Problem aber.\n\n**2. „Zu Hause geht es ihm doch besser“**\n\nDas stimmt nur teilweise.\n- Seelisch: Kurzfristig ist er entlastet, weil er keine Angst haben muss, den Bus zu verpassen. Er fühlt sich aber vielleicht auf Dauer ausgeschlossen.\n- Sozial: Hier geht es ihm eher schlechter, weil ihm der Kontakt zur Mannschaft fehlt.\n\nKörperlich würden ihm wahrscheinlich nach dem Rennen nicht mehr die Beine wehtun, dafür bewegt er sich ohne Training weniger. Insgesamt kann man also nicht sagen, dass es ihm einfach besser geht. Besser wäre, an den Umständen etwas zu ändern, zum Beispiel durch eine frühere Trainingszeit oder eine Mitfahrgelegenheit.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Einflüsse auf die Gesundheit unterscheiden“ hast du damit erreicht, und es ist gespeichert.**\n\n- **Verhalten und Umstände:** Du hast beides sauber getrennt und erklärt, wie es zusammenwirkt: Jans Verhalten reagiert auf den Fahrplan und verstärkt zugleich die Folgen.\n- **Aussage der Mitspielerin:** Du hast zwischen kurzfristiger Entlastung und längerfristigem Ausschluss unterschieden und nicht einfach „stimmt“ oder „stimmt nicht“ gesagt.\n- **Vorsichtige Formulierungen:** „Vielleicht“ und „wahrscheinlich“ passen hier, weil der Fall nicht alles verrät.\n\nAls Nächstes käme **„Gesundheit und soziale Lage untersuchen“**: Du beschreibst mit Daten, wie beides zusammenhängt, und begründest, welche Schlüsse die Daten erlauben.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cecd3964-b74c-5d82-b777-6d43d2bdbe53"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesundheit und soziale Lage untersuchen\n\nEben ging es um einzelne Menschen wie Mira und Jan. Jetzt schaust du auf viele auf einmal: Was verraten Zahlen über Gesundheit und soziale Lage, und was nicht?\n\n> Eine Schulleiterin fragt sich, ob sie gesundheitliche Unterschiede zwischen Kindern allein mit dem Einkommen der Familien erklären kann.\n\nDas Robert Koch-Institut hat in der Studie KiGGS (zweite Welle, 2014 bis 2017) Kinder und Jugendliche von 3 bis 17 Jahren untersucht. Der **Sozialstatus** der Familie berücksichtigt Bildung, berufliche Stellung und Einkommen der Eltern.\n\n| Sozialstatus der Familie | Gesundheitszustand laut Eltern „mittelmäßig bis sehr schlecht“ |\n|---|---|\n| niedrig | 7,7 % |\n| mittel | 4,1 % |\n| hoch | 1,4 % |\n\nQuelle: Robert Koch-Institut, [Soziale Unterschiede im Gesundheitszustand](https://edoc.rki.de/bitstream/handle/176904/5766/JoHM_03_2018_Soziale_Unterschiede_KiGGS-Welle2.pdf?sequence=1), KiGGS Welle 2, Auswertung von 2018, Stand Dezember 2026.\n\n**Deine erste Einschätzung:**\n1. Wie hängen hier Gesundheit und Sozialstatus zusammen? Beschreibe das mit den Zahlen.\n2. Darf die Schulleiterin daraus schließen, dass wenig Einkommen die Kinder krank macht? Begründe.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "40bbc18a-1b77-5353-ae5d-bece1166773d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zusammenhang**\n\nJe niedriger der Sozialstatus, desto häufiger schätzen die Eltern den Gesundheitszustand ihres Kindes als „mittelmäßig bis sehr schlecht“ ein:\n\n- niedrig: 7,7 %\n- mittel: 4,1 %\n- hoch: 1,4 %\n\nZwischen niedrig und hoch liegen 7,7 − 1,4 = 6,3 Prozentpunkte. Der Anteil ist bei niedrigem Status 7,7 : 1,4 = 5,5-mal so hoch. Man sollte aber auch sehen, dass es selbst bei niedrigem Status den meisten Kindern laut Eltern gut oder sehr gut geht (100 − 7,7 = 92,3 %).\n\n**2. Macht wenig Einkommen krank?**\n\nNein, das kann sie daraus nicht schließen:\n\n- Der Sozialstatus ist nicht nur das Einkommen, sondern auch Bildung und berufliche Stellung der Eltern. Welcher Teil wie viel ausmacht, zeigt die Tabelle nicht.\n- Die Zahlen zeigen nur, dass beides zusammen auftritt, aber nicht, was die Ursache ist. Es könnten andere Dinge dahinterstecken, zum Beispiel die Wohnsituation, Ernährung oder Stress. Vielleicht geht es auch teilweise andersherum: Wenn ein Kind lange krank ist, kann ein Elternteil weniger arbeiten und verdient weniger.\n- Gemessen wurde die Einschätzung der Eltern, keine ärztliche Diagnose. Eltern könnten unterschiedlich streng urteilen.\n\nAußerdem sind es Daten für Deutschland von 2014 bis 2017. Über die einzelnen Kinder an ihrer Schule oder ein bestimmtes Kind sagen sie direkt nichts.",
+   "coach": [
+    "Das ist stark. Du beschreibst den Zusammenhang mit Prozentpunkten und Verhältnis und trennst klar, was die Zahlen zeigen und was nicht. Auch die mögliche umgekehrte Richtung hast du selbst gesehen.\n\nJetzt noch ein Schritt weiter: Wie **prüft** man eine Erklärung mit Daten? Dafür ein Fall mit erfundenen Zahlen.\n\n> Ein Forschungsinstitut im Modellland befragt Beschäftigte in derselben Woche nach ihrem Berufsabschluss, ihren Arbeitszeiten und ihrer Erschöpfung. In jedem Feld steht zuerst die Zahl der Menschen, die sich nach der Arbeit häufig erschöpft fühlen, dann die Zahl aller Befragten dieser Gruppe.\n\n| Berufsabschluss | Regelmäßige Arbeitszeiten | Häufig wechselnde Arbeitszeiten |\n|---|---|---|\n| ohne Abschluss | 12 von 60 | 42 von 105 |\n| mit Abschluss | 18 von 180 | 18 von 60 |\n\n**a)** Berechne für beide Bildungsgruppen den Anteil der häufig Erschöpften über beide Arbeitszeiten hinweg. Runde auf eine Nachkommastelle.\n\n**b)** Vergleiche nun die beiden Bildungsgruppen getrennt nach Arbeitszeiten. Berechne alle vier Anteile und jeweils den Abstand in Prozentpunkten.\n\n**c)** Der Leiter des Instituts meint: „Der gesamte Unterschied zwischen den Bildungsgruppen entsteht dadurch, dass Menschen ohne Abschluss häufiger wechselnde Arbeitszeiten haben.“ Prüfe beide Teile seiner Erklärung mit den Daten.\n\n**d)** Eine Mitarbeiterin vermutet, dass erschöpfende Arbeit es erschwert, einen Abschluss nachzuholen. Erkläre, warum die Befragung diese Richtung des Zusammenhangs offenlässt. Nenne eine zusätzliche Angabe, mit der man die Vermutung genauer prüfen könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anteile über beide Arbeitszeiten**\n\n- Ohne Abschluss: (12 + 42) / (60 + 105) = 54/165 ≈ **32,7 %**\n- Mit Abschluss: (18 + 18) / (180 + 60) = 36/240 = **15,0 %**\n\nDer Abstand ist 17,7 Prozentpunkte.\n\n**b) Getrennt nach Arbeitszeiten**\n\n| | ohne Abschluss | mit Abschluss | Abstand |\n|---|---|---|---|\n| regelmäßig | 12/60 = 20,0 % | 18/180 = 10,0 % | 10,0 Punkte |\n| wechselnd | 42/105 = 40,0 % | 18/60 = 30,0 % | 10,0 Punkte |\n\n**c) Erklärung des Institutsleiters**\n\n*Teil 1: Ohne Abschluss hat man häufiger wechselnde Arbeitszeiten.* Das stimmt: 105/165 ≈ 63,6 % gegenüber 60/240 = 25,0 %.\n\n*Teil 2: Dadurch entsteht der gesamte Unterschied.* Das stimmt nicht. Auch bei gleichen Arbeitszeiten bleiben jeweils 10 Punkte Abstand. Wenn die Arbeitszeiten alles erklären würden, müsste der Abstand dort verschwinden. Weil er von 17,7 auf 10 Punkte sinkt, können die Arbeitszeiten aber einen Teil erklären (etwa 7,7 Punkte). Woher der Rest kommt, zeigt die Tabelle nicht, vielleicht von körperlich schwererer Arbeit oder Geldsorgen. Auch für den Teil mit den Arbeitszeiten ist die Ursache damit noch nicht bewiesen.\n\n**d) Richtung des Zusammenhangs**\n\nAbschluss, Arbeitszeiten und Erschöpfung wurden alle in derselben Woche erfragt. Man weiß also nicht, was zuerst da war. Es kann sein, dass der fehlende Abschluss zu Jobs führt, die erschöpfen. Es kann aber auch sein, dass jemand wegen der Erschöpfung keine Kraft hatte, den Abschluss nachzuholen.\n\nZusätzliche Angabe: Man erfasst bei Menschen ohne Abschluss zuerst, wie erschöpft sie sind, und schaut zum Beispiel drei Jahre später, wer den Abschluss nachgeholt hat. Wenn die anfangs häufig Erschöpften das seltener geschafft haben, spricht das für die Vermutung. Ganz bewiesen wäre sie damit noch nicht, weil auch anderes eine Rolle spielen kann, etwa Geld oder Kinderbetreuung.",
+   "coach": [
+    "Alles richtig gerechnet und sauber begründet. Du hast erkannt, dass die Arbeitszeiten nur einen Teil des Unterschieds erklären können. Und du hast auch diesen Teil nicht als bewiesene Ursache verkauft. Dein Vorschlag in d) klärt, was zuerst da war.\n\nEine Sache fehlt noch, nämlich eine **Gegenrechnung**: Wie sähen die Gesamtanteile aus, wenn die Arbeitszeiten in beiden Bildungsgruppen gleich verteilt wären?\n\nNimm an, in jeder Bildungsgruppe hätte die Hälfte regelmäßige und die Hälfte häufig wechselnde Arbeitszeiten. Die Anteile der Erschöpften in den vier Teilgruppen bleiben wie in b).\n\n1. Berechne für beide Bildungsgruppen den neuen Gesamtanteil und den Abstand.\n2. Vergleiche ihn mit dem Abstand aus a). Was sagt dir das, und was kannst du daraus trotzdem nicht schließen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Neue Gesamtanteile bei halbe-halbe**\n\n- Ohne Abschluss: 0,5 · 20 % + 0,5 · 40 % = 10 % + 20 % = **30 %**\n- Mit Abschluss: 0,5 · 10 % + 0,5 · 30 % = 5 % + 15 % = **20 %**\n- Abstand: 30 − 20 = **10 Prozentpunkte**\n\nKurze Probe: Der Abstand ist in beiden Arbeitszeitgruppen 10 Punkte, also muss er auch bei gleicher Mischung 10 Punkte sein.\n\n**2. Vergleich mit a)**\n\nIn a) waren es 17,7 Punkte, jetzt sind es 10, also 7,7 Punkte weniger. Rechnerisch hängt dieser Teil damit zusammen, dass die Arbeitszeiten in den beiden Bildungsgruppen unterschiedlich verteilt sind. Die restlichen 10 Punkte bleiben auch bei gleicher Verteilung.\n\nIch kann daraus aber nicht schließen, dass die Erschöpfung wirklich so zurückginge, wenn man die Arbeitszeiten angleicht. Die Rechnung nimmt nur an, dass die Anteile in den vier Teilgruppen gleich bleiben, und belegt keine Ursache. Auch die 10 Punkte sind nicht automatisch die Wirkung des Abschlusses, weil noch andere Unterschiede dahinterstecken können, etwa die Art der Arbeit oder das Alter.",
+   "coach": [
+    "Sehr gut, auch die Gegenrechnung stimmt. **„Gesundheit und soziale Lage untersuchen“ hast du damit erreicht, und es ist gespeichert.**\n\n- **Rechnung:** Bei gleicher Verteilung sinkt der Abstand von 17,7 auf 10 Prozentpunkte, und deine Probe dazu ist richtig.\n- **Grenzen:** Du hast klar gesagt, dass die Rechnung keine Ursache belegt und die verbleibenden 10 Punkte nicht einfach die Wirkung des Abschlusses sind.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach käme als nächstes Thema **„Grenzen staatlicher Vorsorge begründen“**.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt zum neuen Thema gehen oder noch Fragen zum bisherigen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cecd3964-b74c-5d82-b777-6d43d2bdbe53",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "40bbc18a-1b77-5353-ae5d-bece1166773d"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grenzen staatlicher Vorsorge begründen\n\nDu hast gesehen, dass Gesundheit auch von Umständen abhängt, an denen man etwas ändern kann. Jetzt geht es darum, wie weit der Staat dabei gehen darf.\n\n> In einem Modellland verletzen sich Erwachsene beim Fahren auf einer öffentlichen Skateanlage immer wieder schwer am Kopf. Das Parlament erwägt eine Helmpflicht auf der Anlage. Ein Fahrer sagt: „Ob ich dieses Risiko eingehe, möchte ich selbst entscheiden.“\n\nWir messen den Fall am Grundgesetz:\n\n> **Art. 2 Abs. 1 GG:** „Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit, soweit er nicht die Rechte anderer verletzt und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstößt.“\n>\n> **Art. 2 Abs. 2 Satz 1 GG:** „Jeder hat das Recht auf Leben und körperliche Unversehrtheit.“\n\n**Deine erste Einschätzung:**\n1. Welches Ziel hat die Helmpflicht, und welche Freiheit des Fahrers schränkt sie ein?\n2. Darf der Staat sie einführen? Wovon würdest du das abhängig machen?\n\nDu kennst schon die Prüfung eines Grundrechtseingriffs, probier sie hier ruhig aus. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8229996a-217e-55fca-12fd-28122583ba1a"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine beiden heute erreichten Lernziele sind gespeichert:\n\n- Einflüsse auf die Gesundheit unterscheiden\n- Gesundheit und soziale Lage untersuchen\n\n„Grenzen staatlicher Vorsorge begründen“ haben wir erst begonnen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grenzen staatlicher Vorsorge begründen\n\nIn dieser Einheit ist **1 Lernkarte fällig**.\n\nWas möchtest du zuerst machen?\n\n1. **Die Lernkarte üben**\n2. **Direkt mit dem Lernziel weitermachen:** Es geht um die Frage, ob der Staat Erwachsenen auf einer Skateanlage einen Helm vorschreiben darf, wenn sie vor allem sich selbst gefährden."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8229996a-217e-55fca-12fd-28122583ba1a"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann machen wir mit dem Lernziel weiter.\n\n**Der Fall:** In einem Modellland verletzen sich Erwachsene auf einer öffentlichen Skateanlage immer wieder schwer am Kopf. Das Parlament überlegt, dort eine Helmpflicht einzuführen. Ein Fahrer sagt: „Ob ich dieses Risiko eingehe, möchte ich selbst entscheiden.“\n\n**Der Rechtstext (Grundgesetz, Artikel 2):**\n\n> **Absatz 1:** „Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit, soweit er nicht die Rechte anderer verletzt und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstößt.“\n>\n> **Absatz 2 (Anfang):** „Jeder hat das Recht auf Leben und körperliche Unversehrtheit. […]“\n\n**Deine erste Einschätzung:** Welches Ziel verfolgt der Staat mit der Helmpflicht, und welches Freiheitsrecht des Fahrers setzt ihr Grenzen? Begründe kurz mit dem Text.\n\nEs muss noch nicht perfekt sein. Wenn dir das neu ist, sag einfach „erklär es mir“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Staat will mit der Helmpflicht Leben und körperliche Unversehrtheit der Fahrer schützen (Art. 2 Abs. 2). Grenzen setzt ihm die freie Entfaltung der Persönlichkeit (Art. 2 Abs. 1), also die allgemeine Handlungsfreiheit, auch selbst über ein Risiko zu entscheiden, solange man vor allem sich selbst gefährdet und keine Rechte anderer verletzt.",
+   "coach": [
+    "**Das stimmt.** Du hast den Zweck und das Freiheitsrecht richtig zugeordnet und auch erkannt, warum es hier ins Gewicht fällt: Der Fahrer gefährdet vor allem sich selbst.\n\nEine Ergänzung: Die Handlungsfreiheit verbietet dem Staat nicht jeden Eingriff. Absatz 1 nennt selbst Schranken, darunter die „verfassungsmäßige Ordnung“. Wie weit der Staat gehen darf, muss man deshalb noch prüfen. Das kannst du jetzt an einem neuen Fall zeigen.\n\n### Ein Kurs für die Nachtschicht\n\nDie Gesundheitsbehörde eines Modelllandes möchte verhindern, dass Beschäftigte nach langen Nachtschichten erschöpft nach Hause fahren und dabei sich oder andere gefährden. Sie ordnet für alle Beschäftigten mit Nachtarbeit einen Kurs an. Wer fehlt, muss eine Geldbuße zahlen. Der Kurs findet tagsüber in der Freizeit statt.\n\nIn dem Kurs lernen die Beschäftigten, Anzeichen starker Erschöpfung zu erkennen und eine sichere Heimfahrt zu planen. In einem Versuch haben Teilnehmende anschließend häufiger eine angebotene Mitfahrgelegenheit genutzt, wenn sie sich erschöpft fühlten.\n\nDie Behörde darf nach den geltenden Regeln über Gefahren aufklären und Kurse anbieten. Keine gesetzliche Regelung erlaubt ihr, die Teilnahme zu erzwingen oder eine Geldbuße zu verhängen.\n\nPrüfe den erfundenen Fall am Maßstab von Artikel 2 Absatz 1 GG.\n\n**a)** Erkläre das Ziel der Vorsorge und den möglichen Weg vom Kurs bis zu weniger gefährlichen Fahrten. Sage, was der Versuch tatsächlich zeigt.\n\n**b)** Bestimme die betroffene Freiheit und prüfe, ob die Behörde den Kurs so anordnen darf.\n\n**c)** Eine Abgeordnete will eine gesetzliche Grundlage schaffen. Formuliere den stärksten Grund für eine Pflicht und einen gewichtigen Einwand dagegen. Berücksichtige dabei, wer gefährdet ist und wann der Kurs stattfindet.\n\n**d)** Welches Ergebnis eines Vergleichs mit einem Kursangebot während der bezahlten Arbeitszeit würde die Erforderlichkeit der Pflicht infrage stellen? Nimm an, das Angebot belastet auch andere nicht stärker."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ziel und Wirkungsweg**\nDie Behörde will Leben und körperliche Unversehrtheit schützen, und zwar die der Beschäftigten und die anderer Verkehrsteilnehmer.\n\nDer mögliche Weg: Kursteilnahme → man erkennt starke Erschöpfung und plant die Heimfahrt → man fährt im Ernstfall nicht selbst, sondern nutzt z. B. eine Mitfahrgelegenheit → es gibt weniger gefährliche Fahrten und weniger Unfälle.\n\nDer Versuch zeigt nur, dass Teilnehmende danach häufiger eine *angebotene* Mitfahrgelegenheit genutzt haben, wenn sie erschöpft waren. Er zeigt nicht, dass es weniger Unfälle gibt. Wir wissen auch nicht, ob es ohne Angebot genauso wirkt, wie lange der Effekt anhält und ob er auch bei Leuten auftritt, die nur wegen der Pflicht kommen.\n\n**b) Freiheit und Zulässigkeit**\nBetroffen ist die allgemeine Handlungsfreiheit aus Art. 2 Abs. 1 GG: Die Beschäftigten können über diese Zeit nicht selbst entscheiden und müssen bei Fehlen zahlen.\n\nDie Behörde darf den Kurs so **nicht** anordnen. Für Zwang und Geldbuße braucht sie eine gesetzliche Grundlage, und die gibt es nicht. Dass sie aufklären und Kurse anbieten darf, erlaubt noch keine Pflicht. Auch ein gutes Ziel oder eine nachgewiesene Wirkung würde das nicht ersetzen.\n\n**c) Für und gegen ein Gesetz**\nStärkster Grund dafür: Wer übermüdet fährt, gefährdet nicht nur sich selbst, sondern auch Unbeteiligte, die sich dagegen kaum schützen können. Das ist anders als beim Helm, und deshalb darf der Staat hier eher eingreifen.\n\nGewichtiger Einwand: Der Kurs liegt in der Freizeit, also tagsüber, wenn Nachtarbeitende eigentlich schlafen oder sich erholen müssten. Er könnte die Erschöpfung sogar vergrößern. Außerdem trifft die Pflicht alle mit Nachtarbeit, auch Leute, die gar nicht selbst fahren.\n\n**d) Erforderlichkeit**\nDie Pflicht wäre infrage gestellt, wenn ein freiwilliges Angebot während der bezahlten Arbeitszeit mindestens genauso viele gefährliche Fahrten verhindert, also die Gefährdeten ebenso gut erreicht und zu ebenso häufigem sicheren Heimkommen führt. Dann gäbe es ein milderes, gleich wirksames Mittel, weil niemand Freizeit verliert oder eine Geldbuße riskiert und auch andere nicht stärker belastet werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Grenzen staatlicher Vorsorge begründen“ ist damit aus meiner Sicht sicher beherrscht und gespeichert.**\n\n- **a)** Du trennst sauber zwischen dem erhofften Wirkungsweg und dem, was der Versuch zeigt: mehr genutzte Mitfahrten, aber nicht nachweislich weniger Unfälle.\n- **b)** Du erkennst den entscheidenden Punkt: Ohne gesetzliche Grundlage ist die Pflicht unzulässig, auch wenn Ziel und Wirkung gut sind.\n- **c)** Die Gefahr für Unbeteiligte ist das stärkste Argument und der Unterschied zum Helmfall. Dein Einwand ist besonders treffend, weil ein Kurs in der Schlafenszeit dem eigenen Zweck schaden kann.\n- **d)** Dein Vergleichsmaßstab stimmt: mindestens gleich wirksam und weniger belastend.\n\nZum Weitermachen ist in dieser Einheit noch **1 Lernkarte fällig**, die du zuerst üben kannst. Danach würde „Gesundheits- und Verbraucherschutz beurteilen“ folgen.\n\nIst es für dich in Ordnung, so weiterzumachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "40bbc18a-1b77-5353-ae5d-bece1166773d",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "871c1733-3cbf-51d5-97ce-c9802c1d5d1d"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 11
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesundheits- und Verbraucherschutz beurteilen\n\nBeim Helm und beim Nachtkurs ging es darum, wie weit der Staat gehen darf. Jetzt vergleichst du, welches Mittel er wählen sollte.\n\n**Der Fall:** In einem Modellland werden Kopfhörer mit einer besonders lauten Zusatzstufe verkauft. Wer sie lange nutzt, riskiert einen bleibenden Hörschaden. Das Parlament will, dass weniger Menschen diese Stufe täglich lange nutzen.\n\nDrei Vorschläge liegen auf dem Tisch:\n- **Kennzeichnung:** Eine Warnung steht auf der Verpackung.\n- **Steuer:** Geräte mit Zusatzstufe werden teurer, soweit die Geschäfte die Steuer über den Preis weitergeben.\n- **Verbot:** Neue Geräte mit Zusatzstufe dürfen nicht mehr verkauft werden. Alte dürfen weiter genutzt werden.\n\nGeschätzte Wirkung im ersten Jahr, verglichen mit einem Jahr ohne neue Regel (Modelldaten):\n\n| Mittel | Menschen weniger, die die Stufe täglich lange nutzen | Staatliche Kontrollkosten |\n|---|---|---|\n| Kennzeichnung | 450 | 24.000 € |\n| Steuer | 750 | 63.000 € |\n| Verbot | 900 | 99.000 € |\n\n**Deine erste Einschätzung:** Welches Mittel würdest du wählen? Nenne einen Grund dafür und einen Nachteil, den du dabei in Kauf nimmst.\n\nWenn du lieber erst eine Erklärung möchtest, wie man so einen Vergleich aufbaut, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8229996a-217e-55fca-12fd-28122583ba1a"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Steuer wählen, weil sie mit 750 deutlich mehr Menschen erreicht als die Kennzeichnung, aber weniger in die Wahlfreiheit eingreift als ein Verbot. Dafür nehme ich in Kauf, dass sie 150 Menschen weniger erreicht als das Verbot und Leute mit wenig Geld stärker belastet.",
+   "coach": [
+    "**Ein guter, begründeter Vorschlag.** Du wägst Wirkung gegen Wahlfreiheit ab und benennst offen die Nachteile deiner Wahl.\n\nNoch offen sind die **Kosten**: Die Steuer verursacht 39.000 € mehr Kontrollkosten als die Kennzeichnung und 36.000 € weniger als das Verbot. Wenn du Kosten, Wirkung und Freiheit für alle Mittel zusammen betrachtest, ist dein Vergleich vollständig. Das kannst du an einem neuen Fall zeigen.\n\n### Reinigungsmittel für die Werkstatt zu Hause\n\nIm Modellland verkaufen Geschäfte ein Reinigungsmittel für Werkzeuge. Im erfundenen Fall kann es bei Hautkontakt Beschwerden verursachen. Ein anderes Mittel reinigt ebenso gut und verursacht diese Beschwerden nicht. Es kostet bisher mehr.\n\nDas Parlament vergleicht drei Maßnahmen. Die Schätzungen beziehen sich auf dasselbe Jahr und denselben Zustand ohne neue Maßnahme. Alle Zahlen sind Modelldaten.\n\n| Maßnahme | Erwartete Fälle von Hautbeschwerden weniger | Zusätzliche Ausgaben des Staates |\n|---|---|---|\n| Gut sichtbare Warnung mit Hinweisen zur Anwendung | 320 | 16.000 € |\n| Zuschuss zum anderen Mittel, damit beide gleich viel kosten | 560 | 84.000 € |\n| Verkaufsverbot für das bisherige Mittel | 640 | 48.000 € |\n\nBei der Warnung tragen die Hersteller die Kosten für neue Etiketten. Beim Zuschuss bleiben beide Mittel erhältlich. Beim Verbot müssten alle, die ein Mittel kaufen wollen, das teurere nehmen. Der Staat zahlt dann keinen Zuschuss. Alle drei Maßnahmen wären finanzierbar.\n\n**a)** Erkläre für jede Maßnahme, wie sie Beschwerden vermeiden könnte und was sich an der Wahlfreiheit beim Kauf ändert.\n\n**b)** Vergleiche Verbot und Zuschuss. Berechne den Unterschied bei den vermiedenen Beschwerden und den Staatsausgaben. Erkläre, warum eine geringere Ausgabe des Staates noch keine geringere Belastung für alle bedeutet.\n\n**c)** Eine Abgeordnete sagt: „Für die Warnung kann es keinen vernünftigen Grund geben. Sie verhindert die wenigsten Beschwerden.“ Prüfe die Behauptung und schlage selbst eine der drei Maßnahmen vor. Wäge Wirkung, Kosten und Wahlfreiheit ab.\n\n**d)** Welche Änderung einer Annahme im Fall würde den stärksten Grund gegen deinen Vorschlag abschwächen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wirkung und Wahlfreiheit**\n- **Warnung:** Käufer erfahren vom Risiko und wenden das Mittel vorsichtiger an (z. B. mit Handschuhen) oder greifen zum anderen. Beide Mittel bleiben erhältlich, die Wahlfreiheit bleibt voll erhalten.\n- **Zuschuss:** Der Preisnachteil des anderen Mittels fällt weg, also kaufen es mehr Leute. Beide bleiben erhältlich, niemand wird zu etwas gezwungen.\n- **Verbot:** Das bisherige Mittel wird nicht mehr verkauft, dadurch entsteht weniger Hautkontakt damit. Die Wahl zwischen den beiden Mitteln entfällt.\n\n**b) Verbot und Zuschuss**\n- Vermiedene Fälle: 640 − 560 = **80 mehr** beim Verbot.\n- Staatsausgaben: 84.000 € − 48.000 € = **36.000 € weniger** beim Verbot.\n\nWeniger Staatsausgaben heißt aber nicht weniger Belastung für alle. Beim Verbot müssen die Käufer das teurere Mittel nehmen und den Aufpreis selbst zahlen. Beim Zuschuss zahlt ihn der Staat, also letztlich die Steuerzahler. Wie hoch die Mehrkosten für die Käufer insgesamt sind, steht nicht im Fall.\n\n**c) Behauptung und Vorschlag**\nDie Behauptung stimmt nicht. Die Warnung verhindert zwar die wenigsten Fälle, ist aber am billigsten für den Staat und lässt die Wahl offen. Pro vermiedenem Fall kostet sie 16.000 : 320 = 50 €, das Verbot 48.000 : 640 = 75 € und der Zuschuss 84.000 : 560 = 150 €. Für die Hersteller entstehen allerdings Etikettenkosten.\n\nIch schlage trotzdem das **Verbot** vor. Es verhindert mit 640 die meisten Fälle, doppelt so viele wie die Warnung, für 32.000 € mehr. Gegenüber dem Zuschuss ist es wirksamer und für den Staat billiger. Der Eingriff in die Wahlfreiheit ist spürbar, aber aus meiner Sicht vertretbar, weil es ein Mittel gibt, das ebenso gut reinigt. Der stärkste Einwand: Alle müssen mehr bezahlen und verlieren die Wahl, auch wer das alte Mittel mit Handschuhen sicher anwenden könnte. Wer die Wahlfreiheit höher gewichtet, kann auch gut für die Warnung stimmen.\n\n**d) Geänderte Annahme**\nWenn das andere Mittel nicht mehr teurer wäre als das bisherige, z. B. weil es billiger hergestellt werden kann, würde das Verbot die Käufer finanziell nicht zusätzlich belasten. Da es ebenso gut reinigt, ginge ihnen dann wenig verloren. Die Einschränkung der Wahl bliebe, wöge aber weniger schwer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Gesundheits- und Verbraucherschutz beurteilen“ ist damit aus meiner Sicht beherrscht und gespeichert.**\n\n- **a)** Du erklärst für alle drei Mittel den Weg zur Wirkung und die Folgen für die Wahlfreiheit.\n- **b)** Deine Rechnung stimmt, und du trennst klar zwischen Ausgaben des Staates und Belastung der Käufer.\n- **c)** Du widerlegst die Behauptung mit Kosten und Wahlfreiheit, entscheidest dich begründet für das Verbot und benennst den stärksten Einwand.\n- **d)** Deine geänderte Annahme setzt genau an diesem Einwand an: Ohne Aufpreis wiegt er deutlich weniger schwer.\n\n**Ein Tipp für die Prüfung:** Deine Kosten pro Fall sind Durchschnittswerte. Oft ist auch der Zusatzvergleich aufschlussreich: Das Verbot kostet gegenüber der Warnung 32.000 € mehr für 320 zusätzlich vermiedene Fälle, also 100 € je zusätzlichem Fall.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach folgt die Prüfungsaufgabe „Die Mittagspause an den Schulen von Brückenfeld“ zum Abschluss der Einheit.\n\nIst es in Ordnung, so weiterzumachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "871c1733-3cbf-51d5-97ce-c9802c1d5d1d",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c7dc6c15-2f15-55da-a66e-60012e6a9976"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Mittagspause an den Schulen von Brückenfeld\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile **auf einmal** ab. Rückmeldung bekommst du erst nach deiner vollständigen Abgabe.\n\n---\n\n## Material aus der erfundenen Stadt Brückenfeld\n\nAlle Zahlen sind Modelldaten.\n\n### Ein Gespräch mit Rana\n„Wenn ich in der kurzen Mittagspause für das warme Essen anstehe, sind meine Freunde schon fort, wenn ich mich setze. Mir fehlen dann unsere Gespräche. Oft drehe ich vor der Schlange um und setze mich ohne Essen zu ihnen. Später knurrt mir im Unterricht der Magen. Schon vor der Pause macht mich die Entscheidung nervös.“\n\n### Befragung des Schulamts\nDie Schulen haben unterschiedlich lange Mittagspausen. Das Schulamt erfragte gleichzeitig das Einkommen der Familie und wie häufig die Jugendlichen nach der Mittagspause noch Hunger hatten. Jedes Feld nennt zuerst die häufig Hungrigen, dann alle Befragten der Gruppe.\n\n| Familieneinkommen | Kurze Pause | Lange Pause |\n|---|---|---|\n| niedriger | 36 von 90 | 3 von 30 |\n| höher | 16 von 40 | 12 von 120 |\n\n### Plan der Stadt für die Küchen\nDamit kein Gericht vorzeitig ausgeht, will die Stadt ohne Zustimmung ein Schuljahr lang speichern, wer an welchem Tag welches Gericht nimmt. Für die Planung sind anonyme tägliche Stückzahlen je Gericht genauso zuverlässig. Sie belasten niemanden stärker.\n\n**Modellgesetz zur Küchenplanung:** „Die Stadt darf die Essenswahl personenbezogen erheben und die Daten ein Schuljahr lang speichern, soweit die Küchenplanung dies erfordert.“\n\n### Vorschläge für das nächste Schuljahr\nBisher können die Jugendlichen das warme Essen am selben Tag kaufen. Alle Vorschläge sind finanzierbar. Die Stadt schätzt die Änderungen gegenüber heute. Mitgebrachtes Essen bleibt erlaubt.\n\n| Vorschlag | Jugendliche weniger, die nach der Pause häufig Hunger haben | Mehrkosten der Stadt im Schuljahr |\n|---|---|---|\n| Portionsgrößen vor der Warteschlange anzeigen | 18 | 9.000 € |\n| Warmes Essen für alle kostenlos anbieten | 42 | 126.000 € |\n| Warme Gerichte nur nach Bestellung am Vortag ausgeben, um Wartezeiten zu verkürzen | 35 | 35.000 € |\n\n---\n\n## Aufgaben\n\n**A.** Unterscheide an Ranas Bericht die körperliche, die seelische und die soziale Seite ihrer Gesundheit. Belege jede Seite mit einer Beobachtung. Erkläre, wie ein Lebensumstand und Ranas Verhalten zusammen dazu führen können, dass sie eine Seite ihres Wohlbefindens auf Kosten einer anderen stärkt. Die Pause soll später beginnen. Sie bleibt gleich lang, und die Essensausgabe öffnet entsprechend später. Lässt sich aus dieser Verschiebung allein ableiten, dass Rana mehr Zeit zum Essen und für ihre Freunde hat? Begründe kurz.\n\n**B.** Berechne für beide Einkommensgruppen den Gesamtanteil der häufig Hungrigen und den Abstand in Prozentpunkten. Wie groß wäre der Hungeranteil in jeder Einkommensgruppe, wenn jeweils die Hälfte eine kurze und die andere Hälfte eine lange Pause hätte? Behalte dabei die beobachteten Hungeranteile in den vier Teilgruppen bei. Prüfe mit dieser Gegenrechnung und der tatsächlichen Verteilung der Pausenlängen die Behauptung: „Der Gesamtunterschied beweist, dass ein niedrigeres Einkommen unmittelbar zu häufigerem Hunger führt.“\n\n**C.** Zu dem Küchenplan liegt ein Prüfvermerk vor: „Der Zweck ist zulässig. Der Plan kann helfen. Dennoch scheitert er schon vor der abschließenden Abwägung.“ Erschließe aus dem Fall, welcher Prüfschritt gemeint ist. Begründe den Vermerk anhand des Modellgesetzes. Erkläre dazu das Ziel der Vorsorge, benenne das betroffene Freiheitsrecht und vergleiche die beiden Verfahren. Nenne zusätzlich eine Gefahr für die Jugendlichen, die durch die Speicherung über ein ganzes Schuljahr entsteht oder größer wird.\n\n**D.** Ein Mitglied des Stadtrats sagt: „Wenn wir die Pausenlänge berücksichtigen, zeigt die Befragung, dass kostenloses Essen den Hunger nicht verringern kann.“ Prüfe diesen Schluss anhand deines Ergebnisses aus B. Vergleiche alle drei Vorschläge nach erwarteter Wirkung, Kosten für die Stadt und Freiheit der Jugendlichen. Empfiehl einen Vorschlag und erkläre, wie er wirken könnte. Wäge den stärksten Grund für eine andere Lösung gegen deine Empfehlung ab und begründe, welcher Wert den Ausschlag gibt. Nenne eine Beobachtung, die deine Erklärung der Wirkung stützen würde, wenn die Stadt deinen Vorschlag erprobte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8229996a-217e-55fca-12fd-28122583ba1a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rana**\n- **Körperlich:** Ihr knurrt später im Unterricht der Magen.\n- **Seelisch:** Die Entscheidung macht sie schon vor der Pause nervös.\n- **Sozial:** Ihr fehlen die Gespräche mit den Freunden, wenn diese schon fort sind.\n\nDer Lebensumstand ist die kurze Pause mit Warteschlange. Sie zwingt Rana, zwischen Essen und Freunden abzuwägen. Dreht sie um und setzt sich ohne Essen dazu, stärkt sie die soziale Seite auf Kosten der körperlichen.\n\nAus der Verschiebung allein folgt **nicht**, dass sie mehr Zeit hat. Die Pause ist gleich lang und die Ausgabe öffnet entsprechend später, also kann die Schlange genauso lang sein. Dafür müsste sich z. B. die Wartezeit ändern.\n\n**B. Befragung**\n- Niedrigeres Einkommen: (36 + 3) / (90 + 30) = 39/120 = **32,5 %**\n- Höheres Einkommen: (16 + 12) / (40 + 120) = 28/160 = **17,5 %**\n- Abstand: **15 Prozentpunkte**\n\nTeilgruppen:\n- Kurze Pause: 36/90 = 40 % und 16/40 = 40 %\n- Lange Pause: 3/30 = 10 % und 12/120 = 10 %\n\nGegenrechnung mit halb kurz und halb lang: in **beiden** Gruppen 0,5 · 40 % + 0,5 · 10 % = **25 %**, Abstand 0.\n\nTatsächlich haben beim niedrigeren Einkommen 90 von 120 (75 %) eine kurze Pause, beim höheren nur 40 von 160 (25 %). Die Behauptung ist so nicht haltbar: Der Gesamtunterschied entsteht in diesen Daten durch die unterschiedliche Verteilung der Pausenlängen. Bei gleicher Pausenlänge ist der Hungeranteil gleich. Das Einkommen kann trotzdem indirekt eine Rolle spielen, etwa wenn ärmere Familien eher an Schulen mit kurzer Pause sind. Eine einmalige Befragung beweist auch keine Ursache.\n\n**C. Küchenplan**\nGemeint ist die **Erforderlichkeit**.\n- **Ziel der Vorsorge:** Gerichte sollen nicht vorzeitig ausgehen, damit alle, die essen wollen, etwas bekommen und weniger hungrig bleiben.\n- **Freiheitsrecht:** informationelle Selbstbestimmung (Art. 2 Abs. 1 in Verbindung mit Art. 1 Abs. 1 GG), also selbst zu bestimmen, wer welche Daten über einen speichert. Gespeichert würde ohne Zustimmung.\n- **Vergleich:** Anonyme Stückzahlen sind genauso zuverlässig, greifen weniger ein und belasten niemanden stärker. Es gibt also ein milderes, gleich wirksames Mittel.\n- **Modellgesetz:** Es erlaubt die personenbezogene Speicherung nur, „soweit die Küchenplanung dies erfordert“. Das tut sie hier nicht. Der Plan ist deshalb vom Gesetz nicht gedeckt.\n- **Gefahr:** Über ein Jahr entsteht ein Essensprofil jeder Person. Bei Datenlecks oder Missbrauch könnte man daraus z. B. auf Religion, Unverträglichkeiten oder Essgewohnheiten schließen, und Jugendliche könnten deswegen bloßgestellt werden.\n\n**D. Vorschläge**\nDer Schluss des Stadtratsmitglieds ist falsch. B zeigt einen Zusammenhang zwischen Pausenlänge und Hunger. Kostenloses Essen wurde in der Befragung gar nicht untersucht. Dass die Pausenlänge wichtig ist, schließt nicht aus, dass auch der Preis eine Rolle spielt.\n\n| Vorschlag | Weniger Hungrige | Kosten | Kosten je Person | Freiheit |\n|---|---|---|---|---|\n| Portionsanzeige | 18 | 9.000 € | 500 € | bleibt voll, nur mehr Information |\n| Kostenlos | 42 | 126.000 € | 3.000 € | bleibt voll, niemand muss essen |\n| Vorbestellung | 35 | 35.000 € | 1.000 € | spontaner Kauf warmer Gerichte entfällt |\n\nIch empfehle die **Vorbestellung**. Mögliche Wirkung: Die Küche weiß vorher, was gebraucht wird, und kann es bereitstellen → die Ausgabe geht schneller → Leute wie Rana bleiben in der Schlange und haben noch Zeit mit den Freunden → weniger Hunger danach.\n\nGegenüber der Anzeige kostet sie 26.000 € mehr für 17 Jugendliche zusätzlich (rund 1.529 € je Person). Kostenloses Essen würde gegenüber der Vorbestellung 91.000 € mehr kosten für nur 7 Jugendliche zusätzlich (13.000 € je Person).\n\nDer stärkste Grund für eine andere Lösung: Kostenloses Essen hilft am meisten Jugendlichen, erhält die Wahl am selben Tag und entlastet Familien mit wenig Geld. Wer die Bestellung vergisst, bekommt bei meinem Vorschlag dagegen kein warmes Essen. Den Ausschlag gibt für mich der sparsame Umgang mit öffentlichem Geld bei fast so großem Gesundheitsnutzen. Die Einschränkung halte ich für vertretbar, weil mitgebrachtes Essen erlaubt bleibt.\n\n**Beobachtung bei der Erprobung:** Die Wartezeiten sinken im Vergleich zu vorher, weniger Jugendliche verlassen die Schlange, und gerade diese berichten seltener von Hunger. Sinkt die Wartezeit nicht, wäre meine Erklärung nicht gestützt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Die Mittagspause an den Schulen von Brückenfeld“ ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Ranas Gesundheit | 3/3 | Alle drei Seiten sind belegt, der Konflikt zwischen Essen und Freunden ist aus Pause, Schlange und Verhalten erklärt. Du begründest auch, warum der spätere Beginn allein nichts ändert. |\n| **B** Befragung | 3/3 | 32,5 %, 17,5 %, 15 Prozentpunkte und 25 % in der Gegenrechnung stimmen. Du erklärst den Unterschied über die Pausenlängen, ohne daraus vorschnell eine Ursache zu machen. |\n| **C** Küchenplan | 3/3 | Du erkennst die Erforderlichkeit und belegst sie am Gesetzeswortlaut und am milderen Mittel. Das Risiko eines Essensprofils ist treffend. |\n| **D** Vorschläge | 3/3 | Du weist den Schluss zurück, vergleichst alle drei Vorschläge, wägst ab und nennst eine prüfbare Beobachtung. |\n\n**Vergleich mit der Musterlösung:** Auch sie hält die Vorbestellung für ein mögliches Urteil, mit dem sparsamen Umgang mit öffentlichem Geld als ausschlaggebendem Wert. Ebenso gut vertretbar wäre kostenloses Essen (gleicher Zugang) oder die Anzeige (geringe Kosten, freie Wahl am selben Tag).\n\n**Ein Feinschliff zu D:** Noch genauer wäre die Begründung so: Die Befragung vergleicht Einkommensgruppen **bei den bisherigen Preisen**. Gleiche Hungeranteile bei gleicher Pausenverteilung sagen deshalb nicht, was passiert, wenn der Preis wegfällt.\n\nJetzt ist wieder **1 Lernkarte fällig**, die du zuerst üben kannst. Danach würde „Recht als Grenze und Schutz der Freiheit erklären“ folgen.\n\nIst es in Ordnung, so weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+      "expectedStateVersion": 68,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7dc6c15-2f15-55da-a66e-60012e6a9976",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8229996a-217e-55fca-12fd-28122583ba1a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Recht als Grenze und Schutz der Freiheit erklären\n\n**Der Fall:** Mara möchte in einem See vom Strand zur Insel schwimmen. Jonas möchte mit seinem Motorboot auf dem kürzesten Weg zum Hafen fahren, und der führt quer durch die Badebucht. Vom Boot aus erkennt er Köpfe zwischen den Wellen oft erst spät. Deshalb traut sich Mara kaum ins Wasser, sobald Boote durch die Bucht fahren.\n\nIm Modellland gilt dieses erfundene Gesetz:\n\n> „Motorboote dürfen die mit gelben Bojen abgegrenzte Badebucht nicht befahren.“\n\nMaras Schwimmweg liegt vollständig in der Bucht, und Jonas erreicht den Hafen auch außen herum.\n\n**Deine erste Idee:** Jemand sagt: „Jedes Verbot bedeutet weniger Freiheit.“ Was würdest du mit Blick auf Jonas und Mara antworten?\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25b2b3a6-5e19-5af7-b850-a680b11e0bd5"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.6
+   }
+  }
+ ]
+}

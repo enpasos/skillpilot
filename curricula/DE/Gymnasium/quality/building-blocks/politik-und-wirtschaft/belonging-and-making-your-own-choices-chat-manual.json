@@ -1,0 +1,1009 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "0c92d454-501a-533a-9236-418d40055c11",
+ "label": "belonging-and-making-your-own-choices",
+ "title": "Dazugehören und selbst entscheiden",
+ "taskId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+ "contentSha256": "sha256:fe528dee471973bf04eb06eef52790440ade33c2070da25b35f481a90279ae59",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 23
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+     "completed": true,
+     "turn": 26,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+     "completed": true,
+     "turn": 31,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 28,
+   "conversation": 5,
+   "stoppedAtGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 29,
+   "newLearningSession": true,
+   "resumedAtGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bab2fc735fdc1560458d9607db16fb5c9119cbc35ba464e18c642940df96393",
+    "rubricRevision": "sha256:2c82c382df2e1ef9b22e4dfe7cc88c2a6189b570d866c94ffeb19ae06302a685",
+    "fingerprint": "sha256:12bdf5eee0cbea426999ae4cb7236722d73a36b66b8406b1e87dc670bd7319f5",
+    "passedAt": "2027-01-01T11:22:50.561234Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 32,
+   "taskCoverage": 1,
+   "handedInTurn": 33,
+   "evaluatedInTurn": 33,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 33,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 33,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bab2fc735fdc1560458d9607db16fb5c9119cbc35ba464e18c642940df96393",
+    "rubricRevision": "sha256:2c82c382df2e1ef9b22e4dfe7cc88c2a6189b570d866c94ffeb19ae06302a685",
+    "fingerprint": "sha256:12bdf5eee0cbea426999ae4cb7236722d73a36b66b8406b1e87dc670bd7319f5",
+    "passedAt": "2027-01-01T11:22:50.561234Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+   "toTitle": "Einen Rollenkonflikt untersuchen",
+   "to": {
+    "block": "roles-and-expectations",
+    "unitId": "c91bd743-5a54-55ae-a0eb-b531b53ab18f"
+   },
+   "turn": 34,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 23,
+   "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 27,
+   "goalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:20:20.354Z",
+   "endedAt": "2027-01-01T11:21:18.734Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:21:19.486Z",
+   "endedAt": "2027-01-01T11:23:17.234Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "eae80308-0ec4-57d2-996b-e17c20a561e8": "Ungeschriebene Regeln einer Gruppe erschließen",
+  "74245a3e-dd98-5125-adb5-279b2fc8c56c": "Den Einfluss Gleichaltriger beurteilen",
+  "0770509a-b9cb-5104-8600-c7e33efbca07": "Auf der Rückfahrt vom Handballspiel",
+  "6b96d30e-8289-5429-b785-fdeb56834f77": "Einen Rollenkonflikt untersuchen",
+  "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c": "Den Wandel von Rollenbildern erklären"
+ },
+ "cost": {
+  "coachUsd": 0.7192,
+  "learnerUsd": 0.0971,
+  "totalUsd": 0.8163
+ },
+ "startedAt": "2027-01-01T11:20:20.354Z",
+ "finishedAt": "2027-01-01T11:23:17.234Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ungeschriebene Regeln einer Gruppe erschließen\n\nVorhin ging es um Regeln im Grundgesetz. In Gruppen gelten aber auch Regeln, die nirgends stehen und die niemand beschlossen hat. Man erkennt sie daran, wie die anderen **reagieren**: Zustimmung zeigt, was erwünscht ist, Ablehnung, was nicht.\n\n**Ein Fall:** In der großen Pause knacken ein paar Jugendliche zusammen Rätsel.\n\n- **Erstes Rätsel:** Paula liest vor. Nach wenigen Sätzen ruft Tom die richtige Lösung. Die anderen stöhnen. „Jetzt können wir das Rätsel gleich weglegen“, sagt Paula, und das Blatt wird zur Seite geschoben.\n- **Nächstes Rätsel:** Aylin hat schnell eine Idee, fragt aber nur: „Ist euch etwas am Fenster aufgefallen?“ Alle lesen noch einmal und kommen gemeinsam auf die Lösung. Tom sagt: „Guter Tipp! Lies du morgen das Rätsel vor.“\n\n**Deine erste Idee:**\n1. Welche ungeschriebene Regel gilt in dieser Gruppe? Deine Regel sollte **beide** Reaktionen erklären.\n2. Jule ist neu und hat alles beobachtet. Am nächsten Tag kennt sie das Rätsel schon. Wie könnten die Reaktionen von gestern beeinflussen, was sie tut, und warum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b96d30e-8289-5429-b785-fdeb56834f77"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Ungeschriebene Regeln einer Gruppe erschließen**\n\nEine **ungeschriebene Regel** hat niemand aufgeschrieben oder beschlossen, und trotzdem erwarten die Mitglieder einer Gruppe voneinander, dass man sich daran hält. Erkennen kannst du sie oft daran, wie die anderen auf ein Verhalten reagieren.\n\n**Ein Beispiel:** In der großen Pause knacken ein paar Jugendliche zusammen Rätsel.\n\n- Paula liest ein neues Rätsel vor. Nach wenigen Sätzen ruft Tom die richtige Lösung. Die anderen stöhnen. „Jetzt können wir das Rätsel gleich weglegen“, sagt Paula.\n- Beim nächsten Rätsel hat Aylin früh eine Idee. Sie fragt nur: „Ist euch etwas am Fenster aufgefallen?“ Alle lesen die Stelle noch einmal und kommen gemeinsam auf die Lösung. „Guter Tipp!“, sagt Tom. „Lies du morgen das Rätsel vor.“\n\n**Was meinst du: Welche ungeschriebene Regel gilt in dieser Gruppe?** Vergleiche dafür, was Tom und Aylin jeweils tun und wie die anderen darauf reagieren.\n\nEin erster Versuch reicht, er muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b96d30e-8289-5429-b785-fdeb56834f77"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die ungeschriebene Regel ist: Man soll die Lösung nicht sofort herausrufen, sondern den anderen die Chance lassen, selbst draufzukommen, zum Beispiel mit einem Tipp. Das sieht man daran, dass die anderen bei Tom stöhnen, Aylin aber für ihren Tipp gelobt wird und sogar vorlesen darf.",
+   "coach": [
+    "**Richtig erschlossen!** Deine Regel passt zu beiden Reaktionen, und du hast sie damit auch begründet. „Man soll still sein“ wäre zu eng gewesen, denn Aylin sagt ja etwas und wird dafür gelobt.\n\nOffen ist noch, **wie Lob und Ärger dazu führen, dass eine Regel befolgt wird**. Das kannst du an einem neuen Fall zeigen, bei dem du die Regel auch wieder selbst herausfindest.\n\n### Nach der Bandprobe\n\nEine Schulband probt am Freitagnachmittag. Nach der Probe packt David seine Gitarre ein. Dann hilft er Sina, die schweren Teile des Schlagzeugs in den Schrank zu räumen. „Auf dich kann man sich verlassen“, sagt Sina. Die anderen klatschen Beifall.\n\nIn der nächsten Woche ist David verabredet. Sobald seine Gitarre im Koffer ist, geht er. „Schön, dass wir deinen Teil der Arbeit auch noch machen dürfen“, ruft ihm ein Bandmitglied verärgert nach. Mehrere nicken.\n\nBeim nächsten Treffen bleibt David nach der Probe an der Tür stehen. Er wartet, bis alle fertig sind. Sina sagt ärgerlich: „Du könntest wenigstens die Kabel aufwickeln.“\n\n**a)** Stelle für jedes der drei Treffen kurz gegenüber, was David tut und wie die Band darauf reagiert.\n\n**b)** David vermutet: „Wir sollen alle zusammen den Raum verlassen.“ Prüfe seine Vermutung am dritten Treffen. Formuliere eine ungeschriebene Regel, die zu allen drei Treffen passt.\n\n**c)** Lea ist neu in der Band. Sie hat die drei Treffen miterlebt. Erkläre, wie das Lob beim ersten Treffen und der Ärger bei den anderen Treffen jeweils beeinflussen könnten, was Lea nach der nächsten Probe tut.\n\n**d)** Diesmal wickelt Lea die Kabel auf. Ein Bandmitglied meint: „Daran sieht man, dass Lea unsere Regel gut findet.“ Erkläre, warum das offenbleibt. Nenne zwei verschiedene Gründe, aus denen Lea so handeln könnte.\n\nStichpunkte oder kurze Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- 1. Treffen: David packt ein und hilft dann Sina beim Schlagzeug. Reaktion: Lob („Auf dich kann man sich verlassen“) und Beifall.\n- 2. Treffen: Er geht, sobald seine Gitarre im Koffer ist. Reaktion: verärgerter Zuruf, mehrere nicken.\n- 3. Treffen: Er wartet an der Tür, bis alle fertig sind, hilft aber nicht. Reaktion: Sina ist ärgerlich und sagt, er könne wenigstens die Kabel aufwickeln.\n\n**b)** Davids Vermutung stimmt nicht. Beim dritten Treffen wartet er ja, sodass alle zusammen gehen könnten, und trotzdem gibt es Ärger. Es geht also nicht ums gemeinsame Rausgehen, sondern ums Mithelfen.\nRegel: Nach der Probe hilft jeder beim Aufräumen der gemeinsamen Sachen mit, auch wenn sein eigenes Instrument schon eingepackt ist.\n\n**c)** Durch das Lob beim ersten Treffen merkt Lea, dass Helfen gut ankommt. Sie hilft dann vielleicht, weil sie auch Anerkennung bekommen und dazugehören will. Durch den Ärger beim zweiten und dritten Treffen sieht sie, was passiert, wenn man nicht hilft. Sie hilft dann vielleicht, um keinen Ärger oder blöde Sprüche abzubekommen. Beides macht es wahrscheinlicher, dass sie mit aufräumt, obwohl ihr niemand die Regel erklärt hat.\n\n**d)** Dass Lea die Kabel aufwickelt, zeigt nur, was sie tut, nicht, was sie darüber denkt.\n- Grund 1: Sie findet die Regel wirklich richtig, weil es fair ist, wenn alle mit anpacken und keiner die Arbeit allein hat.\n- Grund 2: Sie findet die Regel vielleicht nervig, will aber nicht so angemeckert werden wie David, gerade weil sie neu ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst! Das Lernziel „Ungeschriebene Regeln einer Gruppe erschließen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du hast für alle drei Treffen Verhalten und Reaktion richtig zugeordnet.\n- **b)** Dein Argument trifft den Kern: David wartet und bekommt trotzdem Ärger, also kann es nicht ums gemeinsame Rausgehen gehen. Deine Regel erklärt alle drei Reaktionen.\n- **c)** Du hast beide Wirkungen erklärt: Lob macht das Helfen attraktiv, und Ärger will man vermeiden. Wichtig ist auch dein Hinweis, dass das wirkt, obwohl niemand Lea die Regel erklärt.\n- **d)** Du trennst sauber zwischen dem, was Lea **tut**, und dem, was sie **denkt**. Deine beiden Gründe zeigen, dass dasselbe Verhalten aus Überzeugung oder aus Vorsicht kommen kann.\n\nAls Nächstes würde **„Den Einfluss Gleichaltriger beurteilen“** passen. Dabei geht es darum, wie die Erwartungen von Gleichaltrigen das Selbstbild beeinflussen und wie viel Spielraum man für eine eigene Entscheidung hat.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den ungeschriebenen Regeln?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "74245a3e-dd98-5125-adb5-279b2fc8c56c"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Den Einfluss Gleichaltriger beurteilen**\n\nDu weißt schon, wie Lob und Ablehnung eine Gruppenregel stützen. Jetzt geht es darum, was solche Erwartungen damit machen, **wie jemand über sich selbst denkt**, und wie frei die Person dann noch entscheiden kann.\n\n- **Selbstbild:** die Vorstellung, die du von dir selbst hast, also was du dir zutraust und welche Eigenschaften du dir zuschreibst.\n- **Spielraum:** die Möglichkeiten, die jemand in einer Lage tatsächlich nutzen kann.\n\n**Ein Fall:** Mira spielt in einer Theatergruppe, lernt gern lange Rollen und hält sich für mutig. Beim nächsten Auftritt sollen einige auf der Bühne frei eine Geschichte erfinden. Mira würde lieber eine Szene spielen, die sie vorher üben kann. Einige in der Gruppe sagen aber: „Wer wirklich mutig ist, braucht keinen fertigen Text.“\n\nDie Leiterin lässt Mira bis morgen die Wahl. Ihr Freund Jan sagt: „Ich spiele die geübte Szene mit dir. Sich vor so viele Leute zu stellen, ist doch schon mutig.“\n\n**Was meinst du:**\n1. Was könnte der Satz der Gruppe damit machen, wie Mira über sich selbst denkt?\n2. Wie viel Spielraum hat sie: eher viel oder eher wenig? Warum?\n\nSchreib einfach deine erste Einschätzung. Wenn du vorher eine genauere Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b96d30e-8289-5429-b785-fdeb56834f77"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Den Einfluss Gleichaltriger beurteilen**\n\nEs geht um zwei Fragen: Wie verändern die Erwartungen von Gleichaltrigen, wie jemand sich selbst sieht? Und wie frei kann die Person dann noch entscheiden?\n\n**Ein Beispiel:** Mira spielt Theater und hält sich für mutig, weil sie sich traut, vor einem ganzen Saal zu sprechen. Beim nächsten Auftritt können einige eine Geschichte frei erfinden. Mira würde lieber eine Szene spielen, die sie vorher üben kann. Einige in der Gruppe, die Mira bewundert, sagen aber: „Wer wirklich mutig ist, braucht keinen fertigen Text.“\n\n- **Selbstbild** ist die Vorstellung, die du von dir selbst hast. Mira denkt bisher: „Ich bin mutig.“\n- **Die Erwartung wird zum Maßstab:** Mira misst sich nun an dem, was die anderen unter Mut verstehen, und fragt sich: „Bin ich feige, wenn ich üben will?“\n- **Spielraum** sind die Möglichkeiten, die Mira tatsächlich nutzen kann. Die Leiterin lässt ihr bis morgen die Wahl. Ihr Freund Jan bietet an, die geübte Szene mit ihr zu spielen, und sagt, auch das sei mutig.\n\nMiras Spielraum ist also recht groß, auch wenn ein Wechsel Überwindung kostet: Sie hat eine echte Alternative und jemanden an ihrer Seite. Müsste sie bei einem Wechsel die Gruppe verlassen, wäre der Spielraum viel kleiner.\n\n**Jetzt du:** Angenommen, Mira meldet sich freiwillig für die freie Szene. Jemand sagt: „Sie hat selbst die Hand gehoben, also gab es keinen Druck.“ Was hältst du davon, und warum?\n\nAntworte einfach in deinen eigenen Worten. Wenn dir etwas unklar ist, frag gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b96d30e-8289-5429-b785-fdeb56834f77"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich finde, das stimmt so nicht ganz. Dass Mira selbst die Hand hebt, zeigt nur, dass niemand sie direkt gezwungen hat. Sie kann sich trotzdem gemeldet haben, weil sie vor den anderen nicht als feige dastehen will und sie selbst weiter als mutig sehen möchte. Dann wirkt der Druck sozusagen in ihrem eigenen Kopf.\n\nOb es wirklich Druck war, kann man aber allein an der Meldung nicht erkennen. Vielleicht hatte sie auch echt Lust, mal was Neues auszuprobieren. Man müsste wissen, warum sie sich gemeldet hat und ob sie ohne den Spruch oder ohne Folgen auch bei der geübten Szene hätte bleiben können. Da sie bis morgen Zeit hat und Jan zu ihr hält, hätte sie schon Spielraum, auch wenn es sie vielleicht Überwindung kostet.",
+   "coach": [
+    "Da stimme ich dir zu. Du hast erkannt, dass „selbst gemeldet“ nicht „ohne Druck“ heißt: Die Erwartung der anderen kann zu Miras eigenem Maßstab werden. Stark finde ich auch, dass du offenlässt, ob es wirklich Druck war, und sagst, was man dafür wissen müsste.\n\nBei Mira hatte ich dir vieles schon vorgegeben. Probier es deshalb an einem neuen Fall selbst.\n\n### Eine Nachricht vor dem Schlafengehen\n\nOskar und seine Freunde verabreden sich im Gruppenchat. Bisher dachte Oskar: „Ich bin ein guter Freund. Wenn jemand Hilfe braucht, nehme ich mir Zeit.“\n\nSeit Kurzem schreiben einige aus der Gruppe auch spätabends lange Nachrichten. Wer sofort antwortet, bekommt oft ein Herz. Als Oskar einmal erst am Morgen auf eine Frage nach einem Lied antwortet, schreibt eine Freundin: „Für uns hast du wohl keine Zeit mehr.“ Zwei andere stimmen ihr zu.\n\nOskar sagt zu seinem Freund Cem: „Vielleicht bin ich wirklich ein schlechter Freund. Gestern bin ich extra wach geblieben, obwohl ich müde war.“ Cem antwortet: „Als ich Hilfe beim Lernen brauchte, warst du sofort da. Das zählt für mich. Ich lege mein Handy abends weg. Wir könnten der Gruppe gemeinsam sagen, wann wir wieder antworten.“\n\nAm nächsten Abend will die Gruppe im Chat den Treffpunkt für einen Ausflug festlegen. Die anderen haben zugesagt, Oskar den Treffpunkt morgens noch einmal zu schicken. Dann ist noch genug Zeit, um hinzukommen.\n\n**a)** Erkläre, woran Oskar bisher einen guten Freund erkannt hat. Welchen Maßstab legen einige aus der Gruppe an? Zeige, wie sich Oskars Blick auf sich selbst verändert.\n\n**b)** Erkläre, wie Cem auf zwei verschiedenen Wegen Oskars Spielraum vergrößern kann. Berücksichtige, was er über Oskar sagt und was er ihm anbietet.\n\n**c)** Beurteile, wie viel Spielraum Oskar am Abend vor dem Ausflug hat. Vergleiche die Folgen, wenn er wach bleibt oder das Handy weglegt. Wäge die Sorge um seinen Platz in der Gruppe gegen die Möglichkeiten ab, die der Fall nennt. Begründe, was für seine eigene Entscheidung schwerer wiegt.\n\n**d)** Ändere eine Angabe zum Ausflug so, dass Oskars Spielraum deutlich kleiner wird. Erkläre die Wirkung deiner Änderung.\n\nStichpunkte oder kurze Sätze reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bisher macht für Oskar einen guten Freund aus, dass er sich Zeit nimmt, wenn jemand Hilfe braucht. Einige aus der Gruppe messen Freundschaft aber daran, ob man sofort antwortet, auch spätabends, und eine Frage nach einem Lied reicht dafür schon. Das wird durch die Herzen belohnt und durch den Vorwurf „keine Zeit mehr“, dem zwei zustimmen, bestraft. Oskar übernimmt diesen Maßstab: Er hält sich jetzt vielleicht für einen schlechten Freund und bleibt wach, obwohl er müde ist. An seiner Hilfsbereitschaft hat sich eigentlich nichts geändert, nur daran, womit er sich misst.\n\n**b)**\n- Erstens erinnert Cem ihn daran, dass er beim Lernen sofort da war. Damit zeigt er Oskar, dass sein alter Maßstab noch zählt und er auch ohne schnelle Antworten ein guter Freund ist. So muss Oskar sich nicht durch Wachbleiben beweisen.\n- Zweitens bietet er an, gemeinsam der Gruppe zu sagen, wann sie wieder antworten, und legt selbst das Handy weg. Dann steht Oskar nicht allein da, und die späte Antwort ist vorher angekündigt. Vielleicht ändert sich dadurch auch die Erwartung der Gruppe, sicher ist das aber nicht.\n\n**c)** Ich finde, Oskar hat ziemlich viel Spielraum.\n- **Wenn er wach bleibt:** Er kann beim Treffpunkt mitreden und bekommt vielleicht Anerkennung. Dafür ist er müde, und die Erwartung, immer sofort zu antworten, wird eher noch stärker.\n- **Wenn er das Handy weglegt:** Er kann schlafen. Den Treffpunkt bekommt er morgens noch einmal und schafft es rechtzeitig, er verpasst also den Ausflug nicht. Er kann aber vielleicht nicht mitbestimmen, wo man sich trifft, und es könnte wieder ein blöder Spruch kommen.\n\nDie Sorge um seinen Platz ist verständlich, weil schon drei ihn kritisiert haben. Trotzdem wiegen für mich die Möglichkeiten schwerer: Er verpasst nichts Wichtiges, und Cem steht zu ihm. Außerdem sind es nur „einige“ in der Gruppe, die so denken. Das Weglegen kostet Überwindung, ist aber eine echte Wahl. Wenn er trotzdem wach bleiben will, weil er selbst mitplanen möchte, kann das auch seine eigene Entscheidung sein.\n\n**d)** Änderung: Der Treffpunkt wird ihm morgens nicht noch einmal geschickt, sondern steht nur kurz am Abend im Chat und wird danach gelöscht, und wer nicht antwortet, wird nicht mitgenommen. Dann würde Weglegen bedeuten, dass er beim Ausflug nicht dabei ist. Seine Sorge um den Platz in der Gruppe hätte dann eine ganz konkrete Folge. Er könnte zwar theoretisch noch schlafen gehen, aber nur mit einem hohen Preis, deshalb wäre sein Spielraum deutlich kleiner.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Nach meiner Einschätzung beherrschst du das Lernziel „Den Einfluss Gleichaltriger beurteilen“, und es ist gespeichert.**\n\n- **Selbstbild:** Du hast beide Maßstäbe klar getrennt und den Kern getroffen: Oskars Hilfsbereitschaft ist gleich geblieben, nur womit er sich misst, hat sich geändert.\n- **Cems Hilfe:** Du hast unterschieden, dass er Oskars Blick auf sich selbst stärkt und ihm auch beim Handeln hilft. Gut, dass du offenlässt, ob die Gruppe ihre Erwartung wirklich ändert.\n- **Abwägung:** Du hast die Folgen beider Wege verglichen und dein Urteil begründet. Auch dein Hinweis passt, dass Wachbleiben eine eigene Entscheidung sein kann.\n- **Änderung:** Dein Beispiel zeigt gut, wie aus einer Sorge ein konkreter Nachteil wird.\n\nAls Nächstes käme die Abschlussaufgabe dieser Einheit, **„Auf der Rückfahrt vom Handballspiel“**. Das ist eine Prüfung: Du bearbeitest sie allein, ohne Hinweise, und gibst einmal vollständig ab.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74245a3e-dd98-5125-adb5-279b2fc8c56c",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0770509a-b9cb-5104-8600-c7e33efbca07"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Auf der Rückfahrt vom Handballspiel**\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe auch keine einzelnen Teile.\n\n---\n\n### Drei Rückfahrten einer erfundenen Jugendmannschaft\n\nHinten im Bus sitzt meistens dieselbe Gruppe. Luis sitzt besonders gern dort. Bisher hat er von sich gesagt: „Mit mir kann man Spaß haben. Ich merke aber auch, wann es reicht.“\n\n**Erste Fahrt.** Jaro hat beim Spiel einen Ball fallen lassen. Hinten ruft jemand: „Platz für unseren Ballkünstler!“ Jaro sagt: „Lasst das bitte. Das ärgert mich.“ Als der Spruch wieder fällt, lacht Luis laut mit. Die anderen hinten klopfen ihm auf die Schulter. „Du passt zu uns!“ Finn, der zum ersten Mal mitfährt, sieht das alles.\n\n**Zweite Fahrt.** Wieder fällt der Spruch über Jaro. Diesmal lacht Luis nicht mehr mit. „Was bist du denn für eine Spaßbremse geworden?“, fragt ein Mitspieler. Die anderen hinten rücken zusammen und lassen Luis keinen Platz mehr bei sich. Finn schaut zu. Beim nächsten Spruch lacht er mit.\n\n**Dritte Fahrt.** Luis sitzt weiter vorn bei Ronja. Er sagt leise: „Vielleicht bin ich wirklich zu empfindlich. Mit mir kann man wohl keinen Spaß mehr haben.“ Ronja antwortet: „Ich fand es gut, dass du aufgehört hast zu lachen. Wenn du ihnen beim nächsten Mal sagst, dass sie aufhören sollen, sage ich es mit dir. Hier neben mir ist immer Platz.“\n\nBisher hat Luis der Gruppe hinten noch nie offen widersprochen. Die übrigen Mitspieler haben sich zu den Sprüchen nicht geäußert.\n\n**A.** Erschließe aus den Reaktionen auf den ersten beiden Fahrten eine ungeschriebene Regel. Formuliere sie als Aufforderung an jemanden, der hinten dazugehören möchte. Belege sie mit je einer Reaktion auf zwei verschiedene Verhaltensweisen von Luis. Gib außerdem an, für welchen Teil der Mannschaft deine Belege eine Aussage erlauben.\n\n**B.** Für die nächste Fahrt bekommt Finn einen festen Platz hinten. Niemand kann ihm diesen Platz wegnehmen. Ein Mitspieler meint: „Jetzt hat die Gruppe keinen Einfluss mehr darauf, ob Finn mitlacht.“ Prüfe die Behauptung. Erkläre, was sich durch den festen Platz für Finn ändert. Zeige an je einer zustimmenden und einer ablehnenden Reaktion auf Luis, wie sie Finn weiterhin beeinflussen könnte. Nenne außerdem einen möglichen Grund für Finns Lachen, der mit der Reaktion der Gruppe nichts zu tun hat.\n\n**C.** Zeige an Luis’ eigenen Worten, wie sich sein Selbstbild von der Zeit vor der ersten Fahrt bis zum Gespräch mit Ronja verändert hat. Erkläre, wie die Erwartung der anderen hinten dazu beigetragen haben kann. Was lässt sich über die Wirkung von Ronjas Antwort auf Luis’ Selbstzweifel sagen? Begründe kurz und formuliere eine Frage an Luis, mit der du klären könntest, ob oder wie Ronjas Worte seine Zweifel verändert haben.\n\n**D.** Ein Mitspieler meint: „Luis hat schon aufgehört mitzulachen. Also kann er beim nächsten Spruch völlig frei entscheiden, ob er offen widerspricht.“ Beurteile, wie viel Spielraum Luis tatsächlich hat. Erkläre dabei, was ein offener Widerspruch gegenüber dem Schweigen für Luis ändern könnte. Wäge einen Grund, der seine Freiheit einschränkt, gegen einen Grund ab, der ihm eine eigene Entscheidung erleichtert. Belege beide Gründe am Fall und begründe dein Urteil über Luis’ Spielraum. Welche Änderung im Bus würde seinen Spielraum vergrößern oder verkleinern? Gib auch die Richtung der Änderung an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b96d30e-8289-5429-b785-fdeb56834f77"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nRegel: „Wenn du hinten dazugehören willst, dann lach bei den Sprüchen über Jaro mit, auch wenn er sagt, dass ihn das ärgert.“\n\n- Lachen wird belohnt: Auf der ersten Fahrt lacht Luis laut mit, und die anderen klopfen ihm auf die Schulter und sagen „Du passt zu uns!“.\n- Nicht mitlachen wird bestraft: Auf der zweiten Fahrt lacht er nicht, wird „Spaßbremse“ genannt und bekommt keinen Platz mehr.\n\nDie Belege gelten nur für die Gruppe, die hinten sitzt. Über die ganze Mannschaft kann man nichts sagen, weil die übrigen sich nicht geäußert haben. Man weiß also nicht, ob sie das gut oder schlecht finden.\n\n**B.**\nDie Behauptung stimmt so nicht. Durch den festen Platz kann die Gruppe Finn nicht mehr wegsetzen. Diese eine Strafe fällt weg, und er riskiert weniger, wenn er nicht mitlacht. Dazugehören ist aber mehr als ein Sitzplatz.\n\n- Zustimmung: Finn hat gesehen, wie Luis Schulterklopfen und „Du passt zu uns!“ bekommen hat. Er könnte mitlachen, um auch so angenommen zu werden.\n- Ablehnung: Er hat gesehen, dass Luis „Spaßbremse“ genannt wurde. Er könnte mitlachen, um nicht auch so genannt oder ignoriert zu werden. Das geht auch, wenn er seinen Platz behält.\n\nEin anderer möglicher Grund: Finn findet den Spruch vielleicht wirklich witzig. Dass er nach Luis' Ausschluss mitgelacht hat, beweist also noch nicht, dass er es wegen der Gruppe tut.\n\n**C.**\nVorher sagt Luis: „Mit mir kann man Spaß haben. Ich merke aber auch, wann es reicht.“ Bei Ronja sagt er: „Vielleicht bin ich wirklich zu empfindlich. Mit mir kann man wohl keinen Spaß mehr haben.“\nSein Gespür dafür, wann es reicht, sah er erst als Stärke. Jetzt hält er es eher für eine Schwäche („zu empfindlich“), und auch den Spaß spricht er sich ab. Das kann daran liegen, dass die anderen hinten „Spaß haben“ mit „bei den Sprüchen mitlachen“ gleichsetzen und ihn dafür abwerten und ausschließen. Er misst sich dann an ihrem Maßstab. Durch das „vielleicht“ sieht man, dass er noch zweifelt.\n\nÜber die Wirkung von Ronjas Antwort kann man noch nichts Sicheres sagen, weil nicht berichtet wird, wie Luis reagiert. Sie kann ihn bestärken, weil sie sein Aufhören gut findet und ihm Platz und Unterstützung anbietet. Ob seine Zweifel dadurch kleiner werden, ist offen.\n\nFrage an Luis: „Wenn du an Ronjas Worte denkst: Findest du dich immer noch zu empfindlich, oder siehst du das jetzt anders, und warum?“\n\n**D.**\n„Völlig frei“ stimmt nicht. Luis hat einen gewissen Spielraum, ich würde sagen einen mittleren.\n\nEin offener Widerspruch ist mehr als nicht mitlachen. Wenn er schweigt, kann er sich noch raushalten, und die anderen erfahren nicht klar, was er denkt. Wenn er sagt „Hört auf“, stellt er sich sichtbar gegen die Regel. Das könnte Jaro helfen und vielleicht anderen Mut machen, es könnte aber auch mehr Spott bringen und den Weg zurück nach hinten schwerer machen.\n\n- Einschränkend: Er wurde schon fürs Nichtlachen verspottet und weggedrängt, obwohl er besonders gern hinten sitzt. Außerdem hat er noch nie offen widersprochen und zweifelt an sich.\n- Erleichternd: Ronja bietet an, es mit ihm zu sagen, und bei ihr ist immer Platz. Er steht also nicht allein da und verliert nicht jeden Anschluss.\n\nFür mich wiegt Ronjas Angebot etwas schwerer, weil es genau die Folgen abfedert, die ihn einschränken: allein dastehen und keinen Platz haben. Ganz ausgleichen kann es sie nicht, denn die Gruppe hinten, zu der er gern gehören würde, kann ihn trotzdem ablehnen. Er kann sich also selbst entscheiden, aber es kostet ihn etwas.\n\nÄnderung: Wenn die Trainerin im Bus eine feste Regel durchsetzt, dass niemand verspottet wird, und selbst eingreift, wird sein Spielraum **größer**, weil er nicht mehr allein die Grenze ziehen muss und weniger Ausgrenzung befürchten muss.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n**Nach meiner Einschätzung beherrschst du „Auf der Rückfahrt vom Handballspiel“, und die bestandene Prüfung ist gespeichert.** Damit hast du die Abschlussaufgabe dieser Einheit geschafft.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Ungeschriebene Regel | 3/3 | Die Regel ist als Aufforderung formuliert, Lachen und Nichtlachen sind mit je einer Reaktion belegt, und du beziehst sie nur auf die Gruppe hinten. |\n| **B** Finns fester Platz | 3/3 | Du trennst den sicheren Platz von sicherer Anerkennung, erklärst beide Reaktionen und nennst einen unabhängigen Grund für sein Lachen. |\n| **C** Luis’ Selbstbild | 3/3 | Du zeigst den Wandel an seinen Worten, erklärst den fremden Maßstab, lässt Ronjas Wirkung offen und stellst eine passende Frage. |\n| **D** Spielraum | 3/3 | Du vergleichst Widerspruch und Schweigen, wägst beide Seiten am Fall ab und nennst eine Änderung mit ihrer Richtung. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Sie nennt noch eine Möglichkeit: Finn könnte die Ausgrenzung unfair finden und gerade deshalb *nicht* mitlachen, um zu Luis zu halten. Eine Reaktion der Gruppe muss also nicht in die gewünschte Richtung wirken.\n- **C:** Ihre Frage lautet: „Was hat Ronjas Antwort an deinen Zweifeln geändert, wenn überhaupt?“ Deine erfüllt den Zweck auch. Diese fragt nur noch direkter nach der *Veränderung*.\n- **D:** Dort wiegen beide Gründe beispielhaft gleich schwer, weil Ronja die Anerkennung der Gruppe hinten nicht ersetzen kann. Dein Urteil, dass ihr Angebot etwas mehr wiegt, ist ebenso gut begründet.\n\nAls Nächstes schlage ich **„Einen Rollenkonflikt untersuchen“** vor. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6b96d30e-8289-5429-b785-fdeb56834f77"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Rollenkonflikt untersuchen**\n\nBisher ging es darum, was Gleichaltrige erwarten. Jetzt kommt dazu, dass **verschiedene Menschen zugleich** etwas von derselben Person wollen.\n\n**Ein Beispiel:** Beim Schulfest soll Mira in derselben halben Stunde mit ihrem Vater Kuchen verkaufen (versprochen), als Spielführerin das Aufwärmen ihrer Mannschaft leiten und bei der ersten Lesung ihrer Freundin Jule in der ersten Reihe sitzen.\n\n- **Soziale Rolle:** Mira ist Tochter, Spielführerin und Freundin. Zu jeder Rolle gehören Erwartungen anderer, wie sie sich verhalten soll.\n- **Rollenkonflikt:** Diese Erwartungen widersprechen sich, hier, weil Mira nicht an drei Orten zugleich sein kann.\n- **Damit umgehen:** nachfragen, worauf es den anderen ankommt, nach Ersatz oder einem Tausch suchen und abwägen, was schwerer wiegt. Eine Rolle hat nicht automatisch Vorrang.\n\nWenn dazu etwas unklar ist, frag gern. Sonst probier es an diesem Fall:\n\n### Wer bekommt die Jonglierbälle?\n\nIn der großen Pause gibt Tarek die Spielgeräte der Schule aus. Die Schülersprecherin hat mit ihm vereinbart, dass er die Gruppen in der Reihenfolge ihrer Anmeldung bedient. So kommt auch zum Zug, wer niemanden an der Ausgabe kennt.\n\nHeute hat sich die Zirkusgruppe zuerst für die einzige Kiste mit Jonglierbällen angemeldet. Sie braucht alle Bälle für ein neues Spiel. Danach hat sich die Theatergruppe angemeldet. Tarek spielt selbst in dieser Gruppe mit. Die anderen erwarten von ihm, dass er ihnen die Kiste für die letzte Probe vor dem Auftritt gibt. Beide Gruppen brauchen sie für die ganze Pause.\n\nDie Zirkusgruppe könnte ihr Spiel auch morgen ausprobieren. Dann hat sie allerdings weniger Zeit, es vor ihrem eigenen Auftritt zu üben. Nur wenn beide Gruppen zustimmen, dürfen sie ihre Plätze tauschen.\n\n**a)** Nenne Tareks zwei Rollen. Gib jeweils an, wer was von ihm erwartet und warum.\n\n**b)** Erkläre, warum Tarek in einen Rollenkonflikt gerät, obwohl er selbst die ganze Pause an der Ausgabe bleiben kann.\n\n**c)** Beide Anmeldungen bleiben bestehen. Trotzdem gibt Tarek die Kiste direkt an die Theatergruppe aus. Tarek hat die Vereinbarung mit der Schülersprecherin eingehalten. Erschließe, was vorher geschehen sein muss.\n\n**d)** Die Zirkusgruppe überlegt noch, ob sie tauschen soll. Nenne aus ihrer Sicht einen Grund dafür und einen dagegen. Begründe eine Entscheidung und nenne eine Bedingung, unter der sie anders ausfallen könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

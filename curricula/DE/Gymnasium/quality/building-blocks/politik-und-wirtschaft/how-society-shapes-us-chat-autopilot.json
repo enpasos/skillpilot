@@ -1,0 +1,1043 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "005ca41b-85bf-5461-aaa2-f7e2906e5203",
+ "label": "how-society-shapes-us",
+ "title": "Wie Gesellschaft Menschen prägt",
+ "taskId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+ "contentSha256": "sha256:5edd030af623c8888d5cd8599d9f097f4a7462a7bfa9f2b553040424af3b5cd6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback how-society-shapes-us: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:d06b11abfa422b19f7442770cecbd3555f04b7a4e3db0e10a5b5c191afdbda0b",
+   "sha256": "sha256:c9b1be592fc93822f3d5bc60e8a4fd1b85d5e75d2f1ad744e711e20ff8c9d745",
+   "bytes": 518319,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6c12dba9527e94fd03ca7c5ee30f4feb90a5b09aad568c73c73b955d09100d3d",
+    "rubricRevision": "sha256:fd6bc7803c6fa3c8be9e5080fbc6eff3ff067f6e0303871c3a23b21aab77390c",
+    "fingerprint": "sha256:84cba3844ec3a92fdb4a7bb90d65525d3e48789a510e1d07e87ba18263b4c5a2",
+    "passedAt": "2027-01-01T11:17:48.780269Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6c12dba9527e94fd03ca7c5ee30f4feb90a5b09aad568c73c73b955d09100d3d",
+    "rubricRevision": "sha256:fd6bc7803c6fa3c8be9e5080fbc6eff3ff067f6e0303871c3a23b21aab77390c",
+    "fingerprint": "sha256:84cba3844ec3a92fdb4a7bb90d65525d3e48789a510e1d07e87ba18263b4c5a2",
+    "passedAt": "2027-01-01T11:17:48.780269Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+   "toTitle": "Den Wandel der Familie untersuchen",
+   "to": {
+    "block": "families-and-the-state",
+    "unitId": "45dfa52c-17a6-58b2-802a-190e6f592a9a"
+   },
+   "turn": 14,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:14:19.905Z",
+   "endedAt": "2027-01-01T11:15:13.912Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:15:14.797Z",
+   "endedAt": "2027-01-01T11:17:56.039Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a84d7a40-4623-5f5f-629e-779c7fb235b7": "Soziales Handeln und Sozialisation erklären",
+  "d564fb83-27df-556d-80c8-316b0adbb30d": "Die Entwicklung einer Identität erklären",
+  "f2690da4-6a23-58ac-902c-c9d9a5244430": "Lebensstile mit dem Habitus erklären",
+  "e1e225d0-beb1-5aaa-9bb3-c2642868a29e": "Die ersten Wochen im Medizinstudium",
+  "64784ab9-d30e-50d23-67de-42f00bf7b7b8": "Den Wandel der Familie untersuchen",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.7834,
+  "learnerUsd": 0.1234,
+  "totalUsd": 0.9068
+ },
+ "startedAt": "2027-01-01T11:14:19.905Z",
+ "finishedAt": "2027-01-01T11:17:56.039Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**. Übe sie bitte in der Kartenansicht und schreib mir danach kurz „weiter“, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64784ab9-d30e-50d23-67de-42f00bf7b7b8"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "005ca41b-85bf-5461-aaa2-f7e2906e5203",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soziales Handeln und Sozialisation erklären\n\nEs geht darum, wie Gesellschaft Menschen prägt, und das zeigt sich schon in einer Küche:\n\n> Im Jugendtreff kocht Ivo zum ersten Mal mit. Die Suppe schmeckt ihm zu mild, und er greift nach dem Salz. Da sieht er, wie die anderen zu Nora schauen, die heute die Küche leitet. Er zieht die Hand zurück. Nora bemerkt sein Zögern und reicht ihm einen Löffel: „Was fehlt dir noch?“\n\n**Deine erste Idee:** Warum zieht Ivo wohl die Hand zurück, und woran richtet Nora ihr eigenes Handeln aus?\n\nDu musst noch keine Fachbegriffe verwenden. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir die Szene gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64784ab9-d30e-50d23-67de-42f00bf7b7b8"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Ivo zieht die Hand zurück, weil er an den Blicken der anderen merkt, dass hier Nora entscheidet und Nachsalzen ohne Fragen nicht okay wäre. Nora richtet sich nach Ivos Zögern: Sie deutet es so, dass ihm etwas fehlt und er sich nicht traut, und geht mit dem Löffel und ihrer Frage darauf ein.",
+   "coach": [
+    "Das trifft es gut. Du hast beide Richtungen erklärt: Ivo orientiert sich an den Blicken der Gruppe, Nora an seinem Zögern, das sie als Zeichen deutet.\n\nDazu die Fachbegriffe:\n- **Soziales Handeln** (Max Weber): Man orientiert sich beim eigenen Tun am Verhalten anderer. Auch bewusstes Unterlassen wie Ivos Zurückziehen zählt dazu.\n- **Norm:** eine Regel, die aus den Erwartungen anderer folgt, hier „Vor dem Nachsalzen fragt man die Küchenleitung“.\n- **Soziale Rolle:** die Erwartungen an eine bestimmte Stellung in der Gruppe, etwa an die Küchenleitung oder an die, die mithelfen.\n- **Sozialisation:** Beim Zusammenleben lernt man solche Normen und Rollen kennen. Man kann sie übernehmen, hinterfragen und auch verändern.\n\nJetzt bist du mit einer neuen Szene dran.\n\n### Wem gehört der nächste Zug?\n\nIn einem erfundenen Schachtreff spielen Jugendliche zu zweit. Andere schauen zu.\n\nAls Luis neu war, rief er einer Spielerin einen guten Zug zu. Ein Zuschauer legte den Finger auf die Lippen. Nach der Partie erklärte die Spielerin Luis, dass sie ihre Züge selbst finden möchte. Seitdem behält Luis seine Ideen beim Zuschauen für sich.\n\nHeute sieht er, wie die Spielerin Doro lange überlegt. Sie blickt zu ihm und fragt: „Siehst du einen Ausweg?“ Luis schaut erst zu ihrem Gegner Piet. Piet schüttelt den Kopf. Luis schweigt.\n\nNach der Partie schlägt Doro vor, künftig zwischen Übungspartien und Wettkämpfen zu unterscheiden. Bei einer Übungspartie soll man vor Beginn vereinbaren können, ob beide Seiten Tipps bekommen dürfen.\n\n**a)** Erkläre an Luis und Piet, wie sie ihr Handeln in der heutigen Szene aneinander ausrichten. Was lässt sich über Piets Grund nur vermuten?\n\n**b)** Formuliere die bisherige Norm. Erkläre, was die Gruppe von Zuschauenden und Spielenden erwartet und wie Luis das gelernt hat.\n\n**c)** Bei einer späteren Partie ruft Luis einen Zug zu. Beide Spielenden bedanken sich. Erschließe aus Doros Vorschlag, was sie vor der Partie vereinbart haben könnten. Erkläre, wie sich damit die Rolle der Zuschauenden ändert.\n\n**d)** Eine Besucherin sagt: „Die neue Regel gilt jetzt bestimmt im ganzen Schachtreff.“ Nenne einen Grund, warum die spätere Szene dafür noch kein Beleg ist. Beschreibe eine Beobachtung, die für eine gemeinsame neue Regel spräche.\n\nAntworte in deinen eigenen Worten, Stichpunkte in ganzen Gedanken reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Doro fragt Luis nach einem Ausweg. Bevor er antwortet, schaut er zu Piet, richtet sich also an dessen Reaktion aus. Piet schüttelt den Kopf und reagiert damit auf Luis' Blick und auf Doros Frage: Er signalisiert, dass Luis nichts sagen soll. Luis deutet das so und schweigt. Auch dieses bewusste Unterlassen ist soziales Handeln.\nÜber Piets Grund kann man nur vermuten: Vielleicht findet er Hilfe unfair, weil Doro dann einen Vorteil gegen ihn hätte. Vielleicht will er auch nur an die übliche Regel erinnern. Gesagt hat er dazu nichts.\n\n**b)** Die bisherige Norm ist: „Wer zuschaut, gibt während der Partie keine Tipps und behält seine Ideen für sich.“ Von den Zuschauenden wird erwartet, dass sie still sind und nicht eingreifen. Von den Spielenden wird erwartet, dass sie ihre Züge selbst finden.\nLuis hat das durch Sozialisation gelernt: Er hat einen Zug reingerufen, ein Zuschauer hat den Finger auf die Lippen gelegt, und danach hat ihm die Spielerin erklärt, warum sie das nicht möchte. Seitdem hält er sich daran. Dass er heute trotz Doros Frage erst zu Piet schaut, zeigt, dass er auch auf die Erwartung der anderen Seite achtet.\n\n**c)** Wahrscheinlich haben die beiden die Partie als Übungspartie festgelegt und vorher vereinbart, dass beide Seiten Tipps bekommen dürfen. Dafür spricht, dass sich beide bedanken. Sicher weiß man das aber nicht, weil die Vereinbarung selbst nicht beschrieben wird.\nDie Rolle der Zuschauenden ändert sich dann: In so einer Partie dürfen sie nicht mehr nur still zusehen, sondern auch beratend mithelfen. In Wettkämpfen oder ohne Absprache würde weiter gelten, dass sie schweigen. Die Rolle hängt also von der Art der Partie und der Vereinbarung ab. Das zeigt auch, dass man Normen nicht nur übernimmt, sondern verändern kann.\n\n**d)** Die spätere Szene zeigt nur eine Partie mit zwei Spielenden. Sie könnten das nur für sich so abgemacht haben, andere im Schachtreff kennen den Vorschlag vielleicht gar nicht oder lehnen ihn ab.\nFür eine gemeinsame Regel würde sprechen, wenn auch andere Paare, bei denen Doro und Luis nicht dabei sind, vor Übungspartien von sich aus klären, ob Tipps erlaubt sind, und die Zuschauenden sich daran halten. Noch deutlicher wäre es, wenn jemand Neuem das als Regel des Treffs erklärt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du hast gezeigt, wie Luis und Piet aufeinander reagieren, und Piets Motiv klar als Vermutung behandelt. Dass Piet damit „nichts sagen“ meint, ist genau genommen Luis' Deutung, allerdings eine naheliegende.\n- **b)** Du hast die Norm von den beiden Rollen unterschieden und nachgezeichnet, wie Luis sie gelernt hat.\n- **c)** Du hast die Vereinbarung vorsichtig erschlossen und gezeigt, dass sich die Rolle der Zuschauenden je nach Art der Partie ändert.\n- **d)** Stark ist deine Unterscheidung zwischen einer Absprache zu zweit und einer Regel, die andere von sich aus anwenden und an Neue weitergeben.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach geht es mit „Die Entwicklung einer Identität erklären“ weiter. Ist es für dich okay, so weiterzumachen, oder möchtest du noch bei einer Frage zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a84d7a40-4623-5f5f-629e-779c7fb235b7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel „Soziales Handeln und Sozialisation erklären“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls die jetzige Sitzung (24 Stunden gültig) dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir weitermachen: **1 Lernkarte** aus dieser Einheit ist heute fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f2690da4-6a23-58ac-902c-c9d9a5244430"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "005ca41b-85bf-5461-aaa2-f7e2906e5203",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "d564fb83-27df-556d-80c8-316b0adbb30d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Entwicklung einer Identität erklären\n\nEs geht darum, wie zwischen dem, was andere von dir erwarten, und dem, was du selbst willst, ein Bild von dir entsteht.\n\n**Ein Fall zum Einstieg:** Jannik fährt seit Jahren mit seiner Jugendgruppe Rad und ist meist als Erster oben am Berg. „Ich bin einer, der vorneweg fährt“, sagt er gern. Seine Freunde nennen ihn „unsere Lok“.\n\nHeute leitet er zum ersten Mal die Tour. Die Freunde wollen Tempo machen, aber eine neue Mitfahrerin bleibt unsicher an einer Abzweigung stehen. Jannik fährt mit ihr hinten und kommt als Letzter an. Auf dem Heimweg sagt er: „Heute war ich zum ersten Mal ein richtig guter Tourenleiter.“\n\n**Wie passt das zusammen?** Was glaubst du, was sich an Janniks Bild von sich selbst verändert hat und was gleich geblieben ist?\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f2690da4-6a23-58ac-902c-c9d9a5244430"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, gleich geblieben ist, dass Jannik sich als jemand sieht, der vorangeht und für die Gruppe wichtig ist, aber „vorne“ heißt für ihn jetzt nicht mehr nur der Schnellste sein, sondern auch Verantwortung für die anderen übernehmen. Dabei musste er wohl abwägen zwischen dem, was die Freunde von ihrer „Lok“ erwarten, und dem, was er als Tourenleiter selbst richtig fand.",
+   "coach": [
+    "Das ist eine gute erste Erklärung. Du siehst, was bleibt (er bringt die Gruppe voran), was sich verschiebt (von Schnelligkeit zu Verantwortung) und zwischen welchen Ansprüchen er abwägt.\n\nEin Baustein lohnt noch einen genaueren Blick: Ein Selbstbild entsteht nicht durch eine Entscheidung allein. Es kommt auch darauf an, was andere zurückmelden und wie man selbst das Erlebte deutet.\n\nProbier das jetzt selbstständig an einem neuen Fall:\n\n### Ein Kleid mit sichtbarer Naht\n\nIn einer erfundenen Schulgruppe näht Aylin Kostüme für eine Tanzaufführung. Bisher sagt sie über sich: „Ich bin diejenige, die jede Naht so gut versteckt, dass man sie nicht sieht.“ Die anderen bringen ihr oft Kleidungsstücke zum Ausbessern. „Bei dir sieht hinterher alles wieder aus wie neu“, sagt ihr Freund Tom.\n\nKurz vor der Aufführung reißt ein Kleid. Aylin könnte den Riss fast unsichtbar schließen. Sie würde aber gern einmal selbst ein Kostüm entwerfen. Sie schlägt der Tänzerin vor, mit einem leuchtenden Faden ein Muster um den Riss zu nähen. Die Tänzerin ist begeistert. Tom fragt: „Aber denken dann nicht alle, du könntest den Riss nicht ordentlich flicken?“\n\nNach der Aufführung bittet eine andere Tänzerin Aylin, ein Muster für ihr unbeschädigtes Kleid zu entwerfen. Aylin schreibt in ihr Heft: „Ich kann mehr, als etwas wieder so zu machen, wie es war.“\n\n**a)** Erkläre, wie die Aufträge der Gruppe und Toms Lob Aylins früheres Selbstbild gestützt haben.\n\n**b)** Welches Urteil des Publikums befürchtet Tom? Was möchte Aylin selbst, und was erfährst du über die tatsächliche Reaktion des Publikums?\n\n**c)** Erkläre, warum gerade der Auftrag für das unbeschädigte Kleid Aylins letzte Notiz verständlich macht. Formuliere einen weiteren Satz aus ihrer Sicht, der etwas vom früheren Selbstbild bewahrt.\n\n**d)** Angenommen, die zweite Tänzerin hätte nur gesagt: „Schön, dass das Kleid wieder hält.“ Erkläre, welche Deutung von Aylins Können dann weniger gut belegt wäre und warum sie trotzdem möglich bliebe.\n\nAntworte in deinen eigenen Worten, Stichsätze sind in Ordnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Gruppe bringt Aylin Sachen zum Ausbessern und zeigt ihr damit, dass sie von ihr vor allem das Reparieren erwartet. Toms Lob („wieder wie neu“) bestätigt, dass gutes Können bei ihr heißt, dass man die Arbeit nicht sieht. Diese Rückmeldungen passen zu ihrem Satz über die versteckten Nähte, und so wird er zu einem Teil ihres Selbstbilds.\n\n**b)** Tom befürchtet, dass das Publikum die sichtbare Naht als Notlösung sieht und denkt, Aylin könne nicht ordentlich flicken. Aylin möchte selbst etwas entwerfen, also zeigen, dass sie auch gestalten kann. Wie das Publikum tatsächlich reagiert hat, erfährt man nicht. Bekannt ist nur, dass die Tänzerin begeistert war und danach eine andere Tänzerin ein Muster wollte.\n\n**c)** Beim unbeschädigten Kleid gibt es nichts zu reparieren. Die Anfrage kann also nur ihrem Entwurf gelten und nicht ihrem Flicken. Damit bekommt sie von außen eine Bestätigung für die neue Seite, und das macht die Notiz „Ich kann mehr …“ verständlich.\nWeiterer Satz aus ihrer Sicht: „Ich arbeite immer noch so genau, dass eine Naht hält und unsichtbar sein kann, aber ich entscheide jetzt, wann man sie sehen soll.“\n\n**d)** Dann wäre weniger gut belegt, dass andere sie auch als Gestalterin sehen, weil sich das Lob nur auf das Halten, also das Reparieren, bezieht. Möglich bliebe diese Deutung trotzdem: Sie hat das Muster ja selbst entworfen und umgesetzt und kann das für sich als Gestalten deuten, auch wenn diese eine Person nichts dazu sagt. Aus dem Schweigen über das Muster folgt auch nicht, dass es ihr nicht gefällt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst! Du hast das Lernziel **„Die Entwicklung einer Identität erklären“** aus meiner Sicht erreicht, und es ist gespeichert.\n\n- **a)** Du zeigst, wie wiederholte Aufträge und Lob zusammen Aylins Selbstbild stützen.\n- **b)** Du trennst sauber zwischen Toms Befürchtung und dem, was man wirklich weiß: Die Reaktion des Publikums bleibt offen.\n- **c)** Dein Zusatzsatz verbindet Altes und Neues: Die Genauigkeit bleibt, und Aylin entscheidet jetzt selbst, wann man die Naht sieht.\n- **d)** Du unterscheidest, was schlechter belegt ist, von dem, was widerlegt wäre. Schweigen über das Muster ist keine Ablehnung.\n\nAls Nächstes käme **„Lebensstile mit dem Habitus erklären“**: warum Menschen beim selben Anblick auf ganz verschiedene Ideen kommen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Identität?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d564fb83-27df-556d-80c8-316b0adbb30d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebensstile mit dem Habitus erklären\n\n**Die Frage:** Liv und Aras dürfen einen leeren Innenhof ihrer Schule gestalten. Liv geht sofort zu alten Brettern am Zaun: „Daraus kriegen wir doch eine lange Bank hin!“ Aras setzt sich auf die Treppe: „Lasst uns erst hören, wo die Vögel sitzen.“\n\nLiv hilft seit Jahren in einer offenen Werkstatt. Dort wird aus Resten gebaut, und Lob gibt es für Dinge, die viele nutzen können. Aras geht oft mit einer Gruppe auf Vogelbeobachtung, in der man lange lauscht und genau beschreibt.\n\n**Warum fällt beiden beim selben Hof etwas anderes ein?** Und hätte Liv auch ganz anders reagieren können?\n\nSag gern, was du vermutest. Wenn dir der Begriff **Habitus** noch neu ist, erkläre ich ihn dir auch erst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Liv sieht in den Brettern gleich eine Bank, weil sie in der Werkstatt gelernt hat, aus Resten Nützliches für viele zu bauen, und Aras achtet auf die Vögel, weil er ans lange Lauschen und Beobachten gewöhnt ist. Liv hätte auch anders reagieren können, denn die Gewohnheit legt eine Idee nahe, zwingt sie aber nicht dazu. Den Begriff Habitus kenne ich noch nicht richtig, kannst du ihn mir an dem Fall erklären?",
+   "coach": [
+    "Du hast den Kern schon getroffen, dir fehlte vor allem der Name dafür.\n\n**Habitus** ist ein Begriff des Soziologen Pierre Bourdieu. Gemeint sind dauerhafte Neigungen, die man sich im sozialen Umfeld angeeignet hat: was man bemerkt, schön oder wichtig findet, wie man redet und was man sich für sich vorstellen kann. Das läuft meist, ohne dass man darüber nachdenkt.\n\n**Bei Liv** heißt das: In der Werkstatt erlebt sie immer wieder, dass Bauen aus Resten gelingt und Anerkennung bringt. Deshalb sieht sie im Hof nicht „alte Bretter“, sondern gleich „eine Bank“. Das zeigt sich an vier Stellen:\n\n| Spur | bei Liv |\n|---|---|\n| **Geschmack** | Ihr gefallen Möbel, denen man den Gebrauch ansieht. |\n| **Werte** | Gemeinsam etwas Brauchbares zu schaffen ist ihr wichtig. |\n| **Sprache** | Sie fordert direkt zum Ausprobieren auf. |\n| **Zukunftsplan** | Sie möchte eine eigene Werkstatt leiten. |\n\n**Und der Spielraum?** Wie du sagst: Der Habitus legt etwas nahe, er zwingt nicht. Dabei helfen zwei Fragen:\n\n1. **Welche Wege kommen ihr überhaupt in den Sinn?**\n2. **Welche kann sie wirklich gehen?** Liv kennt eine Frau, die ihr das Leiten einer Werkstatt zeigen kann. Für die Tierforschung kennt sie niemanden.\n\nNeue Erfahrungen können etwas öffnen: Aras lädt Liv in seine Gruppe ein, und sie entdeckt, dass sie gern Nistkästen baut und beobachtet, wer einzieht.\n\nNoch zwei Vorsichtspunkte: Dass gerade die Werkstatt Livs Geschmack geprägt hat, ist eine **begründete Vermutung**. Vielleicht ging sie auch dorthin, weil sie solche Möbel schon mochte. Und wie gut der Habitus Veränderungen erklärt, ist unter Fachleuten umstritten.\n\nHast du dazu Fragen, oder möchtest du den Begriff selbst an einem neuen Fall ausprobieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64784ab9-d30e-50d23-67de-42f00bf7b7b8"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich möchte den Begriff gern an einem neuen Fall ausprobieren.",
+   "coach": [
+    "Hier ist dein neuer Fall. Arbeite ihn selbstständig durch, Stichsätze sind in Ordnung.\n\n### Zwei Arten, ein Lied weiterzugeben\n\nEin erfundenes Jugendhaus plant einen Musikabend. Zwei Jugendliche aus derselben Straße stellen ihre Ideen vor.\n\n**Jasmin** singt seit ihrer Kindheit mit älteren und jüngeren Menschen im Viertel. Die Gruppe lernt Lieder nach Gehör. Wer ein Lied mitbringt, erzählt, bei welcher Gelegenheit es gesungen wurde. Die anderen freuen sich, wenn sie die vertraute Melodie wiedererkennen. Jasmin liebt gemeinsame Gesangsabende. „Weißt du noch, wie die erste Strophe ging?“ So beginnt sie oft. Sie möchte später einen offenen Singkreis leiten.\n\n**Oskar** tauscht seit Jahren mit anderen Jugendlichen selbst aufgenommene Klänge über das Internet aus. Besonders viel Anerkennung findet, wer aus vertrauten Geräuschen etwas Überraschendes macht. Oskar mag Musik, bei der man die Quelle der Klänge erst spät erkennt. „Was passiert, wenn wir das rückwärts abspielen?“ Er möchte einmal Musik für Hörspiele gestalten.\n\nJasmin bringt ein Lied mit, das ihr viel bedeutet. Oskar möchte eine Aufnahme davon in kurze Stücke zerlegen und neu zusammensetzen. Jasmin zögert. Beide haben Zeit, vor dem Musikabend gemeinsam eine Fassung zu erproben. Jasmin hat noch nie mit einem Tonprogramm gearbeitet. Oskar bietet ihr eine Einführung an.\n\n**Begriffe, die du dafür brauchst:**\n- Zur **Kultur** einer Gruppe gehören hier die Bedeutungen, Gewohnheiten und Ausdrucksformen, die Menschen miteinander teilen.\n- **Kulturelle Vielfalt** heißt, dass verschiedene solche Formen zusammenleben. Sie kann auch innerhalb eines Wohnviertels, einer Generation oder eines sozialen Milieus entstehen.\n- Ein **Milieu** ist ein Umfeld von Menschen mit ähnlichen Lebensbedingungen und Wertvorstellungen.\n- Für kulturelle Unterschiede muss niemand aus einem anderen Land zugewandert sein. Einen solchen Wechsel des Lebensmittelpunkts nennt man **Migration**.\n- Ein **interkultureller Dialog** entsteht, wenn Menschen mit unterschiedlichen kulturellen Erfahrungen einander erklären, was ihnen etwas bedeutet, und sich mit der Sicht der anderen auseinandersetzen. Das kann im Gespräch oder beim gemeinsamen Gestalten geschehen.\n\n### Aufgaben\n\n**a)** Erkläre mit dem Habitus für beide Jugendlichen den Zusammenhang zwischen wiederholten Erfahrungen, Geschmack, einem Wert, ihrer Art zu sprechen und ihrem Zukunftsplan.\n\n**b)** Ein Mitarbeiter sagt: „Die beiden wohnen in derselben Straße und sind etwa gleich alt. Wo soll da kulturelle Vielfalt sein?“ Prüfe seine Aussage an der Bedeutung, die ein vertrautes Lied für beide haben kann.\n\n**c)** Entwirf einen kurzen Dialog mit je zwei Äußerungen von Jasmin und Oskar. Beide sollen einen eigenen Grund nennen und auf den anderen eingehen. Beschreibe anschließend einen gemeinsamen Versuch. Nenne zwei Bedingungen, die es beiden ermöglichen, gleichberechtigt mitzuentscheiden.\n\n**d)** Beurteile, wie groß Jasmins Spielraum bei der Gestaltung des Abends ist. Wäge eine Schwierigkeit gegen eine konkrete neue Möglichkeit ab. Nenne eine Änderung der Bedingungen, unter der dein Urteil anders ausfiele."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Habitus bei beiden**\n\n| | Jasmin | Oskar |\n|---|---|---|\n| Wiederholte Erfahrung | singt seit der Kindheit mit Jüngeren und Älteren, lernt nach Gehör, Freude beim Wiedererkennen | tauscht seit Jahren Klänge im Netz, Anerkennung für Überraschendes |\n| Geschmack | vertraute Melodien, gemeinsames Singen | Klänge, deren Quelle man erst spät erkennt |\n| Wert | Erinnerung und Gemeinschaft weitergeben | Neues aus Vertrautem machen |\n| Sprache | „Weißt du noch …?“, knüpft an Gemeinsames an | „Was passiert, wenn …?“, lädt zum Experimentieren ein |\n| Zukunftsplan | offenen Singkreis leiten | Musik für Hörspiele gestalten |\n\nDie Erfahrungen und die Anerkennung legen diese Neigungen nahe, sie legen sie aber nicht fest. Dass genau diese Erfahrungen die Ursache sind, ist eine begründete Vermutung.\n\n**b) Aussage des Mitarbeiters**\n\nSie stimmt so nicht. Für Jasmin ist das Lied mit Anlässen und Menschen verbunden und soll wiedererkennbar bleiben. Für Oskar kann dasselbe Lied Material sein, aus dem etwas Überraschendes entsteht. Die beiden haben also verschiedene Bedeutungen und Gewohnheiten, auch bei gleicher Straße und gleichem Alter. Kulturelle Vielfalt braucht keine Migration. Wie verschieden die beiden insgesamt leben, weiß man daraus aber nicht.\n\n**c) Dialog**\n\n- Jasmin: „Ich zögere, weil ich mit dem Lied Abende mit den Älteren verbinde. Wenn man es zerschneidet, erkennt es vielleicht keiner mehr. Was reizt dich daran?“\n- Oskar: „Mich reizt, dass man bei etwas Vertrautem neu hinhört. Ich will dir deine Erinnerung aber nicht wegnehmen. Welche Stelle muss unbedingt erkennbar bleiben?“\n- Jasmin: „Die erste Strophe, weil alle da mitsingen. Beim Nachspiel kann ich mir Experimente vorstellen, wenn du mir zeigst, wie das Programm geht.“\n- Oskar: „Gut, dann bleibt die Strophe ganz, weil sie dir wichtig ist. Du schneidest selbst mit, und ich erkläre es dir. Erzählst du mir, wann man das Lied gesungen hat?“\n\nGemeinsamer Versuch: Jasmin singt die erste Strophe live und erzählt kurz den Anlass. Danach bauen beide aus Teilen der Aufnahme ein Nachspiel. Am Ende hören sie es an und ändern, was einem nicht passt.\n\nBedingungen:\n1. Jasmin bekommt vorher die Einführung und bedient das Programm auch selbst.\n2. Beide können zu jedem Teil Nein sagen, und die Fassung wird nur gespielt, wenn beide zustimmen. Die Originalaufnahme bleibt erhalten.\n\n**d) Jasmins Spielraum**\n\nIch halte ihn für ziemlich groß. Die Schwierigkeit ist, dass sie das Tonprogramm nicht kennt. Dadurch könnte Oskar praktisch allein entscheiden. Dagegen steht, dass es Zeit zum Proben gibt und Oskar eine Einführung anbietet. So kann sie zum Beispiel selbst auswählen, welche Teile geschnitten werden, und einen neuen Ausdruck ausprobieren. Außerdem kennt sie das Lied und seine Geschichte am besten.\n\nAnders wäre mein Urteil, wenn der Musikabend schon morgen wäre und keine Zeit für die Einführung bliebe. Dann wäre ihr Spielraum beim Bearbeiten klein. Sie könnte zwar noch ablehnen oder das Lied nur singen, aber nicht wirklich mitgestalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst! Du hast **„Lebensstile mit dem Habitus erklären“** aus meiner Sicht erreicht, und es ist gespeichert.\n\n- **a)** Du führst für beide alle Spuren von der Erfahrung bis zum Zukunftsplan durch. Du sagst auch richtig, dass die Erklärung eine Vermutung bleibt.\n- **b)** Du widerlegst den Mitarbeiter an der Bedeutung des Liedes und ziehst zugleich die Grenze dessen, was man daraus schließen kann.\n- **c)** Die beiden gehen wirklich aufeinander ein, und deine Bedingungen sichern, dass Jasmin mitentscheiden kann.\n- **d)** Du wägst ab und zeigst, wann dein Urteil kippen würde.\n\nEin Tipp: Die Tabelle gibt einen guten Überblick. In einer Erklärung wird der Zusammenhang noch deutlicher, wenn du die Spalten mit „weil“ und „deshalb“ in Sätzen verknüpfst.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Die ersten Wochen im Medizinstudium“** (höchstens 12 Punkte). Sie läuft wie eine Klausur: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Habitus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2690da4-6a23-58ac-902c-c9d9a5244430",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die ersten Wochen im Medizinstudium\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich weder Hinweise noch Rückmeldungen.\n\n---\n\n**Material aus einem erfundenen Studiengang**\n\nPaula und Ines beginnen ein Medizinstudium. Im Seminar besprechen Studierende mit einem Leiter gemeinsam fachliche Fragen.\n\n**Vor dem Studium**\n\nPaulas Eltern sind Ärztin und Arzt. Beide forschen. Bei ihren gemeinsamen Denkrätseln zu Hause lobten sie mutige Einfälle. Oft fragte jemand „Was wäre, wenn …?“ Paula besuchte mit ihnen regelmäßig ein Labor. Sie liebt Geschichten mit offenem Ende und möchte selbst forschen.\n\nInes studiert als Erste ihrer Familie. Seit Jahren schreibt sie mit ihrem Onkel Wanderhefte. Nach jeder Probewanderung überarbeiten sie unklare Stellen. Ines mag Bücher mit übersichtlichen Anleitungen. Oft fragt sie „Was heißt das ganz praktisch?“ Später möchte sie Menschen in einer ärztlichen Sprechstunde beraten.\n\n**Aus dem Seminarprotokoll**\n\nInes schweigt zunächst aus Sorge, sich mit einer unsicheren Antwort zu blamieren. Paula beginnt „Was wäre, wenn …?“ Der Leiter lobt sie dafür, eine Vermutung früh zur Diskussion zu stellen. Beim nächsten Treffen beginnt Ines genauso. Sie schlägt vor, zu jeder Vermutung festzuhalten, wie man sie prüfen könnte. Die Gruppe vereinbart für künftige Sitzungen, dass Studierende zu jeder eigenen Vermutung auch eine Möglichkeit zur Prüfung vorschlagen. Wer das Seminar leitet, hält den Vorschlag fest.\n\n**Aus Ines’ Heft**\n\n„Bisher hielt ich mich für zu zaghaft für solche Gespräche. Die anderen erwarten, dass ich mitrate. Ich will aber niemandem etwas Ungeprüftes als sicher verkaufen. Heute bat mich Paula, ihren nächsten Einfall mit ihr zu prüfen.“\n\n**Die Projektwahl**\n\nIm Labor könnte Paula sofort mitarbeiten. Beim Hochschulradio gefiel ihr ein Probetag. Dort bräuchte sie eine Einführung, die eine der wenigen Projektwochen dauert. Beide Projekte haben Platz. Die Leiterin plant heute die erste Woche. Sie darf Paula heute dem Labor zuteilen oder sie morgen selbst wählen lassen.\n\n---\n\n**A.** Erkläre an der Reaktion des Seminarleiters auf Paula und am späteren Verhalten von Ines, wie sich die Beteiligten im Sinne Max Webers aneinander orientieren. Formuliere eine mögliche Norm, die Ines aus der Szene ableiten kann. Erkläre, wie sie diese Norm übernimmt und wie die Vereinbarung auf ihren Vorschlag hin die Erwartungen an die Rollen von Studierenden und Seminarleitung verändert. Erkläre an Ines’ anfänglichem Schweigen, worauf es für Weber ankommt. Nenne ihre konkrete Befürchtung.\n\n**B.** Entwickle aus Ines’ Notiz ein mögliches neues Selbstbild. Erkläre dazu, wie ihr früheres Urteil über sich selbst, die Erwartung der anderen und ihr eigener Anspruch zusammenwirken. Zeige, warum gerade Paulas Bitte für die Veränderung wichtig sein könnte. Formuliere zum Schluss eine Frage an Ines, mit der sich prüfen ließe, ob sie sich inzwischen auch in Gesprächen außerhalb des Seminars so sieht.\n\n**C.** Erkläre mit Bourdieus Begriff des Habitus, wie Paulas frühere Erfahrungen ihren Geschmack, einen Wert, ihre typische Frage und ihren Berufswunsch nahegelegt haben könnten.\nGehe bei Ines rückwärts vor. Schließe aus ihrem Geschmack, ihrer typischen Frage und ihrem Berufswunsch auf einen Wert, der die drei verbindet. Welche wiederholte Rückmeldung beim Schreiben der Wanderhefte könnte diesen Wert gestärkt haben?\nEine andere Erklärung lautet „Ines mochte klare Anleitungen schon vorher. Deshalb wollte sie an den Heften mitarbeiten.“ Erkläre, welche Angabe über die Arbeit an den Heften deine Vermutung stützt und warum die andere Erklärung möglich bleibt. Nenne eine Beobachtung aus der Zeit vor dem ersten Heft, die für eine solche frühere Vorliebe spräche.\n\n**D.** Die Projektleiterin sagt „Bei dieser Herkunft steht Paulas Weg ohnehin fest. Ich teile sie gleich dem Labor zu.“ Prüfe die Behauptung mit dem Begriff des Habitus. Begründe anhand der tatsächlich verfügbaren Möglichkeiten, wie groß Paulas Spielraum ist. Entscheide dann, ob die Leiterin Paula dem Labor zuteilen oder ihr die Wahl lassen soll. Vergleiche, wie sicher die Leiterin in beiden Fällen mit Paulas Mitarbeit im Labor ab der ersten Woche planen kann. Wäge diesen Gesichtspunkt gegen Paulas Selbstbestimmung ab. Stütze beide Gründe auf das Material und erkläre, welcher schwerer wiegt. Nenne eine Änderung der Bedingungen, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Weber: sich aneinander orientieren**\n\n- **Leiter und Paula:** Paula sagt ihre Vermutung in die Runde, also an die anderen gerichtet. Der Leiter reagiert darauf mit Lob, und zwar dafür, dass sie früh etwas zur Diskussion stellt. Damit zeigt er auch den anderen, was er erwartet.\n- **Ines:** Beim nächsten Treffen beginnt sie genauso. Sie richtet ihr Handeln also an dem aus, was bei Paula passiert ist, und an der Reaktion, die sie selbst erwarten kann.\n- **Mögliche Norm:** „Im Seminar soll man Vermutungen äußern, auch wenn sie noch nicht sicher sind.“\n- **Übernahme:** Ines benutzt „Was wäre, wenn …?“, ergänzt aber ihren eigenen Anspruch, dass festgehalten wird, wie man die Vermutung prüfen kann. Sie übernimmt die Norm also und verändert sie dabei.\n- **Rollen:** Von Studierenden wird jetzt erwartet, dass sie nicht nur vermuten, sondern auch einen Prüfweg vorschlagen. Von der Seminarleitung wird erwartet, dass sie diesen Vorschlag festhält.\n- **Schweigen:** Für Weber kommt es darauf an, dass das Verhalten einen Sinn hat, den die Person damit verbindet, und sich am Verhalten anderer orientiert. Auch Unterlassen kann soziales Handeln sein. Ines schweigt, weil sie befürchtet, sich vor den anderen mit einer unsicheren Antwort zu blamieren.\n\n**B. Selbstbild**\n\n- **Mögliches neues Selbstbild:** „Ich bin jemand, der in solchen Gesprächen mitreden kann, gerade weil ich sorgfältig prüfe.“\n- **Zusammenwirken:** Früher hielt sie sich für zu zaghaft. Die anderen erwarten, dass sie miträt. Sie selbst will nichts Ungeprüftes als sicher verkaufen. Mit dem Prüfvorschlag kann sie die Erwartung erfüllen, ohne ihren Anspruch aufzugeben. Was sie für Zaghaftigkeit hielt, kann sie jetzt als Sorgfalt deuten.\n- **Paulas Bitte:** Paula war diejenige, die für ihre Einfälle gelobt wurde. Wenn gerade sie Ines um eine Prüfung bittet, zeigt das, dass Ines' Art gebraucht wird. Das ist eine Rückmeldung von außen, die das neue Bild stützen kann. Sicher ist die Veränderung damit aber nicht.\n- **Frage an Ines:** „Wenn du außerhalb des Seminars, zum Beispiel mit deinem Onkel oder Freunden, über etwas Unsicheres redest: Sagst du dann eine Vermutung, und wann hast du das zuletzt getan?“\n\n**C. Habitus**\n\n**Paula:** Zu Hause wurden mutige Einfälle immer wieder gelobt, und sie war regelmäßig im Labor. Das könnte ihren Geschmack (Geschichten mit offenem Ende), einen Wert (Neugier und mutiges Fragen), ihre typische Frage („Was wäre, wenn …?“) und ihren Berufswunsch (forschen) nahegelegt haben.\n\n**Ines, rückwärts:** Übersichtliche Anleitungen, „Was heißt das ganz praktisch?“ und der Wunsch, Menschen zu beraten, lassen sich durch einen gemeinsamen Wert verbinden: Wissen soll für andere verständlich und anwendbar sein.\n\n- **Mögliche Rückmeldung:** Nach einer Überarbeitung sagt der Onkel oder eine Testperson: „Jetzt findet man den Weg, ohne nachfragen zu müssen.“ Diese Rückmeldung ist von mir angenommen, sie steht nicht im Material.\n- **Stützende Angabe:** Nach jeder Probewanderung wurden unklare Stellen überarbeitet, und das seit Jahren. Ines hat also wiederholt erlebt, dass es auf Klarheit in der Praxis ankommt.\n- **Andere Erklärung:** Sie bleibt möglich, weil wir nicht wissen, wie Ines vor den Heften war. Vielleicht hat die Vorliebe sie erst zum Mitmachen gebracht, und die Arbeit hat sie dann verstärkt.\n- **Beobachtung, die dafür spräche:** Schon vor dem ersten Heft hat sie zum Beispiel bei Spielen von sich aus die Regeln als Schritt-für-Schritt-Liste aufgeschrieben.\n\n**D. Paulas Projektwahl**\n\n**Behauptung:** Sie stimmt so nicht. Der Habitus legt Neigungen nahe, er legt den Weg aber nicht fest. Paulas Herkunft macht das Labor naheliegend, trotzdem hat ihr der Probetag beim Radio gefallen.\n\n**Spielraum:** Er ist echt, aber begrenzt. Beide Projekte haben Platz, und die Leiterin darf sie morgen wählen lassen. Beim Radio kostet die Einführung allerdings eine der wenigen Projektwochen, während sie im Labor sofort mitarbeiten könnte.\n\n**Entscheidung:** Die Leiterin soll Paula morgen selbst wählen lassen.\n\n**Planungssicherheit:**\n- Teilt sie heute zu, kann sie ziemlich sicher damit planen, dass Paula ab der ersten Woche im Labor arbeitet. Wie motiviert Paula dann ist, weiß man aber nicht.\n- Lässt sie Paula wählen, weiß sie das heute noch nicht. Wählt Paula das Radio, fällt sie im Labor für die erste Woche und auch danach aus, und die Planung muss angepasst werden.\n\n**Abwägung:** Für die Zuteilung spricht, dass die Leiterin heute plant und Paula im Labor sofort anfangen kann. Für die Wahl spricht, dass Paula beide Möglichkeiten offenstehen und ihr das Radio beim Probetag gefallen hat. Die Selbstbestimmung wiegt für mich schwerer, weil es um Paulas eigenes Projekt in einer knappen Zeit geht und die Unsicherheit nur bis morgen dauert. Die Einführungswoche ist ein Nachteil, den vor allem sie selbst trägt und deshalb selbst abwägen kann.\n\n**Andere Entscheidung:** Wenn der Laborplatz bis morgen verloren ginge, falls er heute nicht fest vergeben wird, und das Radio noch keinen sicheren Platz hätte, würde ich heute dem Labor zuteilen. Sonst stünde Paula am Ende vielleicht ohne Projekt da.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 11,5 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung **„Die ersten Wochen im Medizinstudium“** ist damit aus meiner Sicht geschafft und gespeichert.\n\n| Teil | Punkte | Was trägt |\n|---|---|---|\n| **A** Weber und Rollen | 3 / 3 | Du erklärst das Schweigen als soziales Handeln, nennst die Befürchtung, leitest eine Norm ab und zeigst die neuen Erwartungen an beide Rollen. |\n| **B** Selbstbild | 2,5 / 3 | Das Zusammenwirken und die Bedeutung von Paulas Bitte sind überzeugend. Abzug nur bei der Frage. |\n| **C** Habitus | 3 / 3 | Du kennzeichnest die Rückmeldung als Annahme, vergleichst beide Erklärungen und nennst eine passende frühere Beobachtung. |\n| **D** Projektwahl | 3 / 3 | Du prüfst den Spielraum, vergleichst die Planungssicherheit, wägst ab und nennst eine Bedingung für eine andere Entscheidung. |\n\n**Der halbe Punkt in B:** Deine Frage zielt darauf, ob und wann Ines eine Vermutung sagt, also auf ihr Verhalten. Gesucht war, ob sie sich inzwischen **so sieht**. Besser wäre zum Beispiel: „Siehst du deine Vorsicht auch außerhalb des Seminars als etwas, womit du anderen weiterhelfen kannst?“\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Dort heißt das neue Selbstbild: „Ich bin vorsichtig und kann gerade deshalb ein Gespräch voranbringen.“ Das ist sehr nah an deinem.\n- **C:** Als Ines' verbindender Wert wird „anderen verlässlich helfen“ genannt. Dein „Wissen verständlich und anwendbar machen“ ist genauso gut begründet.\n- **D:** Auch die Zuteilung zum Labor wäre mit guter Begründung möglich gewesen. Es zählt die Abwägung, nicht das Ergebnis.\n\nAls Nächstes sind **9 Lernkarten** fällig, danach käme **„Den Wandel der Familie untersuchen“**. Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+      "expectedStateVersion": 14,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1e225d0-beb1-5aaa-9bb3-c2642868a29e",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64784ab9-d30e-50d23-67de-42f00bf7b7b8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 20.5
+   }
+  }
+ ]
+}

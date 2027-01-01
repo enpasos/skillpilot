@@ -1,0 +1,1212 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "fa795d27-8efc-5ec1-939e-90599e97ce09",
+ "label": "who-does-what-at-federal-level",
+ "title": "Wer im Bund wofür zuständig ist",
+ "taskId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+ "contentSha256": "sha256:5bc6d5d6c1fdf0c1c91317890f6d118753da431209b37e828f892ede5d50bbd1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:07b04866c5d646cc8c52d8a1c36cd6ae02c2195c81bac175f94d36b2aa040754",
+   "sha256": "sha256:d04802245b20574e0e72d468736332820ac83e38eb76d4694bd31377fe738a4a",
+   "bytes": 484908,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+   "chosenBy": "backend",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+     "completed": true,
+     "turn": 85,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+     "completed": true,
+     "turn": 90,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+     "completed": true,
+     "turn": 94,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 86,
+   "conversation": 15,
+   "stoppedAtGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 87,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:427f8e9ba911769871fef7a05f6c5e3dd0f4040fe71e1fe765e647a6301db613",
+    "rubricRevision": "sha256:391802ba28c204b31d93d4c46a60b2c1ba9d046d96b62de65015daeee6360a5c",
+    "fingerprint": "sha256:6dfa4f1e0303fff04ef8e2b6a91709e5669fabd334ffbe23676e3262f0970e35",
+    "passedAt": "2027-01-01T11:38:41.478183Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 96,
+   "taskCoverage": 1,
+   "handedInTurn": 97,
+   "evaluatedInTurn": 97,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 97,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 97,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:427f8e9ba911769871fef7a05f6c5e3dd0f4040fe71e1fe765e647a6301db613",
+    "rubricRevision": "sha256:391802ba28c204b31d93d4c46a60b2c1ba9d046d96b62de65015daeee6360a5c",
+    "fingerprint": "sha256:6dfa4f1e0303fff04ef8e2b6a91709e5669fabd334ffbe23676e3262f0970e35",
+    "passedAt": "2027-01-01T11:38:41.478183Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+   "toTitle": "Den Weg eines Gesetzes verfolgen",
+   "to": {
+    "block": "how-a-bill-becomes-law",
+    "unitId": "3dacfa0f-bc24-5b14-a22a-df9301fd181d"
+   },
+   "turn": 97,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 85,
+   "goalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 96,
+   "goalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 97,
+   "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:34:51.136Z",
+   "endedAt": "2027-01-01T11:35:36.794Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:35:38.053Z",
+   "endedAt": "2027-01-01T11:38:48.140Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d90f7a32-8a1e-547d-b931-e1a3c78a7fef": "Aufgaben der Verfassungsorgane zuordnen",
+  "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69": "Regierungsbildung und Kanzlerwechsel erklären",
+  "10b11b2b-b0d2-5186-8fb2-6d260f04cb52": "Kontrollrechte der Opposition erklären",
+  "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366": "Der Jugendpass des Bundes sorgt für Streit",
+  "74eafd84-48d0-51a4-9123-874d1c5b18c2": "Den Weg eines Gesetzes verfolgen",
+  "bb1da5d0-12d8-520f-9d01-631f686e2d6b": "Freie Fahrt und späte Busse im Modellland",
+  "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4": "Aufgaben und Organe eines Landes erklären",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.8927,
+  "learnerUsd": 0.1466,
+  "totalUsd": 1.0393
+ },
+ "startedAt": "2027-01-01T11:34:51.136Z",
+ "finishedAt": "2027-01-01T11:38:48.140Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Programme**\n\nWer kostenlos fahren soll:\n- **Dünenweg:** alle. Ziel ist, dass mehr Menschen das Auto stehen lassen.\n- **Bergwiese:** nur Menschen mit wenig Geld. Ziel ist, dass niemand wegen des Fahrpreises auf eine Ausbildungsstelle verzichten muss.\n- **Quellenhof:** niemand, alle zahlen weiter. Mit den Einnahmen sollen Busse häufiger fahren, damit der Umstieg vom Auto attraktiver wird.\n\n**Dünenweg und Quellenhof** haben dasselbe Ziel (weniger Autofahrten, mehr Busnutzung), aber verschiedene Mittel: Die eine setzt auf den Preis null, die andere auf ein besseres Angebot.\n\nOffene Frage zu Bergwiese: Wer gilt als Mensch mit wenig Geld, und wie muss man das nachweisen?\n\n**B. Quellenhof**\n\nDie zusätzlichen Fahrten verbinden zwei Anliegen:\n1. Jugendliche sollen nach dem Abendtraining heimkommen. Das wurde beim offenen Treffen berichtet, danach haben die Mitglieder die Abendfahrten ins Programm genommen.\n2. Mehr Menschen sollen vom Auto umsteigen. Das steht im Programm (häufigere Busse).\n\nJemand könnte trotzdem Dünenweg vorziehen, wenn die Busse für seine Wege schon oft genug fahren und ihn nur der Preis abhält. Zum Beispiel pendelt er tagsüber auf einer gut bedienten Strecke, und die Fahrkarten sind ihm teurer als das Auto. Dann bringen ihm zusätzliche Abendbusse wenig, kostenloses Fahren aber viel.\n\nDie Mehrheit für Freitagabende belegt **nicht**, dass es auch für jeden Abend eine gab. Ada sagt, eine Mehrheit bekamen sie **erst**, als sie sich auf Freitage geeinigt hatten. Das ist ein Kompromiss.\n\n**C. K, L, M**\n\n- **K ist eine Partei:** Sie will auf Dauer in mehreren Politikfeldern mitbestimmen (auch Schulpolitik) und tritt mit eigenen Kandidierenden zur Parlamentswahl an.\n- **L ist ein Verband:** Sie vertritt dauerhaft die Interessen ihrer Mitgliedsvereine und verhandelt für sie mit den Bahnbetrieben.\n- **M ist eine Bürgerinitiative:** Sie hat sich nur für ein Anliegen auf einer Strecke zusammengefunden, und alle, die das wollen, können mitmachen.\n\nWerden Kandidierende von K gewählt, entscheiden sie im Parlament über Gesetze und Fragen für das ganze Land mit. Sie sind den Wählerinnen und Wählern verantwortlich, nicht nur der eigenen Partei, und müssen sich bei der nächsten Wahl wieder stellen. Sie entscheiden nach ihrem Gewissen.\n\nL vertritt die Interessen der beigetretenen Radvereine. M vertritt die Interessen derer, die mitmachen und mehr Fahrradplätze auf der Apfeltal-Strecke wollen.\n\n**Änderung bei M:** Jetzt passt **Verband** besser, weil M dauerhaft, für Mitgliedsvereine und auf mehreren Strecken verhandelt. Die frühere Einordnung war trotzdem richtig, weil man nach der damaligen Arbeit einordnet: ein einzelnes, örtlich begrenztes Anliegen, offen für alle.\n\nEin weiteres Mittel für alle drei: vor der Entscheidung das Gespräch mit Abgeordneten suchen.\n\n**D. Bushaltestelle**\n\nDie Behauptung stimmt nicht. Eigene Abgeordnete braucht man nicht, um Abgeordnete zu informieren. Der Verband hat morgen einen Gesprächstermin, und die Initiative kann ihre Berichte an alle Abgeordneten schicken. Beide können also helfen, auch wenn keine selbst abstimmen kann und der Erfolg nicht sicher ist.\n\n- **Vorteil Verband:** Er hat einen festen Termin und kann direkt reden und auf Rückfragen antworten. Er kennt aber nur die Arbeitswege seiner Mitglieder.\n- **Vorteil Initiative:** Sie hat Berichte von Jugendlichen, Berufstätigen und älteren Menschen und erreicht alle Abgeordneten. Ohne Termin kann es aber sein, dass die Berichte nicht gelesen werden.\n\n**Empfehlung:** zuerst zur **Initiative**. Die Jugendlichen wollen, dass möglichst viele unterschiedliche Gründe bekannt werden, und die hat nur die Initiative. Das wiegt hier schwerer als der Termin, weil sie die Berichte noch vor der Abstimmung nächste Woche an alle schicken kann. Beim Verband kämen bisher nur die morgendlichen Arbeitswege vor.\n\n**Gemeinsamer Schritt:** Die Initiative gibt dem Verband noch heute eine kurze Zusammenfassung ihrer Berichte (mit Einverständnis der Befragten), der Verband legt sie morgen beim Termin vor, und die Initiative schickt sie zusätzlich an alle Abgeordneten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nAus meiner Sicht hast du **„Freie Fahrt und späte Busse im Modellland“** gemeistert, und das ist gespeichert.\n\n**A. Programme: 3 / 3**\n- Du hast für alle drei Parteien gezeigt, wer kostenlos fährt und welches Ziel dahintersteht.\n- Du hast das gemeinsame Ziel von Dünenweg und Quellenhof richtig von den unterschiedlichen Mitteln getrennt.\n- Deine Frage zum Nachweis bei Bergwiese ist eine echte Lücke im Programm. Die Musterlösung fragt stattdessen, wie Dünenweg die fehlenden Einnahmen ersetzen will.\n\n**B. Quellenhof: 3 / 3**\n- Du hast Programm und Archiv verbunden: Heimweg nach dem Training und Umstieg vom Auto.\n- Dein Pendlerbeispiel zeigt gut, wann der Preis mehr zählt als das Angebot.\n- Richtig erkannt: Die Mehrheit für Freitage sagt nicht, dass es eine für jeden Abend gab. Adas „erst“ ist dafür der Beleg.\n\n**C. Gruppen: 3 / 3**\n- Alle Zuordnungen und der Wechsel bei M sind gut begründet. Du hast erkannt, dass sich Auftrag und Arbeitsweise geändert haben, auch wenn das Thema gleich bleibt.\n- Das Gespräch mit Abgeordneten passt als weiteres Mittel. Die Musterlösung nennt eine öffentliche Diskussion.\n\n**D. Bushaltestelle: 3 / 3**\n- Du hast die Behauptung widerlegt, beide Vorteile abgewogen und deine Wahl mit dem Anliegen und dem Zeitdruck begründet.\n- Laut Musterlösung wäre auch der Verband vertretbar, weil sein Termin sicher stattfindet.\n- Dein gemeinsamer Schritt ist sehr konkret, und du hast sogar an das Einverständnis der Befragten gedacht.\n\nAls Nächstes ist **„Aufgaben der Verfassungsorgane zuordnen“** dran.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+      "expectedStateVersion": 41,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben der Verfassungsorgane zuordnen\n\nEs geht darum, wer im Bund was entscheiden darf, und das mit dem Grundgesetz (GG) zu begründen.\n\n**Ein erfundener Fall:** Ein Probeabo für Spiele kostet anfangs nichts, danach wird jeden Monat Geld abgebucht. Die Bundeskanzlerin will, dass der spätere Monatspreis vor dem letzten Klick deutlich zu sehen ist.\n\n**Zwei Auszüge aus dem GG:**\n\n- **Art. 65:** „Der Bundeskanzler bestimmt die Richtlinien der Politik und trägt dafür die Verantwortung.“\n- **Art. 77 Abs. 1:** „Die Bundesgesetze werden vom Bundestage beschlossen.“\n\n**Deine erste Idee:** Kann die Kanzlerin die Preisanzeige allein zum Gesetz machen? Begründe kurz mit den Auszügen: Was darf sie, und was darf der Bundestag?\n\nDu musst noch nicht sicher sein. Wenn du lieber erst eine Erklärung zu den Verfassungsorganen möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei schon gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, die Kanzlerin kann das nicht allein zum Gesetz machen: Nach Art. 65 bestimmt sie nur die Richtlinien der Politik, also die Richtung, aber Bundesgesetze beschließt nach Art. 77 Abs. 1 der Bundestag. Sie könnte also wollen, dass der Preis deutlich angezeigt wird, doch zum Gesetz wird das erst, wenn der Bundestag es beschließt.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast die **Richtung vorgeben** (Kanzlerin) klar vom **Gesetz beschließen** (Bundestag) getrennt und beides mit dem passenden Artikel belegt.\n\nJetzt ein neuer Fall mit mehr Beteiligten.\n\n**Fall (erfunden):** Der Bundestag beschließt ein Gesetz, nach dem Händler kaputte Elektrogeräte zur Reparatur annehmen müssen. Das Gesetz braucht keine Zustimmung des Bundesrates. Der Bundesrat ist trotzdem dagegen.\n\n**Aus dem GG (gekürzt):**\n\n- **Art. 77 Abs. 3 und 4:** Ist die Zustimmung des Bundesrates nicht erforderlich, kann er gegen ein beschlossenes Gesetz Einspruch einlegen, nachdem ein Vermittlungsverfahren stattgefunden hat. Der Bundestag kann den Einspruch mit der nötigen Mehrheit zurückweisen.\n- **Art. 82 Abs. 1:** Die zustande gekommenen Gesetze werden vom Bundespräsidenten nach Gegenzeichnung ausgefertigt.\n- **Zum Bundesverfassungsgericht (sinngemäß):** Es entscheidet auf bestimmte Anträge, ob ein Bundesgesetz mit dem Grundgesetz vereinbar ist.\n\n**Deine Aufgabe:**\n\n1. Der Bundesrat sagt: „Wir sind dagegen, also ist das Gesetz gescheitert.“ Stimmt das? Vergleiche seine Befugnis mit der des Bundestages.\n2. Später unterschreibt der Bundespräsident das Gesetz. Ein Mitschüler meint: „Damit hat der Präsident entschieden, dass es diese Reparaturpflicht geben soll.“ Was sagst du dazu?\n3. Nun meint eine Landesregierung, das Gesetz verstoße gegen das Grundgesetz. Wer kann das verbindlich entscheiden, und worin unterscheidet sich diese Entscheidung von der des Bundestages?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nein, das stimmt nicht. Weil das Gesetz keine Zustimmung braucht, kann der Bundesrat nach Art. 77 nur Einspruch einlegen, und zwar erst nach einem Vermittlungsverfahren. Damit bremst er das Gesetz, aber der Bundestag kann den Einspruch mit der nötigen Mehrheit zurückweisen, und dann kommt es trotzdem zustande. Der Bundestag hat hier also das letzte Wort. Bei einem Gesetz mit Zustimmungspflicht wäre das anders.\n\n2. Das sehe ich nicht so. Dass es die Reparaturpflicht geben soll, hat der Bundestag mit seinem Beschluss entschieden. Der Präsident fertigt nach Art. 82 das zustande gekommene Gesetz aus, nach der Gegenzeichnung. Er bestätigt damit sozusagen offiziell das fertige Gesetz, wählt aber nicht den Inhalt aus. Ob er die Unterschrift auch mal verweigern darf, z. B. wenn das Gesetz gegen das GG verstößt, weiß ich nicht genau.\n\n3. Verbindlich entscheidet das das Bundesverfassungsgericht, wenn die Landesregierung einen Antrag stellt. Das Gericht prüft nur, ob das Gesetz mit dem Grundgesetz vereinbar ist. Der Bundestag entscheidet dagegen politisch, ob er so eine Regel haben will. Das Gericht fragt also nicht, ob die Reparaturpflicht eine gute Idee ist, und wird auch nicht von selbst tätig.",
+   "coach": [
+    "**Alle drei Antworten stimmen.** Nach meiner Einschätzung beherrschst du „Aufgaben der Verfassungsorgane zuordnen“, und das ist jetzt gespeichert.\n\n- **Bundesrat und Bundestag:** Du hast Einspruch und Zustimmungspflicht sauber unterschieden und erkannt, wer hier das letzte Wort hat.\n- **Bundespräsident:** Der Bundestag entscheidet über den Inhalt, der Präsident fertigt das Gesetz aus.\n- **Bundesverfassungsgericht:** Du hast die rechtliche Prüfung auf Antrag klar von der politischen Entscheidung getrennt.\n\n**Zu deiner offenen Frage:** Der Bundespräsident prüft, ob ein Gesetz nach den Regeln des GG zustande gekommen ist. Ist das nicht der Fall, darf er die Unterschrift verweigern. Ob und wie weit er auch den Inhalt prüfen darf, ist umstritten. Überwiegend heißt es: nur bei offensichtlichen Verstößen gegen das GG. Dass er ein Gesetz bloß politisch schlecht findet, reicht nicht.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach folgt das Thema „Regierungsbildung und Kanzlerwechsel erklären“.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel „Aufgaben der Verfassungsorgane zuordnen“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Einheit ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und schreib mir danach kurz „fertig“, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74eafd84-48d0-51a4-9123-874d1c5b18c2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "fa795d27-8efc-5ec1-939e-90599e97ce09",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Regierungsbildung und Kanzlerwechsel erklären\n\n**Ein Beispiel zum Einstieg** (erfundene Modelldaten):\nNach einer Bundestagswahl haben die *Liste Bahnhof* und das *Bündnis Flussufer* zusammen 124 von 240 Sitzen. Keine der beiden hat allein mehr als die Hälfte. Beide wollen mehr Fahrradstellplätze an Bahnhöfen und einigen sich in Koalitionsverhandlungen darauf, wo zuerst gebaut wird und wer welches Ministerium übernimmt.\n\n**Was meinst du: Regieren die beiden damit schon? Oder was muss im Bundestag noch passieren, und wie viele Stimmen braucht es dafür?**\n\nEine erste Vermutung reicht völlig. Wenn das Thema neu für dich ist, sag einfach „erklär es mir“, dann gehen wir es zusammen am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74eafd84-48d0-51a4-9123-874d1c5b18c2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die beiden regieren noch nicht. Der Bundestag muss erst den Kanzler oder die Kanzlerin wählen, und dafür braucht es die Mehrheit aller Mitglieder, bei 240 Sitzen also mindestens 121 Stimmen. Mit 124 Sitzen würde das knapp reichen.",
+   "coach": [
+    "**Richtig.** Die Einigung der Parteien allein bringt noch niemanden ins Amt, erst muss der Bundestag wählen. Auch die 121 stimmen: Die Hälfte von 240 ist 120, und für die Mehrheit aller Mitglieder braucht es mehr als das.\n\nJetzt ein neuer Fall, in dem du das selbst mit dem Grundgesetz begründest. Dazu kommt, wie man einen Kanzler wieder ablöst.\n\n### Wer hat die Mehrheit für das Kanzleramt?\n\nEin erfundener Bundestag hat 280 Mitglieder. Die vier Parteien haben 86, 69, 63 und 62 Sitze. Die Sitzverteilung und die Abstimmungsergebnisse sind Modelldaten.\n\nNach Koalitionsverhandlungen einigen sich die Parteien mit 86 und 63 Sitzen auf einen Kandidaten für das Kanzleramt. Die Bundespräsidentin schlägt ihn vor. Im ersten Wahlgang erhält er 143 Ja-Stimmen.\n\n**Aus dem Grundgesetz**\n- **Artikel 63 Absatz 2:** „Gewählt ist, wer die Stimmen der Mehrheit der Mitglieder des Bundestages auf sich vereinigt.“\n- **Artikel 67 Absatz 1:** „Der Bundestag kann dem Bundeskanzler das Mißtrauen nur dadurch aussprechen, daß er mit der Mehrheit seiner Mitglieder einen Nachfolger wählt […]“\n\n**a)** Berechne die absolute Mehrheit und die Zahl der Koalitionssitze. Begründe mit Artikel 63 Absatz 2, warum der Kandidat gewählt ist, obwohl er weniger Ja-Stimmen erhält, als die Koalition Sitze hat. Wer ernennt ihn und wer schlägt die Minister vor?\n\n**b)** Gehe zurück zu den Koalitionsverhandlungen. Wäre auch ohne die größte Partei eine Koalition mit absoluter Mehrheit möglich gewesen? Prüfe, wie viele Parteien sich dafür mindestens hätten einigen müssen. Belege deine Antwort mit der Sitzverteilung.\n\n**c)** Später stimmt der Bundestag über einen zulässigen Antrag auf ein konstruktives Misstrauensvotum ab. 146 Mitglieder haben vorher erklärt, sie wollten den bisherigen Kanzler loswerden. Bei der Wahl stimmen aber nur 136 für die vorgeschlagene Nachfolgerin. Begründe mit Artikel 67 Absatz 1, wer danach das Kanzleramt innehat. Berechne, wie viele weitere Ja-Stimmen für einen Wechsel nötig gewesen wären.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die absolute Mehrheit ist mehr als die Hälfte der 280 Mitglieder: 280 : 2 = 140, also **141 Stimmen**. Die Koalition hat 86 + 63 = **149 Sitze**.\n\nDer Kandidat ist gewählt, weil 143 mindestens 141 sind. Nach Art. 63 Abs. 2 zählt die Mehrheit aller Mitglieder, nicht, ob alle aus der Koalition für ihn stimmen. 6 Stimmen weniger als die Koalitionssitze sind also kein Problem (149 − 143 = 6). Wer genau mit Ja gestimmt hat, weiß man aber nicht.\n\nErnannt wird er von der Bundespräsidentin. Die Minister schlägt dann der Bundeskanzler vor, und die Bundespräsidentin ernennt sie.\n\n**b)** Ohne die Partei mit 86 Sitzen bleiben 69, 63 und 62. Alle Zweierbündnisse:\n- 69 + 63 = 132\n- 69 + 62 = 131\n- 63 + 62 = 125\n\nAlle liegen unter 141. Zu dritt sind es 69 + 63 + 62 = 194, das reicht. Es wäre also möglich gewesen, aber es hätten sich **mindestens drei Parteien** einigen müssen.\n\n**c)** Der **bisherige Kanzler bleibt im Amt**. Nach Art. 67 Abs. 1 kann man ihm das Misstrauen nur aussprechen, indem die Mehrheit der Mitglieder einen Nachfolger wählt. Die Nachfolgerin hat nur 136 Stimmen, nötig sind 141, also hätten **5 Ja-Stimmen** gefehlt (141 − 136 = 5). Dass vorher 146 gesagt haben, sie wollten ihn loswerden, ändert nichts, weil nur die Stimmen bei der Wahl zählen.",
+   "coach": [
+    "**Alles richtig in a), b) und c).** Damit ist **„Regierungsbildung und Kanzlerwechsel erklären“** gemeistert und gespeichert.\n\n- **Mehrheit:** Du hast sauber zwischen den nötigen 141 Stimmen und den 149 Koalitionssitzen unterschieden. Auch dein Hinweis, dass man nicht weiß, wer mit Ja gestimmt hat, ist richtig.\n- **Koalitionen:** Du hast alle drei Zweierbündnisse geprüft. Erst damit ist belegt, dass mindestens drei Parteien nötig gewesen wären.\n- **Misstrauensvotum:** Entscheidend sind die Stimmen für die Nachfolgerin, nicht die Unzufriedenheit mit dem Kanzler. Es fehlten 5 Stimmen.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach folgt **„Kontrollrechte der Opposition erklären“**: wie Abgeordnete die Regierung auch ohne Mehrheit kontrollieren können.\n\nIst es okay, so weiterzumachen, oder möchtest du noch bei Fragen zur Kanzlerwahl bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „fertig“, dann geht es mit den Kontrollrechten der Opposition weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "fa795d27-8efc-5ec1-939e-90599e97ce09",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Kontrollrechte der Opposition erklären\n\nDu weißt jetzt: Wer die Mehrheit hat, wählt den Kanzler. Aber was können die Abgeordneten tun, die diese Mehrheit **nicht** haben?\n\n**Ein Beispiel** (erfunden):\nEin Jahr nach der Wahl fehlen an vielen Bahnhöfen noch die versprochenen Fahrradstellplätze. Die Bundesregierung meldet trotzdem, der Bau komme gut voran. Die *Opposition*, also die Abgeordneten, die die Regierung politisch nicht tragen, bezweifelt das.\n\n**Was meinst du: Wie könnte sie herausfinden, ob die Meldung stimmt? Und kann sie etwas durchsetzen, obwohl ihr die Mehrheit fehlt?**\n\nEine erste Idee reicht. Wenn dir Begriffe wie *Anfrage* oder *Untersuchungsausschuss* noch nichts sagen, schreib „erklär es mir“, dann erkläre ich sie dir am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74eafd84-48d0-51a4-9123-874d1c5b18c2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Opposition kann der Regierung offiziell Fragen stellen, zum Beispiel wie viele Stellplätze wirklich schon gebaut sind, und die Regierung muss antworten. Auch ohne Mehrheit kann sie wohl manches durchsetzen, etwa einen Untersuchungsausschuss, weil dafür, glaube ich, schon ein Viertel der Abgeordneten reicht.",
+   "coach": [
+    "**Gute Vermutung, beides stimmt im Kern.** Die Regierung muss grundsätzlich antworten, und ein Viertel der Mitglieder des Bundestages kann einen Untersuchungsausschuss erzwingen. „Durchsetzen“ heißt dabei: Aufklärung verlangen. Den Bau der Stellplätze kann die Opposition damit nicht anordnen.\n\n**Die wichtigsten Regeln (vereinfacht)**\n\n| Mittel | Wer kann es nutzen? | Was passiert? |\n|---|---|---|\n| Einzelfrage | jede und jeder Abgeordnete | Die Regierung antwortet, mündlich oder schriftlich. |\n| Kleine Anfrage | eine Fraktion oder 5 % der Abgeordneten | mehrere Fragen, schriftliche Antwort, keine Debatte |\n| Große Anfrage | eine Fraktion oder 5 % der Abgeordneten | Fragen mit Antwort, über die im Bundestag debattiert werden kann |\n| Untersuchungsausschuss | Antrag eines Viertels der Mitglieder | Der Ausschuss erhebt Beweise, etwa durch Unterlagen und Zeugen. |\n\nJetzt wendest du das auf einen neuen Fall an.\n\n### Was ist aus dem Geld für den Jugendsport geworden?\n\nEin erfundener Bundestag hat 280 Mitglieder. Die Bundesregierung verspricht Geld für Sportangebote in den Ferien. Eine Abgeordnete der Opposition erfährt, dass mehrere zugesagte Zahlungen ausgeblieben sind. Ihre Fraktion hat 69 Mitglieder. Eine andere Fraktion will zunächst keine Untersuchung unterstützen. Alle Zahlen sind Modelldaten.\n\n**Aus dem Grundgesetz, Artikel 44 Absatz 1:** „Der Bundestag hat das Recht und auf Antrag eines Viertels seiner Mitglieder die Pflicht, einen Untersuchungsausschuß einzusetzen, der in öffentlicher Verhandlung die erforderlichen Beweise erhebt. Die Öffentlichkeit kann ausgeschlossen werden.“\n\n**a)** Formuliere eine Frage, die die Abgeordnete selbst der Bundesregierung stellen könnte. Formuliere für eine Kleine Anfrage ihrer Fraktion zwei weitere Fragen, mit denen sich die ausgebliebenen Zahlungen überprüfen lassen.\n\n**b)** Die Fraktion will einen Untersuchungsausschuss erzwingen. Ihr Antrag wäre inhaltlich zulässig. Berechne, wie viele Mitglieder ihr noch fehlen. Was könnte sie tun, wenn die andere Fraktion als Ganzes bei ihrem Nein bleibt?\n\n**c)** Inzwischen liegen vollständige Zahlungslisten vor. Die Regierung und die Sportvereine bestätigen übereinstimmend, dass das Geld erst nach den Ferien ausgezahlt wurde. Die Regierung will auch künftig erst zahlen, wenn die Vereine alle Rechnungen vorgelegt haben. So will sie prüfen, wofür das Geld ausgegeben wurde. Einige Vereine erklären, dass sie die Kosten nicht vorstrecken können und deshalb Angebote absagen müssen.\n\nEin Abgeordneter fordert: „Jetzt brauchen wir erst recht einen Untersuchungsausschuss.“ Prüfe, was noch strittig ist. Begründe, ob ein Untersuchungsausschuss oder eine Große Anfrage mit öffentlicher Debatte besser dazu passt. Formuliere eine Frage, die dabei geklärt werden sollte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Fragen**\n\nEinzelfrage der Abgeordneten:\n- „Welche zugesagten Zahlungen für die Feriensportangebote sind bisher nicht ausgezahlt worden, und um welche Beträge geht es?“\n\nZwei weitere Fragen für die Kleine Anfrage der Fraktion:\n- „Für welchen Termin war jede Zahlung zugesagt, und wann wurde sie tatsächlich überwiesen?“\n- „Aus welchen Gründen sind Zahlungen ausgeblieben, und wer ist dafür zuständig?“\n\nMit den Antworten kann man Zusage und Auszahlung vergleichen.\n\n**b) Untersuchungsausschuss**\n\nEin Viertel von 280 ist 280 : 4 = **70 Mitglieder**. Die Fraktion hat 69, also fehlt **1 Mitglied** (70 − 69 = 1). Probe: 69 von 280 sind etwas weniger als 25 %.\n\nAuch wenn die andere Fraktion als Ganzes Nein sagt, könnte die Abgeordnete mit ihrer Fraktion versuchen, mindestens eine einzelne Person zu gewinnen, zum Beispiel aus einer weiteren Fraktion, eine fraktionslose Person oder auch jemanden aus der ablehnenden Fraktion, der anders entscheidet. Art. 44 zählt Mitglieder, nicht Fraktionen. Klappt das nicht, bleiben ihr Kleine und Große Anfragen, denn dafür reicht die eigene Fraktion.\n\n**c) Ausschuss oder Große Anfrage?**\n\nGeklärt ist, dass das Geld erst nach den Ferien kam. Das bestätigen Regierung und Vereine, und die Listen liegen vor. Strittig ist vor allem, ob künftig erst nach Vorlage aller Rechnungen gezahlt werden soll. Die Regierung will damit die Verwendung prüfen, die Vereine können aber nicht vorstrecken.\n\nDeshalb passt eine **Große Anfrage mit Debatte** besser. Ein Untersuchungsausschuss erhebt Beweise, um einen Sachverhalt aufzuklären. Hier geht es aber eher um die politische Bewertung und um die Regel für die Zukunft, und darüber kann man öffentlich debattieren. Ein Ausschuss wäre sinnvoll, wenn neue Widersprüche auftauchen, etwa wenn die Regierung Vereinen etwas anderes zugesagt hätte, als sie jetzt behauptet.\n\nFrage dafür: „Wie will die Bundesregierung die Verwendung des Geldes prüfen, ohne dass Vereine, die nicht vorstrecken können, ihre Angebote absagen müssen, zum Beispiel durch eine Teilzahlung vorab und Abrechnung danach?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles gelöst.** Damit ist **„Kontrollrechte der Opposition erklären“** gemeistert und gespeichert.\n\n- **Fragen:** Sie sind konkret und prüfbar, nach Beträgen, Terminen und Gründen.\n- **Ausschuss:** 70 nötig, 1 fehlt. Besonders gut: Art. 44 zählt Mitglieder, nicht Fraktionen. Deshalb kann auch eine einzelne Person den Ausschlag geben.\n- **Wahl des Mittels:** Du hast die geklärte Tatsache (späte Zahlung) von der offenen Streitfrage (Regel für die Zukunft) getrennt und damit die Große Anfrage begründet.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du wählen, womit es weitergeht:\n\n- die Prüfungsaufgabe **„Der Jugendpass des Bundes sorgt für Streit“**\n- **„Den Weg eines Gesetzes verfolgen“**\n- **„Aufgaben und Organe eines Landes erklären“**\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zu den Kontrollrechten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „fertig“. Dann wählst du, womit es weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "fa795d27-8efc-5ec1-939e-90599e97ce09",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 47,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Kurz zum Stand: Der AutoPilot ist eingeschaltet und hat die Prüfungsaufgabe als Nächstes ausgewählt, deshalb stelle ich dir nicht wie angekündigt die Wahl. Die Prüfung ist jetzt geöffnet. Möchtest du lieber eines der beiden anderen Lernziele, sag es einfach.\n\nDein aktives Lernziel: Der Jugendpass des Bundes sorgt für Streit\n\n**So läuft es:** Maximal **12 Punkte**. Du bearbeitest alle Teile allein und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n**Eine erfundene Ausgabe der Schülerzeitung**\nMit einem neuen Jugendpass des Bundes können Jugendliche kostenlose Plätze für Kulturveranstaltungen buchen. Die Redaktion prüft ihre Meldungen vor dem Druck. Alle Zahlen zum erfundenen Bundestag und zum Jugendpass sind Modelldaten.\n\n**Meldung aus der Regierung**\nDer Bundeskanzler gibt als Ziel vor, dass auch Jugendliche ohne Smartphone Plätze buchen können. Die Kulturministerin lässt in ihrem Geschäftsbereich einen Plan für Buchungen am Schalter ausarbeiten. Im Kabinett gibt es darüber keinen Streit.\nDie geplante Schlagzeile lautet „Kulturministerin darf Schalterbuchungen nur mit Kabinettsbeschluss planen“.\n\n**Ein Weg durch die Ämter**\nIm Begleitschreiben der Bundesregierung zu einem anderen Vorschlag für den Jugendpass steht: „Wir leiten Ihnen den Gesetzentwurf gemäß Artikel 76 Absatz 3 des Grundgesetzes mit unserer Stellungnahme zu.“\nDie geplante Schlagzeile lautet „Bundesregierung bringt ihr eigenes Gesetz auf den Weg“.\n\n**Aus dem Archiv der Redaktion**\nDer Bundestag hat 320 Mitglieder. Nach der Bundestagswahl vereinbarten zwei Parteien mit 96 und 72 Sitzen eine Koalition. Der Bundespräsident schlug ihren gemeinsamen Kanzlerkandidaten vor. Er erhielt im ersten Wahlgang 160 Ja-Stimmen. 6 Tage später wählte der Bundestag aus eigener Initiative einen anderen Kandidaten mit 164 Ja-Stimmen. Dieser wurde ernannt und ist heute Kanzler.\n\n**Die Buchungspanne**\nDie Bundesregierung meldet 8 400 erfolgreiche Buchungen. Die Veranstalter bestätigen für denselben Zeitraum nur 6 900. Beide zählen einzelne gebuchte Plätze. Die Ursache ist unbekannt. Die nächste Buchungsrunde beginnt in 3 Wochen.\nEine Oppositionsfraktion mit 84 Mitgliedern will die Panne aufklären. Ein Antrag auf einen Untersuchungsausschuss zu diesem Vorgang wäre inhaltlich zulässig. Die Regierungsfraktionen lehnen eine Untersuchung ab.\n\n**Aus dem Grundgesetz**\n- **Artikel 65:** „Der Bundeskanzler bestimmt die Richtlinien der Politik und trägt dafür die Verantwortung. Innerhalb dieser Richtlinien leitet jeder Bundesminister seinen Geschäftsbereich selbständig und unter eigener Verantwortung. Über Meinungsverschiedenheiten zwischen den Bundesministern entscheidet die Bundesregierung.“\n- **Artikel 50:** „Durch den Bundesrat wirken die Länder bei der Gesetzgebung und Verwaltung des Bundes und in Angelegenheiten der Europäischen Union mit.“\n- **Artikel 76 Absatz 3:** „Vorlagen des Bundesrates sind dem Bundestag durch die Bundesregierung innerhalb von sechs Wochen zuzuleiten. Sie soll hierbei ihre Auffassung darlegen.“\n- **Artikel 77 Absatz 1:** „Die Bundesgesetze werden vom Bundestage beschlossen. Sie sind nach ihrer Annahme durch den Präsidenten des Bundestages unverzüglich dem Bundesrate zuzuleiten.“\n- **Artikel 63 Absatz 1:** „Der Bundeskanzler wird auf Vorschlag des Bundespräsidenten vom Bundestage ohne Aussprache gewählt.“\n- **Artikel 63 Absatz 2:** „Gewählt ist, wer die Stimmen der Mehrheit der Mitglieder des Bundestages auf sich vereinigt. Der Gewählte ist vom Bundespräsidenten zu ernennen.“\n- **Artikel 63 Absatz 3:** „Wird der Vorgeschlagene nicht gewählt, so kann der Bundestag binnen vierzehn Tagen nach dem Wahlgange mit mehr als der Hälfte seiner Mitglieder einen Bundeskanzler wählen.“\n- **Artikel 64 Absatz 1:** „Die Bundesminister werden auf Vorschlag des Bundeskanzlers vom Bundespräsidenten ernannt und entlassen.“\n- **Artikel 67 Absatz 1:** „Der Bundestag kann dem Bundeskanzler das Mißtrauen nur dadurch aussprechen, daß er mit der Mehrheit seiner Mitglieder einen Nachfolger wählt und den Bundespräsidenten ersucht, den Bundeskanzler zu entlassen.“\n- **Artikel 44 Absatz 1:** „Der Bundestag hat das Recht und auf Antrag eines Viertels seiner Mitglieder die Pflicht, einen Untersuchungsausschuß einzusetzen, der in öffentlicher Verhandlung die erforderlichen Beweise erhebt. Die Öffentlichkeit kann ausgeschlossen werden.“\n\n**Für die Entscheidung der Opposition**\nJedes Mitglied des Bundestages darf die Bundesregierung selbst fragen. Bei einer Kleinen Anfrage der Fraktion soll die Regierung binnen 14 Tagen schriftlich antworten. Die Frist kann nach Rücksprache mit den Fragestellenden verlängert werden. Ein Untersuchungsausschuss kann Unterlagen prüfen und Zeugen befragen. Ein Termin für ein Ergebnis steht noch nicht fest.\n\n---\n\n### Aufgaben\n\n**A.** Prüfe die Schlagzeile zur Kulturministerin mit Artikel 65. Begründe am Ziel des Kanzlers und am Plan der Ministerin, ob sie dafür einen Kabinettsbeschluss braucht. Erkläre, unter welcher Bedingung das Kabinett einen Streit über den Plan entscheiden müsste. Gib außerdem an, wer für die politischen Richtlinien die Verantwortung trägt.\n\n**B.** Erschließe aus dem Begleitschreiben und aus Artikel 76 Absatz 3, von wem der Gesetzentwurf stammt. Erkläre mit Artikel 50, Artikel 76 und Artikel 77, wie die Länder hier mitwirken, welche Aufgabe die Bundesregierung hat und wer das Bundesgesetz beschließen darf. Berichtige damit die Schlagzeile. Gib außerdem an, an welches Organ das Gesetz nach einem Beschluss des Bundestages als Nächstes geht.\n\n**C.** Ein Redaktionsmitglied zweifelt am Archivbericht: „Die Koalition hatte doch genug Sitze. Damit war ihr Kandidat schon im ersten Wahlgang gewählt. Und wenn heute eine Mehrheit gegen den Kanzler ist, kann der Bundestag ihn einfach abwählen.“\nPrüfe beide Aussagen. Berechne die Zahl der Koalitionssitze und die nötige Mehrheit. Erkläre mit Artikel 63 und den tatsächlichen Ja-Stimmen, warum der erste Kandidat scheiterte und der zweite gewählt werden konnte. Wie kommen nach der erfolgreichen Wahl der Kanzler und die Minister ins Amt? Erkläre mit Artikel 67 Absatz 1, welche Wahl und welches Ersuchen für einen späteren Kanzlerwechsel nötig sind.\n\n**D.** Die Sprecherin der Oppositionsfraktion schlägt vor: „Wir sollten zuerst eine Kleine Anfrage stellen. Gegen den Willen der Regierungsfraktionen können wir ohnehin keinen Untersuchungsausschuss erzwingen.“\nPrüfe ihre Behauptung mit Artikel 44 und einer Rechnung. Welche Auskunft zu den Buchungen könnte eine Abgeordnete auch allein von der Bundesregierung verlangen? Beurteile dann, ob die Fraktion zuerst die Kleine Anfrage stellen oder sofort eine Untersuchung verlangen sollte. Wäge je einen Grund für beide Wege anhand des Materials ab. Berücksichtige dabei, wie schnell die Jugendlichen Klarheit brauchen und wie gründlich die Angaben geprüft werden können. Begründe, welcher Grund für deine Entscheidung schwerer wiegt. Nenne eine Bedingung, unter der du von Anfang an den anderen Weg wählen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74eafd84-48d0-51a4-9123-874d1c5b18c2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 36.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schlagzeile zur Kulturministerin**\n\nDie Schlagzeile ist falsch. Nach Art. 65 bestimmt der Bundeskanzler die Richtlinien. Sein Ziel, dass auch Jugendliche ohne Smartphone buchen können, ist so eine Vorgabe. Innerhalb dieser Richtlinien leitet die Ministerin ihren Geschäftsbereich selbstständig. Den Plan für Schalterbuchungen darf sie also ohne Kabinettsbeschluss ausarbeiten lassen.\n\nDas Kabinett (die Bundesregierung) müsste entscheiden, wenn es zwischen Bundesministern eine Meinungsverschiedenheit über den Plan gäbe, zum Beispiel wenn der Finanzminister die Schalter für zu teuer hielte und die Kulturministerin daran festhält. Laut Meldung gibt es keinen Streit.\n\nDie Verantwortung für die Richtlinien trägt der Bundeskanzler.\n\nBessere Schlagzeile: „Kulturministerin plant Schalterbuchungen in eigener Verantwortung“.\n\n**B. Weg des Gesetzentwurfs**\n\nDer Entwurf stammt vom **Bundesrat**. Art. 76 Abs. 3 regelt Vorlagen des Bundesrates, und die Regierung leitet den Entwurf „mit unserer Stellungnahme“ nach genau diesem Absatz zu.\n\n- Die Länder wirken über den Bundesrat an der Gesetzgebung mit (Art. 50).\n- Die Bundesregierung muss die Vorlage innerhalb von sechs Wochen dem Bundestag zuleiten und soll dabei ihre Auffassung darlegen (Art. 76 Abs. 3).\n- Das Bundesgesetz beschließt der Bundestag (Art. 77 Abs. 1).\n\nBerichtigte Schlagzeile: „Bundesregierung leitet Gesetzentwurf des Bundesrates mit Stellungnahme an den Bundestag weiter“.\n\nNimmt der Bundestag das Gesetz an, leitet es der Bundestagspräsident oder die Bundestagspräsidentin unverzüglich dem **Bundesrat** zu.\n\n**C. Archivbericht**\n\nKoalitionssitze: 96 + 72 = **168**.\nNötige Mehrheit: 320 : 2 = 160, mehr als die Hälfte sind also **161**.\n\n*Erste Aussage: falsch.* Genug Sitze heißt noch nicht gewählt, es zählen die Ja-Stimmen (Art. 63 Abs. 2). Der erste Kandidat hatte 160, also genau die Hälfte, und damit fehlte 1 Stimme. Er bekam 8 Stimmen weniger, als die Koalition Sitze hat. Wer nicht mit Ja gestimmt hat, weiß man nicht.\n\nDer zweite Kandidat konnte nach Art. 63 Abs. 3 gewählt werden: Der Bundestag darf innerhalb von 14 Tagen selbst jemanden mit mehr als der Hälfte seiner Mitglieder wählen. 6 Tage liegen in der Frist, und 164 sind mindestens 161.\n\nDen Kanzler ernennt der Bundespräsident (Art. 63 Abs. 2). Die Minister werden auf Vorschlag des Kanzlers vom Bundespräsidenten ernannt (Art. 64 Abs. 1).\n\n*Zweite Aussage: so falsch.* Eine Mehrheit nur gegen den Kanzler reicht nicht. Nach Art. 67 Abs. 1 muss der Bundestag mit der Mehrheit seiner Mitglieder (mindestens 161) einen **Nachfolger wählen** und den Bundespräsidenten **ersuchen, den bisherigen Kanzler zu entlassen**.\n\n**D. Entscheidung der Opposition**\n\nEin Viertel von 320 sind 320 : 4 = **80**. Die Fraktion hat 84 Mitglieder, also 4 mehr als nötig. Die Behauptung der Sprecherin ist falsch: Auf ihren Antrag **muss** der Bundestag den Ausschuss einsetzen, auch wenn die Regierungsfraktionen ihn ablehnen (Art. 44 Abs. 1).\n\nEine einzelne Abgeordnete könnte fragen: „Wie erklärt die Bundesregierung den Unterschied von 1 500 Plätzen zwischen den gemeldeten 8 400 Buchungen und den 6 900, die die Veranstalter bestätigen, und wie wurde gezählt?“ (8 400 − 6 900 = 1 500)\n\n**Meine Entscheidung: zuerst die Kleine Anfrage.**\n\n- Dafür spricht: Die Antwort soll binnen 14 Tagen kommen, die nächste Runde beginnt in 21 Tagen. Dann blieben noch 7 Tage, um zu reagieren. Beim Ausschuss steht kein Termin für ein Ergebnis fest.\n- Für den Ausschuss spricht: Er kann Unterlagen prüfen und Zeugen befragen, also beide Zahlen gründlicher überprüfen. Bei der Kleinen Anfrage bekommt man nur die Darstellung der Regierung.\n\nFür mich wiegt die Zeit schwerer, weil die Ursache noch unbekannt ist und sich die Panne in der nächsten Runde wiederholen könnte. Eine schnelle Auskunft kann vorher helfen. Außerdem kann die Fraktion den Ausschuss danach immer noch verlangen, wenn die Antwort den Unterschied nicht erklärt. Sicher ist die Frist aber nicht, weil sie nach Rücksprache verlängert werden kann.\n\n**Anders würde ich entscheiden**, wenn es von Anfang an konkrete Hinweise gäbe, dass die Regierung die Buchungszahlen absichtlich geschönt hat. Dann würde ich sofort den Untersuchungsausschuss verlangen, weil man Unterlagen und Zeugen braucht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist die Prüfung **„Der Jugendpass des Bundes sorgt für Streit“** gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Kulturministerin** | 3 / 3 | Du hast den Plan in ihren Geschäftsbereich und zum Ziel des Kanzlers eingeordnet, ebenso den Streitfall im Kabinett und die Richtlinienverantwortung. |\n| **B. Gesetzentwurf** | 3 / 3 | Du hast erschlossen, dass er vom Bundesrat stammt, Weiterleiten und Beschließen sauber getrennt und den Bundesrat als nächste Station genannt. |\n| **C. Kanzlerwahl** | 3 / 3 | 168 Sitze, 161 nötige Stimmen, Wahl in der 14-Tage-Frist, Ernennungen und konstruktives Misstrauensvotum stimmen alle. |\n| **D. Opposition** | 3 / 3 | Du hast 84 mit den nötigen 80 verglichen, eine konkrete Einzelfrage gestellt, beide Wege abgewogen und eine Bedingung für den anderen Weg genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Einzelfrage:** Die Musterlösung fragt nach den gezählten Plätzen *je Veranstaltung*. So lässt sich genauer mit den Listen der Veranstalter vergleichen, wo die 1 500 Plätze Unterschied entstehen. Deine Frage ist ebenfalls gültig.\n- **Dein Urteil in D:** Auch die Musterlösung hält „zuerst Kleine Anfrage“ für gut begründbar, ebenso das Gegenteil. Stark ist dein Hinweis, dass die 14 Tage verlängert werden können.\n\nAls Nächstes kommt **„Den Weg eines Gesetzes verfolgen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c318f6ff-7ef6-50d2-b52e-f75e2e0bd366",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 17.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,940 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "69c613a9-6d9e-523c-a302-dd31f6834d65",
+ "label": "class-social-stratum-or-social-milieu",
+ "title": "Klasse, Schicht oder Milieu",
+ "taskId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+ "contentSha256": "sha256:5f477aa17ef8e6e8acee49e4d06a33df23c4cbc8e620e8e603dea61c9d47e2a3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/manual/walk-manual-transcript-159.json",
+   "finalSha256": "sha256:b8fb9d801a1ec7de0a04f2647f86894436dee26d4d121dee91b1f1cda22e4fd6",
+   "sha256": "sha256:47e187a6eb5164ff65ec0722bbb433e6bf41c29854708cabf382023e58c6d388",
+   "bytes": 618413,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 131,
+   "firstGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 130
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+     "completed": true,
+     "turn": 137,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 133,
+   "conversation": 19,
+   "stoppedAtGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 134,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:463caf535b6001bf518c33018bfa2951df3ce72792dd5ac4ef21a92a400d8970",
+    "rubricRevision": "sha256:f223c0aa0e843503b0e93207fbb60b84c2337435ea3c806343a4a6cba3a80b99",
+    "fingerprint": "sha256:cc92307c1ccf2488add2a525411b879bd3faf70916d8c480a98a2a19b8bde0b4",
+    "passedAt": "2027-01-01T11:57:18.215669Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 139,
+   "taskCoverage": 1,
+   "handedInTurn": 140,
+   "evaluatedInTurn": 140,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 140,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 140,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:463caf535b6001bf518c33018bfa2951df3ce72792dd5ac4ef21a92a400d8970",
+    "rubricRevision": "sha256:f223c0aa0e843503b0e93207fbb60b84c2337435ea3c806343a4a6cba3a80b99",
+    "fingerprint": "sha256:cc92307c1ccf2488add2a525411b879bd3faf70916d8c480a98a2a19b8bde0b4",
+    "passedAt": "2027-01-01T11:57:18.215669Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+   "toTitle": "Sozialen Auf- und Abstieg untersuchen",
+   "to": {
+    "block": "who-moves-up",
+    "unitId": "0be5d749-fb2b-5f23-9712-196cd9a19c72"
+   },
+   "turn": 141,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 130,
+   "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 139,
+   "goalId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 141,
+   "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:54:44.632Z",
+   "endedAt": "2027-01-01T11:55:17.607Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:55:18.362Z",
+   "endedAt": "2027-01-01T11:57:37.200Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2a8f7f87-62ef-5dc81-a02f-5083fd43caea": "Modelle der Sozialstruktur vergleichen",
+  "a0c9598d-3624-5184-a42c-cc5741ace52b": "Eine Markthalle für das ganze Viertel",
+  "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726": "Sozialen Auf- und Abstieg untersuchen",
+  "d3970584-b0e1-569fd-50e7-f2fafaa6e756": "Einfluss auf soziale Ungleichheit abschätzen",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6793,
+  "learnerUsd": 0.1126,
+  "totalUsd": 0.7919
+ },
+ "startedAt": "2027-01-01T11:54:44.632Z",
+ "finishedAt": "2027-01-01T11:57:37.200Z",
+ "transcript": [
+  {
+   "index": 130,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modelle der Sozialstruktur vergleichen\n\n**Der Fall:** Katja, Emil und Olga arbeiten in derselben Malerfirma. Alle drei haben eine Ausbildung und 3 000 Euro Einkommen im Monat (Modelldaten). Katja besitzt und leitet die Firma. Emil und Olga sind bei ihr angestellt, machen Arbeit, die eine Ausbildung verlangt, und dürfen niemandem Anweisungen geben. Gehören sie zur selben Gruppe? Das hängt davon ab, welche Merkmale man betrachtet.\n\n### 1. Klassenmodell: Wem gehört der Betrieb, und wer bestimmt?\nDie Gruppen sind:\n- Besitzende mit Beschäftigten (Katja)\n- Selbstständige ohne Beschäftigte\n- Lohnabhängige mit Leitung\n- Lohnabhängige ohne Leitung (Emil, Olga)\n\n### 2. Schichtmodell: Wer hat wie viel?\nHier wird unser vereinfachtes Punktemodell benutzt:\n\n| Punkte | Bildung | Beruf | Einkommen im Monat |\n|---|---|---|---|\n| 1 | kein Berufsabschluss | Arbeit nach kurzem Anlernen | unter 2 000 € |\n| 2 | Ausbildung | Arbeit, die eine Ausbildung verlangt | 2 000 bis unter 4 000 € |\n| 3 | Hochschulabschluss | Leitung oder Arbeit, die einen Hochschulabschluss verlangt | ab 4 000 € |\n\nPro Merkmal zählt die höchste passende Punktzahl. 3–4 Punkte bedeuten untere, 5–7 mittlere und 8–9 obere Schicht. Katja hat 7 Punkte, Emil und Olga je 6, alle gehören also zur Mitte.\n\n### 3. Milieumodell: Wie wollen sie leben?\nZum selben Milieu gehört, wer **dieselbe Schicht und dieselbe Grundhaltung** hat: *Bewahren*, *Entfalten* oder *Aufsteigen* (Leistung und Erfolg). Emil schätzt Vertrautes, Olga probiert Neues aus. Sie teilen die Schicht, aber nicht das Milieu.\n\nJedes Modell blendet etwas aus: Gleiches Einkommen heißt noch nicht gleiche Gruppe.\n\n---\n\n### Deine Aufgabe: Drei Türen in einem Treppenhaus\nAlle Angaben sind Modelldaten, die Einkommen Monatsbeträge.\n\n- **Henrik** ist Uhrmacher mit Ausbildung. Ihm gehört eine kleine Werkstatt. Er arbeitet dort allein in seinem gelernten Beruf. Seine Arbeit verlangt eine Ausbildung. Sein Einkommen beträgt 1 700 Euro. Er sagt: „Ich führe die Werkstatt genau so, wie mein Vater es getan hat. Das gibt mir Sicherheit.“\n- **Sofia** hat einen Hochschulabschluss. Sie leitet als Angestellte eine Abteilung in einer Versicherung. Ihr Einkommen beträgt 5 200 Euro. Sie sagt: „Jedes Jahr fange ich etwas ganz Neues an. Ich will selbst herausfinden, was zu mir passt.“\n- **Bastian** hat einen Hochschulabschluss. Er packt als Angestellter Pakete in einem Lager. Das hat er in 2 Tagen gelernt. Er darf im Betrieb niemandem Anweisungen geben. Sein Einkommen beträgt 1 900 Euro. Über seine Werte ist nichts bekannt.\n\n**a)** Ordne alle drei im Klassenmodell und im Schichtmodell ein. Schreib die Punkte dazu. Ordne auch Henrik und Sofia im Milieumodell ein.\n\n**b)** Vergleiche die Punkte von Henrik und Bastian. Erkläre, was die Summe an ihren Lebenslagen verdeckt.\n\n**c)** Eine Nachbarin sagt: „Bastian hat einen Hochschulabschluss. Also gehört er bestimmt zur Grundhaltung Entfalten.“ Erkläre ihren Denkfehler. Formuliere eine offene Frage an Bastian zu seinen Werten oder seinem Lebensstil.\n\n**d)** Jetzt rückwärts: In einem Bericht steht: „Sofia und Bastian stehen auf derselben Seite, denn beide brauchen jemanden, der sie beschäftigt. Henrik steht auf einer anderen.“ Erschließe, welches Modell dahintersteckt und welches Merkmal es benutzt. Nenne einen Unterschied zwischen Sofia und Bastian, den dieser Satz verdeckt.\n\nWenn dir an den Modellen etwas unklar ist, frag einfach, bevor du loslegst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Modelle der Sozialstruktur vergleichen**\n\nStell dir eine Malerfirma vor (erfundene Modelldaten):\n\n- **Katja** gehört die Firma, und sie leitet sie.\n- **Emil und Olga** sind bei ihr angestellt und dürfen niemandem Anweisungen geben.\n- Alle drei haben eine Ausbildung und **3.000 Euro Einkommen im Monat**.\n- Emil pflegt alte Bräuche, weil ihm Vertrautes und Sicherheit wichtig sind. Olga will selbst entscheiden und probiert neue Wohnformen aus.\n\n**Gehören die drei zur selben Gruppe?** Das hängt davon ab, worauf man schaut. Darum geht es bei drei Modellen:\n\n| Modell | Worauf es schaut |\n|---|---|\n| **Klassenmodell** | Wem gehört der Betrieb, und wer bestimmt? |\n| **Schichtmodell** | Bildung, Beruf und Einkommen |\n| **Milieumodell** | Schicht und Grundhaltung, also was jemandem wichtig ist |\n\n**Was vermutest du:** Wen von den dreien würde jedes Modell zusammen in eine Gruppe stecken, und wen trennen? Eine erste Idee reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag das einfach.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Das Klassenmodell trennt Katja von Emil und Olga, weil ihr der Betrieb gehört und sie bestimmt, und das Schichtmodell steckt alle drei zusammen, weil Ausbildung und Einkommen gleich sind (beim Beruf bin ich bei Katja als Chefin nicht ganz sicher). Das Milieumodell würde dann Emil und Olga trennen, weil ihnen Unterschiedliches wichtig ist, also Sicherheit bei ihm und Selbstbestimmung bei ihr.",
+   "coach": [
+    "Deine Vermutung passt in allen drei Modellen.\n\n- **Klassenmodell:** Katja besitzt die Firma und hat Beschäftigte, Emil und Olga sind lohnabhängig ohne Leitung.\n- **Schichtmodell:** Alle drei landen in der mittleren Schicht. Zu deiner Unsicherheit: Katja bekommt als Chefin beim Beruf 3 statt 2 Punkte. Sie hat also 7 Punkte, Emil und Olga je 6. Alle drei Werte liegen im mittleren Bereich (5 bis 7).\n- **Milieumodell:** Emil und Olga haben dieselbe Schicht, aber verschiedene Grundhaltungen (Bewahren und Entfalten). Wohin Katja gehört, bleibt offen, weil wir über ihre Werte nichts wissen.\n\nJetzt probierst du es an einem neuen Fall. Dafür brauchst du diese Angaben:\n\n**Klassen:** Besitzende mit Beschäftigten · selbstständig ohne Beschäftigte · lohnabhängig mit Leitung · lohnabhängig ohne Leitung\n\n| Punkte | Bildung | Beruf | Einkommen im Monat |\n|---|---|---|---|\n| 1 | kein Berufsabschluss | Arbeit nach kurzem Anlernen | unter 2.000 € |\n| 2 | Ausbildung | Arbeit, die eine Ausbildung verlangt | 2.000 bis unter 4.000 € |\n| 3 | Hochschulabschluss | Leitung oder Arbeit, die einen Hochschulabschluss verlangt | ab 4.000 € |\n\nPro Merkmal zählt die höchste passende Punktzahl. 3–4 Punkte sind untere, 5–7 mittlere und 8–9 obere Schicht.\n\n**Grundhaltungen:** Bewahren · Aufsteigen · Entfalten\n\n### Drei Türen in einem Treppenhaus\nIn einem Haus wohnen drei erfundene Personen. Alle Angaben sind Modelldaten, die Einkommen sind Monatsbeträge.\n\n- **Henrik** ist Uhrmacher mit Ausbildung. Ihm gehört eine kleine Werkstatt. Er arbeitet dort allein in seinem gelernten Beruf. Seine Arbeit verlangt eine Ausbildung. Sein Einkommen beträgt 1.700 €. Er sagt: „Ich führe die Werkstatt genau so, wie mein Vater es getan hat. Das gibt mir Sicherheit.“\n- **Sofia** hat einen Hochschulabschluss. Sie leitet als Angestellte eine Abteilung in einer Versicherung. Ihr Einkommen beträgt 5.200 €. Sie sagt: „Jedes Jahr fange ich etwas ganz Neues an. Ich will selbst herausfinden, was zu mir passt.“\n- **Bastian** hat einen Hochschulabschluss. Er packt als Angestellter Pakete in einem Lager. Das hat er in 2 Tagen gelernt. Er darf im Betrieb niemandem Anweisungen geben. Sein Einkommen beträgt 1.900 €. Über seine Werte ist nichts bekannt.\n\n**a)** Ordne alle drei im Klassenmodell und im Schichtmodell ein und schreib die Punkte dazu. Ordne Henrik und Sofia auch im Milieumodell ein.\n\n**b)** Vergleiche die Punkte von Henrik und Bastian. Erkläre, was die Summe an ihren Lebenslagen verdeckt.\n\n**c)** Eine Nachbarin sagt: „Bastian hat einen Hochschulabschluss. Also gehört er bestimmt zur Grundhaltung Entfalten.“ Erkläre ihren Denkfehler. Formuliere eine offene Frage an Bastian zu seinen Werten oder seinem Lebensstil.\n\n**d)** Jetzt rückwärts: In einem Bericht steht: „Sofia und Bastian stehen auf derselben Seite, denn beide brauchen jemanden, der sie beschäftigt. Henrik steht auf einer anderen.“ Erschließe, welches Modell dahintersteckt und welches Merkmal es benutzt. Nenne einen Unterschied zwischen Sofia und Bastian, den dieser Satz verdeckt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Einordnung der Malerfirma war ein guter Start. Das Lernziel ist noch nicht als gemeistert gespeichert, weil die Aufgabe „Drei Türen“ noch offen ist.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Modelle der Sozialstruktur vergleichen**\n\nDu lernst, Menschen mit drei Modellen einzuordnen: Klasse, Schicht und Milieu. Und du prüfst, was jedes Modell sichtbar macht und was es übersieht.\n\nFang mit diesem Fall an (Modelldaten):\n\nKatja, Emil und Olga arbeiten in derselben Malerfirma. Alle drei haben eine Ausbildung und verdienen 3.000 Euro im Monat. Katja besitzt und leitet die Firma. Emil und Olga sind bei ihr angestellt und dürfen niemandem Anweisungen geben. Emil pflegt alte Bräuche, weil er Vertrautes und Sicherheit schätzt. Olga will selbst entscheiden und probiert neue Wohnformen aus.\n\n**Gehören die drei zur selben Gruppe? Woran würdest du das festmachen?**\n\nEine erste Vermutung reicht, sie muss nicht stimmen. Wenn dir die drei Modelle noch neu sind, erkläre ich sie dir auch gern zuerst an diesem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, beim Geld und bei der Ausbildung sind alle drei gleich, aber Katja gehört die Firma und sie darf anweisen, deshalb ist sie beim Klassenmodell in einer anderen Gruppe als Emil und Olga. Emil und Olga unterscheiden sich wiederum in ihren Werten und ihrer Lebensweise, das wäre wahrscheinlich das Milieu.",
+   "coach": [
+    "Genau, das trifft es. Im **Klassenmodell** zählt, wem der Betrieb gehört und wer bestimmt. Deshalb steht Katja als Besitzerin mit Beschäftigten anders da als Emil und Olga, die lohnabhängig ohne Leitung sind. Auch beim **Milieu** liegst du richtig. Dazu gehört aber noch etwas: Im selben Milieu ist man nur, wenn **Schicht und Grundhaltung** übereinstimmen.\n\nDamit fehlt noch das **Schichtmodell**. Es zählt Punkte für Bildung, Beruf und Einkommen. Pro Merkmal gilt die höchste passende Zahl:\n\n| Punkte | Bildung | Beruf | Einkommen im Monat |\n|---|---|---|---|\n| 1 | kein Berufsabschluss | Arbeit nach kurzem Anlernen | unter 2.000 € |\n| 2 | Ausbildung | Arbeit, die eine Ausbildung verlangt | 2.000 bis unter 4.000 € |\n| 3 | Hochschulabschluss | Leitung oder Arbeit, die einen Hochschulabschluss verlangt | ab 4.000 € |\n\n3–4 Punkte sind die untere, 5–7 die mittlere und 8–9 die obere Schicht.\n\nDie weiteren Gruppen brauchst du auch:\n- **Klassen:** Besitzende mit Beschäftigten, Selbstständige ohne Beschäftigte, Lohnabhängige mit Leitung, Lohnabhängige ohne Leitung\n- **Grundhaltungen:** Bewahren (Vertrautes, Sicherheit), Entfalten (selbst entscheiden, Neues ausprobieren), Aufsteigen (Leistung, Erfolg)\n\n**Jetzt du, mit neuen Personen (Modelldaten, Einkommen pro Monat):**\n\n- **Henrik** ist Uhrmacher mit Ausbildung. Ihm gehört eine kleine Werkstatt, in der er allein in seinem gelernten Beruf arbeitet. Die Arbeit verlangt eine Ausbildung. Er verdient 1.700 €. Er sagt: „Ich führe die Werkstatt genau so, wie mein Vater es getan hat. Das gibt mir Sicherheit.“\n- **Sofia** hat einen Hochschulabschluss und leitet als Angestellte eine Abteilung in einer Versicherung. Sie verdient 5.200 €. Sie sagt: „Jedes Jahr fange ich etwas ganz Neues an. Ich will selbst herausfinden, was zu mir passt.“\n- **Bastian** hat einen Hochschulabschluss und packt als Angestellter Pakete in einem Lager. Das hat er in 2 Tagen gelernt. Er darf niemandem Anweisungen geben. Er verdient 1.900 €. Über seine Werte ist nichts bekannt.\n\n**a)** Ordne alle drei im Klassen- und im Schichtmodell ein, mit Punkten. Ordne Henrik und Sofia auch im Milieumodell ein.\n\n**b)** Vergleiche die Punkte von Henrik und Bastian. Was verdeckt die Summe an ihren Lebenslagen?\n\n**c)** Eine Nachbarin sagt: „Bastian hat einen Hochschulabschluss. Also gehört er bestimmt zur Grundhaltung Entfalten.“ Erkläre ihren Denkfehler und formuliere eine offene Frage an Bastian zu seinen Werten oder seinem Lebensstil.\n\n**d)** In einem Bericht steht: „Sofia und Bastian stehen auf derselben Seite, denn beide brauchen jemanden, der sie beschäftigt. Henrik steht auf einer anderen.“ Welches Modell steckt dahinter, und welches Merkmal benutzt es? Nenne einen Unterschied zwischen Sofia und Bastian, den der Satz verdeckt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einordnung**\n\n| | Klasse | Bildung | Beruf | Einkommen | Summe / Schicht |\n|---|---|---|---|---|---|\n| Henrik | selbstständig ohne Beschäftigte | 2 | 2 | 1 (1.700 €) | 2+2+1 = 5, mittlere |\n| Sofia | lohnabhängig mit Leitung | 3 | 3 | 3 (5.200 €) | 3+3+3 = 9, obere |\n| Bastian | lohnabhängig ohne Leitung | 3 | 1 | 1 (1.900 €) | 3+1+1 = 5, mittlere |\n\nBei Henrik habe ich beim Beruf nur 2 Punkte gegeben. Er führt zwar die Werkstatt, leitet aber niemanden an.\n\nMilieu:\n- Henrik: mittlere Schicht und Bewahren („wie mein Vater“, „Sicherheit“).\n- Sofia: obere Schicht und Entfalten („etwas Neues“, „selbst herausfinden“).\n\n**b) Henrik und Bastian**\n\nBeide haben 5 Punkte, aber aus verschiedenen Gründen. Henrik hat eine Ausbildung und arbeitet in seinem gelernten Beruf. Bastian hat einen höheren Abschluss, macht aber eine angelernte Arbeit, die weit darunter liegt. Die Summe verdeckt, dass bei ihm Bildung und Beruf nicht zusammenpassen. Sie zeigt auch nicht, dass Henrik eine eigene Werkstatt hat und Bastian angestellt ist. Beide verdienen außerdem wenig (unter 2.000 €), obwohl sie in der mittleren Schicht landen.\n\n**c) Denkfehler der Nachbarin**\n\nSie schließt vom Bildungsabschluss auf die Werte. Der Abschluss zählt nur für die Schicht und sagt nicht sicher, was jemandem wichtig ist. Ein Mensch mit Studium kann auch Sicherheit oder Erfolg am wichtigsten finden.\n\nOffene Frage: „Was ist dir wichtig, wenn du entscheidest, wie du wohnen und deine freie Zeit verbringen möchtest?“\n\n**d) Bericht**\n\nDahinter steckt das Klassenmodell. Benutzt wird das Merkmal Besitz, also ob jemand einen eigenen Betrieb hat oder davon abhängt, angestellt zu werden. Der Satz verdeckt, dass Sofia eine Abteilung leitet und Bastian niemandem Anweisungen geben darf. Im Klassenmodell mit vier Gruppen stehen sie deshalb eigentlich nicht in derselben. Auch das Einkommen ist sehr verschieden (5.200 € zu 1.900 €).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe: **Alle Einordnungen stimmen, mit Punkten und Begründung.** Auch deine Unterscheidung bei Henrik ist richtig: Eine Werkstatt zu führen ist nicht dasselbe, wie Menschen anzuleiten.\n\n- **b)** Du hast den Kern erkannt: Hinter derselben Summe stecken ganz verschiedene Lagen.\n- **c)** Dein Einwand passt, und deine Frage ist offen, weil sie keine Antwort vorgibt.\n- **d)** Richtig. Genauer heißt das Merkmal hier **Lohnabhängigkeit**, also darauf angewiesen zu sein, für Lohn bei anderen zu arbeiten. Das teilen Sofia und Bastian, erst die Leitung trennt sie.\n\nEine Sache möchte ich noch von dir sehen: die **Grenzen der Modelle**. Beim Schichtmodell hast du sie schon gezeigt, jetzt geht es um die anderen beiden.\n\n**Neuer Fall (Modelldaten):**\nRosa gehört eine Bäckerei mit sechs Beschäftigten. Kemal und Miriam sind bei ihr angestellt und dürfen niemandem Anweisungen geben. Alle drei gehören zur mittleren Schicht. Rosa und Kemal haben die Grundhaltung Bewahren, Miriam die Grundhaltung Entfalten.\n\n1. In der Bäckerei gibt es **Streit um höhere Löhne**. Welches Modell hilft hier mehr, das Klassen- oder das Milieumodell? Begründe, und erkläre, was das andere Modell dabei übersieht.\n2. Rosa will ein **neues Freizeitangebot** für die Belegschaft planen, das zu den Interessen von Kemal und Miriam passt. Welches der beiden Modelle hilft jetzt mehr? Was übersieht das andere?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Lohnstreit: Das Klassenmodell hilft mehr.**\nBeim Lohn geht es darum, wer zahlt und wer bezahlt wird. Rosa gehört die Bäckerei und sie hat Beschäftigte, Kemal und Miriam sind lohnabhängig ohne Leitung. Höhere Löhne sind für die beiden mehr Einkommen, für Rosa höhere Kosten. Deshalb haben Kemal und Miriam hier wahrscheinlich ein gemeinsames Interesse, auch wenn ihre Werte verschieden sind.\n\nDas Milieumodell übersieht diesen Gegensatz: Rosa und Kemal wären im selben Milieu (mittlere Schicht, Bewahren), obwohl sie beim Lohn auf verschiedenen Seiten stehen. Miriam wäre dagegen von Kemal getrennt.\n\n**2. Freizeitangebot: Das Milieumodell hilft mehr.**\nHier geht es darum, was den beiden wichtig ist. Kemal mag wahrscheinlich eher etwas Vertrautes, zum Beispiel einen regelmäßigen Stammtisch. Miriam will eher Neues ausprobieren und selbst wählen, zum Beispiel wechselnde Workshops.\n\nDas Klassenmodell übersieht das, weil Kemal und Miriam dort in derselben Gruppe sind und man denken könnte, sie wollen dasselbe. Rosa sollte aber trotzdem beide fragen, denn aus der Grundhaltung kann man nicht sicher auf die Interessen schließen.",
+   "coach": [
+    "Beide Antworten sitzen. **Du hast das Lernziel „Modelle der Sozialstruktur vergleichen“ gemeistert, und es ist gespeichert.**\n\n- **Lohnstreit:** Du hast den Gegensatz zwischen Rosa und den Angestellten erklärt und gezeigt, dass das Milieumodell ihn verdeckt.\n- **Freizeitangebot:** Du hast gesehen, dass die gleiche Klasse nichts über gleiche Interessen sagt. Gut war auch dein Zusatz, trotzdem beide zu fragen: Die Grundhaltung legt die Interessen nicht fest.\n\nBei diesen Karten ist **1 Karteikarte** aus diesem Abschnitt fällig. Die würde ich dir zuerst anbieten. Danach wäre als Nächstes **„Eine Markthalle für das ganze Viertel“** dran. Das ist eine Prüfungsaufgabe zu den drei Modellen, die du allein bearbeitest und einmal vollständig abgibst.\n\n**Wollen wir so weitermachen, erst die Karte und dann die Prüfung, oder hast du noch Fragen zu den Modellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a8f7f87-62ef-5dc81-a02f-5083fd43caea",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a0c9598d-3624-5184-a42c-cc5741ace52b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht's mit deiner **fälligen Karteikarte** zu „Klasse, Schicht oder Milieu“. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es zur Prüfungsaufgabe „Eine Markthalle für das ganze Viertel“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "69c613a9-6d9e-523c-a302-dd31f6834d65",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 94,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine Markthalle für das ganze Viertel**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teilantworten. Nimm dir so viel Zeit, wie du brauchst.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n## Material: Vier Menschen aus dem Nordviertel\n\n- **Margit** hat eine Ausbildung. Ihr gehört ein Café. Sie leitet es und beschäftigt 2 Personen. Einkommen: 2.600 Euro im Monat. „In 5 Jahren sollen es 3 Cafés sein. Wer sich anstrengt, soll es zu etwas bringen.“\n- **Ruben** hat keinen Berufsabschluss. Er ist als Helfer in einer Druckerei angestellt und wurde dafür kurz angelernt. Er darf im Betrieb niemandem Anweisungen geben. Einkommen: 2.600 Euro im Monat, auch wegen der Nachtarbeit. „Nach der Arbeit baue ich Instrumente aus Schrott, jedes Mal anders. Wie ich lebe, entscheide ich selbst.“\n- **Clara** hat einen Hochschulabschluss. Sie ist in Teilzeit als Chemikerin angestellt. Für diese Arbeit braucht man einen Hochschulabschluss. Sie darf im Betrieb niemandem Anweisungen geben. Einkommen: 2.600 Euro im Monat. „Unser Straßenfest feiern wir wie vor 30 Jahren. Was sich bewährt hat, soll bleiben.“\n- **Theo** hat eine Ausbildung. Er ist als Elektriker angestellt und repariert Windräder auf See. Dafür braucht man eine Ausbildung. Er darf im Betrieb niemandem Anweisungen geben. Einkommen: 4.500 Euro im Monat. „Ich bin froh, wenn zu Hause alles so ist wie immer. Auf Vertrautes kann ich mich verlassen.“\n\n## Material: Die drei Modelle\n\n**Klassenmodell:** Besitzende mit Beschäftigten, Selbstständige ohne Beschäftigte, Lohnabhängige mit Leitung, Lohnabhängige ohne Leitung.\n\n**Schichtmodell:** Vergib für jedes Merkmal die höchste passende Punktzahl und addiere die Punkte. 3 bis 4 Punkte: untere Schicht. 5 bis 7 Punkte: mittlere Schicht. 8 bis 9 Punkte: obere Schicht.\n\n| Punkte | Bildung | Beruf | Einkommen im Monat |\n|---|---|---|---|\n| 1 | kein Berufsabschluss | Arbeit nach kurzem Anlernen | unter 2.000 Euro |\n| 2 | Ausbildung | Arbeit, die eine Ausbildung verlangt | 2.000 bis unter 4.000 Euro |\n| 3 | Hochschulabschluss | Leitung oder Arbeit, die einen Hochschulabschluss verlangt | ab 4.000 Euro |\n\n**Milieumodell:** Schicht und dazu eine Grundhaltung. Zur Wahl stehen Bewahren, Aufsteigen und Entfalten. Zum selben Milieu gehört, wer dieselbe Schicht und dieselbe Grundhaltung hat.\n\n## Material: Der Auftrag\n\nDie Stadtplanerin Frau Winter soll eine alte Markthalle im Nordviertel umbauen. Der Stadtrat nennt drei Ziele:\n\n- Die Angebote sollen zu dem passen, was die Menschen im Viertel gern tun.\n- Niemand soll wegbleiben, weil Geld oder Vorwissen fehlt.\n- Viele, denen ein Geschäft gehört, wollen die Halle bis spät abends öffnen. Ihre Angestellten müssten dann abends arbeiten. Beide Seiten sollen gehört werden.\n\nFrau Winter kann nur eine Befragung unter Erwerbstätigen im Viertel bezahlen. Dafür wählt sie eines der drei Modelle. Fragen nach Werten und Lebensstil dauern lange. Mit dem Milieumodell kann sie deshalb nur 200 Menschen befragen, mit jedem der beiden anderen Modelle 600.\n\n## Aufgaben\n\n**A.** Ordne Ruben und Clara mit Begründung im Klassenmodell ein. Erkläre, welchen Unterschied bei der Bildung ihre Einordnung verdeckt. Berechne dann für Margit und Theo die Schichtpunkte und bestimme ihre Schicht. Kann Theo allein durch mehr Einkommen in die obere Schicht kommen? Erkläre daran, welche Einkommensunterschiede seine Schichtzuordnung verdeckt. Ordne außerdem Theo einem Milieu zu und belege seine Grundhaltung mit einer Stelle aus seinem Zitat.\n\n**B.** Ein Ratsmitglied sagt: „Wir brauchen keine Modelle. Das Einkommen genügt. Wer gleich viel verdient, gehört zur selben Gruppe.“ Beurteile diese Behauptung mit dem Schichtmodell, das ja selbst nach dem Einkommen fragt. Wähle dazu zwei Personen aus dem Material als Gegenbeispiel und erkläre, welche weiteren Punkte bei deinem Paar den Ausschlag geben. Prüfe dann auch die Umkehrung: Müssen zwei Personen aus derselben Schicht gleich viel verdienen? Belege deine Antwort mit den Einkommen eines Paares aus dem Material.\n\n**C.** Eine Studie aus einem anderen Viertel meldet über zwei Personen nur dies: Im Milieumodell gehören sie zur selben Gruppe, im Klassenmodell zu verschiedenen Gruppen. Erfinde zwei Personen, auf die das zutrifft. Gib für jede an: Besitz oder Stellung im Arbeitsleben, Bildung, Beruf, Einkommen und einen Satz, der ihre Grundhaltung zeigt. Rechne auch die Schichtpunkte beider Personen aus. Erkläre an einem möglichen Streit zwischen den beiden, welchen Unterschied beim Besitz oder bei der Stellung im Arbeitsleben ihr gemeinsames Milieu verdeckt und warum dieser Unterschied für den Streit wichtig ist.\n\n**D.** Entscheide, welches der drei Modelle Frau Winter für ihre Befragung wählen soll. Begründe mit einer Angabe aus dem Material, was dieses Modell für ihren Auftrag sichtbar macht. Nenne dann einen starken Grund für eines der beiden anderen Modelle und begründe, warum deine Wahl trotzdem überzeugt. Nenne zum Schluss eine Gruppe im Viertel, über deren Wünsche keine der drei Befragungen direkt Auskunft gibt. Erkläre, warum auch die größere Befragung daran nichts ändert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0c9598d-3624-5184-a42c-cc5741ace52b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einordnung**\n\n**Klassenmodell:** Ruben und Clara sind beide **lohnabhängig ohne Leitung**. Beide sind angestellt, haben also keinen eigenen Betrieb, und dürfen niemandem Anweisungen geben.\nVerdeckt wird, dass Ruben keinen Berufsabschluss hat und Clara einen Hochschulabschluss. Sie hat deshalb vermutlich mehr Möglichkeiten, die Stelle zu wechseln oder aufzusteigen.\n\n**Schichtpunkte** (Bildung + Beruf + Einkommen):\n- Margit: 2 (Ausbildung) + 3 (Leitung) + 2 (2.600 €) = **7, mittlere Schicht**\n- Theo: 2 (Ausbildung) + 2 (Arbeit mit Ausbildung) + 3 (4.500 €) = **7, mittlere Schicht**\n\n**Kann Theo allein durch mehr Einkommen in die obere Schicht kommen?** Nein. Er hat beim Einkommen schon die höchsten 3 Punkte, und für die obere Schicht braucht man 8. Ob er 4.500 € oder 9.000 € verdient, macht in diesem Modell keinen Unterschied. Alle Einkommensunterschiede ab 4.000 € werden also verdeckt.\n\n**Theos Milieu:** mittlere Schicht und **Bewahren**. Beleg: „Auf Vertrautes kann ich mich verlassen.“\n\n**B. „Das Einkommen genügt“**\n\nDie Behauptung stimmt nicht. Gegenbeispiel sind Ruben und Clara, beide mit 2.600 €:\n- Ruben: 1 + 1 + 2 = **4, untere Schicht**\n- Clara: 3 + 3 + 2 = **8, obere Schicht**\n\nBeim Einkommen haben beide 2 Punkte. Den Ausschlag geben Bildung (1 gegen 3) und Beruf (1 gegen 3).\n\n**Umkehrung:** Personen aus derselben Schicht müssen nicht gleich viel verdienen. Margit und Theo haben beide 7 Punkte, aber Margit verdient 2.600 € und Theo 4.500 €, also 1.900 € mehr. Margit gleicht das durch den Punkt mehr beim Beruf (Leitung) aus.\n\n**C. Zwei erfundene Personen**\n\n| | Jana | Deniz |\n|---|---|---|\n| Stellung | besitzt und leitet einen Fahrradladen mit 3 Beschäftigten | dort angestellt, ohne Leitung |\n| Bildung | Ausbildung (2) | Ausbildung (2) |\n| Beruf | Leitung (3) | Arbeit, die eine Ausbildung verlangt (2) |\n| Einkommen | 3.200 € (2) | 2.500 € (2) |\n| Schicht | 7, mittlere | 6, mittlere |\n| Satz | „Ich probiere gern Neues aus und entscheide selbst.“ | „Ich will meinen eigenen Weg finden und Sachen ausprobieren.“ |\n\nBeide gehören zum Milieu mittlere Schicht und Entfalten. Im Klassenmodell ist Jana aber Besitzende mit Beschäftigten und Deniz lohnabhängig ohne Leitung.\n\n**Möglicher Streit:** Jana will den Laden auch samstags bis abends öffnen, Deniz will am Wochenende frei haben. Das gemeinsame Milieu verdeckt, dass Jana den Laden besitzt und die Einnahmen und das Risiko bei ihr liegen. Deniz bekommt seinen Lohn, muss aber die zusätzlichen Stunden arbeiten und ist auf die Stelle angewiesen. Das ist wichtig, weil beide dadurch verschiedene Interessen haben und nicht gleich viel Macht, sich durchzusetzen.\n\n**D. Entscheidung: Milieumodell**\n\n**Begründung:** Das erste Ziel ist, dass die Angebote zu dem passen, was die Menschen gern tun. Dafür braucht man Werte und Lebensstil. Ruben baut zum Beispiel Instrumente aus Schrott und will selbst entscheiden (Entfalten), Clara will das Straßenfest wie vor 30 Jahren feiern (Bewahren). Im Klassenmodell sind beide in derselben Gruppe. Weil das Milieumodell auch die Schicht enthält, sieht man außerdem etwas zu Geld (Einkommen) und Vorwissen (Bildung), also zum zweiten Ziel.\n\n**Starker Grund für das Klassenmodell:** Beim Streit um die Öffnungszeiten zeigt es direkt, wer ein Geschäft besitzt und wer dort angestellt ist. Außerdem könnte Frau Winter 600 statt 200 Menschen befragen und hätte ein breiteres Bild.\n\n**Warum ich trotzdem beim Milieu bleibe:** Ohne Fragen zu Werten und Lebensstil könnte die Halle am Interesse der Leute vorbeigeplant werden. Für die Öffnungszeiten kann Frau Winter in der Befragung zusätzlich fragen, ob jemand ein Geschäft hat oder angestellt ist, oder beide Seiten zu einem Gespräch einladen. Das ist aber eine Ergänzung, das Milieumodell allein zeigt diesen Gegensatz nicht. Und 200 Befragte sind weniger, kleine Gruppen kommen dann vielleicht kaum vor.\n\n**Gruppe ohne direkte Auskunft:** Rentnerinnen und Rentner (genauso Kinder oder Arbeitslose). Befragt werden nur Erwerbstätige. Auch mit 600 statt 200 Befragten kommen sie nicht vor, weil sie gar nicht zu den Leuten gehören, aus denen ausgewählt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden** (nötig waren 10). Aus meiner Sicht hast du „Eine Markthalle für das ganze Viertel“ gemeistert, und es ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Einordnung | 3/3 | Gleiche Klasse trotz verschiedener Abschlüsse, beide Schichtrechnungen richtig, die Einkommensgrenze bei Theo erklärt, Milieu mit Zitat belegt |\n| **B** Einkommensbehauptung | 3/3 | Mit Ruben und Clara widerlegt, Bildung und Beruf als Ausschlag benannt, Umkehrung mit Margit und Theo geprüft |\n| **C** Eigene Personen | 3/3 | Gleiches Milieu, verschiedene Klasse, Punkte korrekt, Streit klar mit dem Besitz verknüpft |\n| **D** Beratung | 3/3 | Begründete Wahl, starkes Gegenargument abgewogen, nicht befragte Gruppe erklärt |\n\n**Besonders gut:** In D hast du offen gesagt, was dein gewähltes Modell *nicht* zeigt, nämlich den Gegensatz zwischen Besitzenden und Angestellten.\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Auch Margit und Clara wären ein gutes Gegenbeispiel. Dort gibt allein die Bildung den Ausschlag.\n- **C:** Als Streit nimmt die Musterlösung den Verkauf eines Betriebs. Darüber entscheidet die Eigentümerin allein, und der Angestellte bangt um seinen Arbeitsplatz. Dein Streit um die Öffnungszeiten trägt genauso.\n- **D:** Die Musterlösung wählt ebenfalls das Milieumodell, lässt aber andere begründete Entscheidungen gelten. Für das Schichtmodell spräche, mit 600 Befragten mehr über Hürden durch Geld oder Bildung zu erfahren.\n\nAls Nächstes käme **„Sozialen Auf- und Abstieg untersuchen“**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und etwas fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+      "expectedStateVersion": 96,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0c9598d-3624-5184-a42c-cc5741ace52b",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Sozialen Auf- und Abstieg untersuchen**\n\nBisher hast du eingeordnet, wo jemand *steht*. Jetzt geht es darum, wie sich diese Stellung *verändert*.\n\nStell dir eine Bahnwerkstatt mit drei beruflichen Stufen vor (erfunden):\n\n- **oben:** die Werkstatt leiten\n- **Mitte:** Arbeit, für die man eine Ausbildung braucht\n- **unten:** Arbeit nach kurzem Anlernen\n\n**Mara** repariert Züge. Sie hat als Hilfskraft angefangen, dann über den Betrieb eine Ausbildung abgeschlossen und arbeitet jetzt als Fachkraft. Ihr Vater leitete in ihrem heutigen Alter die ganze Werkstatt.\n\n**Ist Mara aufgestiegen oder abgestiegen? Was meinst du, und mit wem vergleichst du sie dabei?**\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, gebe ich sie dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d3970584-b0e1-569fd-50e7-f2fafaa6e756"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d1f41ce-15a8-5c3fc-7d0a-a87a7c868726",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

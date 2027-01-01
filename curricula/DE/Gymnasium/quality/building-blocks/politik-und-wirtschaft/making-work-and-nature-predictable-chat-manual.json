@@ -1,0 +1,973 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "d3dff9ac-1343-50f9-9085-e74cfe873d47",
+ "label": "making-work-and-nature-predictable",
+ "title": "Berechnen und beherrschen",
+ "taskId": "6268982b-9959-508f-be18-1e23190c3957",
+ "contentSha256": "sha256:23d576377cec77ca95496bf760abbe0017202e48c8b935176fe4a287b441fa6f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6268982b-9959-508f-be18-1e23190c3957",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ea0ed3f204e65c63d40ec00b3df8188e5f993393965b44437d6f15371d1d526c",
+    "rubricRevision": "sha256:08187a6b57f53ff8395873c1d487a71e9115afb0ca5b9b95bc81b1c286b400fd",
+    "fingerprint": "sha256:50e3b203aa67b82ede6b8135d8dc0c66ae5ba484737d08fe4e5c5817d91fff1b",
+    "passedAt": "2027-01-01T12:12:35.825087Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ea0ed3f204e65c63d40ec00b3df8188e5f993393965b44437d6f15371d1d526c",
+    "rubricRevision": "sha256:08187a6b57f53ff8395873c1d487a71e9115afb0ca5b9b95bc81b1c286b400fd",
+    "fingerprint": "sha256:50e3b203aa67b82ede6b8135d8dc0c66ae5ba484737d08fe4e5c5817d91fff1b",
+    "passedAt": "2027-01-01T12:12:35.825087Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+   "toTitle": "Kindheit als gesellschaftlich geprägt erklären",
+   "to": {
+    "block": "childhood-and-adolescence-then-and-now",
+    "unitId": "ad55e134-6b94-571b-b85a-48f6fa1c73d6"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "6268982b-9959-508f-be18-1e23190c3957",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:09:43.344Z",
+   "endedAt": "2027-01-01T12:10:50.911Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:10:51.793Z",
+   "endedAt": "2027-01-01T12:12:57.424Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "299b30bf-8960-594d6-d9a2-60fa59a66667": "Rationalisierung der Arbeit untersuchen",
+  "88f79b8f-ea6b-5be26-a369-d9adebae461d": "Domestizierung auf die Umwelt anwenden",
+  "6268982b-9959-508f-be18-1e23190c3957": "Ein neues Versandlager am Fluss",
+  "78869bf5-facc-5bfd-8d44-fee85b9bed37": "Kindheit als gesellschaftlich geprägt erklären",
+  "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1": "Kriegsberichterstattung beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7763,
+  "learnerUsd": 0.1141,
+  "totalUsd": 0.8904
+ },
+ "startedAt": "2027-01-01T12:09:43.344Z",
+ "finishedAt": "2027-01-01T12:12:57.424Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein Lernziel geladen, jetzt geht es los.\n\n**Dein aktives Lernziel: Rationalisierung der Arbeit untersuchen**\n\nEine Bühnenwerkstatt näht Kostüme für mehrere Theater. Früher schätzte die Leiterin jeden Morgen, was bis zum Abend fertig würde, und musste kurz vor Aufführungen oft alle um Mehrarbeit bitten.\n\nHeute hat sie gemessen, wie lange die einzelnen Arbeitsschritte dauern. Für einen Knopf plant sie zum Beispiel 90 Sekunden ein, bei 24 Knöpfen also 36 Minuten (Modelldaten). So kann sie Wochen vorher einen Liefertermin nennen. Der Schneider wählt die Reihenfolge seiner Aufträge jetzt selbst, darf aber kaum noch entscheiden, wie viel Zeit er einer schwierigen Naht widmet.\n\nDass Arbeit so **berechenbar** gemacht wird, nennt man **Rationalisierung**. Es hilft, zwei Fragen getrennt zu untersuchen:\n\n- **Selbstbestimmung:** Worüber können die Arbeitenden bei ihrer Arbeit mitentscheiden?\n- **Anerkennung:** Wessen Beitrag wird gesehen und gewürdigt, und welcher nicht?\n\n**Was meinst du:** Was hat der Schneider durch die Umstellung gewonnen, und was verloren? Denk auch daran, dass er manchmal einer Kollegin einen schwierigen Handgriff zeigt.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst hören möchtest, wie Max Weber das deutet, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "299b30bf-8960-594d6-d9a2-60fa59a66667"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "88f79b8f-ea6b-5be26-a369-d9adebae461d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, er hat etwas Selbstbestimmung gewonnen, weil er die Reihenfolge selbst wählt und weniger überraschende Mehrarbeit leisten muss, aber verloren, wie lange er an einer schwierigen Naht arbeiten darf. Auch das Zeigen von Handgriffen taucht in den gemessenen Zeiten wohl nicht auf und wird dadurch vielleicht weniger anerkannt.",
+   "coach": [
+    "Gut vermutet: Du trennst Gewinn und Verlust an Selbstbestimmung, und du siehst, dass das Zeigen von Handgriffen in der Rechnung fehlt. Dieser Beitrag zählt: Ohne die Erklärung müsste die Kollegin vielleicht mehrere Nähte auftrennen.\n\nEine Feinheit: Weniger überraschende Mehrarbeit entlastet. Mehr Selbstbestimmung wäre es vor allem dann, wenn die Beschäftigten dadurch selbst mehr über ihre Arbeit oder Zeit entscheiden könnten.\n\nJetzt ein neuer Fall, den du selbstständig bearbeitest.\n\n### Wer findet das passende Wort?\n\nEin erfundenes Übersetzungsbüro bearbeitet Anleitungen für Maschinen. Früher wählte jede Übersetzerin und jeder Übersetzer die Fachwörter selbst. Der Leiter lobte vor allem diejenigen, deren Texte er persönlich gelesen hatte.\n\nHeute führt das Büro ein gemeinsames Wörterbuch. Es enthält für jedes Bauteil eine feste Übersetzung. Ein Programm markiert jede Abweichung. Solange eine Markierung offen ist, kann niemand die Anleitung abschicken. Nur die Leiterin des Wörterbuchs darf Einträge ändern. Sie prüft Änderungsvorschläge einmal im Monat.\n\nDas Büro veröffentlicht bei jedem neuen Eintrag den Namen der Person, die ihn vorgeschlagen hat. Bei der letzten Lieferung passten zwei verschiedene Bauteile zum selben Eintrag. Ein Übersetzer entdeckte das Problem. Damit die Anleitung rechtzeitig herausging, musste er für beide Teile dasselbe Wort verwenden.\n\nLies dazu diesen für die Übung verfassten Text in Anlehnung an Weber:\n\n> „Wer einen Ablauf berechenbar machen will, sucht Regeln, die auch beim nächsten Mal gelten. Sind viele Menschen auf die Einhaltung der Regeln angewiesen, kann es für den Einzelnen schwer werden, von ihnen abzuweichen.“\n\n**a)** Erkläre mit dem ersten Satz des Textes, was das Büro rationalisiert hat und welchen Vorteil das für Menschen hat, die mehrere Anleitungen lesen.\n\n**b)** Gehe vom Ergebnis aus. Der Übersetzer kennt den Unterschied zwischen den Bauteilen und verwendet trotzdem dasselbe Wort. Erkläre mit dem zweiten Satz, welche zwei Regeln zusammen dazu führen.\n\n**c)** Eine Mitarbeiterin sagt: „Seit das Büro die Namen veröffentlicht, wird gute Arbeit bei uns endlich vollständig anerkannt.“ Prüfe ihre Aussage am früheren Verfahren und am Fall der beiden Bauteile.\n\n**d)** Soll das Büro dem Übersetzer erlauben, eine Abweichung mit einer schriftlichen Begründung selbst freizugeben? Wäge einen Grund für einheitliche Wörter gegen einen Grund für Selbstbestimmung ab. Nenne eine Bedingung, unter der du anders entscheiden würdest.\n\nAntworte in deinen eigenen Worten, ein paar Sätze je Teil genügen. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Das Büro hat die Wahl der Fachwörter rationalisiert. Früher entschied jede Person selbst, heute gilt für jedes Bauteil eine feste Übersetzung, die auch beim nächsten Mal gilt, und ein Programm prüft das. Wer mehrere Anleitungen liest, kann sich darauf verlassen, dass dasselbe Wort dasselbe Bauteil meint, und muss nicht jedes Mal neu überlegen.\n\n**b)** Zwei Regeln wirken hier zusammen:\n1. Solange eine Markierung offen ist, kann niemand die Anleitung abschicken.\n2. Nur die Wörterbuchleiterin darf Einträge ändern, und sie prüft Vorschläge nur einmal im Monat.\n\nDer Übersetzer kann also weder abweichen noch den Eintrag rechtzeitig ändern lassen. Weil die Lieferung pünktlich raus muss und andere darauf angewiesen sind, dass die Regel eingehalten wird, nimmt er das falsche bzw. ungenaue Wort, obwohl er es besser weiß.\n\n**c)** Die Aussage stimmt nur teilweise. Früher hing Lob davon ab, ob der Leiter den Text zufällig selbst gelesen hatte. Jetzt werden Vorschläge für neue Einträge sichtbar, und zwar unabhängig davon. Das ist ein Fortschritt. „Vollständig“ ist es aber nicht: Anerkannt wird nur, wessen Vorschlag zu einem neuen Eintrag wird. Dass der Übersetzer das Problem mit den zwei Bauteilen entdeckt hat, taucht nicht auf, solange noch nichts eingetragen ist. Auch gutes Übersetzen der ganzen Sätze wird dadurch nicht gewürdigt.\n\n**d)** Ich würde es erlauben, aber begrenzt. Für einheitliche Wörter spricht, dass die Lesenden sich darauf verlassen können. Wenn jeder frei abweicht, gibt es bald wieder mehrere Wörter für dasselbe Teil. Für Selbstbestimmung spricht, dass der Übersetzer das Problem erkennt und ein gleiches Wort für zwei Teile Leute an der Maschine verwirren kann, was vielleicht sogar gefährlich ist. Das wiegt für mich hier schwerer. Er soll also mit schriftlicher Begründung freigeben dürfen, und die Leiterin prüft den Fall danach.\n\nAnders würde ich entscheiden, wenn die Leiterin solche Meldungen noch am selben Tag prüfen könnte. Dann bräuchte es keine eigene Freigabe, weil das Problem rechtzeitig gelöst wird und das Wörterbuch trotzdem einheitlich bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Rationalisierung der Arbeit untersuchen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Du hast klar benannt, was rationalisiert wurde (die Wortwahl), wodurch sie berechenbar wird und was die Lesenden davon haben.\n- **b)** Du hast richtig gezeigt, wie die Regeln ineinandergreifen: Abschicken geht nicht, und ändern lässt sich der Eintrag nicht rechtzeitig. So wird es schwer abzuweichen, obwohl der Übersetzer es besser weiß.\n- **c)** Besonders stark: Du erkennst den Fortschritt an und zeigst trotzdem, was unsichtbar bleibt, nämlich das entdeckte Problem und das gute Übersetzen ganzer Sätze.\n- **d)** Du wägst nachvollziehbar ab, begrenzt die Freigabe und nennst eine Bedingung, die dein Urteil wirklich ändert.\n\nEin Gedanke zum Weiterdenken bei d): Deine Lösung mit der Prüfung am selben Tag löst das Zeitproblem. Über den Eintrag entscheidet dann aber weiterhin allein die Leiterin. Der Übersetzer bekäme also schneller Gehör, aber nicht unbedingt mehr Selbstbestimmung.\n\nAls Nächstes käme **„Domestizierung auf die Umwelt anwenden“**: wie Technik uns von Naturbedingungen unabhängiger macht und welche neuen Abhängigkeiten dabei entstehen. Wollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "299b30bf-8960-594d6-d9a2-60fa59a66667",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "88f79b8f-ea6b-5be26-a369-d9adebae461d"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Domestizierung auf die Umwelt anwenden**\n\nIn einem erfundenen Tal bauen Betriebe Gemüse an. Im Frühjahr regnet es viel, im Sommer vertrocknen manchmal junge Pflanzen. Die Gemeinde will deshalb im Frühjahr Wasser aus einem Bach in einem großen Becken sammeln. Im Sommer sollen elektrische Pumpen es durch Schläuche zu den Pflanzen bringen.\n\nDie These der **Domestizierung** besagt hier: Menschen können mit Wissen und Technik natürliche Vorgänge für ihre Zwecke beeinflussen. Dabei lohnt sich eine genaue Frage: *Welche* Naturbedingung verliert an Bedeutung, und was braucht man dafür neu?\n\n**Was meinst du:** Ist das Wasserproblem des Tals damit gelöst? Überlege, wovon die Ernte jetzt weniger abhängt, wovon sie neu abhängt und was das für den Bach bedeuten könnte.\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, gehe ich das Beispiel mit dir durch. Danach bekommst du einen neuen Fall zum selbstständigen Bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel „Rationalisierung der Arbeit untersuchen“ ist gespeichert, „Domestizierung auf die Umwelt anwenden“ ist noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Domestizierung auf die Umwelt anwenden\n\nAm Ende sollst du an einem Beispiel zeigen können, wie Technik Menschen von einer Naturbedingung unabhängiger macht, welche neuen Abhängigkeiten dabei entstehen und welchen Standpunkt zur Umweltpolitik du daraus begründest.\n\n**Ein Beispiel:** In einem erfundenen Tal bauen mehrere Betriebe Gemüse an. Im Frühjahr regnet es oft reichlich, im Sommer vertrocknen aber manchmal junge Pflanzen, bevor der nächste Regen fällt. Die Gemeinde will deshalb im Frühjahr Wasser aus einem Bach in einem großen Becken sammeln. Im Sommer sollen elektrische Pumpen es durch Schläuche zu den Pflanzen bringen.\n\n**Hat das Tal damit sein Wasserproblem gelöst?** Was glaubst du: Was haben die Menschen jetzt besser im Griff, und wovon sind sie weiterhin oder sogar neu abhängig?\n\nEine erste Vermutung reicht völlig. Wenn dir die **These der Domestizierung** noch nichts sagt, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, nicht ganz. Das Tal ist jetzt unabhängiger davon, *wann* im Sommer Regen fällt, hängt aber weiter vom Frühjahrsregen und vom Bach ab und neu auch vom Strom, von funktionierenden Pumpen und von der Wartung. Die These der Domestizierung sagt mir noch nichts Genaues, kannst du sie mir bitte erklären?",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du hast getrennt, was sich ändert (der Zeitpunkt des Sommerregens zählt weniger), was bleibt (Frühjahrsregen und Bach) und was neu dazukommt (Strom, Pumpen, Wartung).\n\n**Die These der Domestizierung** besagt: Menschen können mit Wissen und Technik natürliche Vorgänge so beeinflussen, dass sie ihren Zwecken dienen. Sie „zähmen“ gewissermaßen einen Teil der Natur.\n\n- **Sie werden unabhängiger, aber nur in einer bestimmten Hinsicht.** Im Tal wird der Zeitpunkt der Bewässerung wählbar. Wasser erzeugt die Anlage nicht.\n- **Die Unabhängigkeit hat Voraussetzungen.** Bei vollem Becken und Stromausfall kann das Beet trotzdem vertrocknen.\n- **Der Eingriff wirkt auf die Umwelt zurück.** Wer dem Bach Wasser entnimmt, kann etwa den Fischen Lebensraum nehmen. Dann stellt sich die politische Frage, welche Regeln gelten sollen.\n\nFür einen Standpunkt dazu hilft eine Trennung: Das **Sachurteil** prüft, was eine Regel tatsächlich bewirkt. Das **Werturteil** begründet, welches Ziel dir wichtiger ist.\n\n**Jetzt bist du dran, mit einem neuen Fall: Schnee für den Höhenweg**\n\nEine erfundene Gemeinde unterhält einen Weg für den Skilanglauf. Früher konnte sie ihn erst öffnen, wenn genug Schnee gefallen war. Heute versprühen Maschinen feine Wassertropfen, die in der kalten Luft zu Schnee gefrieren. Im Modell funktioniert das nur bei höchstens −4 °C. Die Maschinen brauchen Strom und Wasser aus einem See.\n\nAlle Angaben sind Modelldaten. Bei ausreichend Wasser und Strom brauchen die Maschinen insgesamt **18 Stunden** mit geeigneter Temperatur, um den ganzen Weg zu bedecken. Die Stunden dürfen sich auf mehrere Nächte verteilen.\n\n| Nacht | Stunden mit höchstens −4 °C | Stromversorgung |\n|---|---|---|\n| Montag | 7 | durchgehend |\n| Dienstag | 6 | während der gesamten kalten Zeit unterbrochen |\n| Mittwoch | 11 | durchgehend |\n\nAm Montagabend liegt noch kein Schnee. Bis Donnerstagmorgen fällt kein natürlicher Schnee. Der erzeugte Schnee bleibt liegen. Der See enthält genug Wasser.\n\nDie Betriebe am Weg wünschen sich einen festen Eröffnungstermin, damit sie Personal einplanen können. Die Gemeinde erwägt, die Wasserentnahme zu begrenzen. Die geplante Grenze stoppt die Entnahme an der Marke, unterhalb der die flachen Futterplätze der Wasservögel trockenfallen. Mit dieser Grenze hätte das verfügbare Wasser in dieser Woche nur für **14 Stunden** Betrieb gereicht.\n\na) Erkläre mit der These der Domestizierung, welche Naturbedingung an Bedeutung verliert, welche bestehen bleibt und welche zwei technischen Voraussetzungen hinzukommen.\n\nb) Prüfe mit Rechnung, ob der Weg **ohne** die geplante Grenze am Donnerstagmorgen fertig sein kann. Erkläre, weshalb die Zahl der kalten Stunden allein keine sichere Antwort gibt.\n\nc) Angenommen, am Donnerstagmorgen fehlt trotz derselben Temperaturen und Stromversorgung noch Schnee. Nenne eine mögliche technische Ursache und eine Beobachtung, mit der man sie prüfen könnte.\n\nd) Soll die Gemeinde die Wasserentnahme begrenzen? Erkläre, ob der ganze Weg **mit** der Grenze am Donnerstagmorgen fertig sein kann. Wäge den Schutz des Ufers gegen die Planungssicherheit der Betriebe ab und nenne eine Bedingung, unter der du anders urteilen würdest.\n\nAntworte gern in Stichpunkten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) These der Domestizierung**\n- **Verliert an Bedeutung:** der natürliche Schneefall. Die Gemeinde kann den Zeitpunkt der Öffnung stärker selbst beeinflussen.\n- **Bleibt bestehen:** die Kälte (höchstens −4 °C). Auch Wasser im See braucht man weiterhin.\n- **Neue technische Voraussetzungen:** funktionierende Schneemaschinen und Strom.\n\nDie Natur ist also nur in einer Hinsicht „gezähmt“: Schnee muss nicht mehr fallen, aber kalt muss es trotzdem sein.\n\n**b) Ohne Wassergrenze**\nNutzbar sind nur Stunden, in denen es kalt genug ist **und** Strom da ist:\n- Montag: 7 h\n- Dienstag: 0 h (6 kalte Stunden, aber kein Strom)\n- Mittwoch: 11 h\n- Summe: 7 + 0 + 11 = **18 h**, benötigt werden 18 h.\n\nDer Weg **kann** also bis Donnerstagmorgen fertig sein, aber ohne jede Reserve.\nKalt sind insgesamt 7 + 6 + 11 = 24 h. Das sieht nach 6 h Puffer aus, den es wegen des Stromausfalls aber nicht gibt. Außerdem müssen die Maschinen die ganze nutzbare Zeit laufen.\n\n**c) Mögliche Ursache**\nEine Düse ist vereist oder verstopft, sodass weniger Wasser versprüht wird.\n**Prüfung:** die Düsen ansehen und den Wasserdurchfluss jeder Maschine mit dem Sollwert oder den anderen Maschinen vergleichen. Ist er bei einer deutlich niedriger, spricht das für diese Ursache.\n\n**d) Mit Wassergrenze**\n- **Rechnung:** Das Wasser reicht nur für 14 h, nötig sind 18 h. Es fehlen 4 h. Bei gleichmäßiger Beschneiung wären 14/18 = 7/9, also etwa 78 % des Weges geschafft. Der **ganze** Weg kann nicht fertig werden.\n- **Sachurteil:** Die Grenze verhindert, dass die Futterplätze durch die Entnahme trockenfallen. Sie verhindert aber in dieser Woche die vollständige Öffnung.\n- **Werturteil:** Ich bin **für die Grenze**. Die Betriebe haben ein berechtigtes Interesse, weil sie Personal planen müssen. Ein verschobener Termin oder ein kürzerer Weg lässt sich aber eher ausgleichen als der Verlust von Futterplätzen mitten im Winter. Die Gemeinde sollte deshalb früh ankündigen, dass zunächst nur ein Teil öffnet, damit die Betriebe trotzdem planen können. Einen festen Termin für den ganzen Weg kann auch die Technik nicht sicher garantieren.\n- **Anders urteilen würde ich,** wenn nachgewiesen wäre, dass die Futterplätze auch bei einer Entnahme für 18 h nicht trockenfallen, etwa weil genug Wasser in den See nachfließt. Dann wäre die Grenze an dieser Stelle unnötig streng, und ich würde die zusätzliche Entnahme erlauben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. Das Lernziel **„Domestizierung auf die Umwelt anwenden“** ist nach meiner Einschätzung erreicht und gespeichert.\n\n- **a) These:** Du hast Schneefall, Kälte und die neuen technischen Voraussetzungen sauber getrennt. Dass die Natur nur in einer Hinsicht „gezähmt“ ist, bringt die These auf den Punkt.\n- **b) Rechnung:** 18 nutzbare Stunden sind richtig. Du hast auch erkannt, dass die 24 kalten Stunden eine Reserve vortäuschen, die es nicht gibt.\n- **c) Ursache und Prüfung:** Beides passt zusammen, weil deine Beobachtung genau die vermutete Störung testet.\n- **d) Urteil:** Du hast Sachurteil und Werturteil klar getrennt, beide Seiten abgewogen und eine Bedingung genannt, die dein Urteil wirklich ändern würde.\n\n**Eine kleine Verfeinerung für d):** Dass ein verschobener Termin leichter auszugleichen ist als verlorene Futterplätze, ist der Kern deines Werturteils. Noch stärker wäre es, wenn du kurz begründest, warum, zum Beispiel damit, wie schwer die Wasservögel im Winter auf andere Futterplätze ausweichen können. Darüber sagt der Fall allerdings nichts, du müsstest es also als Annahme kennzeichnen.\n\nAls Nächstes steht die Prüfungsaufgabe **„Ein neues Versandlager am Fluss“** an. Darin geht es um Arbeitsregeln in einem Versandlager (mit Weber) und um eine Entscheidung zum Hochwasserschutz (mit der Domestizierungsthese). Du bearbeitest sie ohne Hilfen und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "88f79b8f-ea6b-5be26-a369-d9adebae461d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6268982b-9959-508f-be18-1e23190c3957"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein neues Versandlager am Fluss\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n**Material zum erfundenen Fall am Fluss. Alle Zahlen sind Modelldaten.**\n\n**Ein Text zur Arbeit**\n\nIn Anlehnung an Max Weber, für diese Aufgabe verfasst:\n„Wer darauf vertraut, dass sich Vorgänge berechnen lassen, kann die Arbeit vieler Menschen aufeinander abstimmen. Verlassen sich alle auf den Plan, können seine Vorgaben den Einzelnen auch dann binden, wenn sie einen guten Grund haben, anders zu handeln.“\n\n**Im Versandlager**\n\nFrüher bestimmte der Schichtleiter die Arbeitszeiten. Die Beschäftigten verteilten die Aufträge selbst und konnten bei einem Schaden den nächsten Auftrag später beginnen. Lob gab es nach seinem persönlichen Eindruck.\n\nHeute wählen die Beschäftigten ihre Schicht selbst. Ein Lesegerät zählt jeden Artikel, den jemand aus dem Regal nimmt. Aus früheren Messungen plant das Lager mit 36 Sekunden je entnommenem Artikel. Danach berechnet das Gerät, wann der nächste Auftrag beginnt. Zu diesem Zeitpunkt übernimmt das Packteam die Waren des vorigen Auftrags. Es plant seine Arbeit nach diesen Übergabezeiten.\n\nSchäden zu melden ist Pflicht und kostet Zeit. Auch bei einer Schadensmeldung bleibt der errechnete Beginn des nächsten Auftrags verbindlich.\n\nEin Vorschlag behält die Messung und die Berechnung bei. Das Team am Regal darf aber die Übergabe und den nächsten Beginn um die Dauer der Schadensmeldung verschieben. Es teilt dem Packteam die neue Uhrzeit mit.\n\nEine Prämie, also zusätzliches Geld, erhält heute, wer pro Schicht die vorgegebene Zahl an Artikeln aus dem Regal nimmt. Meldungen zählen nicht mit.\n\n**Am Fluss**\n\nRegenwasser aus dem Viertel sammelt sich in einem Becken. Steht der Fluss tief, fließt alles zufließende Wasser durch ein offenes Tor ab. Bei hohem Flussstand schließt das Tor. Elektrische Pumpen können das Wasser dann durch ein gemeinsames Rohr in den Fluss drücken.\n\nDie Gemeinde entscheidet über ein zweites Lager auf einer Wiese. Bei hohem Flussstand und gleichbleibendem starkem Regen gelten folgende Angaben, wenn die Pumpen kein Wasser abführen. Anfangs sind alle Speicher leer. Sind sie voll, werden die Straßen im Wohnviertel überflutet.\n\n| | Wiese erhalten | Lager bauen |\n|---|---|---|\n| Zeit bis alle Speicher voll sind | 28 Stunden mit Becken und Wiese zusammen | 12 Stunden mit dem Becken allein |\n| Strom bei Netzausfall | kein Ersatz | sofort Ersatzstrom für 48 Stunden |\n| Weitere Folgen | Brutplätze auf der Wiese bleiben erhalten | Brutplätze entfallen, neue Arbeitsplätze entstehen |\n\nDie Pumpen schaffen bei freiem Rohr und Strom den gesamten Zufluss. Beide Pläne nutzen dasselbe Rohr.\n\n---\n\n**Aufgaben**\n\n**A.** Vergleiche die heutige Arbeitsregel mit dem Vorschlag. Erkläre mit beiden Gedanken des Textes, wie die beiden Teams ihre Arbeit aufeinander abstimmen und warum das Lager heute auch bei einer Schadensmeldung auf dem errechneten Beginn besteht. Zeige, wie der Vorschlag den Beschäftigten Spielraum lässt und die Arbeit trotzdem planbar bleibt. Eine Schadensmeldung dauert 6 Minuten. Wann beginnt nach dem Vorschlag der für 14:00 Uhr geplante nächste Auftrag, wenn das Team die mögliche Verschiebung ganz nutzt?\n\n**B.** Die Lagerleitung sagt: „Alle wählen ihre Schicht selbst, und für alle gilt dieselbe Prämienregel. Damit haben die Beschäftigten mehr Selbstbestimmung, und jede gute Arbeit wird anerkannt.“ Beurteile beide Aussagen getrennt. Vergleiche jeweils früher und heute und begründe dein Urteil, indem du einen Gewinn gegen eine Einschränkung abwägst. Schlage eine konkrete Änderung der Prämienregel vor, die das Melden von Schäden berücksichtigt.\n\n**C.** In zwei Testnächten regnet es gleich stark. Beide Male sind die Pumpen abgeschaltet und das Becken ist anfangs leer. In der ersten Nacht steigt der Wasserstand im Becken nicht. In der zweiten steigt er sofort. Nur der Flussstand unterscheidet sich. Erschließe für jede Nacht den Flussstand und begründe deinen Rückschluss. Erkläre mit der These der Domestizierung, welche Abhängigkeit die Pumpen verringern und welche zwei neuen Abhängigkeiten entstehen. Begründe, ob der Wasserstand im Becken weiter steigt, wenn bei unverändertem Regen das Tor geschlossen bleibt und die Pumpen bei freiem Rohr und Strom mit voller Leistung laufen.\n\n**D.** Soll die Gemeinde den Bau genehmigen? Prüfe beide Pläne für zwei getrennte Fälle bei hohem Flussstand und dem beschriebenen Regen. Im ersten Fall fällt das Stromnetz für 36 Stunden aus, das Rohr ist frei. Im zweiten ist das Rohr für 15 Stunden verstopft, das Stromnetz funktioniert. Begründe jeweils, ob die Straßen im Wohnviertel überflutet werden. Gib an, wie viele Stunden Speicherreserve beim Wiesenplan am Ende der Rohrstörung bleiben. Wäge für deine Entscheidung den Schutz vor Ausfällen gegen mindestens eine weitere Folge aus der Tabelle ab. Begründe, welcher Gesichtspunkt schwerer wiegt, und nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6268982b-9959-508f-be18-1e23190c3957",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6268982b-9959-508f-be18-1e23190c3957",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6268982b-9959-508f-be18-1e23190c3957",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Heutige Regel und Vorschlag**\n- **Heute:** Das Gerät zählt die Artikel, plant mit 36 s je Artikel und legt den nächsten Beginn fest. Zu diesem Zeitpunkt übergibt das Regalteam an das Packteam, das seine Arbeit danach plant.\n- **Erster Gedanke (Berechenbarkeit):** Weil man darauf vertraut, dass sich die Dauer berechnen lässt, können beide Teams ihre Arbeit aufeinander abstimmen, ohne sich jedes Mal absprechen zu müssen.\n- **Zweiter Gedanke (Bindung):** Weil sich das Packteam auf die Uhrzeit verlässt, würde eine Verschiebung auch dessen Ablauf stören. Deshalb besteht das Lager auf dem Beginn, obwohl eine Schadensmeldung ein guter und sogar verpflichtender Grund ist, länger zu brauchen.\n- **Vorschlag:** Messung und Berechnung bleiben. Das Regalteam darf aber Übergabe und nächsten Beginn um die Meldedauer verschieben. Das gibt ihm Spielraum. Planbar bleibt es, weil die Verschiebung begrenzt ist und das Packteam die neue Uhrzeit erfährt.\n- **Uhrzeit:** 14:00 Uhr + 6 min = **14:06 Uhr**.\n\n**B. Die zwei Aussagen der Lagerleitung**\n\n*1. „Mehr Selbstbestimmung“*\n- **Früher:** Der Schichtleiter bestimmte die Zeiten, die Beschäftigten verteilten die Aufträge aber selbst und konnten nach einem Schaden später beginnen.\n- **Heute:** Sie wählen die Schicht selbst, innerhalb der Schicht gibt aber das Gerät den Takt vor.\n- **Urteil:** Die Aussage stimmt nur teilweise. Die Wahl der Schicht ist ein Gewinn, etwa für die private Planung. Dem steht weniger Entscheidungsspielraum während der Arbeit gegenüber. Mehr Selbstbestimmung *insgesamt* sehe ich nicht, weil der Verlust den ganzen Arbeitstag prägt.\n\n*2. „Jede gute Arbeit wird anerkannt“*\n- **Früher:** Lob nach persönlichem Eindruck. Es konnte auch sorgfältiges Arbeiten würdigen, war aber möglicherweise ungerecht oder willkürlich.\n- **Heute:** Für alle gilt dieselbe nachprüfbare Regel.\n- **Urteil:** Die Aussage stimmt nicht. Die gleiche Regel ist ein Gewinn an Gleichbehandlung, sie erfasst aber nur die Menge. Wer Schäden meldet, erfüllt eine Pflicht und verliert dabei Zeit für die Prämie.\n\n*Änderung:* Für jede Meldung wird die Vorgabe um so viele Artikel gesenkt, wie in der Meldezeit geplant gewesen wären. Bei 6 Minuten sind das 360 s : 36 s = **10 Artikel** (Probe: 10 · 36 s = 360 s). Dazu muss auch die Verschiebung aus dem Vorschlag gelten, damit der Takt dazu passt.\n\n**C. Testnächte und Pumpen**\n- **Erste Nacht: Fluss tief.** Es regnet, die Pumpen sind aus, und trotzdem steigt das Wasser nicht. Also muss es durch das offene Tor abfließen.\n- **Zweite Nacht: Fluss hoch.** Das Wasser steigt sofort, also ist das Tor zu und es fließt nichts ab. Da der Regen gleich ist und sich nur der Flussstand unterscheidet, liegt es daran.\n- **Domestizierung:** Die Pumpen machen die Entwässerung unabhängiger vom Flussstand. Neu abhängig ist man vom **Strom** und vom **freien Rohr**, durch das gepumpt wird.\n- **Steigt das Wasser weiter?** Nein. Bei freiem Rohr und Strom schaffen die Pumpen den gesamten Zufluss. Es kommt also nicht mehr Wasser dazu, als abgepumpt wird.\n\n**D. Bau genehmigen?**\n\n| Fall | Wiese erhalten | Lager bauen |\n|---|---|---|\n| Stromausfall 36 h | 28 h < 36 h: **Überflutung** nach 28 h, für die restlichen 8 h reicht der Speicher nicht | Ersatzstrom 48 h ≥ 36 h, Pumpen laufen: **keine Überflutung** |\n| Rohr verstopft 15 h | 28 h > 15 h: **keine Überflutung**, Reserve 28 − 15 = **13 h** | 12 h < 15 h: **Überflutung** nach 12 h, für 3 h reicht der Speicher nicht. Ersatzstrom hilft nicht, weil das Rohr zu ist. |\n\n**Mein Urteil: Den Bau nicht genehmigen.**\n- **Schutz:** Keiner der Pläne besteht beide Fälle. Der Wiesenplan versagt bei langem Stromausfall, der Lagerplan bei längerer Rohrstörung. Beim Schutz allein steht es also nicht eindeutig.\n- **Abwägung:** Neue Arbeitsplätze sind ein echter Vorteil des Baus. Für mich wiegt aber schwerer, dass mit der Wiese Brutplätze und Speicherraum verloren gehen, die sich kaum zurückholen lassen. Der Speicher wirkt auch ohne Technik. Arbeitsplätze könnten eher an einem anderen Standort entstehen (das ist meine Annahme, im Material steht dazu nichts).\n- **Ergänzung:** Die Gemeinde sollte für die Pumpen beim Wiesenplan Ersatzstrom nachrüsten. Das gehört nicht zum vorgelegten Plan, würde aber dessen Schwachstelle angehen.\n- **Anders entscheiden würde ich,** wenn sich Ersatzstrom beim Wiesenplan nicht beschaffen ließe und lange Stromausfälle viel wahrscheinlicher wären als längere Rohrstörungen. Dann würde ich den Bau genehmigen, mit der Auflage, Ersatz-Brutplätze und zusätzlichen Speicher zu schaffen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Arbeitsregel** | 3 / 3 | Du hast Berechenbarkeit und Bindung getrennt erklärt und gezeigt, warum die begrenzte Verschiebung mit Mitteilung planbar bleibt. 14:06 Uhr ist richtig. |\n| **B. Selbstbestimmung und Anerkennung** | 3 / 3 | Beide Aussagen sind getrennt beurteilt, jeweils mit früher und heute, Gewinn und Einschränkung. Deine Änderung mit 10 Artikeln weniger je 6 Minuten ist konkret und richtig berechnet. |\n| **C. Testnächte und Pumpen** | 3 / 3 | Beide Flussstände sind über das Tor begründet. Die verringerte Abhängigkeit, die zwei neuen und der gleichbleibende Wasserstand stimmen. |\n| **D. Bauentscheidung** | 3 / 3 | Alle vier Fälle und die 13 Stunden Reserve sind richtig. Du hast abgewogen, deine Annahme gekennzeichnet und eine Bedingung für ein anderes Urteil genannt. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie nennt zusätzlich die Folge der heutigen Regel: Nach einer Meldung bleibt weniger Zeit für die übrige Arbeit am Regal.\n- **B:** Sie rechnet die Meldezeit aus der Arbeitszeit heraus, für die die Artikelzahl verlangt wird. Das entspricht deinem Vorschlag.\n- **D:** Sie hält beide Entscheidungen für begründbar. Für ein anderes Urteil nennt sie beispielhaft ein zweites, unabhängiges Rohr beim Bauplan samt Ersatz für die Brutplätze. Das wäre auch eine Idee, um deine Abwägung weiterzudenken.\n\nAls Nächstes wird **„Kindheit als gesellschaftlich geprägt erklären“** vorgeschlagen. Dabei geht es darum, wie Arbeit, Schule und Recht bestimmen, was als Kindheit gilt.\n\nPasst es, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6268982b-9959-508f-be18-1e23190c3957",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6268982b-9959-508f-be18-1e23190c3957",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6268982b-9959-508f-be18-1e23190c3957",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kindheit als gesellschaftlich geprägt erklären\n\nDass jemand 13 Jahre alt ist, sagt noch nicht, wie sein Tag aussieht. Darüber entscheidet auch die Gesellschaft: Was verlangt sie von Kindern, was verbietet sie und was ermöglicht sie ihnen?\n\n**Eine Quelle zum Einstieg:** Im Jahr 1874 gab es in Bielefeld die Ravensberger Fabrikschule. Für die jüngeren Mädchen sah ihr Tagesplan so aus:\n\n- 6 bis 12 Uhr: Arbeit in der Spinnerei\n- 14 bis 17 Uhr: Unterricht\n\nDie staatliche Aufsicht meldete allerdings am 4. September 1874, dass die Mädchen mittwochs, samstags und in den Ferien den ganzen Tag in der Fabrik arbeiteten.\n\n**Was verrät dir das darüber, was damals als Kindheit galt?** Und welche Rolle könnten dabei **Arbeit, Schule und Recht** gespielt haben, verglichen mit heute?\n\nSchreib einfach deine erste Vermutung. Wenn du lieber zuerst die damaligen und heutigen Regeln kennenlernen möchtest, erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.3
+   }
+  }
+ ]
+}

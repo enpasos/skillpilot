@@ -1,0 +1,856 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "58f880a1-2824-52e1-a509-1f504917cb01",
+ "label": "sharing-power-across-levels-of-government",
+ "title": "Macht über mehrere Ebenen teilen",
+ "taskId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+ "contentSha256": "sha256:4281e03bc35ec31eb874db79334b2e6348a6c15be4f451fa0a3d880d63f899ae",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 184,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/manual/walk-manual-transcript-184.json",
+   "finalSha256": "sha256:b6c3b7e7c1f1de3f3466adcfda6992aa82c815ed2ffdd3b915a6211c37c35b0d",
+   "sha256": "sha256:e2cceaea791eaa7321bb6dfbb9ab95b7f57a072bfbf71f7a676bdd15f839d581",
+   "bytes": 818288,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 62,
+   "firstGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 61
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+     "completed": true,
+     "turn": 67,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 11,
+   "stoppedAtGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f06ce4418b4aad10c50c805bf6f151439a439d7ec752748493a9209589f1114a",
+    "rubricRevision": "sha256:edaa3f9fd497b0984ac230fa14deced9ef4692f5cd630fa791567ad8875f442e",
+    "fingerprint": "sha256:cdf829df09dafc3e9fe19e7001c8353a0e7e19439dd54bbcdfb6ea7c27aa5ea3",
+    "passedAt": "2027-01-01T12:14:59.217573Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 68,
+   "taskCoverage": 0.989,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f06ce4418b4aad10c50c805bf6f151439a439d7ec752748493a9209589f1114a",
+    "rubricRevision": "sha256:edaa3f9fd497b0984ac230fa14deced9ef4692f5cd630fa791567ad8875f442e",
+    "fingerprint": "sha256:cdf829df09dafc3e9fe19e7001c8353a0e7e19439dd54bbcdfb6ea7c27aa5ea3",
+    "passedAt": "2027-01-01T12:14:59.217573Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+   "toTitle": "Regierungssysteme vergleichen",
+   "to": {
+    "block": "parliament-or-president",
+    "unitId": "b60ede70-1775-55f7-b18a-d0de90d5363c"
+   },
+   "turn": 70,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 61,
+   "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 68,
+   "goalId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 70,
+   "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:12:51.213Z",
+   "endedAt": "2027-01-01T12:13:21.592Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:13:22.536Z",
+   "endedAt": "2027-01-01T12:15:22.530Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c80102f5-6d82-532c-be38-cc9656c9d35b": "Kontrolle im Mehrebenensystem beurteilen",
+  "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b": "Schulsozialarbeit für drei Schulen",
+  "3deee591-ec78-53fdb-db04-5477e7afc259": "Regierungssysteme vergleichen",
+  "7198ab33-5d2d-5916e-530b-350e4e1b1f2b": "Politische Systeme nach Merkmalen der Herrschaft einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.6416,
+  "learnerUsd": 0.0959,
+  "totalUsd": 0.7375
+ },
+ "startedAt": "2027-01-01T12:12:51.213Z",
+ "finishedAt": "2027-01-01T12:15:22.530Z",
+ "transcript": [
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kontrolle im Mehrebenensystem beurteilen\n\nHier geht es darum, was es bewirkt, wenn mehrere Ebenen gemeinsam entscheiden: Wird Macht dadurch begrenzt? Und weiß die Öffentlichkeit noch, wer verantwortlich ist?\n\n**Ein erfundener Fall aus dem Modellland**\n\nViele Dörfer einer Gemeinde liegen weit von der nächsten Bibliothek entfernt. Die Gemeinde möchte deshalb einen **Bücherbus** kaufen.\n\n- Das **Parlament des Gesamtstaats** hat Geld für Bibliotheken bereitgestellt.\n- Nach seinem Gesetz legen die **Regierung des Gesamtstaats und alle Regionalregierungen gemeinsam** fest, wofür es vergeben wird. Jede muss zustimmen. Bisher gibt es nur Geld für Gebäude.\n- Die Gemeinde beantragt, auch Bücherbusse zu fördern. Die Regierung des Gesamtstaats übernimmt den Vorschlag.\n- **Eine Region** mit vielen alten Bibliotheken lehnt ab, weil sie weniger Geld für Reparaturen befürchtet.\n- Die alte Regel gilt weiter, und das **Amt** muss den Antrag ablehnen.\n- Ein **unabhängiges Gericht** kann auf Klage der Gemeinde prüfen, ob das Amt die Regel richtig angewandt hat.\n\nWenn Entscheidungen so über mehrere Ebenen zusammenhängen, spricht man von einem **Mehrebenensystem**.\n\n**Dein erster Gedanke**\n\nEine Bewohnerin sagt: „Das Amt hat abgelehnt, also hat das Amt entschieden, dass Gebäude wichtiger sind.“\n\n**Hat sie recht? Wer kann hier wen aufhalten, und wer muss den Menschen in den Dörfern das Ergebnis erklären?**\n\nEine vorläufige Antwort reicht. Wenn dir Gewaltenteilung im Mehrebenensystem noch unklar ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3deee591-ec78-53fdb-db04-5477e7afc259"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kontrolle im Mehrebenensystem beurteilen**\n\nEs geht um eine Frage: Wenn mehrere politische Ebenen gemeinsam entscheiden, begrenzt das zwar Macht. Aber weiß dann noch jemand, wer für das Ergebnis verantwortlich ist? Am Ende sollst du das an einem Fall begründet beurteilen können.\n\n**Der Fall: ein Bücherbus im erfundenen Modellland**\n\n- Eine Gemeinde möchte einen Bücherbus kaufen, weil viele Dörfer weit von der nächsten Bibliothek entfernt liegen.\n- Das Parlament des Gesamtstaats hat Geld für Bibliotheken bereitgestellt. Laut seinem Gesetz legen die Regierung des Gesamtstaats und **alle** Regionalregierungen gemeinsam fest, wofür es ausgegeben wird. Jede muss zustimmen.\n- Bisher gibt es nur Geld für Gebäude.\n- Die Regierung des Gesamtstaats will künftig auch Bücherbusse fördern. Eine Region mit vielen alten Bibliotheken lehnt das ab, weil sie weniger Geld für Reparaturen befürchtet.\n- Die alte Regel bleibt also bestehen, und das zuständige Amt muss den Antrag der Gemeinde ablehnen.\n- Ein unabhängiges Gericht kann auf Klage der Gemeinde prüfen, ob das Amt die Regel richtig angewandt hat.\n\nWenn Entscheidungen so über mehrere Ebenen zusammenhängen, spricht man von einem **Mehrebenensystem**.\n\n**Deine erste Einschätzung:** Jemand im Dorf sagt: *„Das Amt hat abgelehnt, also hat das Amt entschieden, dass Gebäude wichtiger sind als unser Bus.“*\n\nStimmt das? Wer konnte hier wen aufhalten, und wer müsste den Menschen das Ergebnis erklären?\n\nSchreib einfach, was du denkst, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Und falls du an diesem Ziel schon früher gearbeitet hast, nenne mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3deee591-ec78-53fdb-db04-5477e7afc259"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube nicht: Das Amt hat nur die geltende Regel angewandt, und geändert werden konnte sie nicht, weil die eine Region mit ihrem Nein die Regierung des Gesamtstaats und damit die neue Förderung aufgehalten hat. Erklären müssten das Ergebnis eigentlich alle beteiligten Regierungen, vor allem die ablehnende Region, aber ich vermute, dass in so einem System leicht jeder auf den anderen zeigt und die Leute im Dorf nur das Amt sehen.",
+   "coach": [
+    "Das sehe ich auch so. Du trennst richtig zwischen **Anwenden** und **Ändern** einer Regel: Das Amt hatte bei der Förderfrage keine Wahl, die ablehnende Region schon. Auch deine Vermutung trifft einen wichtigen Punkt: Wo alle zustimmen müssen, kann Verantwortung leicht verschwimmen.\n\nEine Ergänzung: Auch das **Parlament des Gesamtstaats** trägt Verantwortung, und zwar für das Verfahren. Es hat per Gesetz festgelegt, dass jede Regierung zustimmen muss.\n\nJetzt gehen wir vom Erklären zum Beurteilen. Dazu kommt Folgendes zum Fall:\n\n> Die Regierungen beraten öffentlich, und alle Betroffenen dürfen sprechen und einander widersprechen. Eine Bürgermeisterin schlägt vor, zuerst Geld für dringende Reparaturen zurückzulegen und aus dem Rest einen Bus zu bezahlen. Die Regierungen prüfen die Kosten: Das Geld würde reichen. Die Region lehnt trotzdem ab, weil sie auch spätere Reparaturen sichern will. Im veröffentlichten Protokoll steht nur: **„Keine Einigung“**.\n\n**1. Wie gut wird hier Macht begrenzt?** Denk an Montesquieus Gewaltenteilung: Niemand soll allein Regeln setzen, anwenden und über Streit darüber entscheiden. Wer kontrolliert im Fall wen, und wo hat diese Kontrolle Grenzen oder auch eine Kehrseite?\n\n**2. Wie klar ist für die Öffentlichkeit, wer verantwortlich ist?** Prüfe die Beratung und das Protokoll mit Kriterien der deliberativen Demokratietheorie: Was gelingt, was fehlt?\n\nKomm am Ende zu einem kurzen eigenen Urteil. Stichpunkte mit Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. In einem neuen Chat kenne ich unser Gespräch nicht, sag mir dann also kurz: Du hast am Bücherbus-Fall schon erklärt, dass das Amt nur die Regel angewandt hat und wer die Änderung blockiert hat. Offen ist noch die Beurteilung von Machtbegrenzung und öffentlicher Verantwortung.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kontrolle im Mehrebenensystem beurteilen\n\nEs geht darum, wie Macht auf mehrere Ebenen verteilt ist, wer dabei wen bremsen kann und ob man noch erkennt, wer für ein Ergebnis verantwortlich ist. Von einem **Mehrebenensystem** spricht man, wenn Entscheidungen über mehrere Ebenen zusammenhängen, etwa Gemeinde, Land, Bund und EU.\n\n**Der Fall (erfundenes Modellland)**\n\n- Eine Gemeinde möchte einen **Bücherbus** kaufen, weil viele Dörfer weit von der nächsten Bibliothek entfernt liegen.\n- Das Parlament des Gesamtstaats hat Geld für Bibliotheken bereitgestellt. Laut Gesetz legen die Regierung des Gesamtstaats und **alle** Regionalregierungen gemeinsam fest, wofür es vergeben wird. Jede muss zustimmen.\n- Bisher gibt es nur Geld für Gebäude.\n- Die Regierung des Gesamtstaats will auch Bücherbusse fördern. Eine Region mit vielen alten Bibliotheken lehnt ab, weil sie weniger Geld für Reparaturen befürchtet.\n- Die alte Regel gilt weiter, und das zuständige Amt muss den Antrag der Gemeinde ablehnen.\n- Ein unabhängiges Gericht kann auf Klage der Gemeinde prüfen, ob das Amt die Regel richtig angewandt hat.\n\n**Deine erste Einschätzung**\n\nIm Dorf heißt es: *„Das Amt hat abgelehnt, also hat es entschieden, dass Gebäude wichtiger sind.“*\n\nStimmt das? Wer muss den Menschen in den Dörfern erklären, warum es kein Geld für den Bus gibt, und wer kann hier wen aufhalten?\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Fall. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3deee591-ec78-53fdb-db04-5477e7afc259"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass das Amt entschieden hat, dass Gebäude wichtiger sind, weil es nur die geltende Regel anwenden muss. Erklären müssten es eher die Regierungen, die gemeinsam entscheiden: Die ablehnende Region kann die Änderung durch ihr Veto aufhalten, und das Gericht kann nur prüfen, ob das Amt die Regel richtig angewandt hat, aber kein Geld für den Bus beschließen.",
+   "coach": [
+    "Ja, das trifft es. Das Amt verantwortet nur die Anwendung der Regel, das Gericht kontrolliert genau diese Anwendung, und die Region kann mit ihrem Nein die Änderung verhindern.\n\nEine Ergänzung zur Verantwortung: Auch das **Parlament** gehört dazu. Es hat das Gesetz beschlossen, nach dem alle Regierungen zustimmen müssen, und verantwortet damit das Verfahren.\n\n**Jetzt geht es ums Beurteilen**\n\nSo lief die Beratung der Regierungen ab:\n\n- Die Sitzung war öffentlich, alle Betroffenen durften sprechen und einander widersprechen.\n- Eine Bürgermeisterin schlug vor, zuerst Geld für dringende Reparaturen zurückzulegen und vom Rest einen Bus zu bezahlen.\n- Die Regierungen prüften die Kosten: Für einen Bus hätte der Rest gereicht.\n- Die ablehnende Region wollte auch Geld für spätere Reparaturen sichern.\n- Im öffentlichen Protokoll steht am Ende nur: **„Keine Einigung“**.\n\nZwei Maßstäbe helfen dir:\n\n- **Gewaltenteilung** (Montesquieu): Macht soll begrenzt werden, indem niemand allein Regeln setzen, anwenden und über Streit darüber entscheiden kann.\n- **Deliberative Demokratietheorie:** Es zählt, wer Gründe vorbringen kann, wie diese in die Beratung eingehen und ob die Öffentlichkeit das nachvollziehen kann.\n\n**Deine Aufgabe**\n\n1. Wie gut begrenzt die Pflicht zur Einstimmigkeit hier Macht? Nenne, was dafür und was dagegen spricht, und komm zu einem Urteil.\n2. Wie gut erfüllt das Verfahren die deliberativen Maßstäbe? Kann jemand, der nicht dabei war, erkennen, wer das Ergebnis verantwortet?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Begrenzt die Einstimmigkeit Macht?**\n\n*Dafür:* Die Regierung des Gesamtstaats kann nicht allein bestimmen, wofür das Geld vergeben wird, und eine Mehrheit der Regionen kann eine einzelne Region nicht überstimmen. Deren Interesse, die Reparaturen ihrer alten Bibliotheken zu sichern, ist so geschützt.\n\n*Dagegen:* Das Veto ist selbst Macht. Eine einzige Region kann die alte Regel gegen alle anderen festhalten, und davon sind auch Dörfer in anderen Regionen betroffen. Niemand kann sie überstimmen. Begrenzt wird also vor allem die Macht zu ändern, nicht die Macht zu blockieren. Das Gericht hilft hier nicht, weil es nur die Anwendung prüft. Mit Montesquieu ist das auch nur teilweise erfasst: Er meint vor allem die Trennung von Regeln setzen, anwenden und Streit entscheiden. Die gibt es hier durch Parlament, Amt und Gericht. Die Einstimmigkeit verteilt dagegen Macht zwischen den Ebenen.\n\n*Urteil:* Sie begrenzt Macht wirksam gegen Alleingänge, aber einseitig, weil sie den Status quo bevorzugt. Ich halte sie nur für teilweise gut. Besser fände ich eine große Mehrheit, z. B. zwei Drittel, mit einem gesicherten Anteil für Reparaturen.\n\n**2. Deliberative Maßstäbe**\n\nDie Beratung selbst war ziemlich gut: Sie war öffentlich, alle Betroffenen durften sprechen und widersprechen, und die Gründe wurden aufgegriffen, denn es gab einen Kompromissvorschlag und die Kosten wurden geprüft. Dass es keine Einigung gab, heißt noch nicht, dass die Beratung schlecht war. Offen bleibt für mich, warum der Region die Rücklage nicht reichte und ob darauf noch jemand geantwortet hat.\n\nSchwach ist das Protokoll. Wer nicht dabei war, liest nur „Keine Einigung“ und erfährt weder, wer abgelehnt hat, noch warum, noch dass ein Bus aus dem Rest bezahlbar gewesen wäre. Er kann die Verantwortung also nicht erkennen und könnte sie fälschlich beim Amt suchen. Das Protokoll sollte die Positionen jeder Regierung, den Vorschlag, die Kostenprüfung und die Gründe für das Nein nennen.",
+   "coach": [
+    "Das ist eine starke Antwort. Das Ziel „Kontrolle im Mehrebenensystem beurteilen“ ist aus meiner Sicht erreicht und **gespeichert**.\n\n- **Gewaltenteilung:** Du hast Schutz vor Alleingängen und Blockademacht abgewogen und ein begründetes Urteil gefällt. Besonders gut ist, dass du die Trennung von Parlament, Amt und Gericht von der Machtverteilung zwischen den Ebenen unterschieden hast.\n- **Deliberation:** Du hast die gute Beratung vom schwachen Protokoll getrennt. Du hast auch richtig erkannt, dass eine fehlende Einigung die Beratung noch nicht schlecht macht.\n\nEine Ergänzung zu deinem Zweidrittel-Vorschlag: Im Modellland braucht auch die Abschaffung der Einstimmigkeit die Zustimmung **aller** Regierungen. Die ablehnende Region könnte deine Reform also verhindern. Blockiert der Einigungszwang sowohl die Lösung als auch die Änderung der Regel, nennt Fritz Scharpf das eine **Politikverflechtungsfalle**. Ein einzelner gescheiterter Antrag belegt sie aber noch nicht.\n\nAls Nächstes steht die Prüfungsaufgabe **„Schulsozialarbeit für drei Schulen“** an, die diese Einheit abschließt. Möchtest du damit weitermachen, oder hast du noch Fragen zum Bücherbus-Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c80102f5-6d82-532c-be38-cc9656c9d35b",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schulsozialarbeit für drei Schulen\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n### Material zum erfundenen Förderprogramm\n\nFachkräfte der Schulsozialarbeit beraten junge Menschen und ihre Eltern bei Schwierigkeiten in der Schule. Ein Land und der Europäische Sozialfonds, ein Fördertopf der Europäischen Union, bezahlen gemeinsam die Stellen.\n\nDer Stadtrat wählt die Schulen für den Antrag der Stadt aus. Nach einem Gesetz des Landtags muss das Landesamt jede beantragte Schule mit eigenem Beratungsraum bewilligen und jede andere beantragte Schule ablehnen. Ohne Antrag gibt es kein Geld. Weitere Bedingungen gibt es nicht.\n\nDie Stadt stellt die Fachkräfte ein und weist dem Landesamt die Ausgaben nach. Die Europäische Kommission darf nachträglich prüfen, ob das Amt EU-Geld nur für Schulen mit eigenem Beratungsraum bewilligt hat. Auf Klage der Stadt prüft ein unabhängiges Verwaltungsgericht, ob das Amt das Gesetz richtig angewandt hat.\n\n**Aus den vollständigen Akten zum Ergebnis**\n\n| Schule | Gesicherte Angabe | Ergebnis |\n|---|---|---|\n| Aueschule | Eigener Beratungsraum vorhanden | kein Zuschuss |\n| Waldschule | Im Antrag der Stadt genannt | kein Zuschuss |\n| Parkschule | Eigener Beratungsraum vorhanden | Zuschuss |\n\nAlle Beteiligten hielten die Regeln ein.\n\n**Beratungszeiten an der Parkschule**\n\nÜber die Beratungszeiten entscheidet der Stadtrat. Bei einer öffentlichen Aussprache dürfen alle Betroffenen Vorschläge machen und widersprechen. Ein Vater fordert Abendtermine, weil viele Eltern tagsüber arbeiten. Der Rat greift den Vorschlag des Vaters in seiner internen Sitzung auf und vergleicht die Arbeitszeiten der Eltern mit den Dienstplänen der Fachkräfte. Deshalb verlegt er eine Sprechstunde auf den Abend.\n\nDie Öffentlichkeit kennt die Aussprache und anschließend nur diese gemeinsame Meldung der Geldgeber und der Stadt: „Stadt, Land und EU ermöglichen Abendberatung an der Parkschule.“ Die Zuständigkeit für die Zeiten und die interne Beratung bleiben unveröffentlicht.\n\n**Vorschlag für die weitere Finanzierung**\n\nDer Bund soll den Ländern künftig auch ohne eine Investition dauerhaft Geld für die regulären Gehälter der Schulsozialarbeit geben dürfen. Ein Gesetzentwurf ergänzt den Wortlaut von Artikel 104c ausdrücklich um diese Befugnis. Alle bisherigen Aufgaben und Mitwirkungsrechte der Länder bleiben bestehen.\n\nBei der Abstimmung im Bundestag fehlen einige Mitglieder. Alle Anwesenden stimmen mit Ja oder Nein. Genau ⅔ der abgegebenen Stimmen sind Ja-Stimmen. Im Bundesrat stimmen genau ⅔ aller Stimmen zu.\n\n**Grundgesetz, Artikel 104c, Auszug**\n\n> Der Bund kann den Ländern Finanzhilfen für gesamtstaatlich bedeutsame Investitionen sowie besondere, mit diesen unmittelbar verbundene, befristete Ausgaben der Länder und Gemeinden (Gemeindeverbände) zur Steigerung der Leistungsfähigkeit der kommunalen Bildungsinfrastruktur gewähren. […]\n\n**Grundgesetz, Artikel 79, Auszug**\n\n> (1) Das Grundgesetz kann nur durch ein Gesetz geändert werden, das den Wortlaut des Grundgesetzes ausdrücklich ändert oder ergänzt. […]\n>\n> (2) Ein solches Gesetz bedarf der Zustimmung von zwei Dritteln der Mitglieder des Bundestages und zwei Dritteln der Stimmen des Bundesrates.\n>\n> (3) Eine Änderung dieses Grundgesetzes, durch welche die Gliederung des Bundes in Länder, die grundsätzliche Mitwirkung der Länder bei der Gesetzgebung oder die in den Artikeln 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig.\n\n---\n\n### Aufgaben\n\n**A.** Schließe für die Aueschule und die Waldschule vom Ergebnis auf den fehlenden Eintrag in den Akten. Erkläre für jede Schule, an welchem Schritt die Förderung scheiterte und wer dabei eine Wahl hatte oder an eine Regel gebunden war. Nenne außerdem die Stelle, der die Stadt ihre Ausgaben für die Parkschule nachweisen muss.\n\n**B.** Ein Abgeordneter sagt: „Wenn die Europäische Kommission das Landesamt prüft, können wir uns die gerichtliche Kontrolle sparen. Die Macht des Amtes ist dann ebenso gut begrenzt.“ Beurteile die Behauptung mit Montesquieus Idee der Gewaltenteilung. Vergleiche dazu die Aufgaben von Landtag, Landesamt und Gericht mit der Kontrolle durch die Kommission. Zeige an einem denkbaren Fehler des Amtes, wie weit die beiden Prüfungen reichen. Nenne auch, wer im Fall die gerichtliche Prüfung auslösen kann.\n\n**C.** Prüfe, ob der bisherige Artikel 104c die vorgeschlagene Finanzierung erlaubt und ob die Änderung mit dem beschriebenen Abstimmungsergebnis zustande kommt. Begründe dein Ergebnis für beide Abstimmungen. Prüfe auch, ob der Schutz des Föderalismus in Artikel 79 Absatz 3 der neuen Befugnis entgegensteht. Nenne das Merkmal des Entwurfs, das die Anforderung aus Artikel 79 Absatz 1 erfüllt.\n\n**D.** Die Stadt will es bei der gemeinsamen Meldung belassen. Sie führt an, dass alle mitreden konnten und eine Sprechstunde auf den Abend verlegt wurde. Beurteile mit der deliberativen Demokratietheorie, wie weit die öffentliche Aussprache und die Meldung die Entscheidung demokratisch rechtfertigen. Unterscheide dabei den tatsächlichen Einfluss des Vorschlags des Vaters von dem, was Außenstehende über Gründe und Verantwortung erfahren. Wäge je einen fallbezogenen Grund für und gegen die Position der Stadt ab. Begründe, ob die Stadt es bei der Meldung belassen kann. Formuliere zum Schluss einen zusätzlichen Satz für die Meldung, der die Verantwortung für die Zeiten und den Entscheidungsgrund nennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3deee591-ec78-53fdb-db04-5477e7afc259"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Fehlende Einträge**\n\nDie Regel lautet: Beantragt und eigener Beratungsraum ergibt Bewilligung, beantragt ohne Raum ergibt Ablehnung, nicht beantragt ergibt kein Geld.\n\n- **Aueschule:** Sie hat einen Raum und bekommt trotzdem nichts. Wäre sie beantragt worden, hätte das Amt sie bewilligen müssen. Fehlender Eintrag: **Sie stand nicht im Antrag.** Die Förderung scheiterte bei der Auswahl durch den Stadtrat, und der hatte eine Wahl.\n- **Waldschule:** Sie stand im Antrag und bekommt nichts. Fehlender Eintrag: **Sie hat keinen eigenen Beratungsraum.** Die Förderung scheiterte bei der Bewilligung. Das Landesamt war gebunden und musste ablehnen. Die Regel selbst hat der Landtag gesetzt.\n- **Parkschule:** Die Stadt muss ihre Ausgaben dem **Landesamt** nachweisen.\n\n**B. Ersetzt die Kommission das Gericht?**\n\nDer Landtag setzt die Regel, das Landesamt wendet sie an, und das unabhängige Gericht entscheidet auf Klage der **Stadt**, ob die Anwendung richtig war. So entscheidet nicht das Amt selbst abschließend über den Streit um sein Handeln.\n\nDie Kommission prüft nur nachträglich und nur, ob EU-Geld ausschließlich an Schulen mit Raum bewilligt wurde.\n\nBeispiel: Das Amt lehnt die Aueschule ab, obwohl sie beantragt ist und einen Raum hat. Dann wurde kein EU-Geld falsch bewilligt, und die Prüfung der Kommission erfasst den Fehler nicht. Das Gericht kann ihn auf Klage der Stadt prüfen. Umgekehrt kann die Kommission eine falsche Bewilligung von EU-Geld für die Waldschule aufdecken. Vor Gericht käme dieser Fall kaum, weil die Stadt gegen ihren eigenen Zuschuss wohl nicht klagt.\n\n**Urteil:** Die Behauptung ist falsch. Die Kommission ist eine zusätzliche Kontrolle mit engem Auftrag und ergänzt das Gericht, ersetzt es aber nicht. Ohne Gericht hätte die Stadt gegen eine rechtswidrige Ablehnung in diesem Fall keine unabhängige Prüfung.\n\n**C. Artikel 104c und Änderung**\n\n*Bisheriger Artikel:* Er erlaubt die Finanzierung **nicht**. Er deckt Investitionen und besondere, unmittelbar damit verbundene, befristete Ausgaben. Reguläre Gehälter sind hier keine Investition, sollen ohne Investition gezahlt werden und dauerhaft sein.\n\n*Abstimmung:*\n- **Bundestag:** Nötig sind ⅔ der **Mitglieder**. Erreicht sind ⅔ der abgegebenen Stimmen, und weil einige fehlen, sind das weniger als ⅔ der Mitglieder. Beispiel mit 600 Mitgliedern: nötig sind 400, stimmen nur 570 ab, gibt es 380 Ja-Stimmen. **Nicht erreicht.**\n- **Bundesrat:** Nötig sind ⅔ der Stimmen, und genau ⅔ stimmen zu. **Erreicht.**\n\n**Die Änderung kommt nicht zustande**, weil beide Mehrheiten nötig sind.\n\n*Artikel 79 Absatz 3:* Er steht nicht entgegen. Die Gliederung in Länder, ihre grundsätzliche Mitwirkung an der Gesetzgebung und die Grundsätze der Art. 1 und 20 werden nicht berührt, denn alle Aufgaben und Mitwirkungsrechte der Länder bleiben. Dauerhaftes Bundesgeld könnte die Länder zwar abhängiger machen, das allein beseitigt aber nach dem Entwurf keinen dieser geschützten Punkte.\n\n*Artikel 79 Absatz 1:* Der Entwurf **ergänzt den Wortlaut ausdrücklich**.\n\n**D. Reicht die Meldung?**\n\n*Tatsächlicher Einfluss:* Alle Betroffenen durften vorschlagen und widersprechen. Der Vorschlag des Vaters wurde aufgegriffen, mit Arbeitszeiten und Dienstplänen geprüft und führte zu einer Änderung. Sein Grund hat also wirklich gezählt.\n\n*Was Außenstehende erfahren:* Sie kennen die Aussprache und das Ergebnis, aber nicht, wie der Grund abgewogen wurde, weil die Beratung intern und unveröffentlicht blieb. Die Meldung „Stadt, Land und EU ermöglichen …“ legt außerdem nahe, alle drei hätten über die Zeiten entschieden. Tatsächlich war es allein der Stadtrat. Wer die Zeiten kritisieren will, weiß nicht, an wen er sich wenden und welchem Grund er widersprechen soll.\n\n*Für die Stadt:* Die Aussprache war offen und folgenreich, und die Meldung nennt richtig, dass mehrere Ebenen die Förderung tragen.\n\n*Gegen die Stadt:* Eine Beteiligung mit Wirkung genügt nicht, wenn die Begründung und die Verantwortung für die Öffentlichkeit nicht nachvollziehbar sind. Eltern, denen der Abendtermin nicht passt oder die mehr Termine wollen, können die Entscheidung so schlecht anfechten.\n\n*Urteil:* Die Aussprache rechtfertigt die Entscheidung zu einem guten Teil, die Meldung dagegen kaum. Die Stadt kann es **nicht** dabei belassen.\n\n*Zusätzlicher Satz:* „Über die Beratungszeiten hat allein der Stadtrat entschieden: Er hat eine Sprechstunde auf den Abend verlegt, weil viele Eltern tagsüber arbeiten, was er nach dem Vorschlag eines Vaters durch einen Vergleich ihrer Arbeitszeiten mit den Dienstplänen der Fachkräfte geprüft hat.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht hast du die Aufgabe „Schulsozialarbeit für drei Schulen“ gemeistert, und das Ergebnis ist **gespeichert**.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Beide fehlenden Einträge richtig erschlossen. Du hast die freie Wahl des Stadtrats von der Bindung des Landesamts getrennt und das Amt als Nachweisstelle genannt. |\n| **B** | 3 / 3 | Regelsetzung, Anwendung und Streitentscheidung sauber zugeordnet. Der Fehler bei der Aueschule zeigt genau die Lücke der Kommissionsprüfung. Die Stadt ist als Klägerin genannt. |\n| **C** | 3 / 3 | Artikel 104c, beide Mehrheiten, Artikel 79 Absatz 1 und 3 richtig geprüft. Dein Rechenbeispiel macht den Unterschied zwischen abgegebenen Stimmen und Mitgliedern klar. |\n| **D** | 3 / 3 | Einfluss des Vaters und öffentliche Erkennbarkeit unterschieden, Für und Wider abgewogen, begründet geurteilt und den Satz ergänzt. |\n\n**Vergleich mit der Musterlösung**\n\n- **A bis C:** Deine Ergebnisse decken sich mit ihr. Dass du in B auch den umgekehrten Fall durchspielst, die falsche Bewilligung für die Waldschule, geht darüber hinaus.\n- **D:** Die Musterlösung lässt beide Urteile gelten. Man könnte also auch begründen, dass die Meldung genügt, weil alle den Abendtermin am öffentlich vorgetragenen Anliegen messen können. Außenstehende kennen ja auch den Grund des Vaters. Offen bleibt für sie, wie der Rat ihn geprüft hat und wer entschieden hat.\n- **Ein Tipp für den Stil:** Dein Meldungssatz ist richtig, aber lang. Kürzer wäre: „Der Stadtrat hat eine Sprechstunde auf den Abend verlegt, damit auch tagsüber berufstätige Eltern teilnehmen können.“\n\nAls Nächstes ist **„Regierungssysteme vergleichen“** vorgeschlagen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0aff6c80-9a86-5caf-8fd7-4fcb68afda5b",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3deee591-ec78-53fdb-db04-5477e7afc259"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 20.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regierungssysteme vergleichen\n\nZum Einstieg ein Fall: **Eine Regierungschefin will mehr Geld für die Bahn ausgeben. Das Parlament lehnt ihr Gesetz ab, und eine Mehrheit will jetzt sogar jemand anderen an der Spitze der Regierung.**\n\n**Muss sie gehen?** Das hängt vom Regierungssystem ab. Dabei helfen drei Vergleichsfragen:\n\n1. Wie kommen Staatsoberhaupt, Regierung und Parlament **ins Amt**?\n2. Wie können sie es **verlieren**?\n3. Wie **kontrollieren** sie einander?\n\nDas **Staatsoberhaupt** vertritt den Staat, die **Regierungsspitze** leitet die politische Arbeit. Beides kann in einer Hand liegen.\n\n**Deine erste Einschätzung:** Was passiert mit der Regierungsspitze\n\n- in Deutschland (parlamentarisches System),\n- in den USA (präsidentielles System),\n- in einem semipräsidentiellen System wie dem französischen?\n\nSchreib, was du schon weißt oder vermutest, Lücken sind in Ordnung. Wenn du lieber zuerst eine Erklärung der drei Systeme möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7198ab33-5d2d-5916e-530b-350e4e1b1f2b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.4
+   }
+  }
+ ]
+}
