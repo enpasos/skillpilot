@@ -32,7 +32,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
   de: {
     access: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
     accessLink: 'Zugänge vergleichen',
-    courses: ['Mathematik', 'Physik', 'Chemie', 'Biologie', 'Wirtschaftswissenschaften', 'Lineare Algebra', 'Das Plancksche Strahlungsgesetz'],
+    courses: ['Mathematik', 'Physik', 'Chemie', 'Biologie', 'Wirtschaftswissenschaften', 'Politik und Wirtschaft', 'Lineare Algebra', 'Das Plancksche Strahlungsgesetz'],
     footerLabels: ['Statistiken', 'Nutzungsbedingungen', 'Datenschutz', 'Impressum'],
     imageCaption: 'KI-generiert',
     scenes: [['Karte', 'SkillPilot ist deine Lernkarte mit KI\u2011Coach: Du wählst ein Ziel'], ['Weg', 'Jeder Schritt baut auf dem auf'],
@@ -45,7 +45,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
   en: {
     access: 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
     accessLink: 'Compare access options',
-    courses: ['Linear Algebra', 'Planck’s Radiation Law', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Economics'],
+    courses: ['Linear Algebra', 'Planck’s Radiation Law', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Economics', 'Politics and Economics'],
     footerLabels: ['Statistics', 'Terms of Use', 'Privacy', 'Imprint'],
     imageCaption: 'AI-generated',
     scenes: [['Map', 'SkillPilot is your learning map with an AI coach: you pick a goal'], ['Path', 'Every step builds on what you can already do.'],
@@ -744,7 +744,7 @@ const assertCourses = async (page: Page, language: Language, viewport: string) =
   assert.deepEqual(shown.map(({ name }) => name), expectedByLanguage[language].courses, `${label}: every finished subject and course has one box`)
   assert(shown.every(({ fits }) => fits), `${label}: every name fits its box: ${JSON.stringify(shown.filter(({ fits }) => !fits))}`)
   assert(shown.every(({ coloured }) => coloured), `${label}: the boxes carry the colours of their subjects`)
-  const subjects = Array<string>(5).fill(COURSE_CHOICE)
+  const subjects = Array<string>(6).fill(COURSE_CHOICE)
   const university = ['/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1', '/explorer?l=aebed442-a0f3-593b-aaa4-8d8bd48c8218&map=1']
   assert.deepEqual(shown.map(({ href }) => href), language === 'en' ? [...university, ...subjects] : [...subjects, ...university],
     `${label}: a subject opens the choice of its courses, a single course its map; in English the university stands first`)
