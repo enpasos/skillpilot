@@ -4242,6 +4242,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "4cf3f289-34b3-533f-8e86-39bd8494c6a0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Volles Licht, aber undichte Säckchen — kein ATP! Chemiosmose",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/chemiosmose",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.de.thumb.webp"
+      },
+      "en": {
+        "title": "Bright Light, Leaky Sacs — Zero ATP! How Chemiosmosis Works",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/chemiosmose/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-01-lichtreaktion-und-chemiosmose.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Licht aus — warum stoppt der Zuckeraufbau trotz viel CO2? Calvin-Zyklus",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/calvin-zyklus",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.de.thumb.webp"
+      },
+      "en": {
+        "title": "Lamp Off, Plenty of CO2 — Why Does Sugar Synthesis Stop? The Calvin Cycle",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/calvin-zyklus/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-02-calvin-zyklus-und-lichtkompensation.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "160b3f07-7eca-5583-b83f-2f925d3af208",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wo entsteht das CO2 — und wo das meiste ATP? Bilanz der Zellatmung",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/zellatmung-bilanz",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Where Does CO2 Form — and Where Does Most ATP Come From? Cellular Respiration",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/zellatmung-bilanz/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-03-zellatmung-stoff-und-energiebilanz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "16499073-567c-56b7-8667-f572165ffcb1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Allein überlebensfähig — mit Konkurrent verschwunden! Toleranzkurven",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/toleranzkurven",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Thriving Alone — Missing Under Competition! Reading Tolerance Curves",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/toleranzkurven/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-04-toleranzkurven-und-oekologische-potenz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8e7c6b98-fb1a-5f08-8531-685a4ffba4ad",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kohlenstoff kreist, Energie fließt! Stoffkreislauf vs. Energiefluss",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nahrungsnetz-energie",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.de.thumb.webp"
+      },
+      "en": {
+        "title": "Carbon Cycles, Energy Flows One Way! Matter vs. Energy in Food Webs",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nahrungsnetz-energie/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-05-energiefluss-und-kohlenstoffkreislauf.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "fdc82200-dfc1-53ec-a5b9-bd4cfaf1e35f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Tagsüber viel Sauerstoff — morgens Atemnot im See? Eutrophierung & Klima",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nachhaltigkeit-see",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.de.thumb.webp"
+      },
+      "en": {
+        "title": "High Daytime Oxygen — Pre-Dawn Fish Gasp? Eutrophication & Warming",
+        "path": "/comics/biologie/q3-stoffwechsel-und-oekologie/nachhaltigkeit-see/en",
+        "pdfPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q3-stoffwechsel-und-oekologie/q3-06-eutrophierung-klimafolgen-nachhaltigkeit.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4772,6 +4880,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/biologie/q2-evolution-verhalten-neurobiologie",
       "en": "/comics/biologie/q2-evolution-verhalten-neurobiologie/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-q3",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/q3-stoffwechsel-und-oekologie",
+      "en": "/comics/biologie/q3-stoffwechsel-und-oekologie/en"
     },
     "coursePaths": {
       "de": "/comics/biologie",
