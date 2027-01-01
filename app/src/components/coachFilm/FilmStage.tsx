@@ -8,7 +8,7 @@ import './coachFilm.css'
 
 interface FilmStageProps {
   film: Film
-  /** Without a sound the film shows one picture and waits for the click that starts it. `SILENCE` is the sound of a film without voices. */
+  /** Without a sound the film shows one picture and waits for the click that starts it. */
   sound: FilmSound | null
   /** Stands before and after the title. */
   before?: ReactNode
@@ -83,7 +83,7 @@ export function FilmStage({ film, sound, before, after, invitation, onStart, onw
         {scenes.map((begin, index) => <button key={begin} type="button" aria-label={copy.scenes[index]} title={copy.scenes[index]} aria-pressed={index === scene} data-passed={index < scene || undefined}
           style={{ flexGrow: (scenes[index + 1] ?? end) - begin }} onClick={() => show(index)} />)}
       </div>
-      {sound !== SILENCE && <button type="button" className="film-sound" data-testid="coach-film-sound" data-on={loud} aria-label={loud ? copy.soundOff : copy.soundOn} title={loud ? copy.soundOff : copy.soundOn} onClick={() => sound.turn(!loud, flight.current?.now() ?? 0, playing)}><Sound size={19} aria-hidden="true" /></button>}
+      <button type="button" className="film-sound" data-testid="coach-film-sound" data-on={loud} aria-label={loud ? copy.soundOff : copy.soundOn} title={loud ? copy.soundOff : copy.soundOn} onClick={() => sound.turn(!loud, flight.current?.now() ?? 0, playing)}><Sound size={19} aria-hidden="true" /></button>
     </div>}
   </div>
 }

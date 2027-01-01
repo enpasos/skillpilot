@@ -14,8 +14,9 @@ der Film nennt sie wie die Überschriften der Anleitung.
   Dazu kommen drei Standbilder aus Claude Web und ein Auszug aus einer Lernstunde.
 - **Film.** Eine Videodatei gibt es nicht mehr. Der Browser zeichnet den Film aus
   Fotos der Seiten (`app/src/components/quickstartFilm/`) und spielt ihn mit dem
-  Abspieler der Lernszene von der Startseite (`app/src/components/coachFilm/`). Der
-  Film hat keinen Ton, seine Sätze stehen groß im Bild.
+  Abspieler der Lernszene von der Startseite (`app/src/components/coachFilm/`). Eine
+  künstliche Stimme spricht seine Sätze, und der Film sagt das. Die Sätze stehen auch
+  groß im Bild, deshalb läuft er ohne Ton genauso.
 
 Die englische Fassung führt zur ersten Aufgabe der Linearen Algebra, die deutsche
 zur ersten Aufgabe am Gymnasium. Beide nennen die Quelle ihrer Bilder:
@@ -48,13 +49,40 @@ von welchem Tag die Bilder sind. Sie braucht ffmpeg und die Schrift Lato
 (`fonts-lato`).
 
 - Was der Film sagt und zeigt, steht in `quickstartScript.ts`. Jeder Satz bleibt so
-  lange stehen, wie man zum Lesen und Hinsehen braucht. Ändert sich dadurch die Länge
-  des Films, passt du „Film ansehen · 80 Sek.“ in der Anleitung an. Der Test meldet es.
+  lange stehen, wie er gesprochen wird und wie man zum Hinsehen braucht. Ändert sich
+  dadurch die Länge des Films, passt du „Film ansehen · 70 Sek.“ in der Anleitung an.
+  Der Test meldet es.
 - Die Tafeln mit Claude und mit den Chats entstehen aus
   `tools/demo-video/assets/quickstart/quickstart-sheets.html`.
 - `deploy_story.py` kopiert den ganzen Ordner `docs/quickstart/` nach `app/public/`.
   Führe es nach jeder Änderung in diesem Ordner aus und nimm die Kopien mit in den
   Commit.
+
+### Nach einer Änderung an den Sätzen
+
+Ein geänderter Satz wird neu gesprochen. Alle anderen bleiben, wie sie sind:
+
+```bash
+cd app
+npx tsx scripts/recordQuickstartVoice.ts <Ordner> de/home en/home   # ohne Namen: alle Sätze
+npx tsx scripts/makeCoachFilmSound.ts quickstart <Ordner>           # mischt die Tonspuren
+npm run test:quickstart
+```
+
+- Die Stimme ist „Sulafat“ von Gemini, dieselbe wie die Erzählerin der Lernszene. Das
+  Skript liest den Gemini-Schlüssel `GEMINI_API_KEY` aus der Umgebung oder aus
+  `app/.env.local` und schickt nur die Sätze des Films an Google. Alle Sätze zusammen
+  kosten wenige Cent.
+- **Jemand muss die Aufnahme anhören**, bevor sie veröffentlicht wird. Dieselben Worte
+  klingen jedes Mal anders, manchmal wird eine Aussage zur Frage. Dann hilft eine
+  weitere Aufnahme, und wenn sich das wiederholt, ein anderer Satz. Ein Modell, das
+  hören kann, trifft eine gute Vorauswahl. Am 1. Januar 2027 war das Codex mit
+  `gpt-6.3-astra`.
+- Fehlt ein Satz im Ordner, schneidet das Mischskript ihn aus der fertigen Tonspur. Jede
+  solche Kopie klingt etwas schlechter. Hebe die Aufnahmen deshalb auf und lege sie beim
+  nächsten Mal mit in den Ordner.
+- `app/public/media/quickstart-film/provenance.json` nennt Modell, Stimme, den Tag der
+  letzten Aufnahme und die Stelle jedes Satzes in der Tonspur.
 
 ### Aufnahme und Vorschaubilder der README
 

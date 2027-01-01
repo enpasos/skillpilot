@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm'
 import { BackLink } from '../components/BackLink'
 import { PublicLandingFooter } from '../components/PublicLandingFooter'
 import { StartPageBar } from '../components/StartPageBar'
+import { openFilmSound, type FilmSound } from '../components/coachFilm/filmSound'
 import { CopiedText } from '../components/learningStart/CopiedText'
 import { readGuide, withPicturesBeside, type Guide } from '../components/quickstart/guide'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -60,7 +61,7 @@ export function StoryView() {
 
 function Quickstart({ language }: { language: LabelLanguage }) {
   const copy = COPY[language], landing = getPublicLandingCopy(language).learning
-  const [guide, setGuide] = useState<Guide | 'missing' | null>(null), [watching, setWatching] = useState(false)
+  const [guide, setGuide] = useState<Guide | 'missing' | null>(null), [filmSound, setFilmSound] = useState<FilmSound | null>(null)
   useEffect(() => {
     const visit = new AbortController()
     fetch(`/story.${language}.md`, { signal: visit.signal })
@@ -76,6 +77,7 @@ function Quickstart({ language }: { language: LabelLanguage }) {
   if (guide === 'missing') return <p className="qs-state" role="alert">{copy.error}</p>
   const { title, lead, film, sections } = guide, words = components(language), steps = sections.filter(({ number }) => number), others = sections.filter(({ number }) => !number)
   const start = <Link to={LEARNER_START_PATH} className="ls-next"><GraduationCap size={18} aria-hidden="true" />{landing.primaryAction}</Link>
+  const closeFilm = (way: string) => { filmSound?.close(); setFilmSound(null); if (way === 'steps') goToSteps() }
   /** Also the keyboard goes on from the first step. */
   const goToSteps = () => { const first = document.getElementById(steps[0].id); first?.scrollIntoView(); first?.focus({ preventScroll: true }) }
   const text = (markdown: string) => <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[withPicturesBeside]} components={words}>{markdown}</ReactMarkdown>
@@ -87,7 +89,7 @@ function Quickstart({ language }: { language: LabelLanguage }) {
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={words}>{lead}</ReactMarkdown>
         {start}
       </div>
-      <button type="button" id="video" className="qs-film" data-testid="quickstart-film-open" onClick={() => setWatching(true)}>
+      <button type="button" id="video" className="qs-film" data-testid="quickstart-film-open" onClick={() => setFilmSound(openFilmSound('quickstart-film', language))}>
         <img src={`/${film.picture}`} alt={film.alt} width={1600} height={900} decoding="async" />
         <span><i><Play size={17} fill="currentColor" aria-hidden="true" /></i>{film.label}</span>
       </button>
@@ -101,6 +103,6 @@ function Quickstart({ language }: { language: LabelLanguage }) {
       <h2 id={id}>{title}</h2>
       {text(markdown)}
     </section>)}
-    {watching && <Suspense fallback={null}><QuickstartFilm language={language} onClose={way => { setWatching(false); if (way === 'steps') goToSteps() }} /></Suspense>}
+    {filmSound && <Suspense fallback={null}><QuickstartFilm language={language} sound={filmSound} onClose={closeFilm} /></Suspense>}
   </>
 }

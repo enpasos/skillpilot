@@ -34,7 +34,7 @@ export const PublicLandingPanels = ({ language, onStartLearning, onOpenCoursePla
   const publicEdition = import.meta.env.MODE !== 'package-consumer'
   const comics = publicEdition ? comicSamples(language, 3) : []
   const [filmSound, setFilmSound] = useState<FilmSound | null>(null)
-  const openFilm = () => { story.rest(true); setFilmSound(openFilmSound(language)) }
+  const openFilm = () => { story.rest(true); setFilmSound(openFilmSound('coach-film', language)) }
   const closeFilm = () => { filmSound?.close(); setFilmSound(null); story.rest(false) }
   useReturnToPlace()
 

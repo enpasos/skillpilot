@@ -17,10 +17,10 @@ export interface FilmSound {
 export const SILENCE: FilmSound = { heard: () => null, play: () => undefined, pause: () => undefined, turn: () => undefined, listen: () => undefined, close: () => undefined }
 
 /** Is called by the click that opens the film, because a browser only lets a page speak after a click. */
-export function openFilmSound(language: LabelLanguage): FilmSound {
+export function openFilmSound(film: 'coach-film' | 'quickstart-film', language: LabelLanguage): FilmSound {
   const audio = new Audio()
   let on = !savesData(), playing = false, tell: (on: boolean) => void = () => undefined
-  const load = () => { if (!audio.src) { audio.preload = 'auto'; audio.src = `/media/coach-film/${language}.m4a` } }
+  const load = () => { if (!audio.src) { audio.preload = 'auto'; audio.src = `/media/${film}/${language}.m4a` } }
   const silence = () => { on = false; tell(on) }
   const start = (at?: number) => {
     load()
