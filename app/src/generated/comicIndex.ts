@@ -4134,6 +4134,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/biologie/q1-molekulargenetik-und-gentechnik/q1-06-pcr-und-gelelektrophorese.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "05a4f839-6b10-581e-a942-ba4497e6a279",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Häufig ganz ohne Vorteil? Genetische Drift und Selektion",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/genetische-drift",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.de.thumb.webp"
+      },
+      "en": {
+        "title": "Common Without Any Advantage? Genetic Drift vs. Selection",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/genetische-drift/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-01-selektion-und-genetische-drift.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "002543f9-2d14-5c57-99b4-fb4bf7e53734",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Erst getrennt, dann keine Paarung mehr! Artbildung verstehen",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/artbildung",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Split Apart, Then No Longer Mating! How Speciation Works",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/artbildung/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-02-selektionsformen-und-artbildung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Riskanter Warnruf — und trotzdem mehr Kopien im Genpool? Gesamtfitness",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/gesamtfitness",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Risky Alarm Call — Yet More Gene Copies Passed On? Inclusive Fitness",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/gesamtfitness/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-03-gesamtfitness-und-kosten-nutzen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e3fb5f1d-e277-5e28-8883-45821b972607",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ruhe auf der Leitung — und trotzdem ATP-Verbrauch? Das Ruhepotenzial",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/ruhepotenzial",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Silent Axon, Constant ATP Burn? The Resting Potential",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/ruhepotenzial/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-04-ruhepotenzial-und-natrium-kalium-pumpe.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Stärkerer Reiz, aber gleich hohe Spitzen! Aktionspotenzial & Codierung",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/aktionspotenzial",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Stronger Stimulus, Same Spike Height! Action Potentials & Coding",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/aktionspotenzial/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-05-aktionspotenzial-und-erregungsleitung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ff1bf88f-2413-5668-a071-ce9fc499cba3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kein Funke über den Spalt! Wie die chemische Synapse Signale übersetzt",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/chemische-synapse",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.de.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.de.thumb.webp"
+      },
+      "en": {
+        "title": "No Spark Across the Gap! How Chemical Synapses Translate Signals",
+        "path": "/comics/biologie/q2-evolution-verhalten-neurobiologie/chemische-synapse/en",
+        "pdfPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.en.oer.pdf",
+        "thumbPath": "/comics/biologie/q2-evolution-verhalten-neurobiologie/q2-06-chemische-synapse-und-verrechnung.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4650,6 +4758,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/biologie/q1-molekulargenetik-und-gentechnik",
       "en": "/comics/biologie/q1-molekulargenetik-und-gentechnik/en"
+    },
+    "coursePaths": {
+      "de": "/comics/biologie",
+      "en": "/comics/biologie/en"
+    }
+  },
+  {
+    "unitId": "biology-q2",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/biologie/q2-evolution-verhalten-neurobiologie",
+      "en": "/comics/biologie/q2-evolution-verhalten-neurobiologie/en"
     },
     "coursePaths": {
       "de": "/comics/biologie",
