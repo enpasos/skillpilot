@@ -29,14 +29,8 @@ export const de = {
                 trainer: "Lehrkräfte",
                 explorer: "Erkunden"
             },
-            loginTitle: "SkillPilot-ID festlegen",
-            loginText: "Mit ihr öffnest du deinen persönlichen Lernstand.",
-            newLoginTitle: "Noch keine SkillPilot-ID?",
             directIdTitle: "Deine SkillPilot-ID",
-            idFieldHint: "Gib eine vorhandene ID ein oder fülle das Feld über eine der Optionen darunter.",
             idLabel: "Vorhandene SkillPilot-ID eingeben",
-            idSourceExisting: "Vorhandene ID",
-            idSourceGenerated: "Neu generierte ID",
             idSourceFile: "Aus Datei geladen",
             idConfirmed: "SkillPilot-ID bestätigt",
             idRetention: {
@@ -48,7 +42,6 @@ export const de = {
                 secureSummary: "Sicher: nur in diesem Tab",
                 convenientSummary: "Bequem: im Browser gemerkt"
             },
-            fileLoginTitle: "Geschützte ID-Datei vorhanden?",
             loadIdFromFile: "Geschützte Datei auswählen",
             loadingIdFromFile: "ID-Datei wird geladen …",
             saveIdToFile: "SkillPilot-ID geschützt speichern",
@@ -79,10 +72,6 @@ export const de = {
                 decrypting: "Datei wird geöffnet …",
                 close: "Dialog schließen"
             },
-            requestNewId: "Neue SkillPilot-ID erstellen",
-            creatingNewId: "SkillPilot-ID wird erstellt …",
-            idWarning: "Bewahre diese neu generierte SkillPilot-ID gut auf.",
-            checkButton: "Weiter zu Schritt 2: Curriculum wählen",
             checking: "SkillPilot-ID wird geprüft …",
             idNotFound: "Diese SkillPilot-ID wurde nicht gefunden. Sie wurde möglicherweise gelöscht oder ist nicht korrekt.",
             resumeFailed: "SkillPilot konnte nicht bestätigen, dass die Aktivität für diese ID gespeichert wurde. Bitte versuche es erneut.",
@@ -148,25 +137,9 @@ export const de = {
             claudeOpenApp: "Claude Web öffnen",
             claudeInstallFallback: "Installationsseite öffnen",
             claudeFailed: "Claude konnte gerade nicht vorbereitet werden. Bitte versuche den Webstart erneut.",
-            dashboardButton: "Cockpit öffnen",
-            curriculumStepTitle: "Curriculum wählen",
-            curriculumStepText: "Wähle, womit du lernen möchtest.",
-            curriculumSaving: "Curriculum wird gespeichert …",
             curriculumSaveFailed: "Das Curriculum konnte nicht gespeichert werden. Bitte versuche es erneut.",
             personalCurriculumStepTitle: "Persönliches Curriculum festlegen",
             personalCurriculumStepText: "Lege deinen dauerhaften Lernrahmen fest. Den konkreten Fokus kannst du später jederzeit ändern.",
-            completedSetup: {
-                step: "Schritt",
-                confirmed: "Bestätigt",
-                selected: "Ausgewählt",
-                configured: "Eingerichtet",
-                change: "Ändern",
-                close: "Einklappen",
-                noAdditionalChoices: "Keine weiteren Angaben erforderlich."
-            },
-            trainerCurriculumStepTitle: "Kurs vorbereiten",
-            trainerCurriculumStepText: "Wähle das Curriculum für deine Kursansicht.",
-            trainerDashboardButton: "Kursorganisation öffnen",
             explorerCurriculumStepTitle: "Curriculum erkunden",
             explorerCurriculumStepText: "Wähle ein Curriculum und sieh dir Lernziele und Zusammenhänge an.",
             explorerDashboardButton: "Explorer öffnen",
@@ -177,7 +150,6 @@ export const de = {
             aiCoachNotice: "Der Lerncoach ist ein KI-Assistent und kann Fehler machen. Prüfe wichtige Antworten.",
             curriculumLabel: {
                 select: "Curriculum wählen",
-                yours: "Dein Curriculum"
             },
             trainerInfo: {
                 title: "Lokal gespeichert",

@@ -65,6 +65,7 @@ class CurriculumQualityUiAdviceTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.summaries[0].qualityMaturity").value("M6"))
                 .andExpect(jsonPath("$.summaries[0].qualityStatus").value("human_trial_completed"))
+                .andExpect(jsonPath("$.summaries[0].subjectQuality").isArray())
                 .andExpect(jsonPath("$.summaries[0].champions").doesNotExist())
                 .andReturn().getResponse().getContentAsString();
         String plan = mvc.perform(get("/api/ui/learners/private-learner-id/personalization-plan"))
@@ -72,6 +73,7 @@ class CurriculumQualityUiAdviceTest {
                 .andExpect(jsonPath("$.options[0].optionId").value("opaque-option"))
                 .andExpect(jsonPath("$.options[0].qualityMaturity").value("M6"))
                 .andExpect(jsonPath("$.options[0].humanTrial.scopeLabel").value("All Math"))
+                .andExpect(jsonPath("$.options[0].subjectQuality").doesNotExist())
                 .andExpect(jsonPath("$.options[0].champions").doesNotExist())
                 .andReturn().getResponse().getContentAsString();
         assertThat(landscape + plan).doesNotContain("private-owner-marker", "private-mask-marker", "trialScopeJson", "personalCurriculum", "practiceEvidence");

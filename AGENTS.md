@@ -320,6 +320,28 @@ criteria stand in the
   `testPublicLandingContractUi.tsx` keeps them there. Only somebody who accepted
   an earlier version is told what is new. A shorter or clearer short form is no
   new version of the Terms and asks nobody again (31 December 2026).
+- **"Jetzt lernen".** The way into learning asks one question per screen, with
+  large answers, and asks only what it needs. The order follows who comes.
+  Somebody with an ID enters it in the field at the top of the first page and
+  goes on at once. Somebody new chooses the course first and gets the ID with
+  the last answers, so whoever only looks around leaves nothing on the server.
+  Somebody who asks for a new ID ("Neue ID erstellen", offered beside the
+  present one) gets it at once and chooses its course afterwards, from empty
+  questions. Until they go on, nothing changes for the present ID. An ID that
+  stands in the field goes before a chosen course, so nobody gets a second one
+  by mistake. A curriculum and its subjects are two things: a learner has one
+  curriculum at a time and, in the Gymnasium, several subjects at once, each
+  with its own level. The subjects of the Gymnasium and the courses outside the
+  school therefore stand in two groups and never as equal boxes. Each subject
+  has the sign, the colour and the picture of the map, and the last screen
+  names every chosen value. Going back and a reload show what was said and
+  store nothing. Answers in the history of the browser belong to one learner
+  and one stored course, so they never fill the setup of another ID. When the
+  server cannot open the ID of this tab, the page says so and asks for it
+  again before any question, and it creates no second one. As long as the
+  server keeps one setup per ID, the page asks before somebody leaves the
+  Gymnasium and names what gets lost (`testSessionSetupCompletionUi.ts`,
+  `testSessionSetupSafetyUi.ts`; Product Owner, 1 January 2027).
 - **The story on the start page.** The start page tells by itself, in five
   scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
   the next step. It shows only what is true: every card is a goal of a course,
@@ -7679,7 +7701,9 @@ at the ID field. "Secure" keeps the active access with the open tab only
 (session storage; a Cockpit tab opened from that tab receives a copy).
 "Convenient" stores it durably (local storage), and a later "Lernen starten"
 continues with that ID without entering it. A newly entered, loaded or created
-ID starts as "secure". An ID that an earlier version already stored stays
+ID starts as "secure". Every ID that was created or opened is kept with the
+open tab at once, so a reload cannot lose it, and "Lernen starten" in this tab
+goes on with it. An ID that an earlier version already stored stays
 remembered, so no learner loses a working access. A remembered ID is removed
 only by the learner's own switch to "secure", by sign-out or by deletion. The
 choice governs the access entry only. Cockpit caches whose keys contain the ID
@@ -7688,8 +7712,9 @@ an open topic.
 
 On the same day the Product Owner clarified the learning start: the coach is
 the way to learn, and the Cockpit beside it is overview and settings (skill
-landscape, own results, plan status), not a second way to learn. Completed
-setup steps collapse and name every chosen value.
+landscape, own results, plan status), not a second way to learn. The last
+screen before the coach names every chosen value. Since 1 January 2027 each
+question has a screen of its own, so no completed step stays on the page.
 
 **25 November 2026.** The Product Owner decided that the ChatGPT Desktop start
 is one click, shaped like the Claude start. "Lernen mit ChatGPT starten"

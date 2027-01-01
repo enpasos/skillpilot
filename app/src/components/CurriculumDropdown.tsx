@@ -56,6 +56,8 @@ interface CurriculumDropdownProps {
     showQualityFilter?: boolean
 }
 
+const CATEGORIES: readonly Category[] = ['SCHOOL', 'UNI', 'OTHER']
+
 export const CurriculumDropdown: React.FC<CurriculumDropdownProps> = ({
     currentLandscapeId,
     onSelect,
@@ -79,7 +81,7 @@ export const CurriculumDropdown: React.FC<CurriculumDropdownProps> = ({
         () => providedLandscapes?.length ? providedLandscapes : [],
     )
     const [loading, setLoading] = useState(false)
-    const [category, setCategory] = useState<Category>('SCHOOL')
+    const [chosenCategory, setCategory] = useState<Category | null>(null)
     const [internalQualityFilter, setInternalQualityFilter] = useState<CurriculumQualityFilter>('all')
     const qualityFilter = controlledQualityFilter ?? internalQualityFilter
     const autoSelectedLandscapeRef = useRef<string | null>(null)
@@ -170,7 +172,8 @@ export const CurriculumDropdown: React.FC<CurriculumDropdownProps> = ({
         filteredLandscapes = filterOptions(landscapes);
     }
 
-    // Filter by Category
+    // Filter by Category. Without a choice the first one that has a curriculum is shown.
+    const category = chosenCategory ?? CATEGORIES.find(candidate => filteredLandscapes.some(l => getCategory(l) === candidate)) ?? 'SCHOOL'
     const categoryFilteredLandscapes = filteredLandscapes.filter(l => getCategory(l) === category)
     const visibleCategoryLandscapes = categoryFilteredLandscapes.filter((landscape) => (
         showCompatibilityViews
@@ -250,7 +253,7 @@ export const CurriculumDropdown: React.FC<CurriculumDropdownProps> = ({
         <div className="flex flex-col gap-3">
             {/* Category Selector */}
             <div className="flex gap-2 p-1 bg-input-bg rounded-lg border border-border-color">
-                {(['SCHOOL', 'UNI', 'OTHER'] as Category[]).map(cat => (
+                {CATEGORIES.map(cat => (
                     <button
                         key={cat}
                         type="button"

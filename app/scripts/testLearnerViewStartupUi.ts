@@ -312,18 +312,11 @@ try {
       'the direct coach entry verifies the existing profile with the server')
     assert.equal(await h.page.getByTestId('public-landing-action-learning').count(), 0,
       'the Cockpit start must not show the public landing again')
-    assert.equal(await h.page.getByLabel('Deine SkillPilot-ID').inputValue(), learnerA,
+    assert.match(await h.page.getByTestId('learner-id-summary').innerText(), /^fixture-….*· Bequem: im Browser gemerkt$/u,
       'direct coach entry preserves the current learner')
-    const curriculumStep = h.page.getByRole('heading', { name: 'Curriculum wählen' })
-      .locator('xpath=ancestor::section[1]')
-    await curriculumStep.locator('p').filter({ hasText: 'Gymnasium (DE)' }).waitFor()
-    assert.equal(await curriculumStep.getByRole('combobox').count(), 0,
-      'the previously completed curriculum step is compact after server verification')
-    const idStep = h.page.getByRole('heading', { name: 'SkillPilot-ID festlegen' })
-      .locator('xpath=ancestor::section[1]')
-    await idStep.locator('p').filter({ hasText: 'Bestätigt' }).waitFor()
-    assert.equal(await h.page.getByLabel('Deine SkillPilot-ID').isVisible(), false,
-      'the verified ID step is compact as well, so the provider choice follows the confirmed setup directly')
+    await h.page.getByTestId('learner-courses').getByText('Gymnasium', { exact: false }).first().waitFor()
+    assert.equal(await h.page.getByRole('combobox').count() + await h.page.getByRole('textbox').count(), 0,
+      'the verified setup asks nothing again, so the provider choice follows directly')
     await providerChoice.getByRole('radio', { name: /ChatGPT Desktop/u }).check()
     await h.page.getByRole('button', { name: 'Lernen mit ChatGPT starten' }).waitFor()
     assert.deepEqual(await h.page.evaluate(() => ({
@@ -333,17 +326,20 @@ try {
     'the route preserves the existing profile and saved curriculum without logout or a replacement profile')
     assert.deepEqual(h.unexpected, [], 'direct entry does not create a learner, rewrite the curriculum or launch a provider')
 
-    await idStep.getByRole('button', { name: 'Ändern: SkillPilot-ID festlegen' }).click()
-    await h.page.getByLabel('Deine SkillPilot-ID').fill(learnerB)
+    await h.page.getByRole('region', { name: 'Deine SkillPilot-ID' }).getByRole('button', { name: 'Ändern' }).click()
+    const idField = h.page.getByRole('textbox', { name: 'Deine SkillPilot-ID' })
+    assert.equal(await idField.inputValue(), learnerA)
+    await idField.fill('')
+    assert.equal(await h.page.getByRole('button', { name: 'Weiter', exact: true }).isDisabled(), true,
+      'a missing ID stays in the ordinary setup flow without a launchable old profile')
+    await idField.fill(learnerB)
     await settledFrame(h.page)
+    await h.page.getByRole('button', { name: 'Zurück' }).click()
+    await h.page.getByLabel('Schon eine SkillPilot-ID?').waitFor()
     assert.equal(await h.page.getByTestId('coach-provider-choice').count(), 0,
       'changing the ID immediately invalidates the previously verified coach start')
     assert.equal(h.requests.filter((request) => request.learnerId === learnerB).length, 0,
       'an edited ID requires the ordinary explicit confirmation instead of automatic resume')
-    await h.page.getByLabel('Deine SkillPilot-ID').fill('')
-    assert.equal(await h.page.getByRole('button', { name: 'Weiter zu Schritt 2: Curriculum wählen' }).isDisabled(), true,
-      'a missing ID stays in the ordinary setup flow without a launchable old profile')
-    assert.equal(await h.page.getByTestId('coach-provider-choice').count(), 0)
     assert.deepEqual(h.errors, [])
     await h.context.close()
   }
@@ -358,7 +354,8 @@ try {
     await h.page.getByText('Die SkillPilot-ID konnte gerade nicht geprüft werden. Bitte versuche es erneut.', { exact: true }).waitFor()
     assert.equal(await h.page.getByTestId('coach-provider-choice').count(), 0,
       'a failed authoritative resume never enables coach launch')
-    await h.page.getByRole('button', { name: 'Weiter zu Schritt 2: Curriculum wählen' }).waitFor()
+    assert.equal(await h.page.getByLabel('Schon eine SkillPilot-ID?').inputValue(), learnerA)
+    assert.equal(await h.page.getByRole('button', { name: 'Weiterlernen' }).isEnabled(), true, 'the learner can try again at once')
     assert.deepEqual(h.unexpected, [])
     assert.deepEqual(h.errors, [])
     await h.context.close()

@@ -79,7 +79,8 @@ import {
   isLatestRequestForScope,
 } from '../utils/latestRequestSequence'
 import { getLearnerViewCopy } from '../utils/learnerViewCopy'
-import { CURRICULUM_CHOICE_PATH, LEARNER_START_PATH, opensCourseChoice, opensLearningMapAtOnce, withoutOpenMapParameter } from '../utils/publicLearningMap'
+import { toHistoryState } from '../utils/learningStart'
+import { CURRICULUM_CHOICE_PATH, learnerStartPath, opensCourseChoice, opensLearningMapAtOnce, withoutOpenMapParameter } from '../utils/publicLearningMap'
 import {
   clearDeletedLearnerBrowserState,
   LearnerDataApiError,
@@ -4569,8 +4570,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
           </div>
           {/* The map renders its path row here: title, path and controls share one row. */}
           <div ref={setLearningMapBarSlot} className="learner-learning-map-bar" data-testid="learner-learning-map-bar" />
-          {/* A visitor has seen what there is to learn. From here it goes on without the start page. */}
-          {guest && <Link to={LEARNER_START_PATH} className="learner-learning-map-start" data-testid="guest-start-learning">
+          {/* A visitor has seen what there is to learn. From here it goes on without the start page, with the course of the map. */}
+          {guest && <Link to={learnerStartPath(location.search)} state={toHistoryState({ depth: 1 })} className="learner-learning-map-start" data-testid="guest-start-learning">
             <GraduationCap size={16} aria-hidden="true" />{localizedLanguage === 'en' ? 'Learn now' : 'Jetzt lernen'}</Link>}
           <button
             type="button"

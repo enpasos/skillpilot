@@ -53,9 +53,9 @@
 .lum-course[data-level="lk"] .lum-course-level, .lum-course[data-level="university"] .lum-course-level { border-color: transparent; background: var(--look); color: var(--on-look); }
 .lum-course[data-level="university"] .lum-course-level { background: #14304f; color: #fff; }
 .lum-course[data-level="university"] .lum-course-level > svg { color: #ffd166; }
-/* The picture behind the box moves while the box is pointed at. */
+/* The picture behind the box moves while the box is pointed at, or while its course is being set up. */
 .lum-course-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 62%; height: 100%; color: var(--look); opacity: .42; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 62%); mask-image: linear-gradient(90deg, transparent 4%, #000 62%); transition: opacity 200ms; }
-.lum-course:hover > .lum-course-art, .lum-course:focus-visible > .lum-course-art { opacity: .78; }
+.lum-course:is(:hover, :focus-visible, [data-working]) > .lum-course-art { opacity: .78; }
 .lum-art-solid { fill: currentColor; stroke: none; }
 .lum-art-sparks { fill: #f5b301; stroke: none; }
 .lum-art-sparks path { opacity: .55; transform: scale(.7); }
@@ -66,7 +66,7 @@
 .lum-art-peak { transform: translate(52.8px, -62.2px); }
 .lum-art-molecule { transform-origin: 100px 62px; }
 .lum-art-bubbles > circle { opacity: .5; }
-.lum-course:is(:hover, :focus-visible) {
+.lum-course:is(:hover, :focus-visible, [data-working]) {
   .lum-art-helix { animation: lum-art-helix 3.2s linear infinite; }
   .lum-art-tangent { animation: lum-art-tangent 3s ease-in-out infinite alternate; }
   .lum-art-planet { animation: lum-art-planet var(--turn) linear infinite; }

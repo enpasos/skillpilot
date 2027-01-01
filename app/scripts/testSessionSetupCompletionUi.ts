@@ -1,289 +1,13 @@
-import { fileURLToPath } from 'node:url'
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright'
+import { chromium, type Browser, type Page } from 'playwright'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
-const CANONICAL_GYMNASIUM_MATH_ID = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
 import { getLegalTermsCopy } from '../src/utils/legalTermsCopy'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
-import type {
-  PersonalizationCompletedDecision,
-  PersonalizationOption,
-  PersonalizationPlan,
-} from '../src/utils/personalCurriculumEditorApi'
-import { startViteTestServer } from './viteTestServer'
+import {
+  alternativeLandscape, assert, calls, chooseLevel, existingLearnerId, generatedLearnerId, ID_FIELD, incompleteLearnerId, installApi, LINEAR_ALGEBRA,
+  marked, noErrors, openLearner, ownCourse, press, question, ready, startLearnerPages, storedId, unknownLearnerId,
+} from './fixtures/learnerPages'
 
-function assert(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message)
-}
-
-const existingLearnerId = '11111111-1111-4111-8111-111111111111'
-const generatedLearnerId = '22222222-2222-4222-8222-222222222222'
-const incompleteLearnerId = '33333333-3333-4333-8333-333333333333'
-const curriculumTitle = 'Gymnasium (DE)'
-const landscape = {
-  curriculumId: CANONICAL_GYMNASIUM_ROOT_ID,
-  filename: 'canonical-gymnasium.json',
-  country: 'DE',
-  region: 'DE',
-  type: 'GYMNASIUM',
-  level: 'Sekundarstufe',
-  subject: 'Gymnasium',
-  locale: 'de-DE',
-  title: curriculumTitle,
-  schoolType: 'Gymnasium',
-  qualityMaturity: 'M6',
-}
-const alternativeLandscape = {
-  ...landscape,
-  curriculumId: CANONICAL_GYMNASIUM_MATH_ID,
-  filename: 'alternative-gymnasium.json',
-  region: 'DE-HE',
-  subject: 'Mathematik',
-  title: 'Gymnasium Hessen (DE)',
-}
-
-const option = (
-  optionId: string,
-  groupId: string,
-  landscapeLabel: string | null,
-  filterId: string | null = null,
-  filterLabel: string | null = null,
-): PersonalizationOption => ({
-  optionId,
-  stageId: groupId,
-  groupId,
-  groupInstanceId: `${groupId}:root`,
-  landscapeId: landscapeLabel?.toLowerCase() ?? null,
-  landscapeLabel,
-  filterId,
-  filterLabel,
-  scopeKey: null,
-  scopeValue: null,
-  scopeLabel: null,
-  kind: 'VALUE',
-})
-
-const completedDecision = (
-  rewindId: string,
-  groupId: string,
-  selectedOptions: PersonalizationOption[],
-): PersonalizationCompletedDecision => ({
-  rewindId,
-  stageId: groupId,
-  stageLabel: groupId === 'jurisdiction'
-    ? 'Bundesland auswählen'
-    : groupId === 'stage'
-      ? 'Lernumfang auswählen'
-      : 'Fach auswählen',
-  groupId,
-  groupLabel: groupId,
-  groupInstanceId: `${groupId}:root`,
-  selectedOptions,
-})
-
-const completePlan: PersonalizationPlan = {
-  stage: 'COMPLETE',
-  stageId: null,
-  stageLabel: null,
-  groupId: null,
-  groupLabel: null,
-  groupInstanceId: null,
-  minSelections: 0,
-  maxSelections: 0,
-  selectedCount: 0,
-  options: [],
-  displayOptions: [],
-  navigationOptions: [],
-  currentSelectedOptions: [],
-  currentRewindId: null,
-  completedDecisions: [
-    completedDecision('rewind-jurisdiction', 'jurisdiction', [
-      option('all-states', 'jurisdiction', null, 'ALL', 'Kanonische DE-Sicht'),
-    ]),
-    completedDecision('rewind-stage', 'stage', [{
-      ...option('cross-stage', 'stage', null),
-      kind: 'SCOPE_VALUE',
-      scopeKey: 'stage',
-      scopeValue: 'CrossStage',
-      scopeLabel: 'Sekundarstufe I und II',
-    }]),
-    completedDecision('rewind-subject', 'subject', [
-      option('math', 'subject', 'Mathematik'),
-      option('physics', 'subject', 'Physik'),
-    ]),
-  ],
-  preservedDecisions: [],
-  pendingDecisions: [],
-  canReopenMigratedPersonalization: false,
-  problemCode: null,
-}
-
-const selectionPlan: PersonalizationPlan = {
-  ...completePlan,
-  stage: 'SELECTION',
-  stageId: 'jurisdiction',
-  stageLabel: 'Bundesland auswählen',
-  groupId: 'jurisdiction',
-  groupLabel: 'Bundesland auswählen',
-  groupInstanceId: 'jurisdiction:root',
-  minSelections: 1,
-  maxSelections: 1,
-  selectedCount: 0,
-  options: [option('all-states', 'jurisdiction', null, 'ALL', 'Kanonische DE-Sicht')],
-  displayOptions: [option('all-states', 'jurisdiction', null, 'ALL', 'Kanonische DE-Sicht')],
-  currentSelectedOptions: [],
-  completedDecisions: [],
-  preservedDecisions: [],
-  pendingDecisions: [],
-}
-
-const installApi = async (page: Page) => {
-  let selectedCurriculumId = CANONICAL_GYMNASIUM_ROOT_ID
-  const metrics = {
-    landscapeRequests: 0,
-    rewindRequests: 0,
-    curriculumSaveRequests: 0,
-    resumeRequests: 0,
-    retentionRequests: 0,
-    deletionRequests: 0,
-    lastDeletionConfirmation: '',
-  }
-  // The previews of the comics come from the build and are missing in a fresh checkout.
-  await page.route('**/comics/**/*.thumb.webp', (route) => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640"/>' }))
-  await page.route('**/api/ui/**', async (route) => {
-    const request = route.request()
-    const url = new URL(request.url())
-    const path = url.pathname
-    const respond = (body: unknown) => route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(body),
-    })
-
-    if (path === '/api/ui/landscapes' && request.method() === 'GET') {
-      metrics.landscapeRequests += 1
-      await respond({ summaries: [landscape, alternativeLandscape] })
-      return
-    }
-    if (path === '/api/ui/learners' && request.method() === 'POST') {
-      // Keep ID creation observably asynchronous so the browser contract must
-      // wait for the backend-created value instead of relying on local timing.
-      await new Promise(resolve => setTimeout(resolve, 75))
-      await respond({
-        skillpilotId: generatedLearnerId,
-        availableCurricula: [landscape],
-      })
-      return
-    }
-    if (
-      path.endsWith('/personalization-plan')
-      && request.method() === 'GET'
-    ) {
-      await respond(path.includes(incompleteLearnerId) ? selectionPlan : completePlan)
-      return
-    }
-    if (
-      path.endsWith('/personalization-rewind')
-      && request.method() === 'POST'
-    ) {
-      metrics.rewindRequests += 1
-      await respond(selectionPlan)
-      return
-    }
-    if (path.endsWith('/curriculum') && request.method() === 'PUT') {
-      const body = request.postDataJSON() as { curriculumId?: string }
-      assert(body.curriculumId, 'the curriculum update carries a curriculumId')
-      selectedCurriculumId = body.curriculumId
-      metrics.curriculumSaveRequests += 1
-      await respond({ status: 'updated' })
-      return
-    }
-    if (path.endsWith('/resume') && request.method() === 'POST') {
-      metrics.resumeRequests += 1
-      await respond({
-        lastActivityAt: '2026-08-13T08:00:00Z',
-        scheduledDeletionAt: '2027-08-13T08:00:00Z',
-      })
-      return
-    }
-    if (path.endsWith('/retention') && request.method() === 'GET') {
-      metrics.retentionRequests += 1
-      // Retention arrives after the dialog opens, as it does over the network.
-      await new Promise(resolve => setTimeout(resolve, 75))
-      await respond({
-        lastActivityAt: '2026-08-13T08:00:00Z',
-        scheduledDeletionAt: '2027-08-13T08:00:00Z',
-      })
-      return
-    }
-    if (
-      path.startsWith('/api/ui/learners/')
-      && request.method() === 'DELETE'
-    ) {
-      const body = request.postDataJSON() as { confirmationSkillpilotId?: string }
-      metrics.deletionRequests += 1
-      metrics.lastDeletionConfirmation = body.confirmationSkillpilotId ?? ''
-      await route.fulfill({
-        status: path.endsWith(`/${incompleteLearnerId}`) ? 404 : 204,
-      })
-      return
-    }
-    if (
-      (path === `/api/ui/learners/${existingLearnerId}`
-        || path === `/api/ui/learners/${generatedLearnerId}`
-        || path === `/api/ui/learners/${incompleteLearnerId}`)
-      && request.method() === 'GET'
-    ) {
-      await respond({ selectedCurriculum: selectedCurriculumId })
-      return
-    }
-
-    await route.fulfill({
-      status: 404,
-      contentType: 'application/json',
-      body: JSON.stringify({ path, method: request.method() }),
-    })
-  })
-  return metrics
-}
-
-const openFreshSetupPage = async (
-  context: BrowserContext,
-  baseUrl: string,
-) => {
-  const page = await context.newPage()
-  page.setDefaultTimeout(10_000)
-  const browserErrors: string[] = []
-  page.on('pageerror', (error) => browserErrors.push(error.message))
-  page.on('console', (message) => {
-    if (message.type() === 'error') browserErrors.push(message.text())
-  })
-  const apiMetrics = await installApi(page)
-  await page.goto(baseUrl)
-  await page.getByTestId('public-landing-action-learning').click().catch((error: unknown) => {
-    throw new Error(
-      `${error instanceof Error ? error.message : String(error)}\nBrowser errors:\n${browserErrors.join('\n')}`,
-    )
-  })
-  await page.getByLabel('Deine SkillPilot-ID').waitFor().catch((error: unknown) => {
-    throw new Error(
-      `${error instanceof Error ? error.message : String(error)}\nBrowser errors:\n${browserErrors.join('\n')}`,
-    )
-  })
-  return { page, browserErrors, apiMetrics }
-}
-
-const continueToCompletedSetup = async (page: Page) => {
-  await page.getByRole('button', {
-    name: 'Weiter zu Schritt 2: Curriculum wählen',
-  }).click()
-  await page.getByRole('heading', { name: 'Los geht’s' }).waitFor()
-}
-
-const appRoot = fileURLToPath(new URL('../', import.meta.url))
-const server = await startViteTestServer(
-  appRoot,
-  'scripts/fixtures/sessionSetupCompletionUi.html',
-)
+const { server, fixtureUrl: baseUrl, openContext: openLearnerContext, openStartPage, openFirstPage } = await startLearnerPages()
 
 let browser: Browser | null = null
 
@@ -298,8 +22,6 @@ try {
       '--no-sandbox',
     ],
   })
-  const baseUrl = `${server.baseUrl}/scripts/fixtures/sessionSetupCompletionUi.html`
-
   const termsContext = await browser.newContext({ locale: 'de-DE' })
   await termsContext.addInitScript(() => {
     localStorage.setItem('skillpilot_lang', 'de')
@@ -321,12 +43,12 @@ try {
     name: 'Bevor du startest',
   }).waitFor()
   assert(
-    await termsPage.getByLabel('Deine SkillPilot-ID').count() === 0,
+    await termsPage.getByLabel(ID_FIELD).count() === 0,
     'learner setup remains hidden before accepting the current Terms',
   )
   await termsPage.getByRole('checkbox', { name: /Ich akzeptiere die Nutzungsbedingungen/u }).check()
   await termsPage.getByRole('button', { name: 'Akzeptieren & Fortfahren' }).click()
-  await termsPage.getByLabel('Deine SkillPilot-ID').waitFor()
+  await termsPage.getByLabel(ID_FIELD).waitFor()
   assert(
     await termsPage.evaluate(() => localStorage.getItem('skillpilot_terms_accepted_version')) === CURRENT_TERMS_VERSION,
     'the first-party gate stores exactly the canonical current Terms acceptance',
@@ -408,11 +130,12 @@ try {
   await trainerTermsContext.close()
 
   const emptyTrainerContext = await browser.newContext({ locale: 'de-DE' })
-  await emptyTrainerContext.addInitScript((termsVersion) => {
+  await emptyTrainerContext.addInitScript(({ termsVersion, remembered }) => {
     localStorage.setItem('skillpilot_lang', 'de')
     localStorage.setItem('skillpilot_terms_accepted_version', termsVersion)
     localStorage.setItem('skillpilot_trainer_landscape', 'obsolete-global-trainer-context')
-  }, CURRENT_TERMS_VERSION)
+    localStorage.setItem('skillpilot_id', remembered)
+  }, { termsVersion: CURRENT_TERMS_VERSION, remembered: existingLearnerId })
   const emptyTrainerPage = await emptyTrainerContext.newPage()
   emptyTrainerPage.setDefaultTimeout(60_000)
   const emptyTrainerErrors: string[] = []
@@ -442,6 +165,7 @@ try {
       && await emptyTrainerPage.evaluate(() => localStorage.getItem('skillpilot_trainer_landscape')) === null,
     'the real App opens trainer course organization directly with an empty landscape context',
   )
+  assert((await storedId(emptyTrainerPage)).remembered === existingLearnerId, 'the course planning leaves the ID that this browser remembers for a learner')
   await emptyTrainerContext.close()
 
   const directTrainerContext = await browser.newContext({ locale: 'de-DE' })
@@ -536,24 +260,27 @@ try {
   await blockedStoragePage.getByRole('button', { name: 'Akzeptieren & Fortfahren' }).click()
   await blockedStoragePage.getByRole('alert').waitFor()
   assert(
-    await blockedStoragePage.getByLabel('Deine SkillPilot-ID').count() === 0,
+    await blockedStoragePage.getByLabel(ID_FIELD).count() === 0,
     'a failed Terms write remains fail-closed instead of creating a page-only acceptance',
   )
   await blockedStorageContext.close()
 
-  const context = await browser.newContext({ locale: 'de-DE' })
-  await context.addInitScript((termsVersion) => {
-    localStorage.setItem('skillpilot_lang', 'de')
-    localStorage.setItem('skillpilot_terms_accepted_version', termsVersion)
-  }, CURRENT_TERMS_VERSION)
+  const openContext = (options?: Parameters<Browser['newContext']>[0]) => openLearnerContext(browser!, options)
 
-  const returning = await openFreshSetupPage(context, baseUrl)
-  await returning.page.getByLabel('Deine SkillPilot-ID').fill(existingLearnerId)
-  await continueToCompletedSetup(returning.page)
+  // ---------------------------------------------------------------------------------------------------------------------
+  // Somebody who has an ID goes on with it on the first page.
+  const context = await openContext()
+  const returning = await openFirstPage(context)
+  assert(
+    await returning.page.getByTestId('skillpilot-id-retention').count() === 0
+      && await returning.page.getByRole('button', { name: 'Weiterlernen' }).count() === 0,
+    'the field for an ID stays one line as long as it is empty',
+  )
+  await openLearner(returning.page, existingLearnerId)
+  await ready(returning.page)
   const claudeStart = returning.page.getByTestId('claude-plugin-start')
-  await claudeStart.waitFor()
   assert(await claudeStart.isEnabled(), 'the completed setup offers the working Claude beta')
-  // Continuing with an already complete setup brings the start action into view.
+  // Who continues with a complete setup sees the start action at once.
   await returning.page.waitForFunction(() => {
     const start = document.querySelector('[data-testid="claude-plugin-start"]')
     if (!start) return false
@@ -586,9 +313,9 @@ try {
     localStorage.setItem('skillpilot_lang', 'de')
     localStorage.setItem('skillpilot_terms_accepted_version', termsVersion)
   }, CURRENT_TERMS_VERSION)
-  const nativeTest = await openFreshSetupPage(chatTestContext, baseUrl)
-  await nativeTest.page.getByLabel('Deine SkillPilot-ID').fill(existingLearnerId)
-  await continueToCompletedSetup(nativeTest.page)
+  const nativeTest = await openFirstPage(chatTestContext)
+  await openLearner(nativeTest.page, existingLearnerId)
+  await nativeTest.page.getByRole('heading', { name: 'Los geht’s' }).waitFor()
   await nativeTest.page.getByRole('radio', { name: /ChatGPT Desktop/u }).check()
   assert(await nativeTest.page.getByTestId('claude-plugin-start').count() === 0,
     'selecting ChatGPT hides the Claude launch to prevent provider-mixed starts')
@@ -756,35 +483,24 @@ try {
     'an invalidated launch does not leave the selected provider stuck in a busy state')
   await chatTestContext.close()
 
-  const compactButtons = returning.page.getByRole('button', { name: /^Ändern:/u })
-  await compactButtons.first().waitFor()
+  // Every chosen value is named, never a count of hidden ones.
+  const courses = await ownCourse(returning.page)
   assert(
-    await compactButtons.count() === 3,
-    'a preconfigured returning learner gets all three completed setup steps as compact disclosures',
-  )
-  const idCard = returning.page
-    .getByRole('heading', { name: 'SkillPilot-ID festlegen' })
-    .locator('xpath=ancestor::section[1]')
-  const idSummary = await idCard.locator('p').first().textContent() ?? ''
-  assert(
-    idSummary.includes('Bestätigt')
-      && idSummary.includes('11111111…1111')
-      && !idSummary.includes(existingLearnerId),
-    'the compact ID step confirms the learner with a short form of the SkillPilot ID',
+    courses.length === 2
+      && ['Hessen · G9', 'Mathematik', 'Leistungskurs'].every(value => courses[0].includes(value))
+      && ['Hessen · G9', 'Physik', 'Grundkurs'].every(value => courses[1].includes(value))
+      && !/\+\d|weitere Angabe/u.test(courses.join(' ')),
+    `the start names every chosen value of every subject: ${courses.join(' | ')}`,
   )
   assert(
-    await idCard.getByRole('button', { name: 'Ändern: SkillPilot-ID festlegen' })
-      .getAttribute('aria-expanded') === 'false'
-      && !await returning.page.getByLabel('Deine SkillPilot-ID').isVisible(),
-    'the confirmed ID step starts collapsed, so the start step follows directly',
+    (await returning.page.getByTestId('learner-next-step').textContent())?.includes('Lineare Funktionen erkennen'),
+    'the start names the next step of the learner',
   )
-  await idCard.getByRole('button', { name: 'Ändern: SkillPilot-ID festlegen' }).click()
+  const idSummary = await returning.page.getByTestId('learner-id-summary').textContent() ?? ''
   assert(
-    await returning.page.getByLabel('Deine SkillPilot-ID').inputValue() === existingLearnerId
-      && await idCard.getByRole('button', { name: 'Daten & SkillPilot-ID' }).isVisible(),
-    'reopening the ID step restores the full ID field and its data management',
+    idSummary === '11111111…1111 · Sicher: nur in diesem Tab',
+    `the start shows a short form of the SkillPilot ID and where it is kept: ${idSummary}`,
   )
-  await idCard.getByRole('button', { name: 'Einklappen: SkillPilot-ID festlegen' }).click()
   const cockpitStart = returning.page.getByTestId('learner-cockpit-start')
   assert(
     await cockpitStart.getByRole('heading', { name: 'Cockpit: Überblick und Einstellungen' }).isVisible()
@@ -796,290 +512,258 @@ try {
       && (await cockpitStart.textContent())?.includes('Gelernt wird mit dem Lerncoach'),
     'the coach start is named as the way to learn, and the Cockpit says so too',
   )
-  const curriculumCard = returning.page
-    .getByRole('heading', { name: 'Curriculum wählen' })
-    .locator('xpath=ancestor::section[1]')
-  const personalCard = returning.page
-    .getByRole('heading', { name: 'Persönliches Curriculum festlegen' })
-    .locator('xpath=ancestor::section[1]')
   assert(
-    await curriculumCard.getByRole('button', { name: 'Ändern: Curriculum wählen' })
-      .getAttribute('aria-expanded') === 'false'
-      && await personalCard.getByRole('button', {
-        name: 'Ändern: Persönliches Curriculum festlegen',
-      }).getAttribute('aria-expanded') === 'false',
-    'both completed setup steps start collapsed for a returning learner',
-  )
-  const curriculumSummary = await curriculumCard.locator('p').first().textContent() ?? ''
-  assert(
-    curriculumSummary.includes(curriculumTitle),
-    'the compact curriculum step shows the localized selected curriculum',
-  )
-  const personalSummary = await personalCard.locator('p').first().textContent() ?? ''
-  for (const selection of [
-    'Alle Bundesländer',
-    'Sekundarstufe I und II',
-    'Mathematik',
-    'Physik',
-  ]) {
-    assert(
-      personalSummary.includes(selection),
-      `the compact personal curriculum shows ${selection}`,
-    )
-  }
-  assert(
-    !/\+\d|weitere Angabe/u.test(personalSummary),
-    'the compact personal curriculum names every selected parameter instead of counting hidden ones',
-  )
-  assert(
-    !await curriculumCard.locator('select').isVisible()
-      && !await personalCard.getByRole('button', { name: /Bundesland auswählen ändern/u }).isVisible(),
-    'the full curriculum controls stay hidden while the summaries are collapsed',
+    calls(returning) === '0 0 0 0 1' && returning.apiMetrics.landscapeRequests === 0,
+    `opening a complete setup stores nothing and needs no list of curricula: ${calls(returning)}`,
   )
 
-  const landscapeRequestsAfterSettle = returning.apiMetrics.landscapeRequests
-  await returning.page.waitForTimeout(150)
+  // The ID page restores the full ID and its data management. The browser's own way back leads to the start again.
+  await returning.page.getByRole('region', { name: 'Deine SkillPilot-ID' }).getByRole('button', { name: 'Ändern' }).click()
+  const idInput = returning.page.getByRole('textbox', { name: 'Deine SkillPilot-ID' })
   assert(
-    returning.apiMetrics.landscapeRequests === landscapeRequestsAfterSettle,
-    'entering compact mode does not remount the dropdown or start another landscape request',
+    await idInput.inputValue() === existingLearnerId
+      && await returning.page.getByText('SkillPilot-ID bestätigt').isVisible()
+      && await returning.page.getByRole('button', { name: 'Daten & SkillPilot-ID' }).isVisible(),
+    'the page of the ID shows the confirmed ID and its data management',
   )
+  await returning.page.goBack()
+  await ready(returning.page)
 
-  await curriculumCard.getByRole('button', { name: 'Ändern: Curriculum wählen' }).click()
+  // A change keeps everything that it does not touch.
+  await press(returning.page, 'Niveaus')
+  await question(returning.page, 'Grundkurs oder Leistungskurs?')
   assert(
-    await curriculumCard.locator('select').isVisible()
-      && await personalCard.getByRole('button', {
-        name: 'Ändern: Persönliches Curriculum festlegen',
-      }).getAttribute('aria-expanded') === 'false',
-    'opening step 2 reveals its real control without opening step 3',
+    await returning.page.getByRole('heading', { name: 'Grundkurs oder Leistungskurs?' }).evaluate((heading) => document.activeElement === heading),
+    'each question moves the focus to its heading',
   )
-  await personalCard.getByRole('button', {
-    name: 'Ändern: Persönliches Curriculum festlegen',
-  }).click()
+  assert((await marked(returning.page)).join(', ') === 'Mathematik Leistungskurs, Physik Grundkurs', 'the stored levels are marked')
+  assert(calls(returning) === '0 0 0 0 1', 'looking at a question changes nothing')
+  await chooseLevel(returning.page, 'Physik', 'Leistungskurs')
+  await press(returning.page, 'Weiter')
+  await ready(returning.page)
   assert(
-    await personalCard.getByRole('button', { name: /Bundesland auswählen ändern/u }).isVisible(),
-    'opening step 3 reveals its targeted edit controls',
+    returning.apiMetrics.course(existingLearnerId) === 'DE-HE G9 SekII Mathematik LK Physik LK' && returning.apiMetrics.resumeRequests === 1,
+    `another level of one subject keeps the rest and opens the learner only once: ${returning.apiMetrics.course(existingLearnerId)}`,
   )
-  await personalCard.getByRole('button', {
-    name: 'Einklappen: Persönliches Curriculum festlegen',
-  }).press('Enter')
-  assert(
-    await personalCard.getByRole('button', {
-      name: 'Ändern: Persönliches Curriculum festlegen',
-    }).getAttribute('aria-expanded') === 'false',
-    'the disclosure can be collapsed from the keyboard',
-  )
-  await personalCard.getByRole('button', {
-    name: 'Ändern: Persönliches Curriculum festlegen',
-  }).click()
-  await personalCard.getByRole('button', { name: /Bundesland auswählen ändern/u }).click()
-  const selectionHeading = personalCard.getByRole('heading', {
-    name: 'Bundesland auswählen',
-  }).last()
-  await selectionHeading.waitFor()
-  assert(
-    returning.apiMetrics.rewindRequests === 1
-      && await selectionHeading.evaluate((heading) => document.activeElement === heading),
-    'changing a compact personal curriculum preserves the editor and moves focus to the reopened question',
-  )
-  assert(
-    returning.browserErrors.length === 0,
-    `returning learner browser errors:\n${returning.browserErrors.join('\n')}`,
-  )
+  noErrors(returning, 'returning learner')
   await returning.page.close()
 
-  const curriculumChange = await openFreshSetupPage(context, baseUrl)
-  await curriculumChange.page.getByLabel('Deine SkillPilot-ID').fill(existingLearnerId)
-  await continueToCompletedSetup(curriculumChange.page)
-  const curriculumChangeButton = curriculumChange.page.getByRole('button', {
-    name: 'Ändern: Curriculum wählen',
-  })
-  await curriculumChangeButton.waitFor()
-  await curriculumChangeButton.click()
-  await curriculumChange.page.getByRole('button', { name: 'Alle', exact: true }).click()
-  const curriculumSelect = curriculumChange.page.getByLabel('Dein Curriculum')
-  await curriculumSelect.focus()
-  await curriculumSelect.selectOption(alternativeLandscape.curriculumId)
-  await curriculumChange.page.waitForFunction(
-    (curriculumId) => {
-      const select = document.getElementById('sessionCurriculumSelect') as HTMLSelectElement | null
-      return select?.value === curriculumId && !select.disabled
-    },
-    alternativeLandscape.curriculumId,
-  )
-  assert(
-    curriculumChange.apiMetrics.curriculumSaveRequests === 1
-      && await curriculumSelect.evaluate((select) => document.activeElement === select),
-    'changing the curriculum keeps the stable select focused after the authoritative reread',
-  )
-  assert(
-    curriculumChange.apiMetrics.resumeRequests === 1,
-    'the authoritative reread after a curriculum save does not create another resume activity',
-  )
-  const landscapeRequestsAfterCurriculumChange = curriculumChange.apiMetrics.landscapeRequests
-  await curriculumChange.page.waitForTimeout(150)
-  assert(
-    curriculumChange.apiMetrics.landscapeRequests === landscapeRequestsAfterCurriculumChange,
-    'the curriculum change settles without a landscape request loop',
-  )
-  assert(
-    curriculumChange.browserErrors.length === 0,
-    `curriculum change browser errors:\n${curriculumChange.browserErrors.join('\n')}`,
-  )
-  await curriculumChange.page.close()
+  // ---------------------------------------------------------------------------------------------------------------------
+  // A new learner chooses several subjects at once. Whoever just looks at the questions leaves nothing behind.
+  const fresh = await openFirstPage(context)
+  const { page: freshPage, apiMetrics: freshApi } = fresh
+  assert(await freshPage.getByRole('button', { name: 'Weiter', exact: true }).isDisabled(), 'nothing is chosen for the learner')
+  await press(freshPage, 'Mathematik')
+  await press(freshPage, 'Physik')
+  await press(freshPage, 'Weiter')
+  await question(freshPage, 'In welcher Stufe lernst du?')
+  await freshPage.getByRole('button', { name: /^Oberstufe/u }).click()
+  await question(freshPage, 'Grundkurs oder Leistungskurs?')
+  assert(await freshPage.getByRole('button', { name: 'Weiter', exact: true }).isDisabled(), 'every subject needs its level')
+  await chooseLevel(freshPage, 'Mathematik', 'Leistungskurs')
+  await chooseLevel(freshPage, 'Physik', 'Grundkurs')
+  await press(freshPage, 'Weiter')
+  await question(freshPage, 'In welchem Bundesland lernst du?')
+  assert(calls(fresh) === '0 0 0 0 0', 'no ID is created and nothing is stored before the learner has named the Land')
 
-  const freshGeneratedDeletion = await openFreshSetupPage(context, baseUrl)
-  await freshGeneratedDeletion.page.getByRole('button', { name: 'Neue SkillPilot-ID erstellen' }).click()
-  await freshGeneratedDeletion.page.waitForFunction(
-    (learnerId) => {
-      const input = document.getElementById('skillpilotIdInput') as HTMLInputElement | null
-      return input?.value === learnerId
-    },
-    generatedLearnerId,
-  )
-  const freshDataAction = freshGeneratedDeletion.page.getByRole('button', {
-    name: 'Daten & SkillPilot-ID',
-  })
-  await freshDataAction.waitFor()
+  // The way back shows the answers. It calls nothing.
+  await freshPage.goBack()
+  await question(freshPage, 'Grundkurs oder Leistungskurs?')
+  assert((await marked(freshPage)).join(', ') === 'Mathematik Leistungskurs, Physik Grundkurs', 'the way back marks the levels')
+  await freshPage.getByRole('button', { name: 'Zurück' }).click()
+  await freshPage.getByRole('button', { name: 'Zurück' }).click()
+  await question(freshPage, 'Was möchtest du lernen?')
+  assert((await marked(freshPage)).join(', ') === 'Mathematik, Physik', 'the way back marks the subjects')
+  for (const name of ['In welcher Stufe lernst du?', 'Grundkurs oder Leistungskurs?', 'In welchem Bundesland lernst du?']) {
+    await freshPage.goForward()
+    await question(freshPage, name)
+  }
+  // A reload keeps what has been said.
+  await freshPage.reload()
+  await question(freshPage, 'In welchem Bundesland lernst du?')
+  assert(calls(fresh) === '0 0 0 0 0', 'going back, going on and a reload call nothing')
+  await press(freshPage, 'Hessen')
+  await question(freshPage, 'G8 oder G9?')
+  assert(freshApi.createRequests === 1, 'the last answer that the page can ask for itself creates the ID')
+  await freshPage.getByRole('button', { name: /Abitur nach 13 Jahren/u }).click()
+
+  // The new ID is a step of its own, because it is the only key to the learning state.
+  await question(freshPage, 'Das ist dein Schlüssel')
+  assert(await freshPage.getByTestId('new-skillpilot-id').textContent() === generatedLearnerId, 'the ID comes from the server')
+  assert(await freshPage.getByTestId('present-skillpilot-id').count() === 0, 'a new learner has no present ID')
+  const keptId = await storedId(freshPage)
+  assert(keptId.tab === generatedLearnerId && keptId.remembered === null, 'a new ID is kept with the tab at once and not remembered')
   assert(
-    await freshGeneratedDeletion.page.getByRole('heading', { name: 'Curriculum wählen' }).count() === 0,
-    'a freshly generated learner can manage its data before curriculum setup starts',
+    await freshPage.getByTestId('skillpilot-id-retention').getByRole('radio', { name: /^Sicher/u }).isChecked(),
+    'a new ID starts with the secure choice',
   )
-  await freshDataAction.click()
-  const freshDataDialog = freshGeneratedDeletion.page.getByRole('dialog', { name: 'Daten & SkillPilot-ID' })
-  await freshDataDialog.waitFor()
-  const scheduledDeletion = freshDataDialog.locator('time[datetime="2027-08-13T08:00:00Z"]')
+  await freshPage.reload()
+  await question(freshPage, 'Das ist dein Schlüssel')
+  assert(
+    await freshPage.getByTestId('new-skillpilot-id').textContent() === generatedLearnerId && freshApi.createRequests === 1,
+    'a reload shows the same ID instead of creating a second one',
+  )
+  await press(freshPage, 'Weiter zum Lerncoach')
+  await ready(freshPage)
+  assert(
+    freshApi.course(generatedLearnerId) === 'DE-HE G9 SekII Mathematik LK Physik GK'
+      && (await ownCourse(freshPage)).length === 2 && freshApi.curriculumSaveRequests === 1,
+    `both subjects are stored with their levels: ${freshApi.course(generatedLearnerId)}`,
+  )
+
+  // The learner can delete everything again.
+  await freshPage.getByRole('region', { name: 'Deine SkillPilot-ID' }).getByRole('button', { name: 'Ändern' }).click()
+  await press(freshPage, 'Daten & SkillPilot-ID')
+  const dataDialog = freshPage.getByRole('dialog', { name: 'Daten & SkillPilot-ID' })
+  await dataDialog.waitFor()
+  const scheduledDeletion = dataDialog.locator('time[datetime="2027-08-13T08:00:00Z"]')
   await scheduledDeletion.waitFor()
   assert(
-    freshGeneratedDeletion.apiMetrics.retentionRequests === 1
-      && await scheduledDeletion.count() === 1,
-    'the fresh-ID dialog loads authoritative retention data',
+    freshApi.retentionRequests === 1 && await scheduledDeletion.count() === 1,
+    'the data dialog loads authoritative retention data',
   )
   assert(
-    await freshGeneratedDeletion.page.getByRole('button', { name: 'Lernstand exportieren' }).count() === 0
-      && await freshGeneratedDeletion.page.getByRole('button', { name: 'Sicherungsdatei importieren' }).count() === 0,
+    await freshPage.getByRole('button', { name: 'Lernstand exportieren' }).count() === 0
+      && await freshPage.getByRole('button', { name: 'Sicherungsdatei importieren' }).count() === 0,
     'SessionSetup exposes a delete-only data dialog without non-functional transfer actions',
   )
-  await freshGeneratedDeletion.page.getByRole('button', { name: 'SkillPilot-ID und Daten löschen' }).click()
-  await freshGeneratedDeletion.page.getByRole('checkbox', {
-    name: /Ich verstehe, dass die SkillPilot-ID/u,
-  }).check()
-  await freshGeneratedDeletion.page.getByRole('button', { name: 'Endgültig löschen' }).click()
-  await freshGeneratedDeletion.page.getByTestId('public-landing-action-learning').waitFor()
+  const deleteEverything = async (page: Page) => {
+    await press(page, 'SkillPilot-ID und Daten löschen')
+    await page.getByRole('checkbox', { name: /Ich verstehe, dass die SkillPilot-ID/u }).check()
+    await press(page, 'Endgültig löschen')
+    await page.getByTestId('public-landing-action-learning').waitFor()
+  }
+  await deleteEverything(freshPage)
   assert(
-    freshGeneratedDeletion.apiMetrics.deletionRequests === 1
-      && freshGeneratedDeletion.apiMetrics.lastDeletionConfirmation === generatedLearnerId,
-    'fresh-ID deletion sends exactly one ID-confirmed DELETE before resetting setup',
+    freshApi.deletionRequests === 1 && freshApi.lastDeletionConfirmation === generatedLearnerId,
+    'the deletion sends exactly one ID-confirmed DELETE before resetting setup',
   )
-  assert(
-    await freshGeneratedDeletion.page.evaluate(() => localStorage.getItem('skillpilot_id')) === null,
-    'server-confirmed fresh-ID deletion leaves no current learner browser session',
-  )
-  assert(
-    freshGeneratedDeletion.browserErrors.length === 0,
-    `fresh generated deletion browser errors:\n${freshGeneratedDeletion.browserErrors.join('\n')}`,
-  )
-  await freshGeneratedDeletion.page.close()
+  const afterDeletion = await storedId(freshPage)
+  assert(afterDeletion.remembered === null && afterDeletion.tab === null, 'the server-confirmed deletion leaves no access in the browser')
+  noErrors(fresh, 'new learner')
+  await freshPage.close()
 
-  const generated = await openFreshSetupPage(context, baseUrl)
-  await generated.page.getByRole('button', { name: 'Neue SkillPilot-ID erstellen' }).click()
-  const generatedIdInput = generated.page.getByLabel('Deine SkillPilot-ID')
-  await generated.page.waitForFunction(
-    (learnerId) => {
-      const input = document.getElementById('skillpilotIdInput') as HTMLInputElement | null
-      return input?.value === learnerId
-    },
-    generatedLearnerId,
-  )
+  // ---------------------------------------------------------------------------------------------------------------------
+  // One curriculum at a time: who leaves the Gymnasium is told what gets lost, and decides.
+  const switching = await openFirstPage(context)
+  await openLearner(switching.page, existingLearnerId)
+  await ready(switching.page)
+  await press(switching.page, 'Anderes Curriculum')
+  await question(switching.page, 'Was möchtest du lernen?')
+  assert((await marked(switching.page)).join(', ') === 'Mathematik, Physik', 'the subjects of the learner are marked')
+  assert(await switching.page.getByLabel(ID_FIELD).count() === 0, 'somebody with an open ID is not asked for one')
+  await switching.page.getByRole('button', { name: /Lineare Algebra/u }).click()
+  assert((await marked(switching.page)).every(name => name.includes('Lineare Algebra')), 'a course of the university excludes the subjects of the Gymnasium')
+  await press(switching.page, 'Weiter')
+  await question(switching.page, 'Zu „Lineare Algebra“ wechseln?')
+  const leaving = (await switching.page.locator('.ls-leaving').textContent() ?? '').replaceAll('\u00ad', '')
   assert(
-    await generatedIdInput.inputValue() === generatedLearnerId,
-    'the generated-ID path uses the backend-created learner',
+    ['Mathematik', 'Leistungskurs', 'Physik', 'Grundkurs'].every(value => leaving.includes(value)) && switching.apiMetrics.curriculumSaveRequests === 0,
+    'before anything is stored the learner sees which setup would get lost',
   )
-  await continueToCompletedSetup(generated.page)
+  await press(switching.page, 'Nicht wechseln')
+  await question(switching.page, 'Was möchtest du lernen?')
   assert(
-    await generated.page.getByRole('button', { name: /^Ändern:/u }).count() === 0,
-    'a setup completed for a newly generated ID stays open in the current visit',
+    switching.apiMetrics.course(existingLearnerId) === 'DE-HE G9 SekII Mathematik LK Physik GK' && switching.apiMetrics.curriculumSaveRequests === 0,
+    'who stays keeps the setup',
   )
+  // Every other curriculum stands in the list below the boxes. It is loaded when somebody opens it.
+  assert(switching.apiMetrics.landscapeRequests === 0, 'the list of curricula is not loaded before somebody opens it')
+  await switching.page.getByText('Andere Curricula', { exact: true }).click()
+  await switching.page.getByRole('button', { name: 'Alle', exact: true }).first().click()
+  const curriculumSelect = switching.page.locator('#sessionCurriculumSelect')
+  await curriculumSelect.selectOption(alternativeLandscape.curriculumId)
+  // The list may still be loading when it can already be used.
+  await switching.page.waitForTimeout(150)
+  const landscapeRequests = switching.apiMetrics.landscapeRequests
+  await press(switching.page, 'Damit lernen')
+  await question(switching.page, `Zu „${alternativeLandscape.title}“ wechseln?`)
+  await press(switching.page, 'Wechseln')
+  await ready(switching.page)
+  await switching.page.waitForTimeout(150)
   assert(
-    await generated.page.getByLabel('Dein Curriculum').isVisible()
-      && await generated.page.getByRole('heading', {
-        name: 'Dein persönlicher Lehrplan ist eingerichtet.',
-      }).isVisible(),
-    'the new learner keeps the full curriculum and completion confirmation visible',
+    switching.apiMetrics.course(existingLearnerId) === alternativeLandscape.curriculumId
+      && switching.apiMetrics.curriculumSaveRequests === 1 && switching.apiMetrics.resumeRequests === 1
+      && switching.apiMetrics.landscapeRequests === landscapeRequests,
+    'the change saves the curriculum once, opens the learner only once and loads the list only once',
   )
-  assert(
-    generated.browserErrors.length === 0,
-    `generated learner browser errors:\n${generated.browserErrors.join('\n')}`,
-  )
-  await generated.page.close()
+  noErrors(switching, 'curriculum change')
+  await switching.page.close()
 
-  const incomplete = await openFreshSetupPage(context, baseUrl)
-  await incomplete.page.getByLabel('Deine SkillPilot-ID').fill(incompleteLearnerId)
-  await incomplete.page.getByRole('button', {
-    name: 'Weiter zu Schritt 2: Curriculum wählen',
-  }).click()
-  await incomplete.page.getByRole('heading', { name: 'Bundesland auswählen' }).waitFor()
+  // ---------------------------------------------------------------------------------------------------------------------
+  // A setup that is not finished goes on with its next question and cannot be skipped.
+  const incomplete = await openFirstPage(context)
+  await openLearner(incomplete.page, incompleteLearnerId)
+  await question(incomplete.page, 'In welchem Bundesland lernst du?')
   assert(
-    await incomplete.page.getByRole('button', { name: /^Ändern:/u }).count() === 0
-      && !await incomplete.page.getByRole('heading', { name: 'Los geht’s' }).isVisible(),
-    'an existing learner with an incomplete personal curriculum stays open and cannot skip to step 4',
+    await incomplete.page.getByRole('heading', { name: 'Los geht’s' }).count() === 0
+      && await incomplete.page.getByTestId('claude-plugin-start').count() === 0,
+    'a learner with an incomplete personal curriculum cannot skip to the coach',
   )
-  assert(
-    incomplete.browserErrors.length === 0,
-    `incomplete learner browser errors:\n${incomplete.browserErrors.join('\n')}`,
-  )
-  await incomplete.page.getByRole('button', { name: 'Daten & SkillPilot-ID' }).click()
-  await incomplete.page.getByRole('button', { name: 'SkillPilot-ID und Daten löschen' }).click()
-  await incomplete.page.getByRole('checkbox', {
-    name: /Ich verstehe, dass die SkillPilot-ID/u,
-  }).check()
-  await incomplete.page.getByRole('button', { name: 'Endgültig löschen' }).click()
-  await incomplete.page.getByTestId('public-landing-action-learning').waitFor()
+  await incomplete.page.goBack()
+  await press(incomplete.page, 'Daten & SkillPilot-ID')
+  await deleteEverything(incomplete.page)
   assert(
     incomplete.apiMetrics.deletionRequests === 1
       && incomplete.apiMetrics.lastDeletionConfirmation === incompleteLearnerId,
     'a deletion 404 is treated as already absent and resets incomplete setup',
   )
+  noErrors(incomplete, 'incomplete learner', /404/u)
+  await incomplete.page.close()
 
+  // ---------------------------------------------------------------------------------------------------------------------
+  // Nobody gets a second ID by mistake: an ID in the field goes before a chosen course. An unknown one is named first.
+  const both = await openFirstPage(context)
+  await both.page.getByLabel(ID_FIELD).fill(existingLearnerId)
+  await press(both.page, 'Biologie')
+  await press(both.page, 'Weiter')
+  await ready(both.page)
+  assert(
+    both.apiMetrics.createRequests === 0 && both.apiMetrics.course(existingLearnerId) === 'DE-HE G9 SekII Mathematik LK Physik GK',
+    'the entered ID is opened as it is, and no other one is created',
+  )
+  noErrors(both, 'ID and course')
+  await both.page.close()
+  const unknown = await openFirstPage(context)
+  await openLearner(unknown.page, unknownLearnerId)
+  await unknown.page.getByText('Diese SkillPilot-ID wurde nicht gefunden.', { exact: false }).waitFor()
+  assert(await unknown.page.getByLabel(ID_FIELD).inputValue() === unknownLearnerId, 'an unknown ID stays in its field on the first page')
+  await press(unknown.page, 'Biologie')
+  await press(unknown.page, 'Weiter')
+  await question(unknown.page, 'Welcher Kurs passt zu dir?')
+  noErrors(unknown, 'unknown ID', /404/u)
+  await unknown.page.goBack()
+  await unknown.page.getByLabel(ID_FIELD).waitFor()
+  await unknown.page.goBack()
+  await unknown.page.getByTestId('public-landing-action-learning').waitFor()
+  assert(unknown.page.url() === `${server.baseUrl}/`, 'the way back of the browser leads from the first question to the start page')
+  await unknown.page.close()
   await context.close()
 
+  // ---------------------------------------------------------------------------------------------------------------------
   // The learner decides whether this browser remembers the SkillPilot ID.
-  const retentionContext = await browser.newContext({ locale: 'de-DE' })
-  await retentionContext.addInitScript((termsVersion) => {
-    localStorage.setItem('skillpilot_lang', 'de')
-    localStorage.setItem('skillpilot_terms_accepted_version', termsVersion)
-  }, CURRENT_TERMS_VERSION)
+  const retentionContext = await openContext()
   // Stand-in for the Cockpit document only; module requests must reach the test server.
   await retentionContext.route((url) => url.pathname === '/learner', (route) => route.fulfill({
     status: 200,
     contentType: 'text/html',
     body: '<!doctype html><title>Cockpit</title>',
   }))
-  const storedId = (page: Page) => page.evaluate(() => ({
-    remembered: localStorage.getItem('skillpilot_id'),
-    tab: sessionStorage.getItem('skillpilot_id'),
-  }))
 
-  const secure = await openFreshSetupPage(retentionContext, baseUrl)
-  await secure.page.getByLabel('Deine SkillPilot-ID').fill(existingLearnerId)
+  const secure = await openFirstPage(retentionContext)
+  await secure.page.getByLabel(ID_FIELD).fill(existingLearnerId)
   const retention = secure.page.getByTestId('skillpilot-id-retention')
   assert(
     await retention.getByRole('radio', { name: /^Sicher/u }).isChecked()
       && !await retention.getByRole('radio', { name: /^Bequem/u }).isChecked(),
     'a newly entered ID starts with the secure choice',
   )
-  await continueToCompletedSetup(secure.page)
-  const secureIdCard = secure.page
-    .getByRole('heading', { name: 'SkillPilot-ID festlegen' })
-    .locator('xpath=ancestor::section[1]')
-  await secureIdCard.getByRole('button', { name: 'Ändern: SkillPilot-ID festlegen' }).waitFor()
-  assert(
-    (await secureIdCard.locator('p').first().textContent())?.includes('Sicher: nur in diesem Tab'),
-    'the collapsed ID step names the secure choice',
-  )
+  await press(secure.page, 'Weiterlernen')
+  await ready(secure.page)
   const afterSecureConfirm = await storedId(secure.page)
   assert(
-    afterSecureConfirm.remembered === null && afterSecureConfirm.tab === null,
-    'confirming a secure ID stores it nowhere before a start',
+    afterSecureConfirm.remembered === null && afterSecureConfirm.tab === existingLearnerId,
+    'a confirmed secure ID is kept with the tab at once, so a reload goes on with it, and it is not remembered',
   )
   // The Cockpit opens in this tab. Its navigation is held back here so that the
   // start page stays for the following steps; the start itself has run.
@@ -1095,6 +779,7 @@ try {
     'a secure start keeps the ID with the tab, where the Cockpit opens, and out of the durable browser storage',
   )
   const unrelatedTab = await retentionContext.newPage()
+  await installApi(unrelatedTab)
   await unrelatedTab.goto(baseUrl)
   const unrelated = await storedId(unrelatedTab)
   assert(
@@ -1103,55 +788,86 @@ try {
   )
   await unrelatedTab.close()
 
-  await secureIdCard.getByRole('button', { name: 'Ändern: SkillPilot-ID festlegen' }).click()
+  const changeId = (page: Page) => page.getByRole('region', { name: 'Deine SkillPilot-ID' }).getByRole('button', { name: 'Ändern' }).click()
+  await changeId(secure.page)
   await retention.getByRole('radio', { name: /^Bequem/u }).check()
   await secure.page.waitForFunction(
     (learnerId) => localStorage.getItem('skillpilot_id') === learnerId
       && sessionStorage.getItem('skillpilot_id') === null,
     existingLearnerId,
   )
+  await press(secure.page, 'Weiter')
+  await ready(secure.page)
   assert(
-    (await secureIdCard.locator('p').first().textContent())?.includes('Bequem: im Browser gemerkt'),
-    'the ID step names the convenient choice',
+    await secure.page.getByTestId('learner-id-summary').textContent() === '11111111…1111 · Bequem: im Browser gemerkt',
+    'the start names the convenient choice',
   )
-  assert(
-    secure.browserErrors.length === 0,
-    `secure choice browser errors:\n${secure.browserErrors.join('\n')}`,
-  )
+  noErrors(secure, 'secure choice')
   await secure.page.close()
 
-  const laterVisit = await retentionContext.newPage()
-  laterVisit.setDefaultTimeout(10_000)
-  const laterErrors: string[] = []
-  laterVisit.on('pageerror', (error) => laterErrors.push(error.message))
-  const laterMetrics = await installApi(laterVisit)
-  await laterVisit.goto(baseUrl)
-  await laterVisit.getByTestId('public-landing-action-learning').click()
-  await laterVisit.getByRole('button', { name: 'Ändern: SkillPilot-ID festlegen' }).waitFor()
-  await laterVisit.getByTestId('claude-plugin-start').waitFor()
+  const later = await openStartPage(retentionContext)
+  await later.page.getByTestId('public-landing-action-learning').click()
+  await ready(later.page)
   assert(
-    laterMetrics.resumeRequests === 1,
+    later.apiMetrics.resumeRequests === 1 && calls(later) === '0 0 0 0 1',
     'a remembered ID continues with exactly one resume and no further click',
   )
-  const laterIdCard = laterVisit
-    .getByRole('heading', { name: 'SkillPilot-ID festlegen' })
-    .locator('xpath=ancestor::section[1]')
+
+  // „Neue ID erstellen“ brings a new ID at once. The present one stays active until the learner goes on.
+  await later.page.getByTestId('new-skillpilot-id-start').click()
+  await question(later.page, 'Deine neue SkillPilot-ID')
+  const present = later.page.getByTestId('present-skillpilot-id')
   assert(
-    (await laterIdCard.locator('p').first().textContent())?.includes('Bequem: im Browser gemerkt'),
-    'a later visit shows that this browser remembers the ID',
+    await later.page.getByTestId('new-skillpilot-id').textContent() === generatedLearnerId && await present.textContent() === existingLearnerId,
+    'the new ID is shown big and the present one below it',
   )
-  await laterIdCard.getByRole('button', { name: 'Ändern: SkillPilot-ID festlegen' }).click()
-  await laterVisit.getByTestId('skillpilot-id-retention').getByRole('radio', { name: /^Sicher/u }).check()
+  assert((await storedId(later.page)).remembered === existingLearnerId && (await storedId(later.page)).tab === null, 'nothing changes for the present ID yet')
+  await later.page.getByRole('button', { name: 'Zurück' }).click()
+  await ready(later.page)
   assert(
-    (await storedId(laterVisit)).remembered === null,
-    'switching back to secure removes the remembered ID at once',
+    (await ownCourse(later.page)).length === 2 && later.apiMetrics.resumeRequests === 1,
+    'the way back leads to the present ID without opening it again',
+  )
+  await later.page.getByTestId('new-skillpilot-id-start').click()
+  await question(later.page, 'Deine neue SkillPilot-ID')
+  assert(
+    await later.page.getByTestId('new-skillpilot-id').textContent() === generatedLearnerId && later.apiMetrics.createRequests === 1,
+    'who asks again gets the new ID of before, so none stays behind unused',
+  )
+  assert(await later.page.getByText('dieser Browser merkt sie sich weiter', { exact: false }).count() === 1, 'the learner is told that the next visit opens the present ID')
+  await later.page.getByTestId('skillpilot-id-retention').getByRole('radio', { name: /^Bequem/u }).check()
+  assert(await later.page.getByText('Bewahre sie auf, damit du zu ihr zurückkannst', { exact: false }).count() === 1, 'the learner is told that the browser gives up the present ID')
+  await press(later.page, 'Weiter zur Kurswahl')
+  await question(later.page, 'Was möchtest du lernen?')
+  assert(
+    (await marked(later.page)).length === 0 && await later.page.getByLabel(ID_FIELD).count() === 0,
+    'the setup of the new ID begins empty and asks for no ID',
+  )
+  assert((await storedId(later.page)).remembered === generatedLearnerId, 'now the browser remembers the new ID')
+  await later.page.getByRole('button', { name: /Lineare Algebra/u }).click()
+  await press(later.page, 'Weiter')
+  await ready(later.page)
+  assert(
+    later.apiMetrics.course(generatedLearnerId) === LINEAR_ALGEBRA
+      && later.apiMetrics.course(existingLearnerId) === 'DE-HE G9 SekII Mathematik LK Physik GK'
+      && later.apiMetrics.createRequests === 1,
+    'the new ID gets its own course and the other one keeps its setup',
+  )
+
+  // Switching back to secure takes effect at once.
+  await changeId(later.page)
+  await later.page.getByTestId('skillpilot-id-retention').getByRole('radio', { name: /^Sicher/u }).check()
+  assert(
+    (await storedId(later.page)).remembered === null && (await storedId(later.page)).tab === generatedLearnerId,
+    'switching back to secure removes the remembered ID at once and keeps it with the tab',
   )
   assert(
-    await laterVisit.getByLabel('Deine SkillPilot-ID').inputValue() === existingLearnerId
-      && await laterVisit.getByTestId('claude-plugin-start').isEnabled(),
-    'switching to secure keeps the confirmed setup of the open page usable',
+    await later.page.getByRole('textbox', { name: 'Deine SkillPilot-ID' }).inputValue() === generatedLearnerId,
+    'switching to secure keeps the confirmed ID of the open page',
   )
-  assert(laterErrors.length === 0, `later visit browser errors:\n${laterErrors.join('\n')}`)
+  await press(later.page, 'Weiter')
+  await ready(later.page)
+  noErrors(later, 'later visit')
   await retentionContext.close()
 } finally {
   try {

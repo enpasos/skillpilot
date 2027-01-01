@@ -9,7 +9,7 @@
 .dark .landing-courses-all > svg { color: #fbbf24; }
 .landing-courses-all:hover { border-color: var(--lum-node-hover); background: var(--lum-surface); }
 .landing-courses-all:focus-visible { outline: 2px solid #b45309; outline-offset: 3px; }
-@media (min-width: 1120px) {
+@media (min-width: 1160px) {
   .landing-courses > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* The last box fills its row, however many courses there are. */
   .landing-courses > ul > :last-child:nth-child(4n + 1) { grid-column: span 4; }
@@ -21,14 +21,17 @@
 @media (max-width: 599px) {
   .landing-courses > ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr)); gap: 10px; }
   .landing-courses > ul > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .landing-courses .lum-course { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 6px 8px; min-height: 84px; padding: 9px 10px; }
-  .landing-courses .lum-course-sign { width: 32px; height: 32px; border-radius: 10px; }
-  .landing-courses .lum-course-sign > svg { width: 19px; height: 19px; }
-  .landing-courses .lum-course-copy { display: contents; }
-  .landing-courses .lum-course-copy > * { position: relative; }
-  .landing-courses .lum-course-copy > small { font-size: 12px; }
-  .landing-courses .lum-course-copy > strong { grid-column: 1 / -1; max-width: 100%; margin: 0; font-size: 14.5px; }
-  .landing-courses .lum-course-level { grid-column: 1 / -1; justify-self: start; margin: 0; padding: 2px 8px 2px 6px; font-size: 11px; }
-  .landing-courses .lum-course-level > svg { width: 13px; height: 13px; }
+  /* The learner's own subjects stand like this, too, as soon as there are several. */
+  :is(.landing-courses, .ls-courses[data-several]) {
+    .lum-course { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 6px 8px; min-height: 84px; padding: 9px 10px; }
+    .lum-course-sign { width: 32px; height: 32px; border-radius: 10px; }
+    .lum-course-sign > svg { width: 19px; height: 19px; }
+    .lum-course-copy { display: contents; }
+    .lum-course-copy > * { position: relative; }
+    .lum-course-copy > small { font-size: 12px; }
+    .lum-course-copy > strong { grid-column: 1 / -1; max-width: 100%; margin: 0; font-size: 14.5px; }
+    .lum-course-level { grid-column: 1 / -1; justify-self: start; margin: 0; padding: 2px 8px 2px 6px; font-size: 11px; }
+    .lum-course-level > svg { width: 13px; height: 13px; }
+  }
   .landing-courses [data-level="school"] .lum-course-level { display: none; }
 }

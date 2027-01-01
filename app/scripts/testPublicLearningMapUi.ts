@@ -71,6 +71,7 @@ try {
       if (!url.pathname.startsWith('/api/')) return route.continue()
       requests.push(`${request.method()} ${url.pathname}`)
       if (url.pathname === `/api/ui/landscapes/${courseId}/closure`) return route.fulfill({ json: [course] })
+      if (url.pathname === '/api/ui/landscapes') return route.fulfill({ json: { summaries: [{ ...course, curriculumId: courseId, goals: undefined }] } })
       return route.fulfill({ status: 404, json: {} })
     })
 
@@ -216,7 +217,9 @@ try {
     await board(part).waitFor()
     await page.getByTestId('learner-learning-map-close').click()
     await page.getByTestId('guest-other-curricula').click()
-    await page.locator('form').first().waitFor()
+    await page.getByRole('checkbox', { name: /^Ich akzeptiere die Nutzungsbedingungen/u }).check()
+    await page.getByRole('button', { name: 'Akzeptieren & Fortfahren' }).click()
+    await page.getByLabel('Curriculum wählen').waitFor()
     assert.equal(new URL(page.url()).search, '?choose=explorer', 'every other curriculum stays within reach')
 
     if (!phone) {

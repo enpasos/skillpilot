@@ -1,10 +1,11 @@
 # Quickstart-Video aktualisieren
 
-## Englische Fassung vom 26. Dezember 2026
+## Englische Fassung vom 1. Januar 2027
 
 Die englische Seite führt seit dem 26. Dezember 2026 zur ersten Aufgabe der
-Linearen Algebra. Ihr Video hat keinen Ton. Die Untertitel geben die Schritte
-und die Lernstunde als Text wieder.
+Linearen Algebra. Seit dem 1. Januar 2027 zeigen Text, Bilder und Video die
+Einrichtung mit einer Frage pro Seite. Das Video hat keinen Ton. Die Untertitel
+geben die Schritte und die Lernstunde als Text wieder.
 
 Die Karten der Lernstunde sind wörtliche Auszüge aus einer echten Sitzung vom
 26. Dezember 2026. Der Coach stellte jeweils zwei Aufgaben auf einmal, gezeigt
@@ -22,7 +23,7 @@ So entstehen die englischen Bilder und das Video neu:
 cd app
 npx tsx scripts/serveQuickstartCapture.ts              # läuft weiter, Port 4177
 npx tsx scripts/captureQuickstartImages.ts 4177 en     # in einem zweiten Terminal
-npx tsx scripts/renderLinearAlgebraSession.ts 2026-12-26
+npx tsx scripts/renderLinearAlgebraSession.ts 2027-01-01
 python3 ../scripts/deploy_story.py
 ```
 
@@ -46,6 +47,11 @@ Führe es nach jeder Änderung in diesem Ordner aus und nimm die Kopien mit in d
 Commit.
 
 ## Deutsche Fassung vom 24. November 2026
+
+Dieses Video zeigt noch die Einrichtung in drei Schritten, wie sie bis Ende 2026
+aussah. Text und Bilder der Anleitung sind seit dem 1. Januar 2027 neuer, und die
+Seite sagt das beim Video. Vor einer Neuaufnahme müssen die Klicks und Sprechtexte
+in `skillpilot-learning-quickstart.de.yaml` der neuen Kurswahl folgen.
 
 Der englische Teil dieser Fassung ist seit dem 26. Dezember 2026 abgelöst, seine
 Dateien bleiben erhalten.
