@@ -284,10 +284,21 @@ export const buildPersonalCurriculumEditorEndpoint = (
   return `${base}/api/ui/learners/${encodeURIComponent(sanitizedId)}/${action}`
 }
 
+export class PersonalizationApiError extends Error {
+  readonly status: number
+
+  constructor(status: number, message: string) {
+    super(message)
+    this.name = 'PersonalizationApiError'
+    this.status = status
+  }
+}
+
 const requireSuccessfulResponse = async (response: Response): Promise<void> => {
   if (!response.ok) {
     const message = (await response.text()).trim()
-    throw new Error(message || `Personalization request failed (${response.status})`)
+    // The technical answer of the server is nothing a learner can read.
+    throw new PersonalizationApiError(response.status, message && !message.startsWith('{') ? message : `Personalization request failed (${response.status})`)
   }
 }
 

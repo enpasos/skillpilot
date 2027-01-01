@@ -399,7 +399,7 @@ async function checkCard(page, task, lang) {
 }
 async function launchAssessment(page, goalId) {
   const launch = page.getByTestId('claude-plugin-start')
-  const next = page.getByRole('button', { name: 'Weiter zu Schritt 2: Curriculum wählen' })
+  const next = page.getByRole('button', { name: 'Weiterlernen' })
   if (!await launch.isVisible() && await next.isVisible()) await next.click()
   await launch.waitFor()
   const result = page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/claude/v1/launch'))
@@ -728,7 +728,7 @@ async function checkGuidedUnitEntry(duration) {
     assert.equal(selected.request().postDataJSON().goalId, childExercise.goalId, 'The intended exercise goal survives the introduction handoff')
     await page.waitForURL(url => url.pathname === '/' && url.searchParams.get('start') === 'coach')
     const launch = page.getByTestId('claude-plugin-start')
-    const next = page.getByRole('button', { name: 'Weiter zu Schritt 2: Curriculum wählen' })
+    const next = page.getByRole('button', { name: 'Weiterlernen' })
     if (!await launch.isVisible() && await next.isVisible()) await next.click()
     await launch.waitFor()
     const pending = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/claude/v1/launch'))

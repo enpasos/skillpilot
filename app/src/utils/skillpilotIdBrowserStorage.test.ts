@@ -2,11 +2,15 @@ import {
   clearActiveSkillpilotId,
   forgetRememberedSkillpilotId,
   isSkillpilotIdRemembered,
+  noteNewSkillpilotId,
   readActiveSkillpilotId,
   readRememberedSkillpilotId,
   readTabSkillpilotId,
+  readUnseenSkillpilotId,
+  settleNewSkillpilotId,
   storeActiveSkillpilotId,
 } from './skillpilotIdBrowserStorage'
+import { formatSkillpilotIdSummary } from './skillpilotId'
 
 const assert: (condition: unknown, message: string) => asserts condition = (
   condition,
@@ -103,6 +107,31 @@ const learnerB = '22222222-2222-4222-8222-222222222222'
 }
 
 {
+  const local = createStorage()
+  const session = createStorage()
+  storeActiveSkillpilotId(local, session, learnerB, true)
+  noteNewSkillpilotId(session, learnerA)
+  assert(
+    readActiveSkillpilotId(local, session) === learnerB && readRememberedSkillpilotId(local) === learnerB,
+    'the present access stays active until the learner goes on with the new ID',
+  )
+  storeActiveSkillpilotId(local, session, learnerA, false)
+  assert(
+    readActiveSkillpilotId(local, session) === learnerA && readRememberedSkillpilotId(local) === learnerB,
+    'a new ID stays with its tab and out of the durable storage',
+  )
+  assert(readUnseenSkillpilotId(session) === learnerA, 'a reload knows that the learner has not seen the new ID')
+  settleNewSkillpilotId(session)
+  assert(
+    readUnseenSkillpilotId(session) === '' && readActiveSkillpilotId(local, session) === learnerA,
+    'going on from the key keeps the access',
+  )
+  noteNewSkillpilotId(session, learnerA)
+  clearActiveSkillpilotId(local, session)
+  assert(session.keys().length === 0, 'signing out also forgets that an ID was new')
+}
+
+{
   const blocked = {
     getItem: () => { throw new Error('storage blocked') },
   }
@@ -114,5 +143,11 @@ const learnerB = '22222222-2222-4222-8222-222222222222'
   storeActiveSkillpilotId(local, createStorage(), '   ', true)
   assert(local.keys().length === 0, 'an empty ID is never stored')
 }
+
+assert(
+  formatSkillpilotIdSummary('58376705-55bc-449f-93ab-d17886cabc04') === '58376705…bc04'
+    && formatSkillpilotIdSummary(' short-id ') === 'short-id' && formatSkillpilotIdSummary('') === '',
+  'the short form keeps the beginning and the end of a long ID',
+)
 
 console.log('SkillPilot ID browser storage tests passed')
