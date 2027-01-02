@@ -4602,6 +4602,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-04-herleitung-pruefen-und-uebertragen.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "b08b7a2e-e281-5dc8-b79d-5d44032fb6cc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Noch eine Schale? Zusatznutzen schlägt Durchschnitt!",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/grenznutzen-kosten",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-01-grenznutzen-grenzkosten.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-01-grenznutzen-grenzkosten.de.thumb.webp"
+      },
+      "en": {
+        "title": "One More Punnet? Marginal Benefit Beats the Average!",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/grenznutzen-kosten/en",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-01-grenznutzen-grenzkosten.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-01-grenznutzen-grenzkosten.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "eef95305-c811-50a4-9157-bfd4e5780c24",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Streichpreis, Wortwahl, Häkchen! Drei Einflüsse beim Kauf",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/konsumfehler",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-02-entscheidungsfehler-konsum.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-02-entscheidungsfehler-konsum.de.thumb.webp"
+      },
+      "en": {
+        "title": "Crossed-Out Price, Wording, Pre-Ticked Box! Three Buying Biases",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/konsumfehler/en",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-02-entscheidungsfehler-konsum.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-02-entscheidungsfehler-konsum.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "50e07b86-428c-5f9c-8c7e-0d0669343af5",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gewinnen beim Marktpreis beide Seiten? Renten und Gesamtwohlfahrt",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/markt-und-wohlfahrt",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-03-marktgleichgewicht-wohlfahrt.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-03-marktgleichgewicht-wohlfahrt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Do Both Sides Gain at Market Price? Surpluses and Total Welfare",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/markt-und-wohlfahrt/en",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-03-marktgleichgewicht-wohlfahrt.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-03-marktgleichgewicht-wohlfahrt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c3512617-8522-5751-8660-5241a6379790",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "20 % teurer — wer weicht aus? Preiselastizität der Nachfrage",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/preiselastizitaet",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-04-preiselastizitaet-nachfrage.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-04-preiselastizitaet-nachfrage.de.thumb.webp"
+      },
+      "en": {
+        "title": "20% Pricier — Who Switches? Price Elasticity of Demand",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/preiselastizitaet/en",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-04-preiselastizitaet-nachfrage.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-04-preiselastizitaet-nachfrage.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Preisdeckel drauf — mehr Ware für alle? Staatliche Preiseingriffe",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/preiseingriffe",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-05-staatliche-preiseingriffe.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-05-staatliche-preiseingriffe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Cap the Price — More for Everyone? Government Price Controls",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/preiseingriffe/en",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-05-staatliche-preiseingriffe.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-05-staatliche-preiseingriffe.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "10 Euro pro Stück übrig — trotzdem Verlust? Die Gewinnschwelle",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/gewinnschwelle",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-06-gewinnschwelle-break-even.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-06-gewinnschwelle-break-even.de.thumb.webp"
+      },
+      "en": {
+        "title": "€10 Left per Unit — Yet Still a Loss? The Break-Even Point",
+        "path": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/gewinnschwelle/en",
+        "pdfPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-06-gewinnschwelle-break-even.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-06-gewinnschwelle-break-even.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -5192,6 +5300,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/planck",
       "en": "/comics/planck/en"
+    }
+  },
+  {
+    "unitId": "economics-e1",
+    "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb",
+      "en": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/en"
+    },
+    "coursePaths": {
+      "de": "/comics/wirtschaft",
+      "en": "/comics/wirtschaft/en"
     }
   }
 ]
