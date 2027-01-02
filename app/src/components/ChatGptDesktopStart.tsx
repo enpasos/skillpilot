@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import { Bot, ExternalLink, KeyRound } from 'lucide-react'
 import type { OpenAiMcpStartResponse } from '../coachVariants/openAiMcp/request'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -15,6 +15,7 @@ interface Handoff {
   learningSessionId: string
   prompt: string
   chatUrl: string
+  expiresAt: number
 }
 
 /**
@@ -25,7 +26,9 @@ export function ChatGptDesktopStart({ onPrepare, mode = 'desktop' }: Props) {
   const { language } = useLanguage()
   const english = language === 'en'
   const { chatGptDesktop: copy, chatGptMobileTest: mobile, chatGptDirectory: directory } = useTranslation().startPage.login
-  const [handoff, setHandoff] = useState<Handoff | null>(null)
+  const mobileStart = mode === 'mobile-test' || mode === 'directory'
+  const [prepared, setPrepared] = useState<Handoff | 'expired' | null>(null)
+  const handoff = prepared === 'expired' ? null : prepared
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -40,16 +43,20 @@ export function ChatGptDesktopStart({ onPrepare, mode = 'desktop' }: Props) {
     if (inFlight.current) return
     inFlight.current = true
     setBusy(true)
-    setHandoff(null)
-    setCopied(false)
-    setCopyFailed(false)
+    if (!mobileStart) setPrepared(null)
     setFailed(false)
     try {
       const session = await onPrepare()
-      setHandoff(session && {
+      // Keep a valid message if the learner cancels a new start.
+      if (!session) return
+      const expiresAt = Date.parse(session.expiresAt)
+      setCopied(false)
+      setCopyFailed(false)
+      setPrepared(mobileStart && expiresAt <= Date.now() ? 'expired' : {
         learningSessionId: session.learningSessionId,
         prompt: session.prompt,
         chatUrl: mode === 'desktop' ? buildChatGptDesktopLocalChatUrl(session.prompt) : '',
+        expiresAt,
       })
     } catch {
       // Never put a session capability or backend response in logs or error copy.
@@ -60,6 +67,40 @@ export function ChatGptDesktopStart({ onPrepare, mode = 'desktop' }: Props) {
     }
   }
 
+  const discardExpired = useCallback(() => {
+    if (!mobileStart || !handoff || Date.now() < handoff.expiresAt) return false
+    setPrepared(current => current === handoff ? 'expired' : current)
+    return true
+  }, [handoff, mobileStart])
+
+  function guardMessage(event: SyntheticEvent) {
+    if (!discardExpired()) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
+  useEffect(() => {
+    if (!mobileStart || !handoff) return
+    // A phone can suspend the tab (including timers) while ChatGPT is open.
+    let timer: number
+    const check = () => {
+      window.clearTimeout(timer)
+      if (!discardExpired()) {
+        timer = window.setTimeout(check, Math.min(handoff.expiresAt - Date.now(), 2_147_483_647))
+      }
+    }
+    check()
+    window.addEventListener('pageshow', check)
+    window.addEventListener('focus', check)
+    document.addEventListener('visibilitychange', check)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('pageshow', check)
+      window.removeEventListener('focus', check)
+      document.removeEventListener('visibilitychange', check)
+    }
+  }, [discardExpired, handoff, mobileStart])
+
   useEffect(() => {
     // The click that requested the session also opens the chat: follow the
     // app link once per session. The same link stays visible for a retry.
@@ -69,13 +110,15 @@ export function ChatGptDesktopStart({ onPrepare, mode = 'desktop' }: Props) {
   }, [handoff])
 
   async function copyPrompt() {
-    if (!handoff) return
+    if (!handoff || discardExpired()) return
+    const field = promptField.current
     setCopied(false)
     setCopyFailed(false)
     try {
       await navigator.clipboard.writeText(handoff.prompt)
-      setCopied(true)
+      if (field === promptField.current && !discardExpired()) setCopied(true)
     } catch {
+      if (field !== promptField.current || discardExpired()) return
       if (manualMessage.current) {
         manualMessage.current.open = true
         setCopyFailed(true)
@@ -97,31 +140,30 @@ export function ChatGptDesktopStart({ onPrepare, mode = 'desktop' }: Props) {
     </button>
   </>
 
-  if (mode === 'mobile-test' || mode === 'directory') return (
+  if (mobileStart) return (
     <section data-testid={mode === 'directory' ? 'chatgpt-directory-start' : 'chatgpt-mobile-test'}
       aria-label={mode === 'directory' ? directory.title : mobile.title}
       className="space-y-2 rounded-xl border border-sky-300 bg-sky-50/70 px-3 pb-3 pt-1 text-sm text-text-primary dark:border-sky-700 dark:bg-sky-950/20">
       {!handoff ? <>
-        <div>
+        {prepared === 'expired' ? <p role="status">{mobile.expired}</p> : <div>
           <a href={chatGptDirectoryUrl ?? 'https://chatgpt.com/plugins'} target="_blank" rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
             {chatGptDirectoryUrl ? directory.connect : mobile.plugins}
             <ExternalLink size={16} aria-hidden="true" />
           </a>
           <p className="text-[13px] leading-snug">{chatGptDirectoryUrl ? directory.setup : mobile.check}</p>
-        </div>
+        </div>}
         <button type="button" onClick={() => void start()} disabled={busy}
           className="min-h-12 w-full rounded-full bg-sky-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
           {busy ? mobile.preparing : directory.start}
         </button>
-        {failed && <p role="alert">{copy.failed}</p>}
       </> : <>
-        <button type="button" onClick={() => void copyPrompt()} aria-live="polite"
+        <button type="button" onClick={() => void copyPrompt()} aria-live="polite" disabled={busy}
           className={`min-h-12 w-full rounded-full px-4 py-2 font-semibold ${copied || copyFailed
             ? 'border border-sky-500' : 'bg-sky-700 text-white'}`}>
           {copied ? mobile.copied : mobile.copy}
         </button>
-        <details ref={manualMessage}>
+        <details ref={manualMessage} key={handoff.learningSessionId} onClickCapture={guardMessage} onCopy={guardMessage}>
           <summary className="cursor-pointer py-2">{mobile.manual}</summary>
           {copyFailed && <p role="alert">{mobile.copyFailed}</p>}
           <textarea ref={promptField} aria-label={mobile.manual} value={handoff.prompt} readOnly rows={5}
@@ -129,13 +171,18 @@ export function ChatGptDesktopStart({ onPrepare, mode = 'desktop' }: Props) {
             className="mt-1 w-full rounded border border-border-color bg-white p-2 text-base dark:bg-slate-950" />
         </details>
         <p>{mobile.send}</p>
-        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" onClick={guardMessage}
           className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 py-2 font-semibold ${copied || copyFailed
             ? 'bg-sky-700 text-white' : 'border border-sky-500'}`}>
           {mobile.openChat} <ExternalLink size={16} aria-hidden="true" />
         </a>
         <p>{mobile.speak}</p>
+        <button type="button" onClick={() => void start()} disabled={busy}
+          className="min-h-11 underline underline-offset-4 disabled:opacity-50">
+          {busy ? mobile.preparing : mobile.restart}
+        </button>
       </>}
+      {failed && <p role="alert">{copy.failed}</p>}
     </section>
   )
 

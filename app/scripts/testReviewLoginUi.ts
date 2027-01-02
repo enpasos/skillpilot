@@ -21,7 +21,7 @@ try {
   const ordinary = randomUUID()
   const token = randomUUID()
   const sessionId = 'sps_' + randomBytes(32).toString('base64url')
-  const prompt = 'Start learning. ' + sessionId
+  const prompt = 'Use SkillPilot Coach and continue.\nlearningSessionId: ' + sessionId
   await page.addInitScript(id => {
     localStorage.setItem('skillpilot_id', id)
     localStorage.setItem('skillpilot_role', 'learner')

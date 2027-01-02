@@ -335,7 +335,7 @@ try {
     claudeLaunches += 1
     await route.fulfill({ status: 500, body: 'Wrong provider' })
   })
-  const startMessage = `Setze meine Lernsession fort. learningSessionId: sps_${'A'.repeat(43)}`
+  const startMessage = `Verwende SkillPilot Coach und fahre fort.\nlearningSessionId: sps_${'A'.repeat(43)}`
   await nativeTest.page.route('**/openai/v1/launch', async (route) => {
     nativeLaunches += 1
     const held = heldPreparation

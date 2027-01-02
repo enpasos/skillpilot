@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Browser } from 'playwright'
 import { parseChatGptDirectoryUrl } from '../src/coachVariants/openAiMcp/directory'
+import { OPENAI_MCP_ELIGIBILITY_SESSION_KEY } from '../src/coachVariants/openAiMcp/providerEligibility'
 import { existingLearnerId, generatedLearnerId, installApi, press } from './fixtures/learnerPages'
 import { startViteTestServer } from './viteTestServer'
 import { CANONICAL_GYMNASIUM_ROOT_ID as curriculum } from '../src/utils/curriculumDisplay'
@@ -40,15 +41,30 @@ async function checkHandoff(browser: Browser, published: boolean) {
       { language: 'en', fresh: false },
     ] as const) {
       const id = fresh ? generatedLearnerId : existingLearnerId
-      const session = 'sps_' + randomBytes(32).toString('base64url')
-      const prompt = (language === 'de' ? 'Verwende SkillPilot Coach und fahre fort.' : 'Use SkillPilot Coach and continue.')
-        + '\nlearningSessionId: ' + session
+      const startTime = Date.now()
+      const lifetime = 24 * 60 * 60 * 1000
+      function message(time: number) {
+        const learningSessionId = 'sps_' + randomBytes(32).toString('base64url')
+        const prompt = (language === 'de' ? 'Verwende SkillPilot Coach und fahre fort.' : 'Use SkillPilot Coach and continue.')
+          + '\nlearningSessionId: ' + learningSessionId
+        return {
+          prompt, learningSessionId,
+          expiresAt: new Date(time + lifetime).toISOString(),
+          webUrl: 'https://chatgpt.com/?q=' + learningSessionId,
+        }
+      }
+      const messages = [message(startTime), message(startTime + lifetime), message(startTime + lifetime)]
+      const malformed = message(startTime + lifetime)
+      malformed.prompt += '\n' + id
+      const { prompt } = messages[0]
       const context = await browser.newContext({
         isMobile: true, hasTouch: true, viewport: { width: language === 'de' ? 360 : 390, height: 800 },
         serviceWorkers: 'block',
         permissions: ['clipboard-read', 'clipboard-write'],
       })
       const page = await context.newPage()
+      if (fresh) await page.clock.install({ time: startTime })
+      else await page.clock.setFixedTime(startTime)
       page.setDefaultTimeout(15000)
       page.setDefaultNavigationTimeout(60000)
       const errors: string[] = []
@@ -65,9 +81,7 @@ async function checkHandoff(browser: Browser, published: boolean) {
       const api = await installApi(page)
       await page.route('**/api/ui/learners/' + id + '/openai/v1/launch', route => {
         launches.push(route.request().postDataJSON())
-        return route.fulfill({ json: {
-          prompt, learningSessionId: session, expiresAt: '2099-12-01T10:00:00Z', webUrl: 'https://chatgpt.com/?q=' + session,
-        } })
+        return route.fulfill({ json: launches.length === 4 ? malformed : messages[launches.length - 1] })
       })
       const outbound: { url: string; referer?: string; body: string | null }[] = []
       await context.route('**/*', route => {
@@ -163,11 +177,13 @@ async function checkHandoff(browser: Browser, published: boolean) {
       await panel.getByRole('button').tap()
       await panel.getByText(/\bLive\b/).waitFor()
       assert.match(await panel.innerText(), /@SkillPilot Coach\b/)
-      assert.ok(await panel.getByRole('button').evaluate(btn => btn.getBoundingClientRect().height >= 44))
-      assert.deepEqual(launches, [{
+      const copy = panel.getByRole('button', { name: language === 'de' ? 'Startnachricht kopieren' : 'Copy start message' })
+      assert.ok(await copy.evaluate(btn => btn.getBoundingClientRect().height >= 44))
+      const expectedLaunch = {
         client: published ? 'chatgpt-directory' : 'chatgpt-mobile-test', communicationLocale: language, selectedCurriculum: curriculum,
         providerEligibilityConfirmed: true,
-      }])
+      }
+      assert.deepEqual(launches, [expectedLaunch])
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'unchanged')
       assert.equal(await page.locator('a[href^="codex:"], a[href*="sps_"]').count(), 0)
       assert.equal(page.url(), usePicker ? entry + '&coach=chatgpt' : entry)
@@ -179,13 +195,13 @@ async function checkHandoff(browser: Browser, published: boolean) {
       assert.equal(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]).includes('sps_')), false)
       if (language === 'en') {
         await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
-        await panel.getByRole('button').tap()
+        await copy.tap()
         await panel.getByRole('alert').waitFor()
         assert.equal(await panel.locator('textarea').isVisible(), true)
         assert.equal(await panel.locator('textarea').evaluate(field =>
           field instanceof HTMLTextAreaElement && field.selectionEnd - field.selectionStart === field.value.length), true)
       } else {
-        await panel.getByRole('button').tap()
+        await copy.tap()
         await panel.getByText('Startnachricht kopiert').waitFor()
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), prompt)
       }
@@ -196,10 +212,67 @@ async function checkHandoff(browser: Browser, published: boolean) {
       await chat.waitForLoadState()
       assert.equal(chat.url(), 'https://chatgpt.com/')
       assert.equal(await chat.evaluate(() => window.opener), null)
-      assert.deepEqual(outbound, [{ url: 'https://chatgpt.com/', referer: undefined, body: null }])
+      assert.deepEqual(outbound.splice(0), [{ url: 'https://chatgpt.com/', referer: undefined, body: null }])
       await chat.close()
       assert.equal(await panel.locator('textarea').inputValue(), prompt)
+      // Declining the normal eligibility check must preserve a still usable message.
+      await page.evaluate(key => sessionStorage.removeItem(key), OPENAI_MCP_ELIGIBILITY_SESSION_KEY)
+      const restart = panel.getByRole('button', { name: language === 'de' ? 'Neue Lernsitzung starten' : 'Start a new learning session' })
+      page.once('dialog', dialog => dialog.dismiss())
+      await restart.tap()
+      assert.equal(await panel.locator('textarea').inputValue(), prompt)
       assert.equal(launches.length, 1)
+
+      if (fresh) {
+        await page.clock.fastForward(lifetime)
+      } else {
+        // Simulate a suspended tab where the timer has not run yet.
+        await page.clock.setFixedTime(startTime + lifetime)
+        if (language === 'en') {
+          assert.equal(await panel.locator('textarea').isVisible(), true)
+          if (published) await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+          else await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+        } else if (published) {
+          await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+        } else {
+          await page.evaluate(() => navigator.clipboard.writeText('unchanged'))
+          await panel.getByRole('button', { name: 'Startnachricht kopiert' }).tap()
+          assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'unchanged')
+        }
+      }
+      await panel.getByRole('status').filter({ hasText: /abgelaufen|expired/ }).waitFor()
+      assert.equal(await panel.locator('textarea, a').count(), 0)
+      assert.equal(launches.length, 1)
+      assert.deepEqual(outbound, [])
+      page.once('dialog', dialog => dialog.accept())
+      await panel.getByRole('button').tap()
+      await copy.waitFor()
+      assert.equal(await panel.locator('textarea').inputValue(), messages[1].prompt)
+      assert.equal(await panel.locator('textarea').isVisible(), false)
+      assert.equal(await panel.getByRole('alert').count(), 0)
+      assert.deepEqual(launches, [expectedLaunch, expectedLaunch])
+
+      // Replacing a valid message closes the manual copy field and keeps the new one private.
+      await panel.locator('summary').tap()
+      await panel.locator('textarea').waitFor()
+      await restart.tap()
+      await panel.locator('textarea').waitFor({ state: 'hidden' })
+      assert.equal(await panel.locator('textarea').inputValue(), messages[2].prompt)
+      assert.deepEqual(launches, [expectedLaunch, expectedLaunch, expectedLaunch])
+      assert.deepEqual(outbound, [])
+      assert.equal(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]).includes('sps_')), false)
+
+      // Even if the service accidentally appends the profile ID, the new
+      // message must never reach the manual field, clipboard or a chat link.
+      if (language === 'de') await page.evaluate(() => navigator.clipboard.writeText('unchanged'))
+      await restart.tap()
+      await panel.getByRole('alert').waitFor()
+      assert.equal(launches.length, 4)
+      assert.equal(await panel.locator('textarea').inputValue(), messages[2].prompt)
+      assert.equal((await panel.innerText()).includes(id), false)
+      assert.equal(await panel.getByRole('link').getAttribute('href'), 'https://chatgpt.com/')
+      if (language === 'de') assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'unchanged')
+      assert.deepEqual(outbound, [])
       if (!published && fresh) {
         await page.goto(server.baseUrl + '/?start=coach&coach=chatgpt')
         await choice.getByRole('radio', { name: /ChatGPT Desktop/ }).check()
@@ -209,7 +282,7 @@ async function checkHandoff(browser: Browser, published: boolean) {
       await page.goto(server.baseUrl + '/?start=coach' + (fresh ? '&coach=chatgpt-desktop' : '&chatgptTest=1'))
       await page.getByTestId('chatgpt-desktop-start').waitFor()
       assert.equal(await panel.count(), 0)
-      assert.equal(launches.length, 1)
+      assert.equal(launches.length, 4)
       assert.deepEqual(errors, [])
       await context.close()
     }

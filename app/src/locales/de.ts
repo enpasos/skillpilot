@@ -99,6 +99,8 @@ export const de = {
                 check: "„SkillPilot Coach“ suchen, verbinden und hier starten.",
                 plugins: "Plugins in ChatGPT öffnen",
                 preparing: "Nachricht wird vorbereitet …",
+                expired: "Die Startnachricht ist abgelaufen. Starte hier eine neue Lernsitzung.",
+                restart: "Neue Lernsitzung starten",
                 send: "Wähle im neuen Chat @SkillPilot Coach. Füge dahinter die private Startnachricht ein und sende sie ab. Ersetze dabei eine eventuell vorgegebene Frage.",
                 openChat: "ChatGPT öffnen",
                 copy: "Startnachricht kopieren",

@@ -132,6 +132,26 @@ const requestJson = async <T>(
 const normalizeConversationLanguage = (language: string): 'de' | 'en' =>
   language.trim().toLowerCase().startsWith('en') ? 'en' : 'de'
 
+// Mirrors OpenAiDeCoachConnectionService.launchPrompt. No profile data or
+// arbitrary text belongs in the message that leaves the SkillPilot website.
+function launchInstruction({ language, launchIntent }: OpenAiMcpStartInput): string {
+  const english = normalizeConversationLanguage(language) === 'en'
+  switch (launchIntent?.type) {
+    case 'VERIFIED_RECALL':
+      return english
+        ? 'Use SkillPilot Coach and start the strict recall check.'
+        : 'Verwende SkillPilot Coach und starte die harte Kartenprüfung.'
+    case 'ABI26_EXAM': {
+      const advanced = launchIntent.courseLevel === 'LK'
+      return english
+        ? `Use SkillPilot Coach and start the mathematics Abitur exam (${advanced ? 'advanced course' : 'basic course'}).`
+        : `Verwende SkillPilot Coach und starte die Mathematik-Abiturprüfung (${advanced ? 'Leistungskurs' : 'Grundkurs'}).`
+    }
+    default:
+      return english ? 'Use SkillPilot Coach and continue.' : 'Verwende SkillPilot Coach und fahre fort.'
+  }
+}
+
 const requestBody = (input: OpenAiMcpStartInput) => JSON.stringify({
   communicationLocale: normalizeConversationLanguage(input.language),
   client: input.client || 'web',
@@ -159,10 +179,14 @@ const requestLaunch = async (
   const webUrl = getSafeChatGptUrl(launch.webUrl)
   if (!webUrl) throw new Error('Invalid OpenAI MCP response: invalid webUrl')
   const prompt = readRequiredString(launch.prompt, 'prompt')
+  const learningSessionId = readLearningSession(launch.learningSessionId, prompt)
+  if (launch.prompt !== `${launchInstruction(input)}\nlearningSessionId: ${learningSessionId}`) {
+    throw new Error('Invalid OpenAI MCP response: invalid launch prompt')
+  }
   return {
     prompt,
     webUrl,
-    learningSessionId: readLearningSession(launch.learningSessionId, prompt),
+    learningSessionId,
     expiresAt: readExpiry(launch.expiresAt),
     connected: true,
   }

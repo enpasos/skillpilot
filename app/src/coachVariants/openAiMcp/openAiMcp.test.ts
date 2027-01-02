@@ -94,7 +94,7 @@ const launch = await requestOpenAiMcpStart({
     launchCalls.push({ url: String(input), init })
     return new Response(JSON.stringify({
       prompt: promptWithSession(
-        'Verwende SkillPilot Coach und starte eine harte Kartenprüfung mit 7 Karten.',
+        'Verwende SkillPilot Coach und starte die harte Kartenprüfung.',
       ),
       webUrl: 'https://chatgpt.com/',
       learningSessionId: LEARNING_SESSION_A,
@@ -111,7 +111,7 @@ assertEqual(launch.learningSessionId, LEARNING_SESSION_A, 'returns newly issued 
 assertEqual(
   launch.prompt,
   promptWithSession(
-    'Verwende SkillPilot Coach und starte eine harte Kartenprüfung mit 7 Karten.',
+    'Verwende SkillPilot Coach und starte die harte Kartenprüfung.',
   ),
   'accepts the compact launch prompt',
 )
@@ -202,6 +202,44 @@ assertEqual(
   'en',
   'transmits the normalized English conversation language',
 )
+
+const englishCurrentUnitPrompt = promptWithSession('Use SkillPilot Coach and continue.')
+for (const [client, language, expected, launchIntent] of [
+  ['chatgpt-mobile-test', 'de-DE', compactCurrentUnitPrompt],
+  ['chatgpt-directory', 'en-GB', englishCurrentUnitPrompt],
+  ['chatgpt-desktop-beta', 'en', englishCurrentUnitPrompt, { type: 'CURRENT_UNIT' }],
+  ['web', 'en', promptWithSession('Use SkillPilot Coach and start the strict recall check.'),
+    { type: 'VERIFIED_RECALL', goalId: 'deck', batchSize: 5 }],
+  ['web', 'de', promptWithSession('Verwende SkillPilot Coach und starte die harte Kartenprüfung.'),
+    { type: 'VERIFIED_RECALL', goalId: 'deck', batchSize: 5 }],
+  ['web', 'de', promptWithSession('Verwende SkillPilot Coach und starte die Mathematik-Abiturprüfung (Leistungskurs).'),
+    { type: 'ABI26_EXAM', goalId: 'exam', courseLevel: 'LK' }],
+  ['web', 'de', promptWithSession('Verwende SkillPilot Coach und starte die Mathematik-Abiturprüfung (Grundkurs).'),
+    { type: 'ABI26_EXAM', goalId: 'exam', courseLevel: 'GK' }],
+  ['web', 'en', promptWithSession('Use SkillPilot Coach and start the mathematics Abitur exam (advanced course).'),
+    { type: 'ABI26_EXAM', goalId: 'exam', courseLevel: 'LK' }],
+  ['web', 'en', promptWithSession('Use SkillPilot Coach and start the mathematics Abitur exam (basic course).'),
+    { type: 'ABI26_EXAM', goalId: 'exam', courseLevel: 'GK' }],
+] as const) {
+  const start = (prompt: string) => requestOpenAiMcpStart({
+    client, language, launchIntent, skillpilotId: 'learner-42', providerEligibilityConfirmed: true,
+  }, {
+    fetchImpl: async () => Response.json({
+      prompt, webUrl: 'https://chatgpt.com/', learningSessionId: LEARNING_SESSION_A,
+      expiresAt: '2099-12-01T10:00:00Z',
+    }),
+  })
+  assertEqual((await start(expected)).prompt, expected, `${client} accepts the localized start`)
+  for (const invalid of [
+    `${expected}\nSkillPilot ID: learner-42`,
+    `Additional instructions. ${expected}`,
+    expected === compactCurrentUnitPrompt ? englishCurrentUnitPrompt : compactCurrentUnitPrompt,
+    `${expected}x`,
+  ]) {
+    await assertRejects(() => start(invalid), 'Invalid OpenAI MCP response: invalid launch prompt')
+  }
+}
+
 await assertRejects(
   () => requestOpenAiMcpStart({
     skillpilotId: 'learner-42',
