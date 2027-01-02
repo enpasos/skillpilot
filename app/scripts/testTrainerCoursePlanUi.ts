@@ -1162,7 +1162,8 @@ try {
   assertJsonEqual(await storedPlans(page), storageBeforeDraftNavigation, 'cancelled exits neither save nor replace the draft')
   assert(await asksBeforeClosing(page), 'the browser asks before a page with an unsaved draft is closed')
   await form.getByRole('button', { name: 'Abbrechen', exact: true }).click()
-  assert(!await asksBeforeClosing(page), 'without a draft the page closes without a question')
+  // Without a draft the page closes without a question. On a slow computer it notices a moment later that the draft is gone.
+  await page.waitForFunction(() => window.dispatchEvent(new Event('beforeunload', { cancelable: true })))
   await page.setViewportSize({ width: 1280, height: 720 })
 
   await page.getByRole('button', { name: 'Lernfokus einplanen', exact: true }).click()

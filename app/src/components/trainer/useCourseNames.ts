@@ -4,7 +4,7 @@ import type { ClassSession } from '../../trainerTypes'
 import { CANONICAL_GYMNASIUM_ROOT_ID, getCurriculumDisplayTitle } from '../../utils/curriculumDisplay'
 import type { LabelLanguage } from '../../utils/filterLabels'
 import { fetchLandscapeClosureEntries } from '../../utils/landscapeClosure'
-import { schoolSubjectTitle } from '../../utils/publicLearningMap'
+import { FINISHED_SCHOOL_COURSES } from '../../utils/publicLearningMap'
 import { knownSubjectName, subjectName } from '../../utils/subjectName'
 
 type Names = Readonly<Record<string, string>>
@@ -33,7 +33,7 @@ export function useCourseNames(courses: readonly ClassSession[], entries: readon
   const names = useMemo(() => known[language] ?? {}, [known, language])
 
   const missing = !listsCurricula || !entries.length ? '' : [...new Set(courses.filter(({ landscapeId, rootLandscapeId }) => rootLandscapeId && !knownSubjectName(landscapeId, language) && !names[landscapeId]
-    && (rootLandscapeId !== CANONICAL_GYMNASIUM_ROOT_ID || !schoolSubjectTitle('68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', language))).map(({ rootLandscapeId }) => rootLandscapeId))].sort().join(' ')
+    && (rootLandscapeId !== CANONICAL_GYMNASIUM_ROOT_ID || !FINISHED_SCHOOL_COURSES.length)).map(({ rootLandscapeId }) => rootLandscapeId))].sort().join(' ')
   useEffect(() => {
     if (!missing) return
     const controller = new AbortController()

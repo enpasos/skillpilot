@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { LandscapeEntry } from '../hooks/useLandscapes'
 import { FORMER_SECTION, type UiGoal } from '../goalTypes'
-import { courseOfTaskRule, goalInCourse, tasksOutsideCourse } from './courseTaskScope'
+import { courseOfTaskRule, goalInCourse, isGymnasiumSubject, tasksOutsideCourse } from './courseTaskScope'
 import { goalMatchesFilters, NATIONAL_COURSE_TARGET } from './goalFilters'
 import { normalizeJurisdictionCode } from './jurisdictionMetadata'
 import { placeTasksInLearnerTree, shownSectionsAbove } from './taskUnitPlacement'
@@ -16,7 +16,7 @@ const COURSES = ['GK', 'LK', 'GK+LK']
  */
 export function goalsOfCourse(entries: LandscapeEntry[], sources: readonly LandscapeEntry[], landscapeId: string, filterIds: readonly string[]): LandscapeEntry[] {
   const entry = entries.find(({ meta }) => meta.landscapeId === landscapeId), source = sources.find(({ meta }) => meta.landscapeId === landscapeId)
-  if (!entry || !source || !entry.meta.frameworkId?.startsWith('canonical-gymnasium')) return entries
+  if (!entry || !source || !isGymnasiumSubject(entry.meta)) return entries
   const goals = new Map(entries.flatMap((other) => other.goals).map((goal) => [goal.id, goal])), inTree = new Set<string>()
   const visit = (id: string) => {
     if (inTree.has(id) || !goals.has(id)) return

@@ -68,8 +68,10 @@ export function wishOfCourse(session: ClassSession): CourseWish {
   }
 }
 
-const LATIN = '668cf206-941e-51f8-8704-3e8938631235', GERMAN = '67bd301b-e11a-582d-94ba-4f4b1a4cefff', HISTORY = '92406d94-e3c1-58ec-b7c6-12122278d25a'
-const INFORMATICS = '7d51b38c-a149-5407-bddc-d2ce7878b020', BIOLOGY = '08a43a1b-d97e-522c-9dfa-c950a493364e'
+/** School subjects whose courses follow a rule of their own. The package-consumer edition carries no repository curriculum, so no subject there is one of them. */
+const [LATIN, GERMAN, HISTORY, INFORMATICS, BIOLOGY] = import.meta.env?.MODE === 'package-consumer' ? ['latin', 'german', 'history', 'informatics', 'biology'] : [
+  '668cf206-941e-51f8-8704-3e8938631235', '67bd301b-e11a-582d-94ba-4f4b1a4cefff', '92406d94-e3c1-58ec-b7c6-12122278d25a', '7d51b38c-a149-5407-bddc-d2ce7878b020', '08a43a1b-d97e-522c-9dfa-c950a493364e',
+]
 
 /** The levels a course can have. `both` and `all` are for a teacher who has both courses or every grade in one. */
 const LEVELS = {
