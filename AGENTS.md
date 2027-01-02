@@ -376,7 +376,8 @@ criteria stand in the
   the words record the line anew and run `app/scripts/makeCoachFilmSound.ts`. The
   voices sound lively, no silence lasts 1.8 seconds, and without sound the
   film goes on with its words (`testCoachFilm.ts`; Product Owner,
-  28 December 2026).
+  28 December 2026). After a new take renew the entry of the film under
+  `filmVoices` in `docs/legal/ai-transparency-inventory.json`.
 - **One way to use the map**, in the Cockpit and without signing in. The
   first click on a box shows its connections, the second one opens it. The
   button in the corner leads back to the level above. The wheel moves the
