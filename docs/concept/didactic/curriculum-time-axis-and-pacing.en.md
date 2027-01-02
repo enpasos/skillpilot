@@ -2196,11 +2196,11 @@ The inventory below describes the starting point for the design. For current beh
 - `planned_goal` stores Level 3 focus rather than a calendar schedule;
 - there is not yet a persistent `CoverageEvent`, shared class plan revision, or
   consequently a reproducible `CoursePlanStatusSnapshot`;
-- today's `__ALL__` view inside `TrainerView` computes an arithmetic mean of
-  mastery while treating missing goal values as `0`. It supplies neither a
-  robust distribution nor an evidence coverage rate, assignment-specific target,
-  or leadership-grade data-quality statement; moreover, its mastery cache
-  indexed solely by goal ID is not a reproducible course snapshot model;
+- in the teacher area the view “Everybody” counts per learning goal how many
+  learners of the course have achieved it and names those whose results are not
+  available right now. It supplies neither a robust distribution nor an evidence
+  coverage rate, assignment-specific target, or leadership-grade data-quality
+  statement, and it is not a reproducible course snapshot model;
 - no persistent assessment-attempt and outcome ledger currently exists: neither
   failed exam attempts nor attempt ID, raw score, or assessment version are
   stored durably; passing an exam workflow persists mastery. That mastery also
@@ -2255,9 +2255,8 @@ workspace `?view=plan` as a deliberately bounded Stage 0 pilot:
   atomic goals. Overlaps count toward the planned target strictly inside the
   chronologically first learning section.
 - Locally, the planned target initially distributes those goals evenly across
-  weekdays Monday through Friday. School holidays, public holidays,
-  cancellations, and real lesson capacity are explicitly flagged as planning
-  foundations not yet modeled.
+  weekdays Monday through Friday. It does not deduct holidays, and the period of
+  a section says so. Cancellations and real lesson capacity are not modeled yet.
 - Per learner and subject, learning progress is read from the current
   backend-owned goal scope and stored results. Neither the fixed planning basis
   nor legacy coverage entries substitute for this state. Manual instructional

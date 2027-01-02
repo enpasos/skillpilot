@@ -3,6 +3,7 @@ import './learnerPlanningScope.test'
 
 import {
   TEACHER_COURSE_PLAN_MAX_REVISION_HISTORY,
+  TEACHER_COURSE_PLAN_STORAGE_KEY,
   type LearnerCoursePlanBaseline,
   type LearnerCoursePlanLandscapeBaseline,
   type TeacherCoursePlan,
@@ -21,6 +22,7 @@ import {
   isCourseGoalCovered,
   loadTeacherCoursePlan,
   migrateTeacherCoursePlanBaseline,
+  moveTeacherCoursePlan,
   normalizeTeacherCoursePlan,
   parseCoursePlanDate,
   parseTeacherCoursePlanStore,
@@ -1453,5 +1455,45 @@ assert.deepEqual(normalizeTeacherCoursePlan(JSON.parse(JSON.stringify(allPausedP
   'export and import preserve paused multi-root sections and revision history')
 assert.equal(normalizeTeacherCoursePlan({ ...preparationPlan, blocks: [{ ...preparationBlock, goalIds: [] }] }).plan, null)
 assert.equal(normalizeTeacherCoursePlan({ ...preparationPlan, blocks: [{ ...preparationBlock, active: 'false' }] }).plan, null)
+
+{ // The plan of a course that gets another level goes along. Whoever changes the course back finds everything again.
+  const items = new Map<string, string>()
+  let isFull = false
+  const storage: StorageWriter = { getItem: (key) => items.get(key) ?? null, setItem: (key, value) => {
+    if (isFull) throw new Error('The storage is full')
+    items.set(key, value)
+  } }
+  const planAt = (classId: string) => loadTeacherCoursePlan(classId, storage).plan, blockIds = (classId: string) => planAt(classId)?.blocks.map(({ id }) => id)
+  const planned = (classId: string, blocks: readonly TeacherCoursePlanBlock[]) => assert(saveTeacherCoursePlan({ ...allPausedPlan, classId, blocks: [...blocks] }, storage).ok)
+  const [first, ...rest] = allPausedPlan.blocks
+  planned('basic', allPausedPlan.blocks)
+  planned('other-course', [first])
+  assert.equal(moveTeacherCoursePlan('basic', 'advanced', storage), true)
+  assert.equal(planAt('basic'), null)
+  const { planningBaseline: openBefore, ...kept } = allPausedPlan
+  assert(openBefore === undefined || !planAt('advanced')?.planningBaseline, 'what was open for a learner belonged to the old course')
+  assert.deepEqual(planAt('advanced'), { ...kept, classId: 'advanced' })
+  // An earlier plan of the other level takes the free place, and the way back changes both again.
+  planned('basic', rest)
+  assert.equal(moveTeacherCoursePlan('advanced', 'basic', storage), true)
+  assert.deepEqual([blockIds('basic'), blockIds('advanced')], [allPausedPlan.blocks.map(({ id }) => id), rest.map(({ id }) => id)])
+  assert.deepEqual(blockIds('other-course'), [first.id])
+  // Nothing to take along: no plan, a plan without sections, the same course.
+  const before = items.get(TEACHER_COURSE_PLAN_STORAGE_KEY)
+  planned('empty', [])
+  const withEmpty = items.get(TEACHER_COURSE_PLAN_STORAGE_KEY)
+  assert.notEqual(withEmpty, before)
+  for (const from of ['empty', 'never-planned', 'basic']) assert.equal(moveTeacherCoursePlan(from, 'basic', storage), true)
+  assert.equal(items.get(TEACHER_COURSE_PLAN_STORAGE_KEY), withEmpty)
+  // A full storage leaves the plan where it is, and so does a plan of another course that cannot be read.
+  isFull = true
+  assert.equal(moveTeacherCoursePlan('basic', 'third', storage), false)
+  isFull = false
+  const broken = JSON.parse(withEmpty!) as { plansByClassId: Record<string, { blocks: unknown }> }
+  broken.plansByClassId['other-course'].blocks = 'unreadable'
+  items.set(TEACHER_COURSE_PLAN_STORAGE_KEY, JSON.stringify(broken))
+  assert.equal(moveTeacherCoursePlan('basic', 'third', storage), false)
+  assert.equal(items.get(TEACHER_COURSE_PLAN_STORAGE_KEY), JSON.stringify(broken), 'nothing is thrown away')
+}
 
 console.log('Local teacher course-plan tests passed.')

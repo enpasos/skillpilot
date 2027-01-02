@@ -17,6 +17,11 @@ const named = ({ groupId, selectedOptions }: Given) => ({ stageId: groupId, stag
 /** The Länder of this backend and the ways to the Abitur that they have. */
 export const durations: Record<string, string[]> = { 'DE-HE': ['G8', 'G9'], 'DE-NW': ['G9'], 'DE-SL': ['G9'], 'DE-BW': [] }
 
+/** The plan of a curriculum that asks for nothing, as the real server answers it for everything but the Gymnasium. */
+export const completePlan = (): PersonalizationPlan => ({ stage: 'COMPLETE', stageId: null, stageLabel: null, groupId: null, groupLabel: null, groupInstanceId: null, minSelections: 0, maxSelections: 0, selectedCount: 0,
+  options: [], displayOptions: [], navigationOptions: [], currentSelectedOptions: [], currentRewindId: null, completedDecisions: [], preservedDecisions: [], pendingDecisions: [],
+  canReopenMigratedPersonalization: false, problemCode: null })
+
 /**
  * A backend in small: it asks the questions of the Gymnasium in its own order and reopens one with everything that depends on it. So
  * the stage stays when an earlier answer changes, and a level stays when that of another subject does, as in the real one.

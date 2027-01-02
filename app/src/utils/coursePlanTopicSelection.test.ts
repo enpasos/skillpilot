@@ -9,9 +9,11 @@ import {
   filterCoursePlanTopicTree,
   findCoursePlanMatchingTasks,
   normalizeCoursePlanTopicGoalIds,
+  planBlocksInCourse,
   resolveCoursePlanReferencedTopics,
   resolveCoursePlanTopicSelection,
   setCoursePlanTopicSelected,
+  sectionOfTopics,
 } from './coursePlanTopicSelection'
 
 function goal(id: string, contains: string[] = [], title = id): UiGoal {
@@ -216,5 +218,31 @@ assert.deepEqual(resolveCoursePlanReferencedTopics(['visible-root', 'reference-w
 assert.deepEqual(resolveCoursePlanReferencedTopics(['cycle-left'], projectedTargets, projectedEdges, projectedReferences), {
   atomicGoalIds: [], invalidGoalIds: ['cycle-left'],
 }, 'canonical reference cycles terminate and cannot create complete coverage')
+
+{ // The basic and the advanced course have the same sections under other addresses. A plan finds them again when the level changes.
+  const at = (course: string, section: string) => `composition:de-he-gym-${course}:structure:${section}`
+  const advanced = index(goal(at('chemistry-lk', 'chemistry-lk-acids'), ['a']), goal(at('chemistry-lk', 'q1'), ['b']), goal('a'), goal('b'), goal('fields', ['a']))
+  const block = (id: string, chosen: Record<string, unknown>) => ({ id, kind: 'learning', startDate: '2027-01-04', endDate: '2027-01-15', ...chosen }) as never
+  const inAdvanced = (...chosen: string[]) => (planBlocksInCourse([block('x', { goalId: chosen[0], goalIds: chosen })], advanced)[0] as { goalId: string; goalIds: string[] })
+  assert.deepEqual(inAdvanced(at('chemistry-gk', 'chemistry-gk-acids')).goalIds, [at('chemistry-lk', 'chemistry-lk-acids')])
+  assert.deepEqual(inAdvanced(at('chemistry-gk', 'q1')).goalIds, [at('chemistry-lk', 'q1')])
+  assert.deepEqual(inAdvanced('a', at('chemistry-lk', 'q1')).goalIds, ['a', at('chemistry-lk', 'q1')], 'what the course has stays as it is')
+  assert.deepEqual(inAdvanced(at('chemistry-gk', 'q1'), at('chemistry-lk', 'q1')).goalIds, [at('chemistry-lk', 'q1')], 'two addresses of one section are one topic')
+  // What the course does not have keeps its own name: a section, and a goal, which has no place that could be compared.
+  for (const gone of [at('chemistry-gk', 'chemistry-gk-aromatics'), 'goal-of-the-basic-course', 'composition:']) assert.deepEqual(inAdvanced(gone), { ...inAdvanced(gone), goalId: gone, goalIds: [gone] })
+  // In a course for both levels one section can stand there twice. Then each plan finds its own.
+  const both = index(goal(at('both', 'lk-aromatics'), ['a']), goal(at('both', 'gk-aromatics'), ['b']), goal('a'), goal('b'))
+  const found = (section: string) => (planBlocksInCourse([block('x', { goalId: at('one', section) })], both)[0] as { goalId: string }).goalId
+  assert.deepEqual(['gk-aromatics', 'lk-aromatics'].map(found), [at('both', 'gk-aromatics'), at('both', 'lk-aromatics')])
+  // A milestone names its topics in the same way, and free time names none.
+  const others = [{ id: 'm', kind: 'milestone', title: 'Klausur', date: '2027-02-01', goalIds: [at('chemistry-gk', 'q1')] }, { id: 'e', kind: 'milestone', title: 'Elternabend', date: '2027-02-02' }, { id: 'b', kind: 'buffer', title: 'Ferien', startDate: '2027-02-08', endDate: '2027-02-12' }] as never[]
+  assert.deepEqual(planBlocksInCourse(others, advanced), [{ ...(others[0] as object), goalIds: [at('chemistry-lk', 'q1')] }, others[1], others[2]])
+}
+
+{ // The topics of a whole section carry its name. Part of it, or a topic that the course does not have, belongs to no section.
+  const atoms = new Map([['part', ['a', 'b', 'c']], ['forces', ['a', 'b']], ['a', ['a']], ['b', ['b']], ['c', ['c']]])
+  const sections = ([['a', 'b'], ['b', 'a'], ['forces', 'c'], ['a', 'forces'], ['a', 'c'], ['a', 'gone'], ['a'], []] as const).map((goalIds) => sectionOfTopics(goalIds, atoms))
+  assert.deepEqual(sections, ['forces', 'forces', 'part', 'forces', undefined, undefined, undefined, undefined])
+}
 
 console.log('coursePlanTopicSelection tests passed')

@@ -155,14 +155,31 @@ try {
       })
       return
     }
+    if (pathname === '/api/ui/learners/generated-learner/planning-scope') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          curriculumId: 'root',
+          landscapeId: 'math',
+          scopeAtomicGoalIds: ['math-root'],
+          totalAtomicGoalCount: 1,
+          masteredAtomicGoalCount: 1,
+          openAtomicGoalIds: [],
+          capturedAt: '2026-09-01T06:00:00.000Z',
+        }),
+      })
+      return
+    }
     await route.fulfill({ status: 404, body: '' })
   })
 
   await page.goto(`${server.baseUrl}/scripts/fixtures/existingLearnerTrainerUi.html`)
-  await page.getByRole('heading', { name: 'Kursorganisation', exact: true }).waitFor()
-  await page.getByText('Reguläre lokale Klasse', { exact: true }).waitFor()
-  assert.equal(await page.getByText('Nicht verfügbare Direkt-ID-Karte', { exact: true }).count(), 0)
-  assert.equal(await page.getByText('Alte Serverkarte', { exact: true }).count(), 0)
+  await page.getByRole('heading', { name: 'Deine Kurse', exact: true }).waitFor()
+  const ordinaryCourse = page.getByRole('button', { name: 'Kurs Reguläre lokale Klasse öffnen', exact: true })
+  await ordinaryCourse.waitFor()
+  assert.equal(await page.getByText('Nicht verfügbare Direkt-ID-Karte').count(), 0)
+  assert.equal(await page.getByText('Alte Serverkarte').count(), 0)
 
   const browserState = await page.evaluate(() => ({
     classes: JSON.parse(localStorage.getItem('skillpilot_classes') ?? '[]'),
@@ -182,12 +199,24 @@ try {
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(directClass), 'utf8'),
   })
-  await page.getByText('Direkt verknüpfte SkillPilot-IDs sind in dieser Ausgabe nicht verfügbar.', { exact: false }).waitFor()
+  await page.getByText('Kurse mit einer eigenen SkillPilot-ID gibt es in dieser Ausgabe nicht.', { exact: true }).waitFor()
   assert.deepEqual(
     await page.evaluate(() => JSON.parse(localStorage.getItem('skillpilot_classes') ?? '[]')
       .map((item: { id: string }) => item.id)),
     [generatedClassId],
   )
+
+  // No way to a new course leads to an own ID.
+  await page.getByRole('button', { name: 'Neuer Kurs', exact: true }).click()
+  await page.getByRole('heading', { name: 'Was unterrichtest du?', exact: true }).waitFor()
+  assert.equal(await page.getByTestId('trainer-linked-learner').count(), 0)
+  await page.getByRole('button', { name: 'Alle Kurse', exact: true }).click()
+
+  // The ordinary course works as in every edition.
+  await ordinaryCourse.click()
+  await page.getByTestId('trainer-learner-generated-learner').getByText('1 von 1 Lernzielen', { exact: true }).waitFor()
+  await page.getByTestId('trainer-goals-tab').click()
+  await page.getByRole('heading', { name: 'Mathematik-Ziel', exact: true }).waitFor()
   assert.equal(
     requests.some((request) => request.pathname.includes(`/learners/${learnerId}`)),
     false,

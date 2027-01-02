@@ -1,4 +1,5 @@
-import type { UiGoal } from '../goalTypes'
+import type { TeacherCoursePlanBlock } from '../coursePlanTypes'
+import { FORMER_SECTION, type UiGoal } from '../goalTypes'
 import { resolveAtomicGoalDescendants } from './localTeacherCoursePlan'
 
 type VisibleChildren = ReadonlyMap<string, readonly string[]>
@@ -36,6 +37,31 @@ export function resolveCoursePlanTopicSelection(
     }
   }
   return { atomicGoalIds: [...atoms], invalidGoalIds: [...invalid] }
+}
+
+const sectionOf = (goalId: string) => /^composition:.+?:structure:(.+)$/u.exec(goalId)?.[1]
+/** „chemistry-gk-acids“ and „chemistry-lk-acids“ are the same part of two courses. */
+const placeOf = (section: string) => section.split('-').filter((part) => part !== 'gk' && part !== 'lk').join('-')
+
+/**
+ * The sections of a plan in the course as it is now. The basic and the advanced course of a subject have mostly the same sections, but each
+ * course has its own addresses for them. So a plan goes along when its course gets another level. A topic that the course does not have
+ * stays as it is and is reported.
+ */
+export function planBlocksInCourse(blocks: readonly TeacherCoursePlanBlock[], goals: ReadonlyMap<string, UiGoal>): TeacherCoursePlanBlock[] {
+  const sections = [...goals.keys()].flatMap((id) => {
+    const section = sectionOf(id)
+    return section ? [[section, id] as const] : []
+  }), same = new Map(sections), likely = new Map(sections.map(([section, id]) => [placeOf(section), id]))
+  const inCourse = (id: string) => {
+    const section = goals.has(id) ? undefined : sectionOf(id)
+    return section ? same.get(section) ?? likely.get(placeOf(section)) ?? id : id
+  }
+  return blocks.map((block) => block.kind === 'buffer' ? block : {
+    ...block,
+    ...(block.goalId ? { goalId: inCourse(block.goalId) } : {}),
+    ...(block.goalIds ? { goalIds: [...new Set(block.goalIds.map(inCourse))] } : {}),
+  })
 }
 
 /**
@@ -221,9 +247,11 @@ export function buildCoursePlanTopicTree(
     visited.add(id)
     return [{ goalId: id, children: childrenFor(goal, visibleChildren).flatMap(visit), selectable: true }]
   }
-  const roots = [...goals.keys()].filter((id) => !children.has(id)).flatMap(visit)
+  // A section that an older plan names although no tree shows it any more is not offered again.
+  const shown = [...goals.values()].flatMap((goal) => goal[FORMER_SECTION] ? [] : [goal.id])
+  const roots = shown.filter((id) => !children.has(id)).flatMap(visit)
   // Malformed cyclic components remain visible (and nonselectable by resolution).
-  return [...roots, ...[...goals.keys()].filter((id) => !visited.has(id)).flatMap(visit)]
+  return [...roots, ...shown.filter((id) => !visited.has(id)).flatMap(visit)]
 }
 
 /** Search changes only visibility; path-only ancestors cannot select hidden siblings. */
@@ -322,5 +350,32 @@ export function analyzeCoursePlanTaskCoverage(
     uncoveredGoalIds: topicGoalIds.filter((id) => !covered.has(id)),
     additionalGoalIds: [...covered].filter((id) => !topics.has(id)),
     unknownTaskIds: [...unknown], unavailableGoalIds: [...unavailable],
+  }
+}
+
+/** The section of a course that holds exactly the goals of these topics. A topic that the course does not have belongs to no section. */
+export function sectionOfTopics(goalIds: readonly string[], atomsByGoalId: ReadonlyMap<string, readonly string[]>): string | undefined {
+  if (goalIds.length < 2 || goalIds.some((id) => !atomsByGoalId.has(id))) return undefined
+  const atoms = new Set(goalIds.flatMap((id) => atomsByGoalId.get(id)!))
+  return [...atomsByGoalId].find(([, own]) => own.length === atoms.size && own.every((id) => atoms.has(id)))?.[0]
+}
+
+/**
+ * The name of a topic where it stands alone. If several topics of a course have the same name, such as „Übungs- und
+ * Prüfungsaufgaben“, the part of the course stands before it. `gone` names a topic that the course does not have.
+ */
+export function coursePlanTopicNames(goals: ReadonlyMap<string, UiGoal>, visibleChildren?: VisibleChildren, gone: (goalId: string) => string = (goalId) => goalId): (goalId: string) => string {
+  const sections = [...goals.values()].flatMap((goal) => {
+    const children = goal[FORMER_SECTION] ? [] : childrenFor(goal, visibleChildren)
+    return children.length ? [{ goal, children }] : []
+  })
+  const named = new Map<string, number>(), partOf = new Map<string, string>()
+  for (const { goal, children } of sections) {
+    named.set(goal.title, (named.get(goal.title) ?? 0) + 1)
+    children.forEach((id) => partOf.set(id, goal.title))
+  }
+  return (goalId) => {
+    const title = goals.get(goalId)?.title ?? gone(goalId), part = (named.get(title) ?? 0) > 1 ? partOf.get(goalId) : undefined
+    return part ? `${part.split(':')[0]}: ${title}` : title
   }
 }

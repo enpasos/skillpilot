@@ -12,7 +12,7 @@ import * as publication from '../src/utils/goalBookPublicationRegistry'
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
 const registryPath = path.join(appRoot, 'src/utils/goalBookPublicationRegistry.ts')
 const adapterPath = path.join(appRoot, 'src/packageConsumer/goalBookPublicationUnavailable.ts')
-const importerPath = path.join(appRoot, 'src/components/CoursePlanLearningBook.tsx')
+const importerPath = path.join(appRoot, 'src/utils/goalBookPath.ts')
 const policyName = 'skillpilot-package-consumer-source-policy'
 
 // Catch stale transitive smoke bindings before the expensive frontend build.

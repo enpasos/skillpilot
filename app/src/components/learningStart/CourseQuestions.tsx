@@ -26,8 +26,50 @@ const Onward = ({ label, disabled, onClick }: { label: string; disabled: boolean
 
 const toggled = (ids: readonly string[], id: string) => ids.includes(id) ? ids.filter(other => other !== id) : [...ids, id]
 
-/** A subject of the learner that has no box of its own here. */
+/** A subject that has no box of its own here. */
 export interface NamedSubject { id: string; name: string }
+
+/** The courses in two groups: the subjects of the Gymnasium and the courses outside the school. A learner ticks them, a teacher goes on with the first click. */
+export function CourseGroups({ copy, language, otherSubjects = [], ticks, isChosen, onSubject, onCourse, onMoreSubjects }: {
+  copy: Pick<LearningStartCopy['courses'], 'school' | 'schoolText' | 'university' | 'universityText' | 'otherSubjects'>
+  language: LabelLanguage
+  otherSubjects?: readonly NamedSubject[]
+  ticks?: boolean
+  isChosen: (id: string) => boolean
+  onSubject: (id: string) => void
+  /** Without it only the subjects of the Gymnasium are offered. */
+  onCourse?: (id: string) => void
+  onMoreSubjects: () => void
+}) {
+  const headingId = useId(), boxes = startPageCourses(language).filter(({ level }) => onCourse || level === 'school')
+  const box = (id: string, name: string, onClick: () => void, place = '') => {
+    const { look, sign } = subjectSign(id, name), chosen = isChosen(id)
+    return <li key={id}>
+      <button type="button" className="lum-course" data-look={look} {...ticks ? { 'aria-pressed': chosen } : { 'aria-current': chosen || undefined }} onClick={onClick}>
+        <CourseBox look={boxes.find(({ landscapeId }) => landscapeId === id)?.look} sign={sign} place={place} name={name} level="" levelSign={School} />{ticks && <Tick chosen={chosen} />}
+      </button>
+    </li>
+  }
+  const groups = {
+    school: { title: copy.school, text: copy.schoolText, sign: School, boxes: <>
+      {boxes.filter(({ level }) => level === 'school').map(({ landscapeId: id, name }) => box(id, name, () => onSubject(id)))}
+      {otherSubjects.map(({ id, name }) => box(id, name, () => onSubject(id)))}
+      <li><button type="button" className="landing-courses-all" onClick={onMoreSubjects}><span>{copy.otherSubjects}</span><ArrowRight size={17} aria-hidden="true" /></button></li>
+    </> },
+    university: { title: copy.university, text: copy.universityText, sign: GraduationCap, boxes:
+      boxes.filter(({ level }) => level === 'university').map(({ landscapeId: id, name, place }) => box(id, name, () => onCourse?.(id), place)) },
+  }
+  return <div className="landing-courses ls-groups" data-first={boxes[0]?.level}>
+    {/* The first box of the start page says which group comes first. */}
+    {[...new Set(boxes.map(({ level }) => level))].map(level => {
+      const { title, text: amount, sign: Sign, boxes: content } = groups[level]
+      return <section key={level} data-level={level} aria-labelledby={`${headingId}-${level}`}>
+        <h3 id={`${headingId}-${level}`}><Sign size={19} aria-hidden="true" />{title}<small>{amount}</small></h3>
+        <ul>{content}</ul>
+      </section>
+    })}
+  </div>
+}
 
 /**
  * The first question. A learner has one curriculum at a time: the Gymnasium with one or several subjects, or a course
@@ -53,7 +95,6 @@ export function CoursesQuestion({ copy, text, note, next, language, given, schoo
   /** The choice of every other curriculum. It loads their list, so it waits until somebody opens it. */
   children: React.ReactNode
 }) {
-  const headingId = useId()
   const boxes = startPageCourses(language)
   /** Either subjects of the Gymnasium or a course. */
   const [{ subjects, course }, setChoice] = useState<{ subjects?: readonly string[]; course?: string }>(() => !given || given.curriculumId === CANONICAL_GYMNASIUM_ROOT_ID
@@ -69,37 +110,12 @@ export function CoursesQuestion({ copy, text, note, next, language, given, schoo
   // The outlines of the Länder belong to one of the next questions.
   useEffect(() => { void import('./landShapes').catch(() => undefined) }, [])
 
-  const box = (id: string, name: string, chosen: boolean, onClick: () => void, place = '') => {
-    const { look, sign } = subjectSign(id, name), picture = boxes.find(({ landscapeId }) => landscapeId === id)?.look
-    return <li key={id}>
-      <button type="button" className="lum-course" data-look={look} aria-pressed={chosen} onClick={onClick}>
-        <CourseBox look={picture} sign={sign} place={place} name={name} level="" levelSign={School} /><Tick chosen={chosen} />
-      </button>
-    </li>
-  }
-  const subjectBox = (id: string, name: string) => box(id, name, !!subjects?.includes(id), () => setChoice({ subjects: subjects ? toggled(subjects, id) : [...new Set([...school, id])] }))
-  const groups = {
-    school: { title: copy.school, text: copy.schoolText, sign: School, boxes: <>
-      {boxes.filter(({ level }) => level === 'school').map(({ landscapeId: id, name }) => subjectBox(id, name))}
-      {otherSubjects.map(({ id, name }) => subjectBox(id, name))}
-      <li><button type="button" className="landing-courses-all" onClick={() => onMoreSubjects(subjects ?? school)}><span>{copy.otherSubjects}</span><ArrowRight size={17} aria-hidden="true" /></button></li>
-    </> },
-    university: { title: copy.university, text: copy.universityText, sign: GraduationCap, boxes:
-      boxes.filter(({ level }) => level === 'university').map(({ landscapeId: id, name, place }) => box(id, name, course === id, () => setChoice({ course: id === course ? undefined : id }), place)) },
-  }
   return <Question title={copy.title} text={text}>
     {note}
     {boxes.length > 0 && <>
-      <div className="landing-courses ls-groups" data-first={boxes[0].level}>
-        {/* The first box of the start page says which group comes first. */}
-        {[...new Set(boxes.map(({ level }) => level))].map(level => {
-          const { title, text: amount, sign: Sign, boxes: content } = groups[level]
-          return <section key={level} data-level={level} aria-labelledby={`${headingId}-${level}`}>
-            <h3 id={`${headingId}-${level}`}><Sign size={19} aria-hidden="true" />{title}<small>{amount}</small></h3>
-            <ul>{content}</ul>
-          </section>
-        })}
-      </div>
+      <CourseGroups copy={copy} language={language} otherSubjects={otherSubjects} ticks isChosen={id => id === course || !!subjects?.includes(id)}
+        onSubject={id => setChoice({ subjects: subjects ? toggled(subjects, id) : [...new Set([...school, id])] })}
+        onCourse={id => setChoice({ course: id === course ? undefined : id })} onMoreSubjects={() => onMoreSubjects(subjects ?? school)} />
       <Onward label={next} disabled={course ? schoolIsFilled : !subjects?.length} onClick={() => course ? onCourse(course) : onSubjects(subjects ?? [])} />
     </>}
     <details className="ls-more" open={others} onToggle={event => setOthers(event.currentTarget.open)}>
@@ -196,16 +212,16 @@ export function LandQuestion({ copy, language, offered, given, onAnswer }: {
 
 export interface SubjectAnswer { id: string; name: string; qualityStatus?: Parameters<typeof matchesCurriculumQualityFilter>[0] }
 
-/** Several subjects at once. Nothing is stored before the learner goes on, so a wrong click costs nothing. */
-export function SubjectQuestion({ copy, next, language, subjects, unavailable, missing, given, quality, onQualityChange, onAnswer }: {
-  copy: LearningStartCopy['subject']
-  next: string
+/** Several subjects at once. Nothing is stored before the learner goes on, so a wrong click costs nothing. Without `next` it is one subject, and a click goes on with it. */
+export function SubjectQuestion({ copy, next, language, subjects, unavailable, missing = [], given, quality, onQualityChange, onAnswer }: {
+  copy: Pick<LearningStartCopy['subject'], 'title' | 'text' | 'unavailable'> & Partial<LearningStartCopy['subject']>
+  next?: string
   language: LabelLanguage
   subjects: readonly SubjectAnswer[]
   /** The names of the subjects that do not exist for this Land and stage yet. */
   unavailable: readonly string[]
   /** The names of the wished subjects that are not offered here. */
-  missing: readonly string[]
+  missing?: readonly string[]
   given: readonly string[]
   quality: Filter
   onQualityChange: (filter: Filter) => void
@@ -215,20 +231,21 @@ export function SubjectQuestion({ copy, next, language, subjects, unavailable, m
   // As long as no subject carries a status, the filter has nothing to sort by.
   const rated = subjects.some(({ qualityStatus }) => qualityStatus)
   const shown = subjects.filter(({ id, qualityStatus }) => !rated || chosen.includes(id) || matchesCurriculumQualityFilter(qualityStatus ?? null, quality))
-  return <Question title={copy.title} text={missing.length ? copy.missing(listNames(missing, language), given.length > missing.length) : copy.text}>
+  return <Question title={copy.title} text={missing.length ? copy.missing?.(listNames(missing, language), given.length > missing.length) : copy.text}>
     <ul className="ls-subjects">
       {shown.map(({ id, name }) => {
         const { look, sign } = subjectSign(id, name), isChosen = chosen.includes(id)
         return <li key={id}>
-          <button type="button" className="lum-course" data-look={look} aria-pressed={isChosen} onClick={() => setChosen(toggled(chosen, id))}>
+          <button type="button" className="lum-course" data-look={look} {...next ? { 'aria-pressed': isChosen } : { 'aria-current': isChosen || undefined }}
+            onClick={() => next ? setChosen(toggled(chosen, id)) : onAnswer([id])}>
             <span className="lum-course-sign"><SubjectSign sign={sign} size={22} /></span>
             <span className="lum-course-copy"><strong>{breakableName(name)}</strong></span>
-            <Tick chosen={isChosen} />
+            {next && <Tick chosen={isChosen} />}
           </button>
         </li>
       })}
     </ul>
-    <Onward label={next} disabled={!chosen.length} onClick={() => onAnswer(chosen)} />
+    {next && <Onward label={next} disabled={!chosen.length} onClick={() => onAnswer(chosen)} />}
     {rated && <div className="ls-filter">
       <span>{getCurriculumQualityCopy(language).filterLabel}</span>
       <CurriculumQualityFilter value={quality} onChange={onQualityChange} language={language} />

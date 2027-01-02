@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs'
 
+import { sanitizeSkillpilotId } from '../src/utils/skillpilotId'
+
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message)
 }
@@ -208,5 +210,14 @@ assert(
     && learnerViewSource.includes('This older backup cannot reliably restore flashcard achievements'),
   'an unrestorable legacy flashcard archive has an explanation in German and English',
 )
+
+// Whoever types an ID from paper may leave out the hyphens, and a word processor makes other dashes of them. Everything else stays as it was typed.
+const ID = '11111111-2222-4333-8444-555555555555'
+for (const typed of [ID, ` ${ID}\n`, ID.replaceAll('-', ''), ID.replaceAll('-', '–'), ID.replaceAll('-', '\u2011'), ID.replaceAll('-', ' - '), '1111 1111 2222 4333 8444 5555 5555 5555']) {
+  assert(sanitizeSkillpilotId(typed) === ID, `“${typed}” is read as the ID; got ${sanitizeSkillpilotId(typed)}`)
+}
+for (const [typed, read] of [['', ''], [null, ''], ['1111111122224333844455555555555', '1111111122224333844455555555555'], ['learner-1', 'learner-1'], ['ABCDEFAB11114222A333ABCDEFABCDEF', 'ABCDEFAB-1111-4222-A333-ABCDEFABCDEF']] as const) {
+  assert(sanitizeSkillpilotId(typed) === read, `“${typed}” stays “${read}”; got ${sanitizeSkillpilotId(typed)}`)
+}
 
 console.log('fresh SkillPilot ID entry tests passed')

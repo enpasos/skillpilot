@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Circle, CircleDot, Square, SquareX } from 'lucide-react'
+import { Circle, CircleDot } from 'lucide-react'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
 import { learnerGoalPresentationKind, type UiGoal } from '../goalTypes'
@@ -204,7 +204,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
     audience === 'learner' && structureMode === 'content'
       ? depth < learnerInitialExpandDepth
       : depth < 1
-  const [localIsExpanded, setLocalIsExpanded] = useState(shouldInitiallyExpand)
+  const [localIsExpanded, setLocalIsExpanded] = useState(shouldInitiallyExpand || !!forcedExpandedIds?.has(goalId))
   const isExpansionControlled = audience === 'learner' && !!expandedGoalIds && !!onToggleExpanded
 
   React.useEffect(() => {
@@ -238,9 +238,8 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   }
 
   const isForcedExpanded = !!forcedExpandedIds?.has(goalId)
-  const isExpanded = isExpansionControlled
-    ? isForcedExpanded || expandedGoalIds.has(goalId)
-    : isForcedExpanded || localIsExpanded
+  // A tree that keeps its own state opens the way to a goal once, and a click may close it again.
+  const isExpanded = isExpansionControlled ? isForcedExpanded || expandedGoalIds.has(goalId) : localIsExpanded
   const hasChildren = renderedChildren.length > 0
   const mastered = isMastered(mastery)
   const directEvidence = mastered && goal.type !== 'cluster' && !goal.contains.length
@@ -248,7 +247,6 @@ const TreeNode: React.FC<TreeNodeProps> = ({
     ? completionWaivers?.get(goal.id)
     : undefined
   const isPlanned = plannedGoals.has(goal.id)
-  const isLearnerFocusControl = audience === 'learner'
   const isInPlannedScope = plannedScopeGoalIds.has(goal.id)
   const isSelected = selectedId === goal.id
   const isSyntheticStructureNode = isSyntheticProgramUnit(goal)
@@ -347,7 +345,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
           type="button"
           aria-expanded={hasChildren ? isExpanded : undefined}
           aria-label={hasChildren
-            ? `${displayTitle} ${localizedLanguage === 'en'
+            ? `${plainMathText(displayTitle)} ${localizedLanguage === 'en'
               ? (isExpanded ? 'collapse' : 'expand')
               : (isExpanded ? 'einklappen' : 'ausklappen')}`
             : undefined}
@@ -426,69 +424,33 @@ const TreeNode: React.FC<TreeNodeProps> = ({
           </span>
         )}
 
-        {browseOnly ? null : aggregatedPlannedGoals ? (
-          <div className="flex items-center gap-1 text-slate-500">
-            {plannedCount > 0 && (
-              <>
-                <SquareX size={14} className="text-red-500" />
-                <span className="text-xs">{plannedCount}</span>
-              </>
-            )}
+        {/* The sky dot marks the learning focus, for the learner and for the teacher. */}
+        {browseOnly ? null : aggregatedPlannedGoals ? plannedCount > 0 && (
+          <span className="flex shrink-0 items-center gap-1 text-sky-600 dark:text-sky-400" title={t.tooltips.currentLearningFocus}>
+            <CircleDot size={14} aria-hidden="true" /><span className="text-xs tabular-nums">{plannedCount}</span>
+          </span>
+        ) : showDescendantPlanMarker || (readOnly && isPlanned) ? (
+          <div className="flex items-center justify-center w-6 h-6 shrink-0 text-sky-600 dark:text-sky-400" role="img"
+            aria-label={t.tooltips.currentLearningFocus} title={t.tooltips.currentLearningFocus}>
+            <CircleDot size={16} />
           </div>
-        ) : showDescendantPlanMarker ? (
-          <div
-            className={`flex items-center justify-center w-6 h-6 shrink-0 ${isLearnerFocusControl
-              ? 'text-sky-600 dark:text-sky-400'
-              : 'text-red-500'
-              }`}
-            role={isLearnerFocusControl ? 'img' : undefined}
-            aria-label={isLearnerFocusControl ? t.tooltips.currentLearningFocus : undefined}
-            title={isLearnerFocusControl ? t.tooltips.currentLearningFocus : undefined}
-          >
-            {isLearnerFocusControl ? <CircleDot size={16} /> : <SquareX size={16} />}
-          </div>
-        ) : hidePlanControlForCluster ? (
+        ) : hidePlanControlForCluster || readOnly ? (
           <div className="w-6 h-6 shrink-0" aria-hidden="true" />
         ) : (
-          readOnly || (audience !== 'learner' && isSyntheticStructureNode && !hideTechnicalStructureUi && !isPlanned) ? (
-            <div
-              className={`p-1 ${isPlanned ? 'text-red-400' : 'text-slate-300 dark:text-slate-600'}`}
-              title={t.tooltips.legacyReadOnly}
-            >
-              {isPlanned ? <SquareX size={16} className="text-red-400" /> : <Square size={16} className="text-slate-300" />}
-            </div>
-          ) : (
-            <button
-              onClick={(e) => {
-                e.stopPropagation()
-                onTogglePlan(goal.id)
-              }}
-              aria-pressed={isPlanned}
-              className={`p-1 rounded transition-colors ${isLearnerFocusControl
-                ? isPlanned
-                  ? 'text-sky-600 dark:text-sky-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  : 'text-slate-300 dark:text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-sky-600 dark:hover:text-sky-400'
-                : isPlanned
-                  ? 'text-red-500 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  : 'text-slate-300 dark:text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-red-500'
-                }`}
-              title={isLearnerFocusControl
-                ? isPlanned
-                  ? t.tooltips.currentLearningFocus
-                  : t.tooltips.setLearningFocus
-                : isPlanned
-                  ? t.tooltips.removeFromList
-                  : t.tooltips.addToList}
-            >
-              {isLearnerFocusControl
-                ? isPlanned
-                  ? <CircleDot size={16} />
-                  : <Circle size={16} />
-                : isPlanned
-                  ? <SquareX size={16} />
-                  : <Square size={16} />}
-            </button>
-          )
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              onTogglePlan(goal.id)
+            }}
+            aria-pressed={isPlanned}
+            className={`p-1 rounded transition-colors ${isPlanned
+              ? 'text-sky-600 dark:text-sky-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+              : 'text-slate-300 dark:text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-sky-600 dark:hover:text-sky-400'
+              }`}
+            title={isPlanned ? t.tooltips.currentLearningFocus : t.tooltips.setLearningFocus}
+          >
+            {isPlanned ? <CircleDot size={16} /> : <Circle size={16} />}
+          </button>
         )}
       </div>
 

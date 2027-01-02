@@ -1,0 +1,30 @@
+.confirm-modal { width: calc(100% - 2rem); max-width: 440px; margin: auto; padding: 0; border: 1px solid var(--border-color); border-radius: 20px; background: var(--sidebar-bg); color: var(--text-primary); box-shadow: 0 24px 60px rgb(17 24 39 / 30%); }
+.confirm-modal::backdrop { background: rgb(17 24 39 / 55%); }
+.confirm-modal > :is(div, form) { display: grid; gap: 12px; padding: 22px 24px; }
+.confirm-modal h2 { font-size: 18px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.confirm-modal-text { font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+.confirm-modal-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; margin-top: 4px; }
+.confirm-modal-field > label { grid-column: 1 / -1; font-size: 14px; font-weight: 650; }
+.confirm-modal-field > input { min-height: 46px; padding: 9px 14px; border: 1px solid #d9cdb4; border-radius: 12px; background: #fff; font-size: 16px; line-height: 1.5; color: var(--text-primary); }
+.confirm-modal-field > input:last-child { grid-column: 1 / -1; }
+.confirm-modal-field > input:focus { border-color: #b45309; outline: 3px solid rgb(245 158 11 / 25%); }
+.confirm-modal-field > button { display: grid; place-items: center; width: 46px; min-height: 46px; border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-secondary); }
+.confirm-modal-field > button:hover { border-color: #f59e0b; }
+.confirm-modal-field > :disabled { opacity: .7; }
+.confirm-modal-trouble { font-size: 14px; font-weight: 600; color: #b42318; }
+.dark .confirm-modal-field > input { border-color: #55636f; background: #1a2328; }
+.dark .confirm-modal-trouble { color: #ff9d8a; }
+.confirm-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.confirm-modal-actions > button { min-height: 44px; padding: 9px 20px; border: 1px solid var(--border-color); border-radius: 22px; font-size: 14.5px; font-weight: 600; transition: border-color 160ms ease, background 160ms ease; }
+.confirm-modal-actions > button:hover { border-color: #f59e0b; }
+.confirm-modal-actions > [data-confirm] { border-color: transparent; background: #f59e0b; color: #111827; }
+.confirm-modal-actions > [data-confirm]:hover { background: #e08c06; }
+.confirm-modal-actions > [data-confirm="remove"] { background: #b42318; color: #fff; }
+.confirm-modal-actions > [data-confirm="remove"]:hover { background: #912018; }
+.confirm-modal-actions > button:disabled { opacity: .5; cursor: not-allowed; }
+.confirm-modal :is(.confirm-modal-actions, .confirm-modal-field) > button:focus-visible { outline: 2px solid #b45309; outline-offset: 3px; }
+.dark .confirm-modal :is(.confirm-modal-actions, .confirm-modal-field) > button:focus-visible { outline-color: #fbbf24; }
+@media (max-width: 599px) {
+  .confirm-modal-actions { flex-wrap: wrap-reverse; }
+  .confirm-modal-actions > button { flex: 1 1 auto; }
+}

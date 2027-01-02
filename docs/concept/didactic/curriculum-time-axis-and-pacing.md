@@ -2247,11 +2247,11 @@ Die folgende Bestandsaufnahme dokumentiert den Ausgangspunkt des Entwurfs. Für 
 - es gibt noch kein persistentes `CoverageEvent`, keine gemeinsame
   Klassenplanrevision und folglich keinen reproduzierbaren
   `CoursePlanStatusSnapshot`;
-- die heutige `__ALL__`-Ansicht im `TrainerView` bildet ein arithmetisches
-  Mastery-Mittel und behandelt fehlende Zielwerte dabei wie `0`. Sie liefert
-  weder robuste Verteilung noch Evidenzquote, zuordnungsspezifisches Soll oder
-  eine für Leitungsberichte belastbare Datenqualitätsaussage; ihr nur nach
-  Ziel-ID indizierter Mastery-Cache ist zudem kein reproduzierbares
+- im Lehrkräfte-Bereich zählt die Ansicht „Alle“ je Lernziel, wie viele
+  Lernende des Kurses es geschafft haben, und nennt die, deren Stand gerade
+  nicht erreichbar ist. Sie liefert weder robuste Verteilung noch
+  Evidenzquote, zuordnungsspezifisches Soll oder eine für Leitungsberichte
+  belastbare Datenqualitätsaussage und ist kein reproduzierbares
   Kurs-Snapshot-Modell;
 - es gibt derzeit keine persistente Assessment-Versuchs- und Ergebnisspur:
   weder nicht bestandene Exam-Versuche noch Versuchs-ID, Rohbewertung oder
@@ -2309,8 +2309,9 @@ Arbeitsbereich `?view=plan` als bewusst begrenzten Stufe-0-Pilot:
   Atomziele aufgelöst. Überschneidungen zählen nur im chronologisch ersten
   Lernabschnitt zum Soll.
 - Das lokale Soll verteilt diese Ziele zunächst gleichmäßig auf Werktage
-  Montag bis Freitag. Ferien, Feiertage, Ausfälle und reale Stundenkapazität
-  werden deutlich als noch fehlende Planungsgrundlage ausgewiesen.
+  Montag bis Freitag. Ferien und Feiertage zieht es nicht ab, und das steht
+  beim Zeitraum eines Abschnitts. Ausfälle und reale Stundenkapazität kennt
+  die Planung noch nicht.
 - Der Lernfortschritt wird je Lernendem und Fach aus dem aktuellen
   backendseitigen Zielumfang und den gespeicherten Ergebnissen gelesen. Die
   feste Planungsbasis und alte Coverage-Einträge ersetzen diesen Stand nicht.

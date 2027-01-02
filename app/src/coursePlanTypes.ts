@@ -1,5 +1,7 @@
 export const TEACHER_COURSE_PLAN_SCHEMA_VERSION = 1 as const
 export const TEACHER_COURSE_PLAN_STORAGE_KEY = 'skillpilot_teacher_course_plans_v1'
+/** What the file of an exported plan calls itself. */
+export const COURSE_PLAN_FILE_KIND = 'skillpilot-local-course-plan-v1'
 export const TEACHER_COURSE_PLAN_MAX_REVISION_HISTORY = 250
 
 export type CoursePlanDate = string

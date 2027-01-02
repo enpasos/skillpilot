@@ -3,6 +3,17 @@ import type { LearningStartCopy } from '../../utils/learningStartCopy'
 import { SubjectSign } from '../courseBox/SubjectSign'
 import { breakableName } from '../courseBox/subjectSigns'
 
+/** A way in stations. Those before the present one are passed. */
+export function Stations({ label, at, stations }: { label: string; at: number; stations: readonly { id: string; name: string; sign: LucideIcon | string; done?: boolean }[] }) {
+  return <ol className="ls-path" aria-label={label}>
+    {stations.map(({ id, name, sign, done }, index) => (
+      <li key={id} data-done={at > index || done || undefined} data-passed={at > index || undefined} aria-current={index === at ? 'step' : undefined}>
+        <span><SubjectSign sign={sign} size={19} /></span><b>{breakableName(name)}</b>
+      </li>
+    ))}
+  </ol>
+}
+
 /** The way into learning in three stations, drawn as the story on the start page. The course gives its station the name, the sign and the colour. */
 export function StartPath({ at, idFirst, course, hasId, copy }: {
   /** The station the learner stands at. */
@@ -20,12 +31,5 @@ export function StartPath({ at, idFirst, course, hasId, copy }: {
     id: { name: copy.id, sign: KeyRound },
     coach: { name: copy.coach, sign: Bot },
   }
-  return <ol className="ls-path" aria-label={copy.label}>
-    {order.map((station, index) => {
-      const { name, sign } = stations[station]
-      return <li key={station} data-done={here > index || (station === 'id' && hasId && at !== 'id') || undefined} data-passed={here > index || undefined} aria-current={index === here ? 'step' : undefined}>
-        <span><SubjectSign sign={sign} size={19} /></span><b>{breakableName(name)}</b>
-      </li>
-    })}
-  </ol>
+  return <Stations label={copy.label} at={here} stations={order.map(station => ({ id: station, ...stations[station], done: station === 'id' && hasId && at !== 'id' }))} />
 }

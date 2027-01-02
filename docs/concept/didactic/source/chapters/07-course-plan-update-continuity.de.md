@@ -14,7 +14,7 @@ Wer „Sek II Physik bis Ende September“ plant, soll diesen Plan nach einer re
 
 ### Ablauf und Zustände für den Planersteller {#sec:update-continuity-states}
 
-1. **Beim Planen:** Kompetenzbereich und Zeitraum festlegen; *„Für Schüler aktivieren“* übernimmt erst nach bestätigter Vorschau. Die Zusage automatischer Kompatibilität bei gleichwertigen Korrekturen wird erst gemeinsam mit den technischen Garantien aktiviert.
+1. **Beim Planen:** Kompetenzbereich und Zeitraum festlegen; *„Für … aktivieren“* übernimmt erst nach bestätigter Vorschau. Die Zusage automatischer Kompatibilität bei gleichwertigen Korrekturen wird erst gemeinsam mit den technischen Garantien aktiviert.
 2. **Kompatibles Update:** Der Plan läuft ohne Dialog, roten Status oder erneute Übernahme weiter (optionaler Verlaufshinweis: *„Lernzielbeschreibungen aktualisiert. Dein Plan gilt weiter.“*).
 3. **Vorgeschlagene fachliche Erweiterung:** Der bisherige Plan bleibt wirksam (z. B. *„Physik läuft · Änderungsvorschlag für 1 Abschnitt“*).
 4. **Gezielte Prüfung und Entscheidung:** Ein Klick öffnet direkt den betroffenen Abschnitt mit Tastaturfokus, Änderungsgrund, Auswirkung und Auswahl (z. B. *„Bisherigen Umfang beibehalten“* vs. *„Zusätzliches Thema aufnehmen“*); Abbrechen erhält die gültige Planung.

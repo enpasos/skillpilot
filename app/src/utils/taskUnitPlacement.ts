@@ -33,9 +33,10 @@
  * the sections the Cockpit does not show: never `requires`, mastery, ids, stored focus or plans, or the authored
  * view. The place of a moved task among the moved tasks is runtime-only data (`MOVED_TASK_RANK`, a symbol key no
  * authored or serialized goal can carry). Its readers: the Cockpit's learner projection (tree, map and focus picker
- * share it, `useAppCore`), `projectSourceViewUnits` and the merged course profiles of the unit validator. Goal
- * books, exports, packages, the trainer, `validate:composition-views` and every other gate keep reading the
- * authored view. The shared fixture is `contracts/composition-view/v1.4/examples/task-units`.
+ * share it, `useAppCore`), the goals and the planning of the teacher area (`trainerTree`), `projectSourceViewUnits`
+ * and the merged course profiles of the unit validator. Goal books, exports, packages, `validate:composition-views`
+ * and every other gate keep reading the authored view. The shared fixture is
+ * `contracts/composition-view/v1.4/examples/task-units`.
  */
 import type { UiGoal } from '../goalTypes'
 import { isOrientationGoal, MOVED_TASK_RANK } from '../goalTypes'

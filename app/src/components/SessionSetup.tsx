@@ -61,6 +61,7 @@ import {
   storeActiveSkillpilotId,
 } from '../utils/skillpilotIdBrowserStorage'
 import { readCompletionAssessmentStart } from '../utils/levelCompletionApi'
+import { isTrainerRoute } from '../utils/rootRoutePolicy'
 import {
   clearDeletedLearnerBrowserState,
   LearnerDataApiError,
@@ -137,6 +138,8 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   const navigationType = useNavigationType()
   const isCoachEntry = new URLSearchParams(location.search).get('start') === 'coach'
   const choosesCurriculum = asksForCurriculumChoice(location.search)
+  // „Kurse planen“ and every link into the teacher area lead here until the terms are accepted.
+  const opensTrainer = isTrainerRoute(location.pathname)
   const completionChoice = React.useMemo(() => {
     try { return { intent: readCompletionAssessmentStart(location.search), invalid: false } }
     catch { return { intent: null, invalid: true } }
@@ -180,7 +183,6 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   const [learnerDeleteBusy, setLearnerDeleteBusy] = useState(false)
   const [learnerDeleteError, setLearnerDeleteError] = useState<'missing' | 'failed' | null>(null)
 
-  const [trainerStartOpen, setTrainerStartOpen] = useState(false)
   const [skillpilotIdFileStatus, setSkillpilotIdFileStatus] = useState<SkillpilotIdFileStatus>('idle')
   const [skillpilotIdFileDialogMode, setSkillpilotIdFileDialogMode] = useState<'save' | 'load' | null>(null)
   const [skillpilotIdFileDialogBusy, setSkillpilotIdFileDialogBusy] = useState(false)
@@ -395,14 +397,14 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   // The learning state names its goals in German only.
   const nextLearningStep = useNextStep(sanitizedLearnerId, startsNow ? JSON.stringify(storedWish) : null)
 
-  // Each screen begins at its top. The first one keeps the place that the browser restores.
-  const shownScreen = isCoachEntry ? `${view} ${questionSubjectId ?? ''}` : choosesCurriculum ? 'choice' : trainerStartOpen ? 'trainer' : ''
+  // Each screen begins at its top. The first one and the start page keep the place that the browser restores.
+  const shownScreen = isCoachEntry ? `${view} ${questionSubjectId ?? ''}` : choosesCurriculum ? 'choice' : opensTrainer ? 'trainer' : ''
   const shownScreenRef = React.useRef(shownScreen)
   React.useLayoutEffect(() => {
     if (shownScreenRef.current === shownScreen) return
     shownScreenRef.current = shownScreen
-    window.scrollTo(0, 0)
-  }, [shownScreen])
+    if (shownScreen || navigationType !== 'POP') window.scrollTo(0, 0)
+  }, [navigationType, shownScreen])
 
   /** Opens the next screen. The entry that stays behind notes its question, so the way back finds it again. */
   const showNext = (next: LearningStartEntry, given?: CourseWish, question = view, of = answersNow) => {
@@ -415,9 +417,8 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     navigate(address, { state: toHistoryState({ idFirst: entry.idFirst, of, ...next, depth: (entry.depth ?? 0) + 1 }) })
   }
   const goBack = () => {
-    if (isCoachEntry && entry.depth) navigate(-1)
-    else if (isCoachEntry || choosesCurriculum) navigate('/', { replace: true })
-    else setTrainerStartOpen(false)
+    if (entry.depth) navigate(-1)
+    else navigate('/', { replace: true })
   }
   /** Takes an answer. The page asks for the level and the Land itself, everything else follows from the calls. */
   const answer = (given: CourseWish, question = pageQuestion(given)) => {
@@ -783,13 +784,9 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   }
 
   const openTrainerStart = () => {
-    setRole('trainer')
     resetTransientSetupState(true)
-    if (termsAccepted) {
-      startTrainerSession()
-      return
-    }
-    setTrainerStartOpen(true)
+    if (termsAccepted) startTrainerSession()
+    else navigate('/trainer', { state: toHistoryState({ depth: 1 }) })
   }
 
   /** „Jetzt lernen“ has an address of its own, so the way back leads to the start page again. */
@@ -978,7 +975,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
 
   const handleAcceptTerms = () => {
     setTermsAccepted(true)
-    if (trainerStartOpen) startTrainerSession()
+    if (opensTrainer) startTrainerSession()
   }
 
   /** Opens the learning state of the ID in the field, and says whether that worked. */
@@ -1719,7 +1716,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     }
   }
 
-  const showsStartPage = !isCoachEntry && !choosesCurriculum && !trainerStartOpen
+  const showsStartPage = !isCoachEntry && !choosesCurriculum && !opensTrainer
 
   return (
     <div className={`min-h-screen flex flex-col items-center text-text-primary transition-colors relative px-4 pt-3 pb-5 sm:px-8 sm:pt-4 lg:px-10 ${showsStartPage ? 'public-landing-page' : 'learning-start-page lum-palette'}`}>

@@ -1,80 +1,61 @@
-import type { TrainerClassFilePasswordDialogCopy } from '../components/TrainerClassFilePasswordDialog'
-
-export interface TrainerClassFileCopy {
-  exportTooltip: string
-  exported: string
-  imported: string
-  importedLegacy: string
-  importInvalid: string
-  dialog: TrainerClassFilePasswordDialogCopy & {
-    decryptFailed: string
-    exportFailed: string
-    encryptionUnavailable: string
-  }
-}
-
-const germanCopy: TrainerClassFileCopy = {
-  exportTooltip: 'Klasse passwortgeschützt speichern',
-  exported: 'Geschützte Klassendatei exportiert.',
-  imported: 'Geschützte Klassendatei importiert.',
-  importedLegacy: 'Alte ungeschützte Klassendatei importiert. Exportiere die Klasse erneut, um sie künftig zu schützen.',
-  importInvalid: 'Klasse konnte nicht importiert werden. Die Datei ist beschädigt oder hat ein nicht unterstütztes Format.',
+/** The words around the file of a course. Its content stays readable for every version (`trainerClassFile.ts`). */
+const de = {
+  exported: 'Der Kurs ist als Datei gesichert.',
+  imported: 'Der Kurs ist geladen.',
+  importedLegacy: 'Der Kurs ist geladen. Seine Datei ist alt und noch ungeschützt. Sichere den Kurs neu und lösche die alte Datei.',
+  importInvalid: 'Aus dieser Datei lässt sich kein Kurs laden. Sie ist beschädigt oder hat ein anderes Format.',
+  importPlan: 'Das ist ein exportierter Kursplan. Laden lässt sich hier ein Kurs, den du mit „Als Datei sichern“ gesichert hast.',
   dialog: {
-    exportTitle: 'Klassendatei schützen',
-    exportDescription: 'Lege ein Passwort fest. Klarnamen und SkillPilot-IDs werden vor dem Download im Browser verschlüsselt.',
-    importTitle: 'Geschützte Klasse importieren',
+    exportTitle: 'Kurs als Datei sichern',
+    exportDescription: 'Kurs, Namen und SkillPilot-IDs werden in deinem Browser verschlüsselt. Der Kursplan ist nicht in der Datei.',
+    importTitle: 'Kurs aus Datei laden',
     importDescription: 'Gib das Passwort für „{{fileName}}“ ein.',
     passwordLabel: 'Passwort',
-    confirmPasswordLabel: 'Passwort bestätigen',
-    passwordHint: 'Mindestens 15 Zeichen; am besten eine lange, einmalige Passphrase.',
-    passwordNotRecoverable: 'SkillPilot speichert dieses Passwort nicht und kann es nicht wiederherstellen. Bewahre die einmalige Passphrase getrennt von der Datei auf.',
-    showPassword: 'Passwort anzeigen',
-    hidePassword: 'Passwort ausblenden',
-    passwordTooShort: 'Das Passwort muss mindestens 15 Zeichen lang sein.',
-    passwordsMismatch: 'Die Passwörter stimmen nicht überein.',
+    confirmPasswordLabel: 'Passwort wiederholen',
+    passwordHint: 'Mindestens 15 Zeichen, am besten ein Satz, den du sonst nirgends verwendest. SkillPilot kennt das Passwort nicht und kann es nicht wiederherstellen. Bewahre es getrennt von der Datei auf.',
+    showPassword: 'Passwort zeigen',
+    hidePassword: 'Passwort verbergen',
+    passwordTooShort: 'Das Passwort braucht mindestens 15 Zeichen.',
+    passwordsMismatch: 'Die beiden Passwörter stimmen nicht überein.',
     cancel: 'Abbrechen',
-    exportAction: 'Geschützte Datei herunterladen',
-    importAction: 'Klasse importieren',
-    encrypting: 'Datei wird verschlüsselt …',
-    decrypting: 'Datei wird geöffnet …',
-    close: 'Dialog schließen',
-    decryptFailed: 'Die Datei konnte nicht geöffnet werden. Prüfe das Passwort und ob die Datei vollständig ist.',
-    exportFailed: 'Die geschützte Klassendatei konnte nicht erstellt werden.',
-    encryptionUnavailable: 'Dein Browser unterstützt die benötigte Verschlüsselung nicht. Es wurde keine Datei erstellt.',
+    exportAction: 'Datei herunterladen',
+    importAction: 'Kurs laden',
+    encrypting: 'Wird verschlüsselt …',
+    decrypting: 'Wird geöffnet …',
+    decryptFailed: 'Die Datei ließ sich nicht öffnen. Prüfe das Passwort und ob die Datei vollständig ist.',
+    exportFailed: 'Die Datei konnte nicht erstellt werden.',
+    encryptionUnavailable: 'Dieser Browser kann die Datei nicht verschlüsseln. Es wurde keine Datei erstellt.',
   },
 }
+export type TrainerClassFileCopy = typeof de
 
-const englishCopy: TrainerClassFileCopy = {
-  exportTooltip: 'Save class with password protection',
-  exported: 'Protected class file exported.',
-  imported: 'Protected class file imported.',
-  importedLegacy: 'An older unprotected class file was imported. Export the class again to protect it from now on.',
-  importInvalid: 'The class could not be imported. The file is damaged or uses an unsupported format.',
+const en: TrainerClassFileCopy = {
+  exported: 'The course is saved as a file.',
+  imported: 'The course is loaded.',
+  importedLegacy: 'The course is loaded. Its file is old and still unprotected. Save the course again and delete the old file.',
+  importInvalid: 'No course can be loaded from this file. It is damaged or has another format.',
+  importPlan: 'This is an exported course plan. What can be loaded here is a course that you have saved with “Save as a file”.',
   dialog: {
-    exportTitle: 'Protect class file',
-    exportDescription: 'Set a password. Student names and SkillPilot IDs are encrypted in your browser before download.',
-    importTitle: 'Import protected class',
+    exportTitle: 'Save the course as a file',
+    exportDescription: 'The course, the names and the SkillPilot IDs are encrypted in your browser. The course plan is not in the file.',
+    importTitle: 'Load a course from a file',
     importDescription: 'Enter the password for “{{fileName}}”.',
     passwordLabel: 'Password',
-    confirmPasswordLabel: 'Confirm password',
-    passwordHint: 'At least 15 characters; preferably use a long, unique passphrase.',
-    passwordNotRecoverable: 'SkillPilot does not store this password and cannot recover it. Keep the unique passphrase separate from the file.',
-    showPassword: 'Show password',
-    hidePassword: 'Hide password',
-    passwordTooShort: 'The password must contain at least 15 characters.',
-    passwordsMismatch: 'The passwords do not match.',
+    confirmPasswordLabel: 'Repeat the password',
+    passwordHint: 'At least 15 characters, best a sentence that you use nowhere else. SkillPilot does not know the password and cannot recover it. Keep it apart from the file.',
+    showPassword: 'Show the password',
+    hidePassword: 'Hide the password',
+    passwordTooShort: 'The password needs at least 15 characters.',
+    passwordsMismatch: 'The two passwords do not match.',
     cancel: 'Cancel',
-    exportAction: 'Download protected file',
-    importAction: 'Import class',
-    encrypting: 'Encrypting file …',
-    decrypting: 'Opening file …',
-    close: 'Close dialog',
+    exportAction: 'Download the file',
+    importAction: 'Load the course',
+    encrypting: 'Encrypting …',
+    decrypting: 'Opening …',
     decryptFailed: 'The file could not be opened. Check the password and that the file is complete.',
-    exportFailed: 'The protected class file could not be created.',
-    encryptionUnavailable: 'Your browser does not support the required encryption. No file was created.',
+    exportFailed: 'The file could not be created.',
+    encryptionUnavailable: 'This browser cannot encrypt the file. No file was created.',
   },
 }
 
-export const getTrainerClassFileCopy = (language: 'de' | 'en'): TrainerClassFileCopy => (
-  language === 'en' ? englishCopy : germanCopy
-)
+export const getTrainerClassFileCopy = (language: 'de' | 'en'): TrainerClassFileCopy => language === 'en' ? en : de

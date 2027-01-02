@@ -13,6 +13,7 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { goalMatchesFilter, isWildcardFilter, splitFilterIds } from '../utils/goalFilters'
 import { applyGoalPlacementProjection } from '../utils/goalPlacementProjection'
 import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilterOptions'
+import { isLatestAddress } from '../utils/trainerAddress'
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
 import { placeLearnerTreeUnits, selectCatalogUnitLandscapeIds } from '../utils/catalogUnitsByRule'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
@@ -261,8 +262,9 @@ export function useAppCore({
       return
     }
     pendingSearchRef.current = nextString
-    setSearchParams(next, { replace: true })
-  }, [currentSearchString, location.pathname, setSearchParams])
+    // The entry stays the same one, so it keeps what it knows, for example where its way back leads.
+    setSearchParams(next, { replace: true, state: location.state })
+  }, [currentSearchString, location.pathname, location.state, setSearchParams])
 
   // Manage selectedLandscapeId state here
   const [selectedLandscapeId, setSelectedLandscapeId] = React.useState<string>(() => {
@@ -288,6 +290,14 @@ export function useAppCore({
   // Sync from URL if it changes externally
   useEffect(() => {
     const rawFromUrl = searchParams.get('l')
+    if (!rawFromUrl && role === 'trainer') {
+      // Most pages of the trainer area need no curriculum, and their address names none.
+      if (selectedLandscapeId) {
+        pendingLandscapeFromUrlRef.current = ''
+        setSelectedLandscapeId('')
+      }
+      return
+    }
     if (!rawFromUrl) {
       const stored = normalizeLandscapeIdForRole(getStoredLandscapeIdForRole(role), role)
       if (!selectedLandscapeId && stored) {
@@ -681,6 +691,8 @@ export function useAppCore({
     [matchedCompositionViewsByLandscapeId],
   )
 
+  // Only the tree of a learner depends on the goal in the address. Elsewhere a click on a goal leaves every curriculum as it is.
+  const learnerRouteGoalId = treeRole === 'learner' ? goalId : undefined
   const learnerTree = useMemo(() => {
     const compositionManagedLandscapeIds = selectCompositionManagedLandscapeIds(
       treeRole,
@@ -753,14 +765,14 @@ export function useAppCore({
       return { entries: compositionProjectedEntries, shownSectionAbove: new Map<string, string | null>() }
     }
 
-    const routeProjectedEntries = applyMatchedCompositionRouteGoalProjection(compositionProjectedEntries, goalId)
+    const routeProjectedEntries = applyMatchedCompositionRouteGoalProjection(compositionProjectedEntries, learnerRouteGoalId)
     // A subject delivered without a view: one place for every goal and cluster, its clusters marked as sections (rules
     // 1 and 2 of 3 December 2026), before the Personal Curriculum keeps the first of several places. Legacy phase hints
     // never prune such a catalog: the Cockpit reads the tree the backend reads.
     // A task belongs to the unit of what it examines (rule of 3 December 2026): the last step of the learner's tree,
-    // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view. A
-    // section or catalog cluster the rules leave without a goal is not shown; a focus or route on it reads as the
-    // nearest shown section above.
+    // shared by the goal tree, the learner map and the focus picker. The trainer above gets the view as it is and
+    // places the tasks itself (`trainerTree`). A section or catalog cluster the rules leave without a goal is not
+    // shown; a focus or route on it reads as the nearest shown section above.
     const placed = placeLearnerTreeUnits(routeProjectedEntries, {
       catalogUnitLandscapeIds,
       learnerSourceEntries: graphSourceLandscapeEntries,
@@ -772,7 +784,7 @@ export function useAppCore({
     effectiveMatchedCompositionViewsByLandscapeId,
     noViewLandscapeIds,
     graphSourceLandscapeEntries,
-    goalId,
+    learnerRouteGoalId,
     learnerPersonalCurriculum,
     language,
     treeRole,
@@ -862,10 +874,13 @@ export function useAppCore({
     const pendingNavigation = pendingTrainerNavigationRef.current
     if (!pendingNavigation) return
 
-    const currentUrl = `${location.pathname}${location.search}`
-    if (currentUrl !== pendingNavigation.url) return
-    if (selectedLandscapeId !== pendingNavigation.landscapeId) return
-    if (!trainerFiltersMatch(activeFilter, pendingNavigation.filter)) return
+    // Another page can be opened before this one is there. Then nothing is pending any more.
+    if (isLatestAddress(pendingNavigation.url)) {
+      const currentUrl = `${location.pathname}${location.search}`
+      if (currentUrl !== pendingNavigation.url) return
+      if (selectedLandscapeId !== pendingNavigation.landscapeId) return
+      if (!trainerFiltersMatch(activeFilter, pendingNavigation.filter)) return
+    }
 
     pendingTrainerNavigationRef.current = null
   }, [activeFilter, location.pathname, location.search, selectedLandscapeId])
@@ -997,9 +1012,10 @@ export function useAppCore({
     (
       lid: string,
       filter: string,
-      // string = goal route, null = class overview, undefined = replace-only scope sync
+      // string = goal route, null = no goal, undefined = replace-only scope sync
       goalId: string | null | undefined,
-      options?: { replace?: boolean },
+      // `view` names the page of the course, null takes the name away.
+      options?: { replace?: boolean; view?: string | null },
     ) => {
       const normalizedLandscapeId = normalizeLandscapeIdForRole(lid, role)
       if (normalizedLandscapeId !== selectedLandscapeId) {
@@ -1013,6 +1029,8 @@ export function useAppCore({
       else newSearchParams.delete('l')
       if (filter && !isWildcardFilter(filter)) newSearchParams.set('f', filter)
       else newSearchParams.delete('f')
+      if (options?.view) newSearchParams.set('view', options.view)
+      else if (options?.view === null) newSearchParams.delete('view')
 
       const nextPath = goalId === undefined
         ? location.pathname
@@ -1021,23 +1039,17 @@ export function useAppCore({
           : '/trainer'
       const nextSearch = newSearchParams.toString()
       const nextUrl = nextSearch ? `${nextPath}?${nextSearch}` : nextPath
-      const currentUrl = `${location.pathname}${location.search}`
-
-      if (currentUrl === nextUrl) {
-        return
-      }
-      if (pendingTrainerNavigationRef.current?.url === nextUrl) {
-        return
-      }
+      if (isLatestAddress(nextUrl)) return
       pendingTrainerNavigationRef.current = {
         url: nextUrl,
         landscapeId: normalizedLandscapeId,
         filter: filter || activeFilter,
       }
-      pendingSearchRef.current = nextSearch
+      // Only a changed search part is waited for. Another goal changes the path alone.
+      pendingSearchRef.current = nextSearch === currentSearchString ? null : nextSearch
       navigate(nextUrl, { replace: goalId === undefined || options?.replace === true })
     },
-    [activeFilter, location.pathname, location.search, navigate, role, selectedLandscapeId, setActiveFilter],
+    [activeFilter, currentSearchString, location.pathname, location.search, navigate, role, selectedLandscapeId, setActiveFilter],
   )
 
   const handleShareContext = useCallback(async (): Promise<'success' | 'error'> => {
