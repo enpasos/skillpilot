@@ -4530,6 +4530,78 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/planck/p2-drei-faktoren/p2-05-plancksches-gesetz-und-grenzfaelle.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "ec9c51e8-4796-5dd6-af2a-f276ba3b3ad3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eine Kurve für alle Temperaturen! Skalieren vom Ofen bis zur Sonne",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/skalierung-und-sonnentemperatur",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-01-skalierung-und-sonnentemperatur.de.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-01-skalierung-und-sonnentemperatur.de.thumb.webp"
+      },
+      "en": {
+        "title": "One Curve for Every Temperature! Scaling from the Oven to the Sun",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/skalierung-und-sonnentemperatur/en",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-01-skalierung-und-sonnentemperatur.en.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-01-skalierung-und-sonnentemperatur.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f69f9485-46d5-5b30-aaa7-b02e0ee1c20a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Einsteins dritter Übergang! Stimulierte Emission, Planck-Formel und Laser",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/einstein-bilanz-und-laser",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-02-einstein-bilanz-und-laser.de.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-02-einstein-bilanz-und-laser.de.thumb.webp"
+      },
+      "en": {
+        "title": "Einstein's Third Transition! Stimulated Emission, Planck's Law, and Lasers",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/einstein-bilanz-und-laser/en",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-02-einstein-bilanz-und-laser.en.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-02-einstein-bilanz-und-laser.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ac83fd0c-d57b-5326-bfd6-7493b98d94fa",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Halbe Sonnenenergie unsichtbar! Atmosphärenfenster, Photonenenergie und Sehen",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/vom-sonnenlicht-zum-sehen",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-03-vom-sonnenlicht-zum-sehen.de.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-03-vom-sonnenlicht-zum-sehen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Half of Sunlight Invisible! Atmospheric Windows, Photon Energy, and Sight",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/vom-sonnenlicht-zum-sehen/en",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-03-vom-sonnenlicht-zum-sehen.en.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-03-vom-sonnenlicht-zum-sehen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "47eb7a41-ff9b-51d1-a000-a90e703d1f76",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vier Proben entlarven falsche Formeln! Das ganze Gesetz prüfen und umbauen",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/herleitung-pruefen-und-uebertragen",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-04-herleitung-pruefen-und-uebertragen.de.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-04-herleitung-pruefen-und-uebertragen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Four Tests Expose Faulty Formulas! Auditing and Rebuilding the Whole Law",
+        "path": "/comics/planck/p3-sonne-einstein-sehen/herleitung-pruefen-und-uebertragen/en",
+        "pdfPath": "/comics/planck/p3-sonne-einstein-sehen/p3-04-herleitung-pruefen-und-uebertragen.en.oer.pdf",
+        "thumbPath": "/comics/planck/p3-sonne-einstein-sehen/p3-04-herleitung-pruefen-und-uebertragen.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -5102,6 +5174,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/planck/p2-drei-faktoren",
       "en": "/comics/planck/p2-drei-faktoren/en"
+    },
+    "coursePaths": {
+      "de": "/comics/planck",
+      "en": "/comics/planck/en"
+    }
+  },
+  {
+    "unitId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+    "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+    "firstLanguage": "de",
+    "comicCount": 4,
+    "paths": {
+      "de": "/comics/planck/p3-sonne-einstein-sehen",
+      "en": "/comics/planck/p3-sonne-einstein-sehen/en"
     },
     "coursePaths": {
       "de": "/comics/planck",
