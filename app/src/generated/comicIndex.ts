@@ -4410,7 +4410,7 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Leicht rast, schwer schleicht — gleiche Energie! Gleichverteilungssatz",
+        "title": "Leicht rast, schwer schleicht — gleiche mittlere Energie! Gleichverteilungssatz",
         "path": "/comics/planck/p1-boltzmann-faktor/thermische-bewegung-gleichverteilung",
         "pdfPath": "/comics/planck/p1-boltzmann-faktor/p1-04-thermische-bewegung-gleichverteilung.de.oer.pdf",
         "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-04-thermische-bewegung-gleichverteilung.de.thumb.webp"
