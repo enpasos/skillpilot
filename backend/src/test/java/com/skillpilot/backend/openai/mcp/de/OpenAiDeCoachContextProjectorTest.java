@@ -406,6 +406,10 @@ class OpenAiDeCoachContextProjectorTest {
                         "Speichere den Orientierungsabschluss erst danach",
                         "nextAllowedTools listet unmittelbare Aktionen und lässt den bedingten Abschlussaufruf aus",
                         "rufe set_skillpilot_mastery für diese activeGoal.goalId",
+                        "Auch im Sprachmodus",
+                        "status=updated, savedGoalId gleich der bisherigen activeGoal.goalId und savedMastery=1",
+                        "bestätige keinen Abschluss und nenne kein nächstes Lernziel",
+                        "context.activeGoal.title",
                         "nicht zu einer unverbundenen Zielliste",
                         "keine Fachkompetenz")
                 .doesNotContain("Ein Überblick über Möglichkeiten von Analysis bis Stochastik.")
@@ -476,6 +480,10 @@ class OpenAiDeCoachContextProjectorTest {
                         "Save completion only after that separate consent",
                         "nextAllowedTools lists immediate actions and omits the conditional mastery write",
                         "call set_skillpilot_mastery for this activeGoal.goalId",
+                        "Even in voice mode",
+                        "status=updated, savedGoalId matching the previous activeGoal.goalId and savedMastery=1",
+                        "do not claim completion or announce a next goal",
+                        "context.activeGoal.title",
                         "never claim subject mastery")
                 .doesNotContain("An overview of possibilities from calculus to probability.")
                 .doesNotContain("Save warranted ordinary or exam mastery immediately")
@@ -529,7 +537,8 @@ class OpenAiDeCoachContextProjectorTest {
                     motivationState("orientation", List.of("Motivation", "Orientation"), "setScope"),
                     PersonalizationPlan.complete(List.of()), true, locale, motivationOutlook(false));
             assertThat(context.requiredAction()).isEqualTo("setScope");
-            assertThat(context.instruction()).doesNotContain(OpenAiDeV1McpContractAdapter.SET_MASTERY);
+            assertThat(context.instruction()).doesNotContain(
+                    OpenAiDeV1McpContractAdapter.SET_MASTERY, "savedGoalId", "savedMastery=1");
             assertThat(context.nextAllowedTools()).doesNotContain(OpenAiDeV1McpContractAdapter.SET_MASTERY);
         }
     }

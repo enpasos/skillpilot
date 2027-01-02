@@ -1963,11 +1963,17 @@ class OpenAiDeCoachEndToEndIntegrationTest {
             JsonNode context = successfulTool(token, id, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
             assertThat(context.at("/activeGoal/goalId")).isEqualTo(start.at("/activeGoal/goalId"));
             assertThat(context.required("stateVersion")).isEqualTo(start.required("stateVersion"));
+            assertThat(context.required("instruction").asText())
+                    .contains("status=updated", "savedGoalId", "savedMastery=1", "context.activeGoal.title");
         }
         JsonNode saved = successfulTool(token, 454, OpenAiDeV1McpContractAdapter.SET_MASTERY,
                 objectMapper.createObjectNode().put("goalId", orientation)
                         .put("orientationPathId", "change-and-models").toString(), session);
+        assertThat(saved.required("status").asText()).isEqualTo("updated");
+        assertThat(saved.required("savedGoalId").asText()).isEqualTo(orientation);
+        assertThat(saved.required("savedMastery").asDouble()).isEqualTo(1.0);
         JsonNode successor = saved.required("context");
+        assertThat(successor.at("/activeGoal/title").asText()).isEqualTo("Warum Mathematik? – Entdecken, Muster & Alltag");
         assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId()))
                 .singleElement().satisfies(row -> assertThat(row.getId().getGoalKey()).isEqualTo(orientation));
         assertThat(successor.at("/activeGoal/goalId").asText()).as("successor: %s", successor)
