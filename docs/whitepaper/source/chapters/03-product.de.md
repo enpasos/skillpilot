@@ -18,11 +18,13 @@ Lehrpläne, Modulhandbücher und Standards liefern die verbindlichen Anforderung
 
 So entstehen mehrere mögliche Lernwege statt einer einzigen starren Reihenfolge. Formale Prüfungen sichern die Struktur ab, etwa gegen Zirkelbezüge. Die inhaltliche Qualitätssicherung prüft darüber hinaus, ob die Ziele fachlich richtig und ihre Voraussetzungen didaktisch sinnvoll sind (Abschnitt 5.1). Die [Graph-Definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition.de/) erläutert das formale Modell; Änderungen werden versioniert und geprüft (Abschnitt 6).
 
-Eine **Lerneinheit** bündelt Ziele, die fachlich zusammengehören. Die **Lernkarte** im Cockpit zeigt die Lernlandkarte Einheit für Einheit: Ein Einstieg zeigt, worum es geht und wozu es gut ist. Darauf folgen die Lernziele und die Aufgaben, in denen das Gelernte selbstständig angewendet wird. Die Pfeile führen von der Vorbereitung zur Anwendung. Größere Einheiten enthalten weitere Einheiten; so führt die Karte vom Fach über Schulstufe, Jahrgang und Themenbereich bis zum einzelnen Ziel.
+Ein Kurs besteht aus **Bausteinen**. Ein Baustein ist eine Lerneinheit, die eine Idee vermittelt, höchstens acht Lernziele umfasst und mit einer eigenen Abschlussaufgabe endet. Bausteine mit einer gemeinsamen größeren Frage bilden einen Ordner. An seinem Ende steht eine Aufgabe, die sie miteinander verbindet. Schulstufen, Klassen und Halbjahre ordnen nur die Zeit.
+
+Die **Lernkarte** zeigt den Kurs Einheit für Einheit, vom Fach über Schulstufe, Jahrgang und Themenbereich bis zum einzelnen Ziel. Am Anfang eines Fachs und mancher Themen steht ein Einstieg: Er zeigt, worum es geht und wozu es gut ist. Darauf folgen die Lernziele und die Aufgaben, in denen das Gelernte selbstständig angewendet wird. Die Pfeile führen von der Vorbereitung zur Anwendung. Über „Lernkarte erkunden“ auf der [Startseite](https://skillpilot.com) lässt sich die Karte auch ohne Anmeldung ansehen.
 
 ::figure{#fig:learning-map-unit}
 
-Stufenpläne ordnen die Einheiten für das jeweilige Bundesland und Dauermodell ein. Innerhalb eines Plans kann »after« eine sinnvolle Reihenfolge unter erreichbaren Einheiten angeben. Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich aus seinen fachlichen Voraussetzungen.
+Jedes der sechs ausgebauten Fächer ist einmal als gemeinsamer Kurs in Bausteine geschnitten. Wer nach dem Lehrplan eines Bundeslands lernt, bekommt die Lernziele, die dieser Lehrplan verlangt, in dessen zeitlicher Ordnung, zum Beispiel für G8 oder G9 (Abschnitt 5.1). Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich immer aus seinen fachlichen Voraussetzungen.
 
 #### Fachübergreifende Voraussetzungen: Mathematik und Physik
 
@@ -37,7 +39,7 @@ Die mathematischen Grundlagen behalten ihre eigenen Lernziel-IDs und den bereits
 Aus der gemeinsamen Lernlandkarte wird ein persönlicher Lernweg. SkillPilot unterscheidet dabei den dauerhaften Umfang, den aktuellen Arbeitsschritt und den bereits erreichten Fortschritt:
 
 1. **Basis-Curriculum (Level 1):** Das gewählte Grundcurriculum, etwa „Gymnasium (DE)“, stellt die verfügbaren Lernziele bereit.
-2. **Persönliches Curriculum (Level 2):** Bundesland, Schulstufe, Fächer und gegebenenfalls Dauer- und Kursmodell bestimmen den persönlichen Lernumfang. Diese Auswahl wird in der SkillPilot-Weboberfläche festgelegt, nicht im Coach-Chat.
+2. **Persönliches Curriculum (Level 2):** Bundesland, Schulstufe, Fächer und gegebenenfalls Dauer- und Kursmodell bestimmen den persönlichen Lernumfang. Wer „Alle Bundesländer“ wählt, lernt mit dem gemeinsamen Kurs. Diese Auswahl wird in der SkillPilot-Weboberfläche festgelegt, nicht im Coach-Chat.
 3. **Lernfokus und aktives Ziel (Level 3):** Ein vorübergehend gewählter Ausschnitt und genau ein aktuelles Lernziel steuern die laufende Arbeit. Der Coach nutzt dafür die vom Backend angebotenen Optionen. Eine Fokusausweitung benötigt Zustimmung; innerhalb einer bestätigten Plan- oder Autopilotführung kann das nächste zulässige Ziel automatisch gewählt werden.
 4. **Lernstand / Mastery (Level 4):** Fortschritt wird an stabilen Lernziel-IDs gespeichert und bleibt bei einem Wechsel von Ansicht oder Fokus erhalten.
 
@@ -71,7 +73,7 @@ Eine bearbeitete Aufgabe liefert Hinweise darauf, ob ein Lernziel verstanden wur
 
 Dieser Lernzustand heißt **Mastery**. Pro Lernziel gibt es genau eine Ergebnisentscheidung: geschafft oder noch nicht geschafft. Das gilt auch für Prüfungslernziele; ein bestandenes Ziel braucht keinen weiteren Qualifikationsnachweis. Prozentangaben für größere Themen fassen die geschafften Einzelziele gewichtet zusammen und sind keine Teilnoten einzelner Ziele. Orientierung und Memorieren haben eigene Abschlussregeln (Abschnitt 3.3).
 
-Der gespeicherte Lernzustand bleibt von vollständigen Dialogen und zusätzlichen Artefakten getrennt. Heutige Abschlussanzeigen können gewöhnliche Ziele innerhalb eines Umfangs außerdem als erledigt anrechnen, wenn keine offene Prüfungs- oder Memorierpflicht sie dort noch benötigt. Diese abgeleitete Anrechnung ist keine zusätzlich beobachtete Einzelleistung und schreibt keinen eigenen Mastery-Erfolg. Institutionen können außerhalb des Lernzielzustands eigene Nachweise verlangen; daraus entsteht in SkillPilot kein zweiter Ergebnisstatus pro Lernziel.
+Der gespeicherte Lernzustand bleibt von vollständigen Dialogen und zusätzlichen Artefakten getrennt. Eine bestandene Abschlussaufgabe oder Prüfung kann die Lernziele, die sie abdeckt, als erledigt anrechnen. Diese Anrechnung ist keine zusätzlich beobachtete Einzelleistung und schreibt keinen eigenen Mastery-Erfolg. Ein reguläres Lernziel, das weder eine Prüfung noch ein Kartenstapel abdeckt, muss selbst geschafft werden. Institutionen können außerhalb des Lernzielzustands eigene Nachweise verlangen; daraus entsteht in SkillPilot kein zweiter Ergebnisstatus pro Lernziel.
 
 #### Kurze Wege für Feedback
 
@@ -89,17 +91,15 @@ Der Weg zum Lernziel hängt davon ab, was gelernt werden soll. SkillPilot verbin
 - **Sich merken:** Vokabeln, Notation oder ausgewählte Formeln werden bei Bedarf gezielt wiederholt.
 - **Selbstständig Anwenden:** Übungs- und Prüfungsaufgaben verlangen eine eigenständige Bearbeitung, etwa auf Papier mit anschließendem Foto-Upload. Der Coach bespricht und bewertet Lösungen nach den jeweiligen Aufgabenvorgaben.
 
-Eine **Lerneinheit** verbindet diese Lernformen, wie die Lernkarte in Abschnitt 3.1 zeigt: Der Einstieg gibt Orientierung, die Lernziele werden im Gespräch mit dem Coach erarbeitet, und die Aufgaben verlangen die selbstständige Anwendung. Karteikarten zu einem Lernziel kommen hinzu, sobald dieses Ziel geschafft ist. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Ablauf.
+Ein **Baustein** verbindet diese Lernformen, wie die Lernkarte in Abschnitt 3.1 zeigt: Die Lernziele werden im Gespräch mit dem Coach erarbeitet, und die Abschlussaufgabe verlangt die selbstständige Anwendung. Karteikarten zu einem Lernziel kommen hinzu, sobald dieses Ziel geschafft ist. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Ablauf.
 
-**Orientierung** eröffnet eine Lerneinheit. Der Einstieg zeigt, worum es in diesem Teil des Lehrplans geht und wozu er gut ist, und er soll neugierig machen. Im Cockpit in Abschnitt 3.1 fragt er, wie weit ein Wagen gefahren sein kann, der wieder an derselben Marke steht. Ein Einstieg prüft kein Fachwissen und legt keine Richtung fest: Die Themenbereiche, die er nennt, werden alle gelernt. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
+**Orientierung** steht am Anfang eines Fachs und mancher Themen. Ein Einstieg zeigt, worum es in diesem Teil des Lehrplans geht und wozu er gut ist, und er soll neugierig machen. Im Cockpit in Abschnitt 3.1 fragt er, wie weit ein Wagen gefahren sein kann, der wieder an derselben Marke steht. Ein Einstieg prüft kein Fachwissen und legt keine Richtung fest: Die Themenbereiche, die er nennt, werden alle gelernt. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
 
 Für notwendige Merkinhalte ergänzt **Spaced Repetition** die Arbeit mit Erklärungen und Aufgaben: Das Karteikartensystem (SRS) plant, wann Karten wiederholt werden, während der Skill-Graph die nächsten Lernziele bestimmt. Gewöhnliches Karteikartenüben verändert nur den Wiederholungsplan. Die Beherrschung eines Memorierziels wird aus dem serverseitigen Kartenstatus und dem gesonderten **Verified Recall**, einem Abruf ohne Hilfen, abgeleitet. Diese Trennung bleibt auch im Cockpit sichtbar.
 
-**Übungs- und Prüfungsaufgaben** führen zur eigenständigen Anwendung. Eine Aufgabe steht in der Einheit der Lernziele, die sie prüft; in der Sek II kommen passende Klausur- und Abituraufgaben hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
+**Übungs- und Prüfungsaufgaben** führen zur eigenständigen Anwendung. Jeder Baustein endet mit einer Aufgabe zu genau seinen Lernzielen. In der Sek II kommen Klausur- und Abituraufgaben und am Ende vollständige Abiturprüfungen hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
 
 Wer das Thema bereits kennt, kann am Prüfungsziel der Einheit eine angebotene Prüfung direkt beginnen. Ein Ergebnis wird erst durch die gezeigte Leistung belegt. Was eine bestandene Prüfung belegt, bestimmen die tatsächlich geforderte Leistung und ihr Bewertungsmaßstab. Eine schriftliche Auswertung belegt beispielsweise keinen selbst durchgeführten Versuch.
-
-Für den Abschluss ganzer Lerneinheiten wird ein [neuer Entwurf](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) beraten; die Produktentscheidung steht aus, und bis dahin gilt die hier beschriebene Anrechnung.
 
 ### Vom Lehrplan zum Lernalltag: Lernplan und geführter Coach {#sec:learning-plan}
 
@@ -113,13 +113,15 @@ Ein navigierbarer Lehrplan beantwortet noch nicht die Alltagsfrage: **„Was mus
 
 #### Die Lehrkraft plant den Rahmen
 
-Das **Persönliche Curriculum** bestimmt, welche Kompetenzen zum gewählten Bildungskontext gehören. Der **Lernplan** legt fest, welche Themen oder Lernzielgruppen in welchen Zeiträumen bearbeitet werden sollen. Er ergänzt den Skill-Graphen, ersetzt aber weder seine Lernziele noch deren Voraussetzungen. Soll der gesamte Lehrplan durchlaufen werden, muss die Planung dessen vorgesehenen Umfang abdecken; ein abgeschlossener Teilplan ist nicht automatisch ein abgeschlossener Lehrplan.
+Das **Persönliche Curriculum** bestimmt, welche Kompetenzen zum gewählten Bildungskontext gehören. Der **Lernplan** legt fest, welche Themen oder Lernzielgruppen in welchen Zeiträumen bearbeitet werden sollen. Er ergänzt den Skill-Graphen, ersetzt aber weder seine Lernziele noch deren Voraussetzungen. Soll der gesamte Lehrplan durchlaufen werden, muss die Planung dessen vorgesehenen Umfang abdecken; ein abgeschlossener Teilplan ist nicht automatisch ein abgeschlossener Lehrplan. Statt eines Zeitplans genügt auch ein **Lernfokus**: frei gewählte Lernziele eines Fachs, auf die sich jemand eine Zeit lang konzentriert, etwa vor einer Klausur.
 
-Unter **„Kurse planen“** werden Lernabschnitte, Zeiträume, Puffer und Termine vorbereitet. Fachpläne, etwa für Mathematik und Physik, gelten **gemeinsam**, werden aber **je Fach** ausgewertet: Jedes Fach hat sein eigenes Tages- oder Wochenziel, und Vorarbeit in einem Fach gleicht keinen Rückstand in einem anderen aus. Der Wechsel des aktuellen Fachs schaltet keinen anderen Fachplan ab und schreibt keine Reihenfolge „erst Mathe vollständig, dann Physik“ vor. Mehrere Pläne desselben Fachs werden zusammengeführt; überschneidende Abschnitte zählen dasselbe Lernziel nicht doppelt. Die zeitliche Auflösung wählt die lernende Person in der Lernkonfiguration des persönlichen Curriculums im Cockpit.
+Unter **„Kurse planen“** legt eine Lehrkraft ihre Kurse an. Für alle, die sie einträgt, entstehen fertige SkillPilot-IDs. Sie sind schon für diesen Kurs eingerichtet und lassen sich auf einer Seite zum Austeilen drucken. Zu jedem Kurs gehören drei Bereiche: die Lernenden mit ihrem Fortschritt, die Planung und die Lernziele. Kurse, Namen und Pläne bleiben im Browser der Lehrkraft. Eine SkillPilot-ID öffnet den ganzen Lernstand; eine Lehrkraft nutzt sie deshalb nur, wenn die Lernenden einverstanden sind, bei Minderjährigen auch ihre Eltern.
 
-Die **Schülervorschau** zeigt vor der Übernahme das Tages- oder Wochenziel je Fach und einen Ausblick auf die nächsten sieben Kalendertage; im Wochenmodus werden die Angaben nach Kalenderwochen zusammengefasst. Sie verwendet dieselbe Berechnung wie Cockpit und Chat. Grundlage der Terminverteilung ist eine Werktagsplanung von Montag bis Freitag. Lernzielzahlen bezeichnen den Umfang des Pensums, keine Lernminuten. Die Lehrkraft prüft Umfang und Belastung und passt bei Bedarf die Planung an.
+In der Planung werden Lernabschnitte, Zeiträume, Puffer und Termine vorbereitet. Fachpläne, etwa für Mathematik und Physik, gelten **gemeinsam**, werden aber **je Fach** ausgewertet: Jedes Fach hat sein eigenes Tages- oder Wochenziel, und Vorarbeit in einem Fach gleicht keinen Rückstand in einem anderen aus. Der Wechsel des aktuellen Fachs schaltet keinen anderen Fachplan ab und schreibt keine Reihenfolge „erst Mathe vollständig, dann Physik“ vor. Mehrere Pläne desselben Fachs werden zusammengeführt; überschneidende Abschnitte zählen dasselbe Lernziel nicht doppelt. Die zeitliche Auflösung wählt die lernende Person in der Lernkonfiguration des persönlichen Curriculums im Cockpit.
 
-Entwürfe bleiben zunächst auf dem Planungsgerät. Erst die ausdrückliche gemeinsame Bestätigung macht sie beim Schüler wirksam; spätere Entwurfsänderungen wirken nicht ungeprüft in laufendes Lernen hinein. **Unterrichtsabdeckung ist nicht Schüler-Mastery:** Die Dokumentation „im Unterricht behandelt“ bescheinigt noch keine individuelle Beherrschung.
+Begleitet die Lehrkraft jemanden mit einer eigenen SkillPilot-ID, kann sie ihre Planung für diese Person übernehmen. Eine **Vorschau** zeigt vorher das Tages- oder Wochenziel je Fach und einen Ausblick auf die nächsten sieben Kalendertage; im Wochenmodus werden die Angaben nach Kalenderwochen zusammengefasst. Sie verwendet dieselbe Berechnung wie Cockpit und Chat. Grundlage der Terminverteilung ist eine Werktagsplanung von Montag bis Freitag. Lernzielzahlen bezeichnen den Umfang des Pensums, keine Lernminuten. Die Lehrkraft prüft Umfang und Belastung und passt bei Bedarf die Planung an.
+
+Entwürfe bleiben zunächst auf dem Planungsgerät. Erst die ausdrückliche Bestätigung macht sie bei der lernenden Person wirksam; spätere Entwurfsänderungen wirken nicht ungeprüft in laufendes Lernen hinein. **Unterrichtsabdeckung ist nicht Mastery:** Die Dokumentation „im Unterricht behandelt“ bescheinigt noch keine individuelle Beherrschung.
 
 #### Tages- und Wochenauflösung
 
@@ -130,19 +132,19 @@ Lernende wählen zwischen **1 Tag** und **1 Woche**. Diese Einstellung gilt geme
 
 Die Auswahl wird für die SkillPilot-ID gespeichert; ohne eigene Auswahl gilt die Wochenauflösung. Ein Wechsel verändert den zeitlichen Bezug der Auswertung, während Plantermine und erreichter Lernfortschritt erhalten bleiben.
 
-#### Planstand im Cockpit: Pensum, Gesamtfortschritt und Plansaldo
+#### Planstand im Cockpit: Pensum, Lernplan und Plansaldo
 
-Im Plan-Modus zeigt das Cockpit für jedes Fach **zwei Scheiben mit Nadeln**. Sie verbinden drei unterschiedliche Aussagen: das aktuelle Pensum, den Gesamtfortschritt und den Vorsprung oder Rückstand gegenüber dem Plan.
+Im Plan-Modus zeigt das Cockpit für jedes Fach **zwei Scheiben mit Nadeln**. Sie verbinden drei unterschiedliche Aussagen: das aktuelle Pensum, den Fortschritt im Lernplan und den Vorsprung oder Rückstand gegenüber dem Plan.
 
 ::figure{#fig:learning-plan-cockpit}
 
 - **Aktuelles Pensum – „Heute“ oder „Diese Woche“:** Die linke Scheibe zeigt den erfüllten Anteil als „x von y“. Bereits geleistete Vorarbeit wird angerechnet; die Anzeige zählt deshalb nicht nur neu abgeschlossene Ziele dieser Periode.
-- **Gesamtfortschritt – „Gesamt: x von y“:** Die Zahl über der rechten Scheibe zählt alle erreichten atomaren Ziele des aktuellen persönlichen Curriculums in diesem Fach, auch Abschlüsse vor Beginn des Lernplans. Jedes Ziel zählt einmal.
+- **Fortschritt im Lernplan – „Lernplan: x von y“:** Die Zahl über der rechten Scheibe zählt die erreichten Lernziele dieses Plans. Bei einem Lernfokus steht dort „Lernfokus: x von y“. Darunter nennt das Cockpit den Lernstand im gesamten Fach, auch mit den Abschlüssen vor Beginn des Plans. Jedes Ziel zählt einmal.
 - **Plansaldo – Rückstand, im Plan oder vorgearbeitet:** Die rechte Nadel und der Text darunter zeigen den Stand gegenüber dem Fachplan. Vorarbeit wird innerhalb desselben Fachs berücksichtigt.
 
 **Ein erfülltes Tages- oder Wochenpensum kann mit älterem Rückstand zusammenfallen.** Umgekehrt erzeugt ein aktuell noch offenes Pensum allein keinen zusätzlichen Rückstand. Die Fachbilanzen bleiben getrennt. Das aktive Lernziel, angebotene Fachwechsel und aufklappbare **„Plandetails“** ergänzen die Übersicht. Cockpit und Coach verwenden dieselben von SkillPilot berechneten Werte.
 
-#### Der Schüler lernt im Chat
+#### Gelernt wird im Chat
 
 Bei aktivem Planmodus und gültiger Lernsession hält SkillPilot die Organisation im Hintergrund:
 
@@ -153,21 +155,21 @@ Bei aktivem Planmodus und gültiger Lernsession hält SkillPilot die Organisatio
 
 Eine reine Statusfrage startet keine neue Aufgabe; eine gewünschte Pause bleibt eine Pause. Sind offene Ziele wegen Voraussetzungen oder ungültiger Planung nicht erreichbar, meldet der Coach die Blockade statt ein erfülltes Tages- oder Wochenpensum oder eine Ersatzpflicht zu erfinden. Planungskorrekturen bleiben auf der Planungsseite. Nach Ablauf der Lernsession ist weiterhin ein neuer Start über SkillPilot erforderlich; die Chatführung verlängert die Session nicht.
 
-#### Beispiel: Mathematik und Physik an einem Tag
+#### Beispiel: Mathematik und Physik in einer Woche
 
-Ein **illustratives Tagesbeispiel**, keine Live-Daten: In Mathematik sind bis heute 13 Planziele vorgesehen und 9 fortschrittswirksame Planziele erreicht, in Physik 10 vorgesehen und 11 erreicht. Für den **Plansaldo** zählen auch später vorgesehene Planziele, aber keine Ziele, die schon bei Planerstellung beherrscht wurden. Die Zahl „Gesamt: x von y“ im Cockpit verwendet dagegen alle aktuellen atomaren Ziele des persönlichen Curriculums und schließt frühere Abschlüsse ein.
+Die **Beispieldaten** aus dem Bild oben: In Mathematik sind bis zum Ende dieser Woche 87 Planziele vorgesehen und 83 erreicht, in Physik 45 vorgesehen und 46 erreicht. Für den **Plansaldo** zählen auch Planziele, die erst später vorgesehen sind, aber keine Ziele, die schon bei Planerstellung beherrscht wurden. Der Lernstand im gesamten Fach schließt diese früheren Abschlüsse dagegen ein.
 
 :::table{cols="3.6cm,3.6cm,X"}
-| Fach | Tagespensum | Zusätzlicher Planstand |
+| Fach | Wochenpensum | Zusätzlicher Planstand |
 |---|---|---|
-| Mathematik | 1 von 3 | 2 Lernziele im Rückstand |
+| Mathematik | 2 von 4 | 2 Lernziele im Rückstand |
 | Physik | 2 von 2 | 1 Lernziel vorgearbeitet |
 :::
 
-Die zwei heute noch offenen Mathe-Ziele und der zusätzliche Rückstand werden getrennt ausgewiesen. Physik-Vorarbeit gleicht den Mathe-Rückstand **nicht** aus. „Vorgearbeitet“ beschreibt den Umfang des Fortschritts, nicht die Beherrschung aller früher eingeplanten Inhalte; offene frühere Ziele bleiben für die Zielauswahl bestehen.
+Die zwei diese Woche noch offenen Mathe-Ziele und der zusätzliche Rückstand werden getrennt ausgewiesen. Physik-Vorarbeit gleicht den Mathe-Rückstand **nicht** aus. „Vorgearbeitet“ beschreibt den Umfang des Fortschritts, nicht die Beherrschung aller früher eingeplanten Inhalte; offene frühere Ziele bleiben für die Zielauswahl bestehen.
 
-Auf Wochenbasis wird dieselbe Regel für das Soll bis zum Ende der laufenden Woche, das Wochenpensum und die Abschlüsse dieser Woche angewendet; die Zahlen können deshalb anders ausfallen. Das aktive Ziel nennt der Coach unabhängig vom Planstand: **„Dein aktives Lernziel: …“**. Ein erfülltes Tages- oder Wochenpensum verhindert das Weiterlernen nicht.
+Auf Tagesbasis wird dieselbe Regel für das Soll bis heute, das Tagespensum und die Abschlüsse dieses Tages angewendet; die Zahlen können deshalb anders ausfallen. Das aktive Ziel nennt der Coach unabhängig vom Planstand: **„Dein aktives Lernziel: …“**. Ein erfülltes Tages- oder Wochenpensum verhindert das Weiterlernen nicht.
 
-Damit wird der Lehrplan zu einem begleiteten Lernweg: **Die Lehrkraft verantwortet Umfang und Zeitrahmen, SkillPilot berechnet die nächsten zulässigen Schritte, der Coach führt den Dialog und der Schüler konzentriert sich auf das Lernen.**
+Damit wird der Lehrplan zu einem begleiteten Lernweg: **Die Lehrkraft verantwortet Umfang und Zeitrahmen, SkillPilot berechnet die nächsten zulässigen Schritte, der Coach führt den Dialog und die Lernenden konzentrieren sich auf das Lernen.**
 
 ---

@@ -1,13 +1,15 @@
 # SkillPilot Whitepaper (EN)
-**Version:** 1.0.30 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
+**Version:** 1.1.0 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
 
 ---
 
 **Knowledge you can build on. One learning goal at a time.**
 
-Mathematics, Physics, Chemistry, Biology, and Economics in Germany’s Gymnasium – guided learning is already available with the Claude-based SkillPilot coach, including on your phone. After setup, SkillPilot automatically guides you through your Personal Curriculum, based on the selected official curriculum. Each learning goal builds on the foundations it requires.
+Every learner has a next step. SkillPilot makes it visible: on a learning map where each goal builds on the foundations it needs, and with an AI coach that guides you there in conversation.
 
-![A learner works with the coach on her phone; a house of learning-goal building blocks illustrates solid progress in Mathematics and Physics](learning-house.png)
+For Germany’s Gymnasium, across all 16 federal states, Mathematics, Physics, Chemistry, Biology, Economics, and Politics and Economics are fully developed. Two courses go beyond school.
+
+![A learner works with the coach on her phone; a house of learning-goal building blocks illustrates solid progress in Mathematics and Physics](learning-house.webp)
 
 Like a well-built house, each building block you understand supports what comes next. The coach guides you – the learning achievements are your own.
 
@@ -19,11 +21,11 @@ The foundation is the **applicable curricula**, such as state curricula, module 
 
 **The coach supports work on the next goal; SkillPilot records progress.** The AI explains, offers hints, and discusses learners’ own attempts at a solution. SkillPilot manages learning state and determines which goals are reachable next. A **learning plan** adds a daily or weekly workload. It shows backlog or work ahead separately for each subject, turning the curriculum into manageable everyday learning (sections 3.2–3.4).
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7 for their currently reviewed Gymnasium curricula**, meaning fully completed machine quality assurance. Human trials by Curriculum Champions are reported separately; M7 does not certify human approval or classroom effectiveness. Work on didactically reviewed learning units starts with Mathematics and Physics (section 5.1).
+**A course is made of building blocks.** Each block teaches one idea and ends with its own closing task. Each of the six Gymnasium subjects has three shared courses that are not tied to a federal state: up to grade 10, basic course, and advanced course. They are built entirely from building blocks and have passed every level of machine quality assurance up to M9. Whether they prove themselves with real learners can only be shown by trials with people, which are reported separately (section 5.1).
 
-The next area of development is to connect **suitable learning materials**, such as books, videos, and exercises, to these goals and learning plans. Teachers and learners should be able to choose suitable resources themselves. We are starting with Physik Libre (section 5.2).
+**Additional materials** such as explanations, simulations, exercises, and idea comics can be added to the learning goals. The learning path works without them, too (section 5.2).
 
-The [5-minute Quickstart](https://skillpilot.com/quickstart/en) explains how to try SkillPilot. Section 6 describes the available beta routes through Claude and ChatGPT Desktop and their requirements.
+The [5-minute quickstart](https://skillpilot.com/quickstart/en) explains how to try SkillPilot. Section 6 describes access through Claude and ChatGPT and what each requires.
 
 ---
 
@@ -39,7 +41,7 @@ This leaves some learners overwhelmed and others bored, while making it laboriou
 
 **A shared curriculum. Your own learning path.**
 
-![The idea behind SkillPilot: a shared curriculum, individual learning paths](../comic1/SkillPilot_Comic.en.jpg)
+![The idea behind SkillPilot: a shared curriculum, individual learning paths](comic-curriculum.en.webp)
 
 The goals remain ambitious; the support adapts to each learner’s starting point.
 
@@ -61,7 +63,7 @@ The learning coach accesses these **authoritative backend rules** through define
 
 The **plugin and adapter architecture decouples the subject-matter core from any particular AI provider**. Provider adapters expose tools through the **Model Context Protocol (MCP)**. A new AI integration must, among other things, load coach instructions, call tools reliably, handle authentication and learning sessions securely, and display the required images and flashcards. MCP standardizes tool access but does not guarantee these capabilities. Authoritative decisions about learning state, permissions, and navigation remain in the shared SkillPilot core; each specific integration is tested separately.
 
-**The goal is freedom to choose among suitable AI environments.** In the future, this could include AI running locally on a learner’s own device, provided it has the required capabilities and a validated integration. Today’s Claude access is a concrete starting point, not a permanent architectural commitment to that provider. This does not imply that a local learning-coach integration is already available.
+**The goal is freedom to choose among suitable AI environments.** In the future, this could include AI running locally on a learner’s own device, provided it has the required capabilities and a validated integration. Today’s access through Claude and ChatGPT is a concrete starting point, not a permanent architectural commitment to particular providers. This does not imply that a local learning-coach integration is already available.
 
 ---
 
@@ -73,9 +75,9 @@ Everyday learning brings four steps together: **choose a reachable goal, work on
 
 The official curriculum sets the requirements. SkillPilot translates them into specific learning goals and prerequisites. This learning map, the selected personal scope, and recorded progress determine which goals are reachable next.
 
-![The Physics Cockpit shows four completed goals. The highlighted introduction shows a blue cart beside a tape measure and the “Start Learning” button.](current-cockpit.en.png)
+![The Physics Cockpit with 216 of 418 learning goals complete. The outline is on the left, lower secondary is almost entirely green. The highlighted introduction on the right shows a blue cart beside a tape measure and the “Start Learning” button.](current-cockpit.en.webp)
 
-*Four goals are complete. The next question is how far the cart could have travelled even though it is back where it started.*
+*Example data: 216 of 418 Physics goals are already complete. Upper secondary begins with the question of how far the cart could have travelled even though it is back at the same mark.*
 
 #### From Curriculum to Learning Map
 
@@ -87,21 +89,23 @@ Curricula, module handbooks, and standards provide the authoritative requirement
 
 This creates several possible learning paths rather than one fixed sequence. Formal checks safeguard the structure, for example against cycles. Content quality assurance also checks whether goals are correct in their subject and their prerequisites make educational sense (section 5.1). The [graph definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition/) explains the formal model; changes are versioned and reviewed (section 6).
 
-A **learning unit** groups goals that belong together. The **learning map** in the Cockpit shows them unit by unit: an introduction shows what the unit is about and what it is good for. The learning goals follow, with the tasks in which learners apply on their own what they have learned. Arrows lead from preparation to application. Larger units contain further units, so the map leads from the subject through school stage, year and topic area to the individual goal.
+A course is made of **building blocks**. A building block is a learning unit that teaches one idea, holds at most eight learning goals, and ends with its own closing task. Blocks that share a larger question form a folder. At its end stands a task that connects them. School stages, grades, and half-years only order the course in time.
 
-![Learning map of the unit “Position, velocity and distance”: an introduction, three learning goals and three assessments, connected by arrows. The introduction, the first learning goal and its assessment are checked off, and one learning goal is active.](learning-map-unit.en.png)
+The **learning map** shows the course unit by unit, from the subject through school stage, grade, and topic area down to the individual goal. A subject and some topics begin with an introduction: it shows what lies ahead and what it is good for. The learning goals follow, and then the tasks in which learners apply what they have learned on their own. The arrows lead from preparation to application. “Explore the learning map” on the [start page](https://skillpilot.com) opens the map without signing in.
 
-*The learning unit “Position, velocity and distance” on the learning map, with example data a few learning steps after the Cockpit above: the introduction, the first learning goal and its assessment are complete, “Uniform Motion and Velocity” is the active goal, and the others are open. The path at the top keeps the section names of the Bavarian curriculum.*
+![Learning map of the folder “Predicting motion from measurements”: an introduction, three building blocks, and a connecting assessment, linked by arrows. The introduction is checked off, and one of three goals in the first block is complete.](learning-map-unit.en.webp)
 
-Stage plans place the units for the relevant state and programme duration. Within a plan, “after” can suggest an order among reachable units. The prerequisites of an individual goal determine which foundations the learner still needs.
+*The folder “Predicting motion from measurements” on the learning map, with example data a few learning steps after the Cockpit above: the introduction is complete and the first building block has begun. At the end stands a task that connects the blocks.*
+
+Each of the six fully developed subjects is cut once into building blocks, as a shared course. Anyone who learns by the curriculum of a federal state gets the learning goals that curriculum requires, in its own order in time, for example for the eight-year or nine-year track (section 5.1). Whether an individual goal still lacks a foundation always follows from its subject prerequisites.
 
 #### Cross-Subject Prerequisites: Mathematics and Physics
 
 **The learning map already connects Mathematics and Physics through specific `requires` links.** For example, the Physics goal “Uniform Motion and Velocity” requires “Measure Motions and Represent Them in a Time-Position Graph” and also the Mathematics goal “Describe linear functions”. Selecting a goal on the learning map shows at the edges what it needs from other units and where it is needed later.
 
-![The same learning map with the goal “Uniform Motion and Velocity” selected. On the left, “Needs from other units” lists “Describe linear functions”; on the right, “Needed in other units” lists “Reference Frames and Velocity Superposition”.](learning-map-connections.en.png)
+![Learning map of the building block “Uniform motion on a position–time graph” with the goal “Uniform Motion and Velocity” selected. On the left, “Needs from other units” lists “Describe linear functions”; on the right, “Needed in other units” lists later building blocks.](learning-map-connections.en.webp)
 
-*The same unit with one goal selected: its prerequisite within the unit and the steps that build on it are highlighted. On the left is the prerequisite from Mathematics, on the right a goal of another Physics unit that needs this goal.*
+*The first building block from the inside: two learning goals and the closing task “The mark on the paper tape”. On the left is the prerequisite from Mathematics; on the right are building blocks that need the selected goal later. “Whole path to here” shows all the learning goals that lead to it.*
 
 The mathematical foundations retain their own learning-goal IDs and previously recorded progress. SkillPilot can therefore take that progress into account when learning Physics too. The personal selection also includes the prerequisites it needs. A mathematical foundation can therefore belong to learning Physics without selecting the entire Mathematics curriculum.
 
@@ -110,7 +114,7 @@ The mathematical foundations retain their own learning-goal IDs and previously r
 The shared learning map becomes a personal learning path. SkillPilot distinguishes the lasting scope, the current step, and progress already achieved:
 
 1. **Base Curriculum (Level 1):** The selected base curriculum, such as “Gymnasium (DE),” provides the available learning goals.
-2. **Personal Curriculum (Level 2):** Federal state, school stage, subjects, and, where applicable, duration and course model determine the personal learning scope. This selection is made in the SkillPilot web app, not in the coach chat.
+2. **Personal Curriculum (Level 2):** Federal state, school stage, subjects, and, where applicable, duration and course model determine the personal learning scope. Choosing “All federal states” means learning with the shared course. This selection is made in the SkillPilot web app, not in the coach chat.
 3. **Learning Focus and Active Goal (Level 3):** A temporarily selected subset and exactly one current learning goal guide the ongoing work. The coach uses the options offered by the backend. Widening the focus requires consent; within confirmed plan-guided or autopilot learning, the next permitted goal can be selected automatically.
 4. **Learning Progress / Mastery (Level 4):** Progress is stored against stable learning-goal IDs and is retained when the view or focus changes.
 
@@ -128,7 +132,7 @@ This selection guides the coach’s regular learning recommendations. It reflect
 
 **Think for yourself. Get support. Explain it yourself.**
 
-![A student develops her solution: first the problem sketch, then her own attempt with a hint from the coach, finally an explanation to a classmate](learning-moment.png)
+![A student develops her solution: first the problem sketch, then her own attempt with a hint from the coach, finally an explanation to a classmate](learning-moment.webp)
 
 The moment of understanding belongs to the learner.
 
@@ -144,7 +148,7 @@ Work on a task provides evidence of whether a learning goal has been understood.
 
 This learning state is called **mastery**. Each learning goal has one outcome: achieved or not yet achieved. Assessment goals follow the same rule; a passed goal needs no additional qualification. Percentages for broader topics are weighted aggregates of achieved goals, not partial grades for individual goals. Orientation and memorization have their own completion rules (section 3.3).
 
-The stored learning state remains separate from complete dialogues and additional artifacts. Current completion displays can also count ordinary goals as complete within a scope when no open assessment or memory obligation in that scope still needs them. This derived credit is not an additional observed individual performance and does not store a mastery success of its own. Institutions may require evidence outside the learning-goal state; this does not create a second outcome per goal in SkillPilot.
+The stored learning state remains separate from complete dialogues and additional artifacts. A passed closing task or assessment can credit the learning goals it covers as complete. This credit is not an additional observed individual performance and does not store a mastery success of its own. A regular learning goal that neither an assessment nor a card deck covers must be achieved itself. Institutions may require evidence outside the learning-goal state; this does not create a second outcome per goal in SkillPilot.
 
 #### A Short Path from Feedback to Improvement
 
@@ -162,23 +166,21 @@ The path to a learning goal depends on what needs to be learned. SkillPilot comb
 - **Memorization:** Vocabulary, notation, or selected formulas are reviewed as needed.
 - **Independent application:** Practice and assessment tasks require independent work, for example on paper followed by a photo upload. The coach discusses and assesses solutions according to the requirements of each task.
 
-A **learning unit** connects these forms of learning, as the learning map in section 3.1 shows: the introduction provides orientation, learners work through the learning goals in conversation with the coach, and the tasks require independent application. Flashcards for a learning goal are added once that goal is complete. Prerequisites and the current learning state determine the next permitted step; there is no rigid sequence.
+A **building block** connects these forms of learning, as the learning map in section 3.1 shows: learners work through the learning goals in conversation with the coach, and the closing task requires independent application. Flashcards for a learning goal are added once that goal is complete. Prerequisites and the current learning state determine the next permitted step; there is no rigid sequence.
 
-**Orientation** opens a learning unit. The introduction shows what this part of the curriculum is about and what it is good for, and it is meant to spark curiosity. In the Cockpit in section 3.1 it asks how far a cart could have travelled when it is back at the same mark. An introduction does not test subject knowledge and fixes no direction: all the topic areas it names are learned. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
+**Orientation** comes at the beginning of a subject and of some topics. An introduction shows what this part of the curriculum is about and what it is good for, and it is meant to spark curiosity. In the Cockpit in section 3.1 it asks how far a cart could have travelled when it is back at the same mark. An introduction does not test subject knowledge and fixes no direction: all the topic areas it names are learned. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
 
 For content that needs to be memorized, **spaced repetition** complements work with explanations and tasks: the flashcard system (SRS) schedules when cards are reviewed, while the skill graph determines the next learning goals. Ordinary flashcard practice changes only the review schedule. Mastery of a memorization goal is derived from server-side card state and the separate **Verified Recall**, an unaided recall check. This distinction also remains visible in the Cockpit.
 
-**Practice and assessment tasks** lead to independent application. A task belongs to the unit of the learning goals it examines; upper-secondary education adds appropriate course and Abitur exam tasks. Their review status is part of the respective curriculum’s quality assurance. Further task formats, for example for programming, writing, or speaking, can be added.
+**Practice and assessment tasks** lead to independent application. Each building block ends with a task on exactly its own learning goals. In upper secondary, exam-style and Abitur tasks are added and, at the end, complete Abitur papers. Their review status is part of the relevant curriculum QA. Further task formats, such as for programming, writing, or speaking, can be added.
 
 Learners who already know the topic can go to the unit’s assessment goal and start an available assessment directly. Their performance provides the evidence. What a passed assessment establishes depends on the performance actually required and its assessment criteria. A written analysis, for example, does not establish that the learner carried out an experiment.
-
-A [new proposal](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) for completing whole learning units is under discussion; the product decision is pending, and until then the credit described here applies.
 
 ### 3.4 From Curriculum to Everyday Learning: Learning Plans and Coach Guidance
 
 **Your progress stays connected.**
 
-![The learner talks to the coach on her phone; SkillPilot connects learning-goal building blocks, recorded progress, and planning](learning-core.png)
+![The learner talks to the coach on her phone; SkillPilot connects learning-goal building blocks, recorded progress, and planning](learning-core.webp)
 
 The coach explains through conversation; SkillPilot keeps the curriculum, confirmed learning progress, and planning connected. It stores learning state, not the conversation.
 
@@ -186,13 +188,15 @@ A navigable curriculum does not yet answer the everyday question: **“What do I
 
 #### The Teacher Plans the Framework
 
-The **Personal Curriculum** defines which competencies belong to the selected educational context. The **learning plan** specifies which topics or groups of learning goals should be addressed within which periods. It complements the skill graph without replacing its goals or prerequisites. To work through an entire curriculum, the plan must cover its intended scope; completing a partial plan does not automatically mean completing the curriculum.
+The **Personal Curriculum** defines which competencies belong to the selected educational context. The **learning plan** specifies which topics or groups of learning goals should be addressed within which periods. It complements the skill graph without replacing its goals or prerequisites. To work through an entire curriculum, the plan must cover its intended scope; completing a partial plan does not automatically mean completing the curriculum. Instead of a schedule, a **learning focus** is also enough: freely chosen learning goals of one subject that someone concentrates on for a while, for example before a written exam.
 
-Under **“Course planning”**, teachers prepare learning sections, date ranges, buffer time, and milestones. Subject plans, for example for mathematics and physics, apply **together** but are evaluated **per subject**: each subject has its own daily or weekly target, and work ahead in one subject does not offset backlog in another. Switching the current subject does not deactivate another subject plan or impose an order such as “finish all of mathematics before physics.” Several plans of the same subject are merged; overlapping sections do not count the same goal twice. The learner chooses the time resolution in the Personal Curriculum learning configuration in the Cockpit.
+Under **“Plan courses”**, teachers create their courses. Everyone they enter gets a ready-made SkillPilot ID that is already set up for this course; all IDs can be printed on one page for handing out. Each course has three areas: the learners with their progress, the planning, and the learning goals. Courses, names, and plans stay in the teacher’s browser. A SkillPilot ID opens the complete learning record, so a teacher uses it only with the learner’s consent and, for minors, that of their parents.
 
-The **learner preview** shows each subject’s daily or weekly target and an outlook over the next seven calendar days before changes are applied; in weekly mode, entries are grouped by calendar week. It uses the same calculation as the Cockpit and chat. Dates are scheduled on weekdays from Monday to Friday. Goal counts describe the workload, not learning minutes. The teacher reviews scope and workload and adjusts the plan when necessary.
+Planning covers learning sections, date ranges, buffer time, and milestones. Subject plans, for example for mathematics and physics, apply **together** but are evaluated **per subject**: each subject has its own daily or weekly target, and work ahead in one subject does not offset backlog in another. Switching the current subject does not deactivate another subject plan or impose an order such as “finish all of mathematics before physics.” Several plans of the same subject are merged; overlapping sections do not count the same goal twice. The learner chooses the time resolution in the Personal Curriculum learning configuration in the Cockpit.
 
-Drafts initially remain on the planning device. Only explicit joint confirmation makes them effective for the learner; later draft edits do not silently alter ongoing learning. **Teaching coverage is not learner mastery:** recording “covered in class” does not establish individual competence.
+A teacher who supports someone with their own SkillPilot ID can apply the plan for that person. Before that, a **preview** shows each subject’s daily or weekly target and an outlook over the next seven calendar days; in weekly mode, entries are grouped by calendar week. It uses the same calculation as the Cockpit and chat. Dates are scheduled on weekdays from Monday to Friday. Goal counts describe the workload, not learning minutes. The teacher reviews scope and workload and adjusts the plan when necessary.
+
+Drafts initially remain on the planning device. Only explicit confirmation makes them effective for the learner; later draft edits do not silently alter ongoing learning. **Teaching coverage is not mastery:** recording “covered in class” does not establish individual competence.
 
 #### Daily and Weekly Resolution
 
@@ -203,16 +207,16 @@ Learners choose between **1 day** and **1 week**. This setting applies consisten
 
 The choice is saved for the SkillPilot ID; weekly resolution is the default. Switching changes the time frame of the evaluation while preserving plan dates and achieved learning progress.
 
-#### Plan Status in the Cockpit: Workload, Overall Progress, and Plan Balance
+#### Plan Status in the Cockpit: Workload, Learning Plan, and Plan Balance
 
-In plan mode, the Cockpit displays **two gauges with needles** for each subject. They bring together three different measures: the current workload, overall progress, and work ahead or backlog against the plan.
+In plan mode, the Cockpit displays **two gauges with needles** for each subject. They bring together three different measures: the current workload, progress in the learning plan, and work ahead or backlog against the plan.
 
-![Cockpit in weekly mode: Mathematics 10 of 10 this week, 10 of 364 overall and 2 ahead; Physics 12 of 12, 18 of 128 overall and 1 ahead](learning-plan-cockpit.en.png "width=360")
+![Plan status in the Cockpit in weekly view: Mathematics 2 of 4 this week, learning plan 83 of 108, 2 behind; Physics 2 of 2 this week, learning plan 46 of 55, 1 ahead](learning-plan-cockpit.en.png "width=360")
 
-*Weekly Cockpit view with example data: both weekly workloads are complete. The numbers above the right gauges show overall progress; the needles and short labels below them show work ahead. Physics is the current subject.*
+*Weekly view with example data: in Mathematics, half of the weekly workload is done, and there is a backlog of two learning goals. In Physics, the workload is complete and one learning goal is ahead. Mathematics is the current subject.*
 
 - **Current workload — “Today” or “This week”:** The left gauge shows the completed share as “x of y.” Work already done ahead of schedule counts toward it, so the display does not count only goals newly completed during this period.
-- **Overall progress — “Overall: x of y”:** The number above the right gauge counts all achieved atomic goals in the subject’s current Personal Curriculum, including goals completed before the learning plan began. Each goal counts once.
+- **Progress in the learning plan — “Learning plan: x of y”:** The number above the right gauge counts the achieved learning goals of this plan. With a learning focus it reads “Learning focus: x of y.” Below it, the Cockpit shows progress across the whole subject, including goals completed before the plan began. Each goal counts once.
 - **Plan balance — behind, on track, or ahead:** The right needle and the text below show progress against the subject plan. Work ahead is taken into account within the same subject.
 
 **A completed daily or weekly workload can coexist with older backlog.** Conversely, a currently unfinished workload alone does not create additional backlog. Subject balances remain separate. The active goal, offered subject switches, and expandable **“Plan details”** complete the overview. The Cockpit and coach use the same values calculated by SkillPilot.
@@ -228,18 +232,18 @@ With plan mode enabled and a valid learning session, SkillPilot handles the orga
 
 A status-only question does not start a new task; a requested pause remains a pause. If prerequisites or invalid planning block open goals, the coach reports the blockage instead of inventing a completed daily or weekly workload or a replacement duty. Plan corrections remain on the planning side. An expired learning session still requires a fresh start through SkillPilot; chat guidance does not extend the session.
 
-#### Example: Mathematics and Physics on the Same Day
+#### Example: Mathematics and Physics in One Week
 
-An **illustrative daily example**, not live data: in mathematics, 13 plan goals are scheduled through today and 9 progress-effective plan goals have been achieved; in physics, 10 are scheduled and 11 have been achieved. The **plan balance** also counts plan goals scheduled for later, but excludes goals already mastered when the plan was created. By contrast, “Overall: x of y” in the Cockpit covers all current atomic goals in the Personal Curriculum, including earlier achievements.
+The **example data** from the picture above: in mathematics, 87 plan goals are scheduled through the end of this week and 83 have been achieved; in physics, 45 are scheduled and 46 have been achieved. The **plan balance** also counts plan goals scheduled for later, but excludes goals already mastered when the plan was created. By contrast, progress across the whole subject includes those earlier achievements.
 
-| Subject | Daily workload | Additional plan status |
+| Subject | Weekly workload | Additional plan status |
 | --- | --- | --- |
-| Mathematics | 1 of 3 | 2 learning goals behind |
+| Mathematics | 2 of 4 | 2 learning goals behind |
 | Physics | 2 of 2 | 1 learning goal ahead |
 
-The two mathematics goals still open today and the additional backlog are shown separately. Work ahead in physics does **not** offset the mathematics backlog. “Ahead” describes the amount of progress, not mastery of every item scheduled earlier; earlier open goals remain available for goal selection.
+The two mathematics goals still open this week and the additional backlog are shown separately. Work ahead in physics does **not** offset the mathematics backlog. “Ahead” describes the amount of progress, not mastery of every item scheduled earlier; earlier open goals remain available for goal selection.
 
-On a weekly basis, the same rule applies to the amount due by the end of the current week, the weekly workload, and completions during that week, so the figures may differ. The coach names the active goal separately from plan status: **“Your active learning goal: …”**. Completing a daily or weekly workload does not prevent further learning.
+On a daily basis, the same rule applies to the amount due through today, the daily workload, and completions on that day, so the figures may differ. The coach names the active goal separately from plan status: **“Your active learning goal: …”**. Completing a daily or weekly workload does not prevent further learning.
 
 This turns the curriculum into a guided learning path: **The teacher is responsible for scope and timing, SkillPilot calculates the next permitted steps, the coach leads the dialogue, and the learner concentrates on learning.**
 
@@ -293,19 +297,21 @@ On import, existing source profiles and import timestamps can be retained as **p
 
 ## 5. The Foundation: Reviewed Learning Goals and Suitable Materials
 
-Protected data and traceable progress are one side of trust. Equally important is the quality of the goals on which the learning path is built. This section describes the review status achieved, the role of human trials, and the planned addition of further materials.
+Protected data and traceable progress are one side of trust. Equally important is the quality of the goals on which the learning path is built. This section describes the review status achieved, the role of human trials, and the choice of additional materials.
 
 ### 5.1 Current Focus: Gymnasium in Germany
 
 SkillPilot’s current development and content focus is **Gymnasium, Germany’s academic secondary school track, across all 16 federal states**. The shared “Gymnasium (DE)” entry provides access to subject-level skill graphs through state-specific mappings and views. Shared competencies are grouped by subject, while differences between state curricula, school stages, and course profiles remain represented. Shared learning goals are therefore maintained once rather than separately for every federal state; subject-specific improvements can benefit all state views built on those goals.
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7.** Machine quality assurance is complete for each subject’s current set of content goals. All five are maintained as shared subject curricula with state-specific mappings. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
+**Six subjects are fully developed: Mathematics, Physics, Chemistry, Biology, Economics, and Politics and Economics.** Each is maintained as a shared subject curriculum with mappings to the federal states and has three shared courses that are not tied to a federal state: up to grade 10, basic course, and advanced course. In every one of these subjects, all three have reached M9, the highest level of machine quality assurance. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
 
-Coverage and quality are reported by subject, year group, and federal state. The current subject coverage and quality evidence for the specific area selected are reported in the [Curriculum Directory](https://skillpilot.com/curricula) and the generated quality status.
+**Each federal state has views of its own with the learning goals of its curriculum.** In Biology, Economics, and Politics and Economics, they already consist largely of the building blocks of the shared courses. In Mathematics, Physics, and Chemistry, this step is still to come. M9 therefore applies to the shared courses and not automatically to the view of a federal state.
 
-The machine-readable maturity levels **M0 to M7** assess, among other things, graph integrity, federal-state coverage, route coverage, assessment-ready tasks, and memory-card traceability. A maturity level always applies only to the precisely named scope and content version. Equal maturity levels can therefore coexist with different breadths of subject development.
+Coverage and quality are reported by subject, year group, and federal state. The [Curriculum Directory](https://skillpilot.com/curricula) and the generated quality status show the current state of the area you choose.
 
-**M7 means fully completed machine quality assurance, not human approval.** In addition to continuing to meet M6, every current individual content goal (`curricularAtomic`) must satisfy all five gates:
+The machine-readable maturity levels range from **M0 to M9**. M0 to M7 examine the parts of a subject: sources, learning routes, learning goals, tasks, and flashcards. M8 and M9 examine the whole. A maturity level always applies only to the precisely named scope and content version.
+
+**M7 completes the review of the individual learning goals.** In addition to continuing to meet M6, every current individual content goal (`curricularAtomic`) must satisfy all five gates:
 
 - **D — Descriptions:** Two independent reviews with resolved decisions.
 - **P — Understanding profiles:** Reviewed requirements for what demonstrates understanding of a goal. This is curriculum QA, not a retrospective review of individual chat answers.
@@ -313,11 +319,21 @@ The machine-readable maturity levels **M0 to M7** assess, among other things, gr
 - **M — Memory:** A justified decision on whether any content needs to be memorized and, if so, which content.
 - **V — Visualizations:** A subject-specific AI image review of the current image with valid content bindings, or an explicitly permitted subject-specific exception.
 
-What counts is the **intersection of all five gates across the current goal set**, together with passed final validation checks and no open M7 blockers. Evidence is bound to the reviewed content and context; changes may require targeted re-review. The M7 status of the five subjects remains verifiable in the [quality report](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status/).
+What counts is the **intersection of all five gates across the current goal set**, together with passed final validation checks and no open M7 blockers. Evidence is bound to the reviewed content and context; changes may require targeted re-review.
 
-100% means complete coverage by this QA process, not guaranteed freedom from errors or demonstrated classroom effectiveness. The [quality and human-trial concept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial.en/) explains the binding rules.
+**M8 “The map stands”** goes to a course that is cut completely into building blocks, each with one idea and its own closing task, whose order works, and that an independent reviewer has read from beginning to end.
 
-**M7 is followed by two milestones for the whole.** A course reaches M8 “The map stands” when it is cut completely into building blocks, each with one idea and its own closing task, when its order works and when an independent reviewer has read it as a whole. M9 “The learning holds” is awarded to the single block first. Learners work through it with their prior knowledge and then solve unfamiliar problems on their own. Both milestones were decided on 17 December 2026, display and award are still to follow. The Linear Algebra course holds M8 under the criteria of 12 December 2026 (section 5.3). For the Gymnasium subjects, M8 and M9 are the development goal, and their blocks are being built first in Mathematics and Physics.
+**M9 “The learning holds”** is awarded to the single block first. For this it has been shown:
+
+- The path leads from existing knowledge to independent application.
+- Anyone who leaves out an indispensable part does not pass the closing task.
+- Its level has been compared with real published tasks, in upper secondary with Abitur tasks.
+- The block has been worked through in chat, with and without AutoPilot.
+- It was approved by a reviewer who took no part in building it.
+
+A course reaches M9 when it has M8, this holds for all its blocks, and the path through the whole course has been worked through as well. The [quality report](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status/) shows the current level of every course, and the [quality and human-trial concept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial.en/) explains the binding rules.
+
+**M9, too, is machine quality assurance, not human approval.** When a course is worked through, an AI model takes the learner’s role. The level means neither guaranteed freedom from errors nor demonstrated classroom effectiveness.
 
 **How the reviewed goals work in actual learning is tested separately.** **Curriculum Champions** contribute their subject expertise to this process:
 
@@ -335,29 +351,32 @@ The QA process covers more than curricula: the SkillPilot AI learning coach is c
 
 ### 5.2 One Goal, Different Approaches: Finding Suitable Materials
 
-A clearly described learning goal leaves room for the explanation or exercise that helps each person most. This is where the planned integration of additional materials comes in.
+A clearly described learning goal leaves room for the explanation or exercise that helps each person most. That is why additional materials can be added in SkillPilot.
 
 **One learning goal. Different ways to understand.**
 
-*Vision · in development*
+![A learner chooses between an explanation, an exercise, and a book; all three support the same learning-goal building block](learning-materials.webp)
 
-![A learner chooses between an explanation, an exercise, and a book; all three support the same learning-goal building block](learning-materials.png)
+**External learning materials are connected to the curriculum, not built into it.** A separate mapping layer connects explanations, tasks, simulations, and comics to suitable learning goals. The materials remain where they are already published. The shared competence structure remains independent of individual providers and resources.
 
-**External learning materials are connected to the curriculum, not built into it.** A separate mapping layer connects explanations, tasks, books, videos, and interactive resources to suitable learning goals and, through them, to learning plans. Materials can remain where they are already published. The shared competence structure remains independent of individual providers and resources.
+**Learners choose in SkillPilot which material packages they want to use.** The links then appear at the matching learning goal. Examples are [Physik Libre](https://physikbuch.schule/), PhET simulations, and resources from LEIFIphysik. Each package fits particular learning goals; none covers a whole subject. The mapping is made by SkillPilot and implies no partnership with the providers.
 
-**Teachers and learners should be able to select, combine, and switch suitable materials.** Teachers can contribute their subject expertise and pedagogical experience by selecting resources that fit their lessons and the needs of their learning group. At the same time, learners retain room for their own approaches and material choices. Teachers’ pedagogical design and learners’ independence complement each other.
+**Idea comics and learning goal books are open to everyone without signing in.** An [idea comic](https://skillpilot.com/comics) explains one basic idea in four pictures and comes with a worksheet to print. In the Cockpit it stands right beside its learning goal, without having to be chosen. A [learning goal book](https://skillpilot.com/lernzielbuch) collects the learning goals of a subject or course, to read in the browser and as a PDF; the PDFs for the Gymnasium subjects are in German. Both are open educational resources under CC BY 4.0.
 
 Selecting materials or switching providers changes neither curricular learning goals nor progress already recorded. The integration is optional; opening a resource is not evidence of competence. Free and paid resources use the same architectural framework. Selecting a resource grants neither additional usage rights nor automatic access to its contents by the AI.
 
 **SkillPilot aims to support the purposeful use of existing educational resources, not take them over.** OER initiatives, publishers, educational portals, and other contributors with relevant expertise should be able to map their materials to suitable learning goals without providing a complete progress-management system themselves. Making open educational resources accessible and helping people actually build skills belong together.
 
-The architectural framework is defined. The details of mappings and exchange formats are being explored with real resources and are intended to be developed together with the people who create and use those materials. We are starting with [**Physik Libre**](https://physikbuch.schule/). This starting point requires neither complete resource coverage nor an agreed partnership with the provider.
+Next, teachers should be able to put together materials that fit their lessons. We are developing mappings and exchange formats with real resources, together with the people who create and use those materials.
 
 *Further reading: [Content integration architecture](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/content-integration.en.md).*
 
-### 5.3 Outlook: Applying the Approach to Higher Education
+### 5.3 Beyond School
 
-A first higher-education course is built entirely with learning units: **Linear Algebra, aligned with MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), in German and English. The course comprises 21 learning units with 114 learning goals and 36 assessments and is the first offering to hold M8, under the criteria of 12 December 2026 (section 5.1). Its texts are written independently and link to the lectures without reproducing their material.
+Two courses show that the approach works beyond school. Both are available in German and English, and both have reached M9:
+
+- **Linear Algebra** is a university course aligned with MIT 18.06 ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), not affiliated with MIT. Its texts are written independently and link to the lectures without reproducing their material.
+- **Planck’s Radiation Law** is a bonus course after school physics. It leads from the Boltzmann factor to the radiation law.
 
 The repository also contains content for other school types, further higher-education curricula, and CEFR-based language learning. These illustrate how the approach transfers to other settings, but they are not the current development focus.
 
@@ -372,7 +391,7 @@ Bologna/EHEA sets the framework for **outcomes, transparency, recognition, and q
 
 **Better together. Join in.**
 
-![Curriculum Champion comic](../comic3/champion.en.png)
+![Curriculum Champion comic](../comic3/champion.en.jpg)
 
 Try it yourself, find the stumbling blocks, improve it together: feedback in the Cockpit is linked to the learning goal and reviewed during the next revision. Learners and Curriculum Champions bring the learning map into practice.
 
@@ -390,19 +409,24 @@ Good individual learning support should not depend on how much help parents can 
 
 **The long-term goal is age-appropriate learning support that is free for school students, including the AI it requires.** This needs suitable access arrangements and sustainable funding that does not depend on payments from families. The current trial access does not yet achieve that goal. Paid supplementary resources can remain an optional choice but must not become a prerequisite for a learning path that can be used free of charge.
 
-**The next step is practical exploration together with learners, teachers, and educational partners.** It can begin with interested adults using the current access and develop through collaboration with OER initiatives, out-of-school education providers, and learning mentors. Research partners can support the study of educational effectiveness; companies and foundations can contribute as development or funding partners. These possibilities do not imply any partnerships have already been agreed.
+**The next step is practical exploration together with learners, teachers, and educational partners.** It can begin with the access available today and develop through collaboration with OER initiatives, out-of-school education providers, and learning mentors. Research partners can support the study of educational effectiveness; companies and foundations can contribute as development or funding partners. These possibilities do not imply any partnerships have already been agreed.
 
 School-led use remains an important application and requires suitable access, including age-appropriate arrangements. Across the different learning settings, evaluation must establish whether SkillPilot improves understanding, independent problem solving, and lasting learning, and whether it effectively supports learners whose potential has previously been underestimated. Technical functionality, initial user experiences, and completed curriculum QA do not establish that evidence in advance.
 
-### Join the Beta: Claude or ChatGPT Desktop
+### Join the Beta: Claude or ChatGPT
 
-**SkillPilot itself is free. The Claude learning coach requires your own Claude Pro account; this beta route is open to anyone interested aged 18 or over.** That subscription is purchased separately from Anthropic. The age limit comes from the [requirements for personal Claude accounts](https://support.claude.com/en/articles/8114491-get-started-with-claude).
+**SkillPilot is free and in beta. To learn, you need your own account with the AI provider.**
 
-**Learning in Claude chat already works on your phone — including Voice Mode.** After working independently with pen and paper, you can photograph your solution with your phone, share it with the SkillPilot coach in chat, and discuss it. Typing, speaking, and showing your own work complement each other.
+- **Claude:** with a Claude Pro subscription, aged 18 or over. The age limit comes from the [requirements for personal Claude accounts](https://support.claude.com/en/articles/8114491-get-started-with-claude). You take out the subscription with Anthropic.
+- **ChatGPT Desktop (Beta):** in the app for Windows, aged 13 or over and, under 18, with your parents’ consent. Some countries set a higher minimum age. Your account must be able to add a marketplace there.
 
-The [5-minute Quickstart](https://skillpilot.com/quickstart/en) explains how to set up the Claude coach. In SkillPilot’s responsive web interface, you select your Personal Curriculum, view your progress, and start the learning session. **[Try it now](https://skillpilot.com/quickstart/en)** and help shape the beta.
+The [FAQ](https://skillpilot.com/faq) always shows which ways of access exist right now, including ChatGPT in the browser or on a phone.
 
-**SkillPilot is not tied to one particular AI.** Plugins and dedicated provider adapters connect the independent subject-matter core to each AI chat. Alongside the Claude beta, **ChatGPT Desktop (Beta)** is available through the [SkillPilot Git marketplace](https://github.com/enpasos/skillpilot-chatgpt-marketplace). Installation and learning start have been confirmed on Windows. Choose **ChatGPT Desktop** in SkillPilot, prepare its start message and send it in a new desktop chat. The [plugin guide](https://skillpilot.com/plugins#chatgpt-desktop) explains setup and updates. Browser and mobile ChatGPT access have not been confirmed for this route. Further integrations depend on suitable interfaces and reliably supported capabilities at the provider.
+**With Claude you can learn on your phone, too — including Voice Mode.** Work on a task yourself with pen and paper, photograph your solution with your phone, and discuss it with the coach in chat. Typing, speaking, and showing your own work complement each other.
+
+The [5-minute quickstart](https://skillpilot.com/quickstart/en) shows the setup. On skillpilot.com you choose your Personal Curriculum, see your progress, and start learning. **[Try it now](https://skillpilot.com/quickstart/en)** and help shape the beta.
+
+**SkillPilot is not tied to one particular AI.** Plugins and dedicated provider adapters connect the independent subject-matter core to each AI chat. The [plugin guide](https://skillpilot.com/plugins) explains setup and updates. Further integrations depend on suitable interfaces and reliably supported capabilities at the provider.
 
 **Initiator:** The organization behind SkillPilot is **enpasos GmbH**. We invite partners to develop SkillPilot further together — in subject content, teaching, and technology.
 

@@ -6,8 +6,8 @@ import '../../src/index.css'
 import '../../src/views/LearnerViewPresentation.css'
 import mathematicsCatalog from '../../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'
 import physicsCatalog from '../../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
-import mathematicsView from '../../../curricula/DE/Gymnasium/composition-views/mathematik/de-by-seki.view.json'
-import physicsView from '../../../curricula/DE/Gymnasium/composition-views/physik/de-by-seki.view.json'
+import mathematicsView from '../../../curricula/DE/Gymnasium/composition-views/mathematik/de-de-gk.view.json'
+import physicsView from '../../../curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-gk.view.json'
 import LearnerGoalNavigationMap from '../../src/components/learningUnitMap/LearnerGoalNavigationMap'
 import type { UiGoal } from '../../src/goalTypes'
 import { prepareLandscapeEntries } from '../../src/hooks/useLandscapes'
@@ -17,8 +17,8 @@ import { applyCompositionViewProjection } from '../../src/utils/compositionViewR
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../../src/utils/treeProjectionRuntime'
 
-// The learning map of the Whitepaper figures: Physics and Mathematics of the Bavarian lower
-// secondary stage, projected from the repository's catalogs and views the way the board-order
+// The learning map of the Whitepaper figures: Physics and Mathematics of the shared basic course,
+// which belongs to no federal state, projected from the repository's catalogs and views the way the board-order
 // report does it (scripts/reportBoardOrder.ts). No backend and no learner: the learning state is
 // the demonstration state that scripts/captureWhitepaperMap.ts names in the address.
 const query = new URLSearchParams(location.search)
