@@ -3,9 +3,11 @@ import { getPublicLandingCopy } from '../src/utils/publicLandingCopy'
 import { readFileSync } from 'node:fs'
 
 import {
+  roleAt,
   shouldRunApplicationCore,
   shouldRenderSessionSetup,
   shouldSyncRouteStateToUrl,
+  type AppRole,
 } from '../src/utils/rootRoutePolicy'
 
 assert.equal(
@@ -125,6 +127,24 @@ assert.equal(
   true,
   'an explicit learner URL must activate the application core',
 )
+
+// The address names the area. The teacher area needs accepted terms, the Cockpit needs the ID of a learner.
+for (const [pathname, role, termsAccepted, hasLearner, expected] of [
+  ['/trainer', null, true, false, 'trainer'],
+  ['/trainer/a-goal', 'learner', true, true, 'trainer'],
+  ['/trainer', 'learner', false, true, null],
+  ['/trainer', 'explorer', false, false, null],
+  ['/trainer', 'trainer', false, false, 'trainer'],
+  ['/learner', 'trainer', true, true, 'learner'],
+  ['/learner/a-goal', null, true, true, 'learner'],
+  ['/learner', 'trainer', true, false, 'trainer'],
+  ['/learner', null, true, false, null],
+  ['/', 'trainer', true, true, 'trainer'],
+  ['/explorer', 'trainer', true, true, 'trainer'],
+  ['/trainers', 'learner', true, true, 'learner'],
+] as [string, AppRole | null, boolean, boolean, AppRole | null][]) {
+  assert.equal(roleAt(pathname, role, { termsAccepted: () => termsAccepted, hasLearner: () => hasLearner }), expected, `${role} at ${pathname}`)
+}
 
 const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const appCoreSource = readFileSync(new URL('../src/hooks/useAppCore.ts', import.meta.url), 'utf8')

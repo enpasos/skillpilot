@@ -84,6 +84,18 @@ if (copy.ok) {
   assert.deepEqual(compareTeacherLearningPlanDraft(draft, copy.copy, storedPlan), { status: 'current', issue: null })
 }
 
+// A teacher who reads English sees the section by its English name. The stored plan keeps the name of the curriculum, so the
+// same plan is active in both languages, and taking it over does not turn that name into a title of its own.
+const englishGoals = new Map(goals).set('mechanics', { ...goals.get('mechanics')!, title: 'Mechanics', extendedData: { compositionMainTitle: 'Mechanik' } })
+const englishDraft = teacherCoursePlanFromStoredLearnerPlan({ ...input, goals: englishGoals })
+assert.deepEqual(englishDraft?.blocks, draft.blocks)
+const englishCopy = materializeLearnerLearningPlanCopy({ plan: draft, fallbackPlanLabel: 'Subject', goals: englishGoals })
+assert(englishCopy.ok && copy.ok)
+assert.deepEqual(englishCopy.copy.blocks, copy.copy.blocks)
+// A plan that an earlier version stored with the English name is the same plan as well.
+const storedInEnglish = { ...storedPlan, blocks: storedPlan.blocks.map((block) => block.kind === 'learning' ? { ...block, title: 'Mechanics' } : block) }
+assert.deepEqual(teacherCoursePlanFromStoredLearnerPlan({ ...input, goals: englishGoals, storedPlan: storedInEnglish })?.blocks, draft.blocks)
+
 const authoredTitle = teacherCoursePlanFromStoredLearnerPlan({
   ...input,
   storedPlan: { ...storedPlan, blocks: storedPlan.blocks.map((block) => (

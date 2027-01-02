@@ -181,6 +181,20 @@ const removeMatchingTrainerStudents = (storage: MutableStorage, skillpilotId: st
   }
 }
 
+/** A course that a teacher in this browser has set for the learner and that the server has not received yet (`trainerStorage`). */
+const removeMatchingTrainerSetup = (storage: MutableStorage, skillpilotId: string) => {
+  const key = 'skillpilot_trainer_setups'
+  try {
+    const value = JSON.parse(storage.getItem(key) ?? 'null') as unknown
+    if (!Array.isArray(value)) return
+    const retained = value.filter(entry => !Array.isArray(entry) || entry[0] !== skillpilotId)
+    if (retained.length === 0) storage.removeItem(key)
+    else if (retained.length !== value.length) storage.setItem(key, JSON.stringify(retained))
+  } catch {
+    // A malformed shared entry is not proven to belong to the deleted learner.
+  }
+}
+
 /**
  * Removes only browser state attributable to one successfully deleted learner.
  * Shared preferences and legal acceptance deliberately remain untouched.
@@ -206,6 +220,7 @@ export const clearDeletedLearnerBrowserState = (
   removeMatchingCampaignContext(local, id)
   removeMatchingCampaignEvents(local, id)
   removeMatchingTrainerStudents(local, id)
+  removeMatchingTrainerSetup(local, id)
 
   if (wasTabLearner) session.removeItem('skillpilot_id')
   if (session.getItem('skillpilot_id_unseen') === id) session.removeItem('skillpilot_id_unseen')

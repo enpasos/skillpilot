@@ -27,9 +27,9 @@ export const BACK_DESTINATIONS = {
   stats: { path: '/stats', label: { de: 'Statistik', en: 'Statistics' } },
   workbench: { path: '/workbench', label: { de: 'Workbench', en: 'Workbench' } },
   goalBook: { path: '/lernzielbuch', label: { de: 'Lernzielbuch', en: 'Learning goal book' } },
-  allClasses: { path: '/trainer', label: { de: 'Alle Klassen', en: 'All classes' } },
+  allClasses: { path: '/trainer', label: { de: 'Alle Kurse', en: 'All courses' } },
   cockpit: { path: '/learner', label: { de: 'Cockpit', en: 'Cockpit' } },
-  coursePlan: { path: '/trainer', label: { de: 'Kursplanung', en: 'Course plan' } },
+  course: { path: '/trainer', label: { de: 'Kurs', en: 'Course' } },
 } as const satisfies Record<string, BackDestination>
 
 export type BackDestinationKey = keyof typeof BACK_DESTINATIONS
@@ -41,8 +41,8 @@ export type BackDestinationKey = keyof typeof BACK_DESTINATIONS
 export const BACK_ORIGINS = {
   // The Cockpit, signed in or looking around without signing in.
   cockpit: { destination: 'cockpit', pathPatterns: ['/learner/:goalId?', '/explorer/:goalId?'] },
-  // The course planning of a class (`/trainer/…?view=plan`).
-  trainerCoursePlan: { destination: 'coursePlan', pathPatterns: ['/trainer/:goalId?'] },
+  // A page of a teacher's course, such as its plan (`/trainer?view=plan`).
+  trainerCoursePlan: { destination: 'course', pathPatterns: ['/trainer/:goalId?'] },
 } as const satisfies Record<string, { destination: BackDestinationKey; pathPatterns: readonly string[] }>
 
 export type BackOrigin = keyof typeof BACK_ORIGINS
@@ -95,12 +95,13 @@ export const BACK_LINK_PAGES: readonly BackLinkPage[] = [
   {
     route: '/trainer/:goalId?',
     parent: 'home',
-    note: 'The class list leads home; an open class leads to "Alle Klassen", a state of the page.',
+    note: 'The list of courses leads home; an open course leads to "Alle Kurse".',
   },
   {
     route: '/explorer/:goalId?',
     parent: 'home',
-    note: 'Looking around without signing in: the link stands at the top of the outline, as in the Cockpit.',
+    origins: ['trainerCoursePlan'],
+    note: 'Looking around without signing in: the link stands at the top of the outline, as in the Cockpit. A teacher goes back to the course.',
   },
 ]
 

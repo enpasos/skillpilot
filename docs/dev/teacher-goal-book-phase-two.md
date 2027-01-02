@@ -61,5 +61,6 @@ KI-generierte Zeitpläne bleiben vorerst zurückgestellt. Fachlicher Bezug:
   einen neuen Curriculum-QS-Lauf.
 
 Technischer Einstieg: `app/src/coursePlanTypes.ts`,
-`app/src/components/CoursePlanPilotView.tsx`, `CoursePlanLearningBook.tsx`,
-`CoursePlanTimeline.tsx` und `app/scripts/testTrainerCoursePlanUi.ts`.
+`app/src/components/CoursePlanPilotView.tsx`, `CoursePlanBlockForm.tsx`,
+`CoursePlanTimeline.tsx`, `trainer/CourseGoals.tsx` und
+`app/scripts/testTrainerCoursePlanUi.ts`.

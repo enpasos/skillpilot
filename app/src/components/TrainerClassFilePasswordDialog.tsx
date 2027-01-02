@@ -1,250 +1,62 @@
-import React from 'react'
-import { Eye, EyeOff, LockKeyhole, X } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
+import { isValidTrainerClassFilePassword } from '../utils/trainerClassFile'
+import type { TrainerClassFileCopy } from '../utils/trainerClassFileCopy'
+import './confirmModal.css'
 
-import {
-  isValidTrainerClassFilePassword,
-  MIN_TRAINER_CLASS_FILE_PASSWORD_LENGTH,
-} from '../utils/trainerClassFile'
-
-export interface TrainerClassFilePasswordDialogCopy {
-  exportTitle: string
-  exportDescription: string
-  importTitle: string
-  importDescription: string
-  passwordLabel: string
-  confirmPasswordLabel: string
-  passwordHint: string
-  passwordNotRecoverable: string
-  showPassword: string
-  hidePassword: string
-  passwordTooShort: string
-  passwordsMismatch: string
-  cancel: string
-  exportAction: string
-  importAction: string
-  encrypting: string
-  decrypting: string
-  close: string
-}
-
-interface TrainerClassFilePasswordDialogProps {
-  isOpen: boolean
+/** The password of a saved course: chosen twice before the file is written, asked for once before it is read. */
+export function TrainerClassFilePasswordDialog({ mode, fileName = '', busy, error, copy, onClose, onClearError, onSubmit }: {
   mode: 'export' | 'import'
   fileName?: string
   busy: boolean
   error: string
-  copy: TrainerClassFilePasswordDialogCopy
+  copy: TrainerClassFileCopy['dialog']
   onClose: () => void
   onClearError: () => void
   onSubmit: (password: string) => void
-}
-
-export const TrainerClassFilePasswordDialog: React.FC<
-  TrainerClassFilePasswordDialogProps
-> = ({
-  isOpen,
-  mode,
-  fileName,
-  busy,
-  error,
-  copy,
-  onClose,
-  onClearError,
-  onSubmit,
-}) => {
-  const dialogRef = React.useRef<HTMLDialogElement>(null)
-  const passwordRef = React.useRef<HTMLInputElement>(null)
-  const [password, setPassword] = React.useState('')
-  const [confirmation, setConfirmation] = React.useState('')
-  const [showPassword, setShowPassword] = React.useState(false)
-  const [validationError, setValidationError] = React.useState('')
-
-  React.useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (isOpen && !dialog.open) {
-      dialog.showModal()
-      window.requestAnimationFrame(() => passwordRef.current?.focus())
-    } else if (!isOpen && dialog.open) {
-      dialog.close()
-    }
-  }, [isOpen])
-
-  React.useEffect(() => {
-    setPassword('')
-    setConfirmation('')
-    setShowPassword(false)
-    setValidationError('')
-  }, [fileName, isOpen, mode])
-
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault()
-    if (!isValidTrainerClassFilePassword(password)) {
-      setValidationError(copy.passwordTooShort)
-      passwordRef.current?.focus()
-      return
-    }
-    if (mode === 'export' && password !== confirmation) {
-      setValidationError(copy.passwordsMismatch)
-      return
-    }
-    setValidationError('')
-    onSubmit(password)
+}) {
+  const dialog = useRef<HTMLDialogElement>(null), field = useRef<HTMLInputElement>(null), [opener] = useState(() => document.activeElement)
+  const [password, setPassword] = useState(''), [repeated, setRepeated] = useState(''), [isShown, setShown] = useState(false), [mistake, setMistake] = useState('')
+  const isNew = mode === 'export', trouble = mistake || error
+  useEffect(() => {
+    if (dialog.current && !dialog.current.open) dialog.current.showModal()
+    field.current?.focus()
+    return () => { if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true }) }
+  }, [opener])
+  const change = (set: (value: string) => void) => (value: string) => {
+    set(value)
+    setMistake('')
+    onClearError()
   }
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    const found = !isValidTrainerClassFilePassword(password) ? copy.passwordTooShort : isNew && password !== repeated ? copy.passwordsMismatch : ''
+    setMistake(found)
+    if (found) field.current?.focus()
+    else onSubmit(password)
+  }
+  const input = { type: isShown ? 'text' : 'password', disabled: busy, maxLength: 256, autoComplete: isNew ? 'new-password' : 'off', 'aria-invalid': trouble ? true : undefined, 'aria-describedby': trouble ? 'course-file-trouble' : isNew ? 'course-file-hint' : undefined } as const
 
-  const visibleError = validationError || error
-  const description = mode === 'export'
-    ? copy.exportDescription
-    : copy.importDescription.replace('{{fileName}}', fileName || '')
-
-  return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="trainerClassFileDialogTitle"
-      aria-describedby="trainerClassFileDialogDescription"
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-border-color bg-sidebar-bg p-0 text-text-primary shadow-2xl backdrop:bg-black/60"
-      onCancel={(event) => {
-        event.preventDefault()
-        if (!busy) onClose()
-      }}
-      onClose={() => {
-        if (isOpen && !busy) onClose()
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget && !busy) onClose()
-      }}
-    >
-      <form onSubmit={handleSubmit} noValidate>
-        <div className="flex items-start justify-between gap-4 border-b border-border-color px-5 py-4">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 rounded-full bg-sky-100 p-2 text-sky-700 dark:bg-sky-900/40 dark:text-sky-200">
-              <LockKeyhole size={18} />
-            </span>
-            <div>
-              <h2 id="trainerClassFileDialogTitle" className="text-lg font-semibold">
-                {mode === 'export' ? copy.exportTitle : copy.importTitle}
-              </h2>
-              <p
-                id="trainerClassFileDialogDescription"
-                className="mt-1 text-sm leading-relaxed text-text-secondary"
-              >
-                {description}
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={busy}
-            className="rounded-full p-1.5 text-text-secondary transition-colors hover:bg-slate-200 hover:text-text-primary disabled:opacity-50 dark:hover:bg-slate-800"
-            title={copy.close}
-            aria-label={copy.close}
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="space-y-4 px-5 py-4">
-          <div>
-            <label htmlFor="trainerClassFilePassword" className="text-sm font-semibold">
-              {copy.passwordLabel}
-            </label>
-            <div className="mt-1 flex gap-2">
-              <input
-                ref={passwordRef}
-                id="trainerClassFilePassword"
-                name="trainer-class-file-password"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(event) => {
-                  setPassword(event.target.value)
-                  setValidationError('')
-                  onClearError()
-                }}
-                disabled={busy}
-                minLength={MIN_TRAINER_CLASS_FILE_PASSWORD_LENGTH}
-                maxLength={256}
-                autoComplete={mode === 'export' ? 'new-password' : 'off'}
-                aria-invalid={visibleError ? true : undefined}
-                aria-describedby={visibleError ? 'trainerClassFileDialogError' : 'trainerClassFilePasswordHint'}
-                className="min-h-11 min-w-0 flex-1 rounded-lg border border-border-color bg-input-bg px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(current => !current)}
-                disabled={busy}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border-color text-text-secondary transition-colors hover:border-sky-400 hover:text-text-primary disabled:opacity-50"
-                title={showPassword ? copy.hidePassword : copy.showPassword}
-                aria-label={showPassword ? copy.hidePassword : copy.showPassword}
-              >
-                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-              </button>
-            </div>
-            <p id="trainerClassFilePasswordHint" className="mt-1 text-xs text-text-secondary">
-              {copy.passwordHint}
-            </p>
-          </div>
-
-          {mode === 'export' && (
-            <div>
-              <label htmlFor="trainerClassFilePasswordConfirmation" className="text-sm font-semibold">
-                {copy.confirmPasswordLabel}
-              </label>
-              <input
-                id="trainerClassFilePasswordConfirmation"
-                name="trainer-class-file-password-confirmation"
-                type={showPassword ? 'text' : 'password'}
-                value={confirmation}
-                onChange={(event) => {
-                  setConfirmation(event.target.value)
-                  setValidationError('')
-                  onClearError()
-                }}
-                disabled={busy}
-                minLength={MIN_TRAINER_CLASS_FILE_PASSWORD_LENGTH}
-                maxLength={256}
-                autoComplete="new-password"
-                aria-invalid={visibleError ? true : undefined}
-                className="mt-1 min-h-11 w-full rounded-lg border border-border-color bg-input-bg px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
-              />
-            </div>
-          )}
-
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
-            {copy.passwordNotRecoverable}
-          </p>
-
-          {visibleError && (
-            <p
-              id="trainerClassFileDialogError"
-              role="alert"
-              className="text-sm font-semibold text-rose-600 dark:text-rose-300"
-            >
-              {visibleError}
-            </p>
-          )}
-        </div>
-
-        <div className="flex flex-col-reverse gap-2 border-t border-border-color px-5 py-4 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={busy}
-            className="min-h-10 rounded-full border border-border-color px-5 py-2 text-sm font-semibold text-text-secondary transition-colors hover:border-sky-400 hover:text-text-primary disabled:opacity-50"
-          >
-            {copy.cancel}
-          </button>
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-10 rounded-full border border-sky-500 bg-sky-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-sky-500 disabled:cursor-wait disabled:opacity-60"
-          >
-            {busy
-              ? mode === 'export' ? copy.encrypting : copy.decrypting
-              : mode === 'export' ? copy.exportAction : copy.importAction}
-          </button>
-        </div>
-      </form>
-    </dialog>
-  )
+  return <dialog ref={dialog} className="confirm-modal" aria-labelledby="course-file-title" aria-describedby="course-file-text" onCancel={event => { event.preventDefault(); onClose() }}
+    onClick={event => { if (event.target === event.currentTarget) onClose() }}>
+    <form onSubmit={submit} noValidate>
+      <h2 id="course-file-title">{isNew ? copy.exportTitle : copy.importTitle}</h2>
+      <p id="course-file-text" className="confirm-modal-text">{isNew ? copy.exportDescription : copy.importDescription.replace('{{fileName}}', fileName)}</p>
+      <div className="confirm-modal-field">
+        <label htmlFor="course-file-password">{copy.passwordLabel}</label>
+        <input ref={field} id="course-file-password" {...input} value={password} onChange={event => change(setPassword)(event.target.value)} />
+        <button type="button" disabled={busy} aria-label={isShown ? copy.hidePassword : copy.showPassword} title={isShown ? copy.hidePassword : copy.showPassword} onClick={() => setShown(!isShown)}>{isShown ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}</button>
+      </div>
+      {isNew && <div className="confirm-modal-field">
+        <label htmlFor="course-file-repeated">{copy.confirmPasswordLabel}</label>
+        <input id="course-file-repeated" {...input} value={repeated} onChange={event => change(setRepeated)(event.target.value)} />
+      </div>}
+      {isNew && <p id="course-file-hint" className="confirm-modal-text">{copy.passwordHint}</p>}
+      {trouble && <p id="course-file-trouble" className="confirm-modal-trouble" role="alert">{trouble}</p>}
+      <div className="confirm-modal-actions">
+        <button type="button" disabled={busy} onClick={onClose}>{copy.cancel}</button>
+        <button type="submit" data-confirm="do" disabled={busy}>{busy ? isNew ? copy.encrypting : copy.decrypting : isNew ? copy.exportAction : copy.importAction}</button>
+      </div>
+    </form>
+  </dialog>
 }

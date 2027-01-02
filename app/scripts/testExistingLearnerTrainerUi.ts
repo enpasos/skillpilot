@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 import { chromium, type Browser, type Download } from 'playwright'
 
+import { learnerPlanStatus } from './fixtures/learnerPlanStatus'
 import { startViteTestServer } from './viteTestServer'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
 import { getTeacherCoursePlanStorageId } from '../src/utils/teacherCoursePlanContext'
@@ -334,20 +335,36 @@ try {
     }
     if (pathname === `/api/ui/learners/${learnerId}/planning-scope`) {
       const requestUrl = new URL(request.url())
-      assert.equal(requestUrl.searchParams.get('landscapeId'), 'math')
+      const landscapeId = requestUrl.searchParams.get('landscapeId')
+      assert.ok(landscapeId === 'math' || landscapeId === 'physics')
       assert.equal(requestUrl.searchParams.has('scopeGoalId'), false)
+      const scopeAtomicGoalIds = landscapeId === 'math' ? mathAtomicGoalIds : ['physics-root']
+      const masteredAtomicGoalCount = landscapeId === 'math' ? 206 : 0
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
         headers: { 'Cache-Control': 'no-store' },
         body: JSON.stringify({
           curriculumId: 'root',
-          landscapeId: 'math',
-          scopeAtomicGoalIds: mathAtomicGoalIds,
-          totalAtomicGoalCount: 259,
-          masteredAtomicGoalCount: 206,
-          openAtomicGoalIds: mathAtomicGoalIds.slice(206),
+          landscapeId,
+          scopeAtomicGoalIds,
+          totalAtomicGoalCount: scopeAtomicGoalIds.length,
+          masteredAtomicGoalCount,
+          openAtomicGoalIds: scopeAtomicGoalIds.slice(masteredAtomicGoalCount),
           capturedAt: '2026-09-01T06:00:00.000Z',
+        }),
+      })
+      return
+    }
+    if (pathname === `/api/ui/learners/${learnerId}/learning-plans`) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          asOf: '2026-09-01',
+          followLearningPlans: false,
+          status: learnerPlanStatus('2026-09-01', [], { followLearningPlans: false }),
+          plans: [],
         }),
       })
       return
@@ -355,10 +372,23 @@ try {
     await route.fulfill({ status: 404, body: '' })
   })
 
+  const course = (name: string) => page.getByRole('button', { name: `Kurs ${name} öffnen`, exact: true })
+  const tab = (name: string) => page.getByRole('navigation', { name: 'Bereiche des Kurses', exact: true }).getByRole('button', { name, exact: true })
+  const openCourse = async (name: string) => {
+    await course(name).click()
+    await page.getByRole('heading', { name, level: 1, exact: true }).waitFor()
+  }
+  const removeCourse = async (name: string) => {
+    await page.getByRole('button', { name: 'Löschen', exact: true }).click()
+    await page.getByRole('dialog', { name: `Kurs „${name}“ löschen?`, exact: true }).getByRole('button', { name: 'Löschen', exact: true }).click()
+    await page.getByRole('heading', { name: 'Deine Kurse', exact: true }).waitFor()
+    assert.equal(await course(name).count(), 0)
+  }
+
   await page.goto(`${server.baseUrl}/scripts/fixtures/existingLearnerTrainerUi.html`)
-  await page.getByRole('heading', { name: 'Kursorganisation', exact: true }).waitFor()
-  await page.getByText('Direkte Einzelbetreuung', { exact: true }).waitFor()
-  assert.equal(await page.getByText('Alte Serverkarte', { exact: true }).count(), 0)
+  await page.getByRole('heading', { name: 'Deine Kurse', exact: true }).waitFor()
+  await course('Direkte Einzelbetreuung').waitFor()
+  assert.equal(await page.getByText('Alte Serverkarte').count(), 0)
   const browserState = await page.evaluate(() => ({
     classes: JSON.parse(localStorage.getItem('skillpilot_classes') ?? '[]'),
     workspace: localStorage.getItem('skillpilot_teacher_workspace_v1'),
@@ -373,11 +403,10 @@ try {
   assert.equal(browserState.pending, null)
   assert.deepEqual(Object.keys(browserState.coursePlans.plansByClassId), [mathCoursePlanId])
 
-  await page.getByText('Direkte Einzelbetreuung', { exact: true }).click()
-  await page.getByText('Diese Lehreransicht liest Lernstand und Personalisierung.', { exact: false }).waitFor()
-  await page.getByRole('button', { name: /Alle Klassen/u }).click()
-  await page.getByText('Zweite Einzelbetreuung', { exact: true }).click()
-  await page.getByText('Diese Lehreransicht liest Lernstand und Personalisierung.', { exact: false }).waitFor()
+  await openCourse('Direkte Einzelbetreuung')
+  assert.equal(await tab('Lernende').getAttribute('aria-current'), 'page')
+  await page.getByRole('button', { name: 'Alle Kurse', exact: true }).click()
+  await openCourse('Zweite Einzelbetreuung')
   await page.waitForFunction(({ storedClassId, expectedConfig }) => {
     const classes = JSON.parse(localStorage.getItem('skillpilot_classes') ?? '[]') as Array<{
       id: string
@@ -386,29 +415,23 @@ try {
     return JSON.stringify(classes.find((item) => item.id === storedClassId)?.personalConfig)
       === JSON.stringify(expectedConfig)
   }, { storedClassId: secondClassId, expectedConfig: secondRefreshedPersonalConfig })
-  assert.equal(
-    await page.getByLabel('Fachansicht').locator('option:checked').textContent(),
-    'Chemie',
-    'switching between existing-learner courses must use the newly opened course root closure',
-  )
-  await page.getByRole('button', { name: /Alle Klassen/u }).click()
-  await page.getByText('Zweite Einzelbetreuung', { exact: true })
-    .locator('xpath=../..')
-    .getByTitle('Klasse löschen')
-    .click()
-  await page.getByRole('heading', { name: 'Klasse löschen', exact: true }).waitFor()
-  await page.getByRole('button', { name: 'Löschen', exact: true }).click()
-  await page.getByText('Zweite Einzelbetreuung', { exact: true }).waitFor({ state: 'detached' })
-  await page.getByText('Direkte Einzelbetreuung', { exact: true }).click()
-  await page.getByText('Diese Lehreransicht liest Lernstand und Personalisierung.', { exact: false }).waitFor()
-  await page.getByRole('button', { name: 'Planung', exact: true }).click()
-  await page.getByRole('heading', { name: 'Planabschnitte', exact: true }).waitFor()
-  assert.equal(await page.getByRole('button', { name: 'Plan bearbeiten', exact: true }).getAttribute('aria-current'), 'page')
-  await page.getByRole('button', { name: 'Lernfortschritt', exact: true }).click()
-  const progressPanel = page.getByTestId('course-plan-learner-progress')
-  await progressPanel.getByText('206 von 259 Lernzielen abgeschlossen', { exact: true }).waitFor()
-  assert.equal(await progressPanel.getByRole('checkbox').count(), 0)
+  // What the server does not tell is named and never looks like nothing learned.
+  await page.getByText('Der Lernstand ist gerade nicht erreichbar.', { exact: true }).waitFor()
+  // The learning goals come from the curriculum of the course that was opened last.
+  await tab('Lernziele').click()
+  await page.getByRole('heading', { name: 'Chemie-Ziel', exact: true }).waitFor()
+  await removeCourse('Zweite Einzelbetreuung')
+  await openCourse('Direkte Einzelbetreuung')
+  await tab('Planung').click()
+  const planning = page.getByTestId('trainer-course-plan-view')
+  await planning.getByTestId('course-plan-block').getByText('53 Lernziele', { exact: true }).waitFor()
+  assert.equal(await tab('Planung').getAttribute('aria-current'), 'page')
+  assert.equal(await planning.getByRole('checkbox').count(), 0)
   assert.equal(await page.getByRole('button', { name: 'Stand bis heute vollständig nachgetragen', exact: true }).count(), 0)
+  // Above the plan of one subject stands what all subjects of the ID have on the server. Nothing is handed over by itself.
+  const allSubjects = page.getByTestId('trainer-learning-plan-activation')
+  await allSubjects.getByRole('button', { name: 'Fachplan bearbeiten: Mathematik', exact: true }).getByText('Bereit zur Aktivierung', { exact: true }).waitFor()
+  await allSubjects.getByRole('button', { name: 'Fachplan bearbeiten: Physik', exact: true }).getByText('Noch kein Plan', { exact: true }).waitFor()
 
   const storedDirectPlan = await page.evaluate((storageId) => {
     const store = JSON.parse(localStorage.getItem('skillpilot_teacher_course_plans_v1') ?? '{}')
@@ -426,7 +449,7 @@ try {
 
   await page.locator('summary[aria-label="Weitere Aktionen"]').click()
   const downloadPromise = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Plan exportieren', exact: true }).click()
+  await page.getByRole('button', { name: /^Plan exportieren/u }).click()
   const exportedPlan = await readDownload(await downloadPromise)
   assert.equal(exportedPlan.includes('planningBaseline'), false)
   assert.equal(exportedPlan.includes('openAtomicGoalIds'), false)
@@ -437,6 +460,14 @@ try {
   assert.equal(parsedExport.semantics.learnerDerivedPlanningBaselineIncluded, false)
   assert.equal(parsedExport.semantics.teacherEnteredFreeTextExportedUnchanged, true)
   assert.equal('learnerDataIncluded' in parsedExport.semantics, false)
+
+  await tab('Lernende').click()
+  const learners = page.getByRole('region', { name: 'Lernende', exact: true })
+  await learners.getByRole('button', { name: /^Mathematik/u }).getByText('206 von 259 Lernzielen', { exact: true }).waitFor()
+  assert.equal(await learners.getByRole('checkbox').count(), 0)
+  assert.equal(await learners.getByRole('button', { name: /dazunehmen|austeilen/u }).count(), 0, 'a course with an own ID is for one person')
+  assert.deepEqual(await learners.getByRole('listitem').locator('strong').allTextContents(), ['Mathematik', 'Physik'],
+    'the progress of every subject of the ID is shown')
 
   const planningScopeCacheModes = await page.evaluate((pathname) => {
     const trackedWindow = window as typeof window & {
@@ -452,13 +483,15 @@ try {
     'planning-scope reads must bypass browser caches',
   )
 
-  await page.getByRole('button', { name: 'Lernziele', exact: true }).click()
+  await tab('Lernziele').click()
   await page.waitForURL((url) => !url.searchParams.has('view'))
-  const subjectSelect = page.getByLabel('Fachansicht')
-  await subjectSelect.waitFor({ state: 'visible' })
-  assert.deepEqual(await subjectSelect.locator('option').allTextContents(), ['Mathematik', 'Physik'])
-  await subjectSelect.selectOption('physics')
+  await page.getByRole('heading', { name: 'Mathematik-Ziel', exact: true }).waitFor()
+  const subjects = page.getByRole('group', { name: 'Fächer', exact: true }).getByRole('button')
+  assert.deepEqual(await subjects.evaluateAll((buttons) => buttons.map((button) => button.lastChild?.textContent)), ['Mathematik', 'Physik'],
+    'the learning goals of every subject of the ID can be opened')
+  await subjects.filter({ hasText: 'Physik' }).click()
   await page.getByRole('heading', { name: 'Physik-Ziel', exact: true }).waitFor()
+  assert.equal(await page.getByRole('button', { name: /Lernfokus/u }).count(), 0, 'only the learner sets the focus of an own ID')
 
   assert.equal(requests.some((request) => request.pathname.endsWith('/planned')), false)
   assert.equal(requests.some((request) => request.pathname.includes('teacher-supervision')), false)
@@ -475,27 +508,34 @@ try {
     masteryCacheModes.length > 0 && masteryCacheModes.every((cache) => cache === 'no-store'),
     'direct-ID mastery reads must bypass browser caches',
   )
-  assert.equal(browserErrors.length, 0, `browser errors:\n${browserErrors.join('\n')}`)
 
-  await page.getByRole('button', { name: /Alle Klassen/u }).click()
-  await page.getByRole('heading', { name: 'Kursorganisation', exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Alle Kurse', exact: true }).click()
   delayNextProfileRequest = true
-  await page.getByText('Direkte Einzelbetreuung', { exact: true }).click()
+  await openCourse('Direkte Einzelbetreuung')
   await delayedProfileRequested
-  await page.getByRole('button', { name: /Alle Klassen/u }).click()
-  await page.getByTitle('Klasse löschen').click()
-  await page.getByRole('heading', { name: 'Klasse löschen', exact: true }).waitFor()
-  await page.getByRole('button', { name: 'Löschen', exact: true }).click()
-  await page.getByText('Noch keine Klassen angelegt. Starte jetzt!', { exact: true }).waitFor()
+  await removeCourse('Direkte Einzelbetreuung')
+  await page.getByRole('list', { name: 'So geht es los', exact: true }).waitFor()
 
+  const lateProfile = page.waitForResponse((response) => new URL(response.url()).pathname === `/api/ui/learners/${learnerId}`)
   releaseDelayedProfileResponse?.()
-  await page.waitForTimeout(100)
+  await (await lateProfile).finished()
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
   assert.deepEqual(
     await page.evaluate(() => JSON.parse(localStorage.getItem('skillpilot_classes') ?? '[]')),
     [],
     'a late profile response must never resurrect a deleted direct-ID class',
   )
-  assert.equal(await page.getByText('Direkte Einzelbetreuung', { exact: true }).count(), 0)
+  assert.equal(await page.getByText('Direkte Einzelbetreuung').count(), 0)
+  assert.deepEqual(
+    await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('skillpilot_teacher_course_plans_v1') ?? '{}').plansByClassId ?? {})),
+    [],
+    'a deleted course takes its plan along',
+  )
+
+  // This edition offers the way to an own ID, see testExistingLearnerDisabledUi.ts for the other one.
+  await page.getByRole('button', { name: 'Kurs anlegen', exact: true }).click()
+  await page.getByTestId('trainer-linked-learner').waitFor()
+  assert.equal(browserErrors.length, 0, `browser errors:\n${browserErrors.join('\n')}`)
 
   await context.close()
 } finally {

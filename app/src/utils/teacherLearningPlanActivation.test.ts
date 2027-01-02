@@ -365,6 +365,17 @@ assert.equal(examOnlyLocalSubject.copy?.atomicGoalCount, 0,
   'activating exam scope does not manufacture scheduled work')
 assert.deepEqual(teacherLearningPlanActivationRequest('2026-09-04', [examOnlyLocalSubject]).plans[0]?.blocks,
   [examTopicBlock], 'milestone-only activation preserves the exact selected topics without generating preparation')
+{ // A plan made for the basic course is handed over with the sections of the advanced course that the subject is now.
+  const sectionAt = (course: string) => `composition:physics-${course}:structure:physics-${course}-fields`, [topic] = examOnlyEntries[0].goals
+  const advanced = [{ ...examOnlyEntries[0], goals: [{ ...topic, id: sectionAt('lk'), title: 'Felder', contains: examTopicBlock.goalIds, type: 'cluster' as const }, ...examOnlyEntries[0].goals] }]
+  const plan = reviseTeacherCoursePlan(examOnlyPlan, { changedOn: '2026-09-04', recordedAt: '2026-09-04T08:02:00.000Z', blocks: [{ id: 'fields', kind: 'learning', goalId: sectionAt('gk'), startDate: '2026-09-07', endDate: '2026-09-18' }] })
+  assert(plan && saveTeacherCoursePlan(plan, storage).ok)
+  const subject = await loadTeacherLearningPlanActivationSubject({ ...examOnlyContext, landscapeEntries: advanced, serverPlan: null, storage })
+  assert.deepEqual([subject.status, subject.copy?.blocks[0]], ['ready', { ...plan.blocks[0], goalId: sectionAt('lk'), title: 'Felder', atomicGoalIds: examTopicBlock.goalIds }])
+  // The draft of this browser is still the same, so nobody is told that it has changed meanwhile.
+  assert.equal(teacherLearningPlanDraftsMatch([subject], storage), true)
+  assert.equal(saveTeacherCoursePlan(selectedExamPlan, storage).ok, true)
+}
 const examOnlyStoredSubject = await loadTeacherLearningPlanActivationSubject({
   ...examOnlyContext, serverPlan: examOnlyServer, storage: { getItem: () => null },
 })

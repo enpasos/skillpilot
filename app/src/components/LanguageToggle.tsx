@@ -9,6 +9,7 @@ export const LanguageToggle: React.FC<{ onChoose?: (language: 'de' | 'en') => vo
     return (
         <div className="flex bg-gray-200 dark:bg-slate-800 rounded-lg p-1">
             <button
+                data-language="de"
                 onClick={() => choose('de')}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${language === 'de'
                         ? 'bg-white dark:bg-slate-600 text-slate-800 dark:text-white shadow-sm'
@@ -18,6 +19,7 @@ export const LanguageToggle: React.FC<{ onChoose?: (language: 'de' | 'en') => vo
                 DE
             </button>
             <button
+                data-language="en"
                 onClick={() => choose('en')}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${language === 'en'
                         ? 'bg-white dark:bg-slate-600 text-slate-800 dark:text-white shadow-sm'

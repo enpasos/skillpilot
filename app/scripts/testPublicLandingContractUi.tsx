@@ -66,10 +66,11 @@ const panelTestIds = [
 
 const callbackActions: Array<{
   actionTestId: string
-  role: LandingRole
+  /** The role that the button gives before the terms are accepted. Nobody is a teacher until then. */
+  role: LandingRole | null
 }> = [
   { actionTestId: 'public-landing-action-learning', role: 'learner' },
-  { actionTestId: 'public-landing-action-course-planning', role: 'trainer' },
+  { actionTestId: 'public-landing-action-course-planning', role: null },
 ]
 
 /** In the order of `landingPillLabels`. The first two are the buttons of the story, the last one is a box among the courses. */
@@ -1259,8 +1260,8 @@ try {
           (window as Window & { __sessionSetupRoleProbe?: LandingRole[] })
             .__sessionSetupRoleProbe ?? []
         )))],
-        [role],
-        `${language}: ${actionTestId} selects only the intended ${role} handler`,
+        role ? [role] : [],
+        `${language}: ${actionTestId} selects only the intended handler`,
       )
       assert.equal(
         termsPage.url(),

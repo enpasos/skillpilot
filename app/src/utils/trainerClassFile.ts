@@ -454,3 +454,15 @@ export const classifyTrainerClassFileContent = (
   }
   return { kind: 'legacy', session: sanitizeLocalTrainerClassSession(parsed) }
 }
+
+/** Hands the protected file to the browser. Its name says nothing about the course. */
+export const downloadTrainerClassFile = (content: string) => {
+  const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }))
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = `skillpilot-class-${new Date().toISOString().slice(0, 10)}${TRAINER_CLASS_FILE_EXTENSION}`
+  document.body.appendChild(anchor)
+  anchor.click()
+  anchor.remove()
+  URL.revokeObjectURL(url)
+}

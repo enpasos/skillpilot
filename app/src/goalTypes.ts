@@ -22,9 +22,17 @@ export interface NavigationSource { id: string; title: string; kind: 'canonicalS
  */
 export const MOVED_TASK_RANK: unique symbol = Symbol('movedTaskRank')
 
+/**
+ * A section that the same rule left without a goal, so that no tree shows it. The planning of a teacher keeps it with
+ * the tasks it held, because an older plan can still name it (`utils/trainerTree.ts`). Runtime-only data as well.
+ */
+export const FORMER_SECTION: unique symbol = Symbol('formerSection')
+
 export interface UiGoal {
   /** Set only by the task placement on the learner's tree: see `MOVED_TASK_RANK`. */
   [MOVED_TASK_RANK]?: number
+  /** Set only by the trees of the teacher area: see `FORMER_SECTION`. */
+  [FORMER_SECTION]?: true
   /** Explicit canonicalSubtree references in this composition placement. */
   compositionSubtrees?: { id: string; title: string }[]
   /** Sources of a child placed directly here by the learner navigation projection. */
@@ -99,6 +107,17 @@ function demandLevelToNumber(level: string): number {
   if (level === 'AB3') return 3
   const parsed = Number(level)
   return Number.isFinite(parsed) ? Number(parsed) : 2
+}
+
+/**
+ * The title in the language of the curriculum, also where the tree shows a section by its English name. The stored plan of
+ * a learner takes this one, because its learner may read another language than the teacher.
+ */
+export function sourceTitle(goal: UiGoal): string
+export function sourceTitle(goal: UiGoal | undefined): string | undefined
+export function sourceTitle(goal: UiGoal | undefined) {
+  const title = goal?.extendedData?.compositionMainTitle
+  return typeof title === 'string' ? title : goal?.title
 }
 
 export function convertLearningGoal(

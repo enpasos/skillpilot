@@ -24,6 +24,7 @@ import { resolveMarkState } from '../components/goalKindMarks'
 import { buildTreeCompletionProgressMap } from '../utils/treeCompletionProgress'
 import { InfoModal } from '../components/InfoModal'
 import { BackLink } from '../components/BackLink'
+import { useBackOrigin } from '../hooks/useBackOrigin'
 import { LogoutButton } from '../components/LogoutButton'
 import { LearnerDataManagementDialog } from '../components/LearnerDataManagementDialog'
 import { GoalCard } from '../components/GoalCard'
@@ -635,6 +636,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   const runtimeCatalogState = useRuntimeCurriculumCatalog()
   const t = useTranslation();
   const location = useLocation()
+  // A teacher who opened the map of a course goes back to this course, from the outline as from above the goal.
+  const courseOrigin = useBackOrigin(guest ? ['trainerCoursePlan'] : undefined)
   const navigate = useNavigate()
   const completionDiscoveryRequest = new URLSearchParams(location.search).get('completionShortcuts') === '1'
     ? `${learnerStateScopeKey}:${location.key}` : undefined
@@ -3753,7 +3756,12 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       return
     }
     // Two quick clicks select and open a goal before this view has rendered its address: read the address itself.
-    const address = window.location
+    const address = window.location, { initialSelectionId, mapSelectionId, returnTo } = learningMapSessionRef.current ?? {}
+    // A teacher has come from the course for the map alone. Without a goal chosen on it there is nothing to see below it.
+    if (courseOrigin && returnTo === 'opener' && (mapSelectionId ?? initialSelectionId) === initialSelectionId && opensLearningMapAtOnce(address.search)) {
+      navigate(courseOrigin.returnTo)
+      return
+    }
     if (opensLearningMapAtOnce(address.search)) {
       // The address now names the goal, so that a reload shows it.
       navigate({ pathname: address.pathname, search: withoutOpenMapParameter(address.search) }, { replace: true })
@@ -3778,7 +3786,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   const outlineShown = isMobile ? isSidebarOpen : isDesktopSidebarOpen
   const renderCockpitExits = (placement: 'outline' | 'main') => (
     <div className={`flex w-full items-center gap-2 ${placement === 'outline' ? 'justify-between' : 'justify-start sm:gap-4'}`}>
-      <BackLink destination="home" testId={guest ? 'guest-start-page' : 'learner-start-page'} />
+      <BackLink destination={courseOrigin ? 'course' : 'home'} to={courseOrigin?.returnTo} testId={guest ? 'guest-start-page' : 'learner-start-page'} />
       {guest && <Link to={CURRICULUM_CHOICE_PATH} data-testid="guest-other-curricula"
         className="inline-flex min-h-11 items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-sky-50 hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-sky-950/30 dark:hover:text-sky-300">{learnerViewCopy.otherCurricula}</Link>}
     </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, CheckCircle2, Eye, Info, Pencil, RefreshCw, Send } from 'lucide-react'
+import { AlertTriangle, Check, Eye, Info, LoaderCircle, RotateCw, Send } from 'lucide-react'
 
 import type { LandscapeEntry } from '../hooks/useLandscapes'
 import type { ToastKind } from '../hooks/useToast'
@@ -22,12 +22,15 @@ import {
   teacherLearningPlanActivationRequest,
   teacherLearningPlanDraftsMatch,
   teacherLearningPlanSubjectBlocksActivation,
-  type TeacherLearningPlanActivationStatus,
   type TeacherLearningPlanActivationSubject,
 } from '../utils/teacherLearningPlanActivation'
 import { getExistingLearnerSubjectIds } from '../utils/existingLearnerClass'
 import { hasActiveCoursePlanMilestoneScope } from '../utils/learnerCoursePlanPublication'
+import { getTrainerActivationCopy } from '../utils/trainerActivationCopy'
+import { SubjectSign } from './courseBox/SubjectSign'
+import { subjectSign } from './courseBox/subjectSigns'
 import { TrainerLearningPlanPreviewSummary } from './TrainerLearningPlanPreview'
+import './trainer/plan.css'
 
 interface TrainerLearningPlanActivationProps {
   classSession: ClassSession
@@ -39,6 +42,8 @@ interface TrainerLearningPlanActivationProps {
   hasUnsavedActiveDraft: boolean
   onSelectSubject: (landscapeId: string) => void
   onPreview?: () => void
+  /** The preview is shown already. */
+  isPreviewed?: boolean
   onNotify?: (kind: ToastKind, message: string) => void
 }
 
@@ -52,10 +57,13 @@ interface ActivationSnapshot {
 
 /**
  * Outdated stored plans the server refused when they were sent back unchanged, by stored revision.
- * Kept for the page's lifetime: the panel is mounted anew with every subject switch, and asking the
- * server again for the same revision would only repeat the refusal.
+ * Kept for the page's lifetime: asking the server again for the same revision would only repeat the
+ * refusal.
  */
 const refusedStoredPlanReplays = new Set<string>()
+
+/** How long the page waits after a change of the plan before it asks the server again. */
+const PAUSE_BEFORE_CHECK_MS = 600
 
 const labelsOf = (subjects: readonly TeacherLearningPlanActivationSubject[]) => (
   subjects.map((subject) => subject.label).join(', ')
@@ -75,118 +83,6 @@ const isDefiniteRejection = (error: unknown) => error instanceof LearnerLearning
 const isNoOpenGoalsRejection = (error: unknown) => error instanceof LearnerLearningPlanApiError
   && error.errorCode === LEARNING_PLAN_NO_OPEN_GOALS
 
-const copyFor = (language: 'de' | 'en') => language === 'de'
-  ? {
-      listLabel: 'Gemeinsame Lernplanung',
-      title: 'Alle Fächer gemeinsam',
-      loading: 'Fachpläne werden geprüft …',
-      retry: 'Erneut prüfen',
-      edit: 'Fachplan bearbeiten',
-      activate: 'Für Schüler aktivieren',
-      update: 'Änderungen übernehmen',
-      curriculumReview: 'Curriculum geändert – Plan prüfen',
-      current: 'Aktiv für den Schüler',
-      focusWithoutSchedule: 'Lernfokus gesetzt · kein Tages- oder Wochenziel',
-      preview: 'Schülervorschau',
-      paused: 'Planbegleitetes Lernen ist derzeit ausgeschaltet.',
-      noPlans: 'Noch ist kein Fachplan angelegt. Lege unten einen Abschnitt an.',
-      blocked: (labels: string) => `${labels}: Der Plan ist noch unvollständig. Öffne das Fach und ergänze oder korrigiere seine Abschnitte; danach kannst du die Planung übernehmen.`,
-      subjectUnavailable: (labels: string) => `${labels}: Der Plan konnte nicht gelesen werden. Bitte prüfe erneut.`,
-      loadFailed: 'Die Pläne des Schülers konnten nicht geladen werden. Bitte prüfe erneut.',
-      outdated: (labels: string) => `${labels}: Der gespeicherte Plan passt nicht mehr zum aktuellen Curriculum und bleibt unverändert. Öffne das Fach und lege den Plan neu an.`,
-      goalsChanged: (labels: string) => `${labels}: Der Entwurf umfasst heute andere Lernziele als der Plan des Schülers. Beim Übernehmen wird sein Plan auf diesen Stand gebracht.`,
-      previewUnavailable: 'Die Planung konnte gerade nicht geprüft werden. Es wurde nichts geändert. Bitte versuche es erneut.',
-      previewRejected: 'Diese Planung kann so nicht übernommen werden. Es wurde nichts geändert. Prüfe die Abschnitte der geänderten Fächer.',
-      noOpenGoals: 'Ein geänderter Fachplan enthält keine offenen Lernziele mehr: Was seine Lernabschnitte einplanen, ist schon erreicht. Wähle andere Lernziele oder setze einen Lernfokus. Es wurde nichts geändert.',
-      scopeChanged: 'Beim Schüler gibt es weitere gültige Fachpläne, die in dieser Fächerauswahl fehlen. Prüfe das persönliche Curriculum und aktualisiere die Fächerauswahl, bevor du die gemeinsame Planung übernimmst.',
-      confirmTitle: 'Diese Planung für den Schüler übernehmen?',
-      confirmBody: 'Die aufgeführten Fachpläne werden übernommen und planbegleitetes Lernen wird eingeschaltet. Ein Lernfokus legt fest, woran der Schüler arbeitet; Tages- oder Wochenziele entstehen erst durch Lernabschnitte. Ein zulässiges Lernziel wird ausgewählt, sofern eines verfügbar ist.',
-      cancel: 'Abbrechen',
-      confirm: 'Planung jetzt übernehmen',
-      saving: 'Wird wirksam gemacht …',
-      successStarted: (count: number) => `${count === 1 ? '1 Fachplan ist' : `${count} Fachpläne sind gemeinsam`} wirksam. Ein zulässiges Lernziel ist ausgewählt.`,
-      successIdle: (count: number) => `${count === 1 ? '1 Fachplan ist' : `${count} Fachpläne sind gemeinsam`} wirksam. Aktuell ist kein startbares Planziel verfügbar.`,
-      rejected: 'Die Planung konnte nicht übernommen werden. Es wurde kein Fachplan geändert. Bitte prüfe den aktuellen Stand und versuche es erneut.',
-      prerequisiteScheduleConflict: 'Ein Fachplan konnte in den gewählten Zeiträumen nicht automatisch voraussetzungsgerecht verteilt werden. Öffne den Fachplan und passe die überlappenden Lernabschnitte an. Es wurde nichts übernommen.',
-      outcomeUnknown: 'Das Ergebnis der gemeinsamen Aktivierung konnte nicht sicher bestätigt werden. Es wird kein Fachplan als neu wirksam dargestellt. Bitte prüfe zuerst erneut.',
-      changed: 'Ein Fachplan hat sich während der Bestätigung geändert. Bitte prüfe die gemeinsame Planung erneut.',
-      dayChanged: 'Seit der Prüfung hat ein neuer Kalendertag begonnen. Bitte prüfe die gemeinsame Planung erneut.',
-      unsaved: 'Speichere oder verwirf zuerst die Änderungen im aktuell geöffneten Fachplan.',
-      status: {
-        draft: 'Noch kein Plan',
-        'not-ready': 'Unvollständig',
-        ready: 'Bereit zur Aktivierung',
-        current: 'Aktiv für den Schüler',
-        'cockpit-only': 'Aktiv für den Schüler',
-        'update-required': 'Änderungen noch nicht übernommen',
-        'review-required': 'Nicht mehr aktuell – neu übernehmen',
-        unavailable: 'Prüfung nicht möglich',
-      } satisfies Record<TeacherLearningPlanActivationStatus, string>,
-    }
-  : {
-      listLabel: 'Shared learning plan',
-      title: 'All subjects together',
-      loading: 'Checking subject plans …',
-      retry: 'Check again',
-      edit: 'Edit subject plan',
-      activate: 'Activate for learner',
-      update: 'Apply changes',
-      curriculumReview: 'Curriculum changed – review plan',
-      current: 'Active for learner',
-      focusWithoutSchedule: 'Learning focus set · no daily or weekly target',
-      preview: 'Learner preview',
-      paused: 'Plan-guided learning is currently switched off.',
-      noPlans: 'No subject plan exists yet. Add a section below.',
-      blocked: (labels: string) => `${labels}: the plan is still incomplete. Open the subject and complete or correct its sections; then you can apply the planning.`,
-      subjectUnavailable: (labels: string) => `${labels}: the plan could not be read. Check again.`,
-      loadFailed: 'The learner’s plans could not be loaded. Check again.',
-      outdated: (labels: string) => `${labels}: the stored plan no longer fits the current curriculum and stays unchanged. Open the subject and set the plan up anew.`,
-      goalsChanged: (labels: string) => `${labels}: the draft holds other learning goals today than the learner's plan. Applying it brings the learner's plan to this state.`,
-      previewUnavailable: 'The planning could not be checked just now. Nothing was changed. Try again.',
-      previewRejected: 'This planning cannot be applied as it is. Nothing was changed. Check the sections of the changed subjects.',
-      noOpenGoals: 'A changed subject plan holds no open learning goals any more: what its learning sections schedule is already achieved. Choose other learning goals or set a learning focus. Nothing was changed.',
-      scopeChanged: 'The learner has other valid subject plans missing from this subject selection. Check the personal curriculum and update the subject selection before applying the shared planning.',
-      confirmTitle: 'Apply this planning for the learner?',
-      confirmBody: 'The listed subject plans will be applied and plan-guided learning will be enabled. A learning focus defines what the learner works on; daily or weekly targets require learning sections. An eligible learning goal is selected when available.',
-      cancel: 'Cancel',
-      confirm: 'Apply planning now',
-      saving: 'Activating …',
-      successStarted: (count: number) => `${count === 1 ? '1 subject plan is active' : `${count} subject plans are active together`}. An eligible learning goal is selected.`,
-      successIdle: (count: number) => `${count === 1 ? '1 subject plan is active' : `${count} subject plans are active together`}. No eligible plan goal is currently available.`,
-      rejected: 'The planning could not be applied. No subject plan was changed. Check the current state and try again.',
-      prerequisiteScheduleConflict: 'A subject plan could not be distributed prerequisite-safely across the selected periods automatically. Open that subject plan and adjust the overlapping learning sections. Nothing was applied.',
-      outcomeUnknown: 'The result of the shared activation could not be confirmed safely. No subject plan is shown as newly active. Check again first.',
-      changed: 'A subject plan changed during confirmation. Check the shared planning again.',
-      dayChanged: 'A new calendar day began after the check. Check the shared planning again.',
-      unsaved: 'Save or discard the changes in the currently open subject plan first.',
-      status: {
-        draft: 'No plan yet',
-        'not-ready': 'Incomplete',
-        ready: 'Ready to activate',
-        current: 'Active for learner',
-        'cockpit-only': 'Active for learner',
-        'update-required': 'Changes not applied yet',
-        'review-required': 'Out of date – apply again',
-        unavailable: 'Cannot verify',
-      } satisfies Record<TeacherLearningPlanActivationStatus, string>,
-    }
-
-const statusClassName = (status: TeacherLearningPlanActivationStatus) => {
-  if (status === 'current' || status === 'cockpit-only') {
-    return 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-900/70 dark:bg-emerald-950/30 dark:text-emerald-100'
-  }
-  if (status === 'ready') {
-    return 'border-sky-300 bg-sky-50 text-sky-900 dark:border-sky-900/70 dark:bg-sky-950/30 dark:text-sky-100'
-  }
-  if (status === 'update-required' || status === 'review-required') {
-    return 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/30 dark:text-amber-100'
-  }
-  if (status === 'not-ready' || status === 'unavailable') {
-    return 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-900/70 dark:bg-rose-950/30 dark:text-rose-100'
-  }
-  return 'border-border-color bg-sidebar-bg text-text-secondary'
-}
-
 export const TrainerLearningPlanActivation = ({
   classSession,
   learnerId,
@@ -197,9 +93,11 @@ export const TrainerLearningPlanActivation = ({
   hasUnsavedActiveDraft,
   onSelectSubject,
   onPreview,
+  isPreviewed = false,
   onNotify,
 }: TrainerLearningPlanActivationProps) => {
-  const copy = useMemo(() => copyFor(language), [language])
+  const learnerName = classSession.students[0]?.name || classSession.name
+  const copy = useMemo(() => getTrainerActivationCopy(language, learnerName), [language, learnerName])
   const [subjects, setSubjects] = useState<TeacherLearningPlanActivationSubject[]>([])
   const [followLearningPlans, setFollowLearningPlans] = useState(false)
   const [loadedContext, setLoadedContext] = useState<unknown>(null)
@@ -209,17 +107,20 @@ export const TrainerLearningPlanActivation = ({
   const [reloadToken, setReloadToken] = useState(0)
   const [confirmation, setConfirmation] = useState<ActivationSnapshot | null>(null)
   const [activationState, setActivationState] = useState<'idle' | 'saving'>('idle')
+  const [isPreparing, setIsPreparing] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   // Only re-renders after the module-level record of refused replays changed.
   const [, setRefusedReplayCount] = useState(refusedStoredPlanReplays.size)
   const loadRequestTokenRef = useRef(0)
+  const seenRefreshTokenRef = useRef(refreshToken)
   const prepareInFlightRef = useRef(false)
   const activationInFlightRef = useRef(false)
   const activationRequestTokenRef = useRef(0)
   const prepareControllerRef = useRef<AbortController | null>(null)
   const activeContextRef = useRef<unknown>(null)
   const confirmationHeadingRef = useRef<HTMLHeadingElement>(null)
+  const applyRef = useRef<HTMLButtonElement>(null)
   const hasUnsavedActiveDraftRef = useRef(hasUnsavedActiveDraft)
   hasUnsavedActiveDraftRef.current = hasUnsavedActiveDraft
 
@@ -246,7 +147,10 @@ export const TrainerLearningPlanActivation = ({
     setConfirmation(null)
     setMessage('')
     setError('')
-    void loadSubjects(berlinDateKey(), controller.signal).then((snapshot) => {
+    // Sections are often planned one after the other. Then the server is asked once, after the last of them.
+    const pause = seenRefreshTokenRef.current === refreshToken ? 0 : PAUSE_BEFORE_CHECK_MS
+    seenRefreshTokenRef.current = refreshToken
+    const start = window.setTimeout(() => void loadSubjects(berlinDateKey(), controller.signal).then((snapshot) => {
       if (controller.signal.aborted || loadRequestTokenRef.current !== token) return
       setSubjects(snapshot.subjects)
       setFollowLearningPlans(snapshot.followLearningPlans)
@@ -259,7 +163,7 @@ export const TrainerLearningPlanActivation = ({
       console.warn('Could not inspect shared teacher learning plans', loadError)
       setLoadState('error')
       if (loadError instanceof Error && loadError.message === 'learning-plan-subject-scope-changed') setError(copy.scopeChanged)
-    })
+    }), pause)
     const timer = window.setTimeout(() => setReloadToken((value) => value + 1), millisecondsUntilNextBerlinDateBoundary())
     return () => {
       controller.abort()
@@ -268,6 +172,7 @@ export const TrainerLearningPlanActivation = ({
       activationRequestTokenRef.current += 1
       prepareInFlightRef.current = false
       activationInFlightRef.current = false
+      window.clearTimeout(start)
       window.clearTimeout(timer)
     }
   }, [context, copy.scopeChanged, loadSubjects, refreshToken, reloadToken, subjectKey])
@@ -291,6 +196,8 @@ export const TrainerLearningPlanActivation = ({
 
   const snapshotIsCurrent = loadedContext === context && checkedRefreshToken === refreshToken && checkedAsOf === berlinDateKey()
   const currentSubjects = snapshotIsCurrent ? subjects : []
+  // While the plans are read again, the subjects stay where they are. Only a failed reading leaves nothing to show.
+  const shownSubjects = snapshotIsCurrent || loadState !== 'error' ? subjects : []
   const isLeftOut = (subject: TeacherLearningPlanActivationSubject) => (
     isOutdatedStoredPlanReplay(subject) && refusedStoredPlanReplays.has(storedPlanReplayKey(subject))
   )
@@ -329,6 +236,7 @@ export const TrainerLearningPlanActivation = ({
       || hasUnsavedActiveDraftRef.current
     ) return
     prepareInFlightRef.current = true
+    setIsPreparing(true)
     const controller = new AbortController()
     prepareControllerRef.current = controller
     const token = loadRequestTokenRef.current + 1
@@ -415,7 +323,14 @@ export const TrainerLearningPlanActivation = ({
               : isDefiniteRejection(loadError) ? copy.previewRejected : copy.previewUnavailable)
     } finally {
       if (loadRequestTokenRef.current === token) prepareInFlightRef.current = false
+      setIsPreparing(prepareInFlightRef.current)
     }
+  }
+
+  /** The keyboard goes back to the button that has opened the question. */
+  const closeConfirmation = () => {
+    setConfirmation(null)
+    applyRef.current?.focus()
   }
 
   const confirmActivation = async () => {
@@ -428,20 +343,20 @@ export const TrainerLearningPlanActivation = ({
       || hasUnsavedActiveDraftRef.current
     ) {
       if (confirmation && hasUnsavedActiveDraftRef.current) {
-        setConfirmation(null)
+        closeConfirmation()
         setError(copy.changed)
       }
       return
     }
     if (confirmation.asOf !== berlinDateKey()) {
-      setConfirmation(null)
+      closeConfirmation()
       setError(copy.dayChanged)
       setReloadToken((current) => current + 1)
       return
     }
     const changed = !teacherLearningPlanDraftsMatch(confirmation.allSubjects)
     if (changed) {
-      setConfirmation(null)
+      closeConfirmation()
       setError(copy.changed)
       return
     }
@@ -497,7 +412,7 @@ export const TrainerLearningPlanActivation = ({
       const successMessage = response.activeGoalId
         ? copy.successStarted(confirmation.subjects.length)
         : copy.successIdle(confirmation.subjects.length)
-      setConfirmation(null)
+      closeConfirmation()
       setFollowLearningPlans(true)
       setMessage(successMessage)
       onNotify?.('success', successMessage)
@@ -519,7 +434,7 @@ export const TrainerLearningPlanActivation = ({
     } catch (activationError) {
       if (activationRequestTokenRef.current !== token || activeContextRef.current !== context) return
       console.warn('Could not activate shared teacher learning plans', activationError)
-      setConfirmation(null)
+      closeConfirmation()
       const failureMessage = activationError instanceof LearnerLearningPlanApiError
         && activationError.errorCode === LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT
         ? copy.prerequisiteScheduleConflict
@@ -554,119 +469,54 @@ export const TrainerLearningPlanActivation = ({
       : activatableSubjects.length === 0 ? copy.noPlans : ''
   const explanation = error ? '' : obstacle || notice
   const explanationIsAlert = Boolean(obstacle) && (loadState === 'error' || unavailableSubjects.length > 0)
+  const isBusy = loadState === 'loading' || activationState === 'saving'
   const showPaused = loadState === 'ready' && !followLearningPlans
     && currentSubjects.some((subject) => subject.serverPlan)
 
-  return (
-    <section
-      className="rounded-2xl border border-border-color bg-white p-4 text-text-primary shadow-sm dark:bg-slate-950"
-      aria-labelledby="trainer-learning-plan-activation-title"
-      data-testid="trainer-learning-plan-activation"
-    >
-      <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
-        <div className="min-w-0">
-          <h2 id="trainer-learning-plan-activation-title" className="text-sm font-semibold text-text-secondary">
-            {copy.title}
-          </h2>
-          {loadState === 'loading' ? (
-            <p className="mt-2 text-sm" role="status">{copy.loading}</p>
-          ) : (
-            <ul className="mt-2 flex flex-wrap gap-2" aria-label={copy.listLabel}>
-              {currentSubjects.map((subject) => (
-                <li key={subject.landscapeId} className="max-w-full">
-                  <button
-                    type="button"
-                    onClick={() => onSelectSubject(subject.landscapeId)}
-                    disabled={activationState === 'saving'}
-                    className={`inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border px-3 py-2 text-left hover:ring-2 hover:ring-sky-200 disabled:opacity-50 ${statusClassName(subject.status)} ${subject.landscapeId === classSession.landscapeId ? 'ring-2 ring-sky-400 ring-offset-1' : ''}`}
-                    aria-label={`${copy.edit}: ${subject.label}`}
-                    aria-pressed={subject.landscapeId === classSession.landscapeId}
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold">{subject.label}</span>
-                      <span className="block text-xs">{subject.status === 'review-required' && subject.issue === 'server-plan-stale' ? copy.curriculumReview : copy.status[subject.status]}</span>
-                      {subject.copy?.atomicGoalCount === 0 && hasActiveCoursePlanMilestoneScope(subject.copy.blocks)
-                        && <span className="mt-1 block text-xs">{copy.focusWithoutSchedule}</span>}
-                    </span>
-                    <Pencil size={14} className="shrink-0" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setReloadToken((current) => current + 1)}
-            disabled={loadState === 'loading' || activationState === 'saving'}
-            aria-label={copy.retry}
-            title={copy.retry}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-violet-300 bg-sidebar-bg px-3 py-2 text-sm font-medium text-text-primary hover:bg-violet-100 disabled:cursor-wait disabled:opacity-50 dark:border-violet-800 dark:hover:bg-violet-950/40"
-          >
-            <RefreshCw size={16} aria-hidden="true" />
-          </button>
-          {onPreview && <button type="button" onClick={onPreview} disabled={activationState === 'saving'} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border-color px-3 py-2 text-sm font-medium disabled:opacity-50"><Eye size={16} aria-hidden="true" />{copy.preview}</button>}
-          <button
-            type="button"
-            onClick={() => void prepareActivation()}
-            disabled={activationDisabled}
-            aria-describedby={explanation ? 'trainer-learning-plan-activation-explanation' : undefined}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {allCurrent ? <CheckCircle2 size={17} aria-hidden="true" /> : <Send size={17} aria-hidden="true" />}
-            {allCurrent ? copy.current : hasActivePlans ? copy.update : copy.activate}
-          </button>
-        </div>
+  return <section className="tr-activation ls-card" aria-labelledby="trainer-learning-plan-activation-title" data-testid="trainer-learning-plan-activation">
+    <div className="tr-activation-head">
+      <h3 id="trainer-learning-plan-activation-title" className={subjectIds.length > 1 ? undefined : 'sr-only'}>{copy.title}</h3>
+      {loadState === 'loading' && <p role="status" className={shownSubjects.length ? 'sr-only' : undefined}><LoaderCircle size={16} className="animate-spin" aria-hidden="true" />{copy.loading}</p>}
+      {shownSubjects.length > 0 && <ul aria-label={copy.listLabel} aria-busy={loadState === 'loading'}>
+        {shownSubjects.map((subject) => {
+          const { look, sign } = subjectSign(subject.landscapeId, subject.label)
+          return <li key={subject.landscapeId}>
+            <button type="button" data-look={look} data-status={subject.status} aria-label={`${copy.edit}: ${subject.label}`} aria-describedby={`plan-${subject.landscapeId} focus-${subject.landscapeId}`} aria-pressed={subject.landscapeId === classSession.landscapeId} disabled={activationState === 'saving'} onClick={() => onSelectSubject(subject.landscapeId)}>
+              <span className="lum-course-sign"><SubjectSign sign={sign} size={18} /></span>
+              <span>
+                <strong>{subject.label}</strong>
+                <small id={`plan-${subject.landscapeId}`}>{subject.status === 'review-required' && subject.issue === 'server-plan-stale' ? copy.curriculumReview : copy.status[subject.status]}</small>
+                {subject.copy?.atomicGoalCount === 0 && hasActiveCoursePlanMilestoneScope(subject.copy.blocks) && <small id={`focus-${subject.landscapeId}`}>{copy.focusWithoutSchedule}</small>}
+              </span>
+            </button>
+          </li>
+        })}
+      </ul>}
+      {/* A button that rests keeps the keyboard, see `aria-disabled`. */}
+      {(loadState !== 'loading' || shownSubjects.length > 0 || reloadToken > 0) && <button type="button" className="tr-again" aria-label={copy.retry} title={copy.retry} aria-disabled={isBusy || undefined} onClick={() => { if (!isBusy) setReloadToken((current) => current + 1) }}><RotateCw size={16} className={loadState === 'loading' ? 'animate-spin' : undefined} aria-hidden="true" /></button>}
+    </div>
+    <div className="tr-actions">
+      {onPreview && <button type="button" className="ls-pill" aria-pressed={isPreviewed} disabled={activationState === 'saving' || (!isPreviewed && !activatableSubjects.length)} onClick={onPreview}><Eye size={17} aria-hidden="true" />{copy.preview}</button>}
+      <button ref={applyRef} type="button" className="ls-next" aria-describedby={explanation ? 'trainer-learning-plan-activation-explanation' : undefined} aria-disabled={activationDisabled || undefined} data-done={allCurrent || undefined} onClick={() => void prepareActivation()}>
+        {isPreparing ? <LoaderCircle size={17} className="animate-spin" aria-hidden="true" /> : allCurrent ? <Check size={17} aria-hidden="true" /> : <Send size={17} aria-hidden="true" />}
+        {isPreparing ? copy.checking : allCurrent ? copy.current : hasActivePlans ? copy.update : copy.activate}
+      </button>
+    </div>
+    {(isPreparing || activationState === 'saving') && <p className="ls-note tr-late" role="status">{copy.takesLong}</p>}
+    {showPaused && <p className="ls-note">{copy.paused}</p>}
+    {explanation && loadState !== 'loading' && <p id="trainer-learning-plan-activation-explanation" className="tr-activation-note" role={explanationIsAlert ? 'alert' : undefined}>
+      {obstacle ? <AlertTriangle size={17} aria-hidden="true" /> : <Info size={17} aria-hidden="true" />}{explanation}
+    </p>}
+    {confirmation && snapshotIsCurrent && confirmation.context === context && confirmation.asOf === berlinDateKey() && <div className="tr-plan-ask ls-card" data-testid="trainer-learning-plan-activation-confirmation">
+      <h4 ref={confirmationHeadingRef} tabIndex={-1}>{copy.confirmTitle}</h4>
+      <p>{copy.confirmBody}</p>
+      <TrainerLearningPlanPreviewSummary preview={confirmation.preview} subjects={confirmation.subjects} language={language} compact />
+      <div className="tr-plan-end">
+        <button type="button" className="ls-pill" disabled={activationState === 'saving'} onClick={closeConfirmation}>{copy.cancel}</button>
+        <button type="button" className="ls-next" aria-disabled={activationState === 'saving' || undefined} onClick={() => void confirmActivation()}>{activationState === 'saving' ? copy.saving : copy.confirm}</button>
       </div>
-      {showPaused && <p className="mt-2 text-xs leading-5 text-text-secondary">{copy.paused}</p>}
-
-      {explanation && loadState !== 'loading' && (
-        <p id="trainer-learning-plan-activation-explanation" className="mt-3 flex items-start gap-2 text-sm leading-6" role={explanationIsAlert ? 'alert' : undefined}>
-          {obstacle
-            ? <AlertTriangle className="mt-0.5 shrink-0" size={17} aria-hidden="true" />
-            : <Info className="mt-0.5 shrink-0" size={17} aria-hidden="true" />}
-          {explanation}
-        </p>
-      )}
-
-      {confirmation && snapshotIsCurrent && confirmation.context === context && confirmation.asOf === berlinDateKey() && (
-        <div className="mt-5 rounded-xl border border-violet-400 bg-white p-4 text-text-primary dark:bg-slate-950" data-testid="trainer-learning-plan-activation-confirmation">
-          <h3 ref={confirmationHeadingRef} tabIndex={-1} className="font-semibold outline-none">{copy.confirmTitle}</h3>
-          <p className="mt-2 text-sm leading-6 text-text-secondary">{copy.confirmBody}</p>
-          <div className="mt-4"><TrainerLearningPlanPreviewSummary preview={confirmation.preview} subjects={confirmation.subjects} language={language} compact /></div>
-          <div className="mt-4 flex flex-wrap justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setConfirmation(null)}
-              disabled={activationState === 'saving'}
-              className="min-h-11 rounded-lg border border-border-color px-4 py-2 text-sm font-medium hover:bg-gray-100 disabled:opacity-50 dark:hover:bg-slate-800"
-            >
-              {copy.cancel}
-            </button>
-            <button
-              type="button"
-              onClick={() => void confirmActivation()}
-              disabled={activationState === 'saving'}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-600 disabled:cursor-wait disabled:opacity-60"
-            >
-              <CheckCircle2 size={17} aria-hidden="true" />
-              {activationState === 'saving' ? copy.saving : copy.confirm}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {error && (
-        <p className="mt-4 rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm font-medium text-rose-950 dark:border-rose-900/70 dark:bg-rose-950/30 dark:text-rose-100" role="alert">
-          {error}
-        </p>
-      )}
-      {message && (
-        <p className="mt-4 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm font-medium text-emerald-950 dark:border-emerald-900/70 dark:bg-emerald-950/30 dark:text-emerald-100" role="status">
-          {message}
-        </p>
-      )}
-    </section>
-  )
+    </div>}
+    {error && <p className="ls-error" role="alert">{error}</p>}
+    {message && <p className="tr-plan-good" role="status">{message}</p>}
+  </section>
 }

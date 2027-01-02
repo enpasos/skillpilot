@@ -601,6 +601,7 @@ try {
     await search.fill('Vektoren dar')
     const insideResult = m.page.locator('.lum-search-results > button', { hasText: 'Vektoren darstellen' })
     await insideResult.waitFor()
+    assert.match(await m.page.locator('.lum-search-results').evaluate(list => getComputedStyle(list).backgroundColor), /^rgb\(/u, 'the list of hits covers the map behind it')
     const insideLook = await readFocusLook(insideResult, '.lum-search-title')
     await search.fill('')
     await m.page.getByTestId('learning-map-up').click()

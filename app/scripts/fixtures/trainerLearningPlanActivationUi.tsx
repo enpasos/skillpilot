@@ -163,6 +163,8 @@ const Fixture = () => {
         >
           Lokalen Physikplan löschen
         </button>
+        {/* The planning below the panel reports every saved section like this. */}
+        <button type="button" onClick={() => setRefreshToken((current) => current + 1)}>Abschnitt gespeichert</button>
       </div>
       {showPlanning && <TrainerLearningPlanActivation
         classSession={classSession}
@@ -173,6 +175,7 @@ const Fixture = () => {
         refreshToken={refreshToken}
         hasUnsavedActiveDraft={hasUnsavedDraft}
         onSelectSubject={setSelectedSubject}
+        isPreviewed={showPreview}
         onPreview={() => setShowPreview((value) => !value)}
         onNotify={(_kind, message) => setNotification(message)}
       />}
@@ -184,7 +187,6 @@ const Fixture = () => {
         language="de"
         refreshToken={refreshToken}
         hasUnsavedActiveDraft={hasUnsavedDraft}
-        onSelectSubject={setSelectedSubject}
       />}
     </main>
   )

@@ -10,10 +10,11 @@ import {
 } from './compositionViewRuntime'
 import { normalizeCompositionView } from './authoring/compositionViewAuthoring'
 import { isRepositoryGymnasiumFramework } from './curriculumDisplay'
+import { planBlocksInCourse } from './coursePlanTopicSelection'
 import { getExistingLearnerSubjectIds, selectExistingLearnerSubject } from './existingLearnerClass'
 import { goalMatchesFilters } from './goalFilters'
 import { applyGoalPlacementProjection } from './goalPlacementProjection'
-import { hasActiveCoursePlanMilestoneScope, materializeLearnerLearningPlanCopy, type LearnerLearningPlanCopy } from './learnerCoursePlanPublication'
+import { hasActiveCoursePlanMilestoneScope, materializeLearnerLearningPlanCopy, nameTasksOfFormerSections, type LearnerLearningPlanCopy } from './learnerCoursePlanPublication'
 import { loadTeacherCoursePlan, type StorageReader } from './localTeacherCoursePlan'
 import { goalMatchesGlobalStageScope } from './personalCurriculumStageScope'
 import {
@@ -23,6 +24,8 @@ import {
   type RuntimeCurriculumCatalogState,
 } from './runtimeCurriculumCatalog'
 import { getTeacherCoursePlanStorageId } from './teacherCoursePlanContext'
+import { subjectName } from './subjectName'
+import { goalsOfCourse, placeCourseTasks } from './trainerTree'
 import { buildDirectChildrenMap } from './treeProjectionRuntime'
 import { getLearnerLearningPlan, getLearnerLearningPlans, LearnerLearningPlanApiError } from './learnerLearningPlanApi'
 
@@ -80,8 +83,7 @@ export const loadTeacherLearningPlanActivation = async (
   }
   const subjects = await Promise.all(subjectIds.map(async (landscapeId, index) => {
     const entry = landscapeEntries.find((entry) => entry.meta.landscapeId === landscapeId)
-    const label = entry?.meta.subject?.trim() || entry?.meta.title?.trim()
-      || (language === 'de' ? `Fach ${index + 1}` : `Subject ${index + 1}`)
+    const label = (entry && subjectName(entry.meta, language)) || (language === 'de' ? `Fach ${index + 1}` : `Subject ${index + 1}`)
     let serverPlan: LearnerLearningPlanDetail | null = null
     let serverAvailable = true
     const summary = collection.plans.find((plan) => plan.landscapeId === landscapeId)
@@ -306,8 +308,8 @@ export const resolveTeacherLearningPlanSubjectProjection = async ({
     fetchImpl,
     signal,
   })
-  const projectedEntries = compositionView
-    ? applyCompositionViewProjection(
+  const { entries: projectedEntries, formerSections } = placeCourseTasks(compositionView
+    ? goalsOfCourse(applyCompositionViewProjection(
         landscapeEntries.map((entry) => (
           entry.meta.landscapeId === landscapeId
             ? entry
@@ -316,8 +318,8 @@ export const resolveTeacherLearningPlanSubjectProjection = async ({
               ) ?? entry
         )),
         compositionView,
-      )
-    : placementProjectedEntries
+      ), landscapeEntries, landscapeId, placementFilters)
+    : placementProjectedEntries, landscapeEntries)
   const activeEntry = projectedEntries.find((entry) => entry.meta.landscapeId === landscapeId) ?? null
   if (!activeEntry) throw new Error('subject-landscape-unavailable')
   const allGoals = projectedEntries.flatMap((entry) => entry.goals)
@@ -337,6 +339,7 @@ export const resolveTeacherLearningPlanSubjectProjection = async ({
         ) && goalMatchesFilters(goal, placementFilters)
     if (isVisible) goals.set(goalId, goal)
   })
+  formerSections.forEach((section) => goals.set(section.id, section))
   const visibleChildrenByParent = new Map<string, readonly string[]>()
   goals.forEach((goal) => {
     const children = allChildren?.get(goal.id) ?? goal.contains ?? []
@@ -633,15 +636,16 @@ export const loadTeacherLearningPlanActivationSubject = async ({
       fetchImpl,
       signal,
     })
+    const plan = { ...loaded.plan, blocks: planBlocksInCourse(loaded.plan.blocks, projection.goals) }
     const materialized = materializeLearnerLearningPlanCopy({
-      plan: loaded.plan,
+      plan,
       fallbackPlanLabel: label,
       goals: projection.goals,
       visibleChildrenByParent: projection.visibleChildrenByParent,
     })
     if (!materialized.ok || (materialized.copy.atomicGoalCount === 0
       && !hasActiveCoursePlanMilestoneScope(materialized.copy.blocks)
-      && !loaded.plan.blocks.some((block) => block.kind === 'learning' && block.active === false))) {
+      && !plan.blocks.some((block) => block.kind === 'learning' && block.active === false))) {
       return {
         landscapeId,
         label,
@@ -655,8 +659,10 @@ export const loadTeacherLearningPlanActivationSubject = async ({
         issue: 'plan-not-calculable',
       }
     }
+    const asHandedOver = <Plan extends { blocks: readonly { kind: string }[] }>(other: Plan): Plan => ({ ...other, blocks:
+      nameTasksOfFormerSections(other.blocks, projection.goals, projection.visibleChildrenByParent, plan.planningBaseline?.scopeAtomicGoalIds) })
     const comparison = serverPlan
-      ? compareTeacherLearningPlanDraft(loaded.plan, materialized.copy, serverPlan)
+      ? compareTeacherLearningPlanDraft(asHandedOver(plan), materialized.copy, asHandedOver(serverPlan))
       : { status: 'ready' as const, issue: null }
     return {
       landscapeId,
