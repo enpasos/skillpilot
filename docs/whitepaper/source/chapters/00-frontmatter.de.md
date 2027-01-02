@@ -1,14 +1,16 @@
-**Version:** 1.0.30 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
+**Version:** 1.1.0 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
 
 ---
 
 **Wissen, das trägt. Lernziel für Lernziel.**
 
-Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften im Gymnasium – schon heute geführt lernen mit dem Claude-basierten SkillPilot-Coach, auch auf dem Handy. Nach der Einrichtung führt SkillPilot automatisch durch das persönliche Curriculum auf Grundlage des gewählten offiziellen Lehrplans. Dabei bauen die Lernziele auf den jeweils benötigten Grundlagen auf.
+Wer lernt, hat immer einen nächsten Schritt. SkillPilot macht ihn sichtbar: auf einer Lernkarte, in der jedes Lernziel auf den nötigen Grundlagen aufbaut, und mit einem KI-Coach, der im Gespräch dorthin begleitet.
+
+Für das Gymnasium in allen 16 Bundesländern sind Mathematik, Physik, Chemie, Biologie, Wirtschaftswissenschaften sowie Politik und Wirtschaft ausgebaut. Zwei Kurse führen über die Schule hinaus.
 
 ::figure{#fig:learning-house}
 
-Wie bei einem soliden Haus: Jeder verstandene Baustein trägt das Weitere. Der Coach begleitet – die Lernerfolge erarbeiten Sie selbst.
+Wie bei einem soliden Haus: Jeder verstandene Baustein trägt das Weitere. Der Coach begleitet – die Lernerfolge erarbeitest du selbst.
 
 ## Zusammenfassung {unnumbered=true}
 
@@ -18,10 +20,10 @@ Grundlage sind die **geltenden Curricula**, etwa staatliche Lehrpläne, Modulhan
 
 **Der Coach begleitet die Arbeit am nächsten Ziel; SkillPilot hält den Fortschritt fest.** Die KI erklärt, gibt Hinweise und bespricht eigene Lösungsversuche. SkillPilot verwaltet den Lernstand und bestimmt die erreichbaren nächsten Ziele. Ein **Lernplan** ergänzt diesen Weg um das Tages- oder Wochenpensum. Er zeigt Rückstand oder Vorarbeit für jedes Fach getrennt, damit aus dem Lehrplan ein überschaubarer Lernalltag wird (Abschnitte 3.2–3.4).
 
-**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben für ihre aktuell geprüften Gymnasialcurricula M7 erreicht**, den vollständig abgeschlossenen maschinellen QS-Stand. Die menschliche Erprobung durch Curriculum Champions wird separat ausgewiesen; M7 bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit. Der Ausbau zu didaktisch geprüften Lerneinheiten beginnt in Mathematik und Physik (Abschnitt 5.1).
+**Ein Kurs besteht aus Bausteinen.** Jeder Baustein vermittelt eine Idee und endet mit einer eigenen Abschlussaufgabe. Jedes der sechs Gymnasialfächer hat drei gemeinsame Kurse, die an kein Bundesland gebunden sind: bis Klasse 10, Grundkurs und Leistungskurs. Sie sind vollständig aus Bausteinen aufgebaut und haben alle maschinellen Prüfstufen bis M9 erreicht. Ob sie sich bei echten Lernenden bewähren, zeigt erst die Erprobung mit Menschen; sie wird getrennt ausgewiesen (Abschnitt 5.1).
 
-Als nächster Ausbau sollen **passende Lernmaterialien** wie Bücher, Videos und Übungen an diese Ziele und Lernpläne angebunden werden. Lehrkräfte und Lernende sollen geeignete Angebote selbst auswählen können. Wir beginnen mit Physik Libre (Abschnitt 5.2).
+**Zusätzliche Materialien** wie Erklärungen, Simulationen, Übungen und Ideen-Comics lassen sich zu den Lernzielen dazuwählen. Der Lernweg funktioniert auch ohne sie (Abschnitt 5.2).
 
-Zum Ausprobieren führt der [5-Minuten-Kurzstart](https://skillpilot.com/quickstart/de). Die verfügbaren Beta-Zugänge mit Claude und ChatGPT Desktop sowie ihre Voraussetzungen beschreibt Abschnitt 6.
+Zum Ausprobieren führt der [5-Minuten-Quickstart](https://skillpilot.com/quickstart/de). Die Zugänge mit Claude und ChatGPT und ihre Voraussetzungen beschreibt Abschnitt 6.
 
 ---

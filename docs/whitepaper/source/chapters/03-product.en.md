@@ -18,11 +18,13 @@ Curricula, module handbooks, and standards provide the authoritative requirement
 
 This creates several possible learning paths rather than one fixed sequence. Formal checks safeguard the structure, for example against cycles. Content quality assurance also checks whether goals are correct in their subject and their prerequisites make educational sense (section 5.1). The [graph definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition/) explains the formal model; changes are versioned and reviewed (section 6).
 
-A **learning unit** groups goals that belong together. The **learning map** in the Cockpit shows them unit by unit: an introduction shows what the unit is about and what it is good for. The learning goals follow, with the tasks in which learners apply on their own what they have learned. Arrows lead from preparation to application. Larger units contain further units, so the map leads from the subject through school stage, year and topic area to the individual goal.
+A course is made of **building blocks**. A building block is a learning unit that teaches one idea, holds at most eight learning goals, and ends with its own closing task. Blocks that share a larger question form a folder. At its end stands a task that connects them. School stages, grades, and half-years only order the course in time.
+
+The **learning map** shows the course unit by unit, from the subject through school stage, grade, and topic area down to the individual goal. A subject and some topics begin with an introduction: it shows what lies ahead and what it is good for. The learning goals follow, and then the tasks in which learners apply what they have learned on their own. The arrows lead from preparation to application. “Explore the learning map” on the [start page](https://skillpilot.com) opens the map without signing in.
 
 ::figure{#fig:learning-map-unit}
 
-Stage plans place the units for the relevant state and programme duration. Within a plan, “after” can suggest an order among reachable units. The prerequisites of an individual goal determine which foundations the learner still needs.
+Each of the six fully developed subjects is cut once into building blocks, as a shared course. Anyone who learns by the curriculum of a federal state gets the learning goals that curriculum requires, in its own order in time, for example for the eight-year or nine-year track (section 5.1). Whether an individual goal still lacks a foundation always follows from its subject prerequisites.
 
 #### Cross-Subject Prerequisites: Mathematics and Physics
 
@@ -37,7 +39,7 @@ The mathematical foundations retain their own learning-goal IDs and previously r
 The shared learning map becomes a personal learning path. SkillPilot distinguishes the lasting scope, the current step, and progress already achieved:
 
 1. **Base Curriculum (Level 1):** The selected base curriculum, such as “Gymnasium (DE),” provides the available learning goals.
-2. **Personal Curriculum (Level 2):** Federal state, school stage, subjects, and, where applicable, duration and course model determine the personal learning scope. This selection is made in the SkillPilot web app, not in the coach chat.
+2. **Personal Curriculum (Level 2):** Federal state, school stage, subjects, and, where applicable, duration and course model determine the personal learning scope. Choosing “All federal states” means learning with the shared course. This selection is made in the SkillPilot web app, not in the coach chat.
 3. **Learning Focus and Active Goal (Level 3):** A temporarily selected subset and exactly one current learning goal guide the ongoing work. The coach uses the options offered by the backend. Widening the focus requires consent; within confirmed plan-guided or autopilot learning, the next permitted goal can be selected automatically.
 4. **Learning Progress / Mastery (Level 4):** Progress is stored against stable learning-goal IDs and is retained when the view or focus changes.
 
@@ -71,7 +73,7 @@ Work on a task provides evidence of whether a learning goal has been understood.
 
 This learning state is called **mastery**. Each learning goal has one outcome: achieved or not yet achieved. Assessment goals follow the same rule; a passed goal needs no additional qualification. Percentages for broader topics are weighted aggregates of achieved goals, not partial grades for individual goals. Orientation and memorization have their own completion rules (section 3.3).
 
-The stored learning state remains separate from complete dialogues and additional artifacts. Current completion displays can also count ordinary goals as complete within a scope when no open assessment or memory obligation in that scope still needs them. This derived credit is not an additional observed individual performance and does not store a mastery success of its own. Institutions may require evidence outside the learning-goal state; this does not create a second outcome per goal in SkillPilot.
+The stored learning state remains separate from complete dialogues and additional artifacts. A passed closing task or assessment can credit the learning goals it covers as complete. This credit is not an additional observed individual performance and does not store a mastery success of its own. A regular learning goal that neither an assessment nor a card deck covers must be achieved itself. Institutions may require evidence outside the learning-goal state; this does not create a second outcome per goal in SkillPilot.
 
 #### A Short Path from Feedback to Improvement
 
@@ -89,17 +91,15 @@ The path to a learning goal depends on what needs to be learned. SkillPilot comb
 - **Memorization:** Vocabulary, notation, or selected formulas are reviewed as needed.
 - **Independent application:** Practice and assessment tasks require independent work, for example on paper followed by a photo upload. The coach discusses and assesses solutions according to the requirements of each task.
 
-A **learning unit** connects these forms of learning, as the learning map in section 3.1 shows: the introduction provides orientation, learners work through the learning goals in conversation with the coach, and the tasks require independent application. Flashcards for a learning goal are added once that goal is complete. Prerequisites and the current learning state determine the next permitted step; there is no rigid sequence.
+A **building block** connects these forms of learning, as the learning map in section 3.1 shows: learners work through the learning goals in conversation with the coach, and the closing task requires independent application. Flashcards for a learning goal are added once that goal is complete. Prerequisites and the current learning state determine the next permitted step; there is no rigid sequence.
 
-**Orientation** opens a learning unit. The introduction shows what this part of the curriculum is about and what it is good for, and it is meant to spark curiosity. In the Cockpit in section 3.1 it asks how far a cart could have travelled when it is back at the same mark. An introduction does not test subject knowledge and fixes no direction: all the topic areas it names are learned. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
+**Orientation** comes at the beginning of a subject and of some topics. An introduction shows what this part of the curriculum is about and what it is good for, and it is meant to spark curiosity. In the Cockpit in section 3.1 it asks how far a cart could have travelled when it is back at the same mark. An introduction does not test subject knowledge and fixes no direction: all the topic areas it names are learned. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
 
 For content that needs to be memorized, **spaced repetition** complements work with explanations and tasks: the flashcard system (SRS) schedules when cards are reviewed, while the skill graph determines the next learning goals. Ordinary flashcard practice changes only the review schedule. Mastery of a memorization goal is derived from server-side card state and the separate **Verified Recall**, an unaided recall check. This distinction also remains visible in the Cockpit.
 
-**Practice and assessment tasks** lead to independent application. A task belongs to the unit of the learning goals it examines; upper-secondary education adds appropriate course and Abitur exam tasks. Their review status is part of the respective curriculum’s quality assurance. Further task formats, for example for programming, writing, or speaking, can be added.
+**Practice and assessment tasks** lead to independent application. Each building block ends with a task on exactly its own learning goals. In upper secondary, exam-style and Abitur tasks are added and, at the end, complete Abitur papers. Their review status is part of the relevant curriculum QA. Further task formats, such as for programming, writing, or speaking, can be added.
 
 Learners who already know the topic can go to the unit’s assessment goal and start an available assessment directly. Their performance provides the evidence. What a passed assessment establishes depends on the performance actually required and its assessment criteria. A written analysis, for example, does not establish that the learner carried out an experiment.
-
-A [new proposal](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) for completing whole learning units is under discussion; the product decision is pending, and until then the credit described here applies.
 
 ### From Curriculum to Everyday Learning: Learning Plans and Coach Guidance {#sec:learning-plan}
 
@@ -113,13 +113,15 @@ A navigable curriculum does not yet answer the everyday question: **“What do I
 
 #### The Teacher Plans the Framework
 
-The **Personal Curriculum** defines which competencies belong to the selected educational context. The **learning plan** specifies which topics or groups of learning goals should be addressed within which periods. It complements the skill graph without replacing its goals or prerequisites. To work through an entire curriculum, the plan must cover its intended scope; completing a partial plan does not automatically mean completing the curriculum.
+The **Personal Curriculum** defines which competencies belong to the selected educational context. The **learning plan** specifies which topics or groups of learning goals should be addressed within which periods. It complements the skill graph without replacing its goals or prerequisites. To work through an entire curriculum, the plan must cover its intended scope; completing a partial plan does not automatically mean completing the curriculum. Instead of a schedule, a **learning focus** is also enough: freely chosen learning goals of one subject that someone concentrates on for a while, for example before a written exam.
 
-Under **“Course planning”**, teachers prepare learning sections, date ranges, buffer time, and milestones. Subject plans, for example for mathematics and physics, apply **together** but are evaluated **per subject**: each subject has its own daily or weekly target, and work ahead in one subject does not offset backlog in another. Switching the current subject does not deactivate another subject plan or impose an order such as “finish all of mathematics before physics.” Several plans of the same subject are merged; overlapping sections do not count the same goal twice. The learner chooses the time resolution in the Personal Curriculum learning configuration in the Cockpit.
+Under **“Plan courses”**, teachers create their courses. Everyone they enter gets a ready-made SkillPilot ID that is already set up for this course; all IDs can be printed on one page for handing out. Each course has three areas: the learners with their progress, the planning, and the learning goals. Courses, names, and plans stay in the teacher’s browser. A SkillPilot ID opens the complete learning record, so a teacher uses it only with the learner’s consent and, for minors, that of their parents.
 
-The **learner preview** shows each subject’s daily or weekly target and an outlook over the next seven calendar days before changes are applied; in weekly mode, entries are grouped by calendar week. It uses the same calculation as the Cockpit and chat. Dates are scheduled on weekdays from Monday to Friday. Goal counts describe the workload, not learning minutes. The teacher reviews scope and workload and adjusts the plan when necessary.
+Planning covers learning sections, date ranges, buffer time, and milestones. Subject plans, for example for mathematics and physics, apply **together** but are evaluated **per subject**: each subject has its own daily or weekly target, and work ahead in one subject does not offset backlog in another. Switching the current subject does not deactivate another subject plan or impose an order such as “finish all of mathematics before physics.” Several plans of the same subject are merged; overlapping sections do not count the same goal twice. The learner chooses the time resolution in the Personal Curriculum learning configuration in the Cockpit.
 
-Drafts initially remain on the planning device. Only explicit joint confirmation makes them effective for the learner; later draft edits do not silently alter ongoing learning. **Teaching coverage is not learner mastery:** recording “covered in class” does not establish individual competence.
+A teacher who supports someone with their own SkillPilot ID can apply the plan for that person. Before that, a **preview** shows each subject’s daily or weekly target and an outlook over the next seven calendar days; in weekly mode, entries are grouped by calendar week. It uses the same calculation as the Cockpit and chat. Dates are scheduled on weekdays from Monday to Friday. Goal counts describe the workload, not learning minutes. The teacher reviews scope and workload and adjusts the plan when necessary.
+
+Drafts initially remain on the planning device. Only explicit confirmation makes them effective for the learner; later draft edits do not silently alter ongoing learning. **Teaching coverage is not mastery:** recording “covered in class” does not establish individual competence.
 
 #### Daily and Weekly Resolution
 
@@ -130,14 +132,14 @@ Learners choose between **1 day** and **1 week**. This setting applies consisten
 
 The choice is saved for the SkillPilot ID; weekly resolution is the default. Switching changes the time frame of the evaluation while preserving plan dates and achieved learning progress.
 
-#### Plan Status in the Cockpit: Workload, Overall Progress, and Plan Balance
+#### Plan Status in the Cockpit: Workload, Learning Plan, and Plan Balance
 
-In plan mode, the Cockpit displays **two gauges with needles** for each subject. They bring together three different measures: the current workload, overall progress, and work ahead or backlog against the plan.
+In plan mode, the Cockpit displays **two gauges with needles** for each subject. They bring together three different measures: the current workload, progress in the learning plan, and work ahead or backlog against the plan.
 
 ::figure{#fig:learning-plan-cockpit}
 
 - **Current workload — “Today” or “This week”:** The left gauge shows the completed share as “x of y.” Work already done ahead of schedule counts toward it, so the display does not count only goals newly completed during this period.
-- **Overall progress — “Overall: x of y”:** The number above the right gauge counts all achieved atomic goals in the subject’s current Personal Curriculum, including goals completed before the learning plan began. Each goal counts once.
+- **Progress in the learning plan — “Learning plan: x of y”:** The number above the right gauge counts the achieved learning goals of this plan. With a learning focus it reads “Learning focus: x of y.” Below it, the Cockpit shows progress across the whole subject, including goals completed before the plan began. Each goal counts once.
 - **Plan balance — behind, on track, or ahead:** The right needle and the text below show progress against the subject plan. Work ahead is taken into account within the same subject.
 
 **A completed daily or weekly workload can coexist with older backlog.** Conversely, a currently unfinished workload alone does not create additional backlog. Subject balances remain separate. The active goal, offered subject switches, and expandable **“Plan details”** complete the overview. The Cockpit and coach use the same values calculated by SkillPilot.
@@ -153,20 +155,20 @@ With plan mode enabled and a valid learning session, SkillPilot handles the orga
 
 A status-only question does not start a new task; a requested pause remains a pause. If prerequisites or invalid planning block open goals, the coach reports the blockage instead of inventing a completed daily or weekly workload or a replacement duty. Plan corrections remain on the planning side. An expired learning session still requires a fresh start through SkillPilot; chat guidance does not extend the session.
 
-#### Example: Mathematics and Physics on the Same Day
+#### Example: Mathematics and Physics in One Week
 
-An **illustrative daily example**, not live data: in mathematics, 13 plan goals are scheduled through today and 9 progress-effective plan goals have been achieved; in physics, 10 are scheduled and 11 have been achieved. The **plan balance** also counts plan goals scheduled for later, but excludes goals already mastered when the plan was created. By contrast, “Overall: x of y” in the Cockpit covers all current atomic goals in the Personal Curriculum, including earlier achievements.
+The **example data** from the picture above: in mathematics, 87 plan goals are scheduled through the end of this week and 83 have been achieved; in physics, 45 are scheduled and 46 have been achieved. The **plan balance** also counts plan goals scheduled for later, but excludes goals already mastered when the plan was created. By contrast, progress across the whole subject includes those earlier achievements.
 
 :::table{cols="3.6cm,3.6cm,X"}
-| Subject | Daily workload | Additional plan status |
+| Subject | Weekly workload | Additional plan status |
 |---|---|---|
-| Mathematics | 1 of 3 | 2 learning goals behind |
+| Mathematics | 2 of 4 | 2 learning goals behind |
 | Physics | 2 of 2 | 1 learning goal ahead |
 :::
 
-The two mathematics goals still open today and the additional backlog are shown separately. Work ahead in physics does **not** offset the mathematics backlog. “Ahead” describes the amount of progress, not mastery of every item scheduled earlier; earlier open goals remain available for goal selection.
+The two mathematics goals still open this week and the additional backlog are shown separately. Work ahead in physics does **not** offset the mathematics backlog. “Ahead” describes the amount of progress, not mastery of every item scheduled earlier; earlier open goals remain available for goal selection.
 
-On a weekly basis, the same rule applies to the amount due by the end of the current week, the weekly workload, and completions during that week, so the figures may differ. The coach names the active goal separately from plan status: **“Your active learning goal: …”**. Completing a daily or weekly workload does not prevent further learning.
+On a daily basis, the same rule applies to the amount due through today, the daily workload, and completions on that day, so the figures may differ. The coach names the active goal separately from plan status: **“Your active learning goal: …”**. Completing a daily or weekly workload does not prevent further learning.
 
 This turns the curriculum into a guided learning path: **The teacher is responsible for scope and timing, SkillPilot calculates the next permitted steps, the coach leads the dialogue, and the learner concentrates on learning.**
 

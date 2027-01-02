@@ -1,18 +1,20 @@
 ## Die Grundlage: geprüfte Lernziele und passende Materialien {#sec:foundation}
 
-Geschützte Daten und nachvollziehbarer Fortschritt sind eine Seite des Vertrauens. Ebenso entscheidend ist die Qualität der Ziele, auf denen der Lernweg aufbaut. Dieser Abschnitt zeigt den erreichten Prüfstand, die Rolle menschlicher Erprobung und den geplanten Ausbau um zusätzliche Materialien.
+Geschützte Daten und nachvollziehbarer Fortschritt sind eine Seite des Vertrauens. Ebenso entscheidend ist die Qualität der Ziele, auf denen der Lernweg aufbaut. Dieser Abschnitt zeigt den erreichten Prüfstand, die Rolle menschlicher Erprobung und die Auswahl zusätzlicher Materialien.
 
 ### Aktueller Schwerpunkt: Gymnasium Deutschland {#sec:gymnasium-focus}
 
 Der aktuelle Entwicklungs- und Inhaltsschwerpunkt von SkillPilot liegt auf dem **Gymnasium in Deutschland – für alle 16 Bundesländer**. Der gemeinsame Einstieg „Gymnasium (DE)“ erschließt fachliche Skill-Graphen über länderspezifische Zuordnungen und Ansichten. Gemeinsame Kompetenzen werden dabei fachlich gebündelt; Unterschiede der Landeslehrpläne, Schulstufen und Kursprofile bleiben berücksichtigt. Gemeinsame Lernziele werden dadurch einmal gepflegt statt für jedes Bundesland erneut; fachliche Verbesserungen können allen darauf aufbauenden Ländersichten zugutekommen.
 
-**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben M7 erreicht.** Die maschinelle Qualitätssicherung ist für die jeweils aktuelle fachliche Zielmenge abgeschlossen. Alle fünf sind als gemeinsame Fachcurricula mit Bundesland-Zuordnungen angelegt. Weitere Gymnasialfächer haben unterschiedliche Ausbaustände und werden schrittweise weiterentwickelt.
+**Sechs Fächer sind vollständig ausgebaut: Mathematik, Physik, Chemie, Biologie, Wirtschaftswissenschaften sowie Politik und Wirtschaft.** Jedes ist als gemeinsames Fachcurriculum mit Zuordnungen zu den Bundesländern angelegt und hat drei gemeinsame Kurse, die an kein Bundesland gebunden sind: bis Klasse 10, Grundkurs und Leistungskurs. Alle drei haben in jedem dieser Fächer M9 erreicht, die höchste Stufe der maschinellen Qualitätssicherung. Weitere Gymnasialfächer haben unterschiedliche Ausbaustände und werden schrittweise weiterentwickelt.
 
-Umfang und Qualität werden je Fach, Jahrgangsstufe und Bundesland ausgewiesen. Der jeweils aktuelle fachliche Umfang und die Qualitätsnachweise des konkret gewählten Bereichs sind im [Curriculum-Verzeichnis](https://skillpilot.com/curricula) und im generierten Qualitätsstatus ausgewiesen.
+**Jedes Bundesland hat eigene Ansichten mit den Lernzielen seines Lehrplans.** In Biologie, Wirtschaftswissenschaften sowie Politik und Wirtschaft bestehen sie schon überwiegend aus den Bausteinen der gemeinsamen Kurse. In Mathematik, Physik und Chemie folgt dieser Schritt noch. M9 gilt deshalb für die gemeinsamen Kurse und nicht von selbst für die Ansicht eines Bundeslands.
 
-Die maschinenlesbaren Reifegrade **M0 bis M7** bewerten unter anderem Graphintegrität, Bundesland-Abdeckung, Routendeckung, prüfungsfähige Aufgaben und Memory-Card-Traceability. Ein Reifegrad gilt immer nur für den exakt benannten Umfang und Inhaltsstand. Gleiche Reifegrade können deshalb mit unterschiedlich breitem fachlichem Ausbau einhergehen.
+Umfang und Qualität werden je Fach, Jahrgangsstufe und Bundesland ausgewiesen. Den aktuellen Stand des Bereichs, den du wählst, zeigen das [Curriculum-Verzeichnis](https://skillpilot.com/curricula) und der generierte Qualitätsstatus.
 
-**M7 ist der vollständig abgeschlossene maschinelle QS-Stand, keine menschliche Freigabe.** Zusätzlich zum weiterhin erfüllten M6 muss jedes aktuelle fachliche Einzelziel (`curricularAtomic`) alle fünf Prüfgates erfüllen:
+Die maschinenlesbaren Reifegrade reichen von **M0 bis M9**. M0 bis M7 prüfen die Teile eines Fachs: Quellen, Lernwege, Lernziele, Aufgaben und Karteikarten. M8 und M9 prüfen das Ganze. Ein Reifegrad gilt immer nur für den exakt benannten Umfang und Inhaltsstand.
+
+**M7 schließt die Prüfung der einzelnen Lernziele ab.** Zusätzlich zum weiterhin erfüllten M6 muss jedes aktuelle fachliche Einzelziel (`curricularAtomic`) alle fünf Prüfgates erfüllen:
 
 - **D – Beschreibungen:** Zwei unabhängige Reviews mit geklärten Entscheidungen.
 - **P – Verständnisprofile:** Geprüfte Anforderungen daran, woran Verständnis eines Ziels erkennbar ist. Dies ist Curriculum-QS, keine nachträgliche Prüfung einzelner Chatantworten.
@@ -20,11 +22,21 @@ Die maschinenlesbaren Reifegrade **M0 bis M7** bewerten unter anderem Graphinteg
 - **M – Memory:** Eine begründete Entscheidung, ob und welche Merkinhalte nötig sind.
 - **V – Visualisierungen:** Eine fachliche KI-Bildprüfung am aktuellen Bild mit gültigen Inhaltsbindungen oder eine ausdrücklich zulässige fachliche Ausnahme.
 
-Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge**, zusammen mit den bestandenen technischen Prüfungen des Fachcurriculums und ohne offene M7-Blocker. Nachweise sind an den geprüften Inhalt und Kontext gebunden; Änderungen können eine gezielte Nachprüfung erforderlich machen. Der erreichte M7-Stand der fünf Fächer bleibt im [Qualitätsbericht](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status.de/) nachprüfbar.
+Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge**, zusammen mit den bestandenen technischen Prüfungen des Fachcurriculums und ohne offene M7-Blocker. Nachweise sind an den geprüften Inhalt und Kontext gebunden; Änderungen können eine gezielte Nachprüfung erforderlich machen.
 
-100 % steht für die vollständige Abdeckung dieses QS-Verfahrens, nicht für garantierte Fehlerfreiheit oder nachgewiesene Unterrichtswirksamkeit. Die verbindlichen Regeln erläutert das [Qualitäts- und Erprobungskonzept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial/).
+**M8 „Die Karte steht“** bekommt ein Kurs, der vollständig in Bausteine mit je einer Idee und eigener Abschlussaufgabe geschnitten ist, dessen Reihenfolge aufgeht und den eine unabhängige Prüfung von Anfang bis Ende gelesen hat.
 
-**Auf M7 folgen zwei Meilensteine für das Ganze.** M8 „Die Karte steht“ bekommt ein Kurs, der vollständig in Bausteine mit je einer Idee und eigener Abschlussaufgabe geschnitten ist, dessen Reihenfolge aufgeht und den eine unabhängige Prüfung als Ganzes gelesen hat. M9 „Das Lernen trägt“ bekommt zuerst der einzelne Baustein. Lernende erarbeiten ihn mit ihrem Vorwissen und lösen danach unbekannte Aufgaben selbstständig. Beide Stufen sind am 17. Dezember 2026 beschlossen, Anzeige und Vergabe folgen noch. Der Kurs Lineare Algebra trägt M8 nach den Kriterien vom 12. Dezember 2026 (Abschnitt 5.3). Für die Gymnasialfächer sind M8 und M9 das Ausbauziel, ihre Bausteine entstehen zuerst in Mathematik und Physik.
+**M9 „Das Lernen trägt“** bekommt zuerst der einzelne Baustein. Dafür ist gezeigt:
+
+- Der Weg führt vom vorhandenen Wissen bis zur selbstständigen Anwendung.
+- Wer eine unverzichtbare Leistung auslässt, besteht die Abschlussaufgabe nicht.
+- Ihr Niveau ist mit echten, veröffentlichten Aufgaben verglichen, in der Oberstufe mit Abituraufgaben.
+- Der Baustein ist im Chat durchgespielt, mit und ohne AutoPilot.
+- Abgenommen hat ihn eine Prüfung, die am Bau nicht beteiligt war.
+
+Ein Kurs erreicht M9, wenn er M8 hat, das für alle seine Bausteine gilt und auch der Weg durch den ganzen Kurs durchgespielt ist. Den aktuellen Stand jedes Kurses zeigt der [Qualitätsbericht](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status.de/), die verbindlichen Regeln erläutert das [Qualitäts- und Erprobungskonzept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial/).
+
+**Auch M9 ist eine maschinelle Prüfung, keine menschliche Freigabe.** Beim Durchspielen übernimmt ein KI-Modell die Rolle der Lernenden. Die Stufe steht weder für garantierte Fehlerfreiheit noch für nachgewiesene Unterrichtswirksamkeit.
 
 **Wie sich die geprüften Ziele beim tatsächlichen Lernen bewähren, wird separat erprobt.** Dafür bringen **Curriculum Champions** ihre fachliche Erfahrung ein:
 
@@ -38,33 +50,36 @@ Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge
 
 Der QS-Prozess bezieht sich nicht nur auf Curricula: Der SkillPilot KI-Lerncoach wird im laufenden Betrieb kontinuierlich qualifiziert, damit die Nutzung über reale Curricula hinweg zuverlässig und didaktisch sinnvoll bleibt.
 
-> Eine verständlichere Lernroute kann mit Ihrer Rückmeldung beginnen. Wählen Sie einen überschaubaren Themenbereich, bearbeiten Sie die Ziele selbst und melden Sie, wo Fragen offenbleiben. **[Werden Sie Curriculum Champion](https://skillpilot.com/curricula)** und bringen Sie Ihre fachliche Erfahrung in die gemeinsame Weiterentwicklung ein.
+> Eine verständlichere Lernroute kann mit deiner Rückmeldung beginnen. Wähle einen überschaubaren Themenbereich, bearbeite die Ziele selbst und melde, wo Fragen offenbleiben. **[Werde Curriculum Champion](https://skillpilot.com/curricula)** und bring deine fachliche Erfahrung in die gemeinsame Weiterentwicklung ein.
 
 ### Ein Lernziel, verschiedene Zugänge: passende Materialien finden {#sec:learning-materials}
 
-Ein klar beschriebenes Lernziel lässt offen, welche Erklärung oder Übung einer Person besonders hilft. An dieser Stelle setzt die geplante Anbindung zusätzlicher Materialien an.
+Ein klar beschriebenes Lernziel lässt offen, welche Erklärung oder Übung einer Person besonders hilft. Deshalb lassen sich in SkillPilot zusätzliche Materialien dazuwählen.
 
 **Ein Lernziel. Verschiedene Wege zum Verstehen.**
 
-*Zielbild · in Entwicklung*
-
 ::figure{#fig:learning-materials}
 
-**Externe Lernmaterialien werden an das Curriculum angebunden, nicht in das Curriculum eingebaut.** Eine separate Zuordnungsebene verbindet Erklärungen, Aufgaben, Bücher, Videos und interaktive Angebote mit passenden Lernzielen und damit auch mit Lernplänen. Die Materialien können an ihren bisherigen Veröffentlichungsorten bleiben. Die gemeinsame Kompetenzstruktur bleibt unabhängig von einzelnen Anbietern und Angeboten.
+**Externe Lernmaterialien werden an das Curriculum angebunden, nicht in das Curriculum eingebaut.** Eine separate Zuordnungsebene verbindet Erklärungen, Aufgaben, Simulationen und Comics mit passenden Lernzielen. Die Materialien bleiben an ihren bisherigen Veröffentlichungsorten. Die gemeinsame Kompetenzstruktur bleibt unabhängig von einzelnen Anbietern und Angeboten.
 
-**Lehrkräfte und Lernende sollen geeignete Materialien auswählen, kombinieren und wechseln können.** Lehrkräfte können dabei ihre fachliche und didaktische Erfahrung einbringen und Angebote passend zu ihrem Unterricht und den Bedürfnissen ihrer Lerngruppe zusammenstellen. Zugleich bleibt Raum für eigene Zugänge und die Materialauswahl der Lernenden. Die pädagogische Gestaltung durch Lehrende und die Selbstständigkeit der Lernenden ergänzen sich.
+**Lernende wählen in SkillPilot, welche Materialpakete sie nutzen möchten.** Am passenden Lernziel erscheinen dann die Links dazu. Zur Wahl stehen zum Beispiel [Physik Libre](https://physikbuch.schule/), Simulationen von PhET und Angebote von LEIFIphysik. Jedes Paket passt zu bestimmten Lernzielen, keines deckt ein ganzes Fach ab. Die Zuordnung stammt von SkillPilot und bedeutet keine Partnerschaft mit den Anbietern.
+
+**Ideen-Comics und Lernzielbücher stehen allen ohne Anmeldung offen.** Ein [Ideen-Comic](https://skillpilot.com/comics) erklärt eine Grundidee in vier Bildern und bringt ein Unterrichtsblatt zum Ausdrucken mit. Im Cockpit steht er direkt bei seinem Lernziel, auch ohne Auswahl. Ein [Lernzielbuch](https://skillpilot.com/lernzielbuch) versammelt die Lernziele eines Fachs oder Kurses, zum Lesen im Browser und als PDF. Beide stehen als offene Bildungsressourcen unter CC BY 4.0.
 
 Materialauswahl und Anbieterwechsel verändern weder die curricularen Lernziele noch bereits gespeicherte Lernstände. Die Anbindung ist optional; das Öffnen eines Materials ersetzt keinen Kompetenznachweis. Freie und kostenpflichtige Angebote nutzen denselben Architekturrahmen. Die Auswahl eines Angebots begründet weder zusätzliche Nutzungsrechte noch einen automatischen Inhaltszugriff durch die KI.
 
 **SkillPilot soll bestehende Bildungsangebote nicht vereinnahmen, sondern ihre gezielte Nutzung unterstützen.** OER-Initiativen, Verlage, Bildungsportale und andere fachkundige Beteiligte sollen ihre Materialien mit passenden Lernzielen verknüpfen können, ohne selbst ein vollständiges System zur Lernstandsführung bereitzustellen. Offene Bildungsangebote zugänglich zu machen und Menschen beim tatsächlichen Aufbau von Fähigkeiten zu begleiten, gehören dabei zusammen.
 
-Den Architekturrahmen haben wir festgelegt. Die konkrete Ausgestaltung von Zuordnungen und Austauschformaten wird an realen Angeboten erprobt und soll gemeinsam mit denjenigen weiterentwickelt werden, die Materialien erstellen und einsetzen. Wir beginnen mit [**Physik Libre**](https://physikbuch.schule/). Dieser Einstieg setzt weder eine vollständige Materialabdeckung noch einen vereinbarten Partnerstatus mit dem Anbieter voraus.
+Als Nächstes sollen Lehrkräfte Materialien auch passend zu ihrem Unterricht zusammenstellen können. Zuordnungen und Austauschformate entwickeln wir an realen Angeboten weiter, gemeinsam mit denjenigen, die Materialien erstellen und einsetzen.
 
 *Vertiefung: [Architekturrahmen für die Contentanbindung](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/content-integration.md).*
 
-### Ausblick: Übertragbarkeit auf Hochschulen {#sec:higher-education}
+### Über die Schule hinaus {#sec:higher-education}
 
-Ein erster Hochschulkurs ist vollständig in Lerneinheiten aufgebaut: **Lineare Algebra, angelehnt an MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), auf Deutsch und Englisch. Der Kurs umfasst 21 Lerneinheiten mit 114 Lernzielen und 36 Prüfungen und trägt als erstes Angebot M8 nach den Kriterien vom 12. Dezember 2026 (Abschnitt 5.1). Seine Texte sind eigenständig formuliert und verweisen auf die Vorlesungen, ohne deren Material zu übernehmen.
+Zwei Kurse zeigen, dass der Ansatz über die Schule hinaus trägt. Beide gibt es auf Deutsch und Englisch, und beide haben M9 erreicht:
+
+- **Lineare Algebra** ist ein Universitätskurs, angelehnt an MIT 18.06 ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), ohne Verbindung zum MIT. Seine Texte sind eigenständig formuliert und verweisen auf die Vorlesungen, ohne deren Material zu übernehmen.
+- **Das Plancksche Strahlungsgesetz** ist ein Bonuskurs nach der Schulphysik. Er führt vom Boltzmann-Faktor bis zum Strahlungsgesetz.
 
 Das Repository enthält außerdem Inhalte für weitere Schulformen, andere Hochschulcurricula und Sprachlernen nach CEFR. Sie zeigen die Übertragbarkeit des Ansatzes, stehen derzeit aber nicht im Zentrum der Entwicklung.
 

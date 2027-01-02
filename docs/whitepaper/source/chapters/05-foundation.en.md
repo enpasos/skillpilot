@@ -1,18 +1,20 @@
 ## The Foundation: Reviewed Learning Goals and Suitable Materials {#sec:foundation}
 
-Protected data and traceable progress are one side of trust. Equally important is the quality of the goals on which the learning path is built. This section describes the review status achieved, the role of human trials, and the planned addition of further materials.
+Protected data and traceable progress are one side of trust. Equally important is the quality of the goals on which the learning path is built. This section describes the review status achieved, the role of human trials, and the choice of additional materials.
 
 ### Current Focus: Gymnasium in Germany {#sec:gymnasium-focus}
 
 SkillPilot’s current development and content focus is **Gymnasium, Germany’s academic secondary school track, across all 16 federal states**. The shared “Gymnasium (DE)” entry provides access to subject-level skill graphs through state-specific mappings and views. Shared competencies are grouped by subject, while differences between state curricula, school stages, and course profiles remain represented. Shared learning goals are therefore maintained once rather than separately for every federal state; subject-specific improvements can benefit all state views built on those goals.
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7.** Machine quality assurance is complete for each subject’s current set of content goals. All five are maintained as shared subject curricula with state-specific mappings. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
+**Six subjects are fully developed: Mathematics, Physics, Chemistry, Biology, Economics, and Politics and Economics.** Each is maintained as a shared subject curriculum with mappings to the federal states and has three shared courses that are not tied to a federal state: up to grade 10, basic course, and advanced course. In every one of these subjects, all three have reached M9, the highest level of machine quality assurance. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
 
-Coverage and quality are reported by subject, year group, and federal state. The current subject coverage and quality evidence for the specific area selected are reported in the [Curriculum Directory](https://skillpilot.com/curricula) and the generated quality status.
+**Each federal state has views of its own with the learning goals of its curriculum.** In Biology, Economics, and Politics and Economics, they already consist largely of the building blocks of the shared courses. In Mathematics, Physics, and Chemistry, this step is still to come. M9 therefore applies to the shared courses and not automatically to the view of a federal state.
 
-The machine-readable maturity levels **M0 to M7** assess, among other things, graph integrity, federal-state coverage, route coverage, assessment-ready tasks, and memory-card traceability. A maturity level always applies only to the precisely named scope and content version. Equal maturity levels can therefore coexist with different breadths of subject development.
+Coverage and quality are reported by subject, year group, and federal state. The [Curriculum Directory](https://skillpilot.com/curricula) and the generated quality status show the current state of the area you choose.
 
-**M7 means fully completed machine quality assurance, not human approval.** In addition to continuing to meet M6, every current individual content goal (`curricularAtomic`) must satisfy all five gates:
+The machine-readable maturity levels range from **M0 to M9**. M0 to M7 examine the parts of a subject: sources, learning routes, learning goals, tasks, and flashcards. M8 and M9 examine the whole. A maturity level always applies only to the precisely named scope and content version.
+
+**M7 completes the review of the individual learning goals.** In addition to continuing to meet M6, every current individual content goal (`curricularAtomic`) must satisfy all five gates:
 
 - **D — Descriptions:** Two independent reviews with resolved decisions.
 - **P — Understanding profiles:** Reviewed requirements for what demonstrates understanding of a goal. This is curriculum QA, not a retrospective review of individual chat answers.
@@ -20,11 +22,21 @@ The machine-readable maturity levels **M0 to M7** assess, among other things, gr
 - **M — Memory:** A justified decision on whether any content needs to be memorized and, if so, which content.
 - **V — Visualizations:** A subject-specific AI image review of the current image with valid content bindings, or an explicitly permitted subject-specific exception.
 
-What counts is the **intersection of all five gates across the current goal set**, together with passed final validation checks and no open M7 blockers. Evidence is bound to the reviewed content and context; changes may require targeted re-review. The M7 status of the five subjects remains verifiable in the [quality report](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status/).
+What counts is the **intersection of all five gates across the current goal set**, together with passed final validation checks and no open M7 blockers. Evidence is bound to the reviewed content and context; changes may require targeted re-review.
 
-100% means complete coverage by this QA process, not guaranteed freedom from errors or demonstrated classroom effectiveness. The [quality and human-trial concept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial.en/) explains the binding rules.
+**M8 “The map stands”** goes to a course that is cut completely into building blocks, each with one idea and its own closing task, whose order works, and that an independent reviewer has read from beginning to end.
 
-**M7 is followed by two milestones for the whole.** A course reaches M8 “The map stands” when it is cut completely into building blocks, each with one idea and its own closing task, when its order works and when an independent reviewer has read it as a whole. M9 “The learning holds” is awarded to the single block first. Learners work through it with their prior knowledge and then solve unfamiliar problems on their own. Both milestones were decided on 17 December 2026, display and award are still to follow. The Linear Algebra course holds M8 under the criteria of 12 December 2026 (section 5.3). For the Gymnasium subjects, M8 and M9 are the development goal, and their blocks are being built first in Mathematics and Physics.
+**M9 “The learning holds”** is awarded to the single block first. For this it has been shown:
+
+- The path leads from existing knowledge to independent application.
+- Anyone who leaves out an indispensable part does not pass the closing task.
+- Its level has been compared with real published tasks, in upper secondary with Abitur tasks.
+- The block has been worked through in chat, with and without AutoPilot.
+- It was approved by a reviewer who took no part in building it.
+
+A course reaches M9 when it has M8, this holds for all its blocks, and the path through the whole course has been worked through as well. The [quality report](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status/) shows the current level of every course, and the [quality and human-trial concept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial.en/) explains the binding rules.
+
+**M9, too, is machine quality assurance, not human approval.** When a course is worked through, an AI model takes the learner’s role. The level means neither guaranteed freedom from errors nor demonstrated classroom effectiveness.
 
 **How the reviewed goals work in actual learning is tested separately.** **Curriculum Champions** contribute their subject expertise to this process:
 
@@ -42,29 +54,32 @@ The QA process covers more than curricula: the SkillPilot AI learning coach is c
 
 ### One Goal, Different Approaches: Finding Suitable Materials {#sec:learning-materials}
 
-A clearly described learning goal leaves room for the explanation or exercise that helps each person most. This is where the planned integration of additional materials comes in.
+A clearly described learning goal leaves room for the explanation or exercise that helps each person most. That is why additional materials can be added in SkillPilot.
 
 **One learning goal. Different ways to understand.**
 
-*Vision · in development*
-
 ::figure{#fig:learning-materials}
 
-**External learning materials are connected to the curriculum, not built into it.** A separate mapping layer connects explanations, tasks, books, videos, and interactive resources to suitable learning goals and, through them, to learning plans. Materials can remain where they are already published. The shared competence structure remains independent of individual providers and resources.
+**External learning materials are connected to the curriculum, not built into it.** A separate mapping layer connects explanations, tasks, simulations, and comics to suitable learning goals. The materials remain where they are already published. The shared competence structure remains independent of individual providers and resources.
 
-**Teachers and learners should be able to select, combine, and switch suitable materials.** Teachers can contribute their subject expertise and pedagogical experience by selecting resources that fit their lessons and the needs of their learning group. At the same time, learners retain room for their own approaches and material choices. Teachers’ pedagogical design and learners’ independence complement each other.
+**Learners choose in SkillPilot which material packages they want to use.** The links then appear at the matching learning goal. Examples are [Physik Libre](https://physikbuch.schule/), PhET simulations, and resources from LEIFIphysik. Each package fits particular learning goals; none covers a whole subject. The mapping is made by SkillPilot and implies no partnership with the providers.
+
+**Idea comics and learning goal books are open to everyone without signing in.** An [idea comic](https://skillpilot.com/comics) explains one basic idea in four pictures and comes with a worksheet to print. In the Cockpit it stands right beside its learning goal, without having to be chosen. A [learning goal book](https://skillpilot.com/lernzielbuch) collects the learning goals of a subject or course, to read in the browser and as a PDF; the PDFs for the Gymnasium subjects are in German. Both are open educational resources under CC BY 4.0.
 
 Selecting materials or switching providers changes neither curricular learning goals nor progress already recorded. The integration is optional; opening a resource is not evidence of competence. Free and paid resources use the same architectural framework. Selecting a resource grants neither additional usage rights nor automatic access to its contents by the AI.
 
 **SkillPilot aims to support the purposeful use of existing educational resources, not take them over.** OER initiatives, publishers, educational portals, and other contributors with relevant expertise should be able to map their materials to suitable learning goals without providing a complete progress-management system themselves. Making open educational resources accessible and helping people actually build skills belong together.
 
-The architectural framework is defined. The details of mappings and exchange formats are being explored with real resources and are intended to be developed together with the people who create and use those materials. We are starting with [**Physik Libre**](https://physikbuch.schule/). This starting point requires neither complete resource coverage nor an agreed partnership with the provider.
+Next, teachers should be able to put together materials that fit their lessons. We are developing mappings and exchange formats with real resources, together with the people who create and use those materials.
 
 *Further reading: [Content integration architecture](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/content-integration.en.md).*
 
-### Outlook: Applying the Approach to Higher Education {#sec:higher-education}
+### Beyond School {#sec:higher-education}
 
-A first higher-education course is built entirely with learning units: **Linear Algebra, aligned with MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), in German and English. The course comprises 21 learning units with 114 learning goals and 36 assessments and is the first offering to hold M8, under the criteria of 12 December 2026 (section 5.1). Its texts are written independently and link to the lectures without reproducing their material.
+Two courses show that the approach works beyond school. Both are available in German and English, and both have reached M9:
+
+- **Linear Algebra** is a university course aligned with MIT 18.06 ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), not affiliated with MIT. Its texts are written independently and link to the lectures without reproducing their material.
+- **Planck’s Radiation Law** is a bonus course after school physics. It leads from the Boltzmann factor to the radiation law.
 
 The repository also contains content for other school types, further higher-education curricula, and CEFR-based language learning. These illustrate how the approach transfers to other settings, but they are not the current development focus.
 

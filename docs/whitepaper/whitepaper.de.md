@@ -1,15 +1,17 @@
 # SkillPilot Whitepaper (DE)
-**Version:** 1.0.30 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
+**Version:** 1.1.0 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
 
 ---
 
 **Wissen, das trägt. Lernziel für Lernziel.**
 
-Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften im Gymnasium – schon heute geführt lernen mit dem Claude-basierten SkillPilot-Coach, auch auf dem Handy. Nach der Einrichtung führt SkillPilot automatisch durch das persönliche Curriculum auf Grundlage des gewählten offiziellen Lehrplans. Dabei bauen die Lernziele auf den jeweils benötigten Grundlagen auf.
+Wer lernt, hat immer einen nächsten Schritt. SkillPilot macht ihn sichtbar: auf einer Lernkarte, in der jedes Lernziel auf den nötigen Grundlagen aufbaut, und mit einem KI-Coach, der im Gespräch dorthin begleitet.
 
-![Eine Lernende arbeitet mit dem Coach am Handy; ein Haus aus aufeinander aufbauenden Lernzielbausteinen veranschaulicht tragfähigen Fortschritt in Mathematik und Physik](learning-house.png)
+Für das Gymnasium in allen 16 Bundesländern sind Mathematik, Physik, Chemie, Biologie, Wirtschaftswissenschaften sowie Politik und Wirtschaft ausgebaut. Zwei Kurse führen über die Schule hinaus.
 
-Wie bei einem soliden Haus: Jeder verstandene Baustein trägt das Weitere. Der Coach begleitet – die Lernerfolge erarbeiten Sie selbst.
+![Eine Lernende arbeitet mit dem Coach am Handy; ein Haus aus aufeinander aufbauenden Lernzielbausteinen veranschaulicht tragfähigen Fortschritt in Mathematik und Physik](learning-house.webp)
+
+Wie bei einem soliden Haus: Jeder verstandene Baustein trägt das Weitere. Der Coach begleitet – die Lernerfolge erarbeitest du selbst.
 
 ## Zusammenfassung
 
@@ -19,11 +21,11 @@ Grundlage sind die **geltenden Curricula**, etwa staatliche Lehrpläne, Modulhan
 
 **Der Coach begleitet die Arbeit am nächsten Ziel; SkillPilot hält den Fortschritt fest.** Die KI erklärt, gibt Hinweise und bespricht eigene Lösungsversuche. SkillPilot verwaltet den Lernstand und bestimmt die erreichbaren nächsten Ziele. Ein **Lernplan** ergänzt diesen Weg um das Tages- oder Wochenpensum. Er zeigt Rückstand oder Vorarbeit für jedes Fach getrennt, damit aus dem Lehrplan ein überschaubarer Lernalltag wird (Abschnitte 3.2–3.4).
 
-**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben für ihre aktuell geprüften Gymnasialcurricula M7 erreicht**, den vollständig abgeschlossenen maschinellen QS-Stand. Die menschliche Erprobung durch Curriculum Champions wird separat ausgewiesen; M7 bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit. Der Ausbau zu didaktisch geprüften Lerneinheiten beginnt in Mathematik und Physik (Abschnitt 5.1).
+**Ein Kurs besteht aus Bausteinen.** Jeder Baustein vermittelt eine Idee und endet mit einer eigenen Abschlussaufgabe. Jedes der sechs Gymnasialfächer hat drei gemeinsame Kurse, die an kein Bundesland gebunden sind: bis Klasse 10, Grundkurs und Leistungskurs. Sie sind vollständig aus Bausteinen aufgebaut und haben alle maschinellen Prüfstufen bis M9 erreicht. Ob sie sich bei echten Lernenden bewähren, zeigt erst die Erprobung mit Menschen; sie wird getrennt ausgewiesen (Abschnitt 5.1).
 
-Als nächster Ausbau sollen **passende Lernmaterialien** wie Bücher, Videos und Übungen an diese Ziele und Lernpläne angebunden werden. Lehrkräfte und Lernende sollen geeignete Angebote selbst auswählen können. Wir beginnen mit Physik Libre (Abschnitt 5.2).
+**Zusätzliche Materialien** wie Erklärungen, Simulationen, Übungen und Ideen-Comics lassen sich zu den Lernzielen dazuwählen. Der Lernweg funktioniert auch ohne sie (Abschnitt 5.2).
 
-Zum Ausprobieren führt der [5-Minuten-Kurzstart](https://skillpilot.com/quickstart/de). Die verfügbaren Beta-Zugänge mit Claude und ChatGPT Desktop sowie ihre Voraussetzungen beschreibt Abschnitt 6.
+Zum Ausprobieren führt der [5-Minuten-Quickstart](https://skillpilot.com/quickstart/de). Die Zugänge mit Claude und ChatGPT und ihre Voraussetzungen beschreibt Abschnitt 6.
 
 ---
 
@@ -39,7 +41,7 @@ Das führt zu Überforderung bei einigen, Langeweile bei anderen – und zu hohe
 
 **Ein gemeinsamer Lehrplan. Dein eigener Lernweg.**
 
-![Die Leitidee von SkillPilot: ein gemeinsamer Lehrplan, individuelle Lernwege](../comic1/SkillPilot_Comic.de.jpg)
+![Die Leitidee von SkillPilot: ein gemeinsamer Lehrplan, individuelle Lernwege](comic-curriculum.de.webp)
 
 Die Ziele bleiben anspruchsvoll; die Unterstützung passt sich dem Ausgangspunkt an.
 
@@ -61,7 +63,7 @@ Für verlässliche Lernführung braucht es daneben eine eindeutige Grundlage: We
 
 Die **Plugin- und Adapterarchitektur entkoppelt den fachlichen Kern vom konkreten KI-Anbieter**. Die Provideradapter stellen die Werkzeuge über das **Model Context Protocol (MCP)** bereit. Eine neue KI-Anbindung muss unter anderem Coach-Anweisungen laden, Werkzeuge zuverlässig aufrufen, Authentisierung und Lernsession sicher handhaben sowie die benötigten Bilder und Karteikarten darstellen können. MCP standardisiert den Werkzeugzugriff, garantiert diese Fähigkeiten aber nicht. Verbindliche Entscheidungen über Lernzustand, Berechtigungen und Navigation bleiben im gemeinsamen SkillPilot-Kern; jede konkrete Anbindung wird gesondert geprüft.
 
-**Ziel ist die Wahlfreiheit unter geeigneten KI-Umgebungen.** Perspektivisch kann dazu auch eine lokal auf dem eigenen Gerät betriebene KI gehören, sofern die erforderlichen Fähigkeiten und eine geprüfte Anbindung vorhanden sind. Der heutige Claude-Zugang ist ein konkreter Einstieg, keine dauerhafte Festlegung der Architektur auf diesen Anbieter. Eine bereits verfügbare lokale Lerncoach-Anbindung wird damit nicht behauptet.
+**Ziel ist die Wahlfreiheit unter geeigneten KI-Umgebungen.** Perspektivisch kann dazu auch eine lokal auf dem eigenen Gerät betriebene KI gehören, sofern die erforderlichen Fähigkeiten und eine geprüfte Anbindung vorhanden sind. Die heutigen Zugänge mit Claude und ChatGPT sind konkrete Einstiege, keine dauerhafte Festlegung der Architektur auf bestimmte Anbieter. Eine bereits verfügbare lokale Lerncoach-Anbindung wird damit nicht behauptet.
 
 ---
 
@@ -73,9 +75,9 @@ Im Lernalltag greifen vier Schritte ineinander: **ein erreichbares Ziel auswähl
 
 Der offizielle Lehrplan bestimmt die Anforderungen. SkillPilot übersetzt sie in konkrete Lernziele und ihre Voraussetzungen. Aus dieser Lernlandkarte, dem gewählten persönlichen Umfang und dem gespeicherten Lernstand ergibt sich, welche Ziele als Nächstes erreichbar sind.
 
-![Im Physik-Cockpit sind vier Ziele abgehakt. Der markierte Einstieg zeigt einen blauen Wagen neben einem Maßband und die Schaltfläche „Lernen starten“.](current-cockpit.de.png)
+![Das Physik-Cockpit mit 216 von 418 erreichten Lernzielen. Links steht die Gliederung, die Sekundarstufe I ist fast vollständig grün. Der markierte Einstieg zeigt rechts einen blauen Wagen neben einem Maßband und die Schaltfläche „Lernen starten“.](current-cockpit.de.webp)
 
-*Vier Lernziele sind schon erreicht. Jetzt geht es darum, wie weit der Wagen gefahren sein kann, obwohl er wieder am Ausgangspunkt steht.*
+*Beispieldaten: 216 von 418 Lernzielen in Physik sind schon erreicht. Die Oberstufe beginnt mit der Frage, wie weit der Wagen gefahren sein kann, obwohl er wieder an derselben Marke steht.*
 
 #### Vom Lehrplan zur Lernlandkarte
 
@@ -87,21 +89,23 @@ Lehrpläne, Modulhandbücher und Standards liefern die verbindlichen Anforderung
 
 So entstehen mehrere mögliche Lernwege statt einer einzigen starren Reihenfolge. Formale Prüfungen sichern die Struktur ab, etwa gegen Zirkelbezüge. Die inhaltliche Qualitätssicherung prüft darüber hinaus, ob die Ziele fachlich richtig und ihre Voraussetzungen didaktisch sinnvoll sind (Abschnitt 5.1). Die [Graph-Definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition.de/) erläutert das formale Modell; Änderungen werden versioniert und geprüft (Abschnitt 6).
 
-Eine **Lerneinheit** bündelt Ziele, die fachlich zusammengehören. Die **Lernkarte** im Cockpit zeigt die Lernlandkarte Einheit für Einheit: Ein Einstieg zeigt, worum es geht und wozu es gut ist. Darauf folgen die Lernziele und die Aufgaben, in denen das Gelernte selbstständig angewendet wird. Die Pfeile führen von der Vorbereitung zur Anwendung. Größere Einheiten enthalten weitere Einheiten; so führt die Karte vom Fach über Schulstufe, Jahrgang und Themenbereich bis zum einzelnen Ziel.
+Ein Kurs besteht aus **Bausteinen**. Ein Baustein ist eine Lerneinheit, die eine Idee vermittelt, höchstens acht Lernziele umfasst und mit einer eigenen Abschlussaufgabe endet. Bausteine mit einer gemeinsamen größeren Frage bilden einen Ordner. An seinem Ende steht eine Aufgabe, die sie miteinander verbindet. Schulstufen, Klassen und Halbjahre ordnen nur die Zeit.
 
-![Lernkarte der Einheit „Ort, Geschwindigkeit und Strecke“: ein Einstieg, drei Lernziele und drei Prüfungen, mit Pfeilen verbunden. Einstieg, erstes Lernziel und seine Prüfung sind abgehakt, ein Lernziel ist aktiv.](learning-map-unit.de.png)
+Die **Lernkarte** zeigt den Kurs Einheit für Einheit, vom Fach über Schulstufe, Jahrgang und Themenbereich bis zum einzelnen Ziel. Am Anfang eines Fachs und mancher Themen steht ein Einstieg: Er zeigt, worum es geht und wozu es gut ist. Darauf folgen die Lernziele und die Aufgaben, in denen das Gelernte selbstständig angewendet wird. Die Pfeile führen von der Vorbereitung zur Anwendung. Über „Lernkarte erkunden“ auf der [Startseite](https://skillpilot.com) lässt sich die Karte auch ohne Anmeldung ansehen.
 
-*Die Lerneinheit „Ort, Geschwindigkeit und Strecke“ auf der Lernkarte, mit Beispieldaten einige Lernschritte nach dem Cockpit oben: Einstieg, erstes Lernziel und seine Prüfung sind geschafft, „Gleichförmige Bewegung und Geschwindigkeit“ ist das aktive Ziel, die übrigen sind offen.*
+![Lernkarte des Ordners „Eine Fahrt aus Messdaten vorhersagen“: ein Einstieg, drei Bausteine und eine verbindende Prüfung, mit Pfeilen verbunden. Der Einstieg ist abgehakt, im ersten Baustein ist eines von drei Zielen geschafft.](learning-map-unit.de.webp)
 
-Stufenpläne ordnen die Einheiten für das jeweilige Bundesland und Dauermodell ein. Innerhalb eines Plans kann »after« eine sinnvolle Reihenfolge unter erreichbaren Einheiten angeben. Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich aus seinen fachlichen Voraussetzungen.
+*Der Ordner „Eine Fahrt aus Messdaten vorhersagen“ auf der Lernkarte, mit Beispieldaten einige Lernschritte nach dem Cockpit oben: Der Einstieg ist geschafft, der erste Baustein ist begonnen. Am Ende steht eine Aufgabe, die die Bausteine verbindet.*
+
+Jedes der sechs ausgebauten Fächer ist einmal als gemeinsamer Kurs in Bausteine geschnitten. Wer nach dem Lehrplan eines Bundeslands lernt, bekommt die Lernziele, die dieser Lehrplan verlangt, in dessen zeitlicher Ordnung, zum Beispiel für G8 oder G9 (Abschnitt 5.1). Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich immer aus seinen fachlichen Voraussetzungen.
 
 #### Fachübergreifende Voraussetzungen: Mathematik und Physik
 
 **Die Lernlandkarte verbindet bereits Mathematik und Physik durch konkrete `requires`-Verknüpfungen.** So setzt das Physikziel „Gleichförmige Bewegung und Geschwindigkeit“ neben „Bewegungen messen und im t-s-Diagramm darstellen“ auch das Mathematikziel „Lineare Funktionen beschreiben“ voraus. Wer ein Ziel auf der Lernkarte auswählt, sieht am Rand, was es aus anderen Einheiten braucht und wo es später gebraucht wird.
 
-![Dieselbe Lernkarte mit dem ausgewählten Ziel „Gleichförmige Bewegung und Geschwindigkeit“. Links steht unter „Braucht aus anderen Einheiten“ das Ziel „Lineare Funktionen beschreiben“, rechts unter „Wird gebraucht in anderen Einheiten“ das Ziel „Bezugssysteme und Geschwindigkeitsüberlagerung“.](learning-map-connections.de.png)
+![Lernkarte des Bausteins „Gleichförmige Fahrt im Zeit-Ort-Diagramm“ mit dem ausgewählten Ziel „Gleichförmige Bewegung und Geschwindigkeit“. Links steht unter „Braucht aus anderen Einheiten“ das Ziel „Lineare Funktionen beschreiben“, rechts stehen unter „Wird gebraucht in anderen Einheiten“ spätere Bausteine.](learning-map-connections.de.webp)
 
-*Dieselbe Einheit mit ausgewähltem Ziel: Hervorgehoben sind seine Voraussetzung in der Einheit und die Schritte, die darauf aufbauen. Links steht die Voraussetzung aus der Mathematik, rechts ein Ziel einer anderen Physikeinheit, das dieses Ziel braucht.*
+*Der erste Baustein von innen: zwei Lernziele und die Abschlussaufgabe „Die Marke am Papierband“. Links steht die Voraussetzung aus der Mathematik, rechts stehen Bausteine, die das ausgewählte Ziel später brauchen. „Ganzer Weg hierher“ zeigt alle Lernziele, die zu ihm führen.*
 
 Die mathematischen Grundlagen behalten ihre eigenen Lernziel-IDs und den bereits gespeicherten Lernstand. SkillPilot kann diesen Stand dadurch auch beim Lernen in Physik berücksichtigen. Die persönliche Auswahl umfasst auch die dafür notwendigen Voraussetzungen. Eine mathematische Grundlage kann so zum Lernen in Physik gehören, ohne dass zugleich das gesamte Mathematikcurriculum ausgewählt wird.
 
@@ -110,7 +114,7 @@ Die mathematischen Grundlagen behalten ihre eigenen Lernziel-IDs und den bereits
 Aus der gemeinsamen Lernlandkarte wird ein persönlicher Lernweg. SkillPilot unterscheidet dabei den dauerhaften Umfang, den aktuellen Arbeitsschritt und den bereits erreichten Fortschritt:
 
 1. **Basis-Curriculum (Level 1):** Das gewählte Grundcurriculum, etwa „Gymnasium (DE)“, stellt die verfügbaren Lernziele bereit.
-2. **Persönliches Curriculum (Level 2):** Bundesland, Schulstufe, Fächer und gegebenenfalls Dauer- und Kursmodell bestimmen den persönlichen Lernumfang. Diese Auswahl wird in der SkillPilot-Weboberfläche festgelegt, nicht im Coach-Chat.
+2. **Persönliches Curriculum (Level 2):** Bundesland, Schulstufe, Fächer und gegebenenfalls Dauer- und Kursmodell bestimmen den persönlichen Lernumfang. Wer „Alle Bundesländer“ wählt, lernt mit dem gemeinsamen Kurs. Diese Auswahl wird in der SkillPilot-Weboberfläche festgelegt, nicht im Coach-Chat.
 3. **Lernfokus und aktives Ziel (Level 3):** Ein vorübergehend gewählter Ausschnitt und genau ein aktuelles Lernziel steuern die laufende Arbeit. Der Coach nutzt dafür die vom Backend angebotenen Optionen. Eine Fokusausweitung benötigt Zustimmung; innerhalb einer bestätigten Plan- oder Autopilotführung kann das nächste zulässige Ziel automatisch gewählt werden.
 4. **Lernstand / Mastery (Level 4):** Fortschritt wird an stabilen Lernziel-IDs gespeichert und bleibt bei einem Wechsel von Ansicht oder Fokus erhalten.
 
@@ -128,7 +132,7 @@ Diese Auswahl gibt dem Coach den Rahmen für reguläre Lernempfehlungen. Sie bes
 
 **Selbst denken. Hilfe bekommen. Selbst erklären.**
 
-![Eine Schülerin entwickelt ihre Lösung: zuerst die Ausgangsskizze, dann ein eigener Ansatz mit einem Hinweis des Coaches, schließlich die Erklärung für eine Mitschülerin](learning-moment.png)
+![Eine Schülerin entwickelt ihre Lösung: zuerst die Ausgangsskizze, dann ein eigener Ansatz mit einem Hinweis des Coaches, schließlich die Erklärung für eine Mitschülerin](learning-moment.webp)
 
 Der Aha-Moment gehört der lernenden Person.
 
@@ -144,7 +148,7 @@ Eine bearbeitete Aufgabe liefert Hinweise darauf, ob ein Lernziel verstanden wur
 
 Dieser Lernzustand heißt **Mastery**. Pro Lernziel gibt es genau eine Ergebnisentscheidung: geschafft oder noch nicht geschafft. Das gilt auch für Prüfungslernziele; ein bestandenes Ziel braucht keinen weiteren Qualifikationsnachweis. Prozentangaben für größere Themen fassen die geschafften Einzelziele gewichtet zusammen und sind keine Teilnoten einzelner Ziele. Orientierung und Memorieren haben eigene Abschlussregeln (Abschnitt 3.3).
 
-Der gespeicherte Lernzustand bleibt von vollständigen Dialogen und zusätzlichen Artefakten getrennt. Heutige Abschlussanzeigen können gewöhnliche Ziele innerhalb eines Umfangs außerdem als erledigt anrechnen, wenn keine offene Prüfungs- oder Memorierpflicht sie dort noch benötigt. Diese abgeleitete Anrechnung ist keine zusätzlich beobachtete Einzelleistung und schreibt keinen eigenen Mastery-Erfolg. Institutionen können außerhalb des Lernzielzustands eigene Nachweise verlangen; daraus entsteht in SkillPilot kein zweiter Ergebnisstatus pro Lernziel.
+Der gespeicherte Lernzustand bleibt von vollständigen Dialogen und zusätzlichen Artefakten getrennt. Eine bestandene Abschlussaufgabe oder Prüfung kann die Lernziele, die sie abdeckt, als erledigt anrechnen. Diese Anrechnung ist keine zusätzlich beobachtete Einzelleistung und schreibt keinen eigenen Mastery-Erfolg. Ein reguläres Lernziel, das weder eine Prüfung noch ein Kartenstapel abdeckt, muss selbst geschafft werden. Institutionen können außerhalb des Lernzielzustands eigene Nachweise verlangen; daraus entsteht in SkillPilot kein zweiter Ergebnisstatus pro Lernziel.
 
 #### Kurze Wege für Feedback
 
@@ -162,23 +166,21 @@ Der Weg zum Lernziel hängt davon ab, was gelernt werden soll. SkillPilot verbin
 - **Sich merken:** Vokabeln, Notation oder ausgewählte Formeln werden bei Bedarf gezielt wiederholt.
 - **Selbstständig Anwenden:** Übungs- und Prüfungsaufgaben verlangen eine eigenständige Bearbeitung, etwa auf Papier mit anschließendem Foto-Upload. Der Coach bespricht und bewertet Lösungen nach den jeweiligen Aufgabenvorgaben.
 
-Eine **Lerneinheit** verbindet diese Lernformen, wie die Lernkarte in Abschnitt 3.1 zeigt: Der Einstieg gibt Orientierung, die Lernziele werden im Gespräch mit dem Coach erarbeitet, und die Aufgaben verlangen die selbstständige Anwendung. Karteikarten zu einem Lernziel kommen hinzu, sobald dieses Ziel geschafft ist. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Ablauf.
+Ein **Baustein** verbindet diese Lernformen, wie die Lernkarte in Abschnitt 3.1 zeigt: Die Lernziele werden im Gespräch mit dem Coach erarbeitet, und die Abschlussaufgabe verlangt die selbstständige Anwendung. Karteikarten zu einem Lernziel kommen hinzu, sobald dieses Ziel geschafft ist. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Ablauf.
 
-**Orientierung** eröffnet eine Lerneinheit. Der Einstieg zeigt, worum es in diesem Teil des Lehrplans geht und wozu er gut ist, und er soll neugierig machen. Im Cockpit in Abschnitt 3.1 fragt er, wie weit ein Wagen gefahren sein kann, der wieder an derselben Marke steht. Ein Einstieg prüft kein Fachwissen und legt keine Richtung fest: Die Themenbereiche, die er nennt, werden alle gelernt. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
+**Orientierung** steht am Anfang eines Fachs und mancher Themen. Ein Einstieg zeigt, worum es in diesem Teil des Lehrplans geht und wozu er gut ist, und er soll neugierig machen. Im Cockpit in Abschnitt 3.1 fragt er, wie weit ein Wagen gefahren sein kann, der wieder an derselben Marke steht. Ein Einstieg prüft kein Fachwissen und legt keine Richtung fest: Die Themenbereiche, die er nennt, werden alle gelernt. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
 
 Für notwendige Merkinhalte ergänzt **Spaced Repetition** die Arbeit mit Erklärungen und Aufgaben: Das Karteikartensystem (SRS) plant, wann Karten wiederholt werden, während der Skill-Graph die nächsten Lernziele bestimmt. Gewöhnliches Karteikartenüben verändert nur den Wiederholungsplan. Die Beherrschung eines Memorierziels wird aus dem serverseitigen Kartenstatus und dem gesonderten **Verified Recall**, einem Abruf ohne Hilfen, abgeleitet. Diese Trennung bleibt auch im Cockpit sichtbar.
 
-**Übungs- und Prüfungsaufgaben** führen zur eigenständigen Anwendung. Eine Aufgabe steht in der Einheit der Lernziele, die sie prüft; in der Sek II kommen passende Klausur- und Abituraufgaben hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
+**Übungs- und Prüfungsaufgaben** führen zur eigenständigen Anwendung. Jeder Baustein endet mit einer Aufgabe zu genau seinen Lernzielen. In der Sek II kommen Klausur- und Abituraufgaben und am Ende vollständige Abiturprüfungen hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
 
 Wer das Thema bereits kennt, kann am Prüfungsziel der Einheit eine angebotene Prüfung direkt beginnen. Ein Ergebnis wird erst durch die gezeigte Leistung belegt. Was eine bestandene Prüfung belegt, bestimmen die tatsächlich geforderte Leistung und ihr Bewertungsmaßstab. Eine schriftliche Auswertung belegt beispielsweise keinen selbst durchgeführten Versuch.
-
-Für den Abschluss ganzer Lerneinheiten wird ein [neuer Entwurf](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) beraten; die Produktentscheidung steht aus, und bis dahin gilt die hier beschriebene Anrechnung.
 
 ### 3.4 Vom Lehrplan zum Lernalltag: Lernplan und geführter Coach
 
 **Dein Fortschritt bleibt zusammen.**
 
-![Die Lernende spricht mit dem Coach am Handy; SkillPilot verbindet Lernzielbausteine, gespeicherten Fortschritt und Planung](learning-core.png)
+![Die Lernende spricht mit dem Coach am Handy; SkillPilot verbindet Lernzielbausteine, gespeicherten Fortschritt und Planung](learning-core.webp)
 
 Der Coach erklärt im Gespräch; SkillPilot hält Curriculum, bestätigten Lernfortschritt und Planung zusammen. Gespeichert wird der Lernzustand, nicht das Gespräch.
 
@@ -186,13 +188,15 @@ Ein navigierbarer Lehrplan beantwortet noch nicht die Alltagsfrage: **„Was mus
 
 #### Die Lehrkraft plant den Rahmen
 
-Das **Persönliche Curriculum** bestimmt, welche Kompetenzen zum gewählten Bildungskontext gehören. Der **Lernplan** legt fest, welche Themen oder Lernzielgruppen in welchen Zeiträumen bearbeitet werden sollen. Er ergänzt den Skill-Graphen, ersetzt aber weder seine Lernziele noch deren Voraussetzungen. Soll der gesamte Lehrplan durchlaufen werden, muss die Planung dessen vorgesehenen Umfang abdecken; ein abgeschlossener Teilplan ist nicht automatisch ein abgeschlossener Lehrplan.
+Das **Persönliche Curriculum** bestimmt, welche Kompetenzen zum gewählten Bildungskontext gehören. Der **Lernplan** legt fest, welche Themen oder Lernzielgruppen in welchen Zeiträumen bearbeitet werden sollen. Er ergänzt den Skill-Graphen, ersetzt aber weder seine Lernziele noch deren Voraussetzungen. Soll der gesamte Lehrplan durchlaufen werden, muss die Planung dessen vorgesehenen Umfang abdecken; ein abgeschlossener Teilplan ist nicht automatisch ein abgeschlossener Lehrplan. Statt eines Zeitplans genügt auch ein **Lernfokus**: frei gewählte Lernziele eines Fachs, auf die sich jemand eine Zeit lang konzentriert, etwa vor einer Klausur.
 
-Unter **„Kurse planen“** werden Lernabschnitte, Zeiträume, Puffer und Termine vorbereitet. Fachpläne, etwa für Mathematik und Physik, gelten **gemeinsam**, werden aber **je Fach** ausgewertet: Jedes Fach hat sein eigenes Tages- oder Wochenziel, und Vorarbeit in einem Fach gleicht keinen Rückstand in einem anderen aus. Der Wechsel des aktuellen Fachs schaltet keinen anderen Fachplan ab und schreibt keine Reihenfolge „erst Mathe vollständig, dann Physik“ vor. Mehrere Pläne desselben Fachs werden zusammengeführt; überschneidende Abschnitte zählen dasselbe Lernziel nicht doppelt. Die zeitliche Auflösung wählt die lernende Person in der Lernkonfiguration des persönlichen Curriculums im Cockpit.
+Unter **„Kurse planen“** legt eine Lehrkraft ihre Kurse an. Für alle, die sie einträgt, entstehen fertige SkillPilot-IDs. Sie sind schon für diesen Kurs eingerichtet und lassen sich auf einer Seite zum Austeilen drucken. Zu jedem Kurs gehören drei Bereiche: die Lernenden mit ihrem Fortschritt, die Planung und die Lernziele. Kurse, Namen und Pläne bleiben im Browser der Lehrkraft. Eine SkillPilot-ID öffnet den ganzen Lernstand; eine Lehrkraft nutzt sie deshalb nur, wenn die Lernenden einverstanden sind, bei Minderjährigen auch ihre Eltern.
 
-Die **Schülervorschau** zeigt vor der Übernahme das Tages- oder Wochenziel je Fach und einen Ausblick auf die nächsten sieben Kalendertage; im Wochenmodus werden die Angaben nach Kalenderwochen zusammengefasst. Sie verwendet dieselbe Berechnung wie Cockpit und Chat. Grundlage der Terminverteilung ist eine Werktagsplanung von Montag bis Freitag. Lernzielzahlen bezeichnen den Umfang des Pensums, keine Lernminuten. Die Lehrkraft prüft Umfang und Belastung und passt bei Bedarf die Planung an.
+In der Planung werden Lernabschnitte, Zeiträume, Puffer und Termine vorbereitet. Fachpläne, etwa für Mathematik und Physik, gelten **gemeinsam**, werden aber **je Fach** ausgewertet: Jedes Fach hat sein eigenes Tages- oder Wochenziel, und Vorarbeit in einem Fach gleicht keinen Rückstand in einem anderen aus. Der Wechsel des aktuellen Fachs schaltet keinen anderen Fachplan ab und schreibt keine Reihenfolge „erst Mathe vollständig, dann Physik“ vor. Mehrere Pläne desselben Fachs werden zusammengeführt; überschneidende Abschnitte zählen dasselbe Lernziel nicht doppelt. Die zeitliche Auflösung wählt die lernende Person in der Lernkonfiguration des persönlichen Curriculums im Cockpit.
 
-Entwürfe bleiben zunächst auf dem Planungsgerät. Erst die ausdrückliche gemeinsame Bestätigung macht sie beim Schüler wirksam; spätere Entwurfsänderungen wirken nicht ungeprüft in laufendes Lernen hinein. **Unterrichtsabdeckung ist nicht Schüler-Mastery:** Die Dokumentation „im Unterricht behandelt“ bescheinigt noch keine individuelle Beherrschung.
+Begleitet die Lehrkraft jemanden mit einer eigenen SkillPilot-ID, kann sie ihre Planung für diese Person übernehmen. Eine **Vorschau** zeigt vorher das Tages- oder Wochenziel je Fach und einen Ausblick auf die nächsten sieben Kalendertage; im Wochenmodus werden die Angaben nach Kalenderwochen zusammengefasst. Sie verwendet dieselbe Berechnung wie Cockpit und Chat. Grundlage der Terminverteilung ist eine Werktagsplanung von Montag bis Freitag. Lernzielzahlen bezeichnen den Umfang des Pensums, keine Lernminuten. Die Lehrkraft prüft Umfang und Belastung und passt bei Bedarf die Planung an.
+
+Entwürfe bleiben zunächst auf dem Planungsgerät. Erst die ausdrückliche Bestätigung macht sie bei der lernenden Person wirksam; spätere Entwurfsänderungen wirken nicht ungeprüft in laufendes Lernen hinein. **Unterrichtsabdeckung ist nicht Mastery:** Die Dokumentation „im Unterricht behandelt“ bescheinigt noch keine individuelle Beherrschung.
 
 #### Tages- und Wochenauflösung
 
@@ -203,21 +207,21 @@ Lernende wählen zwischen **1 Tag** und **1 Woche**. Diese Einstellung gilt geme
 
 Die Auswahl wird für die SkillPilot-ID gespeichert; ohne eigene Auswahl gilt die Wochenauflösung. Ein Wechsel verändert den zeitlichen Bezug der Auswertung, während Plantermine und erreichter Lernfortschritt erhalten bleiben.
 
-#### Planstand im Cockpit: Pensum, Gesamtfortschritt und Plansaldo
+#### Planstand im Cockpit: Pensum, Lernplan und Plansaldo
 
-Im Plan-Modus zeigt das Cockpit für jedes Fach **zwei Scheiben mit Nadeln**. Sie verbinden drei unterschiedliche Aussagen: das aktuelle Pensum, den Gesamtfortschritt und den Vorsprung oder Rückstand gegenüber dem Plan.
+Im Plan-Modus zeigt das Cockpit für jedes Fach **zwei Scheiben mit Nadeln**. Sie verbinden drei unterschiedliche Aussagen: das aktuelle Pensum, den Fortschritt im Lernplan und den Vorsprung oder Rückstand gegenüber dem Plan.
 
-![Cockpit im Wochenmodus: Mathematik 10 von 10 diese Woche, gesamt 10 von 364 und 2 vorgearbeitet; Physik 12 von 12, gesamt 18 von 128 und 1 vorgearbeitet](learning-plan-cockpit.de.png "width=360")
+![Planstand im Cockpit in der Wochenansicht: Mathematik 2 von 4 diese Woche, Lernplan 83 von 108, 2 im Rückstand; Physik 2 von 2 diese Woche, Lernplan 46 von 55, 1 vorgearbeitet](learning-plan-cockpit.de.png "width=360")
 
-*Wochenansicht mit Beispieldaten: Beide Wochenpensen sind erfüllt. Die Zahlen über den rechten Scheiben zeigen den Gesamtfortschritt; die Nadeln und die kurzen Texte darunter zeigen die Vorarbeit. Physik ist das aktuelle Fach.*
+*Wochenansicht mit Beispieldaten: In Mathematik ist die Hälfte des Wochenpensums geschafft, dazu kommen zwei Lernziele Rückstand. In Physik ist das Pensum erfüllt und ein Lernziel vorgearbeitet. Mathematik ist das aktuelle Fach.*
 
 - **Aktuelles Pensum – „Heute“ oder „Diese Woche“:** Die linke Scheibe zeigt den erfüllten Anteil als „x von y“. Bereits geleistete Vorarbeit wird angerechnet; die Anzeige zählt deshalb nicht nur neu abgeschlossene Ziele dieser Periode.
-- **Gesamtfortschritt – „Gesamt: x von y“:** Die Zahl über der rechten Scheibe zählt alle erreichten atomaren Ziele des aktuellen persönlichen Curriculums in diesem Fach, auch Abschlüsse vor Beginn des Lernplans. Jedes Ziel zählt einmal.
+- **Fortschritt im Lernplan – „Lernplan: x von y“:** Die Zahl über der rechten Scheibe zählt die erreichten Lernziele dieses Plans. Bei einem Lernfokus steht dort „Lernfokus: x von y“. Darunter nennt das Cockpit den Lernstand im gesamten Fach, auch mit den Abschlüssen vor Beginn des Plans. Jedes Ziel zählt einmal.
 - **Plansaldo – Rückstand, im Plan oder vorgearbeitet:** Die rechte Nadel und der Text darunter zeigen den Stand gegenüber dem Fachplan. Vorarbeit wird innerhalb desselben Fachs berücksichtigt.
 
 **Ein erfülltes Tages- oder Wochenpensum kann mit älterem Rückstand zusammenfallen.** Umgekehrt erzeugt ein aktuell noch offenes Pensum allein keinen zusätzlichen Rückstand. Die Fachbilanzen bleiben getrennt. Das aktive Lernziel, angebotene Fachwechsel und aufklappbare **„Plandetails“** ergänzen die Übersicht. Cockpit und Coach verwenden dieselben von SkillPilot berechneten Werte.
 
-#### Der Schüler lernt im Chat
+#### Gelernt wird im Chat
 
 Bei aktivem Planmodus und gültiger Lernsession hält SkillPilot die Organisation im Hintergrund:
 
@@ -228,20 +232,20 @@ Bei aktivem Planmodus und gültiger Lernsession hält SkillPilot die Organisatio
 
 Eine reine Statusfrage startet keine neue Aufgabe; eine gewünschte Pause bleibt eine Pause. Sind offene Ziele wegen Voraussetzungen oder ungültiger Planung nicht erreichbar, meldet der Coach die Blockade statt ein erfülltes Tages- oder Wochenpensum oder eine Ersatzpflicht zu erfinden. Planungskorrekturen bleiben auf der Planungsseite. Nach Ablauf der Lernsession ist weiterhin ein neuer Start über SkillPilot erforderlich; die Chatführung verlängert die Session nicht.
 
-#### Beispiel: Mathematik und Physik an einem Tag
+#### Beispiel: Mathematik und Physik in einer Woche
 
-Ein **illustratives Tagesbeispiel**, keine Live-Daten: In Mathematik sind bis heute 13 Planziele vorgesehen und 9 fortschrittswirksame Planziele erreicht, in Physik 10 vorgesehen und 11 erreicht. Für den **Plansaldo** zählen auch später vorgesehene Planziele, aber keine Ziele, die schon bei Planerstellung beherrscht wurden. Die Zahl „Gesamt: x von y“ im Cockpit verwendet dagegen alle aktuellen atomaren Ziele des persönlichen Curriculums und schließt frühere Abschlüsse ein.
+Die **Beispieldaten** aus dem Bild oben: In Mathematik sind bis zum Ende dieser Woche 87 Planziele vorgesehen und 83 erreicht, in Physik 45 vorgesehen und 46 erreicht. Für den **Plansaldo** zählen auch Planziele, die erst später vorgesehen sind, aber keine Ziele, die schon bei Planerstellung beherrscht wurden. Der Lernstand im gesamten Fach schließt diese früheren Abschlüsse dagegen ein.
 
-| Fach | Tagespensum | Zusätzlicher Planstand |
+| Fach | Wochenpensum | Zusätzlicher Planstand |
 | --- | --- | --- |
-| Mathematik | 1 von 3 | 2 Lernziele im Rückstand |
+| Mathematik | 2 von 4 | 2 Lernziele im Rückstand |
 | Physik | 2 von 2 | 1 Lernziel vorgearbeitet |
 
-Die zwei heute noch offenen Mathe-Ziele und der zusätzliche Rückstand werden getrennt ausgewiesen. Physik-Vorarbeit gleicht den Mathe-Rückstand **nicht** aus. „Vorgearbeitet“ beschreibt den Umfang des Fortschritts, nicht die Beherrschung aller früher eingeplanten Inhalte; offene frühere Ziele bleiben für die Zielauswahl bestehen.
+Die zwei diese Woche noch offenen Mathe-Ziele und der zusätzliche Rückstand werden getrennt ausgewiesen. Physik-Vorarbeit gleicht den Mathe-Rückstand **nicht** aus. „Vorgearbeitet“ beschreibt den Umfang des Fortschritts, nicht die Beherrschung aller früher eingeplanten Inhalte; offene frühere Ziele bleiben für die Zielauswahl bestehen.
 
-Auf Wochenbasis wird dieselbe Regel für das Soll bis zum Ende der laufenden Woche, das Wochenpensum und die Abschlüsse dieser Woche angewendet; die Zahlen können deshalb anders ausfallen. Das aktive Ziel nennt der Coach unabhängig vom Planstand: **„Dein aktives Lernziel: …“**. Ein erfülltes Tages- oder Wochenpensum verhindert das Weiterlernen nicht.
+Auf Tagesbasis wird dieselbe Regel für das Soll bis heute, das Tagespensum und die Abschlüsse dieses Tages angewendet; die Zahlen können deshalb anders ausfallen. Das aktive Ziel nennt der Coach unabhängig vom Planstand: **„Dein aktives Lernziel: …“**. Ein erfülltes Tages- oder Wochenpensum verhindert das Weiterlernen nicht.
 
-Damit wird der Lehrplan zu einem begleiteten Lernweg: **Die Lehrkraft verantwortet Umfang und Zeitrahmen, SkillPilot berechnet die nächsten zulässigen Schritte, der Coach führt den Dialog und der Schüler konzentriert sich auf das Lernen.**
+Damit wird der Lehrplan zu einem begleiteten Lernweg: **Die Lehrkraft verantwortet Umfang und Zeitrahmen, SkillPilot berechnet die nächsten zulässigen Schritte, der Coach führt den Dialog und die Lernenden konzentrieren sich auf das Lernen.**
 
 ---
 
@@ -293,19 +297,21 @@ Beim Import können vorhandene Quellenprofile und Übernahmezeitpunkte als **Hin
 
 ## 5. Die Grundlage: geprüfte Lernziele und passende Materialien
 
-Geschützte Daten und nachvollziehbarer Fortschritt sind eine Seite des Vertrauens. Ebenso entscheidend ist die Qualität der Ziele, auf denen der Lernweg aufbaut. Dieser Abschnitt zeigt den erreichten Prüfstand, die Rolle menschlicher Erprobung und den geplanten Ausbau um zusätzliche Materialien.
+Geschützte Daten und nachvollziehbarer Fortschritt sind eine Seite des Vertrauens. Ebenso entscheidend ist die Qualität der Ziele, auf denen der Lernweg aufbaut. Dieser Abschnitt zeigt den erreichten Prüfstand, die Rolle menschlicher Erprobung und die Auswahl zusätzlicher Materialien.
 
 ### 5.1 Aktueller Schwerpunkt: Gymnasium Deutschland
 
 Der aktuelle Entwicklungs- und Inhaltsschwerpunkt von SkillPilot liegt auf dem **Gymnasium in Deutschland – für alle 16 Bundesländer**. Der gemeinsame Einstieg „Gymnasium (DE)“ erschließt fachliche Skill-Graphen über länderspezifische Zuordnungen und Ansichten. Gemeinsame Kompetenzen werden dabei fachlich gebündelt; Unterschiede der Landeslehrpläne, Schulstufen und Kursprofile bleiben berücksichtigt. Gemeinsame Lernziele werden dadurch einmal gepflegt statt für jedes Bundesland erneut; fachliche Verbesserungen können allen darauf aufbauenden Ländersichten zugutekommen.
 
-**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben M7 erreicht.** Die maschinelle Qualitätssicherung ist für die jeweils aktuelle fachliche Zielmenge abgeschlossen. Alle fünf sind als gemeinsame Fachcurricula mit Bundesland-Zuordnungen angelegt. Weitere Gymnasialfächer haben unterschiedliche Ausbaustände und werden schrittweise weiterentwickelt.
+**Sechs Fächer sind vollständig ausgebaut: Mathematik, Physik, Chemie, Biologie, Wirtschaftswissenschaften sowie Politik und Wirtschaft.** Jedes ist als gemeinsames Fachcurriculum mit Zuordnungen zu den Bundesländern angelegt und hat drei gemeinsame Kurse, die an kein Bundesland gebunden sind: bis Klasse 10, Grundkurs und Leistungskurs. Alle drei haben in jedem dieser Fächer M9 erreicht, die höchste Stufe der maschinellen Qualitätssicherung. Weitere Gymnasialfächer haben unterschiedliche Ausbaustände und werden schrittweise weiterentwickelt.
 
-Umfang und Qualität werden je Fach, Jahrgangsstufe und Bundesland ausgewiesen. Der jeweils aktuelle fachliche Umfang und die Qualitätsnachweise des konkret gewählten Bereichs sind im [Curriculum-Verzeichnis](https://skillpilot.com/curricula) und im generierten Qualitätsstatus ausgewiesen.
+**Jedes Bundesland hat eigene Ansichten mit den Lernzielen seines Lehrplans.** In Biologie, Wirtschaftswissenschaften sowie Politik und Wirtschaft bestehen sie schon überwiegend aus den Bausteinen der gemeinsamen Kurse. In Mathematik, Physik und Chemie folgt dieser Schritt noch. M9 gilt deshalb für die gemeinsamen Kurse und nicht von selbst für die Ansicht eines Bundeslands.
 
-Die maschinenlesbaren Reifegrade **M0 bis M7** bewerten unter anderem Graphintegrität, Bundesland-Abdeckung, Routendeckung, prüfungsfähige Aufgaben und Memory-Card-Traceability. Ein Reifegrad gilt immer nur für den exakt benannten Umfang und Inhaltsstand. Gleiche Reifegrade können deshalb mit unterschiedlich breitem fachlichem Ausbau einhergehen.
+Umfang und Qualität werden je Fach, Jahrgangsstufe und Bundesland ausgewiesen. Den aktuellen Stand des Bereichs, den du wählst, zeigen das [Curriculum-Verzeichnis](https://skillpilot.com/curricula) und der generierte Qualitätsstatus.
 
-**M7 ist der vollständig abgeschlossene maschinelle QS-Stand, keine menschliche Freigabe.** Zusätzlich zum weiterhin erfüllten M6 muss jedes aktuelle fachliche Einzelziel (`curricularAtomic`) alle fünf Prüfgates erfüllen:
+Die maschinenlesbaren Reifegrade reichen von **M0 bis M9**. M0 bis M7 prüfen die Teile eines Fachs: Quellen, Lernwege, Lernziele, Aufgaben und Karteikarten. M8 und M9 prüfen das Ganze. Ein Reifegrad gilt immer nur für den exakt benannten Umfang und Inhaltsstand.
+
+**M7 schließt die Prüfung der einzelnen Lernziele ab.** Zusätzlich zum weiterhin erfüllten M6 muss jedes aktuelle fachliche Einzelziel (`curricularAtomic`) alle fünf Prüfgates erfüllen:
 
 - **D – Beschreibungen:** Zwei unabhängige Reviews mit geklärten Entscheidungen.
 - **P – Verständnisprofile:** Geprüfte Anforderungen daran, woran Verständnis eines Ziels erkennbar ist. Dies ist Curriculum-QS, keine nachträgliche Prüfung einzelner Chatantworten.
@@ -313,11 +319,21 @@ Die maschinenlesbaren Reifegrade **M0 bis M7** bewerten unter anderem Graphinteg
 - **M – Memory:** Eine begründete Entscheidung, ob und welche Merkinhalte nötig sind.
 - **V – Visualisierungen:** Eine fachliche KI-Bildprüfung am aktuellen Bild mit gültigen Inhaltsbindungen oder eine ausdrücklich zulässige fachliche Ausnahme.
 
-Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge**, zusammen mit den bestandenen technischen Prüfungen des Fachcurriculums und ohne offene M7-Blocker. Nachweise sind an den geprüften Inhalt und Kontext gebunden; Änderungen können eine gezielte Nachprüfung erforderlich machen. Der erreichte M7-Stand der fünf Fächer bleibt im [Qualitätsbericht](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status.de/) nachprüfbar.
+Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge**, zusammen mit den bestandenen technischen Prüfungen des Fachcurriculums und ohne offene M7-Blocker. Nachweise sind an den geprüften Inhalt und Kontext gebunden; Änderungen können eine gezielte Nachprüfung erforderlich machen.
 
-100 % steht für die vollständige Abdeckung dieses QS-Verfahrens, nicht für garantierte Fehlerfreiheit oder nachgewiesene Unterrichtswirksamkeit. Die verbindlichen Regeln erläutert das [Qualitäts- und Erprobungskonzept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial/).
+**M8 „Die Karte steht“** bekommt ein Kurs, der vollständig in Bausteine mit je einer Idee und eigener Abschlussaufgabe geschnitten ist, dessen Reihenfolge aufgeht und den eine unabhängige Prüfung von Anfang bis Ende gelesen hat.
 
-**Auf M7 folgen zwei Meilensteine für das Ganze.** M8 „Die Karte steht“ bekommt ein Kurs, der vollständig in Bausteine mit je einer Idee und eigener Abschlussaufgabe geschnitten ist, dessen Reihenfolge aufgeht und den eine unabhängige Prüfung als Ganzes gelesen hat. M9 „Das Lernen trägt“ bekommt zuerst der einzelne Baustein. Lernende erarbeiten ihn mit ihrem Vorwissen und lösen danach unbekannte Aufgaben selbstständig. Beide Stufen sind am 17. Dezember 2026 beschlossen, Anzeige und Vergabe folgen noch. Der Kurs Lineare Algebra trägt M8 nach den Kriterien vom 12. Dezember 2026 (Abschnitt 5.3). Für die Gymnasialfächer sind M8 und M9 das Ausbauziel, ihre Bausteine entstehen zuerst in Mathematik und Physik.
+**M9 „Das Lernen trägt“** bekommt zuerst der einzelne Baustein. Dafür ist gezeigt:
+
+- Der Weg führt vom vorhandenen Wissen bis zur selbstständigen Anwendung.
+- Wer eine unverzichtbare Leistung auslässt, besteht die Abschlussaufgabe nicht.
+- Ihr Niveau ist mit echten, veröffentlichten Aufgaben verglichen, in der Oberstufe mit Abituraufgaben.
+- Der Baustein ist im Chat durchgespielt, mit und ohne AutoPilot.
+- Abgenommen hat ihn eine Prüfung, die am Bau nicht beteiligt war.
+
+Ein Kurs erreicht M9, wenn er M8 hat, das für alle seine Bausteine gilt und auch der Weg durch den ganzen Kurs durchgespielt ist. Den aktuellen Stand jedes Kurses zeigt der [Qualitätsbericht](https://enpasos.github.io/skillpilot/qa-ci/status/curriculum-quality-status.de/), die verbindlichen Regeln erläutert das [Qualitäts- und Erprobungskonzept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial/).
+
+**Auch M9 ist eine maschinelle Prüfung, keine menschliche Freigabe.** Beim Durchspielen übernimmt ein KI-Modell die Rolle der Lernenden. Die Stufe steht weder für garantierte Fehlerfreiheit noch für nachgewiesene Unterrichtswirksamkeit.
 
 **Wie sich die geprüften Ziele beim tatsächlichen Lernen bewähren, wird separat erprobt.** Dafür bringen **Curriculum Champions** ihre fachliche Erfahrung ein:
 
@@ -331,33 +347,36 @@ Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge
 
 Der QS-Prozess bezieht sich nicht nur auf Curricula: Der SkillPilot KI-Lerncoach wird im laufenden Betrieb kontinuierlich qualifiziert, damit die Nutzung über reale Curricula hinweg zuverlässig und didaktisch sinnvoll bleibt.
 
-> Eine verständlichere Lernroute kann mit Ihrer Rückmeldung beginnen. Wählen Sie einen überschaubaren Themenbereich, bearbeiten Sie die Ziele selbst und melden Sie, wo Fragen offenbleiben. **[Werden Sie Curriculum Champion](https://skillpilot.com/curricula)** und bringen Sie Ihre fachliche Erfahrung in die gemeinsame Weiterentwicklung ein.
+> Eine verständlichere Lernroute kann mit deiner Rückmeldung beginnen. Wähle einen überschaubaren Themenbereich, bearbeite die Ziele selbst und melde, wo Fragen offenbleiben. **[Werde Curriculum Champion](https://skillpilot.com/curricula)** und bring deine fachliche Erfahrung in die gemeinsame Weiterentwicklung ein.
 
 ### 5.2 Ein Lernziel, verschiedene Zugänge: passende Materialien finden
 
-Ein klar beschriebenes Lernziel lässt offen, welche Erklärung oder Übung einer Person besonders hilft. An dieser Stelle setzt die geplante Anbindung zusätzlicher Materialien an.
+Ein klar beschriebenes Lernziel lässt offen, welche Erklärung oder Übung einer Person besonders hilft. Deshalb lassen sich in SkillPilot zusätzliche Materialien dazuwählen.
 
 **Ein Lernziel. Verschiedene Wege zum Verstehen.**
 
-*Zielbild · in Entwicklung*
+![Eine Lernende wählt zwischen Erklärung, Übung und Buch; alle Zugänge unterstützen denselben Lernzielbaustein](learning-materials.webp)
 
-![Eine Lernende wählt zwischen Erklärung, Übung und Buch; alle Zugänge unterstützen denselben Lernzielbaustein](learning-materials.png)
+**Externe Lernmaterialien werden an das Curriculum angebunden, nicht in das Curriculum eingebaut.** Eine separate Zuordnungsebene verbindet Erklärungen, Aufgaben, Simulationen und Comics mit passenden Lernzielen. Die Materialien bleiben an ihren bisherigen Veröffentlichungsorten. Die gemeinsame Kompetenzstruktur bleibt unabhängig von einzelnen Anbietern und Angeboten.
 
-**Externe Lernmaterialien werden an das Curriculum angebunden, nicht in das Curriculum eingebaut.** Eine separate Zuordnungsebene verbindet Erklärungen, Aufgaben, Bücher, Videos und interaktive Angebote mit passenden Lernzielen und damit auch mit Lernplänen. Die Materialien können an ihren bisherigen Veröffentlichungsorten bleiben. Die gemeinsame Kompetenzstruktur bleibt unabhängig von einzelnen Anbietern und Angeboten.
+**Lernende wählen in SkillPilot, welche Materialpakete sie nutzen möchten.** Am passenden Lernziel erscheinen dann die Links dazu. Zur Wahl stehen zum Beispiel [Physik Libre](https://physikbuch.schule/), Simulationen von PhET und Angebote von LEIFIphysik. Jedes Paket passt zu bestimmten Lernzielen, keines deckt ein ganzes Fach ab. Die Zuordnung stammt von SkillPilot und bedeutet keine Partnerschaft mit den Anbietern.
 
-**Lehrkräfte und Lernende sollen geeignete Materialien auswählen, kombinieren und wechseln können.** Lehrkräfte können dabei ihre fachliche und didaktische Erfahrung einbringen und Angebote passend zu ihrem Unterricht und den Bedürfnissen ihrer Lerngruppe zusammenstellen. Zugleich bleibt Raum für eigene Zugänge und die Materialauswahl der Lernenden. Die pädagogische Gestaltung durch Lehrende und die Selbstständigkeit der Lernenden ergänzen sich.
+**Ideen-Comics und Lernzielbücher stehen allen ohne Anmeldung offen.** Ein [Ideen-Comic](https://skillpilot.com/comics) erklärt eine Grundidee in vier Bildern und bringt ein Unterrichtsblatt zum Ausdrucken mit. Im Cockpit steht er direkt bei seinem Lernziel, auch ohne Auswahl. Ein [Lernzielbuch](https://skillpilot.com/lernzielbuch) versammelt die Lernziele eines Fachs oder Kurses, zum Lesen im Browser und als PDF. Beide stehen als offene Bildungsressourcen unter CC BY 4.0.
 
 Materialauswahl und Anbieterwechsel verändern weder die curricularen Lernziele noch bereits gespeicherte Lernstände. Die Anbindung ist optional; das Öffnen eines Materials ersetzt keinen Kompetenznachweis. Freie und kostenpflichtige Angebote nutzen denselben Architekturrahmen. Die Auswahl eines Angebots begründet weder zusätzliche Nutzungsrechte noch einen automatischen Inhaltszugriff durch die KI.
 
 **SkillPilot soll bestehende Bildungsangebote nicht vereinnahmen, sondern ihre gezielte Nutzung unterstützen.** OER-Initiativen, Verlage, Bildungsportale und andere fachkundige Beteiligte sollen ihre Materialien mit passenden Lernzielen verknüpfen können, ohne selbst ein vollständiges System zur Lernstandsführung bereitzustellen. Offene Bildungsangebote zugänglich zu machen und Menschen beim tatsächlichen Aufbau von Fähigkeiten zu begleiten, gehören dabei zusammen.
 
-Den Architekturrahmen haben wir festgelegt. Die konkrete Ausgestaltung von Zuordnungen und Austauschformaten wird an realen Angeboten erprobt und soll gemeinsam mit denjenigen weiterentwickelt werden, die Materialien erstellen und einsetzen. Wir beginnen mit [**Physik Libre**](https://physikbuch.schule/). Dieser Einstieg setzt weder eine vollständige Materialabdeckung noch einen vereinbarten Partnerstatus mit dem Anbieter voraus.
+Als Nächstes sollen Lehrkräfte Materialien auch passend zu ihrem Unterricht zusammenstellen können. Zuordnungen und Austauschformate entwickeln wir an realen Angeboten weiter, gemeinsam mit denjenigen, die Materialien erstellen und einsetzen.
 
 *Vertiefung: [Architekturrahmen für die Contentanbindung](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/content-integration.md).*
 
-### 5.3 Ausblick: Übertragbarkeit auf Hochschulen
+### 5.3 Über die Schule hinaus
 
-Ein erster Hochschulkurs ist vollständig in Lerneinheiten aufgebaut: **Lineare Algebra, angelehnt an MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), auf Deutsch und Englisch. Der Kurs umfasst 21 Lerneinheiten mit 114 Lernzielen und 36 Prüfungen und trägt als erstes Angebot M8 nach den Kriterien vom 12. Dezember 2026 (Abschnitt 5.1). Seine Texte sind eigenständig formuliert und verweisen auf die Vorlesungen, ohne deren Material zu übernehmen.
+Zwei Kurse zeigen, dass der Ansatz über die Schule hinaus trägt. Beide gibt es auf Deutsch und Englisch, und beide haben M9 erreicht:
+
+- **Lineare Algebra** ist ein Universitätskurs, angelehnt an MIT 18.06 ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), ohne Verbindung zum MIT. Seine Texte sind eigenständig formuliert und verweisen auf die Vorlesungen, ohne deren Material zu übernehmen.
+- **Das Plancksche Strahlungsgesetz** ist ein Bonuskurs nach der Schulphysik. Er führt vom Boltzmann-Faktor bis zum Strahlungsgesetz.
 
 Das Repository enthält außerdem Inhalte für weitere Schulformen, andere Hochschulcurricula und Sprachlernen nach CEFR. Sie zeigen die Übertragbarkeit des Ansatzes, stehen derzeit aber nicht im Zentrum der Entwicklung.
 
@@ -372,7 +391,7 @@ Für die Hochschule setzt Bologna/EHEA den Rahmen für **Outcomes, Transparenz, 
 
 **Gemeinsam wird es besser. Mach mit.**
 
-![Curriculum Champion Comic](../comic3/champion.de.png)
+![Curriculum Champion Comic](../comic3/champion.de.jpg)
 
 Selbst ausprobieren, Stolperstellen finden, gemeinsam verbessern: Feedback im Cockpit wird dem Lernziel zugeordnet und bei der nächsten Überarbeitung geprüft. Lernende und Curriculum Champions bringen die Lernlandkarte so in die Praxis.
 
@@ -390,19 +409,24 @@ Gute individuelle Lernbegleitung soll nicht davon abhängen, wie viel Unterstüt
 
 **Langfristiges Ziel ist eine altersgerechte, für Schülerinnen und Schüler kostenlose Lernbegleitung einschließlich der dafür benötigten KI.** Dafür müssen geeignete Zugänge und eine tragfähige Finanzierung entstehen, die nicht auf Zahlungen der Familien angewiesen ist. Dieses Ziel ist noch nicht mit dem heutigen Erprobungszugang erreicht. Kostenpflichtige Zusatzmaterialien können eine freiwillige Wahl bleiben, dürfen aber nicht Voraussetzung eines kostenlos nutzbaren Lernwegs sein.
 
-**Der nächste Schritt ist die praktische Erprobung gemeinsam mit Lernenden, Lehrenden und Bildungspartnern.** Sie kann mit dem heutigen Zugang durch erwachsene Interessierte beginnen und gemeinsam mit OER-Initiativen, außerschulischen Bildungsangeboten und Lernbegleitern weiterentwickelt werden. Forschungspartner können die Untersuchung der pädagogischen Wirkung unterstützen; Unternehmen und Stiftungen können als Entwicklungs- oder Finanzierungspartner beitragen. Diese Möglichkeiten setzen keine bereits vereinbarten Partnerschaften voraus.
+**Der nächste Schritt ist die praktische Erprobung gemeinsam mit Lernenden, Lehrenden und Bildungspartnern.** Sie kann mit den heutigen Zugängen beginnen und gemeinsam mit OER-Initiativen, außerschulischen Bildungsangeboten und Lernbegleitern weiterentwickelt werden. Forschungspartner können die Untersuchung der pädagogischen Wirkung unterstützen; Unternehmen und Stiftungen können als Entwicklungs- oder Finanzierungspartner beitragen. Diese Möglichkeiten setzen keine bereits vereinbarten Partnerschaften voraus.
 
 Ein schulisch verantworteter Einsatz bleibt ein wichtiges Anwendungsfeld und benötigt dafür geeignete, insbesondere auch altersgerechte Zugänge. Über die unterschiedlichen Lernkontexte hinweg ist zu prüfen, ob SkillPilot Verständnis, selbstständiges Problemlösen und nachhaltiges Lernen verbessert und bislang unterschätzte Lernende wirksam unterstützt. Technische Funktionsfähigkeit, erste Nutzungserfahrungen und abgeschlossene Curriculum-QS nehmen diesen Wirksamkeitsnachweis nicht vorweg.
 
-### Jetzt mitmachen: Beta mit Claude oder ChatGPT Desktop
+### Jetzt mitmachen: Beta mit Claude oder ChatGPT
 
-**SkillPilot selbst ist kostenlos. Für den Claude-Lerncoach wird ein eigener Claude-Pro-Account benötigt; dieser Betaweg steht allen Interessierten ab 18 Jahren offen.** Dessen Abonnement wird separat bei Anthropic abgeschlossen. Die Altersgrenze ergibt sich aus den [Voraussetzungen für persönliche Claude-Konten](https://support.claude.com/en/articles/8114491-get-started-with-claude).
+**SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du ein eigenes Konto beim KI-Anbieter.**
 
-**Schon heute funktioniert das Lernen im Claude-Chat auch auf dem Handy – einschließlich Voice Mode.** Wer eine Aufgabe selbst mit Papier und Stift bearbeitet, kann den Lösungsweg mit der Handykamera fotografieren, im Chat mit dem SkillPilot-Coach teilen und besprechen. Tippen, sprechen und eigene Arbeit zeigen ergänzen sich dabei.
+- **Claude:** mit dem Abo Claude Pro, ab 18 Jahren. Die Altersgrenze ergibt sich aus den [Voraussetzungen für persönliche Claude-Konten](https://support.claude.com/en/articles/8114491-get-started-with-claude). Das Abo schließt du bei Anthropic ab.
+- **ChatGPT Desktop (Beta):** in der App für Windows, ab 13 Jahren und unter 18 mit Zustimmung deiner Eltern. In manchen Ländern gilt ein höheres Mindestalter. Dein Konto muss dort einen Marketplace hinzufügen können.
 
-Die Einrichtung des Claude-Coachs zeigt der [5-Minuten-Kurzstart](https://skillpilot.com/quickstart/de). In der responsiven SkillPilot-Weboberfläche wählen Sie Ihr persönliches Curriculum, sehen den Fortschritt und starten die Lernsession. **[Jetzt ausprobieren](https://skillpilot.com/quickstart/de)** und den Beta-Test mitgestalten.
+Welche Zugänge es gerade gibt, auch für ChatGPT im Browser oder am Handy, steht immer aktuell in den [häufigen Fragen](https://skillpilot.com/faq).
 
-**SkillPilot ist nicht auf eine bestimmte KI festgelegt.** Plugins und eigene Provideradapter verbinden den unabhängigen fachlichen Kern mit dem jeweiligen KI-Chat. Zusätzlich zur Claude-Beta ist **ChatGPT Desktop (Beta)** über den [SkillPilot-Git-Marketplace](https://github.com/enpasos/skillpilot-chatgpt-marketplace) verfügbar. Installation und Lernstart sind unter Windows bestätigt. Wählen Sie in SkillPilot **ChatGPT Desktop**, bereiten Sie seine Startnachricht vor und senden Sie sie in einem neuen Desktop-Chat. Die [Plugin-Anleitung](https://skillpilot.com/plugins#chatgpt-desktop) erklärt Einrichtung und Updates. Browser und mobile ChatGPT-App sind für diesen Weg noch nicht bestätigt. Weitere Anbindungen setzen geeignete Schnittstellen und zuverlässig unterstützte Funktionen beim jeweiligen Anbieter voraus.
+**Mit Claude lernst du auch am Handy – einschließlich Voice Mode.** Löse eine Aufgabe selbst mit Papier und Stift, fotografiere deinen Lösungsweg mit der Handykamera und besprich ihn im Chat mit dem Coach. Tippen, sprechen und eigene Arbeit zeigen ergänzen sich dabei.
+
+Die Einrichtung zeigt der [5-Minuten-Quickstart](https://skillpilot.com/quickstart/de). Auf skillpilot.com wählst du dein persönliches Curriculum, siehst deinen Fortschritt und startest das Lernen. **[Jetzt ausprobieren](https://skillpilot.com/quickstart/de)** und den Beta-Test mitgestalten.
+
+**SkillPilot ist nicht auf eine bestimmte KI festgelegt.** Plugins und eigene Provideradapter verbinden den unabhängigen fachlichen Kern mit dem jeweiligen KI-Chat. Einrichtung und Updates erklärt die [Plugin-Anleitung](https://skillpilot.com/plugins). Weitere Anbindungen setzen geeignete Schnittstellen und zuverlässig unterstützte Funktionen beim jeweiligen Anbieter voraus.
 
 **Initiator:** Träger ist die **enpasos GmbH**. Wir laden Partner ein, SkillPilot gemeinsam weiterzuentwickeln – fachlich, didaktisch und technisch.
 

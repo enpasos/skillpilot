@@ -1,10 +1,12 @@
-**Version:** 1.0.30 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
+**Version:** 1.1.0 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
 
 ---
 
 **Knowledge you can build on. One learning goal at a time.**
 
-Mathematics, Physics, Chemistry, Biology, and Economics in Germany’s Gymnasium – guided learning is already available with the Claude-based SkillPilot coach, including on your phone. After setup, SkillPilot automatically guides you through your Personal Curriculum, based on the selected official curriculum. Each learning goal builds on the foundations it requires.
+Every learner has a next step. SkillPilot makes it visible: on a learning map where each goal builds on the foundations it needs, and with an AI coach that guides you there in conversation.
+
+For Germany’s Gymnasium, across all 16 federal states, Mathematics, Physics, Chemistry, Biology, Economics, and Politics and Economics are fully developed. Two courses go beyond school.
 
 ::figure{#fig:learning-house}
 
@@ -18,10 +20,10 @@ The foundation is the **applicable curricula**, such as state curricula, module 
 
 **The coach supports work on the next goal; SkillPilot records progress.** The AI explains, offers hints, and discusses learners’ own attempts at a solution. SkillPilot manages learning state and determines which goals are reachable next. A **learning plan** adds a daily or weekly workload. It shows backlog or work ahead separately for each subject, turning the curriculum into manageable everyday learning (sections 3.2–3.4).
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7 for their currently reviewed Gymnasium curricula**, meaning fully completed machine quality assurance. Human trials by Curriculum Champions are reported separately; M7 does not certify human approval or classroom effectiveness. Work on didactically reviewed learning units starts with Mathematics and Physics (section 5.1).
+**A course is made of building blocks.** Each block teaches one idea and ends with its own closing task. Each of the six Gymnasium subjects has three shared courses that are not tied to a federal state: up to grade 10, basic course, and advanced course. They are built entirely from building blocks and have passed every level of machine quality assurance up to M9. Whether they prove themselves with real learners can only be shown by trials with people, which are reported separately (section 5.1).
 
-The next area of development is to connect **suitable learning materials**, such as books, videos, and exercises, to these goals and learning plans. Teachers and learners should be able to choose suitable resources themselves. We are starting with Physik Libre (section 5.2).
+**Additional materials** such as explanations, simulations, exercises, and idea comics can be added to the learning goals. The learning path works without them, too (section 5.2).
 
-The [5-minute Quickstart](https://skillpilot.com/quickstart/en) explains how to try SkillPilot. Section 6 describes the available beta routes through Claude and ChatGPT Desktop and their requirements.
+The [5-minute quickstart](https://skillpilot.com/quickstart/en) explains how to try SkillPilot. Section 6 describes access through Claude and ChatGPT and what each requires.
 
 ---

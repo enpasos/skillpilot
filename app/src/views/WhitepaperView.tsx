@@ -316,14 +316,15 @@ export const WhitepaperView: React.FC = () => {
             <p role="alert" className="text-rose-500">{labels.error}</p>
           )}
           {loadState === 'ready' && (
-            <div className="prose dark:prose-invert max-w-none text-text-primary">
+            <div className="prose dark:prose-invert max-w-none text-text-primary prose-code:before:content-none prose-code:after:content-none">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
                   h1: () => null,
                   h2: ({ children }) => <h3>{children}</h3>,
                   h3: ({ children }) => <h4>{children}</h4>,
-                  h4: ({ children }) => <h5>{children}</h5>,
+                  // The typography styles end with h4, so this level brings its own.
+                  h4: ({ children }) => <h5 className="mb-2 mt-7 font-semibold text-text-primary">{children}</h5>,
                   img: ({ title, ...props }) => {
                     const widthMatch = typeof title === 'string'
                       ? title.match(/\b(?:width|max-width|w)=(\d+)\b/i)
