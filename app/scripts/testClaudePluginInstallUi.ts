@@ -8,7 +8,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import tailwindcss from '@tailwindcss/vite'
 import { startViteTestServer } from './viteTestServer'
-import { getFaqViewCopy } from '../src/utils/faqViewCopy'
 import { GEMINI_SKILL_DOWNLOAD_URL } from '../src/coachVariants/geminiV1/copy'
 import { CHATGPT_DESKTOP_MINIMUM_PLUGIN_VERSION } from '../src/utils/chatGptDesktopBeta'
 import {
@@ -139,27 +138,32 @@ try {
     const updateMode = page.getByTestId('claude-plugin-mode-update')
     const downloadLabel = language === 'de' ? 'Plugin-Datei herunterladen' : 'Download plugin file'
     const downloadLink = guide.getByRole('link', { name: downloadLabel, exact: true })
-    const desktopFaqGuide = async () => {
-      const chatGptQuestions = getFaqViewCopy(language).sections
-        .find((section) => section.id === 'chatgpt')?.questions
-      const modeQuestion = chatGptQuestions?.find((question) => question.id === 'chatgpt-work')
-      assert.ok(modeQuestion, 'the FAQ explains the Desktop learning mode')
-      const modes = page.locator('details').filter({
-        has: page.locator('summary').filter({ hasText: modeQuestion.question }),
+    const openDesktopGuideFromFaq = async () => {
+      await page.evaluate(() => {
+        history.pushState({}, '', '/faq#chatgpt')
+        window.dispatchEvent(new PopStateEvent('popstate'))
       })
-      await modes.locator('summary').click()
-      const modeText = await modes.innerText()
-      assert(modeText.includes(language === 'de' ? '„Dieser Computer“' : '“This Computer”'),
+      const answer = page.locator('details#chatgpt')
+      const link = answer.locator('a[href="/plugins#chatgpt-desktop"]')
+      await link.waitFor()
+      const text = await answer.innerText()
+      assert(text.includes(language === 'de' ? '„Dieser Computer“' : '“This Computer”'),
         'the Desktop FAQ identifies the local Codex environment')
-      assert(modeText.includes(language === 'de'
-        ? 'Lernen in Work wird getrennt getestet und ist für diese Plugin-Version noch nicht bestätigt'
-        : 'Learning in Work is being tested separately and is still unconfirmed for this plugin version'),
-      'the Desktop FAQ separates Work acceptance from the local Codex route')
-      const startQuestion = chatGptQuestions?.find((question) => question.id === 'chatgpt-availability')
-      assert.ok(startQuestion, 'the FAQ includes the authored ChatGPT installation question')
-      return page.locator('details').filter({
-        has: page.locator('summary').filter({ hasText: startQuestion.question }),
-      }).locator('a[href="/plugins#chatgpt-desktop"]')
+      assert(text.includes(language === 'de'
+        ? 'Für den Browser und die Handy-App von ChatGPT gibt es den Coach noch nicht'
+        : 'The coach is not available for ChatGPT in the browser or on the phone yet'),
+      'the Desktop FAQ promises no other ChatGPT surface')
+      await link.click()
+      await page.waitForURL('**/plugins#chatgpt-desktop')
+      await page.getByTestId('claude-plugin-version-badge').waitFor()
+      await page.waitForFunction(() => {
+        const target = document.getElementById('chatgpt-desktop')
+        if (!target) return false
+        const top = target.getBoundingClientRect().top
+        return top >= 0 && top < window.innerHeight / 2
+      })
+      assert(await page.getByTestId('chatgpt-desktop-plugin-guide').isVisible(),
+        'the actual FAQ router link reaches the desktop guide after publication layout settles')
     }
     const assertUnavailableVersionSafety = async () => {
       const comparison = await page.getByTestId('claude-plugin-update-guide').innerText()
@@ -260,14 +264,13 @@ try {
       history.pushState({}, '', '/faq/coach-setup')
       window.dispatchEvent(new PopStateEvent('popstate'))
     })
-    await page.locator('label').filter({ has: page.locator('input[value="Gemini"]') }).click()
-    assert(await page.locator('input[value="Gemini"]').isChecked(), 'the third provider filter can be selected')
+    const coaches = page.getByTestId('coach-comparison').locator('[data-coach]')
+    await coaches.first().waitFor()
+    assert.deepEqual(await coaches.evaluateAll(cards => cards.map(card => card.getAttribute('data-coach'))), ['claude', 'chatgpt', 'gemini'])
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 900 })
-      assert.equal(await page.getByRole('radio').count(), 3)
-      assert.equal(await page.locator('#coach-provider-results details').count(), 1)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-        `${language} three-provider comparison fits the ${width}px viewport`)
+        `${language} comparison of the coaches fits the ${width}px viewport`)
     }
     await page.evaluate(() => {
       history.pushState({}, '', '/plugins')
@@ -320,24 +323,7 @@ try {
       responseIndex = index
       await page.getByRole('button', { name: language === 'de' ? 'Erneut versuchen' : 'Try again', exact: true }).click()
       await downloadLink.waitFor()
-      await page.evaluate(() => {
-      history.pushState({}, '', '/faq')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    const faqDesktopGuide = await desktopFaqGuide()
-    await faqDesktopGuide.waitFor({ state: 'attached' })
-    await faqDesktopGuide.locator('xpath=ancestor::details[1]').locator('summary').click()
-    await faqDesktopGuide.click()
-    await page.waitForURL('**/plugins#chatgpt-desktop')
-    await page.getByTestId('claude-plugin-version-badge').waitFor()
-    await page.waitForFunction(() => {
-      const target = document.getElementById('chatgpt-desktop')
-      if (!target) return false
-      const top = target.getBoundingClientRect().top
-      return top >= 0 && top < window.innerHeight / 2
-    })
-    assert(await page.getByTestId('chatgpt-desktop-plugin-guide').isVisible(),
-      'the actual FAQ router link reaches the desktop guide after publication layout settles')
+      await openDesktopGuideFromFaq()
     assert.deepEqual(errors, [])
       await context.close()
       continue
@@ -533,28 +519,11 @@ try {
     await page.getByRole('button', { name: language === 'de' ? 'Erneut versuchen' : 'Try again', exact: true }).click()
     await downloadLink.waitFor()
     await assertPublishedVersion(futurePlugin)
-    await page.evaluate(() => {
-      history.pushState({}, '', '/faq')
-      window.dispatchEvent(new PopStateEvent('popstate'))
-    })
-    const faqDesktopGuide = await desktopFaqGuide()
-    await faqDesktopGuide.waitFor({ state: 'attached' })
-    await faqDesktopGuide.locator('xpath=ancestor::details[1]').locator('summary').click()
-    await faqDesktopGuide.click()
-    await page.waitForURL('**/plugins#chatgpt-desktop')
-    await page.getByTestId('claude-plugin-version-badge').waitFor()
-    await page.waitForFunction(() => {
-      const target = document.getElementById('chatgpt-desktop')
-      if (!target) return false
-      const top = target.getBoundingClientRect().top
-      return top >= 0 && top < window.innerHeight / 2
-    })
-    assert(await page.getByTestId('chatgpt-desktop-plugin-guide').isVisible(),
-      'the actual FAQ router link reaches the desktop guide after publication layout settles')
+    await openDesktopGuideFromFaq()
     assert.deepEqual(errors, [])
     await context.close()
   }
-  console.log(`Plugin guide browser regression passed: ${CLAUDE_MARKETPLACE_INSTALLATION_ENABLED ? 'approved Claude Marketplace guide and file fallback' : 'Claude candidate file guide with Marketplace disabled'}, Gemini guide and exact Skill ZIP, third provider filter, DE/EN, dynamic versions, loading/errors/retry, exact download bytes, mobile, no installation claim.`)
+  console.log(`Plugin guide browser regression passed: ${CLAUDE_MARKETPLACE_INSTALLATION_ENABLED ? 'approved Claude Marketplace guide and file fallback' : 'Claude candidate file guide with Marketplace disabled'}, Gemini guide and exact Skill ZIP, comparison of the coaches, DE/EN, dynamic versions, loading/errors/retry, exact download bytes, mobile, no installation claim.`)
 } finally {
   await browser.close()
   await server.close()
