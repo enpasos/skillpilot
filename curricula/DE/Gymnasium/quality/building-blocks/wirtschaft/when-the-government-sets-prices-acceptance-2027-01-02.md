@@ -1,0 +1,16 @@
+Verdict: confirmed
+Edition: sha256:af963cb1e632b30559196ca8f18c1ca8a766ea4554ce7f1584a744e20338e217
+Closing task: Concert tickets in Modellhausen: the council debates (c24589d9-c444-5b4d-9c44-17cef6d6f475)
+Read with its idea comics: e1-05-staatliche-preiseingriffe
+The texts of the block are unchanged since the former reading (when-the-government-sets-prices-acceptance-2026-12-28.md); the comics are new or changed.
+
+Idea comics: The one comic of the block gives, in both languages, equilibrium at $100$ euros and $600$ cubic metres, and at the $70$-euro ceiling supply $400$, demand $900$ and excess demand $900-400=500$. In both diagrams the ticks $70$, $100$, $400$, $600$ and $900$ are to scale from the origin, demand runs through $(600|100)$ and $(900|70)$, supply through $(400|70)$ and $(600|100)$, and the hatched triangle has its corners at $(400|120)$, $(400|70)$ and $(600|100)$. The oat figures are also correct: excess supply $650-350=300$ tonnes, state outlay $300 \cdot 250=75\,000$ euros, and revenue rising from $500 \cdot 200=100\,000$ to $650 \cdot 250=162\,500$ euros. The German table, the poster, the speech bubbles and the sheet texts agree with these values, and I found no wrong number, label, point or line.
+
+Acceptance: For A I get equilibrium at $25$ euros and $2\,000$ tickets, $1\,500$ tickets sold at $20$ euros, $2\,500$ demanded, $1\,000$ missing and $500$ fewer sold than before. For B the elasticities are $-2$ and $-0.5$ and young people get $0.6 \cdot 1\,400=840$ tickets instead of $1\,000$; for C profit is $4\,500$ euros before and $2\,500$ euros at the ceiling, and the ceiling in Modellhausen loses at least $2\,500$ euros of total welfare. For D others get only $300$ tickets at first sale although they demand $1\,000$ at $25$ euros, and the city pays $500$ euros under the ceiling or $1\,240 \cdot 5+800=7\,000$ euros with vouchers. The comic hands over no performance: it shows the method on other data, and its remark that a ceiling can raise quantity under market power is already in the lesson, while the learner still has to infer and justify this cause from the Modelltal data. A learner who omits one indispensable performance and earns everything else reaches $9$ of $12$ points and fails, while one who shows only the four cores reaches $4 \cdot 2.5=10$ points and just passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- English comic, panel 3 note and Pilot's bubble in panel 4; English sheet texts: The comic says "price floor" and "the floor", while the English lesson beside it only says "minimum price". The two terms are never explicitly equated for the learner.
+- English comic, panel 3 diagram: Supply and demand are both drawn in the same dark blue and are named only "S" and "D", abbreviations the English lesson does not use.
+- Comic panel 3 diagram compared with the goal image at the same goal: According to its description, the goal image draws demand in blue and supply in red. The German comic draws supply in blue and demand in orange.
+- Comic alt text, German and English: The alt text names the firewood ceiling, the excess demand and the criteria, but not the fourth panel on the oat market with its minimum price of $250$ euros.

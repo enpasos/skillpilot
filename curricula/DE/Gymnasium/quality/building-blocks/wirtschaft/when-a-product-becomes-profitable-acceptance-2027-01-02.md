@@ -1,0 +1,16 @@
+Verdict: confirmed
+Edition: sha256:e03c5d1da0e6e385a43ed40ddd5e3d03bc5a55811ad1dc3bf748807ea83412a5
+Closing task: The Blasenreich soap workshop: two machines, one large order (6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e)
+Read with its idea comics: e1-06-gewinnschwelle-break-even
+The texts of the block are unchanged since the former reading (when-a-product-becomes-profitable-acceptance-2026-12-28.md); the comics are new or changed.
+
+Idea comics: I recalculated all pictures and sheet texts in both languages: WoodCraft/Holzwerk gives $25\cdot100-(1\,500+15\cdot100)=-500$ euros, a contribution of $10$ euros and break-even at $150$ units with $U=K=3\,750$ euros. ColorPrint/Farbspiel gives contributions of $6$ and $4$ euros, break-even at $200$ and $300$ bags, and results of $+300$ and $-200$ euros at $250$ bags, a fall of $500$ euros. In both diagrams the revenue line starts at the origin, the cost line starts at the $1\,500$ tick and they cross at $(150\mid3\,750)$. The German lines run to $x=250$ and the English lines to $x=200$, and their end points differ from $25x$ and $1\,500+15x$ only by a few pixels, about $100$ euros at most. The loss-zone and profit-zone arrows end inside the correct areas, and the coach's description of the comic matches what it shows.
+
+Acceptance: A: the hand press has total costs of $9\,900$ and $17\,400$ euros and unit costs of $3.30$ and $2.90$ euros, the automatic machine $10\,500$ and $15\,000$ euros and $3.50$ and $2.50$ euros, so unit costs fall by $0.40$ and $1.00$ euros. B: break-even is at $1\,200$ and $2\,000$ bars, and at $6\,000$ bars the profits are $9\,600$ and $12\,000$ euros, with equal profit at $3\,600$ bars. C: a lease change would give $7\,800$ instead of $6\,500$ euros, so raw materials rose by $0.50$ euros, and a price of $5.00$ euros restores $9\,000$ euros profit and break-even at $2\,000$ bars. D: the unit cost rises from $2.50$ to $2.75$ euros and monthly profit rises by $2\,000$ euros. The comic hands over no performance: it compares no two machines, traces no unknown cost change and treats no night-shift cost step, and the shared number $1\,200$ does not replace any derivation. A learner who omits one indispensable performance and earns every other step reaches at most $9$ of $12$ points, below the pass mark of $10$, for each of the four performances. A learner who shows only the four cores reaches $4\cdot2.5=10$ points and just passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic e1-06-gewinnschwelle-break-even, German picture, top and bottom margins: There is an empty white band of about $190$ of $1\,600$ pixel rows above the title and a smaller one below panel 4. The English picture uses this height for content, so the German text appears smaller than necessary on a narrow screen.
+- Comic, English picture, panel 2, Nora's speech bubble: "how many houses must we sell to cross out of the red?" is not idiomatic English.
+- Comic, English picture, subtitle and note box in panel 3: The picture says "Unit Contribution" and "unit contribution > 0", while the lesson and the rest of the comic use "contribution per unit".
+- Comic sheet texts, core idea, German and English: The symbols $p$, $k_{\mathrm{v}}$ and $K_{\mathrm{f}}$ appear only here. Neither the lesson nor the picture uses them, and they are not needed for any later step.
