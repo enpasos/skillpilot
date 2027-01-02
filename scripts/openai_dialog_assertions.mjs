@@ -23,7 +23,7 @@ const teachingTurns = {
   R5: ['start'],
   P2: ['start', 'closure'],
   P3: ['start', 'interest', 'switch', 'orientation-closure'],
-  P4: ['closure'],
+  P4: ['start', 'closure'],
   D1: ['start'],
   D2: ['start'],
   D3: ['start', 'switch'],
