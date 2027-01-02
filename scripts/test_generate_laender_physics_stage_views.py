@@ -3004,7 +3004,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "source-seed fingerprint"):
             retained_authority_seeds(view, changed, baseline)
         changed = copy.deepcopy(roles)
-        changed["target"].remove(next(iter(retained & roles["target"])))
+        # A fixed choice: the order of a set changes with every run, and for two of these 577 goals
+        # another rule refuses first. That failed the check of main on 2 January 2027 without a fault.
+        changed["target"].remove(min(retained & roles["target"]))
         with self.assertRaisesRegex(AssertionError, "source-seed fingerprint"):
             retained_authority_seeds(view, changed, baseline)
         support = min(set(baseline["prerequisiteOnlyAtomicGoalIds"]) & roles["prerequisiteOnly"])
