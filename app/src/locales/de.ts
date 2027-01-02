@@ -160,7 +160,7 @@ export const de = {
             claudeOpenApp: "Claude Web öffnen",
             claudeInstallFallback: "Installationsseite öffnen",
             claudeFailed: "Claude konnte gerade nicht vorbereitet werden. Bitte versuche den Webstart erneut.",
-            curriculumSaveFailed: "Das Curriculum konnte nicht gespeichert werden. Bitte versuche es erneut.",
+            curriculumSaveFailed: "Deine Auswahl konnte nicht gespeichert werden. Bitte versuche es erneut.",
             personalCurriculumStepTitle: "Persönliches Curriculum festlegen",
             personalCurriculumStepText: "Lege deinen dauerhaften Lernrahmen fest. Den konkreten Fokus kannst du später jederzeit ändern.",
             explorerCurriculumStepTitle: "Curriculum erkunden",

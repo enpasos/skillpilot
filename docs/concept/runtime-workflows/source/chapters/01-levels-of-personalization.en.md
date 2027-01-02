@@ -12,7 +12,7 @@ Catalog areas such as **school**, **higher education** and **languages and conti
 
 The learner selects one published root curriculum providing the complete goal universe from which subsequent levels narrow without copying or altering canonical goals (for example `Gymnasium (DE)`, a university degree catalog, or a CEFR language skill landscape).
 
-A learner works with one Base Curriculum at a time and selects one or more subjects within it. After a change of the Base Curriculum the Personal Curriculum starts anew. Goals that have been passed are kept.
+A learner works with one Base Curriculum at a time and selects one or more subjects within it. The backend keeps the Personal Curriculum and the focus for each Base Curriculum. A learner who moves from the Gymnasium to Linear Algebra and returns later finds the federal state, subjects, course profiles and focus again. What is under way ends with the change, for example the active goal or an exam. Goals that have been passed are kept.
 
 Only root curricula explicitly listed in `curricula/curriculum_manifest.json` are selectable in the UI and eligible for Champion registration:
 

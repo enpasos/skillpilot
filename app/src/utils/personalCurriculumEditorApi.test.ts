@@ -3,6 +3,7 @@ import {
   buildPersonalCurriculumEditorEndpoint,
   parsePersonalizationPlan,
   reopenMigratedPersonalization,
+  requestKeptCurricula,
   requestPersonalizationPlan,
   rewindPersonalization,
   restartPersonalization,
@@ -387,6 +388,25 @@ await assertRejects(
   }),
   'stale option',
 )
+
+const requestKept = (body: unknown) => requestKeptCurricula('learner-42', {
+  apiBase: 'https://api.example.test',
+  fetchImpl: async (input, init) => {
+    capturedUrl = String(input)
+    capturedInit = init
+    return Response.json(body)
+  },
+})
+const [keptSchool] = await requestKept([{
+  curriculumId: 'school', title: 'Gymnasium (DE)', titleEn: null, plan: selectionPlan,
+}])
+assertEqual(capturedUrl, 'https://api.example.test/api/ui/learners/learner-42/kept-curricula', 'asks for the curricula that are not selected now')
+assertEqual(capturedInit?.method, undefined, 'only reads them')
+assertEqual(keptSchool.titleEn, 'Gymnasium (DE)', 'a curriculum without an English title keeps its own')
+assertEqual(JSON.stringify(keptSchool.plan), JSON.stringify(parsePersonalizationPlan(selectionPlan)), 'carries its setup as the plan of the selected one names it')
+await assertRejects(() => requestKept([{ curriculumId: 'school', plan: selectionPlan }]), 'Invalid kept curriculum')
+await assertRejects(() => requestKept([{ curriculumId: 'school', title: 'Gymnasium (DE)' }]), 'Invalid personalization plan')
+await assertRejects(() => requestKept({}), 'Invalid kept curricula')
 
 const refreshSequence = { current: 0 }
 const appliedRefreshes: string[] = []

@@ -20,7 +20,15 @@ export interface CourseWish {
   stage?: string
   jurisdiction?: string
   durationModel?: string
+  /**
+   * The stored course as the learner knew it when answering. A page stays open for days, and the learner goes on elsewhere, so the
+   * server may hold another one by now. Only what differs from the known course is an answer, see `onStored`.
+   */
+  seen?: CourseWish
 }
+
+/** A course that the server holds: the selected one, or one that it keeps besides. */
+export interface StoredCourse { wish: CourseWish; plan: PersonalizationPlan }
 
 type Answer = (option: PersonalizationOption) => string | null
 /** The questions of the Gymnasium. Every other question stays with the general editor. */
@@ -41,7 +49,7 @@ export const courseQuestion = (plan: PersonalizationPlan | null): CourseQuestion
   plan && plan.stage !== 'COMPLETE' && plan.stage !== 'INVALID' && isCourseQuestion(plan.groupId) ? plan.groupId : null
 
 function wishedAnswer(wish: CourseWish, question: Exclude<CourseQuestionId, 'subject'>, subjectId: string | null | undefined) {
-  return question === 'subjectProfile' ? wish.subjects?.find(({ id }) => id === subjectId)?.profile : wish[question]
+  return question === 'subjectProfile' ? subjectOf(wish, subjectId ?? '')?.profile : wish[question]
 }
 
 export function withAnswer(wish: CourseWish, question: Exclude<CourseQuestionId, 'subject'>, answer: string | undefined, subjectId?: string | null): CourseWish {
@@ -49,6 +57,12 @@ export function withAnswer(wish: CourseWish, question: Exclude<CourseQuestionId,
   // Up to grade 10 no subject has a basic and an advanced course.
   const subjects = question === 'stage' && answer === 'SekI' && wish.subjects ? { subjects: wish.subjects.map(({ id }) => ({ id })) } : {}
   return { ...wish, ...subjects, [question]: answer }
+}
+
+/** Whether a subject exists for the Land and the stage of a course. As long as the questions before it are open, nobody knows. */
+function offersSubject(plan: PersonalizationPlan, subjectId: string) {
+  const offered = questionOptions(plan, 'subject')
+  return !offered.length || offered.some(({ landscapeId }) => landscapeId === subjectId)
 }
 
 export type WishStep = { kind: 'answer'; optionId: string } | { kind: 'reopen'; rewindId: string }
@@ -62,7 +76,10 @@ export function nextWishStep(plan: PersonalizationPlan | null, wish: CourseWish 
     // What the wish does not say, or leaves open, contradicts nothing.
     if (!wished?.length || wished.includes(undefined) || (groupId === 'subject' && wish.moreSubjects)) continue
     const given = selectedOptions.map(ANSWERS[groupId])
-    if (wished.length !== given.length || !given.every(answer => wished.includes(answer ?? undefined))) return { kind: 'reopen', rewindId }
+    if (wished.length === given.length && given.every(answer => wished.includes(answer ?? undefined))) continue
+    // Nothing is taken back for a subject that does not exist here. The learner is asked first, see `openWish`.
+    const isMissing = groupId === 'subject' && wished.some(id => id && !given.includes(id) && !offersSubject(plan, id))
+    return isMissing ? null : { kind: 'reopen', rewindId }
   }
 
   const question = courseQuestion(plan)
@@ -85,32 +102,110 @@ export function nextWishStep(plan: PersonalizationPlan | null, wish: CourseWish 
   return wished === undefined && choices.length === 1 ? { kind: 'answer', optionId: choices[0].optionId } : null
 }
 
-/** The stored course as a wish: every view names a course in one form, and a change keeps what it does not touch. */
-export function wishOf(plan: PersonalizationPlan | null, curriculumId: string): CourseWish {
+/** The stored course as a step of the page leaves it. Until the server has answered, its question may still be open instead. */
+export function afterStep(plan: PersonalizationPlan, curriculumId: string, step: WishStep): CourseWish | undefined {
+  const { seen: stored } = wishOf(plan, curriculumId), { groupId } = plan
+  const option = step.kind === 'answer' ? plan.options.find(({ optionId }) => optionId === step.optionId) : undefined
+  if (!stored || !option || !isCourseQuestion(groupId)) return stored
+  if (groupId !== 'subject') return withAnswer(stored, groupId, ANSWERS[groupId](option) ?? undefined, option.landscapeId)
+  return isChoice(option) ? stored : { ...stored, subjects: plan.currentSelectedOptions.map(({ landscapeId }) => ({ id: landscapeId ?? '' })) }
+}
+
+/** A stored course as a wish: every view names a course in one form, and a change keeps what it does not touch. */
+export function wishOf(plan: PersonalizationPlan, curriculumId: string): CourseWish {
   let wish: CourseWish = { curriculumId }
-  for (const { groupId, selectedOptions } of plan ? [...plan.completedDecisions, ...plan.preservedDecisions] : []) {
+  for (const { groupId, selectedOptions } of [...plan.completedDecisions, ...plan.preservedDecisions]) {
     if (!isCourseQuestion(groupId) || !selectedOptions.length) continue
     wish = groupId === 'subject' ? { ...wish, subjects: selectedOptions.map(({ landscapeId }) => ({ id: landscapeId ?? '' })) }
       : withAnswer(wish, groupId, ANSWERS[groupId](selectedOptions[0]) ?? undefined, selectedOptions[0].landscapeId)
   }
-  return wish
+  return { ...wish, seen: wish }
 }
 
-/** What the course of a map adds to the learner's own: one more subject in the same school, or another curriculum. Undefined when there is nothing to add. */
-export function courseFromMap(own: CourseWish | undefined, map: CourseWish | undefined): CourseWish | undefined {
-  if (!own || !map) return undefined
-  if (own.curriculumId !== map.curriculumId) return map
-  const [subject] = map.subjects ?? []
-  if (!subject || !own.subjects?.length || own.subjects.some(({ id }) => id === subject.id)) return undefined
+const subjectOf = (course: CourseWish | undefined, id: string) => course?.subjects?.find(subject => subject.id === id)
+
+/** Whether two wishes say the same, whatever the learner knew when answering. */
+export function isSameWish(one: CourseWish | undefined, other: CourseWish | undefined) {
+  const text = (wish: CourseWish | undefined) => JSON.stringify(wish
+    && [wish.curriculumId, wish.moreSubjects, wish.stage, wish.jurisdiction, wish.durationModel, wish.subjects?.map(({ id, profile }) => [id, profile])])
+  return text(one) === text(other)
+}
+
+/**
+ * The learner's answers on top of the course that the server holds now. What repeats the course that the learner knew is no answer,
+ * and a subject only leaves when the learner knew of it and took it away. So a page never writes its own copy of a course back.
+ *
+ * With `hasWaited` the answer is an older one: the page was closed on the way, or a call has failed. Then it only changes what is
+ * still as the page has left it. Everything else was decided later, on another device. A page that knew of no stored course
+ * cannot tell, so the answer counts as it was said.
+ */
+export function onStored(wish: CourseWish, { wish: stored, plan }: StoredCourse, hasWaited = false): CourseWish {
+  const { seen } = wish, isOlder = hasWaited && !!seen
+  // What an unfinished course lacks nobody has taken out: it is just being filled again.
+  const isUnfinished = plan.stage !== 'COMPLETE'
+  const isAnswer = (said?: string, before?: string) => !!said && said !== before
+  const isDecidedSince = (before?: string, now?: string) => isOlder && !!now && now !== before
+  const answer = (said?: string, before?: string, now?: string) => (isAnswer(said, before) && !isDecidedSince(before, now)) || (isUnfinished && !now) ? said : now
+  const stage = answer(wish.stage, seen?.stage, stored.stage)
+  const jurisdiction = answer(wish.jurisdiction, seen?.jurisdiction, stored.jurisdiction)
+  const left = [
+    ...(stored.subjects ?? []).filter(({ id, profile }) => {
+      const before = subjectOf(seen, id)
+      return !before || !!subjectOf(wish, id) || isDecidedSince(before.profile, profile)
+    }),
+    ...(wish.subjects ?? []).filter(({ id, profile }) => {
+      if (!stored.subjects) return true
+      if (subjectOf(stored, id)) return false
+      const before = subjectOf(seen, id)
+      // A known subject that is missing has been taken out elsewhere. Only a new level brings it back.
+      return isOlder ? !before && !!seen.subjects : !before || isAnswer(profile, before.profile)
+    }),
+  ]
+  // One subject may have been taken out here and the other one elsewhere. A course has at least one, so the later choice counts.
+  const subjects = (left.length ? left : (isOlder ? stored : wish).subjects)?.map(({ id }) => {
+    const profile = answer(subjectOf(wish, id)?.profile, subjectOf(seen, id)?.profile, subjectOf(stored, id)?.profile) ?? subjectOf(wish, id)?.profile
+    return profile && stage !== 'SekI' ? { id, profile } : { id }
+  })
+  return {
+    ...wish, stage, jurisdiction, subjects, seen: stored.seen,
+    // G8 and G9 belong to the Land.
+    durationModel: jurisdiction === stored.jurisdiction ? answer(wish.durationModel, seen?.durationModel, stored.durationModel) : wish.durationModel,
+  }
+}
+
+/**
+ * What a complete course leaves to ask when it is not yet what the learner wants: further subjects, or one that does not exist for
+ * the Land and the stage. A setup of an earlier version can be changed in the general editor only, whatever the change is.
+ */
+export function openWish(plan: PersonalizationPlan | null, wish: CourseWish | undefined): 'subject' | 'editor' | null {
+  if (plan?.stage !== 'COMPLETE' || wish?.curriculumId !== CANONICAL_GYMNASIUM_ROOT_ID) return null
+  const stored = wishOf(plan, wish.curriculumId)
+  if (plan.canReopenMigratedPersonalization) return isSameWish(onStored(wish, { plan, wish: stored }), stored) ? null : 'editor'
+  const isOpen = wish.moreSubjects || wish.subjects?.some(({ id }) => !subjectOf(stored, id))
+  return isOpen && questionOptions(plan, 'subject').length ? 'subject' : null
+}
+
+/**
+ * What a learner gets who comes from the map of a course. `own` holds the learner's courses, the selected one first. It is one more
+ * subject in the own school, another curriculum, or the own one that has the course already. Undefined when it is the selected one
+ * or when the own school cannot take the subject.
+ */
+export function courseFromMap(own: readonly StoredCourse[], map: CourseWish | undefined): CourseWish | undefined {
+  if (!own.length || !map) return undefined
+  const there = own.find(({ wish }) => wish.curriculumId === map.curriculumId)
+  if (!there) return map
+  const { wish, plan } = there, [subject] = map.subjects ?? []
+  if (!subject || subjectOf(wish, subject.id)) return there === own[0] ? undefined : wish
+  if (plan.canReopenMigratedPersonalization || !offersSubject(plan, subject.id)) return undefined
   // The school of the learner stays. Only the upper grades have a level.
-  return { ...own, subjects: [...own.subjects, own.stage === 'SekI' ? { id: subject.id } : subject] }
+  return { ...map, ...wish, subjects: [...wish.subjects ?? [], wish.stage === 'SekI' ? { id: subject.id } : subject] }
 }
 
 /** The learner has answered everything. Only the calls are still running, so the next step can already be shown. */
 export function isWishSettled(plan: PersonalizationPlan | null, wish: CourseWish | undefined): boolean {
   if (!plan || !wish) return false
   const question = courseQuestion(plan), step = nextWishStep(plan, wish)
-  if (!question) return plan.stage === 'COMPLETE' && !step
+  if (!question) return plan.stage === 'COMPLETE' && !step && !openWish(plan, wish)
   // Before the subjects it is still open whether the Land has both G8 and G9 and whether it offers the subjects.
   return step?.kind === 'answer' && (question === 'subject' || question === 'subjectProfile')
     && (wish.stage === 'SekI' || !!wish.subjects?.every(({ profile }) => profile))

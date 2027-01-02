@@ -160,7 +160,7 @@ export const en = {
             claudeOpenApp: "Open Claude Web",
             claudeInstallFallback: "Open installation page",
             claudeFailed: "Claude could not be prepared. Please try the web start again.",
-            curriculumSaveFailed: "The curriculum could not be saved. Please try again.",
+            curriculumSaveFailed: "Your choice could not be saved. Please try again.",
             personalCurriculumStepTitle: "Set your personal curriculum",
             personalCurriculumStepText: "Choose your lasting learning framework. You can change the concrete focus at any time later.",
             explorerCurriculumStepTitle: "Explore curriculum",

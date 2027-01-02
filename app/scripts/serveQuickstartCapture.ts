@@ -199,6 +199,8 @@ async function demoApi(request: IncomingMessage, response: ServerResponse) {
     send(response, 200, { status: 'updated' })
   } else if (action === 'resume' && request.method === 'POST') {
     send(response, 200, { lastActivityAt: '2026-11-24T08:00:00Z', scheduledDeletionAt: '2027-11-24T08:00:00Z' })
+  } else if (action === 'kept-curricula') {
+    send(response, 200, [])
   } else if (action === 'personalization-plan' || action === 'personalization-options') {
     const plan = planFor(state)
     if (action === 'personalization-options') {

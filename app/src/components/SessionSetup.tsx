@@ -79,22 +79,30 @@ import {
 } from '../utils/learnerProfile'
 import type { CurriculumQualityFilter } from '../utils/curriculumQualityTrafficLight'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
-import { changeableQuestions, courseFromMap, courseQuestion, isWishSettled, levelAnswers, nextWishStep, pageQuestion, questionOptions, wishOf, withAnswer, type CourseWish } from '../utils/courseWish'
+import { afterStep, changeableQuestions, courseFromMap, courseQuestion, isSameWish, isWishSettled, levelAnswers, nextWishStep, onStored, openWish, pageQuestion, questionOptions, wishOf, withAnswer, type CourseWish, type StoredCourse } from '../utils/courseWish'
 import { listNames } from '../utils/filterLabels'
-import { answersOf, isCurriculumGone, isQuestionView, learningStartView, readHistoryState, toHistoryState, type LearningStartEntry } from '../utils/learningStart'
+import { answersOf, isCurriculumGone, isQuestionView, keepWaitingAnswer, learningStartView, readHistoryState, readWaitingAnswer, toHistoryState, type LearningStartEntry } from '../utils/learningStart'
 import { getLearningStartCopy } from '../utils/learningStartCopy'
 import { getPersonalizationOptionLabel } from '../utils/personalCurriculumOptionLabel'
 import { LEVEL_SIGNS } from './courseBox/courseSigns'
 import { subjectSign } from './courseBox/subjectSigns'
 import { ChoiceQuestion, CoursesQuestion, LandQuestion, LevelsQuestion, SubjectQuestion } from './learningStart/CourseQuestions'
 import { NextStepCard, OfferedCourseBox, OwnCourseBox } from './learningStart/OwnCourse'
-import { ownCourseCards } from './learningStart/ownCourseCards'
+import { curriculumCard, ownCourseCards } from './learningStart/ownCourseCards'
 import { Question } from './learningStart/Question'
 import { KnownSkillpilotId, SkillpilotIdEntry } from './learningStart/SkillpilotIdEntry'
 import { SkillpilotIdKey } from './learningStart/SkillpilotIdKey'
 import { StartPath } from './learningStart/StartPath'
+import { useKeptCurricula } from './learningStart/useKeptCurricula'
 import { useNextStep } from './learningStart/useNextStep'
 import './learningStart/learningStart.css'
+
+const isSchool = (course: CourseWish | undefined) => course?.curriculumId === CANONICAL_GYMNASIUM_ROOT_ID
+/** The mark of answers that have been taken, or given in vain. They count in no later change, see `LearningStartEntry.of`. */
+const TAKEN = '-'
+/** The learner has just answered, and no call has followed yet. */
+const ANSWERED = 'answered'
+const hasBox = (subjectId: string) => startPageCourses('de').some(({ landscapeId, level }) => level === 'school' && landscapeId === subjectId)
 
 /** „Andere Curricula“ below the boxes. What has a box, and the Gymnasium with its own entrance, is not offered twice. */
 const withoutStartPageCourses = (options: LandscapeSummary[]) => {
@@ -221,8 +229,9 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   const unopened = !!sanitizedLearnerId && !learnerConfirmed && !!error && error !== 'notFound' && error !== 'create'
   /** A new ID that the learner has asked for and not gone on with. The present one stays active until then. */
   const offeredId = unseenSkillpilotId !== sanitizedLearnerId ? unseenSkillpilotId : ''
-  /** The course the learner has just answered for. The calls below bring the stored course to it. */
-  const [followed, setFollowed] = useState<CourseWish | null>(null)
+  /** The last answer until the server has taken it. It stays with the tab, so neither a reload nor a failed call loses it. */
+  const [waiting, setWaiting] = useState(readWaitingAnswer)
+  React.useEffect(() => keepWaitingAnswer(waiting), [waiting])
   const [lastCall, setLastCall] = useState('')
   const addressWish = React.useMemo(() => courseOfAddress(location.search), [location.search])
   const personalCurriculumEditorEnabled =
@@ -234,22 +243,59 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   const { plan } = personalCurriculumEditor
   const storedWish = plan ? wishOf(plan, learnerLandscapeId) : undefined
   const setupComplete = plan?.stage === 'COMPLETE'
+  // Another curriculum does not take this one away: the server keeps the setup of each, and the learner goes back with one click.
+  const keptCurricula = useKeptCurricula(learnerConfirmed ? sanitizedLearnerId : '', learnerLandscapeId)
+  const keptCourses = (keptCurricula.kept ?? []).map((kept): StoredCourse => ({ plan: kept.plan, wish: wishOf(kept.plan, kept.curriculumId) }))
+  const ownCourses: StoredCourse[] = [...(plan && storedWish ? [{ plan, wish: storedWish }] : []), ...keptCourses]
+  const ownSchool = ownCourses.find((own) => isSchool(own.wish))
+  const schoolSubjects = ownSchool?.wish.subjects ?? []
+  /** Answers about the Gymnasium on top of what the learner has there, also when that became known after them. */
+  const onOwnSchool = (answers: CourseWish | undefined) => answers && ownSchool && isSchool(answers) ? onStored(answers, ownSchool) : answers
   // The history may hold answers of another learner, or answers from before the last change. They count no more: every question
   // then begins with the stored course. What was said without an ID belongs to the new learner whose setup follows from it.
   const answersNow = learnerConfirmed ? answersOf(sanitizedLearnerId, setupComplete ? storedWish : undefined) : undefined
-  const answersCount = entry.of ? entry.of === answersNow
-    : !learnerConfirmed || (unseenSkillpilotId === sanitizedLearnerId && !setupComplete)
-  const said = answersCount ? entry.wish : undefined
-  // A stored course counts more than the one that the address brings along.
-  const wish = followed ?? said ?? (learnerConfirmed && learnerLandscapeId ? undefined : addressWish)
-  const curriculumFollowed = !followed || (learnerConfirmed && learnerLandscapeId === followed.curriculumId)
+  /** The same mark as long as the setup is not finished. */
+  const unfinished = answersOf(sanitizedLearnerId)
+  const waitingWish = waiting && (!waiting.of || waiting.of === unfinished) ? waiting.wish : undefined
+  const curriculumFollowed = !waitingWish || (learnerConfirmed && learnerLandscapeId === waitingWish.curriculumId)
   // A plan that cannot be read does not keep the learner from another curriculum.
   const setupFailed = !!error || (curriculumFollowed && !!personalCurriculumEditor.error)
-  const wishStep = curriculumFollowed && !setupFailed ? nextWishStep(plan, followed ?? said) : null
+  /**
+   * The course the learner has just answered for. The calls below bring the stored course to it. They rest when one has failed, until
+   * the next try, and as long as the ID only stands in its field again.
+   */
+  const followed = setupFailed || (waiting?.of && !learnerConfirmed && !loading) ? undefined : waitingWish
+  /**
+   * Nobody has answered since this page was opened or a call has failed. What was decided elsewhere meanwhile counts more. An older
+   * answer stays one while its curriculum is being selected.
+   */
+  const hasWaited = !!followed && (!lastCall || !!waiting?.hasWaited)
+  const answersCount = entry.of ? entry.of === answersNow
+    : !learnerConfirmed || (unseenSkillpilotId === sanitizedLearnerId && !setupComplete)
+  // A question that is opened again takes every later answer along on the server. Until the setup is finished the page remembers the newest answers.
+  const newestRef = React.useRef<LearningStartEntry>({})
+  const latest = answersCount ? entry.wish : answersNow && newestRef.current.of === answersNow ? newestRef.current.wish : undefined
+  // Another curriculum is taken at once. When that has failed, the questions of the selected one do not go there.
+  const said = latest && learnerLandscapeId && !isSchool(latest) && latest.curriculumId !== learnerLandscapeId ? undefined : latest
+  React.useEffect(() => {
+    if (followed) newestRef.current = { of: unfinished, wish: followed }
+    else if (setupComplete) newestRef.current = {}
+    else if (answersCount) newestRef.current = entry
+  })
+  const curriculumCall = `curriculum ${followed?.curriculumId}`
+  // After this call the page knows the course as the server holds it now, and so it does when it has just been opened. Only what the
+  // learner has answered goes on top of it.
+  const target = followed && curriculumFollowed && plan && storedWish && (hasWaited || lastCall === curriculumCall)
+    ? onStored(followed, { plan, wish: storedWish }, hasWaited) : followed
+  // A stored course counts more than the one that the address brings along.
+  const wish = target ?? said ?? (learnerConfirmed && learnerLandscapeId ? undefined : addressWish)
+  const wishStep = curriculumFollowed && !setupFailed ? nextWishStep(plan, target ?? said) : null
   // Open questions that the learner has answered before are filled in, also after a reload. Only a new answer changes one.
   // A call that has changed nothing is not repeated: then the learner is asked.
   const nextCall = (followed || wishStep?.kind === 'answer')
     && (personalCurriculumEditor.busy || JSON.stringify(wishStep) !== lastCall) ? wishStep : null
+  /** The answers for the Gymnasium are on their way to the server. */
+  const schoolIsFilled = (!!followed || !!nextCall) && isSchool(followed ?? said)
   const personalCurriculumReady =
     personalCurriculumEditorEnabled
     && setupComplete
@@ -315,15 +361,17 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     || skillpilotIdFileDialogBusy
 
   /** What can be changed at the start. A course of an earlier version opens in the general editor only. */
-  const changes = plan?.canReopenMigratedPersonalization ? ['editor'] as const
-    : [...changeableQuestions(plan, followed ?? storedWish), 'courses'] as const
+  const changes = [...(plan?.canReopenMigratedPersonalization ? ['editor'] as const : changeableQuestions(plan, target ?? storedWish)), 'courses'] as const
+  /** Whoever learns a single subject in every grade is asked for its level in two steps. */
+  const hasSecondStep = changes.some((change) => change === 'level') && (target ?? storedWish)?.stage === 'CrossStage'
   const view = learningStartView({
     entry,
     counts: answersCount,
-    changeable: [...changes, 'courses', 'editor'],
-    wish,
+    changeable: [...changes, 'courses', 'editor', ...(hasSecondStep ? ['levels'] as const : [])],
+    // Behind an ID that could not be opened an answer may still wait.
+    wish: wish ?? (unopened ? waitingWish : undefined),
     termsAccepted,
-    opening: !!sanitizedLearnerId && sanitizedLearnerId === autoResumeLearnerId && !learnerConfirmed && !error,
+    opening: !followed && !!sanitizedLearnerId && sanitizedLearnerId === autoResumeLearnerId && !learnerConfirmed && !error,
     unopened,
     hasId: !!sanitizedLearnerId,
     hasKey: learnerConfirmed || !!offeredId,
@@ -332,6 +380,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     curriculumId: learnerLandscapeId,
     plan,
     planFailed: !!personalCurriculumEditor.error,
+    othersOpen: keptCurricula.waiting,
     closed: !plan && personalCurriculumEditor.error instanceof PersonalizationApiError && personalCurriculumEditor.error.status === 409,
     working: !!followed || !!nextCall,
     settled: curriculumFollowed && isWishSettled(plan, wish),
@@ -363,9 +412,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
       const before = question === 'key' ? said : wish ?? storedWish
       navigate(address, { replace: true, state: toHistoryState({ ...entry, of, view: question, wish: before, given: given ?? (answersCount ? entry.given : undefined), subjectId: questionSubjectId }) })
     }
-    // Asking back is no step of the way: the answer takes its place.
-    const replace = view === 'switch'
-    navigate(address, { replace, state: toHistoryState({ idFirst: entry.idFirst, of, ...next, depth: (entry.depth ?? 0) + (replace ? 0 : 1) }) })
+    navigate(address, { state: toHistoryState({ idFirst: entry.idFirst, of, ...next, depth: (entry.depth ?? 0) + 1 }) })
   }
   const goBack = () => {
     if (isCoachEntry && entry.depth) navigate(-1)
@@ -373,10 +420,18 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     else setTrainerStartOpen(false)
   }
   /** Takes an answer. The page asks for the level and the Land itself, everything else follows from the calls. */
-  const answer = (next: CourseWish) => {
-    if (!learnerConfirmed && sanitizedLearnerId && !curriculumSaving) {
+  const answer = (given: CourseWish, question = pageQuestion(given)) => {
+    // An answer stands on the course as this page has left it. The answer before it has noted that at its last call, otherwise it is the
+    // stored course. After a failed call the page does not know what is stored. Then the answer keeps what was known before.
+    const known = [waitingWish, personalCurriculumEditor.error ? undefined : storedWish].find((course) => course?.seen && course.curriculumId === given.curriculumId)
+    const next = known ? { ...given, seen: known.seen } : given
+    // While a curriculum is being stored the page opens its learner anew.
+    const isKnown = learnerConfirmed || curriculumSaving
+    if (!isKnown && sanitizedLearnerId) {
       // An ID in the field goes first, as long as nobody has refused it. Otherwise its learner would get a second one by mistake.
       if (error !== 'notFound') {
+        // An older answer that waits for this learner is none any more.
+        setWaiting(undefined)
         // What is wrong with it is said where the ID stands: in the field of the first page or on the page of the ID.
         void handleOpenLearner().then((opened) => {
           if (!opened && view !== 'courses') openIdEntry()
@@ -388,30 +443,26 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
       resetTransientSetupState(true)
     }
     setError(null)
-    // The server keeps one setup, so another curriculum takes the subjects of the Gymnasium away. The learner decides that knowingly.
-    const present = followed ?? storedWish
-    const losesSubjects = present ? !!present.subjects?.length : learnerLandscapeId === CANONICAL_GYMNASIUM_ROOT_ID
-    if (view !== 'switch' && learnerConfirmed && losesSubjects && (present?.curriculumId ?? learnerLandscapeId) !== next.curriculumId) {
-      showNext({ wish: next, view: 'switch' })
-      return
-    }
-    const question = pageQuestion(next)
     // The last answer starts the calls. Until they are done the setup is unfinished, and so the answers count after a reload, too.
-    const of = question || !learnerConfirmed ? answersNow : answersOf(sanitizedLearnerId)
+    // An answer that corrects one on its way goes along at once, also when a question is still open behind it.
+    const isOnItsWay = !question || !!followed, of = isOnItsWay && isKnown ? unfinished : answersNow
     showNext({ wish: next, view: question ?? undefined, of }, next)
-    if (question) return
-    setLastCall('')
-    setFollowed(next)
+    setWaiting(isOnItsWay ? { of, wish: next } : undefined)
+    // A failed call is tried again with the last answer. Before that the stored course would change behind a question that is still open.
+    if (isOnItsWay && personalCurriculumEditor.error) void personalCurriculumEditor.reload()
+    setLastCall(ANSWERED)
   }
+  /** Goes back to a course that is set up already, so nothing is asked. */
+  const switchTo = (kept: CourseWish) => answer(kept, null)
   /** Takes subjects of the Gymnasium. What stays the same keeps its answers: the school of the learner and the level of every subject. */
   const chooseSubjects = (ids: readonly string[], moreSubjects?: true) => {
-    const { subjects, stage, jurisdiction, durationModel } = wish ?? storedWish ?? {}
-    const next: CourseWish = { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, subjects: ids.map((id) => subjects?.find((subject) => subject.id === id) ?? { id }), moreSubjects, stage, jurisdiction, durationModel }
+    const { subjects, stage, jurisdiction, durationModel, seen } = (isSchool(wish) ? onOwnSchool(wish) : ownSchool?.wish) ?? {}
+    const next: CourseWish = { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, subjects: ids.map((id) => subjects?.find((subject) => subject.id === id) ?? { id }), moreSubjects, stage, jurisdiction, durationModel, seen }
     if (moreSubjects && questionOptions(plan, 'subject').length) showNext({ view: 'subject', wish: next }, next)
     else answer(next)
   }
   const chooseCurriculum = (curriculumId: string) => {
-    if (curriculumId === CANONICAL_GYMNASIUM_ROOT_ID) chooseSubjects([], true)
+    if (curriculumId === CANONICAL_GYMNASIUM_ROOT_ID) chooseSubjects(schoolSubjects.map(({ id }) => id), true)
     else answer({ curriculumId })
   }
   const openIdEntry = () => showNext({ view: 'id', wish: said, idFirst: undefined })
@@ -452,7 +503,9 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     idAcquisitionRequestRef.current += 1
     setError(null)
     setLoading(false)
-    setFollowed(null)
+    // The answer of a learner waits until this learner is opened again.
+    setWaiting((answer) => answer?.of ? answer : undefined)
+    setLastCall('')
     setSelectedLandscapeId('')
     setLearnerLandscapeId('')
     setCurriculumSaving(false)
@@ -656,6 +709,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     if (!id) return
     adoptNewId(id)
     noteNewId(id)
+    setWaiting((answer) => answer && { ...answer, of: answersOf(id) })
   }
 
   const checkLearner = React.useCallback(async (id: string, markActivity = false): Promise<boolean> => {
@@ -834,9 +888,10 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
       await checkLearner(sanitizedLearnerId)
     } catch {
       if (curriculumSelectionRequestRef.current !== requestId) return
-      await checkLearner(sanitizedLearnerId)
+      const isOpen = await checkLearner(sanitizedLearnerId)
       if (curriculumSelectionRequestRef.current !== requestId) return
-      setError('curriculum')
+      // When the server does not answer at all, this is what the learner reads. The answer waits until it does.
+      if (isOpen) setError('curriculum')
     } finally {
       if (curriculumSelectionRequestRef.current === requestId) {
         setCurriculumSaving(false)
@@ -849,35 +904,64 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   // eslint-disable-next-line react-hooks/exhaustive-deps
   React.useEffect(() => {
     if (!isCoachEntry || !termsAccepted || role !== 'learner') return
+    // The browser takes an answer or a step back at once, the page draws it a moment later. Until then `entry` is not the present one.
+    const present = (window.history.state as { key?: string } | null)?.key
+    if (present && present !== location.key) return
+    const replaceEntry = (next: LearningStartEntry) => navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: toHistoryState({ ...entry, ...next }) })
     if (setupFailed) {
-      // The learner sees what went wrong. Trying again repeats the call.
-      setFollowed(null)
+      // The learner sees what went wrong, and the answer waits for the next try. Only when there is no ID or no curriculum for it, it is given again.
       setLastCall('')
+      if (waitingWish && (!waiting?.of || error === 'curriculum')) {
+        setWaiting(undefined)
+        if (entry.of === unfinished) replaceEntry({ of: TAKEN })
+      }
       return
     }
-    if (!followed && !nextCall) return
+    if (!followed && !nextCall) {
+      if (setupComplete && entry.of === unfinished) replaceEntry({ of: TAKEN })
+      return
+    }
     if (idAcquisitionBusy || curriculumSaving) return
-    if (followed && !learnerConfirmed) {
+    if (followed && !waiting?.of) {
       void requestNewId()
       return
     }
-    if (followed && !curriculumFollowed) {
-      const call = `curriculum ${followed.curriculumId}`
-      if (call === lastCall) {
+    // While the answer waited, the learner has selected another curriculum on another device. That counts.
+    if (hasWaited && !curriculumFollowed && waiting?.selected !== undefined && waiting.selected !== learnerLandscapeId) {
+      setWaiting(undefined)
+      return
+    }
+    // Nothing is taken back before the server has named the course that it holds now: another device may have changed it meanwhile.
+    if (followed && (!curriculumFollowed || (lastCall === ANSWERED && nextCall?.kind === 'reopen' && !personalCurriculumEditor.busy))) {
+      if (lastCall === curriculumCall) {
         // The server has taken the call and still names another curriculum. Asking again would never end.
         setError('curriculum')
         return
       }
-      setLastCall(call)
+      setLastCall(curriculumCall)
+      setWaiting({ of: unfinished, selected: learnerLandscapeId, hasWaited, wish: followed })
       void saveLearnerCurriculum(followed.curriculumId)
       return
     }
     if (!plan || personalCurriculumEditor.loading || personalCurriculumEditor.busy) return
+    if (target && target !== followed) {
+      setLastCall('on top of the stored course')
+      setWaiting({ of: unfinished, selected: learnerLandscapeId, wish: target })
+      if (isSameWish(entry.wish, followed)) replaceEntry({ wish: target })
+      return
+    }
     if (!nextCall) {
-      setFollowed(null)
+      // What is still open is asked now, unless the learner has gone to another question meanwhile.
+      const question = followed && isSameWish(entry.wish, followed) && openWish(plan, followed)
+      // Both at once, so the last page does not flash before its question.
+      React.startTransition(() => {
+        setWaiting(undefined)
+        if (question) replaceEntry({ of: answersNow, view: question, wish: question === 'editor' ? undefined : followed })
+      })
       return
     }
     setLastCall(JSON.stringify(nextCall))
+    if (followed) setWaiting({ of: unfinished, selected: learnerLandscapeId, wish: { ...followed, seen: afterStep(plan, learnerLandscapeId, nextCall) } })
     void (nextCall.kind === 'answer' ? personalCurriculumEditor.applyOption(nextCall.optionId) : personalCurriculumEditor.rewind(nextCall.rewindId))
   })
 
@@ -1148,17 +1232,45 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   }
   const asksForId = view === 'id' || (view === 'courses' && !learnerConfirmed)
 
-  const planOptions = plan ? [...plan.completedDecisions, ...plan.preservedDecisions].flatMap(({ selectedOptions }) => selectedOptions)
-    .concat(plan.navigationOptions, plan.options, plan.displayOptions) : []
-  const subjectName = (id: string) => schoolSubjectTitle(id, language)
-    ?? planOptions.find(({ landscapeId, landscapeLabel }) => landscapeId === id && landscapeLabel)?.landscapeLabel ?? ''
-  const cardsOf = (shown: CourseWish | undefined) => shown ? ownCourseCards(shown, { language, copy, subjectName, title: nextLearningStep.curriculum ?? selectedCurriculumTitle }) : []
+  /** What the server calls the subjects. The names stay while it answers the next call. */
+  const subjectLabels = React.useRef(new Map<string, string>())
+  for (const { completedDecisions, preservedDecisions, navigationOptions, options, displayOptions } of ownCourses.map((own) => own.plan)) {
+    for (const { landscapeId, landscapeLabel } of [...[...completedDecisions, ...preservedDecisions].flatMap(({ selectedOptions }) => selectedOptions), ...navigationOptions, ...options, ...displayOptions]) {
+      if (landscapeId && landscapeLabel) subjectLabels.current.set(landscapeId, landscapeLabel)
+    }
+  }
+  const subjectName = (id: string) => schoolSubjectTitle(id, language) ?? subjectLabels.current.get(id) ?? ''
+  const curriculumName = (id: string) => keptCurricula.named[id]?.[language === 'en' ? 'titleEn' : 'title']
+    ?? (id === learnerLandscapeId ? nextLearningStep.curriculum : undefined) ?? (id === selectedLandscapeId ? selectedCurriculumTitle : '')
+  const names = { language, copy, subjectName, curriculumName }
+  const cardsOf = (shown: CourseWish | undefined) => shown ? ownCourseCards(shown, names) : []
   const courseCards = cardsOf(course)
   const [onlyCourse] = courseCards.length === 1 ? courseCards : []
   // A learner who comes from the map of a further course can take it from here. An answer given since then counts more than the map.
-  const mapCourse = view === 'start' && !entry.wish && !plan?.canReopenMigratedPersonalization ? courseFromMap(storedWish, addressWish) : undefined
-  const mapAddsSubject = mapCourse?.curriculumId === learnerLandscapeId
-  const mapCard = mapAddsSubject && !questionOptions(plan, 'subject').some(({ landscapeId }) => landscapeId === mapCourse?.subjects?.at(-1)?.id) ? undefined : cardsOf(mapCourse).at(-1)
+  const mapCourse = view === 'start' && keptCurricula.kept && !entry.wish ? courseFromMap(ownCourses, addressWish) : undefined
+  const mapAddsSubject = mapCourse?.curriculumId === learnerLandscapeId, mapIsKept = keptCourses.some((kept) => kept.wish === mapCourse)
+  const addedCard = cardsOf(mapCourse).at(-1)
+  const mapCard = mapCourse && mapIsKept ? curriculumCard(mapCourse, names) : addedCard && { ...addedCard, place: addedCard.level || addedCard.place }
+  /** The courses that are set up completely: one click, and the learner goes on there. */
+  const otherCards = keptCourses.flatMap(({ wish: keptWish, plan: keptPlan }) => {
+    const card = keptPlan.stage === 'COMPLETE' && keptWish !== mapCourse && curriculumCard(keptWish, names)
+    return card ? { wish: keptWish, card } : []
+  })
+  const otherCourses = otherCards.length > 0 && (
+    <section className="ls-others">
+      <h3>{copy.start.others}</h3>
+      <ul className="ls-courses" data-testid="kept-courses">
+        {otherCards.map(({ card, wish: keptWish }) => (
+          <li key={keptWish.curriculumId}>
+            <OfferedCourseBox card={card} action={copy.start.switchCurriculum} sign={ArrowRight} testId="kept-course" onClick={() => switchTo(keptWish)}
+              disabled={!!followed || idAcquisitionBusy || curriculumSaving || personalCurriculumEditor.loading || personalCurriculumEditor.busy} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+  /** Nobody is held in a setup that is not finished. */
+  const waysOut = !setupComplete && !followed && otherCourses
   /** The whole screen takes the colour of the course, or of the subject that is asked for. */
   const look = questionSubjectId ? subjectSign(questionSubjectId, subjectName(questionSubjectId)).look : onlyCourse?.look
   /** The answers that are marked: those given on this screen before, otherwise the course so far. */
@@ -1205,7 +1317,8 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
 
   /** What the learner changes in the general editor counts from now on. So the answers of before leave before the call, or they would be given again. */
   const fromEditor = <Argument extends unknown[]>(call: (...argument: Argument) => Promise<unknown>) => (...argument: Argument) => {
-    navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: toHistoryState({ ...entry, view: 'editor', wish: undefined }) })
+    setWaiting(undefined)
+    navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: toHistoryState({ ...entry, of: answersNow, view: 'editor', wish: undefined }) })
     return call(...argument)
   }
 
@@ -1236,33 +1349,24 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
           <CoursesQuestion
             copy={copy.courses}
             text={isCurriculumGone(plan) ? copy.courses.gone : copy.courses.text}
-            note={!learnerConfirmed && <KnownSkillpilotId {...idField} copy={copy.known} />}
+            note={learnerConfirmed ? waysOut : <KnownSkillpilotId {...idField} copy={copy.known} />}
             next={copy.next}
             language={language}
-            given={marked}
-            otherSubjects={(marked?.subjects ?? []).flatMap(({ id }) => schoolSubjectTitle(id, language) || !subjectName(id) ? [] : { id, name: subjectName(id) })}
+            given={onOwnSchool(marked)}
+            school={schoolSubjects.map(({ id }) => id)}
+            otherSubjects={[...new Set([...marked?.subjects ?? [], ...schoolSubjects].map(({ id }) => id))].flatMap((id) => hasBox(id) || !subjectName(id) ? [] : { id, name: subjectName(id) })}
+            schoolIsFilled={schoolIsFilled}
             onSubjects={chooseSubjects}
             onMoreSubjects={(ids) => chooseSubjects(ids, true)}
             onCourse={chooseCurriculum}
           >
             <div className="ls-card">
               {curriculumChoice}
-              <button type="button" className="ls-next" disabled={!selectedLandscapeId} onClick={() => chooseCurriculum(selectedLandscapeId)}>
+              <button type="button" className="ls-next" disabled={!selectedLandscapeId || schoolIsFilled} onClick={() => chooseCurriculum(selectedLandscapeId)}>
                 {copy.courses.learnWith}<ArrowRight size={18} aria-hidden="true" />
               </button>
             </div>
           </CoursesQuestion>
-        )
-      case 'switch':
-        return (
-          <Question title={copy.switch.title(courseCards[0]?.name)} text={copy.switch.text}>
-            <ul className="ls-courses ls-leaving">{cardsOf(storedWish).map((card) => <li key={card.id}><OwnCourseBox card={card} /></li>)}</ul>
-            <p>{copy.switch.kept}</p>
-            <div className="ls-decide">
-              <button type="button" className="ls-next" onClick={() => { if (wish) answer(wish) }}>{copy.switch.confirm}</button>
-              <button type="button" className="ls-pill" onClick={goBack}>{copy.switch.stay}</button>
-            </div>
-          </Question>
         )
       case 'unopened':
         return (
@@ -1416,8 +1520,9 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
                           card={mapCard}
                           action={mapAddsSubject ? copy.start.addSubject : copy.start.switchCurriculum}
                           sign={mapAddsSubject ? Plus : ArrowRight}
+                          testId="map-course-offer"
                           disabled={!personalCurriculumReady}
-                          onClick={() => answer(mapCourse)}
+                          onClick={() => { if (mapIsKept) switchTo(mapCourse); else answer(mapCourse) }}
                         />
                       </li>
                     )}
@@ -1569,6 +1674,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
               </div>
 
               <div className="ls-own">
+                {otherCourses}
                 <section className="ls-own-course ls-card">
                   <h3>{copy.start.changeCourse}</h3>
                   <div className="ls-changes">
@@ -1648,7 +1754,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
             {isCoachEntry ? (
               <>
                 {/* Who comes back to a finished setup has no way left to go. */}
-                {!['terms', 'opening', 'unopened', 'closed', 'id', 'switch'].includes(view) && (view !== 'start' || !!entry.wish) && (
+                {!['terms', 'opening', 'unopened', 'closed', 'id'].includes(view) && (view !== 'start' || !!entry.wish) && (
                   <StartPath
                     at={view === 'start' ? 'coach' : view === 'key' ? 'id' : 'course'}
                     idFirst={entry.idFirst}
@@ -1658,7 +1764,10 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
                   />
                 )}
                 {errorText && !asksForId && view !== 'unopened' && <p className="ls-error" role="alert">{errorText}</p>}
-                <div key={shownScreen} className="ls-view" data-way={navigationType === 'POP' ? 'back' : undefined}>{renderLearnerStart()}</div>
+                <div key={shownScreen} className="ls-view" data-way={navigationType === 'POP' ? 'back' : undefined}>
+                  {renderLearnerStart()}
+                  {learnerLandscapeId && isQuestionView(view) && !['id', 'key', 'courses'].includes(view) && waysOut}
+                </div>
               </>
             ) : !termsAccepted ? (
               <TermsAcceptance onAccepted={handleAcceptTerms} />

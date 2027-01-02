@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 051-add-kept-curricula
+      author: skillpilot
+      changes:
+        - addColumn:
+            tableName: learner
+            columns:
+              - column:
+                  name: kept_curricula
+                  type: TEXT
+      rollback:
+        - dropColumn:
+            tableName: learner
+            columnName: kept_curricula

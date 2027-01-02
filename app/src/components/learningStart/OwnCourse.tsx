@@ -11,10 +11,10 @@ export function OwnCourseBox({ card, working }: { card: OwnCourseCard; working?:
   </div>
 }
 
-/** The course of the map that the learner comes from, beside the own ones. Dashed as everything that is not chosen yet. */
-export function OfferedCourseBox({ card, action, sign, disabled, onClick }: { card: OwnCourseCard; action: string; sign: LucideIcon; disabled: boolean; onClick: () => void }) {
-  return <button type="button" className="lum-course ls-offer" data-look={card.look} data-testid="map-course-offer" disabled={disabled} onClick={onClick}>
-    <CourseBox look={card.picture} sign={card.sign} place={card.level || card.place} name={card.name} level={action} levelSign={sign} />
+/** A course that the learner can take with one click. Dashed as everything that is not chosen now. */
+export function OfferedCourseBox({ card, action, sign, testId, disabled, onClick }: { card: OwnCourseCard; action: string; sign: LucideIcon; testId: string; disabled: boolean; onClick: () => void }) {
+  return <button type="button" className="lum-course ls-offer" data-look={card.look} data-testid={testId} disabled={disabled} onClick={onClick}>
+    <CourseBox look={card.picture} sign={card.sign} place={card.place} name={card.name} level={action} levelSign={sign} />
   </button>
 }
 

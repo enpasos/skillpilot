@@ -73,13 +73,6 @@ const DE = {
     text: 'Wähle für jedes Fach.',
     answers: { GK: 'Grundkurs', LK: 'Leistungskurs', 'GK+LK': 'Beide' },
   },
-  switch: {
-    title: (curriculum?: string) => curriculum ? `Zu „${curriculum}“ wechseln?` : 'Curriculum wechseln?',
-    text: 'Du lernst immer in einem Curriculum. Wenn du wechselst, geht diese Einrichtung verloren:',
-    kept: 'Deine Lernerfolge und Lernpläne bleiben gespeichert.',
-    confirm: 'Wechseln',
-    stay: 'Nicht wechseln',
-  },
   unopened: { title: 'Dein Lernstand lässt sich gerade nicht öffnen', again: 'Noch einmal versuchen' },
   closed: {
     title: 'Hier geht es nur mit einer neuen ID weiter',
@@ -108,6 +101,7 @@ const DE = {
   },
   start: {
     course: 'Dein Kurs',
+    others: 'Deine anderen Kurse',
     /** What a click does with the course of the map that the learner comes from. */
     addSubject: 'Dazunehmen',
     switchCurriculum: 'Wechseln',
@@ -190,13 +184,6 @@ const EN: typeof DE = {
     text: 'Choose for each subject.',
     answers: { GK: 'Basic course', LK: 'Advanced course', 'GK+LK': 'Both' },
   },
-  switch: {
-    title: (curriculum?: string) => curriculum ? `Switch to “${curriculum}”?` : 'Switch the curriculum?',
-    text: 'You always learn in one curriculum. If you switch, this setup is lost:',
-    kept: 'Your results and learning plans stay saved.',
-    confirm: 'Switch',
-    stay: 'Do not switch',
-  },
   unopened: { title: 'Your learning state cannot be opened right now', again: 'Try again' },
   closed: {
     title: 'You need a new ID to go on',
@@ -223,6 +210,7 @@ const EN: typeof DE = {
   },
   start: {
     course: 'Your course',
+    others: 'Your other courses',
     addSubject: 'Add',
     switchCurriculum: 'Switch',
     changeCourse: 'Change the course',

@@ -21,11 +21,11 @@ Dieses Kapitel spezifiziert die Portabilitätsabläufe für den Umzug pseudonyme
 
 Der Lernstands-Import/Export gewährleistet **manipulationsgeschützte Datenportabilität**:
 
-- **Enthalten:** gewähltes Curriculum, aktivierte Module/Personalisierung, Mastery-Zustand, geplante Ziele, Provenienz (`copySources`) und clientseitiger SRS-Zustand.
+- **Enthalten:** gewähltes Curriculum, aktivierte Module/Personalisierung, persönlicher Lehrplan und Fokus der übrigen Curricula, Mastery-Zustand, geplante Ziele, Provenienz (`copySources`) und clientseitiger SRS-Zustand.
 - **Ausgeschlossen & garantiert:** keinerlei Klarnamen/PII; ein Export verändert das Quellprofil nie, und beim Import behält das Zielprofil seine eigene `skillpilotId`.
 
 1. **Export:** Das Backend erstellt ein per **HMAC-SHA256** signiertes `serverExport`-Paket (berechnet über geparste Werte, sodass Whitespace/Schlüsselreihenfolge unkritisch sind, jede Wertänderung jedoch die Signatur bricht), und das Frontend bündelt es zusammen mit `clientData.srsState` in einem versionierten `"2.0"`-JSON-Umschlag.
-2. **Import:** Das Backend prüft die HMAC-SHA256-Signatur, übernimmt die Curriculum-Einstellungen, aktualisiert die binären Beherrschungsergebnisse importierter Ziele (unberührte Ziele bleiben erhalten; historische Zwischenwerte sind reine Speicherkompatibilität, siehe [2.4](learning-workflow.de.md#sec-workflow-step5)), ersetzt geplante Ziele, hängt Quell-`skillpilotId` und Zeitstempel an die `copySources`-Provenienz an und lässt den Browser `srsState` auf die Ziel-ID umschlüsseln. Nach der Produktkorrektur vom 4. November 2026 wird effektive Beherrschung aus expliziten Ergebnissen und ihren festen Autorenverträgen abgeleitet, ohne gültige Anerkennung durch Planwechsel zu entziehen oder alte Ergebnisse durch spätere Graphkanten auszuweiten.
+2. **Import:** Das Backend prüft die HMAC-SHA256-Signatur, übernimmt die Curriculum-Einstellungen (haben beide dasselbe Curriculum eingerichtet, gilt die Sicherung; jede weitere Einrichtung des Zielprofils bleibt), aktualisiert die binären Beherrschungsergebnisse importierter Ziele (unberührte Ziele bleiben erhalten; historische Zwischenwerte sind reine Speicherkompatibilität, siehe [2.4](learning-workflow.de.md#sec-workflow-step5)), ersetzt geplante Ziele, hängt Quell-`skillpilotId` und Zeitstempel an die `copySources`-Provenienz an und lässt den Browser `srsState` auf die Ziel-ID umschlüsseln. Nach der Produktkorrektur vom 4. November 2026 wird effektive Beherrschung aus expliziten Ergebnissen und ihren festen Autorenverträgen abgeleitet, ohne gültige Anerkennung durch Planwechsel zu entziehen oder alte Ergebnisse durch spätere Graphkanten auszuweiten.
 
 ```json
 {
