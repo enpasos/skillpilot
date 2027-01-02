@@ -1347,7 +1347,7 @@ public final class OpenAiDeCoachContextProjector {
             return "";
         }
         String tool = OpenAiDeV1McpContractAdapter.SET_MASTERY;
-        return OpenAiCoachLocale.isEnglish(communicationLocale)
+        String write = OpenAiCoachLocale.isEnglish(communicationLocale)
                 ? " nextAllowedTools lists immediate actions and omits the conditional mastery write. "
                     + "When the completion rules for this mode are satisfied, call " + tool
                     + " for this activeGoal.goalId with the current learningSessionId, "
@@ -1358,6 +1358,20 @@ public final class OpenAiDeCoachContextProjector {
                     + " für diese activeGoal.goalId mit aktueller learningSessionId, "
                     + "stateVersion als expectedStateVersion und neuer clientRequestId auf. "
                     + "Session-, Zugriffs- und Hostbeschränkungen gelten weiterhin.";
+        if (!isOrientationGoal(goal)) {
+            return write;
+        }
+        return write + text(communicationLocale,
+                " Auch im Sprachmodus muss SkillPilot nach der Zustimmung zum Abschluss das Speichern bestätigen. "
+                        + "Warte auf status=updated, savedGoalId gleich der bisherigen activeGoal.goalId und savedMastery=1. "
+                        + "Bis dahin bestätige keinen Abschluss und nenne kein nächstes Lernziel. "
+                        + "Wenn die Person weiterlernen möchte, nenne danach nur das in der Antwort von SkillPilot "
+                        + "unter context.activeGoal.title bestätigte Folgeziel. Fehlt es, erfinde keines.",
+                " Even in voice mode, SkillPilot must confirm the save after the learner agrees to close the orientation. "
+                        + "Wait for status=updated, savedGoalId matching the previous activeGoal.goalId and savedMastery=1. "
+                        + "Until then, do not claim completion or announce a next goal. "
+                        + "If the learner wants to continue, name only the successor SkillPilot returns in "
+                        + "context.activeGoal.title. Never invent one if it is absent.");
     }
 
     public String personalizationInstruction(
