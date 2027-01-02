@@ -52,6 +52,12 @@ jobs:
           for subject in json.loads(registry.read_text())["subjects"]:
               config = json.loads(tracked(subject["memoryReviewConfigPath"]).read_text())
               tracked(config["reviewPath"])
+      - name: Fetch the official extractions that the books quote
+        if: matrix.lane == 'books' || matrix.lane == 'cockpit'
+        run: |
+          grep -rhoE '"sourceExtractionPath": *"[^"]+"' curricula/DE/Gymnasium/mapping | cut -d'"' -f4 | sort -u |
+            while read -r path; do [ -f "$path" ] || echo "$path"; done |
+            xargs -r git restore --ignore-skip-worktree-bits --source=HEAD --worktree --
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
