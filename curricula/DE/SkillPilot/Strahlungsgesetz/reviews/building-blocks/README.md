@@ -101,3 +101,35 @@ The way there was long, because the approval compares what the coach practised w
 - **Findings that remain.** In both walks the coach stored the three openings after a plain request to continue. An opening is an orientation and asks for no performance, so this is accepted. In about one turn in six the coach wrote a short formula or a unit with Unicode signs and not in TeX; no meaning was lost.
 - **The one deduction.** In both walks the learner lost a quarter of a point in *Why exponential?*. It explained why the shares of two steps are multiplied, and left out that both steps together take the same energy from the reservoir as one large step.
 - **What the walks do not show.** The learner model earned full marks in every other closing task. The walks therefore show that the way through the course holds, and they say nothing about how hard it is for a person.
+
+## Idea comics, 2 January 2027
+
+Every block got an idea comic for one of its learning goals (pull requests #763, #772 and #775). Under rules version 2 the blocks lost only criteria 1 and 5. Claude Sonnet 5.6 read all 14 paths again, with the texts and pictures in both languages and the package entry, and then approved each block in a fresh call. The two conversations of a block were not repeated: the coach gets nothing of a comic unless the learner selects the optional package.
+
+| Block | Path | Approval |
+|---|---|---|
+| `two-states` | [path](two-states-path-2027-01-02.md), two calls | [approval](two-states-acceptance-2027-01-02.md) |
+| `why-exponential` | [path](why-exponential-path-2027-01-02.md), two calls | [approval](why-exponential-acceptance-2027-01-02.md) |
+| `temperature` | [path](temperature-path-2027-01-02.md), two calls | [approval](temperature-acceptance-2027-01-02.md) |
+| `thermal-motion` | [path](thermal-motion-path-2027-01-02.md), three calls | [approval](thermal-motion-acceptance-2027-01-02.md) |
+| `part-1-exam` | [path](part-1-exam-path-2027-01-02.md), two calls | [approval](part-1-exam-acceptance-2027-01-02.md) |
+| `reading-spectra` | [path](reading-spectra-path-2027-01-02.md), two calls | [approval](reading-spectra-acceptance-2027-01-02.md) |
+| `counting-modes` | [path](counting-modes-path-2027-01-02.md), two calls | [approval](counting-modes-acceptance-2027-01-02.md) |
+| `classical-failure` | [path](classical-failure-path-2027-01-02.md), two calls | [approval](classical-failure-acceptance-2027-01-02.md) |
+| `mode-occupation` | [path](mode-occupation-path-2027-01-02.md), one call | [approval](mode-occupation-acceptance-2027-01-02.md) |
+| `the-law` | [path](the-law-path-2027-01-02.md), two calls | [approval](the-law-acceptance-2027-01-02.md) |
+| `oven-to-sun` | [path](oven-to-sun-path-2027-01-02.md), two calls | [approval](oven-to-sun-acceptance-2027-01-02.md) |
+| `einstein` | [path](einstein-path-2027-01-02.md), two calls | [approval](einstein-acceptance-2027-01-02.md) |
+| `sunlight-to-sight` | [path](sunlight-to-sight-path-2027-01-02.md), two calls | [approval](sunlight-to-sight-acceptance-2027-01-02.md) |
+| `part-2-exam` | [path](part-2-exam-path-2027-01-02.md), four calls | [approval](part-2-exam-acceptance-2027-01-02.md) |
+
+**What the readings found.** No comic kept a learner from walking the path, and none handed over what a closing task asks for. Two blocks were confirmed in the first call. For the others the readings named 41 errors to fix:
+
+- sentences that are false as stated or lack their condition, for example that the power per area is $\sigma T^4$ without naming a black body, or a mean occupation taken from a single snapshot;
+- drawings that suggest something wrong: a light beam that grew stronger beside the words “beam attenuates”, four modes that looked like four energy levels, molecules at rest at different tilts as a picture of three rotational states;
+- editions that said different things: the English page on sight never said that photons cannot be saved up;
+- damage that is visible at normal size, such as open books whose pages were a white patch with ragged edges.
+
+All 28 pictures, the sheets of 13 comics and six package entries were corrected, many of them for a note only or before the first reading. The reader saw every picture and text in its final edition. For three blocks (`temperature`, `thermal-motion`, `part-2-exam`) the approval was withheld at first, for six errors in all that the path readings had passed as notes or had not named. Each time the error was corrected, the path was read again, and a fresh call decided anew. Each file names the digests of the two pictures it holds for, and it keeps the list of what was done with every finding.
+
+**What is no evidence.** Two models of Codex checked and corrected the comics, before the first reading and after it. Their checks count for nothing here. No person has approved the pictures, and `comic-qa.json` says so.
