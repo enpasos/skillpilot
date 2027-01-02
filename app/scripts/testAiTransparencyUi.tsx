@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { AudioPlayer } from '../src/components/AudioPlayer'
+import { FILM_COPY } from '../src/components/coachFilm/filmScript'
+import { QUICKSTART_COPY } from '../src/components/quickstartFilm/quickstartScript'
 import { LanguageProvider } from '../src/contexts/LanguageContext'
 import { de } from '../src/locales/de'
 import { en } from '../src/locales/en'
@@ -62,6 +64,21 @@ assert(
   regularEnglishPlayer.includes('role="note"') && regularEnglishPlayer.includes('aria-describedby='),
   'regular audio player exposes the notice as an accessible description of the play button',
 )
+
+// testCoachFilm.ts and testQuickstart.ts look for these lines in the running films.
+const { films } = JSON.parse(readFileSync(
+  new URL('../../docs/legal/ai-transparency-inventory.json', import.meta.url),
+  'utf8',
+)).artifactClasses.filmVoices as {
+  films: { id: string; contextualReview: { disclosureDe: string; disclosureEn: string } }[]
+}
+for (const [id, copy] of [['coach-film', FILM_COPY], ['quickstart-film', QUICKSTART_COPY]] as const) {
+  const review = films.find((film) => film.id === id)?.contextualReview
+  assert(
+    review && copy.de.origin.includes(review.disclosureDe) && copy.en.origin.includes(review.disclosureEn),
+    `${id} says in both languages that its voice is generated, as the AI transparency inventory records`,
+  )
+}
 
 assert(
   de.startPage.login.aiCoachNotice.includes('KI-Assistent')

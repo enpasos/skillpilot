@@ -125,7 +125,7 @@ assert.doesNotMatch(
 )
 assert.match(
   readFileSync(new URL('../src/utils/faqViewCopy.ts', import.meta.url), 'utf8'),
-  /id: 'claude-voice'/u,
+  /id: 'voice'/u,
   'voice-mode guidance for Claude stays available in the FAQ',
 )
 assert.match(activeClaudeUiSource, /data-testid="claude-plugin-setup-guide"/u)

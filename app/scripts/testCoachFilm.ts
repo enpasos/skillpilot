@@ -32,6 +32,8 @@ try {
     } finally { await context.close() }
   }
   const film = (page: Page) => page.getByTestId('coach-film'), address = (page: Page, path: string) => page.waitForFunction(wanted => document.querySelector('[data-testid=address]')?.textContent === wanted, path)
+  /** What a screen reader says about an element after its name. */
+  const described = (page: Page, id: string) => page.getByTestId(id).evaluate(element => document.getElementById(element.getAttribute('aria-describedby') ?? '')?.textContent)
   const scene = async (page: Page, number: number) => { await page.waitForFunction(wanted => document.querySelector('[data-testid=coach-film]')?.getAttribute('data-scene') === wanted, String(number)) }
   const goTo = (page: Page, language: 'de' | 'en', number: number) => page.getByRole('button', { name: FILM_COPY[language].scenes[number], exact: true }).click()
 
@@ -45,6 +47,7 @@ try {
       await film(page).getByText(TIMELINES.de.lines.opening.text).waitFor()
       assert.deepEqual(tracks, ['de.m4a'])
       assert.equal(await page.getByText(FILM_COPY.de.origin).isVisible(), true, 'the film says where it comes from and that its voices are generated')
+      assert.equal(await described(page, 'coach-film-dialog'), FILM_COPY.de.origin, 'a screen reader says it when the film opens')
       const before = await story.getAttribute('data-scene')
 
       await goTo(page, 'de', 2)
@@ -87,6 +90,7 @@ try {
       const play = page.getByTestId('coach-film-play')
       await play.waitFor()
       assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1)
+      assert.equal(await described(page, 'coach-film-play'), FILM_COPY.de.origin, 'a screen reader says at the button that the voices are generated')
       await page.waitForTimeout(1500)
       assert.equal(await film(page).getAttribute('data-playing'), 'false', 'on its own page the film waits for a click')
       assert.deepEqual(tracks, [])

@@ -81,6 +81,12 @@ try {
   const figureBytes = 'reviewed diagram'
   write(original, figureBytes)
   write(published, figureBytes)
+  const track = '/media/film/de.m4a'
+  const take = 'spoken lines'
+  const recordFile = 'app/public/media/film/provenance.json'
+  const record = { recorded: '2027-01-01', narration: { model: 'fixed-model', voices: { narrator: 'Fixed' } } }
+  copies(track, take)
+  json(recordFile, record)
   const inventory = {
     schemaVersion: 2,
     snapshot: { asOf: 'fixed-date', sourceRevision: 'fixed-revision', policy: 'Intentional update only' },
@@ -111,6 +117,18 @@ try {
         sourceDigestSha256: sha(`${original}\0${sha(figureBytes)}\n`),
       },
       podcastAudio: { provenanceStatus: 'Unchanged audio claim', files: [] },
+      filmVoices: { films: [{
+        id: 'film',
+        files: [{
+          path: `app/public${track}`, identicalRuntimeCopies: [`backend/src/main/resources/static${track}`],
+          bytes: take.length, sha256: sha(take),
+        }],
+        provenance: { recordFile, recordedOn: '2027-01-01', model: 'fixed-model', voices: { narrator: 'Fixed' } },
+        contextualReview: {
+          reviewedOn: '2027-01-01', reviewerRole: 'Fixed role', decision: 'Fixed decision',
+          disclosureDe: 'KI-Stimme', disclosureEn: 'AI voice',
+        },
+      }] },
       providerHostedCoach: { currentProductionReference: 'Frozen provider contract value' },
     },
   }
@@ -131,6 +149,28 @@ try {
   assertBlocked(check(), 'whitepaperRasterFigures.sourceDigestSha256')
   write(original, figureBytes)
   write(published, figureBytes)
+  assertPass(check())
+
+  // A film gets a new take, another speaker or one more language, or its build or its entry is incomplete.
+  copies(track, 'another take')
+  assertBlocked(check(), `app/public${track}.sha256`)
+  assertBlocked(check('--emit-layer-a-patch'), `app/public${track}.sha256`)
+  write(`app/public${track}`, take)
+  assertBlocked(check(), `backend/src/main/resources/static${track}: does not match`)
+  copies(track, take)
+  json(recordFile, { ...record, narration: { ...record.narration, voices: { narrator: 'Another' } } })
+  assertBlocked(check(), 'filmVoices.film.voices')
+  json(recordFile, record)
+  write('app/public/media/film/en.m4a', take)
+  assertBlocked(check(), 'filmVoices.files')
+  fs.unlinkSync(path.join(fixtureRoot, 'app/public/media/film/en.m4a'))
+  for (const [field, value] of [['decision', ''], ['disclosureEn', undefined], ['reviewedOn', '2026-12-31']]) {
+    const incomplete = structuredClone(inventory)
+    incomplete.artifactClasses.filmVoices.films[0].contextualReview[field] = value
+    json(inventoryPath, incomplete)
+    assertBlocked(check(), `filmVoices.film.${field}`)
+  }
+  json(inventoryPath, inventory)
   assertPass(check())
 
   // Same active link count, but JPG -> PNG, provider and marker changes: the
@@ -191,7 +231,7 @@ try {
   json(inventoryPath, counts)
   assertBlocked(check('--emit-layer-a-patch'), 'schemaVersion: expected 2')
   assert.equal(check('--write').status, 2, 'No implicit write/unknown-option mode')
-  console.log('AI transparency inventory regression PASS: active-link JPG/PNG/provider/C2PA drift, count refresh, exact patch lease, no-op, unchanged claims, copy/hash/schema fail-closed checks.')
+  console.log('AI transparency inventory regression PASS: active-link JPG/PNG/provider/C2PA drift, count refresh, exact patch lease, no-op, unchanged claims, film voices, copy/hash/schema fail-closed checks.')
 } finally {
   fs.rmSync(fixtureRoot, { recursive: true, force: true })
 }

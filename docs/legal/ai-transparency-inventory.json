@@ -5961,6 +5961,89 @@
         }
       ]
     },
+    "filmVoices": {
+      "countingRule": "These films have no video file: the browser draws them, and only their sound is a file. One entry per film and one file per language. A new take needs a new review.",
+      "films": [
+        {
+          "id": "coach-film",
+          "classification": "AI-generated voices of the learning scene on the start page and under /coaching. They speak the fictional learner Mia, the coach and a narrator. The lines follow a shortened test conversation with the real coach.",
+          "files": [
+            {
+              "path": "app/public/media/coach-film/de.m4a",
+              "identicalRuntimeCopies": [
+                "backend/src/main/resources/static/media/coach-film/de.m4a"
+              ],
+              "bytes": 444929,
+              "sha256": "a487201b713dbc6e620cf124334d0a635c7b76421ba2bf9cc200b63a575c5b25"
+            },
+            {
+              "path": "app/public/media/coach-film/en.m4a",
+              "identicalRuntimeCopies": [
+                "backend/src/main/resources/static/media/coach-film/en.m4a"
+              ],
+              "bytes": 465196,
+              "sha256": "fce6ff471503871422f1324d7b5550abea9f864449128029317838a166ea8df0"
+            }
+          ],
+          "provenance": {
+            "recordFile": "app/public/media/coach-film/provenance.json",
+            "recordedOn": "2026-12-28",
+            "provider": "Google",
+            "model": "gemini-3.8-flash-tts",
+            "voices": {
+              "mia": "Zephyr",
+              "coach": "Puck",
+              "narrator": "Sulafat"
+            }
+          },
+          "contextualReview": {
+            "reviewedOn": "2027-01-02",
+            "reviewerRole": "AI-assisted repository review; the product owner merged the voices with pull request #718 and ordered this entry",
+            "decision": "SkillPilot publishes the voices and is treated as their deployer, as in section 3.3 of the AI Act dossier. They are prebuilt voices of the provider. No resemblance to a real person is intended or known, and Mia is fictional. The film says that it follows a test conversation, that this is shortened and that its voices are generated, so it does not pass as an authentic recording and is not classified as a deepfake. It presents the product and is no text on a matter of public interest. The notice stands as text above the picture from the opening of the film, before the first word is heard, until it is closed. Screen readers get it as the description of the film window and of the button that starts the film under /coaching.",
+            "disclosureDe": "KI-generierte Stimmen",
+            "disclosureEn": "AI-generated voices"
+          }
+        },
+        {
+          "id": "quickstart-film",
+          "classification": "AI-generated voice of the 5-minute quickstart under /quickstart. One narrator explains the setup and the first task over photos of real SkillPilot and Claude pages and a shortened chat from a test session.",
+          "files": [
+            {
+              "path": "app/public/media/quickstart-film/de.m4a",
+              "identicalRuntimeCopies": [
+                "backend/src/main/resources/static/media/quickstart-film/de.m4a"
+              ],
+              "bytes": 429576,
+              "sha256": "6d665c11a119ae677e8495d7899d2db79f9b401fe3b35623f0283b234c8ee71d"
+            },
+            {
+              "path": "app/public/media/quickstart-film/en.m4a",
+              "identicalRuntimeCopies": [
+                "backend/src/main/resources/static/media/quickstart-film/en.m4a"
+              ],
+              "bytes": 379560,
+              "sha256": "16dbbe4b385b73f3ab9f8195b94f07453820f53cfcab894304fee76a502893af"
+            }
+          ],
+          "provenance": {
+            "recordFile": "app/public/media/quickstart-film/provenance.json",
+            "recordedOn": "2027-01-01",
+            "provider": "Google",
+            "model": "gemini-3.8-flash-tts",
+            "voices": {
+              "narrator": "Sulafat"
+            }
+          },
+          "contextualReview": {
+            "reviewedOn": "2027-01-02",
+            "reviewerRole": "AI-assisted repository review; the product owner merged the voice with pull request #768 and ordered this entry",
+            "decision": "SkillPilot publishes the voice and is treated as its deployer, as in section 3.3 of the AI Act dossier. It is a prebuilt voice of the provider. No resemblance to a real person is intended or known. The film names the day of its photos, the test session and the generated voice, so it does not pass as an authentic recording and is not classified as a deepfake. It presents the product and is no text on a matter of public interest. The notice stands as text above the picture from the opening of the film, before the first word is heard, until it is closed. Screen readers get it as the description of the film window.",
+            "disclosureDe": "KI-Stimme",
+            "disclosureEn": "AI voice"
+          }
+        }
+      ]
+    },
     "canonicalLearningContent": {
       "countingRule": "Counts describe the canonical DE/Gymnasium source layer. Localized card records count language variants separately. One row per deck file, without totals.",
       "cardRecordsByDeckFile": {
