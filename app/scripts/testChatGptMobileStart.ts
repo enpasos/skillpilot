@@ -99,9 +99,9 @@ async function checkHandoff(browser: Browser, published: boolean) {
       }
       if (published && language === 'en') {
         await page.goto(server.baseUrl + '/faq')
-        const faq = page.locator('section[aria-labelledby="faq-chatgpt-title"]')
-        await faq.getByText('How do I connect SkillPilot Coach?', { exact: true }).tap()
-        await faq.getByRole('link', { name: 'Learn with ChatGPT' }).tap()
+        const answer = page.locator('details#chatgpt')
+        await answer.getByRole('heading', { name: 'How do I set up ChatGPT?', exact: true }).tap()
+        await answer.getByRole('link', { name: 'Learn with ChatGPT' }).tap()
       } else {
         await page.goto(entry)
       }

@@ -356,6 +356,21 @@ criteria stand in the
   device meanwhile stays (`KeptCurriculaIntegrationTest.java`,
   `courseWish.test.ts`, `testSessionSetupCompletionUi.ts`,
   `testSessionSetupSafetyUi.ts`; Product Owner, 1 January 2027).
+- **The questions.** `/faq` answers what somebody asks who meets SkillPilot, in
+  this order: what it is, how to begin, Claude and ChatGPT, learning with the
+  coach, the own data, teaching. It speaks to learners, parents and teachers in
+  the look of the start page. Every answer has an address of its own, such as
+  `/faq#cost`; it opens the answer and stays when the words change. The names of
+  buttons and courses come from the pages themselves (`namesOf` in
+  `faqViewCopy.ts`), so no answer names a button that is called differently by
+  now. `/faq/coach-setup` compares the coaches that are open to everybody, side
+  by side, and begins with the advice by age. A lane that is only being tried
+  out stands below them and is no third choice. Both pages name the day on which
+  every answer was compared with SkillPilot and with the pages of the providers.
+  Whoever changes an answer checks it against its source, and the day is renewed
+  only after all of them have been compared again. A way that an answer
+  describes is gone once as a learner goes it, and a sentence for the chat is
+  tried with the real coach before it is printed (2 January 2027).
 - **The story on the start page.** The start page tells by itself, in five
   scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
   the next step. It shows only what is true: every card is a goal of a course,
@@ -376,7 +391,8 @@ criteria stand in the
   the words record the line anew and run `app/scripts/makeCoachFilmSound.ts`. The
   voices sound lively, no silence lasts 1.8 seconds, and without sound the
   film goes on with its words (`testCoachFilm.ts`; Product Owner,
-  28 December 2026).
+  28 December 2026). After a new take renew the entry of the film under
+  `filmVoices` in `docs/legal/ai-transparency-inventory.json`.
 - **One way to use the map**, in the Cockpit and without signing in. The
   first click on a box shows its connections, the second one opens it. The
   button in the corner leads back to the level above. The wheel moves the
@@ -6641,7 +6657,7 @@ Interpretation:
   client, his report and no recorded trace: with voice on the card view
   disappeared again, "Keep in view" did not keep it usable, and the cards were
   properly visible only with voice off. The FAQ of the web app carries the
-  advice for learners (`chatgpt-voice-flashcards` in
+  advice for learners (`voice-display` in
   `app/src/utils/faqViewCopy.ts`). Practice during voice remains unsolved.
   Practising cards by conversation in voice mode has been proposed and awaits
   a decision.

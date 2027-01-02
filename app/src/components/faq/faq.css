@@ -1,0 +1,112 @@
+/*
+ * The questions and the comparison of the coaches, on the paper of the start page: an opening with five questions as
+ * speech bubbles, then the topics with the golden signs of the quickstart. Cards and buttons come from
+ * learningStart/learningStart.css.
+ */
+.faq { width: 100%; max-width: 1160px; font-size: 15.5px; line-height: 1.65; color: var(--lum-ink); }
+.faq :is(h1, h2) { font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; font-weight: 700; line-height: 1.02; text-wrap: balance; color: var(--text-primary); }
+.faq p, .faq li { text-wrap: pretty; }
+.faq strong { font-weight: 650; color: var(--text-primary); }
+.faq-links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #b45309; text-decoration: underline; text-decoration-color: #ecc98a; text-underline-offset: 3px; }
+.faq-links a:hover { text-decoration-color: currentColor; }
+.dark .faq-links a { color: #fbbf24; text-decoration-color: #7a5f2c; }
+.faq-links svg { flex: none; }
+.faq :is(a, summary):focus-visible { outline: 2px solid #b45309; outline-offset: 3px; }
+.dark .faq :is(a, summary):focus-visible { outline-color: #fbbf24; }
+
+/* The opening. */
+.faq-opening { display: grid; align-items: center; gap: 26px 48px; margin-top: 10px; padding: 26px 22px; border-radius: 24px; background: #f4f1e9; }
+.dark .faq-opening { background: #1d282d; }
+.faq-opening h1 { margin: 10px 0 14px; font-size: clamp(42px, 11vw, 66px); letter-spacing: -.01em; }
+.faq-day { margin-top: 6px; font-size: 13px; color: var(--text-secondary); }
+.faq-bubbles { display: grid; gap: 9px; }
+.faq-bubbles a { display: block; width: fit-content; padding: 10px 17px; border: 1px solid #e3ddd0; border-radius: 20px 20px 20px 5px; background: #fff; box-shadow: 0 10px 24px -18px rgb(38 50 61 / 60%); font-size: 15px; font-weight: 600; line-height: 1.4; color: #26323d; transition: border-color .16s ease, transform .16s ease; }
+.faq-bubbles a:hover { border-color: #f59e0b; transform: translateX(4px); }
+.dark .faq-bubbles a { border-color: #55636f; background: #28343b; color: #e8ecf1; }
+.dark .faq-bubbles a:hover { border-color: #f59e0b; }
+
+/* The topics, and beside them their questions. */
+.faq-body { display: grid; gap: 30px 46px; margin-top: 26px; }
+.faq-topics ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.faq-topics a { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 14px; border: 1px solid var(--lum-line); border-radius: 21px; background: var(--lum-surface); font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--lum-ink); transition: border-color .16s ease, background .16s ease; }
+.faq-topics a:hover { border-color: #f59e0b; }
+.faq-topics svg { flex: none; color: #b45309; }
+.dark .faq-topics svg { color: #fbbf24; }
+.faq-sections { display: grid; gap: 44px; min-width: 0; }
+.faq-sections > section, .faq-question { scroll-margin-top: 18px; }
+.faq-sections h2 { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; font-size: clamp(31px, 8.4vw, 42px); }
+.faq-sign { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b); box-shadow: 0 6px 16px -4px rgb(245 163 11 / 55%); }
+
+.faq-list { overflow: hidden; }
+.faq-question + .faq-question { border-top: 1px solid var(--lum-line); }
+.faq-question > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 13px 20px; cursor: pointer; list-style: none; transition: background .16s ease; }
+.faq-question > summary::-webkit-details-marker { display: none; }
+.faq-question > summary:hover { background: rgb(245 179 1 / 8%); }
+.faq .faq-question > summary:focus-visible { outline-offset: -4px; border-radius: 16px; }
+.faq-question h3 { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+.faq-question > summary > svg { flex: none; color: #b45309; transition: transform .18s ease; }
+.dark .faq-question > summary > svg { color: #fbbf24; }
+.faq-question[open] { box-shadow: inset 4px 0 #f5b301; }
+.faq-question[open] > summary > svg { transform: rotate(180deg); }
+.faq-answer { display: grid; gap: 11px; max-width: 76ch; padding: 1px 20px 21px; }
+.faq-answer > ul:not(.faq-links) { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+.faq-answer > ul:not(.faq-links) > li::marker { color: #f5a30b; }
+.faq-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 3px; }
+
+/* What is not answered here. */
+.faq-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; padding: 24px 22px; }
+.faq-contact > div { flex: 1 1 320px; }
+.faq-contact h2 { margin-bottom: 7px; font-size: clamp(28px, 7.4vw, 36px); }
+
+/* The comparison of the coaches: first the advice as a short talk, then a card for each way that is open. */
+.faq-advice { display: grid; gap: 14px; }
+.faq-advice > div { display: grid; gap: 7px; }
+.faq-advice :is(dt, dd) { width: fit-content; max-width: min(100%, 330px); padding: 10px 17px; border-radius: 20px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.faq-advice dt { border: 1px solid #e3ddd0; border-bottom-left-radius: 5px; background: #fff; font-weight: 600; color: #26323d; }
+.faq-advice dd { justify-self: end; border-bottom-right-radius: 5px; background: linear-gradient(180deg, #ffdf86, #fbc750); color: #3b2500; }
+.dark .faq-advice dt { border-color: #55636f; background: #28343b; color: #e8ecf1; }
+.faq-coaches { display: grid; gap: 18px; margin-top: 26px; }
+.faq-coach { display: grid; align-content: start; row-gap: 0; padding: 24px 22px; }
+.faq-coaches h2 { font-size: clamp(31px, 8.4vw, 42px); }
+.faq-coaches header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.faq-coaches header > p { padding: 3px 12px; border-radius: 13px; background: rgb(245 179 1 / 18%); font-size: 12.5px; font-weight: 650; line-height: 1.5; color: #7a3f06; }
+.dark .faq-coaches header > p { background: rgb(245 179 1 / 16%); color: #fde68a; }
+.faq-coach > dl { display: grid; margin: 14px 0 0; }
+.faq-coach > dl > div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 0 16px; padding: 11px 0; border-top: 1px solid var(--lum-line); font-size: 15px; line-height: 1.5; }
+.faq-coach dt { font-weight: 600; color: var(--lum-meta); }
+.faq-coaches footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px 24px; }
+.faq-coach > footer { padding-top: 15px; border-top: 1px solid var(--lum-line); }
+.faq-coaches .faq-links { margin-top: 0; }
+.faq-sources { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12.5px; line-height: 1.8; color: var(--text-secondary); }
+.faq-sources a { display: inline-flex; align-items: center; gap: 2px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.faq-sources a:hover { color: var(--text-primary); text-decoration-color: currentColor; }
+.faq-trial { display: grid; gap: 11px; padding: 20px 22px; border: 1px dashed #d9d3c4; border-radius: 16px; font-size: 15px; }
+.dark .faq-trial { border-color: #55636f; }
+.faq-trial h2 { font-size: clamp(27px, 7vw, 34px); }
+.faq-onward { display: flex; justify-content: center; margin-top: 30px; }
+
+@media (min-width: 760px) {
+  .faq-opening { padding: 40px; }
+  .faq-contact { padding: 28px 34px; }
+}
+@media (min-width: 860px) {
+  .faq-coaches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-coach { padding: 28px 30px; }
+  .faq-coach > dl > div { grid-template-columns: 104px minmax(0, 1fr); }
+  .faq-trial { grid-column: 1 / -1; padding: 24px 30px; }
+  /* The head, the eight rows and the foot of both cards share their lines. */
+  @supports (grid-template-rows: subgrid) {
+    .faq-coach { grid-row: span 10; grid-template-rows: subgrid; }
+    .faq-coach > dl { grid-row: span 8; grid-template-rows: subgrid; }
+  }
+}
+@media (min-width: 1000px) {
+  .faq-opening { grid-template-columns: minmax(0, 1fr) auto; padding: 44px 52px; }
+  .faq-bubbles li:nth-child(even) { padding-left: 34px; }
+  .faq-advice { width: 420px; }
+  .faq-body { grid-template-columns: 232px minmax(0, 1fr); margin-top: 40px; }
+  .faq-topics { position: sticky; top: 22px; align-self: start; }
+  .faq-topics ul { display: grid; gap: 2px; }
+  .faq-topics a { min-height: 44px; border-color: transparent; border-radius: 13px; background: none; font-size: 14.5px; }
+  .faq-topics a:hover { border-color: transparent; background: rgb(245 179 1 / 12%); }
+}

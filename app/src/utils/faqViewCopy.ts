@@ -1,575 +1,801 @@
+import { getGeminiV1Copy } from '../coachVariants/geminiV1/copy'
+import { chatGptDirectoryUrl, chatGptSetupPath } from '../coachVariants/openAiMcp/directory'
 import { de } from '../locales/de'
 import { en } from '../locales/en'
-import { chatGptDirectoryUrl, chatGptSetupPath } from '../coachVariants/openAiMcp/directory'
+import { getCurriculaViewCopy } from './curriculaViewCopy'
+import { getPersonalCurriculumSetupCopy } from './curriculumSetupCopy'
 import type { LabelLanguage } from './filterLabels'
+import { getLearnerDataManagementCopy } from './learnerDataManagementCopy'
+import { getLearnerViewCopy } from './learnerViewCopy'
+import { getLearningStartCopy } from './learningStartCopy'
+import { getPublicLandingCopy } from './publicLandingCopy'
+import { PUBLIC_LEARNING_MAP_PATH, startPageCourses } from './publicLearningMap'
+import { SKILLPILOT_ID_FILE_NAME } from './skillpilotIdFile'
+
+/** `to` is a page of SkillPilot, `href` any other address. */
+export type FaqLink = { label: string } & ({ to: string } | { href: string })
+/** A point of a list. Its lead says what it is about. */
+export interface FaqPoint { lead?: string; text: string }
 
 export interface FaqQuestionCopy {
+  /** The address of the answer, such as /faq#cost. It stays when the words change. */
   id: string
   question: string
-  paragraphs: string[]
-  bullets?: string[]
-  link?: { href: string; label: string }
+  /** Paragraphs and lists in the order of reading. */
+  answer: readonly (string | readonly FaqPoint[])[]
+  links?: readonly FaqLink[]
 }
 
-export interface FaqSectionCopy {
-  id: 'claude' | 'chatgpt' | 'gemini' | 'learning'
-  title: string
-  intro: string
-  questions: FaqQuestionCopy[]
-}
+export type FaqSectionId = 'about' | 'start' | 'coach' | 'learning' | 'data' | 'teaching'
+export interface FaqSectionCopy { id: FaqSectionId; title: string; questions: readonly FaqQuestionCopy[] }
 
 export interface FaqViewCopy {
   title: string
   subtitle: string
+  /** The day on which all answers were last compared with SkillPilot and with the rules of the providers. */
   reviewedLabel: string
-  recommendation: {
-    eyebrow: string
-    title: string
-    paragraphs: string[]
-    actionLabel: string
-  }
-  sections: FaqSectionCopy[]
-  moreInformation: {
-    title: string
-    text: string
-    privacy: string
-    legal: string
-    contact: string
-  }
+  topicsLabel: string
+  /** Questions beside the title, each with the way to its answer. */
+  shortcutsLabel: string
+  shortcuts: readonly string[]
+  sections: readonly FaqSectionCopy[]
+  contact: { title: string; text: string; address: string }
 }
 
-function chatGptHelp(language: LabelLanguage): FaqSectionCopy {
-  const english = language === 'en'
-  const { chatGptDirectory: setup, chatGptMobileTest: chat } = (english ? en : de).startPage.login
+const SUPPORT = 'support@skillpilot.com'
+/** The file of a backed-up learning record begins like this (`handleExport` in LearnerView.tsx). */
+const LEARNER_FILE_NAME = 'learner_data_'
+const CLAUDE_PRICES = 'https://claude.com/pricing'
+const MAIL: FaqLink = { label: SUPPORT, href: `mailto:${SUPPORT}` }
+/** The package-consumer edition has no courses, comics, goal books and films of its own. */
+const IN_PUBLIC_EDITION = import.meta.env?.MODE !== 'package-consumer'
+const publicly = <Item>(...items: Item[]): Item[] => IN_PUBLIC_EDITION ? items : []
+
+/** The names of buttons and pages come from the pages themselves, so no answer names a button that is called differently by now. */
+const namesOf = (language: LabelLanguage) => {
+  const { login } = (language === 'en' ? en : de).startPage, { learning, teaching, footer } = getPublicLandingCopy(language)
+  const start = getLearningStartCopy(language), curricula = getCurriculaViewCopy(language), setup = getPersonalCurriculumSetupCopy(language)
+  const coursesOf = (level: 'school' | 'university') => startPageCourses(language).filter(course => course.level === level).map(({ name }) => name).join(', ')
   return {
-    id: 'chatgpt',
-    title: english ? 'Learning with ChatGPT' : 'Lernen mit ChatGPT',
-    intro: english ? 'Your learning session starts on SkillPilot.' : 'Deine Lernsession beginnt auf SkillPilot.',
-    questions: [
-      {
-        id: 'chatgpt-availability',
-        question: english ? 'How do I connect SkillPilot Coach?' : 'Wie verbinde ich SkillPilot Coach?',
-        paragraphs: [setup.guide],
-        link: { href: chatGptSetupPath, label: setup.openSetup },
-      },
-      {
-        id: 'chatgpt-start',
-        question: english ? 'I already connected the plugin. How do I start?' : 'Das Plugin ist schon verbunden. Wie starte ich?',
-        paragraphs: [
-          english ? `Choose “${setup.start}”, then “${chat.copy}” and “${chat.openChat}”.`
-            : `Wähle „${setup.start}“, dann „${chat.copy}“ und „${chat.openChat}“.`,
-          chat.send,
-        ],
-      },
-      {
-        id: 'chatgpt-app-voice',
-        question: english ? 'How can I talk to the coach?' : 'Wie kann ich mit dem Coach sprechen?',
-        paragraphs: [chat.speak],
-      },
-      {
-        id: 'chatgpt-work',
-        question: english ? 'Where is the Windows beta?' : 'Wo finde ich den Windows-Betatest?',
-        paragraphs: [english ? 'The separate desktop beta uses a local Codex chat.' : 'Die separate Desktop-Beta läuft im lokalen Codex-Chat.'],
-        link: { href: '/plugins#chatgpt-desktop', label: 'ChatGPT Desktop' },
-      },
-    ],
+    learn: learning.primaryAction, quickstart: learning.quickstartAction, compare: learning.access.compareAction,
+    enterId: start.known.label, loadId: start.known.file, continueLearning: start.known.next, saveId: start.key.save, keptInBrowser: login.idRetention.convenientTitle,
+    otherCourses: start.start.others, switchCourse: start.start.switchCurriculum,
+    claudeCoach: login.claudeBetaTitle, setUpPlugin: login.claudeConnect, startClaude: login.claudeStart, startChatGpt: login.chatGptDesktop.start, gemini: getGeminiV1Copy(language).title,
+    openCockpit: login.cockpitButton, outline: getLearnerViewCopy(language).outlineHeading, autopilot: setup.autoPilotTitle, byPlan: setup.followLearningPlansTitle, data: getLearnerDataManagementCopy(language).openAction,
+    levels: curricula.levelsTitle, feedbackSteps: curricula.feedbackSteps, giveFeedback: curricula.feedbackSteps[2],
+    privacy: footer.privacy, teaching, directory: login.chatGptDirectory, directoryChat: login.chatGptMobileTest,
+    school: coursesOf('school'), university: coursesOf('university'),
   }
 }
 
+const D = namesOf('de')
 const germanCopy: FaqViewCopy = {
   title: 'Häufige Fragen zu SkillPilot',
-  subtitle: chatGptDirectoryUrl
-    ? 'Mit Claude oder ChatGPT lernen und den Stand des kontrollierten Gemini-Betatests ansehen.'
-    : 'Mit Claude lernen, ChatGPT Desktop ausprobieren oder den Stand des kontrollierten Gemini-Betatests ansehen.',
-  reviewedLabel: 'Stand: 6. Oktober 2026',
-  recommendation: {
-    eyebrow: 'Jetzt mitlernen',
-    title: chatGptDirectoryUrl
-      ? 'Claude, ChatGPT und Gemini'
-      : 'Claude, ChatGPT Desktop und Gemini',
-    paragraphs: [
-      'Starte mit Claude und hilf uns, den Lernbetrieb weiter zu verbessern. Im Beta-Test funktionieren auch die Claude-App und Voice Mode.',
-      chatGptDirectoryUrl
-        ? 'Für ChatGPT wählst du zuerst in SkillPilot deinen Kurs. Bei der Coachwahl kannst du SkillPilot Coach einmalig in ChatGPT verbinden.'
-        : 'Zusätzlich kannst du den Windows-Betatest von ChatGPT Desktop ausprobieren, wenn dein Konto den Git-Marketplace unterstützt. Der Lernstart wurde in einem lokalen Codex-Chat in der Desktop-App bestätigt.',
-      'Gemini wird in einem kontrollierten Betatest erprobt. Lernen, gespeicherter Fortschritt und Fortsetzung in neuen Chats wurden mit einem Testkonto bestätigt. Ein öffentlicher Zugang ist noch nicht eingerichtet.',
-    ],
-    actionLabel: 'Jetzt in SkillPilot lernen',
-  },
+  subtitle: 'Kurze Antworten für Lernende, Eltern und Lehrkräfte.',
+  reviewedLabel: 'Stand: 2. Januar 2027',
+  topicsLabel: 'Themen',
+  shortcutsLabel: 'Direkt zur Antwort',
+  shortcuts: ['why-not-just-ai', 'next-test', 'cost', 'under-18', 'curriculum'],
   sections: [
     {
-      id: 'claude',
-      title: 'Lernen mit Claude',
-      intro: 'Der aktuelle Weg für unseren laufenden Beta-Test.',
+      id: 'about',
+      title: 'SkillPilot kennenlernen',
       questions: [
         {
-          id: 'claude-start',
-          question: 'Wie starte ich mit Claude?',
-          paragraphs: [
-            'Wähle auf der SkillPilot-Startseite „Jetzt lernen“ und folge der Claude-Einrichtung. Danach startest du deine Lernsession in SkillPilot und sendest die vorbereitete Startnachricht im neuen Claude-Chat ab.',
-            'Wir verbessern den Lernbetrieb anhand der Erfahrungen aus der Beta. Wenn etwas nicht klappt, nenne uns das Lernziel und den fehlerhaften Schritt – ohne deine Startnachricht oder den vollständigen Lernchat weiterzugeben.',
+          id: 'what-is-skillpilot',
+          question: 'Was ist SkillPilot?',
+          answer: [
+            'SkillPilot ist deine Lernkarte mit KI-Coach. Wie eine Landkarte zeigt sie dir alle Lernziele eines Kurses und die Wege dorthin. Jeder Schritt baut auf dem auf, was du schon kannst.',
+            'Du lernst im Chat: Dein Coach erklärt, stellt dir Aufgaben und sieht sich deine Lösungen an. SkillPilot merkt sich, was du kannst. So weißt du immer, was als Nächstes kommt.',
           ],
-          link: { href: '/plugins', label: 'Aktuelle Claude-Installationsanleitung' },
+          links: publicly({ label: 'Lernszene mit dem Coach ansehen', to: '/coaching/de' }),
         },
         {
-          id: 'claude-app',
-          question: 'Kann ich die Claude-App verwenden?',
-          paragraphs: [
-            'Ja. Im laufenden Beta-Test funktioniert SkillPilot auch in der Claude-App. Du musst also nicht grundsätzlich auf einen Browser ausweichen.',
-            'Das beschreibt unsere bisherigen Beta-Erfahrungen, nicht eine vollständige Prüfung jeder Geräte- und App-Version. Falls auf deinem Gerät etwas nicht funktioniert, melde uns bitte das Gerät, die App-Version und den betroffenen Lernschritt.',
+          id: 'why-not-just-ai',
+          question: 'Warum nicht einfach eine KI fragen?',
+          answer: ['Ein KI-Chat allein weiß nicht, was du schon kannst und was als Nächstes dran ist. SkillPilot gibt dem Coach dein Lernziel, deinen Lernstand und passende Erklärungen und Aufgaben mit. Und es merkt sich dein Ergebnis, auch für den nächsten Chat.'],
+        },
+        ...publicly<FaqQuestionCopy>({
+          id: 'courses',
+          question: 'Welche Kurse gibt es?',
+          answer: [
+            [
+              { lead: 'Gymnasium', text: `${D.school}. Jedes Fach geht bis zum Abitur, in der Oberstufe als Grundkurs oder Leistungskurs.` },
+              { lead: 'Hochschule', text: `${D.university}.` },
+            ],
+            'Die Lernkarte jedes Kurses kannst du ohne Anmeldung ansehen. Weitere Fächer, Schulformen und Studiengänge sind im Aufbau.',
+            'Dein Coach beginnt in der Sprache, die du auf SkillPilot gewählt hast: Deutsch oder Englisch. Du kannst ihn bitten, in einer anderen weiterzumachen.',
+          ],
+          links: [{ label: 'Lernkarte erkunden', to: PUBLIC_LEARNING_MAP_PATH }],
+        }),
+        {
+          id: 'curriculum',
+          question: 'Passt der Kurs zu meinem Lehrplan?',
+          answer: [
+            'Grundlage der Kurse am Gymnasium sind die amtlichen Lehrpläne der Bundesländer. Du gibst dein Bundesland an, und davon hängt ab, welche Themen es für dich gibt. Dazu kommen Zwischenschritte, die du brauchst, um von einem Thema zum nächsten zu kommen.',
+            'Gibt es dein Fach für dein Bundesland noch nicht, kannst du den ganzen Kurs ohne ein bestimmtes Land wählen. SkillPilot ist kein amtliches Angebot: Was in deiner Prüfung drankommt, sagt dir deine Schule.',
           ],
         },
-        {
-          id: 'claude-voice',
-          question: 'Kann ich mit Claude im Voice Mode lernen?',
-          paragraphs: [
-            'Ja. Voice Mode funktioniert im laufenden Claude-Beta-Test. Gelegentlich stockt die Sprachausgabe; warte dann kurz. Nach unseren bisherigen Erfahrungen spricht Claude anschließend weiter.',
-            'Wenn im Voice Mode ein Bild oder eine Lernkarte nicht erscheint, hilft derzeit dieser Workaround: Schalte Voice Mode kurz aus und lade denselben Chat neu. Sobald das Bild oder die Lernkarte sichtbar ist, kannst du Voice Mode wieder einschalten.',
-            'Falls es nicht weitergeht, kannst du im Textchat fortfahren. Ob ein Lernziel gespeichert wurde, prüfst du im SkillPilot-Cockpit – eine gesprochene Erfolgsantwort allein bestätigt das nicht.',
+        ...publicly<FaqQuestionCopy>({
+          id: 'quality',
+          question: 'Wie gut sind die Inhalte geprüft?',
+          answer: [
+            'Die Stufen M0 bis M9 zeigen, wie weit ein Kurs geprüft ist. M9 ist die höchste. Dabei geht es zum Beispiel darum, ob die Lernziele fachlich stimmen, ob ihre Reihenfolge aufgeht und ob der Weg im Chat mit dem Coach funktioniert.',
+            'Die meisten dieser Prüfungen machen KI-Modelle. Wer ein Stück gebaut hat, prüft es nicht selbst. Ob du damit gut lernst, zeigt erst die Praxis. Deshalb ist SkillPilot noch in der Beta, und deine Rückmeldung zählt.',
           ],
-        },
+          links: [{ label: D.levels, to: '/curricula#levels' }],
+        }),
         {
-          id: 'claude-voice-formulas',
-          question: 'Was mache ich, wenn Formeln im Voice Mode nicht richtig angezeigt werden?',
-          paragraphs: [
-            'Im Voice Mode kann es vorkommen, dass Claude Formeln als Rohtext anzeigt, zum Beispiel mit Dollarzeichen und Backslashes. Schalte Voice Mode dann kurz aus und wieder ein. Nach unseren bisherigen Erfahrungen werden die Formeln danach richtig dargestellt.',
-            'Die Darstellung der Formeln im Chat übernimmt Claude. Wir haben das Verhalten an Anthropic gemeldet. Falls das Aus- und Einschalten nicht hilft, kannst du im Textchat fortfahren.',
+          id: 'cost',
+          question: 'Was kostet SkillPilot?',
+          answer: [
+            'SkillPilot ist kostenlos. Dazu kommt, was dein KI-Anbieter verlangt:',
+            [
+              { lead: 'Claude', text: 'Du brauchst das Abo Claude Pro. Es kostet laut Anthropic 20 US-Dollar im Monat plus Steuern, bei jährlicher Zahlung weniger. Kostenlose Claude-Konten haben wir noch nicht geprüft.' },
+              chatGptDirectoryUrl
+                ? { lead: 'ChatGPT', text: 'Das hängt von deinem Konto ab. Es muss das Plugin SkillPilot Coach unterstützen.' }
+                : { lead: 'ChatGPT Desktop', text: 'Das hängt von deinem Konto ab. In der App muss es unter „Plugins“ und dann „Hinzufügen“ den Punkt „Marketplace hinzufügen“ geben.' },
+            ],
           ],
-        },
-        {
-          id: 'continue-on-phone',
-          question: 'Kann ich einen Claude-Chat am Handy fortsetzen?',
-          paragraphs: [
-            'Öffne mit demselben Claude-Konto denselben bestehenden Chat auf dem anderen Gerät, etwa in der Claude-App. Deine SkillPilot-Lernsession bleibt dabei innerhalb ihrer Gültigkeit von 24 Stunden nutzbar.',
-            'So kannst du beispielsweise am Computer beginnen und später mit der Handykamera ein Foto deiner Lösung in denselben Chat hochladen.',
-          ],
+          links: [{ label: 'Preise von Anthropic', href: CLAUDE_PRICES }],
         },
       ],
     },
-    chatGptDirectoryUrl ? chatGptHelp('de') : {
-      id: 'chatgpt',
-      title: 'Lernen mit ChatGPT',
-      intro: 'Desktop-Betatest über den Git-Marketplace, wenn dein Konto diese Plugin-Einrichtung unterstützt.',
+    {
+      id: 'start',
+      title: 'Loslegen',
       questions: [
         {
-          id: 'chatgpt-work',
-          question: 'In welchem Bereich von ChatGPT Desktop funktioniert das Plugin?',
-          paragraphs: [
-            'Starte in SkillPilot mit „Lernen mit ChatGPT starten“. SkillPilot öffnet in der Windows-App einen neuen Chat mit deiner Startnachricht. Er muss beim Absenden auf „Codex“ stehen („Modus wechseln“ → „Codex“). Wähle ein lokales Projekt und „Dieser Computer“. Du lernst direkt im Chat und brauchst dafür kein Terminal.',
-            'Du kannst den Marketplace auch über „Work“ öffnen. Lernen in Work wird getrennt getestet und ist für diese Plugin-Version noch nicht bestätigt.',
+          id: 'requirements',
+          question: 'Was brauche ich zum Lernen?',
+          answer: [
+            'Papier, Stift und einen KI-Coach. Zurzeit gibt es zwei Wege, beide in der Beta:',
+            [
+              { lead: 'Claude', text: 'mit dem Abo Claude Pro, ab 18 Jahren. Du lernst im Browser oder in der Claude-App, auch am Handy.' },
+              chatGptDirectoryUrl
+                ? { lead: 'ChatGPT', text: 'mit dem Plugin SkillPilot Coach, ab 13 Jahren und unter 18 mit Zustimmung deiner Eltern. Dein Konto muss das Plugin unterstützen.' }
+                : { lead: 'ChatGPT Desktop', text: 'in der App für Windows, ab 13 Jahren und unter 18 mit Zustimmung deiner Eltern. Dein Konto muss dort einen Marketplace hinzufügen können.' },
+            ],
           ],
-          link: { href: '/plugins#chatgpt-desktop', label: 'ChatGPT-Desktop-Installationsanleitung' },
+          links: [{ label: D.compare, to: '/faq/coach-setup' }],
         },
         {
-          id: 'chatgpt-availability',
-          question: 'Wie starte ich den ChatGPT-Desktop-Betatest?',
-          paragraphs: [
-            'Öffne in ChatGPT Desktop „Plugins“ und prüfe, ob unter „Hinzufügen“ die Option „Marketplace hinzufügen“ vorhanden ist. Die ChatGPT-Anleitung unter „Plugins“ in SkillPilot nennt den Git-Marketplace und die Version für diesen Betatest. Sobald sie im Marketplace angeboten wird, installiere oder aktualisiere „SkillPilot Coach“.',
-            'Wähle anschließend in SkillPilot ausdrücklich „ChatGPT Desktop“ als Coach und „Lernen mit ChatGPT starten“. SkillPilot öffnet einen neuen lokalen Codex-Chat, in dem der SkillPilot Coach ausgewählt und die Startnachricht bereits eingetragen ist. Sende sie dort ab. Halte die Startnachricht privat. Eine für Claude vorbereitete Startnachricht funktioniert nicht mit ChatGPT.',
-            'Der Vorabtest unter Windows bestätigte, dass der lokale Codex-Chat das Lernziel laden und anzeigen kann. Wenn ein Update bereitsteht, aktualisiere Marketplace und Plugin, prüfe die installierte Version und starte eine frische Lernsession.',
-            'SkillPilot ist noch nicht im öffentlichen ChatGPT-App-Verzeichnis veröffentlicht. Einen Veröffentlichungstermin können wir noch nicht nennen.',
-          ],
-          link: { href: '/plugins#chatgpt-desktop', label: 'ChatGPT-Desktop-Installationsanleitung' },
-        },
-        {
-          id: 'chatgpt-app-voice',
-          question: 'Gelten die Aussagen zu Claude-App und Voice Mode auch für ChatGPT?',
-          paragraphs: [
-            'Der aktuelle Windows-Betatest beginnt im Textmodus des lokalen Codex-Chats. In einem früheren Test in Work wurden Lernen mit Voice Mode und ein erstes Lernbild ausprobiert. Die Bildfolge prüfen wir weiter. Die aktuelle Version wird für Work, den Browser und die mobile ChatGPT-App separat geprüft.',
-            'Weitere Lernfunktionen und das Fortsetzen einer Lernsession prüfen wir für ChatGPT vor der Veröffentlichung gesondert. Die Erfahrungen mit der Claude-App und deren Voice Mode gelten weiterhin für Claude.',
+          id: 'under-18',
+          question: 'Ich bin noch keine 18. Kann ich mitmachen?',
+          answer: [
+            `Ja, ab 13 Jahren mit ${chatGptDirectoryUrl ? 'ChatGPT' : 'ChatGPT Desktop auf einem Windows-Computer'}. In manchen Ländern musst du dafür älter sein. Deine Eltern oder Sorgeberechtigten müssen zustimmen, für SkillPilot und für ChatGPT.`,
+            'Claude geht erst ab 18. Das schreibt Anthropic vor. Weder die Zustimmung noch das Konto deiner Eltern ändert daran etwas.',
+            ...publicly('Die Lernkarte jedes Kurses, die Ideen-Comics und die Lernzielbücher kannst du in jedem Alter ohne Anmeldung ansehen.'),
           ],
         },
         {
-          id: 'chatgpt-voice-flashcards',
-          question: 'Warum verschwinden die Lernkarten in ChatGPT im Voice Mode?',
-          paragraphs: [
-            'Im Voice Mode kann ChatGPT Desktop die Lernkarten ausblenden, während das Gespräch läuft. Das liegt an der Darstellung eines gesprochenen Gesprächs in ChatGPT; SkillPilot kann es derzeit nicht verhindern.',
-            'Schalte Voice Mode für die Kartenübung aus und übe die Lernkarten am Bildschirm. Was du schon bewertet hast, bleibt gespeichert. Danach kannst du Voice Mode wieder einschalten und mit dem Coach weiterlernen.',
+          id: 'first-steps',
+          question: 'Wie fange ich an?',
+          answer: [`Wähle „${D.learn}“. Du suchst deinen Kurs aus, bekommst deine SkillPilot-ID und richtest einmal deinen Coach ein. Dann startest du das Lernen und sendest im Chat die vorbereitete Startnachricht ab. Nach einer kurzen Einführung bekommst du deine erste Aufgabe.`],
+          links: [{ label: `${D.quickstart} mit Bildern`, to: '/quickstart/de' }],
+        },
+        {
+          id: 'skillpilot-id',
+          question: 'Was ist die SkillPilot-ID?',
+          answer: [
+            'Sie ist dein Schlüssel: Mit ihr öffnest du deinen Lernstand auf jedem Gerät. Ein Konto mit Namen oder E-Mail-Adresse brauchst du bei uns nicht.',
+            `Sichere sie gleich am Anfang. Mit „${D.saveId}“ lädst du sie als Datei mit Passwort herunter. Oder du kopierst sie an einen sicheren Ort, zum Beispiel in deinen Passwortmanager.`,
+            `Beim nächsten Besuch wählst du wieder „${D.learn}“. Unter „${D.enterId}“ trägst du die ID ein oder wählst „${D.loadId}“, und dann „${D.continueLearning}“.`,
+          ],
+        },
+        {
+          id: 'lost-id',
+          question: 'Ich habe meine SkillPilot-ID verloren. Was nun?',
+          answer: [
+            `Ist dein SkillPilot-Tab noch offen? Dann bleib darin. Sonst öffne „${D.learn}“ in dem Browser, mit dem du gelernt hast: Hast du dort „${D.keptInBrowser}“ gewählt, kennt er die ID noch. Das Cockpit zeigt sie dir unter „${D.data}“.`,
+            `Suche auch in deinem Passwortmanager und in deinen Downloads nach der Datei „${SKILLPILOT_ID_FILE_NAME}“.`,
+            `Hast du deinen Lernstand einmal als Datei gesichert? Im Namen dieser Datei steht deine ID, gleich nach „${LEARNER_FILE_NAME}“.`,
+            'Findest du die ID nicht, können wir deinen Lernstand nicht wiederherstellen. Wir wissen nicht, wem eine ID gehört. Du kannst jederzeit mit einer neuen ID beginnen.',
+          ],
+        },
+        {
+          id: 'change-course',
+          question: 'Kann ich meinen Kurs später ändern?',
+          answer: [
+            `Ja. Unter „${D.learn}“ kannst du Fächer, Niveau oder Bundesland ändern oder einen anderen Kurs wählen. Deine Ergebnisse bleiben gespeichert.`,
+            `Einen Kurs, den du schon eingerichtet hast, findest du unter „${D.otherCourses}“. Mit „${D.switchCourse}“ holst du ihn zurück. Nur was gerade läuft, zum Beispiel eine Prüfung, endet mit dem Wechsel.`,
           ],
         },
       ],
     },
     {
-      id: 'gemini',
-      title: 'Lernen mit Gemini',
-      intro: 'Kontrollierter Betatest im Gemini-Webchat mit einem freigeschalteten Testkonto, englischer Gemini-Oberfläche und US-Testzugang.',
+      id: 'coach',
+      title: 'Claude und ChatGPT',
       questions: [
         {
-          id: 'gemini-start',
-          question: 'Was brauche ich für einen eigenen Gemini-Test?',
-          paragraphs: [
-            'Ein öffentlicher SkillPilot-Betazugang in Gemini ist noch nicht eingerichtet. Ein eigener kontrollierter Test benötigt eine separat eingerichtete, erreichbare SkillPilot-Testverbindung. Die Backend-Bereitstellung allein liefert diesen Zugang nicht.',
-            'Du brauchst einen freigeschalteten SkillPilot-Testzugang sowie Custom Apps und Skills in deinem persönlichen Google-Konto. Beide Funktionen setzen derzeit ein Alter ab 18 Jahren und aktivierte „Keep Activity“ voraus; Custom Apps benötigen außerdem US-Zugang und eine englische Gemini-Oberfläche. Google schaltet die Funktionen schrittweise frei. Die Auswahl „Gemini (Beta)“ in SkillPilot allein richtet diesen Zugang nicht ein. Der bisherige Test mit einem Konto belegt noch keine allgemeine Verfügbarkeit oder Zuverlässigkeit.',
-            'Sobald deine Testverbindung eingerichtet ist, verbinde die Custom App „SkillPilot“ und importiere den Coach-Skill nach der Gemini-Anleitung. Wähle dann in SkillPilot „Lernen starten“ → „Gemini (Beta)“ und „Lernen mit Gemini vorbereiten“. Öffne einen neuen Gemini-Chat, wähle mit „/“ den Skill „skillpilot-coach-v1“ und mit „@“ die App „SkillPilot“. Füge anschließend die vollständige vorbereitete Startnachricht ein und sende sie.',
-            'Verwende die eigens für Gemini vorbereitete Nachricht. Teile sie nicht mit anderen Personen; sie ermöglicht den Zugriff auf deine private Lernsession.',
-            'Die englische Gemini-Oberfläche legt nicht die Unterrichtssprache fest. Der Coach verwendet die in SkillPilot gewählte Sprache deiner Lernsession.',
+          id: 'claude',
+          question: 'Wie richte ich Claude ein?',
+          answer: [
+            `Das machst du einmal im Browser: Wähle beim Lernstart „${D.claudeCoach}“ und dann „${D.setUpPlugin}“. Die Anleitung führt dich Schritt für Schritt. Lass dabei „Automatisch synchronisieren“ eingeschaltet, dann holt sich Claude neue Versionen selbst.`,
+            `Geh danach zurück zu SkillPilot, wähle „${D.startClaude}“ und sende im Chat die vorbereitete Startnachricht ab. Lernen kannst du mit demselben Claude-Konto im Browser oder in der Claude-App.`,
           ],
-          link: { href: '/plugins#gemini', label: 'Gemini-Einrichtung und Beta-Voraussetzungen' },
+          links: [{ label: 'Anleitung für Claude', to: '/plugins#claude-plugin' }],
+        },
+        chatGptDirectoryUrl ? {
+          id: 'chatgpt',
+          question: 'Wie richte ich ChatGPT ein?',
+          answer: [
+            D.directory.guide,
+            `Danach wählst du „${D.directory.start}“, „${D.directoryChat.copy}“ und „${D.directoryChat.openChat}“. ${D.directoryChat.send}`,
+          ],
+          links: [{ label: D.directory.openSetup, to: chatGptSetupPath }, { label: 'Windows-Beta von ChatGPT Desktop', to: '/plugins#chatgpt-desktop' }],
+        } : {
+          id: 'chatgpt',
+          question: 'Wie richte ich ChatGPT Desktop ein?',
+          answer: [
+            'Das machst du einmal in der ChatGPT-App für Windows, unter „Plugins“. Die Anleitung unten führt dich durch das Hinzufügen, Aktivieren und Anmelden. Fehlt dort unter „Hinzufügen“ der Punkt „Marketplace hinzufügen“, unterstützt dein Konto diesen Weg noch nicht. Neue Versionen holst du an derselben Stelle selbst.',
+            `Wähle dann in SkillPilot „${D.startChatGpt}“. In der App öffnet sich ein neuer Chat mit deiner Startnachricht. Stell ihn vor dem Absenden auf „Codex“ („Modus wechseln“ → „Codex“). Wähle „Dieser Computer“ und ein lokales Projekt, zum Beispiel einen leeren Ordner.`,
+            'Für den Browser und die Handy-App von ChatGPT gibt es den Coach noch nicht.',
+          ],
+          links: [{ label: 'Anleitung für ChatGPT Desktop', to: '/plugins#chatgpt-desktop' }, { label: 'Hilfe, wenn der Knopf zum Anmelden fehlt', to: '/quickstart/de#mit-chatgpt-desktop-lernen-beta' }],
         },
         {
-          id: 'gemini-connection',
-          question: 'Was hilft, wenn Gemini keinen Zugriff auf SkillPilot findet?',
-          paragraphs: [
-            'Prüfe, ob der Coach-Skill und „@SkillPilot“ im Chat ausgewählt sind. Wähle „@SkillPilot“ ausdrücklich erneut und bitte Gemini, deinen aktuellen Lernstand zu laden. Bei einem Startversuch war diese erneute Auswahl nötig, obwohl die App bereits verbunden war.',
-            'Die App-Verbindung im kontrollierten Betatest muss nach spätestens einer Stunde und nach einem Neustart des Testdienstes neu verbunden werden. Das ist unabhängig von der Gültigkeit deiner Lernsession. Verbinde „SkillPilot“ erneut und verwende die noch gültige Gemini-Startnachricht; bereite bei Bedarf eine neue vor.',
-            'Prüfe gespeicherten Fortschritt im Cockpit. Gib keine Zugangsdaten oder kopierten Lernstandsdaten als Ersatz in den Chat ein.',
-          ],
-          link: { href: '/plugins#gemini', label: 'Gemini-Verbindung prüfen' },
+          id: 'gemini',
+          question: 'Kann ich mit Gemini lernen?',
+          answer: [`Noch nicht. „${D.gemini}“ steht zwar in der Auswahl, funktioniert aber nur mit einem eigens eingerichteten Testzugang. Einen öffentlichen Zugang gibt es nicht.`],
+          links: [{ label: 'Voraussetzungen für den Test', to: '/plugins#gemini' }],
         },
         {
-          id: 'gemini-continuation',
-          question: 'Kann ich meinen Gemini-Lernstand in einem neuen Chat fortsetzen?',
-          paragraphs: [
-            'Im kontrollierten Test wurden zwei Lernziele gespeichert und der gespeicherte Nachfolger jeweils in einem eigenen neuen Gemini-Chat geladen. Prüfe deinen Fortschritt im SkillPilot-Cockpit.',
-            'Wähle im neuen Chat den Coach-Skill mit „/“ und die App „SkillPilot“ mit „@“ erneut aus und sende dieselbe Startnachricht, solange die Lernsession noch mindestens eine Stunde gültig ist. Die Lernsession läuft nach 24 Stunden ab; bereite deshalb nach spätestens 23 Stunden über „Lernen starten“ eine neue Gemini-Lernsession vor. Gespeicherter Lernfortschritt bleibt erhalten.',
+          id: 'no-connection',
+          question: 'Der Coach kommt nicht an meinen Lernstand. Was hilft?',
+          answer: [
+            [
+              { text: `Ist deine Startnachricht älter als 23 Stunden? Hol dir in SkillPilot unter „${D.learn}“ eine neue und sende sie ab.` },
+              { text: 'Ist das Plugin SkillPilot Coach eingeschaltet und verbunden? Das siehst du bei deinem KI-Anbieter unter „Plugins“.' },
+              { text: 'Passt die Startnachricht zum Anbieter? Eine Nachricht für Claude funktioniert in ChatGPT nicht.' },
+              ...(chatGptDirectoryUrl ? [] : [{ text: 'Steht der Chat in ChatGPT Desktop auf „Codex“?' }]),
+            ],
+            'Hilft das nicht, schreib uns, was du siehst. Lass deine Startnachricht dabei weg.',
           ],
+          links: [MAIL],
         },
         {
-          id: 'gemini-images',
-          question: 'Wie sehe ich Lernzielbilder in Gemini?',
-          paragraphs: [
-            'Im geprüften Gemini-Webchat erschien ein direkter Link zum passenden Lernzielbild. Öffne diesen Link, um das Bild anzusehen. Eine Bildanzeige direkt in der Unterhaltung wurde bisher nicht beobachtet.',
-            'Ein fehlendes Bild im Chat sagt allein nichts darüber aus, ob dein Lernziel gespeichert wurde. Prüfe dafür deinen Lernstand im Cockpit.',
-          ],
-        },
-        {
-          id: 'gemini-app-voice',
-          question: 'Sind die Gemini-App, Voice Mode und alle Lernfunktionen geprüft?',
-          paragraphs: [
-            'Die bisherigen Ergebnisse stammen aus dem Gemini-Webchat mit einem kontrollierten Testkonto. Andere Konten, die mobile Gemini-App und Voice Mode sind damit noch nicht bestätigt. Die Erfahrungen mit Claude und ChatGPT lassen sich nicht automatisch auf Gemini übertragen.',
-            'Lernkarten, Verified Recall und Prüfungen brauchen noch eigene Tests im tatsächlichen Gemini-Chat. Der erfolgreiche Lernstart und gespeicherte Lernziele belegen diese weiteren Funktionen nicht.',
+          id: 'voice-display',
+          question: 'Im Voice Mode fehlen Bilder, Karten oder Formeln. Was hilft?',
+          answer: [
+            [
+              { lead: 'Bild oder Karteikarte in Claude', text: 'Schalte Voice Mode aus und lade denselben Chat neu. Sobald du das Bild oder die Karte siehst, kannst du Voice Mode wieder einschalten.' },
+              { lead: 'Formel in Claude', text: 'Steht sie als Rohtext mit Dollarzeichen und Backslashes da, schalte Voice Mode kurz aus und wieder ein. Den Fehler haben wir Anthropic gemeldet.' },
+              { lead: 'Karteikarten in ChatGPT Desktop', text: 'Sie verschwinden, während der Coach spricht. Übe sie mit ausgeschaltetem Voice Mode. Was du schon bewertet hast, bleibt gespeichert.' },
+            ],
+            'Bleibt es dabei, lerne im Textchat weiter.',
           ],
         },
       ],
     },
     {
       id: 'learning',
-      title: 'Lernsession, Lernstand und Datenschutz',
-      intro: 'Das Wichtigste für deinen Lernalltag – unabhängig vom Coach.',
+      title: 'Mit dem Coach lernen',
       questions: [
         {
-          id: 'provider-options',
-          question: 'Welches Konto brauche ich für den Einstieg?',
-          paragraphs: [
+          id: 'next-test',
+          question: 'Wie lerne ich für die nächste Klassenarbeit?',
+          answer: [
+            'Mach das Thema zu deinem Lernfokus. Dann kommen deine Lernziele von dort, auch wenn du die Themen davor noch nicht gelernt hast.',
+            [
+              { lead: 'Im Cockpit', text: `Öffne es unter „${D.learn}“. Klapp die „${D.outline}“ mit den kleinen Pfeilen auf, bis du dein Thema siehst, und wähle den Kreis am Ende seiner Zeile. Am Handy holst du die Gliederung hervor, indem du vom linken Rand nach rechts wischst.` },
+              { lead: 'Im Chat', text: 'Schreib: „Ich möchte meinen Lernfokus ändern. Was kann ich wählen?“ Frag nach jeder Auswahl weiter: „Was kann ich darin wählen?“ Taucht dein Thema dort nicht auf, such es im Cockpit.' },
+            ],
+            `Nach der Arbeit setzt du den Lernfokus wieder auf das ganze Fach. Lernst du nach einem Plan, schalte „${D.byPlan}“ so lange aus. Was genau drankommt, sagt dir deine Lehrkraft.`,
+          ],
+        },
+        {
+          id: 'next-goal',
+          question: 'Wer entscheidet, was ich als Nächstes lerne?',
+          answer: [
+            'Du hast die Wahl. Mit Autopilot bestimmt SkillPilot dein nächstes Lernziel. Ohne Autopilot nennt dir der Coach die Ziele, für die du bereit bist, und du wählst im Chat. Lernst du nach einem Plan, kommt der Vorschlag aus dem Plan, und der Autopilot macht so lange Pause.',
+            `Umstellen kannst du beides in den Einstellungen des Cockpits: „${D.autopilot}“ und „${D.byPlan}“.`,
+          ],
+        },
+        {
+          id: 'pause',
+          question: 'Kann ich eine Pause machen?',
+          answer: [
+            `Jederzeit. Deine Startnachricht gilt etwa einen Tag: in Claude 24 Stunden, in ChatGPT 23. So lange machst du im selben Chat weiter. Danach holst du dir unter „${D.learn}“ eine neue. Was du geschafft hast, bleibt gespeichert.`,
+            'Du kannst dabei das Gerät wechseln: Fang am Computer an und öffne denselben Claude-Chat später in der Claude-App, mit demselben Claude-Konto.',
+          ],
+        },
+        {
+          id: 'saved',
+          question: 'Woran sehe ich, dass ein Lernziel gespeichert ist?',
+          answer: [
+            `Im Cockpit. Du öffnest es unter „${D.learn}“ mit „${D.openCockpit}“. Was du kannst, ist dort auf deiner Lernkarte grün. Ein Lob im Chat allein ist kein Beleg.`,
+            'Meldet der Coach einen Fehler beim Speichern, lass ihn deinen Stand prüfen und noch einmal speichern.',
+          ],
+        },
+        {
+          id: 'paper',
+          question: 'Kann ich auf Papier rechnen?',
+          answer: [
+            'Ja, so ist es gedacht. Mach ein Foto von deiner Lösung und schick es dem Coach im Chat. In der Claude-App geht das direkt mit der Kamera deines Handys.',
+            'Namen, Adressen und andere persönliche Angaben gehören nicht auf das Foto.',
+          ],
+        },
+        {
+          id: 'voice',
+          question: 'Kann ich mit dem Coach sprechen?',
+          answer: [
+            'Mit Claude ja: Voice Mode gibt es im Browser und in der App. Auf Deutsch ist er bei Anthropic noch in der Beta. Stockt die Stimme, warte kurz. Nach unserer Erfahrung spricht Claude dann weiter.',
             chatGptDirectoryUrl
-              ? 'Für ChatGPT muss dein Konto das Plugin SkillPilot Coach unterstützen. In einer Organisation kann dafür eine Freigabe nötig sein. Die Einrichtungsübersicht erklärt die Zugänge und Altersgrenzen aller Anbieter.'
-              : 'Die Claude-Beta läuft weiter. Für den ChatGPT-Desktop-Betatest muss dein Konto die Plugin-Einrichtung über einen Git-Marketplace unterstützen; der Tarif allein garantiert das nicht. Gemini benötigt einen freigeschalteten Testzugang sowie Custom Apps und Skills. Die Einrichtungsübersicht erklärt die Voraussetzungen und Altersgrenzen der Anbieter.',
-          ],
-          link: { href: '/faq/coach-setup', label: 'Zugang und Voraussetzungen ansehen' },
-        },
-        {
-          id: 'session-duration',
-          question: 'Wie lange kann ich einen SkillPilot-Chat verwenden?',
-          paragraphs: [
-            'Eine über „Lernen starten“ erzeugte Lernsession ist 24 Stunden gültig. Danach bleibt der Chat lesbar, aber für weitere Zugriffe auf deinen Lernstand brauchst du eine neue Lernsession.',
-            'Bei Gemini benötigen Lernzugriffe noch mindestens eine Stunde Restlaufzeit. Bereite deshalb nach spätestens 23 Stunden eine neue Gemini-Lernsession vor. Die kürzere App-Verbindung erneuerst du zusätzlich wie im Gemini-Abschnitt beschrieben.',
-            'Wähle dann in SkillPilot erneut „Lernen starten“ und beginne einen neuen Chat. Teile die vorbereitete Startnachricht und deinen Lernchat nicht mit anderen Personen.',
+              ? `Mit ChatGPT auch: ${D.directoryChat.speak}`
+              : 'In ChatGPT Desktop haben wir das Sprechen erst ausprobiert. Dort lernst du am besten im Textchat.',
           ],
         },
         {
-          id: 'saved-progress',
-          question: 'Woran sehe ich, ob mein Lernziel gespeichert wurde?',
-          paragraphs: [
-            'Prüfe deinen Lernstand im SkillPilot-Cockpit. Eine lobende oder überzeugende Antwort des Coaches allein ist kein Beleg dafür, dass das Speichern funktioniert hat.',
-            'Meldet der Coach einen Fehler beim Speichern, lass ihn den aktuellen Stand prüfen und den Abschluss bei Bedarf erneut speichern. Ist die Lernsession abgelaufen, starte in SkillPilot eine neue. Bleibt der Fehler bestehen, melde uns das Lernziel und die Fehlermeldung – ohne Zugangsdaten oder die vorbereitete Startnachricht.',
+          id: 'cards-and-exams',
+          question: 'Wie funktionieren Karteikarten und Prüfungen?',
+          answer: [
+            'Beides machst du im Chat.',
+            [
+              { lead: 'Karteikarten', text: 'Du bekommst eine Karte, sobald du die Lernziele geschafft hast, zu denen sie gehört. Üben kannst du sie sofort, geprüft wird sie frühestens am nächsten Tag. So zählt, was wirklich hängen geblieben ist. Eine bestandene Karte kommt nicht wieder. Im Cockpit heißen sie manchmal „Lernkarten“.' },
+              { lead: 'Prüfungen', text: 'Sie laufen wie eine Klassenarbeit. Du siehst alle Aufgaben auf einmal, arbeitest ohne Hilfe und gibst einmal ab. Erst dann bewertet der Coach deine Lösung und bespricht sie mit dir. Nicht bestanden? Du kannst die Prüfung beliebig oft wiederholen, und ein Fehlversuch wird nicht gespeichert.' },
+            ],
           ],
         },
         {
-          id: 'photo-upload',
-          question: 'Kann ich eine handschriftliche Aufgabe fotografieren?',
-          paragraphs: [
-            'Ja. In Claude kannst du Fotos deiner Rechnung, eines Diagramms oder eines handschriftlichen Lösungswegs hochladen oder direkt die Kamera in der Claude-App nutzen. Am praktischsten geht das mit dem Handy.',
-            'Schneide Namen, Adressen und andere persönliche Angaben vorher aus dem Bild heraus oder verdecke sie. Lade keine Zeugnisse, Passwörter oder vertraulichen Unterlagen hoch.',
-            'Die Unterhaltung und das Bild bleiben beim jeweiligen Chat-Anbieter; SkillPilot erhält über den Coach keine Chattexte oder Fotos, sondern nur die vorgesehenen strukturierten Lernstandsdaten.',
-          ],
-        },
-        {
-          id: 'ask-to-improve',
-          question: 'Was mache ich, wenn ich etwas nicht lesen oder verstehen kann?',
-          paragraphs: [
-            'Sag es dem Coach direkt. Bitte um eine einfachere Erklärung, kleinere Schritte oder ein Beispiel. Nachfragen gehört zum Lernen und zählt nicht als falsche Antwort.',
-            'Wird eine Formel als merkwürdiger Text mit Zeichen wie \\[ oder \\cdot angezeigt, bitte den Coach, sie als normalen Text oder schrittweise neu zu schreiben. Prüfe danach kurz, ob Zahlen und Vorzeichen stimmen.',
-          ],
-          bullets: [
-            '„Erklär mir diesen Schritt bitte langsamer.“',
-            '„Zeig mir ein einfaches Beispiel mit Zahlen.“',
-            '„Die Formel wird nicht richtig angezeigt. Schreib sie bitte noch einmal als normalen Text.“',
-          ],
-        },
-        {
-          id: 'disagree-with-coach',
-          question: 'Was mache ich, wenn der Coach etwas Falsches sagt oder schlecht erklärt?',
-          paragraphs: [
-            'Widersprich und begründe, was du für falsch hältst. Eine flüssige Erklärung ist kein Beweis dafür, dass sie stimmt. Wenn deine Lösung zu Unrecht als falsch bewertet wird, zeige deinen Rechenweg und bitte um erneute Prüfung.',
-            'Sag auch, wenn der Coach zu schnell ist oder dir die Lösung zu früh verrät. Ein begründeter Widerspruch schadet deinem Lernstand nicht.',
-            'Im Cockpit wird dein aktuelles Lernziel automatisch angezeigt. Wähle dort „Feedback zu diesem Lernziel“. Hier kannst du auch beschreiben, wenn sich der Coach deiner Meinung nach nicht richtig verhält – etwa schlecht erklärt, falsch bewertet oder zu schnell vorgeht.',
-            'Beschreibe das Problem in eigenen Worten. Übernimm keine Chattexte, Startnachrichten oder persönlichen Angaben in dein Feedback.',
-          ],
-          bullets: [
-            '„Rechne den Schritt bitte noch einmal nach.“',
-            '„Ich habe anders gerechnet. Prüf bitte, ob mein Weg auch gilt.“',
-            '„Verrat mir die Lösung bitte noch nicht, gib mir nur einen Tipp.“',
+          id: 'disagree',
+          question: 'Der Coach ist zu schnell oder liegt falsch. Was mache ich?',
+          answer: [
+            'Sag es ihm. Nachfragen und Widersprechen gehören zum Lernen und schaden deinem Lernstand nicht. Schreib zum Beispiel:',
+            [
+              { text: '„Erklär mir diesen Schritt bitte langsamer.“' },
+              { text: '„Gib mir nur einen Tipp, noch nicht die Lösung.“' },
+              { text: '„Ich habe anders gerechnet. Gilt mein Weg auch?“' },
+            ],
+            `KI macht Fehler. Bleibst du unsicher, frag deine Lehrkraft. Den Fehler meldest du uns im Cockpit mit „${D.giveFeedback}“.`,
           ],
         },
       ],
     },
+    {
+      id: 'data',
+      title: 'Deine Daten',
+      questions: [
+        {
+          id: 'stored-data',
+          question: 'Was speichert SkillPilot über mich?',
+          answer: [
+            'Vor allem deinen Kurs, deine Ergebnisse, deine Karteikarten, deine Lernpläne und wann du SkillPilot zuletzt genutzt hast. Dazu kommen technische Daten zur Verbindung mit deinem Coach. All das gehört zu deiner SkillPilot-ID. Deinen Namen und deine E-Mail-Adresse brauchst du nicht anzugeben.',
+            'Deine Chats, Fotos und Sprachaufnahmen gehen nur an deinen KI-Anbieter, wir bekommen sie nicht. Ob er damit seine KI verbessern darf, stellst du in deinem Konto dort ein.',
+            'Von uns bekommt der Anbieter, was der Coach für den Unterricht braucht, zum Beispiel dein Lernziel und deinen Lernstand dazu. Deine SkillPilot-ID geben wir ihm nicht.',
+          ],
+          links: [{ label: D.privacy, to: '/privacy' }],
+        },
+        {
+          id: 'keep-private',
+          question: 'Was sollte ich für mich behalten?',
+          answer: [
+            'Deine SkillPilot-ID und deine Startnachricht. Wer die ID hat, kann deinen Lernstand öffnen und ändern. Mit der Startnachricht geht das bis zu 24 Stunden lang. Teile deshalb auch deinen Lernchat nicht, denn sie steht darin.',
+            'Die ID gehört in keinen Chat, dein Coach braucht sie nicht. Sie steht auch in der Datei, mit der du deinen Lernstand sicherst. Schick uns nichts davon, wenn du einen Fehler meldest.',
+          ],
+        },
+        {
+          id: 'delete-data',
+          question: 'Wie sichere oder lösche ich meinen Lernstand?',
+          answer: [
+            `Im Cockpit unter „${D.data}“. Dort kannst du deinen Lernstand als Datei sichern, aus einer Datei wiederherstellen oder zusammen mit deiner SkillPilot-ID löschen. Eine Löschung lässt sich nicht rückgängig machen.`,
+            'Nach 365 Tagen ohne Nutzung löschen wir ihn automatisch. Deine Chats löschst du selbst bei deinem KI-Anbieter.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'teaching',
+      title: 'Unterricht und Mitmachen',
+      questions: [
+        {
+          id: 'teachers',
+          question: 'Was gibt es für meinen Unterricht?',
+          answer: [
+            [
+              ...publicly<FaqPoint>(
+                { lead: D.teaching.comicsAction, text: 'zum Ausdrucken, mit einer Seite Hinweise für Lehrkräfte.' },
+                { lead: D.teaching.goalBookAction, text: 'als PDF, mit den Lernzielen eines Fachs.' },
+              ),
+              { lead: D.teaching.planningAction, text: 'mit Lernplänen für deine Klassen. Klassen und Entwürfe bleiben auf deinem Gerät. Gibst du einen Plan an Lernende weiter, bekommen sie eine eigene Kopie.' },
+            ],
+            ...publicly('Comics und Bücher öffnest du ohne Anmeldung.'),
+            'Zum Lernen mit dem Coach brauchen alle ein eigenes Konto beim KI-Anbieter und unter 18 die Zustimmung ihrer Eltern. Kläre das vorher mit deiner Schule.',
+            'Den Lernstand einzelner Lernender siehst du nur mit ihrer SkillPilot-ID. Sie öffnet den ganzen Lernstand. Nutze sie nur, wenn die Lernenden einverstanden sind, bei Minderjährigen auch ihre Eltern.',
+          ],
+          links: [{ label: D.teaching.title, to: '/#teaching' }],
+        },
+        {
+          id: 'licence',
+          question: 'Darf ich die Inhalte kopieren und verändern?',
+          answer: [
+            'Ja. Unsere eigenen Lerninhalte stehen unter CC BY 4.0. Du darfst sie kopieren, verändern und weitergeben. Lass dabei die Hinweise auf Urheber und Quellen stehen, verlinke die Lizenz und sag, was du geändert hast. Material von anderen behält seine eigene Lizenz.',
+            'Die Software ist Open Source unter Apache 2.0.',
+          ],
+          links: [{ label: 'SkillPilot auf GitHub', href: 'https://github.com/enpasos/skillpilot' }],
+        },
+        {
+          id: 'feedback',
+          question: 'Wo melde ich einen Fehler oder eine Idee?',
+          answer: [
+            `Am besten direkt am Lernziel: im Cockpit mit „${D.giveFeedback}“, oder ohne Anmeldung auf der Seite aller Fächer in drei Schritten: ${D.feedbackSteps.join(', ')}.`,
+            'Beschreibe in eigenen Worten, was dir aufgefallen ist, ohne Chattexte und persönliche Angaben. Alles andere kannst du uns per E-Mail schreiben.',
+          ],
+          links: [{ label: 'Alle Fächer', to: '/curricula' }, MAIL],
+        },
+      ],
+    },
   ],
-  moreInformation: {
-    title: 'Weitere Informationen',
-    text: 'Hier findest du Details zum Datenschutz und zu den Nutzungsbedingungen. Technische Probleme kannst du dem SkillPilot-Team melden.',
-    privacy: 'Datenschutz',
-    legal: 'Nutzungsbedingungen',
-    contact: 'support@skillpilot.com',
+  contact: {
+    title: 'Deine Frage ist nicht dabei?',
+    text: 'Schreib uns. Deine SkillPilot-ID und deine Startnachricht gehören nicht in die E-Mail.',
+    address: SUPPORT,
   },
 }
 
+const E = namesOf('en')
 const englishCopy: FaqViewCopy = {
   title: 'Frequently asked questions about SkillPilot',
-  subtitle: chatGptDirectoryUrl
-    ? 'Learn with Claude or ChatGPT and check the status of the controlled Gemini beta.'
-    : 'Learn with Claude, try ChatGPT Desktop, or check the status of the controlled Gemini beta test.',
-  reviewedLabel: 'Status: October 6, 2026',
-  recommendation: {
-    eyebrow: 'Join the learning',
-    title: chatGptDirectoryUrl
-      ? 'Claude, ChatGPT, and Gemini'
-      : 'Claude, ChatGPT Desktop, and Gemini',
-    paragraphs: [
-      'Start with Claude and help us improve the learning experience. The Claude app and voice mode also work in the ongoing beta.',
-      chatGptDirectoryUrl
-        ? 'For ChatGPT, choose your course in SkillPilot first. At coach selection, connect SkillPilot Coach in ChatGPT once.'
-        : 'You can also try the Windows beta for ChatGPT Desktop if your account supports the Git marketplace. Starting a learning session has been confirmed in a local Codex chat in the desktop app.',
-      'Gemini is being tried in a controlled beta test. Learning, saved progress, and continuation in new chats have been confirmed with one test account. Public access is not yet set up.',
-    ],
-    actionLabel: 'Start learning in SkillPilot',
-  },
+  subtitle: 'Short answers for learners, parents and teachers.',
+  reviewedLabel: 'As of January 2, 2027',
+  topicsLabel: 'Topics',
+  shortcutsLabel: 'Straight to the answer',
+  shortcuts: ['why-not-just-ai', 'next-test', 'cost', 'under-18', ...publicly('courses')],
   sections: [
     {
-      id: 'claude',
-      title: 'Learning with Claude',
-      intro: 'The current route for our ongoing beta test.',
+      id: 'about',
+      title: 'Getting to know SkillPilot',
       questions: [
         {
-          id: 'claude-start',
-          question: 'How do I get started with Claude?',
-          paragraphs: [
-            'Select “Learn now” on the SkillPilot home page and follow the Claude setup. Then start your learning session in SkillPilot and send the prepared start message in the new Claude chat.',
-            'We improve learning flows based on beta feedback. If something goes wrong, tell us the learning goal and the step that failed – without sharing your start message or full learning conversation.',
+          id: 'what-is-skillpilot',
+          question: 'What is SkillPilot?',
+          answer: [
+            'SkillPilot is your learning map with an AI coach. The map shows you all the learning goals of a course and the paths to them. Every step builds on what you can already do.',
+            'You learn in the chat: your coach explains, sets you problems to solve and looks at your solutions. SkillPilot remembers what you can do. So you always know what comes next.',
           ],
-          link: { href: '/plugins', label: 'Current Claude installation guide' },
+          links: publicly({ label: 'Watch a learning scene with the coach', to: '/coaching/en' }),
         },
         {
-          id: 'claude-app',
-          question: 'Can I use the Claude app?',
-          paragraphs: [
-            'Yes. SkillPilot also works in the Claude app in the ongoing beta. You do not have to switch to a browser as a general rule.',
-            'This describes our beta experience so far, not complete testing of every device and app version. If something fails on your device, please tell us the device, app version, and affected learning step.',
+          id: 'why-not-just-ai',
+          question: 'Why not just ask an AI?',
+          answer: ['An AI chat alone does not know what you can already do and what comes next. SkillPilot gives the coach your learning goal, your learning record, and fitting explanations and exercises. And it remembers your result, for the next chat too.'],
+        },
+        ...publicly<FaqQuestionCopy>({
+          id: 'courses',
+          question: 'Which courses are there?',
+          answer: [
+            [
+              { lead: 'University', text: `${E.university}.` },
+              { lead: 'Gymnasium (German secondary school)', text: `${E.school}. Each subject goes up to the Abitur, with a basic or an advanced course in the last years.` },
+            ],
+            'You can look at the learning map of every course without signing in. More subjects, types of school and degree programmes are being built.',
+            'Your coach starts in the language you have chosen on SkillPilot, English or German. You can ask it to go on in another one.',
+          ],
+          links: [{ label: 'Explore the learning map', to: PUBLIC_LEARNING_MAP_PATH }],
+        }),
+        {
+          id: 'curriculum',
+          question: 'Does the course match my curriculum?',
+          answer: [
+            'The Gymnasium courses are based on the official curricula of the German states. You name your state, and the topics you get depend on it. We add the steps you need to get from one topic to the next.',
+            'If your subject is not available for your state yet, you can choose the whole course without a particular state. SkillPilot is not an official service: your school tells you what comes up in your exam.',
           ],
         },
-        {
-          id: 'claude-voice',
-          question: 'Can I learn with Claude in voice mode?',
-          paragraphs: [
-            'Yes. Voice mode works in the ongoing Claude beta. The spoken response occasionally pauses; wait briefly when this happens. In our experience so far, Claude then resumes speaking.',
-            'If an image or flashcard does not appear in voice mode, this workaround currently helps: briefly turn voice mode off and reload the same chat. Once the image or flashcard is visible, you can turn voice mode back on.',
-            'If it does not resume, you can continue in text chat. Check the SkillPilot cockpit to see whether a learning goal was saved – a spoken success message alone does not confirm that.',
+        ...publicly<FaqQuestionCopy>({
+          id: 'quality',
+          question: 'How well is the content checked?',
+          answer: [
+            'The levels M0 to M9 show how far a course has been checked. M9 is the highest. The checks ask, for example, whether the learning goals are correct, whether their order works out and whether the path works in the chat with the coach.',
+            'AI models do most of these checks. Whoever built a part does not check it. Whether you learn well with it shows only in practice. That is why SkillPilot is still in beta, and why your feedback counts.',
           ],
-        },
+          links: [{ label: E.levels, to: '/curricula#levels' }],
+        }),
         {
-          id: 'claude-voice-formulas',
-          question: 'What can I do if formulas are not displayed correctly in voice mode?',
-          paragraphs: [
-            'In voice mode, Claude may show formulas as raw text, for example with dollar signs and backslashes. When this happens, briefly turn voice mode off and on again. In our experience so far, the formulas are then displayed correctly.',
-            'Claude renders the formulas in the chat. We have reported this behavior to Anthropic. If turning voice mode off and on again does not help, you can continue in text chat.',
+          id: 'cost',
+          question: 'What does SkillPilot cost?',
+          answer: [
+            'SkillPilot is free. You only pay what your AI provider charges:',
+            [
+              { lead: 'Claude', text: 'You need a Claude Pro subscription. According to Anthropic it costs 20 US dollars a month plus tax, and less if you pay yearly. We have not checked free Claude accounts yet.' },
+              chatGptDirectoryUrl
+                ? { lead: 'ChatGPT', text: 'That depends on your account. It has to support the SkillPilot Coach plugin.' }
+                : { lead: 'ChatGPT Desktop', text: 'That depends on your account. In the app, “Plugins” and then “Add” has to offer “Add marketplace”.' },
+            ],
           ],
-        },
-        {
-          id: 'continue-on-phone',
-          question: 'Can I continue a Claude chat on my phone?',
-          paragraphs: [
-            'Using the same Claude account, open the same existing chat on the other device, for example in the Claude app. Your SkillPilot learning session remains usable within its 24 hours of validity.',
-            'For example, you can start on your computer and later upload a photo of your work to the same chat using your phone camera.',
-          ],
+          links: [{ label: 'Prices of Anthropic', href: CLAUDE_PRICES }],
         },
       ],
     },
-    chatGptDirectoryUrl ? chatGptHelp('en') : {
-      id: 'chatgpt',
-      title: 'Learning with ChatGPT',
-      intro: 'Desktop beta through the Git marketplace, if your account supports this plugin setup.',
+    {
+      id: 'start',
+      title: 'Getting started',
       questions: [
         {
-          id: 'chatgpt-work',
-          question: 'Which section of ChatGPT Desktop supports the plugin?',
-          paragraphs: [
-            'Start in SkillPilot with “Start learning with ChatGPT”. SkillPilot opens a new chat in the Windows app with your start message. It must be set to “Codex” when you send (“Switch mode” → “Codex”). Select a local project and “This Computer”. You learn in the chat without using a terminal.',
-            'You can also open the marketplace from “Work”. Learning in Work is being tested separately and is still unconfirmed for this plugin version.',
+          id: 'requirements',
+          question: 'What do I need to get started?',
+          answer: [
+            'Paper, a pen and an AI coach. There are two ways at the moment, both in beta:',
+            [
+              { lead: 'Claude', text: 'with a Claude Pro subscription, from the age of 18. You learn in the browser or in the Claude app, also on your phone.' },
+              chatGptDirectoryUrl
+                ? { lead: 'ChatGPT', text: 'with the SkillPilot Coach plugin, from the age of 13, and under 18 with your parents’ permission. Your account has to support the plugin.' }
+                : { lead: 'ChatGPT Desktop', text: 'in the app for Windows, from the age of 13, and under 18 with your parents’ permission. Your account has to be able to add a marketplace there.' },
+            ],
           ],
-          link: { href: '/plugins#chatgpt-desktop', label: 'ChatGPT desktop installation guide' },
+          links: [{ label: E.compare, to: '/faq/coach-setup' }],
         },
         {
-          id: 'chatgpt-availability',
-          question: 'How do I start the ChatGPT desktop beta?',
-          paragraphs: [
-            'Open “Plugins” in ChatGPT Desktop and check whether “Add” offers “Add marketplace”. The ChatGPT guide under “Plugins” in SkillPilot gives the Git marketplace and the version for this beta test. When the marketplace offers that version, install or update “SkillPilot Coach”.',
-            'Then explicitly select “ChatGPT Desktop” as your coach and “Start learning with ChatGPT” in SkillPilot. SkillPilot opens a new local Codex chat with SkillPilot Coach selected and your start message already filled in. Send it there. Keep the start message private. A start message prepared for Claude does not work with ChatGPT.',
-            'An initial Windows test confirmed that local Codex could load and display the learning goal. When an update is available, update the marketplace and plugin, check the installed version, and start a fresh learning session.',
-            'SkillPilot has not been published in the public ChatGPT app directory. We cannot give a release date yet.',
-          ],
-          link: { href: '/plugins#chatgpt-desktop', label: 'ChatGPT desktop installation guide' },
-        },
-        {
-          id: 'chatgpt-app-voice',
-          question: 'Does the guidance about the Claude app and voice mode also apply to ChatGPT?',
-          paragraphs: [
-            'Start the current Windows beta in a local Codex text chat. Learning with voice mode and an initial learning image were tried in an earlier Work test. We are still checking the image sequence. Testing the current version in Work, the browser and the mobile app is separate.',
-            'We will separately check further learning features and session continuation for ChatGPT before publication. The experience with the Claude app and its voice mode still applies to Claude.',
+          id: 'under-18',
+          question: 'I am not 18 yet. Can I join in?',
+          answer: [
+            `Yes, from the age of 13 with ${chatGptDirectoryUrl ? 'ChatGPT' : 'ChatGPT Desktop on a Windows computer'}. In some countries you have to be older for it. Your parents or guardians have to agree, both to SkillPilot and to ChatGPT.`,
+            'Claude is for people aged 18 and over. That is Anthropic’s rule. Neither your parents’ permission nor their account changes it.',
+            ...publicly('You can look at the learning map of every course, the idea comics and the learning goal books at any age without signing in.'),
           ],
         },
         {
-          id: 'chatgpt-voice-flashcards',
-          question: 'Why do the flashcards disappear in ChatGPT in voice mode?',
-          paragraphs: [
-            'In voice mode, ChatGPT Desktop can hide the flashcards while the conversation is running. This comes from the way ChatGPT shows a spoken conversation; SkillPilot cannot currently prevent it.',
-            'Turn voice mode off for flashcard practice and practise the flashcards on the screen. What you have already rated stays saved. Afterwards you can turn voice mode back on and continue learning with the coach.',
+          id: 'first-steps',
+          question: 'How do I begin?',
+          answer: [`Select “${E.learn}”. You choose your course, get your SkillPilot ID and set up your coach once. Then you start learning and send the prepared start message in the chat. After a short introduction, you get your first problem.`],
+          links: [{ label: `${E.quickstart} with pictures`, to: '/quickstart/en' }],
+        },
+        {
+          id: 'skillpilot-id',
+          question: 'What is the SkillPilot ID?',
+          answer: [
+            'It is your key: with it you open your learning record on any device. You do not need an account with a name or an email address with us.',
+            `Keep it safe right at the start. “${E.saveId}” downloads it as a file with a password. Or copy it to a safe place, such as your password manager.`,
+            `On your next visit, select “${E.learn}” again. Under “${E.enterId}”, enter the ID or select “${E.loadId}”, and then “${E.continueLearning}”.`,
+          ],
+        },
+        {
+          id: 'lost-id',
+          question: 'I have lost my SkillPilot ID. What now?',
+          answer: [
+            `Is your SkillPilot tab still open? Then stay in it. Otherwise open “${E.learn}” in the browser you learned with: if you chose “${E.keptInBrowser}” there, it still knows the ID. The Cockpit shows it under “${E.data}”.`,
+            `Also look in your password manager, and in your downloads for the file “${SKILLPILOT_ID_FILE_NAME}”.`,
+            `Have you ever backed up your learning record as a file? The name of that file contains your ID, right after “${LEARNER_FILE_NAME}”.`,
+            'If you do not find the ID, we cannot restore your learning record. We do not know who an ID belongs to. You can begin with a new ID at any time.',
+          ],
+        },
+        {
+          id: 'change-course',
+          question: 'Can I change my course later?',
+          answer: [
+            `Yes. Under “${E.learn}” you can change your subjects, level or state, or choose another course. Your results stay saved.`,
+            `A course that you have set up before is listed under “${E.otherCourses}”. “${E.switchCourse}” brings it back. Only what is under way, such as an exam, ends with the change.`,
           ],
         },
       ],
     },
     {
-      id: 'gemini',
-      title: 'Learning with Gemini',
-      intro: 'Controlled beta test in Gemini web chat with one approved test account, an English Gemini interface, and US test access.',
+      id: 'coach',
+      title: 'Claude and ChatGPT',
       questions: [
         {
-          id: 'gemini-start',
-          question: 'What do I need for my own Gemini test?',
-          paragraphs: [
-            'Public SkillPilot beta access in Gemini is not yet set up. Your own controlled test needs a separately configured, reachable SkillPilot test connection. Deploying the backend alone does not provide this access.',
-            'You need approved SkillPilot test access as well as custom apps and Skills in your personal Google account. Both features currently require age 18 or over and Keep Activity enabled; custom apps also require US access and an English Gemini interface. Google is gradually rolling out these features. Selecting “Gemini (Beta)” in SkillPilot alone does not set up this access. The test with one account so far does not establish general availability or reliability.',
-            'Once your test connection is set up, connect the “SkillPilot” custom app and import the coaching Skill using the Gemini guide. Then select “Start Learning” → “Gemini (Beta)” and “Prepare learning with Gemini” in SkillPilot. Open a new Gemini chat, use “/” to select “skillpilot-coach-v1” and “@” to select the “SkillPilot” app. Then paste and send the complete prepared start message.',
-            'Use the message prepared specifically for Gemini. Do not share it with other people; it gives access to your private learning session.',
-            'The English Gemini interface does not determine the teaching language. The coach uses the language selected for your learning session in SkillPilot.',
+          id: 'claude',
+          question: 'How do I set up Claude?',
+          answer: [
+            `You do this once in the browser: when you start learning, choose “${E.claudeCoach}” and then “${E.setUpPlugin}”. The guide takes you through it step by step. Leave “Automatically sync” switched on, and Claude gets new versions by itself.`,
+            `Then go back to SkillPilot, select “${E.startClaude}” and send the prepared start message in the chat. You can learn with the same Claude account in the browser or in the Claude app.`,
           ],
-          link: { href: '/plugins#gemini', label: 'Gemini setup and beta requirements' },
+          links: [{ label: 'Guide for Claude', to: '/plugins#claude-plugin' }],
+        },
+        chatGptDirectoryUrl ? {
+          id: 'chatgpt',
+          question: 'How do I set up ChatGPT?',
+          answer: [
+            E.directory.guide,
+            `Then select “${E.directory.start}”, “${E.directoryChat.copy}” and “${E.directoryChat.openChat}”. ${E.directoryChat.send}`,
+          ],
+          links: [{ label: E.directory.openSetup, to: chatGptSetupPath }, { label: 'Windows beta of ChatGPT Desktop', to: '/plugins#chatgpt-desktop' }],
+        } : {
+          id: 'chatgpt',
+          question: 'How do I set up ChatGPT Desktop?',
+          answer: [
+            'You do this once in the ChatGPT app for Windows, under “Plugins”. The guide below takes you through adding, enabling and signing in. If “Add” does not offer “Add marketplace” there, your account does not support this way yet. You get new versions yourself in the same place.',
+            `Then select “${E.startChatGpt}” in SkillPilot. The app opens a new chat with your start message. Before you send it, switch the chat to “Codex” (“Switch mode” → “Codex”). Select “This Computer” and a local project, for example an empty folder.`,
+            'The coach is not available for ChatGPT in the browser or on the phone yet.',
+          ],
+          links: [{ label: 'Guide for ChatGPT Desktop', to: '/plugins#chatgpt-desktop' }, { label: 'Help if the sign-in button is missing', to: '/quickstart/en#learn-with-chatgpt-desktop-beta' }],
         },
         {
-          id: 'gemini-connection',
-          question: 'What helps if Gemini cannot access SkillPilot?',
-          paragraphs: [
-            'Check that the coaching Skill and “@SkillPilot” are selected in the chat. Explicitly select “@SkillPilot” again and ask Gemini to load your current learning record. One start attempt needed this reselection even though the app was already connected.',
-            'The app connection in the controlled beta test must be reconnected after at most one hour and after a restart of the test service. This is separate from your learning session’s validity. Reconnect “SkillPilot” and use the Gemini start message while it is still valid; prepare a new one if needed.',
-            'Check saved progress in the cockpit. Do not paste access credentials or copied learning-state data into the chat as a substitute.',
-          ],
-          link: { href: '/plugins#gemini', label: 'Check the Gemini connection' },
+          id: 'gemini',
+          question: 'Can I learn with Gemini?',
+          answer: [`Not yet. You see “${E.gemini}” among the coaches, but it works only with a test access that has been set up specially. There is no public access.`],
+          links: [{ label: 'Requirements for the test', to: '/plugins#gemini' }],
         },
         {
-          id: 'gemini-continuation',
-          question: 'Can I continue my Gemini learning progress in a new chat?',
-          paragraphs: [
-            'In the controlled test, two learning goals were saved, and each saved successor was loaded in a separate new Gemini chat. Check your progress in the SkillPilot cockpit.',
-            'In the new chat, select the coaching Skill with “/” and the “SkillPilot” app with “@” again, then send the same start message while the learning session has at least one hour remaining. The learning session expires after 24 hours, so prepare a new Gemini learning session through “Start Learning” after at most 23 hours. Saved learning progress is retained.',
+          id: 'no-connection',
+          question: 'The coach cannot get to my learning record. What helps?',
+          answer: [
+            [
+              { text: `Is your start message older than 23 hours? Get a new one in SkillPilot under “${E.learn}” and send it.` },
+              { text: 'Is the SkillPilot Coach plugin switched on and connected? Your AI provider shows it under “Plugins”.' },
+              { text: 'Does the start message belong to this provider? A message for Claude does not work in ChatGPT.' },
+              ...(chatGptDirectoryUrl ? [] : [{ text: 'Is the chat in ChatGPT Desktop set to “Codex”?' }]),
+            ],
+            'If that does not help, write to us and tell us what you see. Leave out your start message.',
           ],
+          links: [MAIL],
         },
         {
-          id: 'gemini-images',
-          question: 'How do I view learning-goal images in Gemini?',
-          paragraphs: [
-            'The tested Gemini web chat showed a direct link to the matching learning-goal image. Open that link to view the image. An image displayed directly in the conversation has not been observed so far.',
-            'A missing image in the chat alone does not tell you whether your learning goal was saved. Check your learning record in the cockpit for that.',
-          ],
-        },
-        {
-          id: 'gemini-app-voice',
-          question: 'Have the Gemini app, voice mode, and all learning features been tested?',
-          paragraphs: [
-            'The results so far come from Gemini web chat with one controlled test account. They do not yet confirm other accounts, the mobile Gemini app, or voice mode. Experience with Claude and ChatGPT does not automatically apply to Gemini.',
-            'Flashcards, Verified Recall, and exams still need their own tests in an actual Gemini chat. A successful learning start and saved goals do not establish these further features.',
+          id: 'voice-display',
+          question: 'Pictures, cards or formulas are missing in voice mode. What helps?',
+          answer: [
+            [
+              { lead: 'Picture or flashcard in Claude', text: 'Turn voice mode off and reload the same chat. As soon as you see the picture or the card, you can turn voice mode back on.' },
+              { lead: 'Formula in Claude', text: 'If it appears as raw text with dollar signs and backslashes, turn voice mode off and on again. We have reported this error to Anthropic.' },
+              { lead: 'Flashcards in ChatGPT Desktop', text: 'They disappear while the coach is speaking. Practise them with voice mode off. What you have already rated stays saved.' },
+            ],
+            'If it stays like that, go on in the text chat.',
           ],
         },
       ],
     },
     {
       id: 'learning',
-      title: 'Learning sessions, progress, and privacy',
-      intro: 'The essentials for everyday learning, whichever coach you use.',
+      title: 'Learning with the coach',
       questions: [
         {
-          id: 'provider-options',
-          question: 'Which account do I need to get started?',
-          paragraphs: [
+          id: 'next-test',
+          question: 'How do I prepare for my next test?',
+          answer: [
+            'Make the topic your learning focus. Your learning goals then come from there, even if you have not learned the topics before it yet.',
+            [
+              { lead: 'In the Cockpit', text: `Open it under “${E.learn}”. Expand the “${E.outline}” with the small arrows until you see your topic, and choose the circle at the end of its row. On a phone, swipe right from the left edge to bring up the outline.` },
+              { lead: 'In the chat', text: 'Write: “I want to change my learning focus. What can I choose?” After each choice, ask again: “What can I choose within it?” If your topic does not come up there, look for it in the Cockpit.' },
+            ],
+            `After the test, set the learning focus back to the whole subject. If you learn by a plan, turn off “${E.byPlan}” until then. Your teacher tells you what exactly the test covers.`,
+          ],
+        },
+        {
+          id: 'next-goal',
+          question: 'Who decides what I learn next?',
+          answer: [
+            'That is up to you. With Autopilot on, SkillPilot picks your next learning goal. With Autopilot off, the coach names the goals you are ready for, and you choose in the chat. If you learn by a plan, the suggestion comes from the plan, and Autopilot is paused for that time.',
+            `You can change both in the settings of the Cockpit: “${E.autopilot}” and “${E.byPlan}”.`,
+          ],
+        },
+        {
+          id: 'pause',
+          question: 'Can I take a break?',
+          answer: [
+            `At any time. Your start message is valid for about a day: 24 hours in Claude, 23 in ChatGPT. For that long you go on in the same chat. After that, get a new one under “${E.learn}”. What you have achieved stays saved.`,
+            'You can change the device on the way: begin on your computer and open the same Claude chat later in the Claude app, with the same Claude account.',
+          ],
+        },
+        {
+          id: 'saved',
+          question: 'How do I see that a learning goal is saved?',
+          answer: [
+            `In the Cockpit. You open it under “${E.learn}” with “${E.openCockpit}”. What you can do is green on your learning map there. Praise in the chat alone is no proof.`,
+            'If the coach reports an error while saving, have it check your record and save once more.',
+          ],
+        },
+        {
+          id: 'paper',
+          question: 'Can I work on paper?',
+          answer: [
+            'Yes, that is the idea. Take a photo of your solution and send it to the coach in the chat. In the Claude app you can do that directly with the camera of your phone.',
+            'Names, addresses and other personal details do not belong in the photo.',
+          ],
+        },
+        {
+          id: 'voice',
+          question: 'Can I talk to the coach?',
+          answer: [
+            'With Claude, yes: voice mode is there in the browser and in the app. In languages other than English it is still in beta at Anthropic. If the voice stalls, wait a moment. In our experience Claude then goes on speaking.',
             chatGptDirectoryUrl
-              ? 'Your ChatGPT account needs access to the SkillPilot Coach plugin. Your organization may need to approve it. The setup overview explains access and age limits for all providers.'
-              : 'The Claude beta continues. For the ChatGPT desktop beta, your account must support plugin setup through a Git marketplace; your plan alone does not guarantee that. Gemini requires approved test access as well as custom apps and Skills. The setup overview explains the providers’ requirements and age limits.',
-          ],
-          link: { href: '/faq/coach-setup', label: 'View access and requirements' },
-        },
-        {
-          id: 'session-duration',
-          question: 'How long can I use a SkillPilot chat?',
-          paragraphs: [
-            'A learning session created through “Start Learning” is valid for 24 hours. After that, the chat remains readable, but further access to your learning record requires a new learning session.',
-            'Gemini learning access requires at least one hour remaining. Prepare a new Gemini learning session after at most 23 hours. Renew the shorter app connection separately as described in the Gemini section.',
-            'Select “Start Learning” in SkillPilot again and begin a new chat. Do not share the prepared start message or your learning chat with other people.',
+              ? `With ChatGPT too: ${E.directoryChat.speak}`
+              : 'In ChatGPT Desktop we have only tried speaking so far. There it is best to learn in the text chat.',
           ],
         },
         {
-          id: 'saved-progress',
-          question: 'How can I tell whether my learning goal was saved?',
-          paragraphs: [
-            'Check your learning record in the SkillPilot cockpit. Praise or a convincing answer from the coach alone is not evidence that saving worked.',
-            'If the coach reports a saving error, ask it to check the current state and save the completion again if needed. If the learning session has expired, start a new one in SkillPilot. If the error persists, report the learning goal and error message – without access credentials or the prepared start message.',
+          id: 'cards-and-exams',
+          question: 'How do flashcards and exams work?',
+          answer: [
+            'You do both in the chat.',
+            [
+              { lead: 'Flashcards', text: 'You get a card as soon as you have achieved the learning goals it belongs to. You can practise it at once, and it is tested on the next day at the earliest. So what counts is what has really stuck. A card you have passed does not come back.' },
+              { lead: 'Exams', text: 'They run like a written test. You see all the problems at once, work without help and hand in once. Only then does the coach grade your solution and talk it through with you. Not passed? You can repeat the exam as often as you like, and a failed attempt is not saved.' },
+            ],
           ],
         },
         {
-          id: 'photo-upload',
-          question: 'Can I photograph a handwritten task?',
-          paragraphs: [
-            'Yes. In Claude, you can upload photos of your calculation, diagram, or handwritten solution, or use the camera directly in the Claude app. This is most convenient on your phone.',
-            'Crop out or cover names, addresses, and other personal information first. Do not upload report cards, passwords, or confidential documents.',
-            'The conversation and image stay with the chat service; SkillPilot does not receive chat text or photos through the coach, only the intended structured learning-state data.',
-          ],
-        },
-        {
-          id: 'ask-to-improve',
-          question: 'What should I do if I cannot read or understand something?',
-          paragraphs: [
-            'Tell the coach directly. Ask for a simpler explanation, smaller steps, or an example. Asking is part of learning and does not count as a wrong answer.',
-            'If a formula appears as odd text with characters such as \\[ or \\cdot, ask the coach to rewrite it as plain text or step by step. Then briefly check that the numbers and signs are correct.',
-          ],
-          bullets: [
-            '“Please explain that step more slowly.”',
-            '“Show me a simple example with numbers.”',
-            '“The formula is not displaying properly. Please write it again as plain text.”',
-          ],
-        },
-        {
-          id: 'disagree-with-coach',
-          question: 'What if the coach says something wrong or explains it badly?',
-          paragraphs: [
-            'Push back and explain what you think is wrong. A fluent explanation is not proof that it is correct. If your solution is incorrectly marked wrong, show your working and ask for another check.',
-            'Also say when the coach is too fast or gives away the answer too soon. Disagreeing with good reasons does not hurt your learning record.',
-            'The cockpit automatically shows your current learning goal. Select “Give feedback on this learning goal” there. You can also describe when, in your opinion, the coach is not behaving appropriately – for example, explaining poorly, assessing incorrectly, or moving too fast.',
-            'Describe the problem in your own words. Do not copy chat text, start messages, or personal information into your feedback.',
-          ],
-          bullets: [
-            '“Please redo that calculation.”',
-            '“I worked it out differently. Please check whether my approach also holds.”',
-            '“Please do not give away the solution yet, just a hint.”',
+          id: 'disagree',
+          question: 'The coach is too fast or gets something wrong. What do I do?',
+          answer: [
+            'Tell it. Asking and disagreeing are part of learning and do not harm your learning record. You could write:',
+            [
+              { text: '“Please explain this step more slowly.”' },
+              { text: '“Just give me a hint, not the solution yet.”' },
+              { text: '“I worked it out differently. Is my way right too?”' },
+            ],
+            `AI makes mistakes. If you are still unsure, ask your teacher. You report the error to us in the Cockpit with “${E.giveFeedback}”.`,
           ],
         },
       ],
     },
+    {
+      id: 'data',
+      title: 'Your data',
+      questions: [
+        {
+          id: 'stored-data',
+          question: 'What does SkillPilot store about me?',
+          answer: [
+            'Above all your course, your results, your flashcards, your learning plans and when you last used SkillPilot. We also store technical data about the connection to your coach. All of it belongs to your SkillPilot ID. You do not have to give your name or your email address.',
+            'Your chats, photos and voice recordings go only to your AI provider. We do not receive them. In your account there, you set whether it may use them to improve its AI.',
+            'From us the provider gets what the coach needs for teaching you, such as your learning goal and your learning record for it. We do not give it your SkillPilot ID.',
+          ],
+          links: [{ label: E.privacy, to: '/privacy' }],
+        },
+        {
+          id: 'keep-private',
+          question: 'What should I keep to myself?',
+          answer: [
+            'Your SkillPilot ID and your start message. Whoever has the ID can open and change your learning record. With the start message this works for up to 24 hours. So do not share your learning chat either, because the message is in it.',
+            'Never put the ID in a chat, your coach does not need it. It is also in the file that backs up your learning record. Send us none of this when you report an error.',
+          ],
+        },
+        {
+          id: 'delete-data',
+          question: 'How do I back up or delete my learning record?',
+          answer: [
+            `In the Cockpit under “${E.data}”. There you can save your learning record as a file, restore it from a file, or delete it together with your SkillPilot ID. A deletion cannot be undone.`,
+            'After 365 days without use, we delete it automatically. You delete your chats yourself with your AI provider.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'teaching',
+      title: 'Teaching and joining in',
+      questions: [
+        {
+          id: 'teachers',
+          question: 'What is there for my lessons?',
+          answer: [
+            [
+              ...publicly<FaqPoint>(
+                { lead: E.teaching.comicsAction, text: 'to print, with a page of notes for teachers.' },
+                { lead: E.teaching.goalBookAction, text: 'as PDF, with the learning goals of a subject.' },
+              ),
+              { lead: E.teaching.planningAction, text: 'with learning plans for your classes. Classes and drafts stay on your device. When you pass a plan on to learners, they get a copy of their own.' },
+            ],
+            ...publicly('Comics and books open without an account.'),
+            'To learn with the coach, everybody needs an account of their own with the AI provider and, under 18, their parents’ permission. Check this with your school first.',
+            'You see the record of a single learner only with their SkillPilot ID. It opens the whole learning record. Use it only if the learners agree, and their parents too if they are minors.',
+          ],
+          links: [{ label: E.teaching.title, to: '/#teaching' }],
+        },
+        {
+          id: 'licence',
+          question: 'May I copy and change the content?',
+          answer: [
+            'Yes. Our own learning content is licensed under CC BY 4.0. You may copy, change and share it. Keep the notes on authors and sources, link to the licence and say what you have changed. Material by others keeps its own licence.',
+            'The software is open source under Apache 2.0.',
+          ],
+          links: [{ label: 'SkillPilot on GitHub', href: 'https://github.com/enpasos/skillpilot' }],
+        },
+        {
+          id: 'feedback',
+          question: 'Where do I report an error or an idea?',
+          answer: [
+            `Best right at the learning goal: in the Cockpit with “${E.giveFeedback}”, or without signing in on the page of all subjects in three steps: ${E.feedbackSteps.join(', ')}.`,
+            'Describe in your own words what you noticed, without chat text and personal details. You can send us everything else by email.',
+          ],
+          links: [{ label: 'All subjects', to: '/curricula' }, MAIL],
+        },
+      ],
+    },
   ],
-  moreInformation: {
-    title: 'More information',
-    text: 'Find details about privacy and the Terms of Use here. You can report technical problems to the SkillPilot team.',
-    privacy: 'Privacy',
-    legal: 'Terms of Use',
-    contact: 'support@skillpilot.com',
+  contact: {
+    title: 'Your question is not here?',
+    text: 'Write to us. Your SkillPilot ID and your start message do not belong in the email.',
+    address: SUPPORT,
   },
 }
 
-export const getFaqViewCopy = (language: LabelLanguage): FaqViewCopy => (
-  language === 'en' ? englishCopy : germanCopy
-)
+export const getFaqViewCopy = (language: LabelLanguage): FaqViewCopy => language === 'en' ? englishCopy : germanCopy

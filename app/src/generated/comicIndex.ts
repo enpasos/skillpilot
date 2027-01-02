@@ -4440,6 +4440,96 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/planck/p1-boltzmann-faktor/p1-05-tempoverteilung-geometrie-boltzmann.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fläche im Band: drei Faktoren! Modendichte mal Photon mal Besetzung",
+        "path": "/comics/planck/p2-drei-faktoren/spektrum-und-drei-faktoren",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-01-spektrum-und-drei-faktoren.de.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-01-spektrum-und-drei-faktoren.de.thumb.webp"
+      },
+      "en": {
+        "title": "Band Area: Three Factors! Mode Density Times Photon Times Occupation",
+        "path": "/comics/planck/p2-drei-faktoren/spektrum-und-drei-faktoren/en",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-01-spektrum-und-drei-faktoren.en.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-01-spektrum-und-drei-faktoren.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "760 Millionen Wellen im Mini-Würfel! Faktor 1: Modendichte $g(f) = 8\\pi f^2 / c^3$",
+        "path": "/comics/planck/p2-drei-faktoren/moden-zaehlen-modendichte",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-02-moden-zaehlen-modendichte.de.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-02-moden-zaehlen-modendichte.de.thumb.webp"
+      },
+      "en": {
+        "title": "760 Million Waves in a Tiny Cube! Factor 1: Mode Density $g(f) = 8\\pi f^2 / c^3$",
+        "path": "/comics/planck/p2-drei-faktoren/moden-zaehlen-modendichte/en",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-02-moden-zaehlen-modendichte.en.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-02-moden-zaehlen-modendichte.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum kein Ofen explodiert! UV-Katastrophe und Faktor 2: Portionen $E = h f$",
+        "path": "/comics/planck/p2-drei-faktoren/uv-katastrophe-und-energieportionen",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-03-uv-katastrophe-und-energieportionen.de.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-03-uv-katastrophe-und-energieportionen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Ovens Don't Explode! UV Catastrophe and Factor 2: Portions $E = h f$",
+        "path": "/comics/planck/p2-drei-faktoren/uv-katastrophe-und-energieportionen/en",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-03-uv-katastrophe-und-energieportionen.en.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-03-uv-katastrophe-und-energieportionen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c92e4564-a8b6-5575-9c86-ea8dc4ad8cea",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Woher kommt die $-1$ im Nenner? Faktor 3 per Münzwurf: $\\bar n = 1 / (e^x - 1)$",
+        "path": "/comics/planck/p2-drei-faktoren/mittlere-besetzung-muenzwurf",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-04-mittlere-besetzung-muenzwurf.de.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-04-mittlere-besetzung-muenzwurf.de.thumb.webp"
+      },
+      "en": {
+        "title": "Where Does the $-1$ Come From? Factor 3 via Coin Toss: $\\bar n = 1 / (e^x - 1)$",
+        "path": "/comics/planck/p2-drei-faktoren/mittlere-besetzung-muenzwurf/en",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-04-mittlere-besetzung-muenzwurf.en.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-04-mittlere-besetzung-muenzwurf.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "b1e269bc-bf33-5e37-82da-2229a4fb81ec",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Drei Faktoren vereint! Das Plancksche Strahlungsgesetz und sein Gipfel",
+        "path": "/comics/planck/p2-drei-faktoren/plancksches-gesetz-und-grenzfaelle",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-05-plancksches-gesetz-und-grenzfaelle.de.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-05-plancksches-gesetz-und-grenzfaelle.de.thumb.webp"
+      },
+      "en": {
+        "title": "Three Factors United! Planck's Radiation Law and Why It Peaks",
+        "path": "/comics/planck/p2-drei-faktoren/plancksches-gesetz-und-grenzfaelle/en",
+        "pdfPath": "/comics/planck/p2-drei-faktoren/p2-05-plancksches-gesetz-und-grenzfaelle.en.oer.pdf",
+        "thumbPath": "/comics/planck/p2-drei-faktoren/p2-05-plancksches-gesetz-und-grenzfaelle.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -4998,6 +5088,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/planck/p1-boltzmann-faktor",
       "en": "/comics/planck/p1-boltzmann-faktor/en"
+    },
+    "coursePaths": {
+      "de": "/comics/planck",
+      "en": "/comics/planck/en"
+    }
+  },
+  {
+    "unitId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+    "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+    "firstLanguage": "de",
+    "comicCount": 5,
+    "paths": {
+      "de": "/comics/planck/p2-drei-faktoren",
+      "en": "/comics/planck/p2-drei-faktoren/en"
     },
     "coursePaths": {
       "de": "/comics/planck",

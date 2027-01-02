@@ -525,12 +525,12 @@ const App: React.FC = () => {
         : 'Nutzungsbedingungen, rechtliche Hinweise, Lizenz und KI-Transparenz für SkillPilot.'
     const faqDescription =
       language === 'en'
-        ? 'Learning, setup, and troubleshooting with Claude, ChatGPT Desktop, and the controlled Gemini beta test.'
-        : 'Lernen, Einrichtung und Problemlösungen mit Claude, ChatGPT Desktop und dem kontrollierten Gemini-Betatest.'
+        ? 'Short answers about learning with SkillPilot: courses, cost, age, setting up the coach, your data and teaching.'
+        : 'Kurze Antworten rund ums Lernen mit SkillPilot: Kurse, Kosten, Alter, Coach einrichten, deine Daten und Unterricht.'
     const coachSetupDescription =
       language === 'en'
-        ? 'Compare SkillPilot access, age limits, setup, and test status for Claude, ChatGPT Desktop, and the controlled Gemini beta.'
-        : 'SkillPilot-Zugänge, Altersgrenzen, Einrichtung und Teststand für Claude, ChatGPT Desktop und die kontrollierte Gemini-Beta vergleichen.'
+        ? 'Which learning coach suits you? Account, age, cost, devices and features of Claude and ChatGPT Desktop side by side.'
+        : 'Welcher Lerncoach passt zu dir? Konto, Alter, Kosten, Geräte und Funktionen von Claude und ChatGPT Desktop nebeneinander.'
     const pluginCatalogDescription =
       language === 'en'
         ? 'Set up and update SkillPilot in Claude and ChatGPT Desktop; view setup for the controlled Gemini beta test.'
@@ -633,7 +633,7 @@ const App: React.FC = () => {
         title = `${t.startPage.footer.privacy} | ${baseTitle}`
         description = privacyDescription
       } else if (path === '/faq/coach-setup') {
-        title = `${language === 'en' ? 'Access options' : 'Zugang und Varianten'} | ${baseTitle}`
+        title = `${language === 'en' ? 'Compare access options' : 'Zugänge vergleichen'} | ${baseTitle}`
         description = coachSetupDescription
       } else if (path === '/plugins') {
         title = `${language === 'en' ? 'Learning coach plugin beta' : 'Lerncoach-Plugin-Beta'} | ${baseTitle}`
