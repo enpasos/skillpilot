@@ -1,103 +1,120 @@
 # Lernzielbücher: Build-Artefakte statt Git-Binärdateien
 
-Buildstand: 8. Oktober 2026. Die unten dokumentierte Historienbereinigung und
-die damalige QS-Pause beziehen sich auf die Prozessumstellung vom
-7. September 2026. Der aktuelle Katalog enthält zusätzlich die kanonische
-Wirtschaftsausgabe im Review-Modus; ihre Aufnahme behauptet weder M7 noch
-eine menschliche Freigabe oder Veröffentlichung.
+Die erste Hälfte beschreibt, woraus die Lernzielbücher entstehen und wie sie gebaut,
+geprüft und ausgeliefert werden. Die zweite Hälfte hält die einmalige Bereinigung der
+Git-Historie vom 7. September 2026 fest.
 
-## Quellen und Veröffentlichungen
+## Quellen und Veröffentlichung
 
-Die Quellen bleiben versioniert: kanonische Curricula, Kompositionsansichten,
-Quellenzuordnungen, Review-Ledgers, Visualisierungsquellen, Buchkonfigurationen
-und Renderer. Das geschlossene Buchregister definiert Mathematik, Physik,
-Chemie, Biologie und Wirtschaftswissenschaften. Historische fachliche Reviewbelege
-werden nicht gelöscht. Die Wirtschaftsausgabe umfasst die jeweils aktuellen
-curricularAtomic-Ziele, ohne aus den noch offenen regionalen Quellenprüfungen
-eine vollständige Geltungsmatrix abzuleiten. Aktuelle P-v2-Nachweise behalten
-ihren tatsächlichen Status; KI-Prüfungen ersetzen keine menschlichen Release-Gates.
+Ein Lernzielbuch ist die lesbare Fassung eines Kurses: jeder Baustein mit seiner Frage,
+seinen Lernzielen und seinen Aufgaben, in der Reihenfolge des Kurses. Es sagt nichts, was
+nicht schon an anderer Stelle steht. Versioniert sind deshalb nur die Quellen, aus denen
+auch Lernkarte und Coach entstehen:
 
-`app/public/lernzielbuch/` ist dagegen vollständig generiert und Git-ignoriert:
-fünf PDFs, fünf BookModels, fünf Originalquellen-Indizes, fünf Render-Manifeste,
-der gemeinsame Publikationsindex und ein rein technischer Build-Cachebeleg.
-Diese Dateien weder manuell bearbeiten noch mit `git add -f` einchecken.
-Die öffentlichen Buch- und PDF-URLs bleiben unverändert.
+- der Schnitt der Kurse, also die Kursansichten ohne Bundesland und
+  `scripts/config/canonical-course-<fach>.json`,
+- die kanonischen Curricula mit Lernzielen, Voraussetzungen und Aufgaben,
+- die Länderansichten und die geprüften Quellenzuordnungen, aus denen die Stellen in den
+  amtlichen Lehrplänen kommen,
+- die Bilder der Lernziele.
+
+Welche Bücher es gibt, steht allein in `app/src/utils/goalBookPublicationRegistry.ts`.
+Der Code liegt in `app/scripts/goalBooks/` (Build, Druck, Prüfung) und in
+`app/src/components/goalBook/` (Seiten). Ein PDF entsteht aus denselben Bestandteilen wie
+die Seite im Browser.
+
+`app/public/lernzielbuch/` ist vollständig generiert und Git-ignoriert:
+
+| Datei oder Ordner | Inhalt |
+|---|---|
+| `seiten/` | die Übersicht aller Bücher und zu jedem Buch Inhalt, Seiten, Lehrplanstellen und Suche |
+| `bilder/` | die Bilder der Lernziele in zwei Größen, zum Lesen und für den Inhalt |
+| `pdf/` | ein PDF für jede Klasse, jedes Halbjahr oder jeden Teil |
+| `index.json`, `<buch>.book-model.json` | die Texte, auf die sich eine Rückmeldung bezieht |
+
+Diese Dateien weder von Hand bearbeiten noch mit `git add -f` einchecken. Die CI weist sie
+zurück. Die Adresse `/lernzielbuch/<buch>.pdf`, unter der früher ein ganzes Fach als ein PDF
+lag, führt zum Buch.
 
 ## Bauen und prüfen
 
-Node gemäß `.nvmrc`, die gesperrten npm-Abhängigkeiten, Playwright Chromium,
-Poppler (`pdfinfo`, `pdftohtml`), Fontconfig (`fc-list`, `fc-match`) und
-Liberation Sans/Mono mit jeweils Regular, Bold, Italic und Bold Italic sind
-erforderlich. Das bestehende Druckprofil muss `Arial` auf **Liberation Sans**
-und `Courier New` auf **Liberation Mono** auflösen. Diese acht echten
-Schriftschnitte werden vor dem Rendern geprüft; Noto-, Regular- oder andere
-stille Fallbacks werden nicht akzeptiert. Die Fontdateihashes und die vollständige
-Layoutprüfung bleiben zusätzlich verbindlich, auch zwischen Liberation-Versionen.
-Unter Ubuntu die Werkzeuge/Fonts und Browser-Systemabhängigkeiten installieren:
+Nötig sind Node gemäß `.nvmrc`, die gesperrten npm-Abhängigkeiten, das dazugehörige
+Chromium von Playwright, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Fontconfig und
+Liberation Sans und Mono. Unter Ubuntu:
 
 ```bash
 cd app
 npm ci
 sudo apt-get install poppler-utils fontconfig fonts-liberation
 npx --no-install playwright install --with-deps chromium
-npm run build
+npm run build:goal-books
+npm run check:goal-books
 ```
 
-Der Anwendungsbuild erzeugt die Bücher vor TypeScript/Vite und prüft danach
-noch einmal die vollständige Publikation. Ein isolierter Buchbuild ist möglich:
+`npm run build` führt beide Schritte vor TypeScript und Vite aus. Für die Arbeit an den
+Büchern hat der Build Optionen, zum Beispiel `npm run build:goal-books -- --without-pdf`:
+
+| Option | Wirkung |
+|---|---|
+| `--without-pdf` | baut alles außer den PDFs, für die Arbeit an Seiten und Texten |
+| `--only <buch>` oder `--only <buch>/<teil>` | druckt nur dieses Buch oder diesen Teil |
+| `--again` | druckt auch, was sich nicht geändert hat |
+| `--at-once <zahl>` | so viele Drucke zugleich; ohne Angabe die halbe Zahl der Prozessoren, höchstens vier und einer je 2,2 GB freiem Arbeitsspeicher (so viel braucht das größte Heft) |
+| `--sources <repository>` | liest Lehrpläne und Bilder aus einem anderen Checkout |
+
+Die Seiten entstehen bei jedem Build neu, das dauert Sekunden. Ein Bild entsteht neu, wenn
+sich sein Original geändert hat. Ein PDF entsteht neu, wenn sich sein Inhalt, seine Bilder,
+der Code der Bücher oder die gesperrten Abhängigkeiten geändert haben; Zeitstempel zählen
+nicht. Was schon gemacht ist, steht in `bilder/bilder.json` und `pdf/druck.json`. Wird der
+Build unterbrochen, macht der nächste dort weiter. Dateien, die zu keinem Buch mehr gehören,
+entfernt der Build.
+
+Ein PDF wird mehrmals gedruckt, bis die Seitenzahlen im Inhalt stimmen. Eine Formel, die
+breiter ist als die Seite, bricht den Druck ab, denn der Browser würde sonst das ganze
+Dokument verkleinern.
+
+`check:goal-books` liest die fertigen Bücher: Jede Seite, jedes Bild und jedes PDF, das ein
+Buch nennt, ist da, und nichts anderes liegt im Ordner. Jedes PDF hat die angegebene
+Seitenzahl, das Format A4 und die Schrift Liberation Sans. Die Prüfsummen für Rückmeldungen
+stimmen. Die Prüfung verlangt also einen Build mit PDFs.
+
+Die Tests dazu:
 
 ```bash
-npm --prefix app run build:goal-books -- --force
-npm --prefix app run check:goal-book-publication
+npm --prefix app run test:goal-books        # Inhalt: jedes Lernziel und jede Aufgabe des Kurses, Formeln, Adressen
+npm --prefix app run test:goal-book-ui      # Oberfläche und Druckbild im Browser
 npm --prefix app run test:goal-book-pipeline
 ```
 
-Auch `feedback:validate` benötigt den zuvor erzeugten Publikationsindex und
-die BookModels. Auf einem frischen Checkout deshalb zuerst `build:goal-books`
-ausführen. Ein abweichender Render-Manifesthash wird bei Feedbackvergleichen
-weiterhin separat ausgewiesen; er bedeutet nicht automatisch eine fachliche
-Curriculumänderung.
+`test:goal-book-pipeline` prüft zusätzlich die Unterlagen, mit denen Lernziele begutachtet
+werden. `feedback:validate` braucht den Index und die Textmodelle. Auf einem frischen
+Checkout deshalb zuerst `npm --prefix app run build:goal-books -- --without-pdf` ausführen.
 
-Ohne `--force` dürfen nur inhaltsgeprüfte Ergebnisse wiederverwendet werden:
-aktuell rekonstruierte Modelle und Quellenindizes, Renderer, Lockfile,
-Chromium, Schriftumgebung und Werkzeuge müssen zur Cachebindung passen;
-zusätzlich werden sämtliche Ausgabedateien und die normale Publikationsprüfung
-kontrolliert. Zeitstempel oder die bloße Existenz einer PDF reichen nicht aus.
-Fehlende oder veränderte Artefakte werden neu gebaut, nicht durchgewunken.
-Unterscheidet sich ein neu gerendertes PDF samt Render-Manifest bei byte-gleichem
-Modell und byte-gleichen Originalquellen von der bisherigen Veröffentlichung nur im
-Erzeugungszeitpunkt (Chromiums Datumsangaben und der Digest der Gliederungsmarke),
-übernimmt der Build die bisherigen Bytes; die Publikationsprüfung prüft sie wie jedes
-andere Artefakt. Ein unverändertes Buch behält so über Neubauten hinweg seine Bytes.
+## CI und Server
 
-Alle registrierten Bücher entstehen zunächst in einem benachbarten Stagingverzeichnis.
-Erst nach erfolgreicher Prüfung aller Bücher wird die Veröffentlichung ersetzt.
-Ein Fehler erhält den vorherigen vollständigen Stand. Fremde Dateien und
-Symlinks im Zielverzeichnis werden nicht überschrieben. Nach einem abgebrochenen
-Prozess kann die leere Sperre `app/public/.lernzielbuch.build-lock` verbleiben;
-sie darf erst nach Prüfung, dass kein Buchbuild mehr läuft, entfernt werden.
+Die CI baut die Bücher einmal aus dem jeweiligen Checkout und gibt dieselben geprüften
+Dateien an die Frontend- und die Curriculum-Prüfung weiter. Es gibt keinen Rückgriff auf
+Downloads aus der Produktion und keinen Cache zwischen verschiedenen Läufen.
 
-Die CI erzeugt die Bücher einmal aus dem jeweiligen Checkout und übergibt
-dasselbe geprüfte Artefakt an Frontend- und Curriculum-Prüfung. Backendtests
-erhalten nur den kleinen Katalog mit den Modellen. Es gibt keinen Rückgriff
-auf Downloads aus Produktion und keinen ungebundenen jobübergreifenden Cache.
-Ein CI-Gate verhindert, dass Publikationen erneut in Git aufgenommen werden.
+Auf dem Server bleibt `app/public/lernzielbuch/` zwischen zwei Deployments liegen, deshalb
+druckt ein Deployment nur, was sich geändert hat. Unter Rocky Linux, RHEL oder Fedora zuvor
+`poppler-utils`, `fontconfig`, `liberation-sans-fonts` und `liberation-mono-fonts` sowie die
+zum Browser passenden Laufzeitbibliotheken installieren. Das Deployment prüft die Werkzeuge
+vor dem Git-Update und startet den Browser einmal vor dem Build. Ein anderes Chromium ist
+über `GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH` möglich. Dabei die Browserdatei selbst angeben,
+kein Startskript; auf einen vorhandenen Systembrowser weicht der Build nie still aus.
 
-## Gleiches Buch, neu gerenderte PDF
+## Rückmeldungen zu einer Buchseite
 
-BookModel-Digest, Ziel-/Seitenbindung und Quellen müssen reproduzierbar sein.
-PDF-Bytes können dagegen technische Erstellungsmetadaten enthalten. Deshalb
-erhält jeder Build einen passenden PDF- und Manifesthash; der alte PDF-Hash
-wird nicht künstlich weiterverwendet.
+Eine Rückmeldung nennt Buch, Ausgabe, Lernziel und die Prüfsummen des Textes, den die Person
+vor sich hatte. Das Backend liest dazu beim Start `index.json` und die Textmodelle und
+speichert jede neue Fassung als Nachweis. So lässt sich auch eine ältere Rückmeldung ihrem
+damaligen Text zuordnen.
 
-Die Feedbackregistry muss bei identischen Modellbytes und identischen
-öffentlichen Seiten einen anderen Render-Manifesthash akzeptieren. Ihr erster
-gespeicherter Snapshot einschließlich ursprünglichem Manifestfingerprint bleibt
-unverändert als Publikationsnachweis erhalten. Eine solche Wiederverwendung
-bescheinigt keine Identität der PDF-Dateibytes. Abweichende Modellbytes,
-Seitentexte, Fingerprints oder widersprüchliche gespeicherte Metadaten bleiben
-Fehler. Die sieben Feedback-Linkparameter und historische Buchbindungen ändern
-sich nicht; Klassen- und Lernendendaten sind von dieser Umstellung unberührt.
+Bleibt der Text gleich und ändert sich nur etwas daneben, etwa eine Lehrplanstelle oder ein
+Comic, dann bleibt das Textmodell gleich und allein die Prüfsumme der Seiten im Index ist neu.
+Das Backend akzeptiert das und behält seinen ersten Nachweis. Ein anderer Text unter
+derselben Prüfsumme bleibt ein Fehler.
 
 ## Eng begrenzte Historienbereinigung
 
@@ -162,15 +179,4 @@ dann frischen Checkout oder einen ausdrücklich geprüften Reset verwenden.
 Diese Migration ist bewusst kein automatischer Bestandteil von `deploy.sh`.
 Der laufende Dienst wird für die Git-Bereinigung nicht neu gestartet.
 
-Danach gilt wieder der [normale Deploymentprozess](deployment.md). Auf
-Rocky/RHEL/Fedora zuvor `poppler-utils`, `fontconfig`, `liberation-sans-fonts`
-und `liberation-mono-fonts` sowie die zum Browser passenden Laufzeitbibliotheken
-bereitstellen. Alternativ dürfen die vollständigen, verifizierten Liberation-
-Schriftdateien samt Lizenz als reguläre Benutzerfonts installiert werden;
-anschließend `fc-cache -f` ausführen und die acht Auflösungen prüfen. Keine
-Schriftdateien aus unkontrollierten Downloads verwenden. Das Deployment installiert
-gesperrte npm-Abhängigkeiten und deren Chromium-Version und prüft den echten
-Browserstart vor dem Build. Ein bewusst gewählter alternativer Chromium-Pfad
-ist über `GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH` möglich und Teil der Cachebindung.
-Dabei die tatsächliche Browser-Binärdatei angeben, keinen Shell-Wrapper;
-es gibt keinen stillen Systembrowser-Fallback.
+Danach gilt wieder der [normale Deploymentprozess](deployment.md).

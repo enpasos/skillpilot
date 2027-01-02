@@ -12,7 +12,7 @@ import { TEACHER_COURSE_PLAN_STORAGE_KEY, type TeacherCoursePlan } from '../src/
 import type { ActivateLearnerLearningPlansRequest, SaveLearnerLearningPlanRequest } from '../src/learnerLearningPlanTypes'
 import type { ClassSession } from '../src/trainerTypes'
 import { convertLearningGoal } from '../src/goalTypes'
-import { GOAL_BOOK_PUBLICATION_REGISTRY, goalBookDefinitionForLanguage, goalBookRoute } from '../src/utils/goalBookPublicationRegistry'
+import { GOAL_BOOKS, goalBookDefinitionForLanguage, goalBookRoute } from '../src/utils/goalBookPublicationRegistry'
 import {
   getTeacherCoursePlanStorageId,
   teacherCoursePlanStoragePrefixForClass,
@@ -850,7 +850,7 @@ const verifyGoalBookLink = async (browser: Browser, baseUrl: string, language: '
     assertJsonEqual([await link.getAttribute('href'), await link.getAttribute('target')], [address, null], `the goal links its place in the ${language} edition, in this tab`)
     const courseAddress = page.url()
     await link.click()
-    await page.getByTestId('goal-book-shell').waitFor()
+    await page.getByTestId('goal-book').waitFor()
     const { pathname, search, hash } = new URL(page.url())
     assertJsonEqual([`${pathname}${search}${hash}`, context.pages().length], [address, 1], 'the public book opens in this tab')
     await page.getByRole('link', { name: words.back, exact: true }).click()
@@ -926,13 +926,12 @@ const verifyTwoTabs = async (browser: Browser, baseUrl: string) => {
 }
 
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
-for (const definition of GOAL_BOOK_PUBLICATION_REGISTRY) {
+for (const definition of GOAL_BOOKS) {
   const asUiGoal = (raw: object, landscape: string = definition.landscapeId) => convertLearningGoal(raw as Parameters<typeof convertLearningGoal>[0], { landscapeId: landscape })
   const atomicGoal = goal(firstGoalId, 'Kräfte beschreiben')
-  // A course in two languages links the edition of the interface language; an unlisted edition is never offered.
+  // A course in two languages links the edition of the interface language.
   const edition = goalBookDefinitionForLanguage(definition.landscapeId, definition.language)!
-  assert(definition.listed === false ? edition.bookId !== definition.bookId : edition.bookId === definition.bookId,
-    'the language lookup offers every listed edition and no unlisted one')
+  assert(edition.bookId === definition.bookId, 'the language lookup offers every edition')
   assert(goalBookPath(asUiGoal(atomicGoal), definition.language) === `${goalBookRoute(edition.bookId)}#goal-${firstGoalId}`,
     'compatible ordinary atoms link to the exact registered public book route')
   for (const [what, other] of Object.entries({

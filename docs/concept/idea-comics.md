@@ -14,7 +14,7 @@ Inside SkillPilot a comic stands at its goal:
 | --- | --- |
 | Learning map | A small comic mark on the goal's box. It is a hint and no link; the box opens the goal as before. |
 | Goal card | The comic with its preview image and the printable sheet |
-| Goal book | On the goal's page, in the PDF and in the web view: the comic's title linking its page, the printable sheet, and the page address printed for readers on paper. The book shows no comic image. |
+| Goal book | At its goal, on the page of the building block and in the PDF: the comic's title linking its page, the printable sheet, and in the PDF the page address for readers on paper. The book shows no comic image. |
 
 An overview of all comics of a unit or building block belongs on the public comic pages, not into the map or the goal card.
 

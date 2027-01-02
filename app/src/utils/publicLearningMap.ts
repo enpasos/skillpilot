@@ -40,6 +40,9 @@ type SchoolCourse = { landscapeId: string; course: SchoolLevel }
 
 /** The name of a subject that has a course here. */
 export const schoolSubjectTitle = (landscapeId: string, language: Language): string | undefined => SCHOOL_SUBJECTS[landscapeId]?.[language]
+/** The name of a school subject or of a course outside the school. */
+export const courseName = (landscapeId: string, language: Language): string | undefined =>
+  schoolSubjectTitle(landscapeId, language) ?? UNIVERSITY_COURSES.find(course => course.landscapeId === landscapeId)?.title[language]
 /** The levels of a school subject, each as the setup stores it. */
 export const schoolLevels = (language: Language) => (Object.keys(SCHOOL_COURSES) as SchoolLevel[])
   .map(id => ({ id, title: SCHOOL_COURSES[id].title[language] as string, stage: SCHOOL_COURSES[id].stage as string, profile: SCHOOL_COURSES[id].filterId as string | undefined }))

@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Browser } from 'playwright'
 import { startViteTestServer } from './viteTestServer'
 import { goalBookFeedbackUrl, type GoalBookFeedbackLinkBinding } from '../src/utils/goalBookFeedback'
+import { GOAL_BOOK_EDITION, goalBookRoute } from '../src/utils/goalBookPublicationRegistry'
 
 const assert = (condition: unknown, message: string): asserts condition => {
   if (!condition) throw new Error(message)
@@ -21,7 +22,7 @@ const visualizationAlt = 'Rationale Zahlen sind auf einer Zahlengeraden eingeord
 const binding = new URLSearchParams({
   bookId: 'de-gym-mathematik-bundesweit',
   goalId,
-  edition: 'curricular-atomic-v1',
+  edition: GOAL_BOOK_EDITION,
   goalFingerprint,
   pageFingerprint,
   bookDigest,
@@ -32,7 +33,7 @@ const binding = new URLSearchParams({
 const linearAlgebraBinding: GoalBookFeedbackLinkBinding = {
   bookId: 'us-linear-algebra-mit-1806-aligned',
   goalId: '5ea8daa5-6479-510d-9c4d-ba48d7635f63',
-  edition: 'unit-chapters-v1',
+  edition: GOAL_BOOK_EDITION,
   goalFingerprint,
   pageFingerprint,
   bookDigest,
@@ -102,7 +103,7 @@ try {
           goalFingerprint,
           pageFingerprint,
           bookId: matchesLinearAlgebra ? linearAlgebraBinding.bookId : 'de-gym-mathematik-bundesweit',
-          bookEdition: matchesLinearAlgebra ? linearAlgebraBinding.edition : 'curricular-atomic-v1',
+          bookEdition: matchesLinearAlgebra ? linearAlgebraBinding.edition : GOAL_BOOK_EDITION,
           bookDigest,
           locale: matchesLinearAlgebra ? 'en-US' : 'de-DE',
           scopeLabel: matchesLinearAlgebra ? 'Linear Algebra' : 'Lernzielbuch Mathematik – Gymnasium bundesweit',
@@ -186,7 +187,7 @@ try {
   assert(await page.getByText(goalId, { exact: true }).count() === 1, 'the exact public goal ID is visible')
   assert(
     await page.getByRole('link', { name: 'Lernzielbuch', exact: true }).getAttribute('href')
-      === `/lernzielbuch#goal-${goalId}`,
+      === `${goalBookRoute('de-gym-mathematik-bundesweit')}#goal-${goalId}`,
     'a direct learning-goal-book feedback link returns to its exact book goal',
   )
   assert(submissions.length === 0, 'loading the form does not submit feedback')

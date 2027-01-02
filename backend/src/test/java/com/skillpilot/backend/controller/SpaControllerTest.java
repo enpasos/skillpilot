@@ -3,6 +3,7 @@ package com.skillpilot.backend.controller;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -56,6 +57,22 @@ class SpaControllerTest {
         mockMvc.perform(get("/lernzielbuch"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("/index.html"));
+    }
+
+    @Test
+    void theFormerPdfOfAWholeBookLeadsToTheBook() throws Exception {
+        for (String book : new String[] {"de-gym-chemie-bundesweit", "us-linear-algebra-mit-1806-aligned"}) {
+            mockMvc.perform(get("/lernzielbuch/" + book + ".pdf"))
+                    .andExpect(status().isMovedPermanently())
+                    .andExpect(redirectedUrl("/lernzielbuch?book=" + book));
+        }
+    }
+
+    @Test
+    void theFilesOfABookStayWithTheStaticResourceHandler() throws Exception {
+        for (String file : new String[] {"index.json", "pdf/de-gym-chemie-bundesweit-8.de.pdf", "..pdf"}) {
+            mockMvc.perform(get("/lernzielbuch/" + file)).andExpect(status().isNotFound());
+        }
     }
 
     @Test

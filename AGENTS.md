@@ -286,10 +286,10 @@ criteria stand in the
 - **What a map may load.** A visitor loads the chosen course and nothing else.
   The catalogs of all subjects wait for the setup. The reasons of all goals,
   more than 30 MB per subject, wait until a goal card of this subject can be
-  seen. The server compresses scripts, styles, vector images and the curriculum
-  data (`server.compression` and `CurriculumDataCompressionFilter`). The
-  answers of the coach endpoints, of OAuth and of the learning record stay as
-  they are. Without these rules the way from the start page to one course map
+  seen. The server compresses scripts, styles, vector images, the curriculum
+  data and the pages of the goal books (`server.compression` and
+  `CurriculumDataCompressionFilter`). The answers of the coach endpoints, of
+  OAuth and of the learning record stay as they are. Without these rules the way from the start page to one course map
   loaded 198 MB (31 December 2026).
 - **The start page.** It answers in this order: what SkillPilot is (the story),
   how learning with it feels (the film beside "Jetzt lernen"), what there is to
@@ -691,10 +691,9 @@ Rules for every agent that adds or changes comics:
   goes with its goal through every cut and view; a building block has no
   comic of its own. Inside SkillPilot the comic stands at its goal: a small
   mark on the goal's box in the learning map (a hint, no link), the comic with
-  its preview in the goal card, and on the goal's page of the goal book (its
-  title linking the comic page, the printable sheet and the printed address,
-  no image; see edition `unit-chapters-v1`). There is no row of comics beside
-  the map. `scripts/comic_sets.py` refuses a comic without a goal and a goal
+  its preview in the goal card, and at the goal in the goal book (its title
+  linking the comic page, the printable sheet and, in the PDF, the printed
+  address, no image; §7.4). There is no row of comics beside the map. `scripts/comic_sets.py` refuses a comic without a goal and a goal
   with two comics.
 - **One manifest per unit.** `oer-handouts.json` beside the comic images is
   the only source of pages, sheets, sitemap, catalog and the application's
@@ -2500,10 +2499,10 @@ session). New optional fields: a rubric step's `descriptionEn`, a link's
 `titleEn`, `descriptionEn`, `altTextEn` and, for an image, `urlEn` with its own
 `reviewStatusEn` (`LandscapeService.localize`, the coach and the goal-book
 builder swap them like goal texts). An English image file never inherits the
-main file's approval: the coach and the Cockpit show it only with its own
-curated `reviewStatusEn`, the goal book only through its own QA record (goal,
-`language: "en"`, URL and asset digest), the asset check binds its copies, and
-otherwise the approved main image stays. Old package formats refuse what they
+main file's approval: the coach, the Cockpit and the goal book show it only
+with its own curated `reviewStatusEn`, the review model of §7.4 only through
+its own QA record (goal, `language: "en"`, URL and asset digest), the asset
+check binds its copies, and otherwise the approved main image stays. Old package formats refuse what they
 cannot carry (Product Owner, 30 November 2026): the curriculum package builder
 refuses a landscape whose links or rubric steps carry these English fields,
 naming field, goal and landscape; the lossless package successor, due before
@@ -5645,8 +5644,8 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   learning material binds and course units that do not cover their goals keep
   their own arrows. One pure function holds
   the rule (`app/src/utils/boardOrder.ts`) for the validator, the learner map
-  and the goal book, whose page order must be a linear extension of the order
-  on every board (`GBU-011`). For the Gymnasium the checks run as a report
+  and the review model of the goal book (§7.4), whose page order must be a
+  linear extension of the order on every board (`GBU-011`). For the Gymnasium the checks run as a report
   only (`npm --prefix app run report:board-order`). See Graph Definition §11.5.
 - **Unit validator (12 November 2026).** `npm --prefix app run
   validate:learning-units` enforces R1, R3 and R4 plus the declaration rules
@@ -6915,73 +6914,63 @@ Reference:
 
 ### 7.4 Learning-goal books and evidence review
 
-The first learning-goal book edition is a deterministic publication and review
-surface for ordinary technical atomic goals in reviewed learner-facing
-composition views. It is not a second curriculum source.
+A **learning-goal book** is the readable edition of one course: every building
+block with its question, what it needs, its goals with their pictures and its
+tasks, in the order of the course. It says nothing that does not stand
+elsewhere and is not a second curriculum source. The books were rebuilt in this
+form on the order of the Product Owner of 2 January 2027; before, a book held
+one goal per page in an order of its own.
 
-Rules:
+Rules for the books:
 
-* Build HTML and PDF from one shared, versioned BookModel.
-* Commit the curriculum, publication configuration, reviewed source bindings,
-  visualization sources and renderer, not the generated publications under
-  `app/public/lernzielbuch/`. `npm --prefix app run build:goal-books` generates
-  the registered PDFs (six books in
-  `app/src/utils/goalBookPublicationRegistry.ts`), BookModels, source indexes, render manifests and
-  publication index before application packaging. CI shares one verified
-  publication artifact across jobs; neither missing output nor a stale cache
-  may bypass the existing publication checks. See
+* Every registered course has exactly one book
+  (`app/src/utils/goalBookPublicationRegistry.ts`): the six school subjects in
+  their shared course without a Land, Linear Algebra and the course on Planck's
+  radiation law. Its pages follow the language of the reader.
+* Commit the sources and the code (`app/scripts/goalBooks/`,
+  `app/src/components/goalBook/`), never the generated files under
+  `app/public/lernzielbuch/`. `npm --prefix app run build:goal-books` writes
+  them and `check:goal-books` checks them before the application is packaged.
+  CI shares one checked artifact across jobs; neither missing output nor a
+  stale cache may bypass the check. See
   `docs/deploy/goal-book-build-and-history-cleanup.md`.
-* Include each eligible `target` goal exactly once and on exactly one complete
-  PDF page. Cluster and structure nodes provide chapter paths; memory,
-  orientation, practice/assessment, exam, and runtime-support nodes require
-  separate later edition contracts.
-* Show the full public **Lernziel-ID** on every goal page. Never confuse this
+* Page and PDF are drawn from the same data by the same components. A book is
+  read online; on paper it has one PDF for every grade, half-year or part,
+  because nobody prints a whole subject.
+* Every goal and every task of the course stands in its book exactly once, in
+  its building block. What a block needs from another block, part or subject is
+  named at the block and leads there.
+* A task shows its points and its pass mark, never its solution or its scoring
+  steps. No link in a book leads to material that a course names as a solution
+  or that marks itself as one.
+* A goal of a school subject shows which Länder have it and the passages of
+  their curricula, from the Land views and the reviewed mappings. A reader may
+  choose a Land. No text ranks the Länder.
+* A picture follows the rule of the Cockpit: only with a curated review status,
+  and its English file only with its own. The reviews so far were made with AI,
+  and every book says so on the screen and on paper.
+* A goal with an idea comic links it at its place (Product Owner, 18 December
+  2026): the comic's title leads to its page, a second link to its printable
+  sheet, and the PDF prints the page address; no comic image. Lecture passages
+  of somebody else stand with their provider and licence.
+* A PDF never clips, silently shrinks or leaves out anything. A formula or
+  table that is wider than the page stops the build and names its place. A link
+  in a PDF leads to its place in the same PDF or to skillpilot.com.
+* Show the full public **Lernziel-ID** at every goal. Never confuse this
   curriculum identifier with a learner's permanent SkillPilot ID.
-* Use a stable topological order that respects direct in-scope `requires`.
-  `contains` supplies chapter context and deterministic ordering preferences,
-  but never overrides a prerequisite edge.
-* Render direct `requires` and derived reverse-`requires` as checked links to
-  stable goal destinations. Broken, ambiguous, or missing destinations fail the
-  build.
-* Never clip, truncate, silently shrink, or continue a goal onto a second page.
-  A layout overflow names the affected goal and fails closed.
-* Edition `unit-chapters-v1` (Product Owner, 30 November 2026; model 1.2,
-  `contracts/goal-book/v1/goal-book-model-1.2.schema.json`; renderer
-  `app/scripts/goalBookUnitRenderer.ts`, render manifest v3) is the book of a
-  course whose own data declares every atomic goal in exactly one learning unit
-  (the learner map's test, fail-closed; never a list of courses). Its chapters
-  are the declared units at any depth in their `order`; a unit's promise and
-  opening introduce its chapter, then come the own goals a child unit requires,
-  the child units, and the remaining own goals. Understanding goals and
-  released assessments get a page each (covered goals, points, pass mark and
-  task, never the solution; a draft assessment gets none); decks wait for a
-  later edition. In this edition only, a goal or assessment page continues onto
-  as many A4 pages as its text needs, the image row on its first page only and
-  the title repeated as a running header ("continued"). The Gymnasium books keep
-  one page per goal. Linear Algebra is the first, registered in review mode in
-  two listed editions since 1 December 2026, the German
-  `us-linear-algebra-mit-1806-aligned-de` (the course's own locale) and the
-  English `us-linear-algebra-mit-1806-aligned`; the course tab opens the
-  edition of the interface language. Its lecture passages print with their
-  provider and licence and a derived notice that they are not part of the book.
-  A goal with an idea comic links it on its page (Product Owner, 18 December
-  2026), in the PDF and in the web view: the comic's title leads to its page
-  on skillpilot.com, a second link to its printable sheet, and the PDF prints
-  the page address; no comic image. The model carries it as `comic`, read
-  from the app's comic index in the book's language or else the comic's first
-  language, and the PDF check requires both links.
-  A chapter introduction also lists the sectioned practice links of its unit's
-  structure node, never a solution link: for the course its final review
-  (Lecture 34 and the problems of the 2010 final exam). No printed link leads
-  to a URL the course designates as a solution, and a link in a goal text or
-  task must be material the book prints with provider and licence; the notice
-  counts every printed link. A draft assessment gets no page and no page names
-  it; points may be fractional. Every unit keeps its chapter, also one with only
-  its introduction, and a goal of another subject links into that subject's
-  book in its edition. The publication gate binds the render manifest to the
-  model's figures and re-measures the narrowing of formulas and tables in the
-  rendering browser (Playwright's full Chromium, not its headless shell),
-  allowing one percentage point.
+* Feedback names the edition (`course-blocks-v1`) and the digest of the text
+  that the reader saw. Another order or another cut is another edition.
+
+Rules for the evidence review:
+
+* Expert and AI reviews read the **review model**, not the book: one page per
+  atomic goal with its evidence, built by `build:goal-book-model` from a
+  configuration in `app/scripts/config/goal-books/` and handed out by
+  `export:goal-book-review-bundle`. Its contract is
+  `contracts/goal-book/v1/`. It is written to `tmp/goal-books/` and never
+  published. Its pages follow a stable topological order that respects direct
+  in-scope `requires`; `contains` supplies chapters and never overrides a
+  prerequisite edge.
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.

@@ -92,7 +92,7 @@ The derivation is deterministic. Whether a text stays inside the context is a re
 | Memory cards | Each card’s understanding goals and their knowledge contexts bound its question and answer. |
 | Practice tasks and exams | The context of the assessment goal bounds the task, solution and rubric. |
 | Learning units | The knowledge context bounds the tools a task may use. R1–R5 of the contract in force separately determine recognition of own goals. The proposal for expert review would additionally review the overall judgement about the unit and its planning releases. |
-| Learning-goal book | The context of the goal bounds its page. |
+| Learning-goal book | A building block names what a learner needs first: the direct prerequisites of its goals from other building blocks. |
 | Coach | The core context describes the intended subject prerequisites. Personal recommendations use individual evidence including valid recognition under R1–R5. Separate planning release through passed unit versions belongs to the proposal for expert review. |
 {cols="30%,70%"}
 

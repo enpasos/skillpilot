@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadAnyGoalBookBuildInputs } from './goalBookModel'
 import { checkGoalBookSourceAtlasInputs } from './goalBookSourceAtlasInputs'
 import { testGoalBookSourceAtlasInputs } from './testGoalBookSourceAtlasInputs'
 import type { VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
@@ -50,13 +51,14 @@ export const testGoalBookInputIsolation = async (prerequisiteReductionContext?: 
     ['de-gym-chemistry-national-atlas', 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0'],
     ['de-gym-biology-national-atlas', '08a43a1b-d97e-522c-9dfa-c950a493364e'],
   ]) {
-    const config = await readJson(resolve(repoRoot, `app/scripts/config/goal-books/${configName}.json`))
+    const configPath = resolve(repoRoot, `app/scripts/config/goal-books/${configName}.json`)
+    const config = await readJson(configPath)
     const ledgerPath = resolve(repoRoot, config.semanticKindLedgerPath)
     assertBookOnlyPath(ledgerPath)
     const ledger = await readJson(ledgerPath)
     assert.equal(ledger.sourceLandscapeId, expectedLandscapeId)
     bookLandscapeIds.add(expectedLandscapeId)
-    const model = await readJson(resolve(repoRoot, config.outputPath))
+    const { model } = await loadAnyGoalBookBuildInputs(configPath, repoRoot, prerequisiteReductionContext)
     assert.equal(model.source.semanticKindLedgerPath, config.semanticKindLedgerPath)
     const { receipt } = checkGoalBookSourceAtlasInputs(`app/scripts/config/goal-books/${configName}.inputs.json`, repoRoot, prerequisiteReductionContext)
     assert.equal(receipt.bookId, config.bookId)

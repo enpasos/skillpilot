@@ -34,21 +34,18 @@ assert.equal(readinessPolicy.consumerSmokeRunner.sha256, sha256(runnerBytes),
 
 assert.deepEqual(Object.keys(unavailable).sort(), Object.keys(publication).sort(),
   'the adapter exposes every registry runtime export needed by linking before tree-shaking')
-assert.deepEqual(unavailable.GOAL_BOOK_PUBLICATION_REGISTRY, [],
-  'installed packages carry no repository publication definitions')
-assert.ok(Object.isFrozen(unavailable.GOAL_BOOK_PUBLICATION_REGISTRY))
-assert.equal(unavailable.DEFAULT_GOAL_BOOK_ID, '')
-assert.equal(unavailable.GOAL_BOOK_INDEX_URL, '')
+assert.deepEqual(unavailable.GOAL_BOOKS, [], 'installed packages carry no repository book definitions')
+assert.deepEqual([unavailable.GOAL_BOOK_EDITION, unavailable.MAX_GOAL_BOOK_DESCRIPTION_LENGTH], [publication.GOAL_BOOK_EDITION, publication.MAX_GOAL_BOOK_DESCRIPTION_LENGTH])
 
-for (const definition of publication.GOAL_BOOK_PUBLICATION_REGISTRY) {
+for (const definition of publication.GOAL_BOOKS) {
   assert.equal(publication.goalBookDefinitionById(definition.bookId), definition)
   assert.equal(publication.goalBookDefinitionByLandscapeId(definition.landscapeId),
-    publication.GOAL_BOOK_PUBLICATION_REGISTRY.find(({ landscapeId }) => landscapeId === definition.landscapeId),
+    publication.GOAL_BOOKS.find(({ landscapeId }) => landscapeId === definition.landscapeId),
     'the ordinary WebGUI retains its registered book definitions; a course in two languages resolves to its first edition')
   assert.match(publication.goalBookRoute(definition.bookId), /^\/lernzielbuch(?:\?book=|$)/u,
     'the ordinary WebGUI retains its public book routes')
 }
-for (const input of ['', 'unknown-package-goal', ...publication.GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(
+for (const input of ['', 'unknown-package-goal', ...publication.GOAL_BOOKS.flatMap(
   ({ landscapeId, bookId }) => [landscapeId, bookId],
 )]) {
   assert.equal(unavailable.goalBookDefinitionById(input), undefined,
@@ -57,16 +54,8 @@ for (const input of ['', 'unknown-package-goal', ...publication.GOAL_BOOK_PUBLIC
     'package mode never fabricates a repository book definition')
   assert.equal(unavailable.goalBookDefinitionForLanguage(input, 'de'), undefined,
     'package mode offers no edition for an interface language')
-  assert.throws(() => unavailable.goalBookRoute(input), /unavailable.*package-consumer/iu,
+  assert.throws(() => unavailable.goalBookRoute(input), /installed curriculum package has no learning goal books/u,
     'an accidental package-mode route call fails closed instead of navigating')
-}
-assert.deepEqual(unavailable.goalBookCourseTabs('de'), [], 'package mode lists no repository course tab')
-
-for (const builder of [unavailable.goalBookModelUrl, unavailable.goalBookPdfUrl, unavailable.goalBookRenderManifestUrl]) {
-  for (const definition of [...publication.GOAL_BOOK_PUBLICATION_REGISTRY, undefined]) {
-    assert.throws(() => Reflect.apply(builder, undefined, [definition]), /unavailable.*package-consumer/iu,
-      'every package-mode artifact URL builder rejects real and absent publication definitions')
-  }
 }
 
 const flattenPlugins = async (options: PluginOption[]): Promise<Plugin[]> => {
@@ -131,7 +120,7 @@ const adapterSource = await readFile(adapterPath, 'utf8')
 const transformed = await transformWithEsbuild(adapterSource, adapterPath, { loader: 'ts', sourcemap: false })
 assert.doesNotMatch(transformed.code, /goalBookPublicationRegistry/u,
   'the adapter type import must be erased, never reintroducing a runtime dependency')
-for (const { landscapeId, bookId } of publication.GOAL_BOOK_PUBLICATION_REGISTRY) {
+for (const { landscapeId, bookId } of publication.GOAL_BOOKS) {
   assert.ok(!transformed.code.includes(landscapeId) && !transformed.code.includes(bookId),
     'the adapter runtime contains neither repository curriculum IDs nor book IDs')
 }

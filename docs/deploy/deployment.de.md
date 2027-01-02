@@ -20,7 +20,7 @@ Service-Neustart. Neue Commits werden wie bisher direkt ausgerollt.
 Der explizite Aufruf mit `SKILLPILOT_SKIP_GIT_UPDATE=1` bleibt ohne diese
 Rückfrage, da er den bereits ausgewählten Arbeitsbaum verwendet.
 
-Der Produktionshost muss Poppler (`pdfinfo`, `pdftohtml`),
+Der Produktionshost muss Poppler (`pdfinfo`, `pdftotext`, `pdffonts`),
 Fontconfig (`fc-list`, `fc-match`) sowie Liberation Sans/Mono in allen vier
 Schnitten (Regular/Bold/Italic/Bold-Italic) für den Bau der Lernzielbücher und deren
 Fail-Closed-Publikationsprüfungen bereitstellen. Unter Rocky Linux, RHEL oder Fedora:
@@ -35,8 +35,9 @@ Assets kopiert werden. Eine fehlende Produktionsabhängigkeit kann daher niemals
 
 Lernzielbuch-PDFs und ihre öffentlichen Indizes werden generiert und nicht eingecheckt.
 Das Deployment verwendet `npm ci`, installiert das zum Lockfile passende Playwright-Chromium,
-prüft dessen Startfähigkeit und generiert bzw. verifiziert alle fünf registrierten Bücher vor Vite.
-Die fünf Fächer sind Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften; maßgeblich ist `app/src/utils/goalBookPublicationRegistry.ts`. Eigene Lernzielbuch-Inhalte stehen gemäß [Lizenzzuordnung](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md) unter CC-BY-4.0.
+prüft dessen Startfähigkeit und baut und prüft alle registrierten Bücher vor Vite. Bilder und PDFs des
+letzten Deployments bleiben in `app/public/lernzielbuch/` liegen und entstehen nur neu, wenn sich etwas dahinter geändert hat.
+Das Register `app/src/utils/goalBookPublicationRegistry.ts` nennt die Bücher. Eigene Lernzielbuch-Inhalte stehen gemäß [Lizenzzuordnung](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md) unter CC-BY-4.0.
 Die Betriebssystembibliotheken für den Browser müssen bereits vorhanden sein; es gibt keinen stillen Fallback auf
 einen Systembrowser. Siehe [das Runbook zum Buch-Build und zur Bereinigung der Historie](goal-book-build-and-history-cleanup.md),
 insbesondere vor der Weiternutzung eines alten Produktions-Checkouts nach der einmaligen
@@ -160,7 +161,7 @@ echo "Pruefe Restart-Voraussetzungen..."
 # before doing expensive build work.
 
 echo "Pruefe Lernzielbuch-PDF-Werkzeuge..."
-# pdfinfo and pdftohtml are required before the checkout can be updated.
+# pdfinfo, pdftotext and pdffonts are required before the checkout can be updated.
 
 echo "Pruefe Voraussetzungen fuer das Datenbank-Backup..."
 # pg_dump, the protected credential file and a readable database are required
@@ -314,7 +315,7 @@ npm run smoke:goal-source-rationales:deployment -- --base-url="${SMOKE_BASE_URL}
 2.  **Preflight für Neustart und Build-Werkzeuge**: Das Skript bricht vor dem Stashen,
     dem Kopieren von Assets oder dem Build ab, falls die aktuelle Umgebung den
     `systemd`-Service nicht erreichen kann, keine befehlsspezifische passwortlose Neustartberechtigung besitzt oder
-    `pdfinfo`/`pdftohtml` fehlen. Es öffnet niemals eine allgemeine `sudo`-Passwortabfrage.
+    `pdfinfo`, `pdftotext` oder `pdffonts` fehlen. Es öffnet niemals eine allgemeine `sudo`-Passwortabfrage.
 3.  **`git fetch` + `git stash` + geradlinige Übernahme**: Das Skript verbindet sich einmal
     mit GitHub (`git fetch`); ein SSH-Schlüssel mit Passphrase fragt sie deshalb einmal ab.
     Es geht davon aus, dass das Deployment aus einem möglicherweise modifizierten Arbeitsbaum

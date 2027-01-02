@@ -1,0 +1,37 @@
+/* The book of a whole grade on A4 (BookPaper.tsx). How a single building block is printed stands in book.css. */
+@page { size: A4; margin: 13mm 15mm 16mm; @bottom-left { content: var(--paper-title); font: 8pt 'Liberation Sans', Arial, sans-serif; color: #62778b; } @bottom-right { content: counter(page); font: 9pt 'Liberation Sans', Arial, sans-serif; color: #62778b; } }
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+body { margin: 0; background: #fff; font-family: 'Liberation Sans', Arial, Helvetica, sans-serif; }
+.paper-cover { page: cover; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 6mm; height: 297mm; padding: 22mm 20mm 24mm 30mm; overflow: hidden; break-after: page; color: #1d2a36;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--look) 62%, #000) 0 1.4mm, color-mix(in srgb, var(--look) 86%, #000) 1.4mm 11mm, color-mix(in srgb, var(--look) 50%, #fff) 11mm 12mm, transparent 12mm), linear-gradient(165deg, #fff 30%, color-mix(in srgb, var(--look) 24%, #fff)); }
+.paper-cover > .lum-course-art { inset: 30mm 0 auto 12mm; width: auto; height: 125mm; opacity: .5; -webkit-mask-image: none; mask-image: none; }
+.paper-cover > div { margin-top: auto; }
+.paper-cover .lum-course-sign { width: 24mm; height: 24mm; border-radius: 7mm; box-shadow: none; }
+.paper-cover h1 { margin-top: 8mm; font-family: 'Caveat', cursive; font-size: 62pt; font-weight: 700; line-height: .95; hyphens: auto; }
+.paper-cover h1 > small { display: block; margin-top: 3mm; font-size: 40pt; color: var(--look); }
+.paper-cover > div > p { margin-top: 6mm; font-size: 14pt; font-weight: 600; }
+.paper-cover > p { max-width: 130mm; font-size: 11pt; line-height: 1.55; }
+.paper-brand { font-weight: 600; }
+.paper-contents > h2, .paper-about > h2 { margin-bottom: 6mm; font-family: 'Caveat', cursive; font-size: 30pt; font-weight: 700; }
+.paper-contents > section + section { margin-top: 5mm; }
+.paper-contents h3 { margin-bottom: 1.5mm; break-after: avoid; font-size: 11.5pt; font-weight: 700; color: var(--look); }
+.paper-contents li { break-inside: avoid; }
+.paper-contents li > a { display: grid; grid-template-columns: 13mm minmax(0, 1fr) 10mm; align-items: baseline; padding: 1.1mm 0; border-bottom: .2mm solid #e2e6ea; font-size: 10.5pt; line-height: 1.35; }
+.paper-contents li b { font-weight: 600; color: var(--look); }
+.paper-contents li i { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.paper-block { break-before: page; }
+/* What opens a part stands below its contents when there is room for it. */
+.paper-contents + .paper-block[data-kind="opening"] { break-before: auto; break-inside: avoid; padding-top: 12mm; }
+/* A block that needs a page more for its last lines stands closer. The letters stay as large as everywhere. */
+.paper-block[data-close] > * + * { margin-top: 3mm; }
+.paper-block[data-close] .book-goals { row-gap: 3.5mm; }
+.paper-block[data-close] .book-text { line-height: 1.37; }
+.paper-block[data-close] .book-text :is(p, ul, ol, blockquote, .katex-display) { margin: 1.1mm 0; }
+.paper-block[data-close] .book-task { padding-block: 2.2mm; }
+.paper-folder { padding-bottom: 4mm; border-bottom: .8mm solid color-mix(in srgb, var(--look) 55%, transparent); break-after: avoid; }
+.paper-folder > p:first-child:not(.paper-folder-title) { font-size: 8.5pt; color: #62778b; }
+.paper-folder-title { font-size: 12pt; font-weight: 700; color: color-mix(in srgb, var(--look) 80%, #1d2a36); }
+.paper-folder > .book-question { margin-top: 1mm; font-size: 17pt; }
+.paper-about { break-before: page; font-size: 10.5pt; line-height: 1.6; }
+.paper-about > p + p { margin-top: 3mm; }
+.paper-about > p:last-child { font-size: 8pt; color: #62778b; }

@@ -12,6 +12,7 @@ import {
   parseGoalBookFeedbackSubmissionReceipt,
   requestCurrentGoalBookFeedbackBinding,
 } from './goalBookFeedback'
+import { GOAL_BOOK_EDITION } from './goalBookPublicationRegistry'
 import {
   acceptedBackOrigin,
   BACK_LINK_PAGES,
@@ -27,7 +28,7 @@ const manifestDigest = `sha256:${'c'.repeat(64)}`
 const search = new URLSearchParams({
   bookId: 'de-gym-mathematik-bundesweit',
   goalId: '11111111-1111-4111-8111-111111111111',
-  edition: 'curricular-atomic-v1',
+  edition: GOAL_BOOK_EDITION,
   goalFingerprint: digest,
   pageFingerprint: otherDigest,
   bookDigest: manifestDigest,

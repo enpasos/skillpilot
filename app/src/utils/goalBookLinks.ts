@@ -1,7 +1,7 @@
 /**
- * The links a unit-chapters goal book may print, shared by the model builder and validator, the
- * PDF renderer and the browser reader. A book prints lecture passages and review material with
- * their provider and licence; it never prints a link to solutions.
+ * The links a goal book may print, shared by the books of the website (scripts/goalBooks) and their review model
+ * (scripts/goalBookModel.ts). A book prints lecture passages and review material with their provider and licence; it
+ * never prints a link to solutions.
  */
 
 /** A link that marks itself as solutions, by its title or URL (English or German). */

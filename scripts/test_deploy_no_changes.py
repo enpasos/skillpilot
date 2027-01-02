@@ -53,7 +53,7 @@ exit 60
 ''')
         self.command("systemctl", "echo loaded\n")
         self.command("sudo", "exit 0\n")
-        for name in ("pdfinfo", "pdftohtml", "fc-list", "fc-match"):
+        for name in ("pdfinfo", "pdftotext", "pdffonts", "fc-list", "fc-match"):
             self.command(name, "exit 0\n")
         java = (self.root / ".java-version").read_text().strip()
         corretto = (self.root / ".corretto-version").read_text().strip()

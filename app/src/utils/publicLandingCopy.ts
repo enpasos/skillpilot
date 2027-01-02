@@ -86,7 +86,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
     },
     teaching: {
       title: 'Für den Unterricht',
-      description: 'Ideen-Comics zum Ausdrucken, Lernzielbücher als PDF und Lernpläne für deine Kurse. Comics und Bücher öffnest du ohne Anmeldung.',
+      description: 'Ideen-Comics und Lernzielbücher zum Lesen und Ausdrucken, dazu Lernpläne für deine Kurse. Comics und Bücher öffnest du ohne Anmeldung.',
       planningDescription: 'Organisiere lokale Kurse und Lernpläne für deine Lernenden.',
       comicsAction: 'Ideen-Comics',
       goalBookAction: 'Lernzielbücher',
@@ -141,7 +141,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
     },
     teaching: {
       title: 'For teaching',
-      description: 'Idea comics to print, learning goal books as PDF and learning plans for your courses. Comics and books open without an account.',
+      description: 'Idea comics and learning goal books to read and to print, and learning plans for your courses. Comics and books open without an account.',
       planningDescription: 'Organize local courses and learning plans for your learners.',
       comicsAction: 'Idea comics',
       goalBookAction: 'Learning goal books',

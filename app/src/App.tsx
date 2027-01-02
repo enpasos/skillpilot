@@ -92,9 +92,7 @@ const PublicVideoView = lazy(() => import('./views/PublicVideoView').then((modul
 const UsersView = IS_PACKAGE_CONSUMER_BUILD ? () => null : lazy(() => import('./views/UsersView').then((module) => ({ default: module.UsersView })))
 const StatsView = lazy(() => import('./views/StatsView').then((module) => ({ default: module.StatsView })))
 const SuccessView = lazy(() => import('./views/SuccessView').then((module) => ({ default: module.SuccessView })))
-const GoalBookView = IS_PACKAGE_CONSUMER_BUILD
-  ? () => null
-  : lazy(() => import('./views/GoalBookView').then((module) => ({ default: module.GoalBookView })))
+const GoalBookView = IS_PACKAGE_CONSUMER_BUILD ? () => null : lazy(() => import('./views/GoalBookView').then((module) => ({ default: module.GoalBookView })))
 const GoalBookFeedbackPilotView = IS_PACKAGE_CONSUMER_BUILD
   ? () => null
   : lazy(() => import('./views/GoalBookFeedbackPilotView').then((module) => ({ default: module.GoalBookFeedbackPilotView })))
@@ -566,10 +564,10 @@ const App: React.FC = () => {
         title = `${curriculaTitle} | ${baseTitle}`
         description = t.curriculaPage.subtitle || defaultDescription
       } else if (path === '/lernzielbuch') {
-        title = `${language === 'en' ? 'Learning Goal Book' : 'Lernzielbuch'} | ${baseTitle}`
+        title = `${language === 'en' ? 'Learning goal books' : 'Lernzielbücher'} | ${baseTitle}`
         description = language === 'en'
-          ? 'Review the SkillPilot mathematics learning goals by chapter, dependency, and full canonical ID.'
-          : 'SkillPilot-Lernziele für Mathematik nach Kapiteln, Abhängigkeiten und vollständiger kanonischer ID prüfen.'
+          ? 'Every subject as a book: building blocks with a question, an idea, learning goals with pictures and a task, and the curricula of all federal states.'
+          : 'Jedes Fach als Buch: Bausteine mit Frage, Idee, Lernzielen, Bildern und einer Aufgabe, dazu die Lehrpläne aller Bundesländer.'
       } else if (path === '/lernziel-feedback') {
         title = `${language === 'en' ? 'Give feedback' : 'Feedback geben'} | ${baseTitle}`
         description = language === 'en'
@@ -696,8 +694,8 @@ const App: React.FC = () => {
           : 'index, follow'
     const imageUrl = `${window.location.origin}/images/social-preview.png`
 
-    // The pages of the teacher area name themselves.
-    if (!isTrainerRoute(path) || !hasActiveSession) document.title = title
+    // The pages of the teacher area and of the books name themselves.
+    if ((!isTrainerRoute(path) || !hasActiveSession) && path !== '/lernzielbuch') document.title = title
     document.documentElement.lang = metadataLanguage
     upsertMetaTag('name', 'description', finalDescription)
     upsertMetaTag('name', 'robots', robots)
@@ -714,7 +712,7 @@ const App: React.FC = () => {
     upsertMetaTag('name', 'twitter:title', title)
     upsertMetaTag('name', 'twitter:description', finalDescription)
     upsertMetaTag('name', 'twitter:image', imageUrl)
-  }, [location.pathname, hasActiveSession, language, t, core.currentGoal])
+  }, [location, hasActiveSession, language, t, core.currentGoal])
 
   const handleLogout = () => {
     logoutInProgressRef.current = true

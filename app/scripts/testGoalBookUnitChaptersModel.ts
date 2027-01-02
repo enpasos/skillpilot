@@ -14,7 +14,6 @@ import {
   type GoalBookUnitChaptersBuildInput,
   type GoalBookUnitChaptersModel,
 } from './goalBookModel'
-import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
 import { courseModelOf } from '../src/utils/catalogLearningUnits'
 import { COMICS } from '../src/generated/comicIndex'
 
@@ -244,8 +243,6 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   assert.deepEqual(a1.comic, { title: 'A comic on a-1', url: 'https://skillpilot.com/comics/fixture-course/u1/a-1/en',
     sheetUrl: 'https://skillpilot.com/comics/fixture-course/u1/u1-01-a-1.en.oer.pdf' })
   assert.deepEqual([a2, task, link, exam].map(({ comic }) => comic), [null, null, null, null])
-  assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(model))).pages[0].comic?.url, a1.comic?.url,
-    'the browser reads the comic of a goal')
   const withoutComics = buildGoalBookUnitChaptersModel({ ...input, comics: [] })
   assert.equal(withoutComics.pages[0].comic, null)
   assert.notEqual(withoutComics.digest, model.digest, 'the comic is part of the page and of the book digest')
@@ -443,8 +440,7 @@ const testLanguages = (input: GoalBookUnitChaptersBuildInput): void => {
   const de = german(converted)
   parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(en))
   parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(de))
-  assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(de))).pages[0].linkedMaterial?.[0].lang, 'en',
-    'the browser reads the language of foreign material')
+  assert.equal(de.pages[0].linkedMaterial?.[0].lang, 'en', 'foreign material keeps its language')
   assert.deepEqual([en.book.locale, de.book.locale], ['en-US', 'de-DE'])
   assert.deepEqual([en.pages[0].title, de.pages[0].title], ['Goal a-1', 'Ziel a-1'])
   assert.deepEqual([en.pages[0].description, de.pages[0].description], ['The learner can do a-1.', 'Die lernende Person kann a-1.'])
@@ -564,8 +560,6 @@ const testShippedCourse = async (): Promise<void> => {
     }
   }
   parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(model))
-  assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(model))).pages.length, model.pages.length,
-    'the browser reader accepts the course model')
   const goals = landscape.goals as Array<{ id: string; type: string; semanticKind: string }>
   const atomsOf = (kind: string) => goals.filter((goal) => goal.type === 'atomic' && goal.semanticKind === kind).length
   const released = goals.filter((goal) => goal.semanticKind === 'practiceAssessment'

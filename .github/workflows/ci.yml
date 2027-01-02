@@ -113,7 +113,7 @@ jobs:
           git_update = source.index('git stash\n')
           if preflight >= git_update:
               raise SystemExit('PDF tool preflight must run before the Git update')
-          for command in ('pdfinfo', 'pdftohtml', 'fc-list', 'fc-match'):
+          for command in ('pdfinfo', 'pdftotext', 'pdffonts', 'fc-list', 'fc-match'):
               if command not in source:
                   raise SystemExit(f'Deployment PDF tool preflight omits {command}')
           install = source.index('./node_modules/.bin/playwright install chromium')
@@ -560,10 +560,10 @@ jobs:
             git ls-files -- public/lernzielbuch
             exit 1
           fi
-      - name: Build and validate all registered goal-book publications from source
-        run: npm run build:goal-books -- --force
-      - name: Verify generated publication bindings
-        run: npm run check:goal-book-publication
+      - name: Build every learning-goal book from its course
+        run: npm run build:goal-books -- --at-once 4
+      - name: Check that every book, picture and PDF is there
+        run: npm run check:goal-books
       - name: Share verified goal-book publications with the application checks
         uses: actions/upload-artifact@v6
         with:

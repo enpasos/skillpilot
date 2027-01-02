@@ -7,7 +7,6 @@ import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { verifiedPrerequisiteReductionSummary, type VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
-import { verifyGoalBookSourceAtlasInputs } from './checkGoalBookPublication'
 import {
   buildGoalBookSourceAtlasInputs,
   checkGoalBookSourceAtlasInputs,
@@ -122,21 +121,11 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
       writeFileSync(resolve(fixtureRoot, path), bytes)
     }
     checkGoalBookSourceAtlasInputs('config.json', fixtureRoot)
-    write('book.inputs.json', config)
-    write('book.json', {
-      bookId: config.bookId,
-      landscapePath: config.landscapePath,
-      semanticKindLedgerPath: config.semanticKindLedgerPath,
-      compositionViewManifestPath: config.manifestPath,
-    })
-    const publication = { bookId: config.bookId, configPath: resolve(fixtureRoot, 'book.json') }
-    verifyGoalBookSourceAtlasInputs(publication, fixtureRoot)
     write('doc.txt', 'changed bytes')
-    assert.throws(() => checkGoalBookSourceAtlasInputs('config.json', fixtureRoot), /Stale generated atlas input/)
-    assert.throws(() => verifyGoalBookSourceAtlasInputs(publication, fixtureRoot), (error: unknown) =>
+    assert.throws(() => checkGoalBookSourceAtlasInputs('config.json', fixtureRoot), (error: unknown) =>
       error instanceof Error && error.message.includes('Stale generated atlas input:')
       && error.message.includes('source-projection.receipt.json') && error.message.length < 500,
-    'publication preflight rejects stale source bindings before rendering with a bounded file-specific error')
+    'a stale source binding is rejected with a bounded file-specific error')
     write('doc.txt', 'fixture source bytes')
     write('source.json', { ...source, stage: 'SekII' })
     assert.throws(() => buildGoalBookSourceAtlasInputs(config, fixtureRoot), /Source-scope uncertainty changed/)

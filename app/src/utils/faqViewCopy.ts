@@ -395,7 +395,7 @@ const germanCopy: FaqViewCopy = {
             [
               ...publicly<FaqPoint>(
                 { lead: D.teaching.comicsAction, text: 'zum Ausdrucken, mit einer Seite Hinweise für Lehrkräfte.' },
-                { lead: D.teaching.goalBookAction, text: 'als PDF, mit den Lernzielen eines Fachs.' },
+                { lead: D.teaching.goalBookAction, text: 'zum Lesen und als PDF: ein ganzer Kurs, Baustein für Baustein, mit Lernzielen, Bildern und Aufgaben.' },
               ),
               { lead: D.teaching.planningAction, text: 'mit fertigen SkillPilot-IDs für deine Lernenden und einem Plan für jeden Kurs. Kurse, Namen und Pläne bleiben in deinem Browser. Begleitest du jemanden, der schon eine SkillPilot-ID hat, kannst du den Plan auch weitergeben: als eigene Kopie für diese Person.' },
             ],
@@ -760,7 +760,7 @@ const englishCopy: FaqViewCopy = {
             [
               ...publicly<FaqPoint>(
                 { lead: E.teaching.comicsAction, text: 'to print, with a page of notes for teachers.' },
-                { lead: E.teaching.goalBookAction, text: 'as PDF, with the learning goals of a subject.' },
+                { lead: E.teaching.goalBookAction, text: 'to read and as PDF: a whole course, block by block, with its learning goals, pictures and tasks.' },
               ),
               { lead: E.teaching.planningAction, text: 'with SkillPilot IDs that are ready for your learners and a plan for every course. Courses, names and plans stay in your browser. If you support somebody who already has a SkillPilot ID, you can also pass the plan on: as a copy of their own.' },
             ],
