@@ -149,6 +149,14 @@ test('P4 saves the passed submission before feedback and waits only before succe
   const good = base(c)
   insert(good, 'submission', evaluation, mastery)
   assert.equal(evaluateDialogCase(c, good).passed, true)
+  const illustrated = structuredClone(good)
+  const renderer = 'render_skillpilot_goal_visualization'
+  Object.assign(latestRead(illustrated, 'start').result.structuredContent, {
+    goalVisualization: { goalId: 'g1' }, nextAllowedTools: [renderer],
+  })
+  assert.equal(failed(evaluateDialogCase(c, illustrated), 'render-before-reply:start'), true)
+  insert(illustrated, 'start', tool('start', renderer, {}, { goalId: 'g1', expectedStateVersion: 1 }))
+  assert.equal(evaluateDialogCase(c, illustrated).passed, true)
   const early = base(c)
   insert(early, 'start', { ...evaluation, turnId: 'start' })
   insert(early, 'submission', { ...mastery, turnId: 'submission' })

@@ -626,6 +626,55 @@ class OpenAiDeCoachContextProjectorTest {
     }
 
     @Test
+    void openingExamFigureUsesOnlyTheAuthorizedImageRendererAndKeepsTheLocalizedTask() throws Exception {
+        var projector = new OpenAiDeCoachContextProjector(
+                new CoachStateProjection("https://skillpilot.test"), "https://skillpilot.test");
+        var state = imageExamState();
+        var exam = state.activeGoal().examData();
+        exam.setTaskContent("![Der See](/assets/abi/2026_1/image2.de.png)\n\nBerechne $x$.");
+        exam.setTaskContentEn("![The lake](/ai-assets/abi/2026_1/image2.en.png)\r\n\r\nCompute $x$.");
+
+        var context = projector.project(state, PersonalizationPlan.complete(List.of()), true, "en-US");
+        assertThat(context.activeGoal().exam().hasImage()).isTrue();
+        assertThat(context.activeGoal().exam().missingRequiredImage()).isFalse();
+        assertThat(context.activeGoal().exam().taskContent()).isEqualTo("Compute \\(x\\).");
+        assertThat(context.goalVisualization().goalId()).isEqualTo(context.activeGoal().goalId());
+        assertThat(context.goalVisualization().altText()).isEqualTo("The lake");
+        assertThat(context.goalVisualization().imageUrl()).isEqualTo("https://skillpilot.test/ai-assets/abi/2026_1/image2.en.png");
+        assertThat(context.nextAllowedTools()).contains("render_skillpilot_goal_visualization");
+        assertThat(context.instruction()).contains("Do not repeat the figure");
+        assertThat(new ObjectMapper().writeValueAsString(context))
+                .doesNotContain("NICHT IM KONTEXT", "passingPoints", ".de.png");
+
+        var disabled = projector.project(state, PersonalizationPlan.complete(List.of()), false, "de");
+        assertThat(disabled.goalVisualization()).isNull();
+        assertThat(disabled.nextAllowedTools()).doesNotContain("render_skillpilot_goal_visualization");
+        assertThat(disabled.activeGoal().exam().taskContent())
+                .isEqualTo("![Der See](https://skillpilot.test/ai-assets/abi/2026_1/image2.de.png)\n\nBerechne \\(x\\).");
+    }
+
+    @Test
+    void examRendererNeverMovesInlineOrMultipleFiguresOrApprovesAnUnreleasedPath() {
+        var projector = new OpenAiDeCoachContextProjector(
+                new CoachStateProjection("https://skillpilot.test"), "https://skillpilot.test");
+        var state = imageExamState();
+        var exam = state.activeGoal().examData();
+        String figure = "![See](/assets/abi/2026_1/image2.de.png)";
+        for (String content : List.of("Teil 1\n" + figure, figure + " neben Text", figure + "\nTeil 2\n" + figure)) {
+            exam.setTaskContent(content);
+            var context = projectGerman(projector, state);
+            assertThat(context.goalVisualization()).isNull();
+            assertThat(context.activeGoal().exam().taskContent())
+                    .isEqualTo(content.replace("/assets/", "https://skillpilot.test/ai-assets/"));
+        }
+        exam.setTaskContent(figure + "\nTeil 2\n![nicht freigegeben](/private/image.png)");
+        var missing = projectGerman(projector, state);
+        assertThat(missing.goalVisualization()).isNull();
+        assertThat(missing.activeGoal().exam().missingRequiredImage()).isTrue();
+        assertThat(missing.activeGoal().exam().taskContent()).doesNotContain("/private/");
+    }
+
+    @Test
     void imageExamPreservesEveryLocalizedTaskFigureAtItsAuthoredPosition() throws Exception {
         var projector = new OpenAiDeCoachContextProjector(
                 new CoachStateProjection("https://skillpilot.test"), "https://skillpilot.test");

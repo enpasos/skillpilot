@@ -1985,9 +1985,24 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         JsonNode start = readReviewStartContext(token, session);
         assertThat(persistedScopeGoalIds(sample.learnerId())).containsExactly(examFocus);
         assertThat(start.at("/activeGoal/goalId").asText()).isEqualTo(examId);
-        assertThat(start.at("/activeGoal/exam/taskContent").asText()).contains("Algenteppich", "Anfangszustand");
+        assertThat(start.at("/activeGoal/exam/hasImage").asBoolean()).isTrue();
+        assertThat(start.at("/activeGoal/exam/taskContent").asText())
+                .contains("Algenteppich", "Anfangszustand")
+                .doesNotContain("![", "image2.de.png");
         assertThat(start.findValue("solutionContent")).isNull();
         assertThat(start.findValue("evaluationCapability")).isNull();
+        String renderer = OpenAiDeV1McpContractAdapter.RENDER_GOAL_VISUALIZATION;
+        assertThat(start.required("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
+                .contains(renderer);
+        assertThat(start.at("/goalVisualization/goalId").asText()).isEqualTo(examId);
+        assertThat(start.at("/goalVisualization/imageUrl").asText())
+                .isEqualTo("https://skillpilot.test/ai-assets/abi/2026_1/image2.de.png");
+        long examVersion = start.required("stateVersion").asLong();
+        String renderArguments = objectMapper.createObjectNode().put("goalId", examId)
+                .put("expectedStateVersion", examVersion).toString();
+        JsonNode rendered = successfulTool(token, 460, renderer, renderArguments, session);
+        assertThat(rendered.required("goalVisualization")).isEqualTo(start.required("goalVisualization"));
+        assertThat(rendered.required("stateVersion").asLong()).isEqualTo(examVersion);
         assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
 
         // The protected rubric opens only on the complete five-part submission.
@@ -2012,6 +2027,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(saved.at("/completionHandoff/successorGoalTitle")).isEqualTo(continued.at("/activeGoal/title"));
         assertThat(continued.at("/activeGoal/exam/taskContent").asText()).isNotBlank();
         assertThat(continued.has("goalVisualization")).isFalse();
+        assertThat(continued.required("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
+                .doesNotContain(renderer);
+        assertToolError(callTool(token, 465, renderer, renderArguments, session), "STATE_VERSION_CONFLICT");
     }
 
     private void renderReviewGoal(String token, String session, JsonNode context, long revision) throws Exception {

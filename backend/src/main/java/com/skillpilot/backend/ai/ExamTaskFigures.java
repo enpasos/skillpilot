@@ -15,6 +15,26 @@ public record ExamTaskFigures(String text, boolean hasImage, boolean missingImag
         return EXAM_ASSET.matcher(path).matches();
     }
 
+    public record OpeningFigure(String assetPath, String altText, String remainingTask) {}
+
+    /** A single image widget can precede the task only when this preserves the authored order. */
+    public OpeningFigure singleOpeningFigure() {
+        if (!hasImage || missingImage) {
+            return null;
+        }
+        String task = text.stripLeading();
+        Matcher image = EXAM_IMAGE.matcher(task);
+        if (!image.lookingAt() || !isAsset(image.group(2))) {
+            return null;
+        }
+        String rest = task.substring(image.end());
+        if (!rest.startsWith("\n") && !rest.startsWith("\r\n")) {
+            return null;
+        }
+        OpeningFigure figure = new OpeningFigure(image.group(2), image.group(1), rest.stripLeading());
+        return image.find() ? null : figure;
+    }
+
     public static ExamTaskFigures parse(String task) {
         Matcher matcher = EXAM_IMAGE.matcher(task);
         StringBuilder text = new StringBuilder();

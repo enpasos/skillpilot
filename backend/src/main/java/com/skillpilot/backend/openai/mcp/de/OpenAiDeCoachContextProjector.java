@@ -136,11 +136,14 @@ public final class OpenAiDeCoachContextProjector {
                 authoritativeOrientationOutlook);
         OpenAiDeCoachContext.Completion completion = completion(state);
         String interactionMode = interactionMode(requiredAction, activeGoal, options, completion);
-        OpenAiDeCoachContext.ExamTask exam = examTask(activeGoal, activeGoal(rawState), communicationLocale);
+        ExamPresentation presentation = examPresentation(activeGoal, activeGoal(rawState), communicationLocale,
+                includeGoalVisualization && "exam".equals(interactionMode) ? rootLandscapeId : null);
+        OpenAiDeCoachContext.ExamTask exam = presentation.task();
         boolean examHasImage = exam != null && exam.hasImage();
-        OpenAiDeCoachContext.GoalVisualization goalVisualization = includeGoalVisualization
-                ? goalVisualization(state.curriculum(), activeGoal, communicationLocale)
-                : null;
+        OpenAiDeCoachContext.GoalVisualization goalVisualization = presentation.figure();
+        if (includeGoalVisualization && goalVisualization == null) {
+            goalVisualization = goalVisualization(state.curriculum(), activeGoal, communicationLocale);
+        }
         return new OpenAiDeCoachContext(
                 valueOrEmpty(state.learningState()),
                 valueOrEmpty(requiredAction),
@@ -170,7 +173,12 @@ public final class OpenAiDeCoachContextProjector {
                         examHasImage,
                         communicationLocale)
                         + masteryWriteInstruction(requiredAction, activeGoal, communicationLocale)
-                        + (goalVisualization == null ? "" : visualizationInstruction(communicationLocale)),
+                        + (goalVisualization == null ? "" : visualizationInstruction(communicationLocale))
+                        + (presentation.figure() == null ? "" : text(communicationLocale,
+                                " Die Aufgabenabbildung steht vor dem Text. Zeige sie ausschließlich über diesen "
+                                        + "Bildaufruf vor taskContent. Wiederhole sie nicht als Markdown oder Link.",
+                                " The task opens with the figure. Use only this renderer before taskContent. "
+                                        + "Do not repeat the figure as Markdown or a link.")),
                 null);
     }
 
@@ -722,9 +730,12 @@ public final class OpenAiDeCoachContextProjector {
                 exam);
     }
 
-    private OpenAiDeCoachContext.ExamTask examTask(FrontierGoal visibleGoal, FrontierGoal sourceGoal, String locale) {
+    private record ExamPresentation(OpenAiDeCoachContext.ExamTask task, OpenAiDeCoachContext.GoalVisualization figure) {}
+
+    private ExamPresentation examPresentation(
+            FrontierGoal visibleGoal, FrontierGoal sourceGoal, String locale, String visualizationCurriculumId) {
         if (visibleGoal == null || visibleGoal.examData() == null) {
-            return null;
+            return new ExamPresentation(null, null);
         }
         ExamData released = visibleGoal.examData();
         String task = released.getTaskContent();
@@ -737,7 +748,7 @@ public final class OpenAiDeCoachContextProjector {
         }
         Double maxPoints = released.getScoring() == null ? null : released.getScoring().getMaxPoints();
         if (task == null) {
-            return new OpenAiDeCoachContext.ExamTask(null, maxPoints, false, false);
+            return new ExamPresentation(new OpenAiDeCoachContext.ExamTask(null, maxPoints, false, false), null);
         }
 
         boolean hasImage = task.startsWith(IMAGE_PATH_PREFIX);
@@ -752,9 +763,24 @@ public final class OpenAiDeCoachContextProjector {
         }
 
         ExamTaskFigures figures = ExamTaskFigures.parse(task);
-        return new OpenAiDeCoachContext.ExamTask(
-                stateProjection.projectReleasedEvaluationContent(figures.text()), maxPoints,
-                hasImage || figures.hasImage(), missingImage || figures.missingImage());
+        String content = figures.text();
+        OpenAiDeCoachContext.GoalVisualization visualization = null;
+        // Only a released task may supply its own image. Keep the Markdown intact on every fallback.
+        if (!missingImage && !blank(visualizationCurriculumId) && !blank(visibleGoal.id())
+                && "atomic".equalsIgnoreCase(visibleGoal.type())) {
+            var figure = figures.singleOpeningFigure();
+            if (figure != null) {
+                visualization = new OpenAiDeCoachContext.GoalVisualization(
+                        visibleGoal.id(), compact(fallback(visibleGoal.title(), visibleGoal.id())), null,
+                        publicBaseUrl + figure.assetPath().replaceFirst("^/assets/", "/ai-assets/"),
+                        compact(fallback(figure.altText(), text(locale, "Aufgabenabbildung", "Task figure")), 1_000),
+                        cockpitUrl(visualizationCurriculumId, visibleGoal.id()));
+                content = figure.remainingTask();
+            }
+        }
+        return new ExamPresentation(new OpenAiDeCoachContext.ExamTask(
+                stateProjection.projectReleasedEvaluationContent(content), maxPoints,
+                hasImage || figures.hasImage(), missingImage || figures.missingImage()), visualization);
     }
 
     private List<OpenAiDeCoachContext.Goal> goals(List<FrontierGoal> goals) {
