@@ -4818,6 +4818,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-06-umweltpolitische-instrumente.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Freiheit mit Leitplanken? Die Soziale Marktwirtschaft",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/soziale-markt",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-01-soziale-marktwirtschaft.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-01-soziale-marktwirtschaft.de.thumb.webp"
+      },
+      "en": {
+        "title": "Freedom with Guardrails? The Social Market Economy",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/soziale-markt/en",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-01-soziale-marktwirtschaft.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-01-soziale-marktwirtschaft.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Drei Anbieter — läuft Wettbewerb von allein? Wettbewerbsschutz",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/wettbewerb",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-02-wettbewerbsschutz.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-02-wettbewerbsschutz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Three Rivals — Does Competition Protect Itself? Competition Rules",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/wettbewerb/en",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-02-wettbewerbsschutz.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-02-wettbewerbsschutz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "66a0d96f-a231-5b36-894e-2ffb16adf7db",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "15 000 € Kredit — 15 000 € reicher? Bilanz mit Soll gleich Haben",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/bilanz-buchung",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-03-bilanz-geschaeftsvorfaelle.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-03-bilanz-geschaeftsvorfaelle.de.thumb.webp"
+      },
+      "en": {
+        "title": "€15,000 Loan — €15,000 Richer? Balance Sheet: Debits Match Credits",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/bilanz-buchung/en",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-03-bilanz-geschaeftsvorfaelle.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-03-bilanz-geschaeftsvorfaelle.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "b3381018-f127-57f6-aeab-47029202a708",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mehr Brutto, weniger Netto? Grenz- und Durchschnittssteuersatz",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/steuertarife",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-04-steuertarife-progression.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-04-steuertarife-progression.de.thumb.webp"
+      },
+      "en": {
+        "title": "Higher Pay, Less Take-Home? Marginal and Average Tax Rates",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/steuertarife/en",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-04-steuertarife-progression.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-04-steuertarife-progression.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Alle Einkommen verdoppelt — Gini halbiert? Lorenzkurve und Gini-Koeffizient",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/lorenzkurve-gini",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-05-lorenzkurve-gini.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-05-lorenzkurve-gini.de.thumb.webp"
+      },
+      "en": {
+        "title": "All Incomes Doubled — Gini Halved? Lorenz Curve and Gini Coefficient",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/lorenzkurve-gini/en",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-05-lorenzkurve-gini.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-05-lorenzkurve-gini.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c7341b02-3da3-50f8-a750-5d10ed7c9958",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Liegt mein Beitrag im Tresor? Umlage und Kapitaldeckung",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/rentenverfahren",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-06-umlage-kapitaldeckung.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-06-umlage-kapitaldeckung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Are My Contributions in a Vault? Pay-As-You-Go vs. Funded Pensions",
+        "path": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/rentenverfahren/en",
+        "pdfPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-06-umlage-kapitaldeckung.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/q1-06-umlage-kapitaldeckung.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -5432,6 +5540,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt",
       "en": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/en"
+    },
+    "coursePaths": {
+      "de": "/comics/wirtschaft",
+      "en": "/comics/wirtschaft/en"
+    }
+  },
+  {
+    "unitId": "economics-q1",
+    "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales",
+      "en": "/comics/wirtschaft/q1-ordnung-bilanz-steuern-soziales/en"
     },
     "coursePaths": {
       "de": "/comics/wirtschaft",
