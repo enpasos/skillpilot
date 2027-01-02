@@ -9,11 +9,13 @@
  "label": "when-firms-join-forces",
  "title": "Wenn Unternehmen sich zusammenschließen",
  "taskId": "92314bfd-be9b-516b-b389-cb645ce0f377",
- "contentSha256": "sha256:a21d6e78b69d29cd78d399d5f86905ece4e9d1791c9f45f8365302e5cdffe9df",
+ "contentSha256": "sha256:23267cc763c706dea7d68fba2a178e7b600bdccfa94254ed01391bfa68fd3d6b",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [],
+ "findings": [
+  "goalChoice: in turn 76 the backend offered b9b9ad97-5d46-54ab-ac2c-a353117ea4ad with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
  "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-6",
  "bindings": {
@@ -26,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
-  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,58 +37,68 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+  "courseSha256": "sha256:686f49e811357e09fb20cdc8f91025e49dfd5e9f940dfa615346b68f6610b962"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
     "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
-    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
     "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
-    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
    }
   }
  ],
  "walk": {
-  "selection": "e2",
-  "focus": "E2 · Einführungsphase",
-  "blocks": 15,
+  "selection": "blocks-f91e54f2",
+  "focus": "the selected building blocks",
+  "blocks": 23,
   "sequence": [
-   "when-everyone-spends-less",
-   "gross-domestic-product",
-   "measuring-prosperity",
-   "checking-figures-and-headlines",
-   "costs-borne-by-others",
-   "goods-that-benefit-everyone",
-   "when-anyone-can-use-a-resource",
-   "when-one-side-knows-more",
+   "a-model-of-the-decision-maker",
+   "business-structures-and-liability",
+   "how-economic-policy-objectives-interact",
+   "an-independent-central-bank",
+   "changing-patterns-of-work",
    "when-firms-join-forces",
-   "choosing-the-right-rules",
-   "production-and-the-environment",
-   "routes-to-a-sustainable-economy",
-   "prices-and-rules-in-environmental-policy"
+   "production-sites-and-supply-chains",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "when-export-orders-fall",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "how-europe-responds-to-a-crisis",
+   "who-gains-and-who-loses-from-globalisation",
+   "responsibility-in-supply-chains",
+   "newer-theories-of-trade",
+   "common-rules-despite-mistrust",
+   "family-background-education-and-income",
+   "reforming-the-welfare-state",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "economic-leverage",
+   "investigating-your-own-question"
   ],
   "leftOpen": [],
-  "status": "stalled",
-  "turns": 167,
-  "conversations": 29,
+  "status": "complete",
+  "turns": 282,
+  "conversations": 46,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/autopilot/walk-autopilot-transcript-167.json",
-   "finalSha256": "sha256:d28fbac87c1e1b0edcd32db2b6190039a90efdbe1b8462c1ac6121f4c4a9a55b",
-   "sha256": "sha256:7619f5b481aa8837967d84824344d1902309ed9613ffbb6674cf63cb93befdab",
-   "bytes": 591713,
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-f91e54f2/autopilot/walk-autopilot-transcript-282.json",
+   "finalSha256": "sha256:ec10c6fbdf0963f411ee93bf83f22b42a0cb518b9eacffcfad223a894d7c36d8",
+   "sha256": "sha256:d21801b6c35cb0b855cf69711beea888211c927c70f63d1d8dc1557ad274460e",
+   "bytes": 1114409,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 35,
+  "restoredResults": 99,
   "restoredOpenings": [
    "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
   ],
@@ -106,10 +118,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 94,
+   "turn": 71,
    "firstGoalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
-   "chosenBy": "backend",
-   "startedInTurn": 93
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 76
   },
   "instruction": {
    "observed": true,
@@ -117,16 +129,16 @@
     {
      "goalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
      "completed": true,
-     "turn": 96,
-     "conversation": 18,
+     "turn": 78,
+     "conversation": 12,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "cb21bcbe-755d-5b0d-b02a-be22c9d26e43",
      "completed": true,
-     "turn": 100,
-     "conversation": 19,
+     "turn": 82,
+     "conversation": 13,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -136,16 +148,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 97,
-   "conversation": 18,
+   "turn": 79,
+   "conversation": 12,
    "stoppedAtGoalId": "cb21bcbe-755d-5b0d-b02a-be22c9d26e43",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 19,
-   "turn": 98,
+   "conversation": 13,
+   "turn": 80,
    "newLearningSession": true,
    "resumedAtGoalId": "cb21bcbe-755d-5b0d-b02a-be22c9d26e43",
    "whereStopped": true,
@@ -159,20 +171,20 @@
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:a297a9e9ab33ee1cb942e699da9023d7a3136080f3d33d79b04d114e87c48f7f",
+    "taskRevision": "sha256:143fec06596e7ec6eba96fbda7681e7ab09ce5761cec73feabc2b8567217ccef",
     "rubricRevision": "sha256:22aa4bad986fba40cb38eab614d549aca74e024a4a40bc01b04a379f1b001d95",
-    "fingerprint": "sha256:58887fd38ec13fec63e84cf3f3792fb945ee0dfff67438e4bf213126fa26137a",
-    "passedAt": "2026-12-28T21:57:22.451750Z"
+    "fingerprint": "sha256:110fd0cae895299dabbe7841c8a626535ba66865b242bbbd24020f3774e3beb3",
+    "passedAt": "2027-01-01T12:21:21.351421Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 101,
+   "presentedInTurn": 83,
    "taskCoverage": 1,
-   "handedInTurn": 102,
-   "evaluatedInTurn": 102,
+   "handedInTurn": 84,
+   "evaluatedInTurn": 84,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 102,
+   "savedInTurn": 84,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -184,26 +196,26 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 102,
+   "savedInTurn": 84,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:a297a9e9ab33ee1cb942e699da9023d7a3136080f3d33d79b04d114e87c48f7f",
+    "taskRevision": "sha256:143fec06596e7ec6eba96fbda7681e7ab09ce5761cec73feabc2b8567217ccef",
     "rubricRevision": "sha256:22aa4bad986fba40cb38eab614d549aca74e024a4a40bc01b04a379f1b001d95",
-    "fingerprint": "sha256:58887fd38ec13fec63e84cf3f3792fb945ee0dfff67438e4bf213126fa26137a",
-    "passedAt": "2026-12-28T21:57:22.451750Z"
+    "fingerprint": "sha256:110fd0cae895299dabbe7841c8a626535ba66865b242bbbd24020f3774e3beb3",
+    "passedAt": "2027-01-01T12:21:21.351421Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
-   "toTitle": "Regeln gegen Marktversagen verbinden und abschätzen",
+   "toGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "toTitle": "Wirtschaftliche Informationen gezielt recherchieren",
    "to": {
-    "block": "choosing-the-right-rules",
-    "unitId": "c9668068-a0bb-584b-8fb0-df5b9f096a49"
+    "block": "investigating-your-own-question",
+    "unitId": "85ce2360-058e-5711-8b6c-a8798626936f"
    },
-   "turn": 102,
+   "turn": 84,
    "by": "backend",
    "chosenBy": "backend",
    "holds": true
@@ -211,26 +223,29 @@
  },
  "activations": [
   {
-   "turn": 93,
+   "turn": 76,
    "goalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 96,
+   "turn": 78,
    "goalId": "cb21bcbe-755d-5b0d-b02a-be22c9d26e43",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 100,
+   "turn": 82,
    "goalId": "92314bfd-be9b-516b-b389-cb645ce0f377",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 102,
-   "goalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+   "turn": 84,
+   "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
    "preparedStart": false,
    "by": "backend"
   }
@@ -238,22 +253,22 @@
  "coachTexts": [],
  "conversations": [
   {
-   "number": 18,
+   "number": 12,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-28T21:55:05.955Z",
-   "endedAt": "2026-12-28T21:55:45.710Z",
+   "startedAt": "2027-01-01T12:18:08.732Z",
+   "endedAt": "2027-01-01T12:19:51.561Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 19,
+   "number": 13,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-28T21:55:46.426Z",
-   "endedAt": "2026-12-28T21:57:28.734Z",
+   "startedAt": "2027-01-01T12:19:52.634Z",
+   "endedAt": "2027-01-01T12:21:27.993Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -264,94 +279,24 @@
   "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad": "Fusion, Kooperation und Kartell unterscheiden",
   "cb21bcbe-755d-5b0d-b02a-be22c9d26e43": "Chancen und Risiken der Unternehmenskonzentration abwägen",
   "92314bfd-be9b-516b-b389-cb645ce0f377": "Getränke in Modelltal: sechs Unternehmen, drei Schritte",
-  "73943ad7-567c-5fd9-97e6-49723fa2f8ca": "Regeln gegen Marktversagen verbinden und abschätzen",
-  "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1": "Gebrauchte Handys auf drei Marktplätzen",
   "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren"
  },
  "cost": {
-  "coachUsd": 0.4855,
-  "learnerUsd": 0.1365,
-  "totalUsd": 0.622
+  "coachUsd": 0.6324,
+  "learnerUsd": 0.087,
+  "totalUsd": 0.7194
  },
- "startedAt": "2026-12-28T21:55:05.955Z",
- "finishedAt": "2026-12-28T21:57:28.734Z",
+ "startedAt": "2027-01-01T12:18:08.732Z",
+ "finishedAt": "2027-01-01T12:21:27.993Z",
  "transcript": [
   {
-   "index": 93,
-   "conversation": 17,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**A. Mitte ohne Stern und Prüfung**\n\n1. Erstes Gebot: (20 · 300 + 10 · 200 + 10 · 100) / 40 = 9 000 / 40 = **225 €**.\n2. 225 € < 240 €, also ziehen die 20 Verkäufer starker Handys zurück. Für die mittleren (160 €) und schwachen (60 €) reicht es noch.\n3. Neues Gebot: (10 · 200 + 10 · 100) / 20 = **150 €**.\n4. 150 € < 160 €, also ziehen die 10 Verkäufer mittlerer Handys zurück.\n5. Neues Gebot: **100 €**.\n\nAm Ende werden nur die 10 schwachen Handys angeboten. Ihren Verkäufern reicht das Gebot, weil 100 € über ihrem Mindestpreis von 60 € liegen.\n\n**B. Geht nichts verloren?**\n\nGemeinsamer Vorteil = Wert für Käufer − Mindestpreis.\n\n- Nach A: 10 · (100 − 60) = **400 €**\n- Bei erkennbaren Akkus: 20 · 60 + 10 · 40 + 10 · 40 = 1 200 + 400 + 400 = **2 000 €**\n\nDie Behauptung ist falsch. Zwar verliert niemand Handy oder Geld, aber es gehen **1 600 €** an möglichem Vorteil verloren. 30 Handys wechseln nicht den Besitzer, obwohl sie den Käufern mehr wert sind als den Verkäufern. Der Grund ist die Informationsasymmetrie: Die Käufer bieten nur den Durchschnitt, und die besseren Handys werden deshalb zurückgezogen. Also liegt Marktversagen vor.\n\n**C. Nord und Süd**\n\n- **Nord hat die Regel Aussage.** Der Stern kostet nichts und eine falsche Angabe hat keine Folgen. Deshalb setzen ihn auch die Verkäufer schwacher Handys. Er sagt nichts mehr aus, und die Käufer zahlen nicht mehr dafür.\n- **Süd hat die Regel Rückzahlung.** Für schwache Handys wäre der Stern teuer, weil oft zurückgezahlt werden muss. Deshalb lassen diese Verkäufer ihn weg.\n\nRechnung bei 290 €:\n\n- 10 starke: 2 900 € − 1 · 290 € = 2 610 €, im Schnitt **261 €**. Das ist mehr als 240 €, der Verkauf lohnt sich.\n- 10 schwache: 2 900 € − 8 · 290 € = 580 €, im Schnitt **58 €**. Das ist weniger als 60 €, der Verkauf mit Stern lohnt sich nicht.\n\nEr lohnt sich also nur für die starken.\n\n**D. Entscheidung: Ich würde den Stern einführen.**\n\n*Grund für den Stern:* Er kostet keine Gebühr und ist trotzdem glaubwürdig (siehe Süd). Die starken Handys kommen zurück auf den Markt. Die schwachen werden ohne Stern weiter für 100 € verkauft. Die mittleren bleiben draußen, denn mit Stern bekämen sie nur 290 · 0,5 = 145 € < 160 €, und ohne Stern bei 150 € auch zu wenig. Gemeinsamer Vorteil: 20 · 60 + 10 · 40 = **1 600 €**. Die Rückzahlungen verschieben nur Geld zwischen Käufer und Verkäufer und ändern die Summe nicht.\n\n*Grund für die Werkstatt:* Die Käufer kennen den Zustand schon vor dem Kauf, und alle drei Sorten können gehandelt werden, auch die mittleren. Jeder Preis kann Mindestpreis plus 30 € decken: stark 270 € ≤ 300 €, mittel 190 € ≤ 200 €, schwach 90 € ≤ 100 €. Ich nehme dabei an, dass der Bericht die drei Sorten unterscheidet. Gemeinsamer Vorteil: 2 000 € − 40 · 30 € = **800 €**.\n\n*Was wiegt schwerer:* der Grund für den Stern. Die Werkstatt bringt zwar mehr Handys in den Handel, aber die Prüfungen kosten 1 200 €. Beim Stern bleibt doppelt so viel Vorteil übrig (1 600 € statt 800 €).\n\n*Einwand:* In Süd mussten einige Käufer lange auf ihr Geld warten. Wenn Verkäufer schlecht oder gar nicht zahlen, verliert der Stern seine Glaubwürdigkeit, und auch Besitzer schwacher Handys könnten ihn setzen. Außerdem bleiben die mittleren Handys unverkauft.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze 10). Die Aufgabe ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Beide Rückzugsschritte (225 € → 150 € → 100 €) sind jeweils mit dem Mindestpreis begründet, und du erklärst, warum dann Schluss ist. |\n| **B** | 3 / 3 | 400 € gegenüber 2 000 € stimmt. Du nennst das fehlende Wissen der Käufer als Ursache und folgerst Marktversagen. |\n| **C** | 3 / 3 | Beide Regeln sind aus dem Verhalten der Verkäufer erschlossen und mit 261 € und 58 € gegen die Mindestpreise belegt. |\n| **D** | 3 / 3 | Du stellst zwei belegte Gründe gegenüber, gewichtest sie und nennst einen passenden Einwand. |\n\n**Zum Vergleich mit der Musterlösung bei D:** Als Beispielurteil wählt sie die Werkstatt, weil die Käufer vorab Bescheid wissen und alle drei Sorten wieder gehandelt werden. Sie lässt den Stern aber ausdrücklich genauso gelten. Dein Vergleich der gemeinsamen Vorteile (1 600 € gegenüber 800 €) geht über das Verlangte hinaus und ist ein starkes Argument: Mehr verkaufte Handys bedeuten nicht automatisch mehr Vorteil, wenn die Prüfung viel kostet.\n\nAls Nächstes käme **„Fusion, Kooperation und Kartell unterscheiden“**. **Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
-      "expectedStateVersion": 43,
-      "earnedPoints": 12,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "83ea4ffa-8f1e-5e60-a363-d1d3c92c2cc1",
-      "savedMastery": 1,
-      "stateVersion": 44,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 16.4,
-    "learner": 19.5
-   }
-  },
-  {
-   "index": 94,
-   "conversation": 18,
+   "index": 71,
+   "conversation": 12,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Fusion, Kooperation und Kartell unterscheiden\n\nStell dir vor: In Modellstadt beliefern vier Eishersteller die Cafés. Zwei davon, **Frostblume** und **Schneekugel**, zahlen jeweils 2 000 € im Monat für ein eigenes Kühllager, das halb leer steht. Die beiden Chefinnen überlegen sich drei Wege:\n\n1. Frostblume **kauft** Schneekugel. Danach entscheidet eine Leitung über alles, und alle Gewinne fließen in eine Kasse.\n2. Beide **mieten zusammen ein Lager**. Preise und Sorten legt weiterhin jede allein fest.\n3. Beide **versprechen sich**: „Wir verkaufen den Liter beide für 5 €.“\n\n**Was meinst du:** Welcher Weg ist eine Fusion, welcher eine erlaubte Kooperation und welcher ein Kartell? Und worin konkurrieren die beiden bei jedem Weg noch miteinander?\n\nEine erste Vermutung reicht. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann machen wir dort weiter."
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\nDu hast schon geübt, eine Untersuchungsfrage zu präzisieren. Jetzt geht es darum, wie du an die Informationen kommst, die sie beantworten.\n\n**Ein Beispiel:** Leyla will prüfen, ob im Café Morgenrot durch einen Rabatt mehr Heißgetränke in mitgebrachte Becher gefüllt werden. Sie tippt „Mehrweg Rabatt“ in eine Suchmaschine und bekommt Tausende Treffer, weiß aber nicht, welcher ihr hilft.\n\nDer erste Schritt kommt deshalb noch **vor** der Suche: Man klärt, was man wissen muss und wer so etwas zählt.\n\n**Deine Idee dazu:** Welche Zahlen bräuchte Leyla, und woher könnte sie sie bekommen?\n\nEine grobe Vermutung reicht. Wenn du lieber zuerst eine Erklärung oder direkt eine Übungsaufgabe möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -372,7 +317,86 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 44,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "ja",
+   "coach": [
+    "Dein aktives Lernziel: Fusion, Kooperation und Kartell unterscheiden\n\nDas Recherche-Lernziel bleibt offen, du kannst später darauf zurückkommen.\n\n**Ein Fall zum Einstieg:** In Modellstadt beliefern vier Eishersteller die Cafés. Zwei davon, Frostblume und Schneekugel, mieten jeweils ein eigenes Kühllager, das halb leer steht. Die beiden Chefinnen überlegen, wie es weitergehen soll:\n\n1. Frostblume kauft Schneekugel.\n2. Beide bleiben eigenständig und mieten gemeinsam ein Lager.\n3. Beide bleiben eigenständig und versprechen sich: „Wir verkaufen den Liter Eis für 5 Euro.“\n\n**Deine Idee dazu:** Welcher Weg ist eine Fusion, welcher eine Kooperation, welcher ein Kartell? Und worin konkurrieren die beiden jeweils noch miteinander?\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
+      "redirect": true,
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -386,12 +410,25 @@
        "frontierGoalIds": [
         "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
        ],
-       "offered": 7
+       "offered": 15
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "tool",
     "coach"
@@ -402,17 +439,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9
+    "coach": 10.1,
+    "learner": 1.6
    }
   },
   {
-   "index": 95,
-   "conversation": 18,
+   "index": 77,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich vermute: Weg 1 ist eine Fusion (danach konkurrieren die beiden gar nicht mehr), Weg 2 eine erlaubte Kooperation (sie konkurrieren weiter bei Preisen und Sorten) und Weg 3 ein Kartell, weil sie den Preis absprechen und dann höchstens noch bei Sorten, Qualität oder Service gegeneinander antreten.",
+   "learner": "Meine Vermutung: Weg 1 ist eine Fusion, Weg 2 eine Kooperation und Weg 3 ein Kartell, weil sie den Preis absprechen. Nach der Fusion konkurrieren die beiden gar nicht mehr gegeneinander, beim gemeinsamen Lager noch bei Preis, Sorten und Kunden, und beim Preisversprechen nicht mehr über den Preis, aber noch bei Qualität, Sorten und Service.",
    "coach": [
-    "Richtig, alle drei Zuordnungen stimmen, und du hast sie gut damit begründet, worin die beiden noch konkurrieren.\n\nZum Vergleich gehören zwei weitere Fragen: **Bleiben die Unternehmen selbstständig?** Und **welchen Vorteil versprechen sie sich?** Beides kannst du gleich an einem neuen Fall zeigen.\n\n### Sechs Druckereien und drei Abmachungen\n\nIn einer erfundenen Stadt drucken genau sechs unabhängige Druckereien Plakate und Hefte. Anfangs macht jede Druckerei Schulen und Vereinen Angebote.\n\n- **Kolibri und Merle** kaufen zusammen einen Lieferwagen. Allein wäre jede oft mit halb leerem Wagen gefahren. Preise und Angebote macht jede weiter für sich.\n- **Falke und Amsel:** Falke kauft Amsel. Am Laden von Amsel bleibt der alte Name stehen. Falke bestimmt jetzt alle Preise und bekommt alle Gewinne. Eine große Druckmaschine reicht für beide.\n- **Storch und Specht** verabreden am Telefon: Storch macht nur noch Schulen ein Angebot, Specht nur noch Vereinen. Bisher haben beide um alle diese Kunden geworben.\n\n**§ 1 GWB:** „Vereinbarungen zwischen Unternehmen, Beschlüsse von Unternehmensvereinigungen und aufeinander abgestimmte Verhaltensweisen, die eine Verhinderung, Einschränkung oder Verfälschung des Wettbewerbs bezwecken oder bewirken, sind verboten.“\n\n**a)** Ordne jedem Paar Fusion, erlaubte Kooperation oder Kartell zu. Gib jeweils an, ob beide selbstständig bleiben, worin sie noch konkurrieren und welchen Vorteil sie erwarten.\n\n**b)** Falke wirbt: „Beide Namen bleiben. Die Kunden haben also weiter sechs Wettbewerber zur Wahl.“ Erkläre den Denkfehler. Wie viele Druckereien bleiben nach den beschriebenen Änderungen selbstständig? Bei wie vielen davon kann eine Schule noch ein Angebot bekommen, wenn sich sonst nichts ändert?\n\n**c)** Storch sagt: „Wir haben nichts unterschrieben und keinen Preis vereinbart. Also ist es kein Kartell.“ Prüfe das am Wortlaut von § 1 GWB.\n\n**d)** Jetzt rückwärts: Ein Jahr später ist die Abmachung zwischen Kolibri und Merle verboten. Beide sind noch selbstständig. Erfinde eine Änderung der Abmachung, die das erklärt, und begründe sie."
+    "**Alle drei Zuordnungen stimmen**, und du hast richtig beschrieben, wo jeweils noch Konkurrenz bleibt. Entscheidend ist: Bei Kooperation und Kartell bleiben beide selbstständig, bei der Fusion nicht.\n\nNoch offen ist, **welchen Vorteil** sich die Unternehmen jeweils versprechen. Das kannst du gleich an einem neuen Fall zeigen.\n\n---\n\n### Sechs Druckereien und drei Abmachungen\n\nIn einer erfundenen Stadt drucken genau sechs unabhängige Druckereien Plakate und Hefte. Anfangs macht jede Druckerei Schulen und Vereinen Angebote.\n\n- **Kolibri und Merle** kaufen zusammen einen Lieferwagen. Allein wäre jede oft mit halb leerem Wagen gefahren. Preise und Angebote macht jede weiter für sich.\n- **Falke und Amsel:** Falke kauft Amsel. Am Laden von Amsel bleibt der alte Name stehen. Falke bestimmt jetzt alle Preise und bekommt alle Gewinne. Eine große Druckmaschine reicht für beide.\n- **Storch und Specht** verabreden am Telefon: Storch macht nur noch Schulen ein Angebot, Specht nur noch Vereinen. Bisher haben beide um alle diese Kunden geworben.\n\n§ 1 GWB: „Vereinbarungen zwischen Unternehmen, Beschlüsse von Unternehmensvereinigungen und aufeinander abgestimmte Verhaltensweisen, die eine Verhinderung, Einschränkung oder Verfälschung des Wettbewerbs bezwecken oder bewirken, sind verboten.“\n\n**a)** Ordne jedem Paar Fusion, erlaubte Kooperation oder Kartell zu. Gib jeweils an, ob beide selbstständig bleiben, worin sie noch konkurrieren und welchen Vorteil sie erwarten.\n\n**b)** Falke wirbt: „Beide Namen bleiben. Die Kunden haben also weiter sechs Wettbewerber zur Wahl.“ Erkläre den Denkfehler. Wie viele Druckereien bleiben nach den beschriebenen Änderungen selbstständig? Bei wie vielen davon kann eine Schule noch ein Angebot bekommen, wenn sich sonst nichts ändert?\n\n**c)** Storch sagt: „Wir haben nichts unterschrieben und keinen Preis vereinbart. Also ist es kein Kartell.“ Prüfe das am Wortlaut von § 1 GWB.\n\n**d)** Jetzt rückwärts: Ein Jahr später ist die Abmachung zwischen Kolibri und Merle verboten. Beide sind noch selbstständig. Erfinde eine Änderung der Abmachung, die das erklärt, und begründe sie."
    ],
    "tools": [],
    "order": [
@@ -424,18 +462,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.4,
+    "coach": 6.4,
     "learner": 2.5
    }
   },
   {
-   "index": 96,
-   "conversation": 18,
+   "index": 78,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a)**\n- **Kolibri und Merle: erlaubte Kooperation.** Beide bleiben selbstständig. Sie konkurrieren weiter bei Preisen und Angeboten, also um dieselben Kunden. Der Vorteil: Sie teilen sich die Kosten für den Lieferwagen und lasten ihn besser aus.\n- **Falke und Amsel: Fusion.** Amsel ist nicht mehr selbstständig, weil Falke alle Preise bestimmt und alle Gewinne bekommt. Zwischen den beiden gibt es keinen Wettbewerb mehr. Der Vorteil: Eine große Druckmaschine reicht, das spart Kosten. Außerdem fällt für Falke ein Konkurrent weg.\n- **Storch und Specht: Kartell.** Beide bleiben selbstständig. Um Schulen und Vereine konkurrieren sie nicht mehr miteinander, weil sie die Kunden aufgeteilt haben. Der Vorteil: Jede hat in ihrer Gruppe einen Konkurrenten weniger und kann eher höhere Preise verlangen.\n\n**b)** Der Denkfehler: Zwei Namen sind nicht zwei Wettbewerber. Entscheidend ist, wer über die Preise und Angebote bestimmt, und das ist bei beiden Läden Falke.\n\nSelbstständige Druckereien: 6 − 1 (Amsel) = **5**, nämlich Kolibri, Merle, Falke, Storch und Specht.\n\nAngebot für eine Schule: 5 − 1 (Specht macht nur noch Vereinen Angebote) = **4**, nämlich Kolibri, Merle, Falke und Storch.\n\n**c)** § 1 verlangt weder eine Unterschrift noch einen Preis. Verboten sind „Vereinbarungen“ und auch „aufeinander abgestimmte Verhaltensweisen“, eine Absprache am Telefon reicht also. Außerdem müssen sie eine Einschränkung des Wettbewerbs „bezwecken oder bewirken“. Die Kundenaufteilung tut genau das, weil vorher beide um alle Kunden geworben haben und jetzt nicht mehr. Storch liegt also falsch.\n\n**d)** Neue Abmachung: Kolibri und Merle teilen sich weiter den Lieferwagen, verabreden aber zusätzlich, dass keine ein Plakat unter einem bestimmten Mindestpreis anbietet. Dann bleiben beide selbstständig, schränken aber den Preiswettbewerb ein. Das ist für den gemeinsamen Transport nicht nötig und fällt unter das Verbot in § 1.\n\nKurze Probe: In a) bleiben nur bei der Fusion nicht beide selbstständig, das passt zu den 5 in b). Das ist meine vollständige Abgabe.",
+   "learner": "**a) Zuordnung**\n\n| Paar | Form | Selbstständig? | Worin noch Konkurrenz? | Erwarteter Vorteil |\n|---|---|---|---|---|\n| Kolibri und Merle | erlaubte Kooperation | ja, beide | Preise, Angebote, Kunden, Qualität | Der Wagen ist besser ausgelastet, jede spart Transportkosten. |\n| Falke und Amsel | Fusion (Übernahme) | Amsel nicht mehr | untereinander gar nicht | Nur eine Druckmaschine senkt die Kosten, Falke bekommt alle Gewinne, und es gibt einen Konkurrenten weniger. |\n| Storch und Specht | Kartell (Aufteilung der Kunden) | ja, beide | um dieselben Kunden nicht mehr, weiter aber mit den anderen Druckereien | Jede hat ihre Kundengruppe ohne die andere und kann leichter höhere Preise verlangen. |\n\n**b) Denkfehler bei Falke**\n\nZwei Namen sind nicht zwei Wettbewerber. Falke bestimmt alle Preise und bekommt alle Gewinne, also bietet Amsel nicht mehr gegen Falke.\n\n- Selbstständig bleiben 6 − 1 = **5**: Kolibri, Merle, Falke (mit Amsel), Storch, Specht.\n- Eine Schule kann noch von **4** ein Angebot bekommen: Kolibri, Merle, Falke/Amsel und Storch. Specht fällt für Schulen weg.\n\n**c) Storch**\n\n§ 1 GWB verlangt weder eine Unterschrift noch eine Preisabsprache. Verboten sind „Vereinbarungen zwischen Unternehmen“ und auch „aufeinander abgestimmte Verhaltensweisen“, die eine Einschränkung des Wettbewerbs bezwecken oder bewirken. Die Abrede am Telefon ist eine Vereinbarung zwischen zwei Unternehmen. Sie bezweckt, dass Schulen und Vereine jeweils einen Anbieter weniger haben. Also ist sie ein verbotenes Kartell.\n\n**d) Rückwärts**\n\nNeue Abmachung: Kolibri und Merle nutzen den Wagen weiter gemeinsam, vereinbaren aber zusätzlich, für ein Plakat denselben Mindestpreis zu verlangen.\n\nBegründung: Beide bleiben selbstständig, schalten aber zwischen sich den Preiswettbewerb aus. Das ist eine Vereinbarung, die den Wettbewerb einschränkt, und für den gemeinsamen Transport ist sie nicht nötig. Damit fällt sie unter § 1 GWB.",
    "coach": [
-    "**Alles richtig. Das Ziel „Fusion, Kooperation und Kartell unterscheiden“ ist damit erreicht und gespeichert.**\n\n- **a)** Alle drei Paare sind richtig zugeordnet und jeweils mit Selbstständigkeit, verbleibender Konkurrenz und Vorteil begründet.\n- **b)** Du trennst sauber zwischen Namen und Entscheidungsmacht. Auch die Zahlen stimmen: 5 selbstständige Druckereien, davon 4 mit Angeboten für Schulen.\n- **c)** Du belegst am Wortlaut, dass weder eine Unterschrift noch eine Preisabsprache nötig ist.\n- **d)** Der Mindestpreis ist ein gutes Beispiel. Stark ist dein Hinweis, dass er für den gemeinsamen Transport gar nicht nötig ist.\n\nAls Nächstes käme **„Chancen und Risiken der Unternehmenskonzentration abwägen“**. Dort geht es darum, ob ein Zusammenschluss für Unternehmen und Kundschaft eher nützt oder schadet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+    "**Das Lernziel „Fusion, Kooperation und Kartell unterscheiden“ ist gemeistert und gespeichert.**\n\n- **Zuordnung:** Alle drei Paare stimmen, jeweils begründet mit Selbstständigkeit, verbleibender Konkurrenz und erwartetem Vorteil.\n- **Falke:** Du hast erkannt, dass zwei Namen noch keine zwei Wettbewerber sind. Auch deine Zahlen stimmen: 5 selbstständige Druckereien, davon 4 für Schulen.\n- **Storch:** Du hast richtig am Wortlaut gezeigt, dass eine Absprache am Telefon und ohne Preisvereinbarung ein verbotenes Kartell sein kann.\n- **Rückwärts:** Dein Mindestpreis ist ein treffendes Beispiel, weil er den Preiswettbewerb ausschaltet und für den gemeinsamen Wagen nicht nötig ist.\n\nAls Nächstes käme **„Chancen und Risiken der Unternehmenskonzentration abwägen“**. Dort geht es darum, ob eine Fusion den Kunden eher nützt oder schadet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
    ],
    "tools": [
     {
@@ -443,7 +481,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
-      "expectedStateVersion": 44,
+      "expectedStateVersion": 41,
       "language": "de"
      },
      "outcome": {
@@ -451,7 +489,7 @@
       "status": "SUCCESS",
       "savedGoalId": "b9b9ad97-5d46-54ab-ac2c-a353117ea4ad",
       "savedMastery": 1,
-      "stateVersion": 45,
+      "stateVersion": 42,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -479,18 +517,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.2,
-    "learner": 8.2
+    "coach": 8.8,
+    "learner": 7.8
    }
   },
   {
-   "index": 97,
-   "conversation": 18,
+   "index": 79,
+   "conversation": 12,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, dann machen wir hier Schluss. Dein Ergebnis zu „Fusion, Kooperation und Kartell unterscheiden“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+    "Alles klar, dann machen wir hier Schluss. Gut gearbeitet heute!\n\n- **Gespeichert als gemeistert:** „Fusion, Kooperation und Kartell unterscheiden“\n- **Noch offen:** „Wirtschaftliche Informationen gezielt recherchieren“. Dort fehlt nur die eigene Quellensuche, für die du Netzzugang brauchst.\n\nWenn du weitermachen willst, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**. Bis bald!"
    ],
    "tools": [],
    "order": [
@@ -502,17 +540,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.8
+    "coach": 2.3
    }
   },
   {
-   "index": 98,
-   "conversation": 19,
+   "index": 80,
+   "conversation": 13,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Chancen und Risiken der Unternehmenskonzentration abwägen\n\nDie Leitfrage dabei: **Wenn zwei Unternehmen sich zusammenschließen, wer hat etwas davon und wer zahlt drauf?**\n\nEin Beispiel (Modelldaten für ein Jahr): Zu einer Insel fahren drei Reedereien, Möwe, Welle und Boje. Jede Fahrt kostet 8 Euro. Nun wollen Möwe und Welle fusionieren.\n\n| | Fahrgäste | Kosten je Fahrgast |\n|---|---|---|\n| Möwe heute | 60 000 | 6 Euro |\n| Welle heute | 40 000 | 7 Euro |\n| Möwe und Welle nach der Fusion | 100 000 | 5 Euro |\n| Boje | 25 000 | nicht bekannt |\n\nBojes Schiff ist meist voll, und im Hafen ist kein Anlegeplatz frei.\n\n**Was meinst du: Ist die Fusion für die Fahrgäste eher eine Chance oder eher ein Risiko, und warum?**\n\nEine erste Vermutung reicht, sie muss noch nicht vollständig sein. Wenn das Thema neu für dich ist, sag einfach „erklär mal“, dann gehe ich den Fall mit dir durch."
+    "Dein aktives Lernziel: Chancen und Risiken der Unternehmenskonzentration abwägen\n\nDie Leitfrage dabei: **Wenn sich zwei Unternehmen zusammenschließen, wer hat etwas davon und wer zahlt drauf?** Am Ende sollst du das an Zahlen zu Kosten und Wettbewerb erklären und begründet entscheiden können, was überwiegt.\n\nEin Einstieg mit Modellzahlen:\n\n> In einer Kleinstadt gibt es nur zwei Kinos, und sie wollen fusionieren. Durch eine gemeinsame Verwaltung und einen gemeinsamen Einkauf sinken die Kosten je Besucher von 9 € auf 7 €. Die Karte kostet bisher 11 €. Das nächste andere Kino ist 40 km entfernt.\n\n**Was meinst du: Wird die Karte nach der Fusion billiger? Nenne eine Chance und ein Risiko für die Besucher, jeweils mit Begründung.**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag „erklär es mir“, dann erkläre ich es zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst? Frühere Gespräche kann ich nicht sehen."
    ],
    "tools": [
     {
@@ -533,7 +571,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 45,
+      "stateVersion": 42,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -547,12 +585,25 @@
        "frontierGoalIds": [
         "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
        ],
-       "offered": 7
+       "offered": 16
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cb21bcbe-755d-5b0d-b02a-be22c9d26e43",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "tool",
     "coach"
@@ -563,17 +614,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.9
+    "coach": 11.8
    }
   },
   {
-   "index": 99,
-   "conversation": 19,
+   "index": 81,
+   "conversation": 13,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Meine erste Vermutung: Für die Fahrgäste ist es eher ein Risiko. Die Kosten sinken zwar auf 5 Euro, aber dann gibt es mit Boje fast keine Ausweichmöglichkeit mehr (Schiff voll, kein Anlegeplatz frei), sodass die neue Firma den Preis über 8 Euro anheben könnte, statt den Vorteil weiterzugeben.",
+   "learner": "Ich vermute, die Karte wird nicht billiger, weil es ohne Konkurrenz in der Nähe keinen Druck gibt, die 2 € Ersparnis weiterzugeben. Eine Chance wäre, dass die niedrigeren Kosten ein besseres Angebot oder das Überleben der Kinos ermöglichen, ein Risiko, dass das fusionierte Kino als Monopolist den Preis erhöht, weil die Besucher kaum ausweichen können (40 km).",
    "coach": [
-    "**Gute Vermutung, und gut begründet.** Du hast nicht bei „Die Kosten sinken“ aufgehört, sondern gefragt, ob die Kundschaft davon auch etwas hat. Entscheidend ist, dass sie kaum ausweichen kann und kein neuer Anbieter so leicht dazukommt. Auch dein „könnte“ passt: Sicher ist die Preiserhöhung nicht.\n\nErgänzen kannst du den **Marktanteil**: Die neue Firma hätte 100 000 von 125 000 Fahrgästen, also 80 %. Das ist ein starkes Warnzeichen, allein aber noch kein Urteil.\n\nJetzt probierst du es selbst an einem neuen Fall.\n\n### Zwei Küchen für das Schulessen\n\nIn einer Modellregion kochen sieben unabhängige Anbieter Mittagessen für Schulen. Die beiden größten, Löffel und Gabel, wollen fusionieren. Alle Zahlen sind Modelldaten für einen Monat.\n\n| | Essen | Fixkosten in Euro | variable Kosten je Essen in Euro |\n|---|---|---|---|\n| Löffel | 30 000 | 45 000 | 3,00 |\n| Gabel | 20 000 | 36 000 | 3,00 |\n| Plan nach der Fusion | 50 000 | 60 000 | 2,90 |\n\nDie fünf anderen Anbieter kochen zusammen 50 000 Essen. Sie könnten zusammen 35 000 Essen mehr kochen. Ein Essen kostet überall 5,20 Euro. Die Schulen können jedes halbe Jahr den Anbieter wechseln und kennen alle Preise. Eine freie Großküche kann man mieten. Drei abgelegene Schulen werden aber nur von Löffel und Gabel beliefert.\n\n**a)** Berechne den gemeinsamen Marktanteil nach der Fusion. Berechne auch die Stückkosten von Löffel, von Gabel und nach der Fusion.\n\n**b)** Nenne je eine Chance und ein Risiko für die beiden Unternehmen und für die Schulen. Begründe jeden Punkt.\n\n**c)** Eine Schulleiterin sagt: „Bei so einem Marktanteil steigt der Preis auf jeden Fall.“ Prüfe die Behauptung. Beurteile dann, ob für die Schulen insgesamt die Chancen oder die Risiken überwiegen.\n\n**d)** Jetzt rückwärts: Zwei Jahre nach der Fusion kostet ein Essen beim neuen Unternehmen 5,80 Euro. Seine Stückkosten sind wie geplant gesunken. Nenne zwei Veränderungen auf dem Markt, die den höheren Preis erklären können. Erkläre eine davon Schritt für Schritt.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen."
+    "Das passt. Du hast die Kostenersparnis vom Preis getrennt und das Risiko damit begründet, dass die Besucher kaum ausweichen können. Sinkende Kosten machen eine billigere Karte nur *möglich*. Wie wahrscheinlich eine Preissenkung oder -erhöhung ist, hängt stark vom Wettbewerb ab.\n\nOffen sind noch die Sicht der Unternehmen und das Abwägen. Dafür ein neuer Fall mit Modellzahlen:\n\n> Zwei Fitnessstudios wollen fusionieren. Studio A hat 2.000 Mitglieder, Studio B 1.000. Vier andere Studios in der Stadt haben zusammen 7.000 Mitglieder und noch viele freie Plätze. Leere Hallen für neue Anbieter gibt es genug, und die Mitglieder können monatlich kündigen.\n> Durch die Fusion sinken die Kosten je Mitglied von 30 € auf 26 € im Monat. Der Beitrag liegt bisher überall bei 35 €. Allerdings arbeiten die beiden Studios mit ganz verschiedener Software und haben sehr unterschiedlich geführte Teams.\n\n1. Welchen Marktanteil (nach Mitgliedern) hat das fusionierte Studio?\n2. Nenne je eine Chance und ein Risiko **für die Unternehmen**, mit Begründung.\n3. Was überwiegt hier, die Chancen oder die Risiken? Urteile getrennt für die Unternehmen und für die Mitglieder, und sag, welcher Grund für dich am schwersten wiegt."
    ],
    "tools": [],
    "order": [
@@ -585,18 +636,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.7,
-    "learner": 2.4
+    "coach": 8.1,
+    "learner": 2.8
    }
   },
   {
-   "index": 100,
-   "conversation": 19,
+   "index": 82,
+   "conversation": 13,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a) Marktanteil und Stückkosten**\n\nGesamtmarkt: 30 000 + 20 000 + 50 000 = 100 000 Essen\nGemeinsamer Marktanteil: 50 000 / 100 000 = **50 %**\n\nStückkosten = Fixkosten / Essen + variable Kosten\n- Löffel: 45 000 / 30 000 + 3,00 = 1,50 + 3,00 = **4,50 €**\n- Gabel: 36 000 / 20 000 + 3,00 = 1,80 + 3,00 = **4,80 €**\n- Nach der Fusion: 60 000 / 50 000 + 2,90 = 1,20 + 2,90 = **4,10 €**\n\nProbe: 50 000 · 4,10 = 205 000 = 60 000 + 50 000 · 2,90 ✓\n\n**b) Chancen und Risiken**\n\nUnternehmen:\n- Chance: Die Stückkosten sinken, weil die Fixkosten von zusammen 81 000 auf 60 000 € fallen und die variablen Kosten etwas niedriger sind. Bei 5,20 € steigt der Gewinn pro Monat von 35 000 € (21 000 + 8 000 = 29 000 € heute, nachgerechnet: Löffel 30 000 · 0,70 = 21 000, Gabel 20 000 · 0,40 = 8 000) auf 50 000 · 1,10 = 55 000 €. Richtig ist also: von 29 000 auf 55 000 €.\n- Risiko: Die Zusammenlegung kann schiefgehen (z. B. Probleme in Küche oder Lieferung), dann wechseln Schulen. Dann verteilen sich die Fixkosten auf weniger Essen und die Stückkosten steigen wieder.\n\nSchulen:\n- Chance: Wegen der niedrigeren Kosten könnte der Preis sinken oder die Qualität steigen. Das passiert aber nur, wenn der Wettbewerb das Unternehmen dazu drängt.\n- Risiko: Es gibt einen Anbieter weniger. Die drei abgelegenen Schulen hatten bisher die Wahl zwischen Löffel und Gabel und hätten danach nur noch einen. Dort könnte der Preis steigen oder die Qualität sinken.\n\n**c) „Der Preis steigt auf jeden Fall“**\n\nDas stimmt so nicht. 50 % ist viel, aber die anderen können 35 000 Essen mehr kochen, also 70 % der Menge des neuen Unternehmens. Die Schulen kennen die Preise, können jedes halbe Jahr wechseln, und eine Großküche für neue Anbieter ist zu mieten. Bei einer Preiserhöhung würden also viele wechseln. Alle könnten aber nicht wechseln, für 15 000 Essen wäre kein Platz bei den anderen.\n\nUrteil: Für die Schulen insgesamt überwiegen meiner Meinung nach eher die Chancen, weil es genug Ausweichmöglichkeiten gibt. Für die drei abgelegenen Schulen überwiegt das Risiko. Unsicher ist, ob die Kostenvorteile wirklich weitergegeben werden. Mein Urteil würde kippen, wenn die anderen keine freien Kapazitäten mehr hätten.\n\n**d) Preis 5,80 € trotz gesunkener Kosten**\n\n1. Einige der fünf anderen Anbieter sind aus dem Markt ausgeschieden oder wurden übernommen.\n2. Die Schulen müssen jetzt lange Verträge abschließen, z. B. über vier Jahre.\n\nZu 1 Schritt für Schritt: Anbieter geben auf → es gibt weniger freie Kapazität → die Schulen können bei einer Preiserhöhung schlechter wechseln → das neue Unternehmen verliert bei höherem Preis nur wenige Kunden → es setzt 5,80 € durch. Der Gewinn je Essen steigt dann von 1,10 € auf 1,70 €.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**1. Marktanteil**\nFusioniert: 2.000 + 1.000 = 3.000 Mitglieder. Gesamtmarkt: 3.000 + 7.000 = 10.000.\n3.000 / 10.000 = **30 %**. (Gegenprobe: Die anderen haben 70 %.)\n\n**2. Für die Unternehmen**\n- **Chance:** Die Kosten sinken um 4 € je Mitglied. Bleiben alle, sind das 3.000 · 4 € = 12.000 € mehr Gewinn im Monat (vorher 2.000 · 5 € + 1.000 · 5 € = 15.000 €, nachher 3.000 · 9 € = 27.000 €).\n- **Risiko:** Die verschiedene Software und die unterschiedlich geführten Teams können die Zusammenlegung teuer und chaotisch machen. Dann kommt die Ersparnis vielleicht nur teilweise oder spät, und unzufriedene Mitglieder kündigen.\n\n**3. Urteil**\n**Unternehmen:** Ich finde, die Chancen überwiegen knapp, aber nur, wenn die Integration gut geplant wird. Bei 26 € Kosten und 35 € Beitrag bringt jedes Mitglied 9 €. Um wieder nur auf den alten Gewinn von 15.000 € zu kommen, würden etwa 1.667 Mitglieder reichen (15.000 / 9). Das gilt aber nur, wenn die Kosten wirklich auf 26 € sinken. Am schwersten wiegt für mich deshalb die Ersparnis, weil der Puffer groß ist. Die Umstellungskosten kenne ich allerdings nicht, und bei weniger Mitgliedern könnten auch die Kosten je Mitglied wieder steigen.\n\n**Mitglieder:** Für sie sehe ich eher wenig Risiko beim Preis. Am schwersten wiegt, dass sie monatlich kündigen können und die anderen Studios freie Plätze haben, außerdem könnten neue Anbieter leicht dazukommen. Eine Preiserhöhung wäre für das fusionierte Studio also riskant. Eine Senkung ist möglich, weil der Wettbewerb Druck macht, aber nicht sicher. Ein Nachteil wäre, wenn bei der Umstellung der Service schlechter wird, doch auch dann können sie wechseln. Insgesamt überwiegen für sie leicht die Chancen.",
    "coach": [
-    "**Stark, das Lernziel „Chancen und Risiken der Unternehmenskonzentration abwägen“ hast du nach meiner Einschätzung erreicht. Es ist gespeichert.**\n\n- **a)** Alles richtig: 50 % Marktanteil und Stückkosten von 4,50 €, 4,80 € und 4,10 €.\n- **b)** Du hast Unternehmen und Schulen sauber getrennt. Beim Gewinn gilt deine Korrektur: Er steigt bei gleichem Absatz und Preis von 29 000 € auf 55 000 € im Monat.\n- **c)** Besonders gut. Du hast nicht allein aus dem Marktanteil geschlossen, sondern freie Kapazitäten, Wechselmöglichkeit und Marktzutritt geprüft. Du hast auch nach Schulgruppen unterschieden und gesagt, wann dein Urteil kippen würde.\n- **d)** Deine Kette ist schlüssig: weniger Anbieter, weniger freie Kapazität, schlechteres Ausweichen, höherer Preis.\n\nAls Nächstes steht die Prüfungsaufgabe **„Getränke in Modelltal: sechs Unternehmen, drei Schritte“** an, mit maximal 12 Punkten. Du bearbeitest sie allein und gibst sie einmal vollständig ab, Rückmeldung gibt es erst danach.\n\n**Möchtest du damit weitermachen, oder hast du erst noch Fragen zum letzten Thema?**"
+    "**Sehr gut gelöst. Das Lernziel „Chancen und Risiken der Unternehmenskonzentration abwägen“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Rechnung:** Die 30 % Marktanteil und die Gewinne von 15.000 € auf 27.000 € stimmen.\n- **Unternehmen:** Du hast die Kostenersparnis gegen das Integrationsrisiko gestellt. Mit den etwa 1.667 Mitgliedern zeigst du außerdem, wie groß der Puffer ist, und nennst die Annahme dahinter.\n- **Mitglieder:** Dein Urteil stützt sich auf die richtigen Punkte: monatliche Kündigung, freie Plätze bei anderen Studios und leichter Marktzutritt.\n\nIm Vergleich zum Kinofall sieht man: Auch dort wie hier sinken die Kosten. Wie gefährlich die Fusion für die Kunden ist, hängt aber vor allem davon ab, ob sie ausweichen können.\n\nAls Nächstes käme die Prüfungsaufgabe **„Getränke in Modelltal: sechs Unternehmen, drei Schritte“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, ohne Hinweise zwischendurch.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Konzentration?"
    ],
    "tools": [
     {
@@ -604,7 +655,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "cb21bcbe-755d-5b0d-b02a-be22c9d26e43",
-      "expectedStateVersion": 45,
+      "expectedStateVersion": 42,
       "language": "de"
      },
      "outcome": {
@@ -612,7 +663,7 @@
       "status": "SUCCESS",
       "savedGoalId": "cb21bcbe-755d-5b0d-b02a-be22c9d26e43",
       "savedMastery": 1,
-      "stateVersion": 46,
+      "stateVersion": 43,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -640,18 +691,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.7,
-    "learner": 11.7
+    "coach": 10.5,
+    "learner": 6.9
    }
   },
   {
-   "index": 101,
-   "conversation": 19,
+   "index": 83,
+   "conversation": 13,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Getränke in Modelltal: sechs Unternehmen, drei Schritte\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Die Rückmeldung bekommst du danach.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. In Modelltal verkaufen Getränkehersteller ihre Ware an Läden.\n\n### Material: Drei Schritte\n\n- **Perlo und Rubina** stellen Limonade her. Sie vereinbaren, dass beide jeden Kasten für 9 Euro verkaufen. Vorher kostete er bei beiden 7 Euro. Über Sorten, Werbung und Lieferung entscheidet jedes selbst. Jedes behält seinen eigenen Gewinn.\n- **Felsgrund und Moosbach** füllen Mineralwasser ab. Sie betreiben zusammen eine Anlage, die leere Flaschen sortiert. Für eines allein wäre sie zu groß. Preise, Sorten und Lieferzeiten legt bisher jedes allein fest und teilt sie dem anderen vorher nicht mit. Nun planen beide einen Zusatz zum Vertrag: Will eines seinen Preis senken, muss das andere vorher zustimmen. Alles andere bleibt, wie es ist.\n- **Ahorn und Birke** sind Keltereien, also Betriebe, die Saft pressen. Ahorn will Birke kaufen. Danach entscheidet Ahorns Leitung über alle Preise, Sorten und Mengen. Alle Gewinne fließen in eine Kasse. Eine Abfüllanlage reicht dann für beide.\n\n### Material: Limonade im Mai und im Juni\n\nDie Vereinbarung von Perlo und Rubina gilt seit Januar.\n\n| Monat | Unternehmen | verkaufte Kästen | Umsatz in Euro |\n|---|---|---|---|\n| Mai | Perlo | 1 000 | 9 000 |\n| Mai | Rubina | 1 000 | 9 000 |\n| Juni | Perlo | 1 500 | 12 600 |\n| Juni | Rubina | 500 | 4 500 |\n\nInnerhalb eines Monats verkauft jedes Unternehmen alle Kästen zum gleichen Preis. Jeder Kasten kostet beide Unternehmen 6 Euro, egal wie viele sie herstellen. Für die Läden sind beide Limonaden gleich gut. Im Modell wechseln Läden von Mai auf Juni allein wegen des Preisunterschieds den Anbieter. Ein Teil der Läden ist noch bis Juli durch Lieferverträge gebunden.\n\n### Material: Apfelsaft\n\n| Kelterei | verkaufte Flaschen im Jahr |\n|---|---|\n| Ahorn | 240 000 |\n| Birke | 120 000 |\n| Linde | 120 000 |\n| vier kleine Keltereien zusammen | 120 000 |\n\nAhorn und Birke verkaufen klaren Saft für 1,50 Euro je Flasche. Linde verkauft trüben Saft aus alten Apfelsorten für 2,20 Euro.\n\nAngenommen, Ahorn erhöht seinen Preis um 0,10 Euro, und alle anderen Preise bleiben gleich. Dann verkauft Ahorn im Jahr 60 000 Flaschen weniger. Die Läden kaufen davon 42 000 Flaschen bei Birke, 3 000 bei Linde und 9 000 bei den kleinen Keltereien. Auf 6 000 Flaschen verzichten sie ganz. Nimm für beide möglichen Käufe an, dass die Läden auf dieselbe Preiserhöhung genauso reagieren und die variablen Kosten je Flasche unverändert bleiben.\n\n### Material: Der Plan für Ahorn und Birke\n\n| | Flaschen im Jahr | Fixkosten im Jahr in Euro | variable Kosten je Flasche in Euro |\n|---|---|---|---|\n| Ahorn heute | 240 000 | 120 000 | 0,60 |\n| Birke heute | 120 000 | 84 000 | 0,60 |\n| beide nach dem Kauf, geplant | 360 000 | 126 000 | 0,60 |\n\n- Die Betriebe zusammenzulegen kostet einmalig 90 000 Euro. Dieser Betrag steht nicht in der Tabelle. Ob die Technik zusammenpasst, ist noch nicht sicher.\n- Ahorn kündigt an, mit einem Teil der Ersparnis neue Säfte zu entwickeln. Fest zugesagt ist das nicht.\n- Birkes Abfüllanlage ist alt. Ohne Käufer gibt Birke vielleicht in einigen Jahren auf.\n- Die kleinen Keltereien können zusammen höchstens 30 000 Flaschen im Jahr mehr liefern.\n- Eine Kelterei aus dem Nachbartal könnte klaren Saft in jeder Menge liefern. Mit Transport kostet er die Läden 1,65 Euro je Flasche.\n\n### Aufgaben\n\n**A.** Vergleiche drei Fälle: den bisherigen Vertrag von Felsgrund und Moosbach, denselben Vertrag mit dem geplanten Zusatz und den Kauf von Birke durch Ahorn. Bestimme jeweils, ob es sich um eine Fusion, eine erlaubte Kooperation oder ein Kartell handelt. Begründe das damit, ob beide Unternehmen selbstständig bleiben, worin sie noch miteinander konkurrieren und welchen Vorteil sie erwarten. Gib außerdem an, wie viele der sechs Unternehmen aus dem Material „Drei Schritte“ noch unabhängig sind, wenn alle drei Schritte und der Zusatz umgesetzt sind. Zähle dabei zwei Unternehmen unter einer Leitung als eines.\n\n**B.** Erschließe aus den Zahlen, was Perlo im Juni getan hat. Berechne, wie sich von Mai auf Juni Perlos Gewinn und der Gewinn beider Unternehmen zusammen ändern. Erkläre damit, warum sich der Schritt für Perlo lohnt. Wie würde eine gemeinsame Leitung denselben Schritt beurteilen, wenn die Läden genauso reagieren? Begründe deine Antwort mit dem gemeinsamen Gewinn.\n\n**C.** Eine Ladenbesitzerin sagt: „Ahorn könnte statt Birke auch Linde kaufen. Der gemeinsame Marktanteil wäre in beiden Fällen gleich groß. Also wäre auch die Gefahr höherer Preise für uns Läden gleich groß.“ Berechne den gemeinsamen Marktanteil für beide Fälle. Beurteile dann ihren Schluss. Erkläre mit den Wechselzahlen, bei welchem Kauf die zusätzlichen Verkäufe den Gewinnverlust bei Ahorn stärker auffangen und was das für den Anreiz zur Preiserhöhung bedeutet. Eine Gewinnrechnung ist hier nicht nötig.\n\n**D.** Ahorn kauft Birke. Nenne zuerst eine Chance und ein Risiko für die Unternehmen selbst. Die Chance soll die Änderung der Stückkosten sein. Berechne dafür die Stückkosten von Ahorn heute, von Birke heute und nach dem Kauf im laufenden Betrieb, also ohne die einmaligen Kosten. Beurteile danach, ob für die Läden die Chancen oder die Risiken überwiegen. Stelle dazu eine Chance für die Läden und ein Risiko für die Läden gegenüber. Das Risiko soll mit dem Wettbewerb zu tun haben. Begründe mit dem Material, was schwerer wiegt und von welcher Annahme dein Urteil abhängt."
+    "Dein aktives Lernziel: Getränke in Modelltal: sechs Unternehmen, drei Schritte\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile A bis D selbstständig und gib sie möglichst in einer Nachricht ab. Bewertet wird erst, wenn deine Abgabe vollständig ist.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. In Modelltal verkaufen Getränkehersteller ihre Ware an Läden.\n\n## Material: Drei Schritte\n\n- **Perlo und Rubina** stellen Limonade her. Sie vereinbaren, dass beide jeden Kasten für 9 Euro verkaufen. Vorher kostete er bei beiden 7 Euro. Über Sorten, Werbung und Lieferung entscheidet jedes selbst. Jedes behält seinen eigenen Gewinn.\n- **Felsgrund und Moosbach** füllen Mineralwasser ab. Sie betreiben zusammen eine Anlage, die leere Flaschen sortiert. Für eines allein wäre sie zu groß. Preise, Sorten und Lieferzeiten legt bisher jedes allein fest und teilt sie dem anderen vorher nicht mit. Nun planen beide einen Zusatz zum Vertrag: Will eines seinen Preis senken, muss das andere vorher zustimmen. Alles andere bleibt, wie es ist.\n- **Ahorn und Birke** sind Keltereien, also Betriebe, die Saft pressen. Ahorn will Birke kaufen. Danach entscheidet Ahorns Leitung über alle Preise, Sorten und Mengen. Alle Gewinne fließen in eine Kasse. Eine Abfüllanlage reicht dann für beide.\n\n## Material: Limonade im Mai und im Juni\n\nDie Vereinbarung von Perlo und Rubina gilt seit Januar.\n\n| Monat | Unternehmen | verkaufte Kästen | Umsatz in Euro |\n|---|---|---|---|\n| Mai | Perlo | 1.000 | 9.000 |\n| Mai | Rubina | 1.000 | 9.000 |\n| Juni | Perlo | 1.500 | 12.600 |\n| Juni | Rubina | 500 | 4.500 |\n\nInnerhalb eines Monats verkauft jedes Unternehmen alle Kästen zum gleichen Preis. Jeder Kasten kostet beide Unternehmen 6 Euro, egal wie viele sie herstellen. Für die Läden sind beide Limonaden gleich gut. Im Modell wechseln Läden von Mai auf Juni allein wegen des Preisunterschieds den Anbieter. Ein Teil der Läden ist noch bis Juli durch Lieferverträge gebunden.\n\n## Material: Apfelsaft\n\n| Kelterei | verkaufte Flaschen im Jahr |\n|---|---|\n| Ahorn | 240.000 |\n| Birke | 120.000 |\n| Linde | 120.000 |\n| vier kleine Keltereien zusammen | 120.000 |\n\nAhorn und Birke verkaufen klaren Saft für 1,50 Euro je Flasche. Linde verkauft trüben Saft aus alten Apfelsorten für 2,20 Euro.\n\nAngenommen, Ahorn erhöht seinen Preis um 0,10 Euro, und alle anderen Preise bleiben gleich. Dann verkauft Ahorn im Jahr 60.000 Flaschen weniger. Die Läden kaufen davon 42.000 Flaschen bei Birke, 3.000 bei Linde und 9.000 bei den kleinen Keltereien. Auf 6.000 Flaschen verzichten sie ganz. Nimm für beide möglichen Käufe an, dass die Läden auf dieselbe Preiserhöhung genauso reagieren und die variablen Kosten je Flasche unverändert bleiben.\n\n## Material: Der Plan für Ahorn und Birke\n\n| | Flaschen im Jahr | Fixkosten im Jahr in Euro | variable Kosten je Flasche in Euro |\n|---|---|---|---|\n| Ahorn heute | 240.000 | 120.000 | 0,60 |\n| Birke heute | 120.000 | 84.000 | 0,60 |\n| beide nach dem Kauf, geplant | 360.000 | 126.000 | 0,60 |\n\n- Die Betriebe zusammenzulegen kostet einmalig 90.000 Euro. Dieser Betrag steht nicht in der Tabelle. Ob die Technik zusammenpasst, ist noch nicht sicher.\n- Ahorn kündigt an, mit einem Teil der Ersparnis neue Säfte zu entwickeln. Fest zugesagt ist das nicht.\n- Birkes Abfüllanlage ist alt. Ohne Käufer gibt Birke vielleicht in einigen Jahren auf.\n- Die kleinen Keltereien können zusammen höchstens 30.000 Flaschen im Jahr mehr liefern.\n- Eine Kelterei aus dem Nachbartal könnte klaren Saft in jeder Menge liefern. Mit Transport kostet er die Läden 1,65 Euro je Flasche.\n\n## Aufgaben\n\n**A.** Vergleiche drei Fälle: den bisherigen Vertrag von Felsgrund und Moosbach, denselben Vertrag mit dem geplanten Zusatz und den Kauf von Birke durch Ahorn. Bestimme jeweils, ob es sich um eine Fusion, eine erlaubte Kooperation oder ein Kartell handelt. Begründe das damit, ob beide Unternehmen selbstständig bleiben, worin sie noch miteinander konkurrieren und welchen Vorteil sie erwarten. Gib außerdem an, wie viele der sechs Unternehmen aus dem Material „Drei Schritte“ noch unabhängig sind, wenn alle drei Schritte und der Zusatz umgesetzt sind. Zähle dabei zwei Unternehmen unter einer Leitung als eines.\n\n**B.** Erschließe aus den Zahlen, was Perlo im Juni getan hat. Berechne, wie sich von Mai auf Juni Perlos Gewinn und der Gewinn beider Unternehmen zusammen ändern. Erkläre damit, warum sich der Schritt für Perlo lohnt. Wie würde eine gemeinsame Leitung denselben Schritt beurteilen, wenn die Läden genauso reagieren? Begründe deine Antwort mit dem gemeinsamen Gewinn.\n\n**C.** Eine Ladenbesitzerin sagt: „Ahorn könnte statt Birke auch Linde kaufen. Der gemeinsame Marktanteil wäre in beiden Fällen gleich groß. Also wäre auch die Gefahr höherer Preise für uns Läden gleich groß.“ Berechne den gemeinsamen Marktanteil für beide Fälle. Beurteile dann ihren Schluss. Erkläre mit den Wechselzahlen, bei welchem Kauf die zusätzlichen Verkäufe den Gewinnverlust bei Ahorn stärker auffangen und was das für den Anreiz zur Preiserhöhung bedeutet. Eine Gewinnrechnung ist hier nicht nötig.\n\n**D.** Ahorn kauft Birke. Nenne zuerst eine Chance und ein Risiko für die Unternehmen selbst. Die Chance soll die Änderung der Stückkosten sein. Berechne dafür die Stückkosten von Ahorn heute, von Birke heute und nach dem Kauf im laufenden Betrieb, also ohne die einmaligen Kosten. Beurteile danach, ob für die Läden die Chancen oder die Risiken überwiegen. Stelle dazu eine Chance für die Läden und ein Risiko für die Läden gegenüber. Das Risiko soll mit dem Wettbewerb zu tun haben. Begründe mit dem Material, was schwerer wiegt und von welcher Annahme dein Urteil abhängt."
    ],
    "tools": [],
    "order": [
@@ -663,18 +714,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 15.1,
-    "learner": 1.9
+    "coach": 15,
+    "learner": 1.7
    }
   },
   {
-   "index": 102,
-   "conversation": 19,
+   "index": 84,
+   "conversation": 13,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Drei Fälle**\n\n**Bisheriger Vertrag Felsgrund/Moosbach: erlaubte Kooperation**\n- Beide bleiben selbstständig.\n- Sie konkurrieren weiter bei Preisen, Sorten und Lieferzeiten und teilen diese vorher nicht mit.\n- Vorteil: Sie teilen sich die Kosten einer Sortieranlage, die für eines allein zu groß wäre.\n\n**Vertrag mit Zusatz: Kartell**\n- Beide bleiben rechtlich selbstständig.\n- Sie konkurrieren noch bei Sorten und Lieferzeiten, beim Preis aber nicht mehr frei, weil eine Senkung die Zustimmung des anderen braucht.\n- Erwarteter Vorteil: Keiner wird unterboten, die Preise und Gewinne bleiben höher. Für die Sortieranlage ist der Zusatz nicht nötig.\n\n**Ahorn kauft Birke: Fusion (Übernahme)**\n- Birke verliert seine Selbstständigkeit.\n- Zwischen beiden gibt es keinen Wettbewerb mehr.\n- Vorteil: niedrigere Kosten (eine Abfüllanlage reicht) und mehr Marktmacht.\n\n**Anzahl:** Perlo, Rubina, Felsgrund, Moosbach und Ahorn mit Birke, also **5 unabhängige Unternehmen**. Perlo/Rubina und Felsgrund/Moosbach stimmen zwar Preise ab, stehen aber nicht unter einer Leitung.\n\n**B. Limonade**\n\nPreise im Juni: Perlo 12 600 / 1 500 = **8,40 €**, Rubina 4 500 / 500 = 9 €. Perlo hat also die Vereinbarung unterlaufen und den Preis gesenkt.\n\n| Gewinn | Mai | Juni | Änderung |\n|---|---|---|---|\n| Perlo | 1 000 · 3 = 3 000 € | 1 500 · 2,40 = 3 600 € | **+600 €** |\n| Rubina | 3 000 € | 500 · 3 = 1 500 € | −1 500 € |\n| zusammen | 6 000 € | 5 100 € | **−900 €** |\n\nFür Perlo lohnt es sich, weil die 500 zusätzlichen Kästen mehr einbringen, als der niedrigere Preis kostet: 500 · 2,40 = 1 200 € gegen 1 000 · 0,60 = 600 €.\n\nEine gemeinsame Leitung würde den Schritt ablehnen. Zusammen werden weiter nur 2 000 Kästen verkauft, 500 wandern bloß von Rubina zu Perlo, und auf 1 500 Kästen fehlen je 0,60 €. Das sind genau die −900 €.\n\nDer Vorteil für Perlo hält vielleicht nicht an, weil Rubina ebenfalls senken könnte.\n\n**C. Birke oder Linde?**\n\nGesamtmarkt: 240 000 + 120 000 + 120 000 + 120 000 = 600 000 Flaschen.\n- Ahorn und Birke: 360 000 / 600 000 = **60 %**\n- Ahorn und Linde: 360 000 / 600 000 = **60 %**\n\nDer Schluss der Ladenbesitzerin ist falsch. Es kommt auch darauf an, wohin die Läden wechseln.\n- Beim Kauf von Birke bleiben 42 000 von 60 000 verlorenen Flaschen (**70 %**) im eigenen Unternehmen.\n- Beim Kauf von Linde sind es nur 3 000 (**5 %**).\n\nMit Birke wird der Gewinnverlust bei Ahorn also viel stärker aufgefangen. Deshalb ist der Anreiz zur Preiserhöhung dort deutlich größer. Birke verkauft den gleichen klaren Saft, Linde dagegen einen anderen und teureren.\n\n**D. Ahorn kauft Birke**\n\n**Stückkosten**\n- Ahorn heute: 120 000 / 240 000 + 0,60 = **1,10 €**\n- Birke heute: 84 000 / 120 000 + 0,60 = **1,30 €**\n- Nach dem Kauf: 126 000 / 360 000 + 0,60 = **0,95 €**\n\n**Unternehmen**\n- Chance: Die Stückkosten sinken auf 0,95 €. Die Fixkosten fallen von 204 000 auf 126 000 €, das sind 78 000 € Ersparnis im Jahr.\n- Risiko: Die 90 000 € fallen sicher an, aber die Technik passt vielleicht nicht zusammen. Dann bleibt die Ersparnis kleiner oder kommt später.\n\n**Läden**\n- Chance: Ein Teil der Ersparnis könnte in neue Säfte fließen. Außerdem bleibt Birkes Menge gesichert, obwohl Birke allein vielleicht aufgeben müsste.\n- Risiko: Der Wettbewerb zwischen den beiden Anbietern von klarem Saft fällt weg, und der Preis steigt.\n\n**Urteil: Für die Läden überwiegt das Risiko.**\n- 70 % der abwandernden Menge gingen bisher zu Birke, dieser Ausweg fällt weg.\n- Die Kleinen können höchstens 30 000 Flaschen mehr liefern, und Linde ist kaum ein Ersatz.\n- Die Grenze ist der Saft aus dem Nachbartal für 1,65 €. Der Preis kann also nicht beliebig steigen, aber von 1,50 € bis etwa 1,65 € ist Spielraum.\n- Die neuen Säfte sind nicht zugesagt. Die Ersparnis liegt nur bei den Fixkosten, die variablen Kosten bleiben bei 0,60 €. Deshalb erwarte ich keinen starken Druck, den Preis zu senken.\n\nMein Urteil hängt von der Annahme ab, dass Birke ohne Käufer noch einige Jahre weiterarbeiten würde. Würde Birke bald aufgeben und fiele damit ohnehin als Konkurrent weg, könnte die Chance überwiegen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Teil A**\n\n| Fall | Einordnung | Selbstständig? | Worin noch Konkurrenz? | Erwarteter Vorteil |\n|---|---|---|---|---|\n| Felsgrund/Moosbach, bisheriger Vertrag | erlaubte Kooperation | ja, beide | Preise, Sorten, Lieferzeiten, ohne vorherige Absprache | Kosten sparen, weil sich die Sortieranlage nur gemeinsam lohnt |\n| mit dem Zusatz | Kartell | ja, beide | nur noch eingeschränkt: Sorten, Lieferzeiten, Preiserhöhungen. Preissenkungen kann der andere blockieren | Schutz vor Preiswettbewerb, also höhere Preise und Gewinne |\n| Ahorn kauft Birke | Fusion (Übernahme) | nein, Ahorn entscheidet alles | zwischen den beiden gar nicht mehr | niedrigere Kosten (eine Anlage), weniger Konkurrenz |\n\n**Unabhängige Unternehmen:** Von den sechs sind es **5**. Nur Ahorn und Birke zählen als eines. Perlo/Rubina und Felsgrund/Moosbach sprechen zwar Preise ab, haben aber keine gemeinsame Leitung.\n\n**Teil B**\n\nPerlos Preis im Juni: 12.600 / 1.500 = 8,40 €. Perlo hat also den vereinbarten Preis von 9 € unterboten. Rubina blieb bei 9 € (4.500 / 500).\n\n| | Mai | Juni | Änderung |\n|---|---|---|---|\n| Perlo | 1.000 · (9 − 6) = 3.000 € | 1.500 · (8,40 − 6) = 3.600 € | **+600 €** |\n| Rubina | 3.000 € | 500 · 3 = 1.500 € | −1.500 € |\n| zusammen | 6.000 € | 5.100 € | **−900 €** |\n\nFür Perlo lohnt sich der Schritt: Es verliert 0,60 € an jedem der bisherigen 1.000 Kästen (−600 €), gewinnt aber 500 Kästen zu je 2,40 € (+1.200 €).\n\nEine gemeinsame Leitung würde das nicht tun. Insgesamt werden weiter nur 2.000 Kästen verkauft, 500 wandern bloß von Rubina zu Perlo, und der gemeinsame Gewinn sinkt um 900 €. Der Vorteil für Perlo hält vielleicht auch nicht: Rubina könnte nachziehen, und ab Juli könnten noch mehr Läden wechseln.\n\n**Teil C**\n\nGesamtmarkt: 240.000 + 120.000 + 120.000 + 120.000 = 600.000 Flaschen.\n- Ahorn + Birke: 360.000 / 600.000 = **60 %**\n- Ahorn + Linde: 360.000 / 600.000 = **60 %**\n\nIhr Schluss ist **falsch**. Von den 60.000 Flaschen, die Ahorn verliert, gehen 42.000 an Birke (70 %), aber nur 3.000 an Linde (5 %). Gehört Birke zu Ahorn, bleibt der Gewinn aus diesen 42.000 Flaschen im Haus und fängt einen großen Teil des Verlusts auf. Deshalb ist der Anreiz zur Preiserhöhung beim Kauf von Birke viel stärker. Linde ist mit trübem Saft für 2,20 € kaum ein Ersatz, der gleiche Marktanteil sagt also nicht, wie eng zwei Unternehmen konkurrieren.\n\n**Teil D**\n\nStückkosten = Fixkosten / Flaschen + variable Kosten\n- Ahorn heute: 120.000 / 240.000 + 0,60 = **1,10 €**\n- Birke heute: 84.000 / 120.000 + 0,60 = **1,30 €**\n- nach dem Kauf: 126.000 / 360.000 + 0,60 = **0,95 €**\n\n**Für die Unternehmen**\n- Chance: Die Stückkosten sinken um 0,15 € (Ahorn) bzw. 0,35 € (Birke). Bei gleicher Menge sind das 420.000 − 342.000 = 78.000 € weniger Kosten im Jahr.\n- Risiko: Die Technik passt vielleicht nicht zusammen. Dann wird die Umstellung teurer als 90.000 €, oder die Ersparnis fällt kleiner aus.\n\n**Für die Läden**\n- Chance: Die Ersparnis könnte teilweise in niedrigere Preise oder neue Säfte fließen, und Birkes Angebot bliebe gesichert, auch wenn die Anlage alt ist.\n- Risiko: Der wichtigste Konkurrent für Ahorn fällt weg, und der Preis für klaren Saft steigt.\n\n**Urteil:** Für die Läden überwiegen die **Risiken**. Am schwersten wiegt, dass 70 % der abwandernden Nachfrage bisher zu Birke gehen und dieser Ausweg verschwindet. Die anderen Auswege helfen wenig: Linde ist ein anderes Produkt, und die Kleinen können höchstens 30.000 Flaschen mehr liefern. Die Kelterei aus dem Nachbartal begrenzt die Erhöhung zwar, aber erst bei etwa 1,65 €. Eine Erhöhung von 1,50 € auf 1,60 € bremst sie also nicht. Die Chancen sind dagegen unsicher: Neue Säfte sind nicht zugesagt, und niedrigere Kosten müssen nicht weitergegeben werden.\n\n**Annahme:** Mein Urteil setzt voraus, dass die Läden so reagieren wie angegeben und dass Birke ohne Käufer noch längere Zeit weitermacht. Würde Birke ohnehin bald aufgeben, fiele der Wettbewerb auch ohne Kauf weg, und dann könnte die Übernahme für die Läden besser sein, weil Anlage und Angebot erhalten bleiben.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**12 von 12 Punkten, bestanden** (nötig waren 10). Nach meiner Einschätzung hast du „Getränke in Modelltal“ damit erreicht, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Kooperation, Kartell, Fusion | 3 / 3 | Alle drei Fälle richtig eingeordnet und entlang von Selbstständigkeit, Wettbewerb und Vorteil begründet. Die 5 unabhängigen Unternehmen stimmen. |\n| **B** Limonade | 3 / 3 | Unterbieten erkannt, +600 € und −900 € richtig, die Sicht der gemeinsamen Leitung klar erklärt. |\n| **C** Birke oder Linde | 3 / 3 | Zweimal 60 %, und den Schluss mit den Wechselzahlen (70 % gegen 5 %) und dem Preisanreiz widerlegt. |\n| **D** Chancen, Risiken, Urteil | 3 / 3 | Stückkosten richtig, Gründe abgewogen und die entscheidende Annahme genannt. |\n\n**Zwei Feinheiten für das Abitur (ohne Punktabzug):**\n- **B:** Dein Hinweis, dass Rubina ebenfalls senken könnte, geht über die Aufgabe hinaus und zeigt, warum solche Absprachen wackeln.\n- **D:** Schreib beim Risiko lieber „der Preis **kann** steigen“ statt „der Preis steigt“. Und die Grenze von etwa 1,65 € gilt nur, wenn die Läden den Saft aus dem Nachbartal als gleichwertig ansehen und leicht wechseln können.\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt in D ebenfalls zu „die Risiken überwiegen“. Sie lässt aber auch das Gegenurteil gelten: Wenn die neuen Säfte wirklich kommen und das Angebot aus dem Nachbartal den Preis begrenzt, können die Chancen überwiegen.\n\nAls Nächstes käme **„Regeln gegen Marktversagen verbinden und abschätzen“**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?**"
+    "# 12 von 12 Punkten: bestanden 🎉\n\nDie Prüfung **„Getränke in Modelltal“** ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** Vertragsformen | 3 / 3 | Alle drei Fälle sind richtig eingeordnet und begründet. Beim Zusatz hast du den Kern erkannt: Er schränkt den Preiswettbewerb ein. Die 5 unabhängigen Unternehmen stimmen. |\n| **B** Limonade | 3 / 3 | Du hast das Unterbieten auf 8,40 € erschlossen und die Änderungen von +600 € und −900 € richtig berechnet. Auch die Sicht der gemeinsamen Leitung ist richtig begründet. |\n| **C** Marktanteile | 3 / 3 | Beide Anteile sind 60 %, und du hast den Schluss mit den Wechselzahlen und dem Preisanreiz widerlegt. |\n| **D** Chancen und Risiken | 3 / 3 | Die Stückkosten stimmen. Dein Urteil wägt ab und nennt die Annahme, von der es abhängt. |\n\n## Zwei Punkte zum Vertiefen (ohne Abzug)\n\n- **Teil C, mit Euro-Beträgen:** Die 42.000 Flaschen bei Birke bringen nach variablen Kosten 42.000 · 0,90 € = **37.800 €**. Die 3.000 Flaschen bei Linde bringen selbst vor Kosten nur **6.600 €**.\n- **Teil D, Weitergabe der Ersparnis:** Du hast geschrieben, die Ersparnis könnte teilweise in niedrigere Preise fließen. Gespart werden hier aber nur **Fixkosten**. Je zusätzlicher Flasche bleiben vorher wie nachher 1,50 € − 0,60 € = 0,90 €. Die Ersparnis allein macht eine Preissenkung also nicht attraktiver.\n\nDie Musterlösung urteilt in D ähnlich wie du, lässt aber auch das Gegenteil gelten: Die Chancen können überwiegen, wenn die neuen Säfte wirklich kommen und die Läden leicht zum Saft aus dem Nachbartal wechseln können.\n\nAls Nächstes käme **„Wirtschaftliche Informationen gezielt recherchieren“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
    ],
    "tools": [
     {
@@ -693,20 +744,20 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "92314bfd-be9b-516b-b389-cb645ce0f377",
-      "expectedStateVersion": 46,
-      "language": "de",
-      "earnedPoints": 12
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "92314bfd-be9b-516b-b389-cb645ce0f377",
       "savedMastery": 1,
-      "stateVersion": 47,
+      "stateVersion": 44,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -726,13 +777,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 16.2,
-    "learner": 22.9
+    "coach": 17.9,
+    "learner": 19.7
    }
   }
  ]

@@ -1,0 +1,849 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "212609c7-3ea7-577a-bd0d-c4ad1d84ee73",
+ "label": "peace-is-more-than-a-ceasefire",
+ "title": "Frieden ist mehr als eine Waffenruhe",
+ "taskId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+ "contentSha256": "sha256:4179b0e62724ea213b9b7cec175610af16ceb2947099e08af810ac17ee8a70b5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:01880af8cc06ff1a67006f61c1e285b74b84a1b5cd77b0adeff61affb49d928d",
+   "sha256": "sha256:f207329b8042e3cc91a9638eab4848ad47b2d7c904d8f61c8dd2c017741dd484",
+   "bytes": 472666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:78dae7c258e775ff3c6a1ce398dd425b2b10141317576c02020e1c90ba3d2cb6",
+    "rubricRevision": "sha256:b633a0e9f7c7fae55077e3beaf0781f21ff9c038ad2bddda074f9c030cd87668",
+    "fingerprint": "sha256:452205ce44c1930d22454b5d007bed7c4ac28be864765bbb12a82c24c2836ad4",
+    "passedAt": "2027-01-01T11:16:57.844157Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:78dae7c258e775ff3c6a1ce398dd425b2b10141317576c02020e1c90ba3d2cb6",
+    "rubricRevision": "sha256:b633a0e9f7c7fae55077e3beaf0781f21ff9c038ad2bddda074f9c030cd87668",
+    "fingerprint": "sha256:452205ce44c1930d22454b5d007bed7c4ac28be864765bbb12a82c24c2836ad4",
+    "passedAt": "2027-01-01T11:16:57.844157Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+   "toTitle": "Einen internationalen Konflikt untersuchen",
+   "to": {
+    "block": "a-war-and-its-causes",
+    "unitId": "f6751a3f-c4ec-5e37-8813-b76363bf5ddd"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:14:18.571Z",
+   "endedAt": "2027-01-01T11:15:17.210Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:15:18.219Z",
+   "endedAt": "2027-01-01T11:17:05.970Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4942c111-40fd-5484-dc04-8e580e02e5bc": "Friedensbegriffe auf einen Fall anwenden",
+  "122e1332-9980-544e0-72b9-c6f10d7ef99c": "Formen des Krieges unterscheiden",
+  "9b7e460d-097f-5faf-8645-871dc616f8f2": "Deren nach den Kämpfen am Pass und in der Hauptstadt",
+  "1e4ba460-67a3-5c796-5a38-2f8d5bc72974": "Einen internationalen Konflikt untersuchen",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.5839,
+  "learnerUsd": 0.1016,
+  "totalUsd": 0.6855
+ },
+ "startedAt": "2027-01-01T11:14:18.571Z",
+ "finishedAt": "2027-01-01T11:17:05.970Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "122e1332-9980-544e0-72b9-c6f10d7ef99c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "212609c7-3ea7-577a-bd0d-c4ad1d84ee73",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Friedensbegriffe auf einen Fall anwenden\n\nWenn nicht mehr geschossen wird, ist dann schon Frieden? Schau dir dazu diesen erfundenen Fall an:\n\n> Im Hafen des Landes Neral arbeiten frühere Gegner wieder zusammen. Seit der Waffenruhe gibt es keine direkte Gewalt mehr. Tageskräfte und Festangestellte zahlen gleich viel in die Krankenkasse ein. Die Kasse bezahlt aber nur die Behandlung der Festangestellten. Obwohl das Geld für alle reichen würde, bleiben Tageskräfte ohne Behandlung krank.\n\n**Was meinst du: Herrscht im Hafen Frieden?** Schreib einfach deine erste Idee und begründe sie kurz. Es muss noch nicht mit Fachbegriffen sein.\n\nWenn dir das Thema neu ist, sag „erklär mal“. Dann erkläre ich dir zuerst die Begriffe an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "122e1332-9980-544e0-72b9-c6f10d7ef99c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, noch nicht richtig: Es wird zwar nicht mehr geschossen und die früheren Gegner arbeiten zusammen, aber die Tageskräfte zahlen ein und bleiben trotzdem krank, obwohl genug Geld da wäre. Das ist ungerecht und schadet ihnen, auch ohne dass jemand direkt Gewalt anwendet.",
+   "coach": [
+    "Deine Idee trifft den Kern. Du hast zwei Dinge auseinandergehalten: Das Schießen hat aufgehört, aber Menschen werden trotzdem vermeidbar geschädigt.\n\n**Die Begriffe nach Johan Galtung:**\n- **Negativer Frieden:** Es gibt keine direkte Gewalt mehr, also niemand schädigt andere unmittelbar, etwa durch Angriffe. Das ist in Neral erreicht.\n- **Positiver Frieden:** Auch die **strukturelle Gewalt** bleibt aus, also vermeidbare Schäden durch gesellschaftliche Regeln und Verhältnisse. Die Kassenregel ist so ein Fall, deshalb fehlt dieser Frieden.\n\n**Was macht Frieden dauerhaft?** Dieter Senghaas nennt im **zivilisatorischen Hexagon** sechs Bedingungen für den inneren Frieden eines Landes:\n\n1. **Gewaltmonopol:** Nur der Staat darf das Recht mit Zwang durchsetzen.\n2. **Rechtsstaatlichkeit:** Recht gilt auch für die Mächtigen, und unabhängige Gerichte kontrollieren sie.\n3. **Interdependenz und Affektkontrolle:** Menschen sind aufeinander angewiesen und beherrschen ihre Impulse.\n4. **Demokratische Partizipation:** Die Betroffenen können politisch mitbestimmen.\n5. **Soziale Gerechtigkeit:** Chancen und Güter werden fair verteilt.\n6. **Konstruktive Konfliktkultur:** Streit wird nach Regeln und mit Kompromissbereitschaft ausgetragen.\n\n**Jetzt bist du dran, mit einem neuen Fall: Wer öffnet die Schleusen im Tal?**\n\nIn einem erfundenen Tal haben die Dörfer am Oberlauf und am Unterlauf eines Flusses ihren bewaffneten Streit beendet. Seitdem gibt es keine direkte Gewalt mehr. Nur die staatliche Polizei setzt das Recht mit Zwang durch. Unabhängige Gerichte prüfen Entscheidungen der Behörden.\n\nAlle Dörfer wählen Mitglieder in den Wasserrat. Er hat eine alte Regel beibehalten. Die oberen Dörfer dürfen ihre Ziergärten bewässern, bevor die unteren Dörfer Trinkwasser erhalten. In trockenen Wochen fehlt unten deshalb sauberes Trinkwasser. Würden die Gärten erst danach bewässert, reichte das Trinkwasser für alle.\n\nDie oberen Dörfer betreiben die Schleusen. Die unteren reparieren die Pumpen für das ganze Tal. Als der Rat über die Reihenfolge beraten will, schreien sich die Mitglieder an und verlassen die Sitzung. Schon mehrfach haben beide Seiten abgelehnt, gemeinsame Gesprächsregeln zu vereinbaren.\n\n**a)** Unterscheide mit Galtungs Begriffen, welcher Frieden im Tal erreicht ist und welcher fehlt. Erkläre, warum die Trockenheit allein den Mangel unten nicht erklärt.\n\n**b)** Untersuche die sechs Bedingungen des Hexagons. Unterscheide, was belegt ist, was fehlt und wo eine Bedingung nur teilweise erfüllt ist.\n\n**c)** Eine Vermittlerin möchte erreichen, dass die Dörfer auch in der nächsten trockenen Woche zusammenarbeiten. Erschließe aus diesem Ziel, welche vorhandene Stärke sie nutzen könnte. Schlage eine gemeinsame Gesprächsregel vor und erkläre, wie diese Regel zur Lösung des Wasserstreits beitragen könnte.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Welcher Frieden ist erreicht?**\n- **Negativer Frieden** ist erreicht, weil der bewaffnete Streit beendet ist und es keine direkte Gewalt mehr gibt.\n- **Positiver Frieden** fehlt, weil es noch strukturelle Gewalt gibt: Durch die alte Regel bekommen die unteren Dörfer in trockenen Wochen kein sauberes Trinkwasser, und das wäre vermeidbar.\n- Die Trockenheit allein erklärt den Mangel nicht, weil das Trinkwasser für alle reichen würde, wenn die Gärten erst danach bewässert würden. Die Trockenheit macht das Wasser knapp, aber erst die Reihenfolge sorgt dafür, dass es unten fehlt.\n\n**b) Hexagon**\n1. **Gewaltmonopol: erfüllt.** Nur die staatliche Polizei setzt das Recht mit Zwang durch.\n2. **Rechtsstaatlichkeit: im Wesentlichen belegt.** Unabhängige Gerichte prüfen die Entscheidungen der Behörden. Mehr erfährt man nicht, z. B. nicht, ob sich alle an die Urteile halten.\n3. **Interdependenz und Affektkontrolle: teilweise.** Die Dörfer sind aufeinander angewiesen (oben Schleusen, unten Pumpen für alle). Die Affektkontrolle fehlt aber, weil sich die Mitglieder anschreien und die Sitzung verlassen.\n4. **Demokratische Partizipation: formal erfüllt.** Alle Dörfer wählen Mitglieder in den Wasserrat. Ich wäre aber vorsichtig: Man weiß nicht, wie viele Stimmen die unteren Dörfer haben, und die Beratung über die Reihenfolge kam gar nicht zustande.\n5. **Soziale Gerechtigkeit: fehlt**, jedenfalls beim Wasser. Ziergärten oben gehen dem Trinkwasser unten vor.\n6. **Konstruktive Konfliktkultur: fehlt.** Die Sitzung wird abgebrochen und beide Seiten haben gemeinsame Gesprächsregeln mehrfach abgelehnt.\n\n**c) Vermittlerin**\n- **Stärke:** die gegenseitige Abhängigkeit. Oben braucht man die reparierten Pumpen, unten die geöffneten Schleusen. Beide Seiten haben also ein eigenes Interesse daran, weiter zusammenzuarbeiten.\n- **Gesprächsregel:** Vor jeder Antwort fasst man erst das Anliegen der anderen Seite in eigenen Worten zusammen, ohne zu unterbrechen. Erst wenn diese Seite sagt „ja, so meine ich das“, darf man antworten.\n- **Beitrag zur Lösung:** Dann wird weniger geschrien, und die oberen Dörfer müssen sich wirklich anhören, dass unten Trinkwasser fehlt. So kann der Rat überhaupt über die Reihenfolge beraten und z. B. beschließen, dass in trockenen Wochen zuerst das Trinkwasser kommt und danach die Gärten. Die Regel allein löst den Streit aber noch nicht, dafür muss die Wasserregel selbst geändert werden. Weil beide Seiten Gesprächsregeln bisher abgelehnt haben, würde die Vermittlerin sie erst mal nur für eine Sitzung zur Probe vorschlagen und dabei an die Pumpen und Schleusen erinnern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Arbeit. **„Friedensbegriffe auf einen Fall anwenden“ ist gemeistert und gespeichert.**\n\n- **Friedensbegriffe:** Du hast sauber getrennt, welche Gewalt aufgehört hat und welche fortbesteht. Mit der anderen Reihenfolge beim Wasser hast du auch gezeigt, dass der Mangel vermeidbar ist.\n- **Hexagon:** Alle sechs Bedingungen hast du am Fall geprüft. Stark ist, dass du bei der dritten die gegenseitige Abhängigkeit von der fehlenden Affektkontrolle getrennt hast. Auch deine Vorsicht bei „formal erfüllt“ ist berechtigt, denn über die Stimmenverteilung sagt der Fall nichts.\n- **Vermittlung:** Deine Gesprächsregel setzt an der vorhandenen Stärke an. Du hast auch richtig erkannt, dass Reden allein nicht reicht und die Wasserregel selbst geändert werden muss.\n\n**Ein Gedanke zum Weiterdenken:** Da es unabhängige Gerichte gibt, könnten die unteren Dörfer vielleicht auch prüfen lassen, wie der Rat die Wasserregel anwendet. Ob das möglich ist, lässt der Fall offen.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach folgt das Thema **„Formen des Krieges unterscheiden“**. Wollen wir so weitermachen, oder hast du noch Fragen zum Talfall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4942c111-40fd-5484-dc04-8e580e02e5bc",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Erfolg ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie bitte zuerst in der Kartenansicht und schreib mir danach „weiter“. Dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1e4ba460-67a3-5c796-5a38-2f8d5bc72974"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "212609c7-3ea7-577a-bd0d-c4ad1d84ee73",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Formen des Krieges unterscheiden\n\nNicht jeder Konflikt, in dem geschossen wird und ein zweiter Staat mitmischt, ist gleich ein Krieg zwischen zwei Staaten. Hier lernst du, das zu unterscheiden.\n\n**Unser Beispiel (erfunden):** Im Land Orven kämpft der Talbund, eine bewaffnete Gruppe mit eigener Führung, gegen die Regierung. Er will ein Bergtal abtrennen und dort einen eigenen Staat gründen. Die Regierung will das Tal im Land halten. Nun liefert der Nachbarstaat Talva dem Talbund Waffen.\n\n**Was meinst du: Kämpfen damit schon zwei Staaten gegeneinander? Und woran machst du das fest?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Falls du schon daran gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1e4ba460-67a3-5c796-5a38-2f8d5bc72974"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Noch nicht, würde ich sagen: Talva liefert nur Waffen, kämpft aber nicht selbst mit eigenen Soldaten. Es kämpfen also der Talbund und die Regierung innerhalb von Orven, das wäre eher ein Bürgerkrieg (mit Unterstützung von außen) und kein Krieg zwischen zwei Staaten.",
+   "coach": [
+    "Ja, genau. Entscheidend ist, **wer die Hauptparteien sind**, also wessen unvereinbare Forderungen den Streit ausmachen. Das sind hier Orvens Regierung und der Talbund, eine nichtstaatliche Gruppe. Waffen allein ändern daran nichts: Der Konflikt ist **rein innerstaatlich**.\n\nDazu kommen zwei weitere Typen:\n\n- **Internationalisiert innerstaatlich:** Die Hauptparteien bleiben gleich, aber ein anderer Staat kämpft mit eigenen Truppen auf einer Seite mit, egal auf welcher. Geld, Beratung oder Waffen reichen dafür nicht.\n- **Zwischenstaatlich:** Zwei Staatsregierungen sind selbst die Hauptparteien.\n\nAußerdem vergleicht man **Ziele** (was eine Seite erreichen will) und **Mittel** (wie sie das versucht). Im „klassischen Krieg“ kämpfen staatliche Armeen um Gebiete oder politischen Einfluss. Wer von „neuen Kriegen“ spricht, betont vor allem, dass eigenständige bewaffnete Gruppen Abgaben erzwingen und die Zivilbevölkerung angreifen. Ob dieses Muster wirklich neu ist, ist umstritten.\n\nJetzt wendest du das selbst an.\n\n### Der Rückzug aus der Hauptstadt\nIn zwei erfundenen Ländern wird um die Regierungsmacht gekämpft.\n\n**Bericht aus Belun**\n\nDer Morgenrat ist eine organisierte bewaffnete Gruppe aus Belun. Er will die Regierung absetzen und selbst regieren. Seine Einheiten greifen den Regierungssitz an. Die Regierung will im Amt bleiben und verteidigt das Gebäude mit ihrer Armee.\n\nDer Morgenrat zwingt Händler, ihm einen Teil ihrer Einnahmen abzugeben. Damit bezahlt er seine Kämpfer. Seine Führung will sich diese Einnahmen auch für die Zukunft sichern.\n\nIm Winter kämpfen auf Einladung der Regierung auch Soldaten des Nachbarstaats Kesin bei der Verteidigung des Gebäudes mit. Im Frühjahr zieht Kesin alle eigenen Soldaten ab. Seine Regierung bezahlt weiterhin Fahrzeuge für Beluns Armee. Die Kämpfe zwischen dem Morgenrat und Beluns Regierung gehen weiter. Kein anderer Staat greift ein.\n\n**Bericht aus Faron**\n\nDie Regierung des Nachbarstaats Merat verlangt, dass die Regierung von Faron zurücktritt und eine von Merat bestimmte Regierung ihr Amt übernimmt. Farons Regierung lehnt das ab. Merats Armee greift den Regierungssitz an. Farons Armee verteidigt ihn. Eine weitere Konfliktpartei gibt es nicht.\n\n**a)** Vergleiche Belun im Winter mit Faron. Nenne für beide Fälle die Hauptparteien, ihre Ziele und ein gemeinsames militärisches Mittel. Ordne beide Konflikte mit Begründung ein.\n\n**b)** Erkläre, wie sich die Einordnung in Belun im Frühjahr ändert und was an dem Streit gleich bleibt.\n\n**c)** Eine Redakteurin meint: „In beiden Fällen kämpfen zwei Staatsarmeen. Beide Fälle passen also gleich gut zum Bild des klassischen Krieges.“ Prüfe ihre Deutung für Belun im Winter und für Faron. Nutze deinen Vergleich aus a) und beziehe die Merkmale sogenannter „neuer Kriege“ ein. Beachte auch, wie der Morgenrat seine Kämpfe finanziert.\n\nStichpunkte sind in Ordnung, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich Belun im Winter und Faron**\n\n| | Belun (Winter) | Faron |\n|---|---|---|\n| Hauptparteien | Beluns Regierung und der Morgenrat (nichtstaatlich) | Merats Regierung und Farons Regierung (zwei Staaten) |\n| Ziele | Der Morgenrat will die Regierung absetzen und selbst regieren, die Regierung will im Amt bleiben | Merat will eine von ihm bestimmte Regierung einsetzen, Farons Regierung will im Amt bleiben |\n| Gemeinsames Mittel | bewaffneter Angriff auf den Regierungssitz und militärische Verteidigung | ebenso |\n\n- **Belun im Winter ist internationalisiert innerstaatlich:** Die Hauptparteien sind die Regierung und eine bewaffnete Gruppe im eigenen Land. Kesin kämpft mit eigenen Soldaten auf der Seite der Regierung mit, wird dadurch aber nicht zur Hauptpartei, weil der Streit nicht um Kesins Forderungen geht.\n- **Faron ist zwischenstaatlich:** Zwei Staatsregierungen stehen sich selbst mit unvereinbaren Forderungen gegenüber.\n\n**b) Belun im Frühjahr**\n\nDer Konflikt ist jetzt **rein innerstaatlich**, weil Kesin alle eigenen Soldaten abgezogen hat. Dass Kesin weiter Fahrzeuge bezahlt, reicht nicht, denn Geld ist keine Beteiligung mit eigenen Truppen. Gleich bleiben die Hauptparteien, ihre Ziele (Macht übernehmen bzw. im Amt bleiben) und auch, dass weiter gekämpft wird.\n\n**c) Prüfung der Deutung der Redakteurin**\n\n- **Belun im Winter:** Es stimmt, dass zwei Staatsarmeen beteiligt sind (Beluns und Kesins). Sie kämpfen aber nicht gegeneinander, sondern auf derselben Seite gegen den Morgenrat. Zum klassischen Krieg passt, dass es um politische Macht geht und am Regierungssitz militärisch gekämpft wird. Dagegen spricht, dass eine Hauptpartei eine eigenständige bewaffnete Gruppe ist. Außerdem erzwingt sie Abgaben von Händlern, bezahlt damit ihre Kämpfer und will sich die Einnahmen auch künftig sichern. Das ist ein Merkmal, das bei „neuen Kriegen“ betont wird. Die Händler sind Zivilisten, also trifft der Zwang die Zivilbevölkerung. Von gezielten Gewaltangriffen auf Zivilisten steht im Bericht aber nichts. Die Einnahmen sind auch selbst ein Ziel der Führung, das neben das Machtziel tritt und ein Interesse daran schaffen könnte, dass der Kampf weitergeht. Das ist aber nur eine Vermutung.\n- **Faron:** Hier kämpfen wirklich zwei Staatsarmeen gegeneinander, und es geht um politischen Einfluss. Das passt klar zum klassischen Krieg. Merkmale „neuer Kriege“ nennt der Bericht nicht.\n\n**Urteil:** Die Deutung ist falsch. Die Fälle passen nicht gleich gut: Faron entspricht dem Bild des klassischen Krieges deutlich, Belun ist eher eine Mischung aus klassischen Zügen und Zügen „neuer Kriege“. Die Zahl der Armeen allein sagt nichts aus, entscheidend ist, wer gegen wen mit welchen Forderungen kämpft. Ob die „neuen Kriege“ wirklich neu sind, ist außerdem umstritten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst: **„Formen des Krieges unterscheiden“ ist damit gemeistert und gespeichert.**\n\n- **Vergleich und Einordnung (a):** Du hast Hauptparteien, Ziele und das gemeinsame Mittel sauber gegenübergestellt. Richtig begründet ist auch, warum Kesin trotz eigener Soldaten keine Hauptpartei wird.\n- **Veränderung im Frühjahr (b):** Du hast Truppenabzug und weiterlaufende Bezahlung klar getrennt.\n- **Deutung der Redakteurin (c):** Dein wichtigster Punkt ist, dass die beiden Armeen in Belun *auf derselben Seite* kämpfen. Gut ist auch, dass du keine Angriffe auf Zivilisten hineingelesen hast, die nicht im Bericht stehen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Deren nach den Kämpfen am Pass und in der Hauptstadt“** (12 Punkte). Du bearbeitest sie wie eine Klausur: allein, ohne Hinweise, und gibst alles auf einmal ab.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "122e1332-9980-544e0-72b9-c6f10d7ef99c",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Deren nach den Kämpfen am Pass und in der Hauptstadt\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n**Material aus den erfundenen Nachbarstaaten Deren und Veska**\n\n**Im Frühjahr**\n\nAm Nordpass kämpfen die Armeen beider Staaten. Beide Regierungen verlangen, dass der Pass zum eigenen Staatsgebiet gehört. Derens Armee besetzt die Passstraße. Veskas Armee versucht, sie mit gepanzerten Fahrzeugen einzunehmen.\n\nIn Derens Hauptstadt will die Stadtfront, eine organisierte bewaffnete Gruppe aus Deren, die Regierung stürzen und selbst regieren. Sie besetzt den Rundfunksender. Die Regierung will im Amt bleiben und lässt ihre Armee den Sender zurückerobern. Veskas Regierung liefert der Stadtfront Waffen. Sie erhofft sich von ihr günstigere Handelsbedingungen. Im Frühjahr kämpfen in der Hauptstadt keine ausländischen Truppen mit.\n\n**Im Herbst**\n\nBeide Konflikte dauern mit unveränderten Forderungen an. Eine beschädigte Meldung lautet „Veskas Regierung bestätigt den Kampfeinsatz eigener Soldaten in Deren.“ Einsatzort und Auftrag fehlen. Andere Staaten greifen nicht ein.\n\n**Seit der Waffenruhe im Winter**\n\nIn beiden Konflikten ruhen die Waffen. Auch sonst gibt es in Deren keine direkte Gewalt mehr.\n\nSeit Jahren verteilt ein Ausschuss die Plätze an den einzigen weiterführenden Schulen der Hauptstadt. Nur der Westbezirk darf seine Mitglieder wählen. Freie Plätze im Westen hält der Ausschuss bis zum Ende jedes Schuljahres für Kinder aus dem Westbezirk frei. Im Osten können viele Kinder nach der Grundschule keine Schule mehr besuchen. Schulbusse könnten sie zu den freien Plätzen bringen.\n\nDas Bildungsamt hat vor dem nächsten Schuljahr nur Personal für eine der beiden Änderungen.\n\n- **Plan Plätze** vergibt freie Plätze sofort an Kinder ohne Schulplatz. Die Wahlregel bleibt vorerst bestehen.\n- **Plan Wahl** lässt beide Bezirke sofort gleichberechtigt den Ausschuss wählen. Für das nächste Schuljahr bleibt die bisherige Vergaberegel bestehen. Der gewählte Ausschuss kann sie erst für das darauffolgende Schuljahr ändern.\n\n---\n\n**Aufgaben**\n\nVerwende in A und B das Beteiligtenkriterium des Uppsala Conflict Data Program (UCDP).\n\n**A.** Vergleiche die beiden Konflikte im Frühjahr. Nenne für jeden die Hauptparteien und ihre gegensätzlichen Ziele. Erkläre an je einem eingesetzten Mittel, wie eine Partei ihr Ziel erreichen will. Ordne beide Konflikte mit Begründung ein. Nenne zusätzlich das Interesse, das Veskas Regierung mit ihrer Hilfe für die Stadtfront verfolgt.\n\n**B.** Ein Redakteur schreibt „Die Herbstmeldung beweist, dass der Konflikt um Derens Regierung jetzt internationalisiert innerstaatlich ist.“ Könnte der gemeldete Kampfeinsatz den Streit um Derens Regierung betreffen? Belegt die Meldung, dass er diesen Streit betrifft? Begründe beide Antworten. Ergänze die Meldung um einen möglichen Satz, der die Einordnung des Redakteurs belegen würde. Erkläre, welche Rolle Veska dann spielt und ob sich dadurch die Hauptparteien ändern. Nenne außerdem einen möglichen Einsatzort aus dem Material, falls Veskas Soldaten am Streit um die Regierung gar nicht beteiligt waren.\n\n**C.** Eine Sprecherin wirbt für Plan Wahl. „Wenn beide Bezirke jetzt wählen dürfen, ist auch der vermeidbare Bildungsverlust im nächsten Schuljahr behoben.“ Beurteile die Friedenslage seit der Waffenruhe mit beiden Begriffen Galtungs. Prüfe die Aussage der Sprecherin anhand der Vergaberegel, der verfügbaren Schulplätze und des Zeitplans. Nenne außerdem eine Grenze des weiten Gewaltbegriffs von Galtung.\n\n**D.** Entscheide mit dem zivilisatorischen Hexagon, welchen Plan das Bildungsamt zuerst umsetzen soll. Benenne für jeden Plan die Bedingung, die er unmittelbar stärkt. Begründe für jeden Plan am Material, wie er zum inneren Frieden beitragen könnte. Erkläre dabei, wie sich die beiden Bedingungen gegenseitig stützen können. Wäge die stärksten Gründe für beide Pläne ab, indem du vergleichst, wem ein Aufschub jeweils wie schaden würde. Begründe damit deine Reihenfolge. Nenne zum Schluss eine Änderung der Lage, bei der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Konflikte im Frühjahr**\n\n| | Nordpass | Hauptstadt |\n|---|---|---|\n| Hauptparteien | Derens Regierung und Veskas Regierung | Derens Regierung und die Stadtfront |\n| Gegensätzliche Ziele | Beide wollen, dass der Pass zum eigenen Staatsgebiet gehört. | Die Stadtfront will die Regierung stürzen und selbst regieren, die Regierung will im Amt bleiben. |\n| Ein Mittel | Deren besetzt die Passstraße, um die Kontrolle über das Gebiet zu halten und damit seinen Anspruch durchzusetzen. | Die Stadtfront besetzt den Rundfunksender, vermutlich um die Information der Bevölkerung zu kontrollieren und die Regierung zu schwächen. |\n| Einordnung | zwischenstaatlich | rein innerstaatlich |\n\n- **Nordpass:** Zwei Staatsregierungen sind selbst die Hauptparteien und erheben unvereinbare Forderungen.\n- **Hauptstadt:** Hauptparteien sind die Regierung und eine nichtstaatliche Gruppe aus dem eigenen Land. Es kämpfen keine ausländischen Truppen mit. Die Waffenlieferung reicht nicht für eine Internationalisierung.\n- **Veskas Interesse:** Es erhofft sich von der Stadtfront günstigere Handelsbedingungen.\n\n**B. Die Herbstmeldung**\n\n- **Könnte der Einsatz den Regierungsstreit betreffen?** Ja. Der Streit dauert an, und Veska unterstützt die Stadtfront schon mit Waffen und hat ein Interesse an ihr. Eigene Soldaten wären also möglich.\n- **Belegt die Meldung das?** Nein. Einsatzort und Auftrag fehlen. Auch der Konflikt am Pass dauert an, die Soldaten könnten also dort kämpfen.\n- **Ergänzender Satz:** „Die Soldaten kämpfen in der Hauptstadt an der Seite der Stadtfront gegen Derens Armee.“\n- **Veskas Rolle dann:** Es wäre ein unterstützender Staat, der mit eigenen Truppen auf der Seite der Stadtfront eingreift. Die Hauptparteien bleiben Derens Regierung und die Stadtfront. Der Konflikt wäre dann internationalisiert innerstaatlich.\n- **Anderer Einsatzort:** die Passstraße am Nordpass. Dort ginge es nur um den Gebietsstreit. (Dass der Ort „in Deren“ heißt, ist beim umstrittenen Pass allerdings eine Frage der Sichtweise.)\n\n**C. Friedenslage und Aussage der Sprecherin**\n\n- **Negativer Frieden** (Abwesenheit direkter, personaler Gewalt): Er ist in Deren gegeben, weil die Waffen ruhen und es auch sonst keine direkte Gewalt gibt.\n- **Positiver Frieden** (auch Abwesenheit struktureller Gewalt): Er ist nicht erreicht. Nur der Westen darf wählen, und Kinder im Osten bekommen keine Schulbildung, obwohl es freie Plätze gibt und Busse sie hinbringen könnten. Der Verlust ist also vermeidbar.\n- **Aussage der Sprecherin:** Sie ist falsch. Bei Plan Wahl gilt für das nächste Schuljahr die alte Vergaberegel weiter. Die freien Plätze im Westen bleiben bis zum Schuljahresende für Westkinder reserviert. Der neue Ausschuss kann die Regel erst für das darauffolgende Jahr ändern, und ob er das tut, ist nicht sicher. Die Plätze sind also vorhanden, aber für Ostkinder im nächsten Jahr nicht nutzbar.\n- **Grenze des weiten Gewaltbegriffs:** Fast jede vermeidbare Benachteiligung kann als Gewalt gelten. Dadurch wird der Begriff unscharf, schwer messbar, und oft ist unklar, wer verantwortlich ist.\n\n**D. Welcher Plan zuerst?**\n\n- **Plan Plätze** stärkt unmittelbar die **soziale Gerechtigkeit**. Kinder aus dem Osten bekommen Bildung und Zukunftschancen. Das kann Benachteiligung und Unmut verringern, die sonst in neue Gewalt umschlagen könnten.\n- **Plan Wahl** stärkt unmittelbar die **demokratische Partizipation**. Der Osten kann seine Interessen gewaltfrei einbringen, und Entscheidungen werden eher als legitim anerkannt.\n- **Gegenseitige Stützung:** Wer mitwählt, kann eine gerechte Vergabe dauerhaft durchsetzen. Wer Bildung hat und sich nicht abgehängt fühlt, kann sich besser politisch beteiligen und vertraut eher den Verfahren.\n\n**Abwägung:**\n- Wird **Plan Plätze** aufgeschoben, verlieren die Kinder im Osten ohne Schulplatz mindestens ein weiteres Schuljahr. Das trifft sie persönlich und lässt sich schwer nachholen.\n- Wird **Plan Wahl** aufgeschoben, bleibt der ganze Ostbezirk weiter von der Entscheidung ausgeschlossen. Er kann über Regeln, die ihn betreffen, nicht mitbestimmen, und eine Verbesserung bei den Plätzen bliebe vom Wohlwollen anderer abhängig. Das kann das Vertrauen in friedliche Verfahren beschädigen.\n\n**Entscheidung:** Zuerst **Plan Plätze**. Der Schaden für die Kinder tritt sofort ein und ist kaum rückgängig zu machen, während Plan Wahl bei der Vergabe ohnehin erst ein Jahr später wirken könnte. Plan Wahl sollte aber verbindlich als nächster Schritt folgen.\n\n**Anders würde ich entscheiden,** wenn der neu gewählte Ausschuss die Vergaberegel schon für das nächste Schuljahr ändern könnte und eine Mehrheit dafür sicher wäre. Dann käme Plan Wahl zuerst, weil er beides zugleich verbessern würde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Vergleich im Frühjahr | 3/3 | Hauptparteien, Ziele, Mittel und beide Einordnungen stimmen. Die Waffenlieferung hast du richtig nicht als Kampfeinsatz gewertet, und Veskas Handelsinteresse ist genannt. |\n| **B** Herbstmeldung | 3/3 | Du trennst sauber zwischen „könnte zutreffen“ und „ist belegt“. Dein Ergänzungssatz zeigt genau das, was fehlt, und die Hauptparteien bleiben richtig unverändert. |\n| **C** Friedenslage | 3/3 | Negativer und positiver Frieden sind am Material belegt, auch die Vermeidbarkeit. Den Zeitfehler der Sprecherin hast du genau getroffen. |\n| **D** Reihenfolge | 3/3 | Du ordnest beide Bedingungen zu, zeigst ihre gegenseitige Stützung, wägst die Folgen des Wartens ab und nennst eine passende Bedingung für die umgekehrte Entscheidung. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Rundfunksender:** Dort heißt es, die Stadtfront könnte ihre Forderungen im Land verbreiten und Unterstützung gewinnen wollen. Deine Deutung (Information kontrollieren, Regierung schwächen) ist ebenso tragfähig.\n- **Reihenfolge:** Die Musterlösung entscheidet beispielhaft auch für Plan Plätze. Das Gegenteil wäre ebenfalls möglich: Der Ausschuss entscheidet über viele Jahrgänge, deshalb könnte dauerhafte Mitsprache schwerer wiegen.\n- **Noch etwas schärfer:** Dass Benachteiligung in neue Gewalt umschlagen *könnte*, ist eine plausible Annahme, aber im Material nicht belegt. Gut, dass du es vorsichtig formuliert hast.\n\nAls Nächstes käme **„Einen internationalen Konflikt untersuchen“**. Dort geht es um Streitpunkte, Interessen, Machtmittel, Verlauf und Folgen wie Flucht.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b7e460d-097f-5faf-8645-871dc616f8f2",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e4ba460-67a3-5c796-5a38-2f8d5bc72974",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 22.7
+   }
+  }
+ ]
+}

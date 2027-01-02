@@ -1,32 +1,16 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright'
-import { FILM_COPY, LINE_NAMES, TIMELINES } from '../src/components/coachFilm/filmScript'
+import { FILM_COPY, TIMELINES } from '../src/components/coachFilm/filmScript'
 import { VOICE_SECONDS } from '../src/components/coachFilm/filmVoices'
+import { checkFilmSound } from './filmSoundCheck'
 import { startViteTestServer } from './viteTestServer'
 
-const appRoot = fileURLToPath(new URL('../', import.meta.url)), languages = ['de', 'en'] as const
+const appRoot = fileURLToPath(new URL('../', import.meta.url))
 
-// The voices, the words and the pictures belong together: all of them follow one timeline.
-const provenance = JSON.parse(readFileSync(`${appRoot}public/media/coach-film/provenance.json`, 'utf8')) as { sha256: Record<string, string> }
-for (const language of languages) {
-  const track = readFileSync(`${appRoot}public/media/coach-film/${language}.m4a`), { lines, scenes, end } = TIMELINES[language]
-  const head = track.indexOf('mvhd') + 16, seconds = track.readUInt32BE(head + 4) / track.readUInt32BE(head)
-  assert(Math.abs(seconds - end) < .15, `${language}: the track lasts as long as the film (${seconds} and ${end}); run makeCoachFilmSound.ts after a change of the script`)
-  assert(track.length <= 500 * 1024, `${language}: not every visitor has a fast line`)
-  assert.equal(createHash('sha256').update(track).digest('hex'), provenance.sha256[`${language}.m4a`], `${language}: the origin of this track is recorded`)
-  LINE_NAMES.forEach((name, index) => {
-    const spoken = lines[name].at + VOICE_SECONDS[language][name], next = lines[LINE_NAMES[index + 1]]
-    assert(spoken <= (next?.at ?? end), `${language}: nobody interrupts "${name}"`)
-    if (next) assert(next.at - spoken < 1.8, `${language}: no long silence after "${name}"`)
-  })
-  assert(scenes.every((start, index) => start < (scenes[index + 1] ?? end)), `${language}: the scenes follow each other`)
-  assert.equal(Number(/\d+/u.exec(FILM_COPY[language].open)![0]), Math.round(end / 10) * 10, `${language}: the button names the true length`)
-}
+for (const language of ['de', 'en'] as const) checkFilmSound('coach-film', language, TIMELINES[language], VOICE_SECONDS[language], FILM_COPY[language].open)
 
 const fixture = 'scripts/fixtures/coachFilmUi.html', server = await startViteTestServer(appRoot, fixture, { plugins: [react(), tailwindcss()] })
 let browser: Browser | null = null

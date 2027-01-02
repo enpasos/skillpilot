@@ -391,7 +391,8 @@ class OpenAiDeCoachContextProjectorTest {
         assertThat(context.instruction())
                 .contains(
                         "Während eines offenen Abschlusses",
-                        "Speichere belegten Erfolg bei gewöhnlichen Zielen und Prüfungen sofort",
+                        "Auch bei einer direkten Bitte um Weitergehen",
+                        "Speichere erst nach gesonderter Zustimmung auf diese Zusammenfassung",
                         "„Dein aktives Lernziel: Warum Mathematik? – Denken, Muster & Zukunft“",
                         "Verwende den Titel, nicht die Beschreibung",
                         "knappen Überblick über alle in orientationOutlook gelieferten Themenbereiche",
@@ -408,6 +409,7 @@ class OpenAiDeCoachContextProjectorTest {
                         "nicht zu einer unverbundenen Zielliste",
                         "keine Fachkompetenz")
                 .doesNotContain("Ein Überblick über Möglichkeiten von Analysis bis Stochastik.")
+                .doesNotContain("Speichere belegten Erfolg bei gewöhnlichen Zielen und Prüfungen sofort")
                 .doesNotContain("zwei unabhängigen Checks", "Transfer", "Feynman")
                 .doesNotContain("Landkarte", "gewählten Pfad", "Pfadwahl");
         assertThat(context.policies())
@@ -462,7 +464,8 @@ class OpenAiDeCoachContextProjectorTest {
         assertThat(context.instruction())
                 .contains(
                         "During a pending closure",
-                        "Save warranted ordinary or exam mastery immediately",
+                        "Even if the learner immediately asks to move on",
+                        "agreeing to close after that summary permits saving",
                         "“Your active learning goal: Why mathematics? – Thinking, patterns & the future”",
                         "Use the title, not the description",
                         "only names a topic area starts the motivational dialogue",
@@ -475,6 +478,7 @@ class OpenAiDeCoachContextProjectorTest {
                         "call set_skillpilot_mastery for this activeGoal.goalId",
                         "never claim subject mastery")
                 .doesNotContain("An overview of possibilities from calculus to probability.")
+                .doesNotContain("Save warranted ordinary or exam mastery immediately")
                 .doesNotContain("selects a path", "selected path", "compact map");
         assertThat(context.policies())
                 .contains(OrientationPurposeGuidance.EN)

@@ -126,7 +126,7 @@ const grandfatheredOccurrences: GrandfatheredOccurrence[] = [
   {
     ruleId: 'TRM-001',
     path: 'app/scripts/testPublicOverviewUi.tsx',
-    line: 96,
+    line: 95,
     column: 30,
     found: 'Wissenslandschaften',
     lineSha256: 'd240409a7691214bdfde425a657b126c795f642ac87d53f6da873b3a1ce29e90',

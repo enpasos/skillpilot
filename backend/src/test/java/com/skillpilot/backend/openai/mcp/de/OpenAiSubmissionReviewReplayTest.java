@@ -42,10 +42,14 @@ class OpenAiSubmissionReviewReplayTest {
 
     @Test
     void p3PracticeAndVerifiedRecall() throws Exception {
-        // The dialog case places feedback after answer release and records the batch
-        // only on the later learner closure turn. This replay checks the backend receipt.
+        // P3 ends on the day of the lesson. The last request gets the next-day guidance.
+        new OpenAiDialogReplayReviewFixturesTest().sameDayPracticeReschedulesTheCardAndExplainsWhenTheCheckOpens();
         fixture().memoryPracticeStartHidesCardContentsFromTheModelAndExposesThemOnlyToTheComponent();
         fixture().validMemoryPracticeReviewCapabilityAuthorizesExactlyItsIssuedCard();
+    }
+
+    @Test
+    void eligibleRecallBatchesUseOnlyTheIssuedCapabilities() throws Exception {
         fixture().capabilityBoundRecallFlowLoadsAllAnswersAndSavesOneAtomicOrderedReceipt();
         fixture().completedRecallBatchWithVisualSuccessorReturnsAndExecutesTheServerDirectedRendererCall();
         fixture().recallCapabilitiesRejectManipulationAndTruncatedAssessmentsBeforeAnyWrite();

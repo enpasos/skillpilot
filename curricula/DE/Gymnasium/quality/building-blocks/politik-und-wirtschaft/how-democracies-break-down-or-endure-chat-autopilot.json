@@ -1,0 +1,892 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "6a1048db-03b0-5ce7-b263-4471107328ea",
+ "label": "how-democracies-break-down-or-endure",
+ "title": "Wie Demokratien zerfallen und wie sie bestehen",
+ "taskId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+ "contentSha256": "sha256:95e245e419fe8a22ad109884cb57a05f55961f112ff0a18a1d010ebb260e8563",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 82,
+   "firstGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+   "chosenBy": "backend",
+   "startedInTurn": 81
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+     "completed": true,
+     "turn": 84,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5e747292-635d-5153e-546b-33418d89a856",
+     "completed": true,
+     "turn": 90,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 85,
+   "conversation": 17,
+   "stoppedAtGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 86,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ab8f3f117e8fe33c7dd1a23d2008e516ed74c2de01852b17bb7c61102da7761",
+    "rubricRevision": "sha256:4386ab3ee05ecb2960d0641ffedbb8edf2cdf68a64353f6bef948ee27e80fbe4",
+    "fingerprint": "sha256:917a9cd7766d20fb1825a5e818a91fbdcfb3e9143451a47a1fc7b73e23d92b42",
+    "passedAt": "2027-01-01T12:20:39.369535Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 91,
+   "taskCoverage": 1,
+   "handedInTurn": 92,
+   "evaluatedInTurn": 92,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 92,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 92,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ab8f3f117e8fe33c7dd1a23d2008e516ed74c2de01852b17bb7c61102da7761",
+    "rubricRevision": "sha256:4386ab3ee05ecb2960d0641ffedbb8edf2cdf68a64353f6bef948ee27e80fbe4",
+    "fingerprint": "sha256:917a9cd7766d20fb1825a5e818a91fbdcfb3e9143451a47a1fc7b73e23d92b42",
+    "passedAt": "2027-01-01T12:20:39.369535Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+   "toTitle": "Parteitypen und den Wandel eines Parteiensystems erklären",
+   "to": {
+    "block": "how-political-parties-change",
+    "unitId": "95f3fd19-2ac8-5056-9e05-0952988cddbb"
+   },
+   "turn": 92,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 81,
+   "goalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 84,
+   "goalId": "5e747292-635d-5153e-546b-33418d89a856",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 92,
+   "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:18:02.761Z",
+   "endedAt": "2027-01-01T12:18:45.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:18:46.609Z",
+   "endedAt": "2027-01-01T12:20:48.317Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3222a5ef-a297-55ca1-c91b-9d35e278c1c6": "Den Abbau einer Demokratie erkennen",
+  "5e747292-635d-5153e-546b-33418d89a856": "Die Widerstandskraft einer Demokratie beurteilen",
+  "e21e67b3-a1f8-54b2-b881-98c3cf44c64c": "Selun zehn Jahre nach der ersten freien Wahl",
+  "4c6c89c9-4933-536d-8824-8c1e19f2cea6": "Parteitypen und den Wandel eines Parteiensystems erklären",
+  "5701f882-0012-573b-8e81-ad3866b75b61": "Drei Länder wählen ihr Parlament",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.6541,
+  "learnerUsd": 0.1426,
+  "totalUsd": 0.7967
+ },
+ "startedAt": "2027-01-01T12:18:02.761Z",
+ "finishedAt": "2027-01-01T12:20:48.317Z",
+ "transcript": [
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einordnung**\n\n- **Salen 2012: demokratisch.** Parteien konkurrieren fair und eine Parlamentsmehrheit kann die Regierung ablösen (Zugang zur Macht). Unabhängige Gerichte kontrollieren (Machtkontrolle). Persönliche Freiheiten und Berichterstattung sind geschützt, die Herrschaft ist also begrenzt.\n- **Rovina 2024: autoritär.** Zwar wählt das Parlament die Regierung, aber nur die Regierungspartei darf Kandidaten aufstellen, also gibt es keinen Wettbewerb. Richter sind jederzeit entlassbar und Untersuchungen verboten, also keine Kontrolle. Öffentliche Kritik wird bestraft, Glauben, Familie und unpolitische Vereine bleiben aber frei.\n- **Taris 2024: totalitär.** Zugang und Kontrolle sind wie in Rovina. Zusätzlich sollen alle nach der Staatslehre leben, mit Pflichtfeiern in Schulen und Betrieben und Kontrollen zu Hause.\n\nDer **entscheidende Unterschied** ist die Reichweite der Herrschaft: Rovina unterdrückt vor allem politische Opposition, Taris will auch Überzeugungen und Privatleben bestimmen.\n\nDie **Vereinsgarantie** in Taris belegt nur, was in der Verfassung steht, nicht, was praktisch möglich ist. Wer die Treueerklärung verweigert, darf **weder Räume nutzen noch Mitglieder aufnehmen**. Die freie Zielwahl ist damit weitgehend wertlos und spricht nicht gegen die Einordnung als totalitär.\n\n**B. Die beiden Rechenregeln**\n\n- **Team West** (gewichteter Durchschnitt): Wettbewerb zählt doppelt, Demokratie ist vor allem Wahlkonkurrenz. Schwächen können durch Stärken ausgeglichen werden.\n- **Team Ost** (Minimum): Alle drei Merkmale sind unverzichtbar. Nichts kann ausgeglichen werden, das schwächste zählt.\n\n| Land | West: (2W+K+P)/4 | Ost: Minimum |\n|---|---|---|\n| Rovina | (0+0+12)/4 = 3 | 0 |\n| Taris | (0+0+0)/4 = 0 | 0 |\n| Salen | (18+6+12)/4 = 9 | 6 |\n\n- West: Salen (9) > Rovina (3) > Taris (0)\n- Ost: Salen (6) > Rovina (0) = Taris (0)\n\nBei **Salen** gleichen bei West der hohe Wettbewerb und das freie Privatleben die schwächere Kontrolle aus, bei Ost zählt nur K = 6. Der Abstand ist 9 − 6 = **3 Punkte**.\n\nBei **Rovina und Taris** rechnet West das freie Privatleben (P = 12) an. Ost sieht bei beiden eine 0 bei W und K, und P kann daran nichts ändern.\n\n**C. Rückwärtsschluss für 2025**\n\nEs muss gelten: (2W+K+P)/4 = 9, also 2W+K+P = 36, und das Minimum muss 6 sein.\n\n1. W = 9, K = 6, P = 12: West (18+6+12)/4 = 9, Ost min = 6. Passt.\n2. W = 6, K = 12, P = 12: West (12+12+12)/4 = 9, Ost min = 6. Passt.\n\nDer Schluss der Redakteurin ist also **falsch**: K kann von 6 auf 12 gestiegen sein. **Gesunken sein kann K aber nicht**, denn bei K < 6 wäre auch das Minimum kleiner als 6.\n\nOffen bleibt, wie die Kontrolle in der Praxis aussieht. Ein gleicher oder höherer Wert sagt nicht, was konkret passiert ist, und hängt von der Einschätzung der Fachleute ab. Ich würde prüfen, ob 2025 ein Gericht eine Entzugsentscheidung bei einem Radiosender überprüfen durfte und ob die Regierung das Urteil befolgt hat.\n\n**D. Salen 2024**\n\nDie Aussage ist **nicht haltbar**. Dass die Opposition gewinnen kann, reicht nicht für eine uneingeschränkte Demokratie. Seit 2012 hat sich das System **in Richtung autoritärer Herrschaft** verändert: Seit 2018 entscheidet die Regierung allein und ohne gerichtliche Prüfung über Sendegenehmigungen, seit 2019 verlieren alle kritischen Sender sie.\n\nWirkung im Wahlkampf: In vielen Dörfern ist Radio die wichtigste politische Quelle. Dort hören die Menschen kaum Kritik an der Regierung, und die Opposition kann sie schwerer erreichen. Die Chancen sind also ungleich, auch wenn am Wahltag korrekt gezählt wird.\n\nAbwägung:\n- **Demokratisch:** Die Opposition kann bei geheimer Wahl und korrekter Auszählung eine Mehrheit gewinnen, dazu kommen freie Zeitungen und Veranstaltungen. Die Regierung ist also abwählbar.\n- **Autoritär:** Die Regierung schaltet kritische Sender dauerhaft aus und ist dabei der gerichtlichen Kontrolle entzogen.\n\n**Mischform trägt**: Die demokratischen Verfahren wirken tatsächlich, zugleich verzerrt ein dauerhafter autoritärer Eingriff den Wettbewerb. Beides prägt das System.\n\n**Mögliche künftige Änderung:** Eine unabhängige Stelle vergibt die Genehmigungen, Gerichte können prüfen und kritische Sender senden wieder. Dann würde ich Salen wieder als **demokratisch** einordnen, falls keine anderen Einschränkungen dazukommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n**„Drei Länder wählen ihr Parlament“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| A: Einordnung | 3 / 3 | Alle drei Einordnungen sind begründet. Du hast die Reichweite der Herrschaft als Unterschied erkannt, die Vereinsgarantie geprüft und beide Folgen genannt. |\n| B: Indizes | 3 / 3 | Werte, Rangfolgen mit Gleichstand und der Abstand von 3 Punkten stimmen. Du hast die Unterschiede aus den Rechenregeln erklärt. |\n| C: Rückwärtsschluss | 3 / 3 | Beide Kombinationen passen. Du hast begründet, warum K nicht gesunken sein kann, und einen konkreten Prüfvorgang genannt. |\n| D: Salen 2024 | 3 / 3 | Du hast die Richtung des Wandels gezeigt, beide Seiten abgewogen und eine passende künftige Änderung genannt. |\n\n**Eine Feinheit zu C, ohne Punktabzug:** Der Schluss der Redakteurin ist genau genommen nicht *falsch*, sondern **unbewiesen**. K kann ja auch bei 6 geblieben sein. Deine Gegenbeispiele zeigen, dass ihr Schluss nicht zwingend ist.\n\n**Zur Musterlösung:** Sie geht im Kern wie du vor. Bei C nimmt sie als zweite Kombination W = 9, K = 12, P = 6. Bei D lässt sie auch das Urteil „Demokratie mit schweren Mängeln“ gelten, wenn man begründet, warum die verbleibenden Möglichkeiten die Eingriffe ausreichend begrenzen.\n\nAls Nächstes kommt **„Den Abbau einer Demokratie erkennen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+      "expectedStateVersion": 36,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5701f882-0012-573b-8e81-ad3866b75b61",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Abbau einer Demokratie erkennen\n\nAm Ende sollst du an einer Fallchronik belegen können, wie Gerichte, Medien oder Wahlen Schritt für Schritt geschwächt werden, und erklären, wie daraus eine Diktatur entstehen kann.\n\n**Ein Fall zum Einstieg:** Im erfundenen Land Savenien gewinnt die Liste Flussufer eine freie Wahl.\n\n- **Im ersten Jahr** erlaubt ihre Parlamentsmehrheit dem Justizminister, Richterinnen und Richter ohne Begründung an ein weit entferntes Gericht zu versetzen. Vorher ging das gegen ihren Willen nur nach einem Urteil wegen eines schweren Dienstvergehens. Kurz darauf versetzt er eine Richterin, die ein Kundgebungsverbot aufgehoben hat.\n- **Im vierten Jahr** brauchen Nachrichtensendungen eine jährliche Erlaubnis der Regierung. Zwei Sender, die über die Versetzung berichtet haben, verlieren sie. Ihre Klagen bleiben erfolglos.\n\nBei jedem Schritt hilft eine Leitfrage: **Wer konnte vorher etwas gegen die Regierung unternehmen, und was ist danach noch möglich?**\n\n**Deine erste Idee:** Jemand sagt: „Die Regierung wurde frei gewählt, und die Mehrheit im Parlament hat alles beschlossen. Also ist das demokratisch.“ Was würdest du antworten? Nimm dabei einen der beiden Schritte als Beleg.\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen: Eine freie Wahl reicht nicht, denn Demokratie heißt auch, dass die Regierung danach noch kontrolliert und wieder abgewählt werden kann. Wenn der Minister eine Richterin ohne Begründung versetzen darf, nachdem sie ein Kundgebungsverbot aufgehoben hat, müssen andere Richter Angst haben, gegen die Regierung zu entscheiden, auch wenn das Parlament das so beschlossen hat.",
+   "coach": [
+    "Das trägt: Du trennst die freie Wahl von dem, was danach möglich bleiben muss, nämlich Kontrolle und Abwahl. Und du zeigst am Gericht, warum auch ein Parlamentsbeschluss diese Kontrolle schwächen kann.\n\nEine Feinheit: Belegt ist, dass die Richterin versetzt wurde und der Minister das nun ohne Begründung darf. Dass andere Richter deshalb anders urteilen, ist eine gut begründete **Gefahr**, aber noch nicht nachgewiesen.\n\n**Jetzt gehen wir in der Chronik weiter:**\n\n- **Viertes Jahr:** Wie oben verlieren zwei Sender nach ihrem Bericht die Erlaubnis und klagen erfolglos. Daraufhin streichen andere Sender Beiträge über die Regierung. Zeitungen berichten weiterhin frei.\n- **Fünftes Jahr, vor der Wahl:** Eine von der Regierung neu besetzte Wahlkommission schließt die aussichtsreichste Gegenkandidatin wegen eines fehlenden Datums auf einem Formular aus. Andere Oppositionsparteien dürfen antreten.\n\n1. Was verändert der Schritt bei den Medien für die Kontrolle und die Abwahl der Regierung?\n2. Ist Savenien nach diesen Ereignissen schon eine Diktatur? Begründe mit dem, was die Chronik zeigt, und sag, was noch passieren oder bekannt sein müsste, damit du sicher von einer Diktatur sprechen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Bei den Medien verlieren zwei Sender nach ihrem Bericht die Erlaubnis, und ihre Klagen helfen nicht. Dass andere Sender daraufhin Beiträge über die Regierung streichen, zeigt, dass die Kontrolle durch das Fernsehen und Radio schwächer geworden ist. Für die Abwahl heißt das, dass Wählerinnen und Wähler weniger über Fehler der Regierung erfahren und die Opposition schwerer gehört wird. Ganz weg ist die Kontrolle aber nicht, weil Zeitungen noch frei berichten.\n\n2. Ich würde noch nicht sicher von einer Diktatur sprechen, sondern vom Abbau der Demokratie.\n- Dafür spricht: Gerichte, Sender und Wahl sind geschwächt. Die Kommission wurde von der Regierung besetzt und schließt ausgerechnet die aussichtsreichste Gegenkandidatin wegen eines fehlenden Datums aus. Dadurch ist die Wahl nicht mehr fair.\n- Dagegen spricht: Andere Oppositionsparteien dürfen antreten und Zeitungen berichten frei. Es ist also noch nicht ausgeschlossen, dass die Regierung abgewählt wird.\n- Für eine Diktatur müsste man wissen, dass die Regierung praktisch nicht mehr abgewählt oder gestoppt werden kann. Zum Beispiel, wenn alle ernsthaften Gegner ausgeschlossen oder Wahlen verschoben oder gefälscht werden, wenn auch die Zeitungen verboten werden oder wenn die Regierung Urteile oder ein verlorenes Wahlergebnis einfach nicht befolgt. Außerdem müsste man wissen, ob Gerichte den Ausschluss der Kandidatin noch aufheben können.",
+   "coach": [
+    "**Dieses Lernziel hast du aus meiner Sicht erreicht, es ist als gemeistert gespeichert.**\n\nDas ist dir gelungen:\n\n- **Gerichte und Medien:** Du hast an den Schritten der Chronik gezeigt, wie die Kontrolle schwächer wird, und auch, dass sie durch die freien Zeitungen noch nicht ganz weg ist.\n- **Wahl:** Du hast den Ausschluss der aussichtsreichsten Kandidatin durch eine neu besetzte Kommission als Eingriff in den fairen Wettbewerb erkannt.\n- **Demokratieabbau oder Diktatur:** Du hast Befunde dafür und dagegen abgewogen und klar gesagt, was noch fehlt, nämlich dass die Regierung praktisch nicht mehr abgewählt oder gestoppt werden kann. Auch deine Frage, ob Gerichte den Ausschluss noch aufheben können, ist wichtig. Dabei zählt auch, dass die Richterinnen und Richter inzwischen versetzt werden können.\n\nAls Nächstes steht **1 fällige Lernkarte** zu „Grundrechte, Rechtsstaat und Verfassung“ an. Danach geht es mit dem Thema **„Die Widerstandskraft einer Demokratie beurteilen“** weiter: Was schützt eine Demokratie vor solchen Schritten?\n\nIst es okay, so weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3222a5ef-a297-55ca1-c91b-9d35e278c1c6",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein erreichtes Lernziel „Den Abbau einer Demokratie erkennen“ ist gespeichert.\n\nWenn du weitermachen möchtest und diese Sitzung nach 24 Stunden abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Vor dem Weiterlernen ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie bitte im Kartenfenster und schreib mir danach einfach „weiter“. Dann machen wir mit deinem Lernziel zur Widerstandskraft einer Demokratie weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "6a1048db-03b0-5ce7-b263-4471107328ea",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "5e747292-635d-5153e-546b-33418d89a856",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Widerstandskraft einer Demokratie beurteilen\n\nEs geht darum, ob eine Demokratie Angriffe auf freie Entscheidungen und wirksame Kontrolle abwehren oder Schäden wieder beheben kann. Das hängt auch davon ab, wie ihr Regierungssystem gebaut ist.\n\n**Ein Fall zum Einstieg:** Im erfundenen Land Merau vergibt die Regierung große Bauaufträge. Eine Zeitung berichtet, dass fast alle an Firmen gehen, die der Regierungspartei Geld spenden. Die Regierung verweigert dem Parlament die Verträge.\n\n- Merau hat ein parlamentarisches System.\n- Nur eine Mehrheit im Parlament kann die Herausgabe der Verträge erzwingen.\n- Zwei Parteien regieren gemeinsam und haben zusammen die Mehrheit. Keine von beiden hat sie allein.\n\n**Was meinst du: Kann das Parlament herausfinden, ob die Firmen bevorzugt wurden?** Überlege, wer ein Interesse an der Aufklärung hat und wer sie verhindern könnte.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Lernziel schon gearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e747292-635d-5153e-546b-33418d89a856",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Eher nicht, denn die Akten gibt es nur mit einer Mehrheit, und die haben die beiden Regierungsparteien, die die Regierung tragen und selbst wenig Interesse an Aufklärung haben. Anders wäre es, wenn die kleinere Partei nicht selbst Spenden bekommt und um ihren Ruf fürchtet, dann könnte sie mit der Opposition stimmen, würde aber die Koalition riskieren.",
+   "coach": [
+    "Das ist eine gute Erklärung. Du hast nicht nur gesagt, wer darf, sondern auch, wer **will**. Die Regierungsmehrheit müsste sich hier selbst kontrollieren. Die kleinere Partei steht zwischen zwei Interessen: ihrem Ruf und dem Erhalt der Koalition. Da die größere Partei allein keine Mehrheit hat, könnte die kleinere mit der Opposition die Herausgabe tatsächlich durchsetzen.\n\nJetzt wende das auf ein anderes Regierungssystem an. Zunächst nur a) und b), danach geht es um Schutzmaßnahmen.\n\n### Wer bestimmt über die Nachrichtenredaktion?\n\nIm erfundenen Land Sila ist der direkt gewählte Präsident zugleich Regierungschef. Das Parlament wird getrennt gewählt. Es kann den Präsidenten wegen eines politischen Streits nicht absetzen. Der Präsident kann ein Gesetz mit einem Veto zurückweisen. Das Parlament kann das Veto mit $\\frac{2}{3}$ seiner Mitglieder überwinden.\n\nEin öffentlich finanzierter Nachrichtensender erreicht weite Teile des Landes. Seine Direktorin entscheidet, wer die Nachrichtenredaktion leitet. Das Parlament wählt die Direktorin bisher mit einfacher Mehrheit für eine feste Amtszeit. Eine vorzeitige Entlassung ist ausgeschlossen.\n\nDie Partei des Präsidenten hat weniger als $\\frac{1}{2}$ der Sitze. Die übrigen Parteien verfügen zusammen über mehr als $\\frac{1}{2}$, aber weniger als $\\frac{2}{3}$ der Sitze. Sie beschließen ein Gesetz, das ihnen erlaubt, die Direktorin sofort durch eine Person ihrer Wahl zu ersetzen. Sie werfen ihr vor, fast nur Mitglieder der Präsidentenpartei zu Interviews einzuladen. Eine unabhängige Auswertung der Sendungen gibt es bisher nicht. Der Präsident legt sein Veto ein. Seine Partei unterstützt ihn geschlossen.\n\n**a)** Erkläre, weshalb die Parteien mit der Parlamentsmehrheit die Direktorin jetzt nicht ersetzen können. Zeige, welche Besonderheit des Regierungssystems dem Präsidenten erlaubt, den Streit auszutragen, ohne deswegen sein Amt zu verlieren.\n\n**b)** Eine Abgeordnete sagt, das Veto beweise, dass der Präsident die freie Berichterstattung verteidige. Prüfe ihre Deutung. Nenne eine andere mögliche Erklärung und eine Beobachtung, die bei der Prüfung helfen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Das Gesetz der anderen Parteien hat zwar eine Mehrheit, wird aber durch das Veto zurückgewiesen. Um es zu überstimmen, braucht man 2/3 der Mitglieder. Die anderen Parteien haben mehr als 1/2, aber weniger als 2/3, und die Präsidentenpartei steht geschlossen dagegen. Das Gesetz tritt also nicht in Kraft, und es bleibt bei der alten Regel: feste Amtszeit, keine vorzeitige Entlassung. Die Direktorin bleibt im Amt.\n\nDie Besonderheit ist, dass es ein präsidentielles System ist: Der Präsident ist direkt gewählt, und das Parlament kann ihn wegen eines politischen Streits nicht absetzen. Er braucht also nicht das Vertrauen der Parlamentsmehrheit und kann sich gegen sie stellen, ohne sein Amt zu verlieren. In Merau könnte eine Regierung dagegen stürzen, wenn sie die Mehrheit verliert.\n\n**b)** Das Veto beweist das nicht. Es zeigt nur, dass er das Gesetz verhindern will, aber nicht warum. Eine andere Erklärung wäre, dass die Direktorin seiner Partei tatsächlich nützt und er diesen Vorteil behalten will.\n\nTrotzdem kann das Veto in der Wirkung die Unabhängigkeit schützen, auch wenn sein Motiv eigennützig ist. Das Gesetz würde nämlich der Parlamentsmehrheit erlauben, die Direktorin sofort durch eine Wunschperson zu ersetzen.\n\nHelfen würde eine unabhängige Auswertung der Sendungen über einen längeren Zeitraum: Wer wird wie oft und wie lange interviewt, und wie kritisch wird gefragt? Wenn die Präsidentenpartei deutlich bevorzugt wird, spricht das dafür, dass er auch einen Vorteil verteidigt. Sein Motiv wäre damit aber noch nicht sicher bewiesen. Dafür könnte man zusätzlich schauen, ob er feste Amtszeiten auch dann verteidigt hat, als ihm das geschadet hat.",
+   "coach": [
+    "Beides sitzt. Du erklärst das Veto aus den Mehrheiten **und** aus der Stellung des Präsidenten, und der Vergleich mit Merau trifft den Unterschied. Bei b) trennst du sauber zwischen der Wirkung des Vetos und dem Motiv. Dass selbst eine bestätigte Bevorzugung das Motiv noch nicht beweist, ist ein wichtiger Punkt.\n\nJetzt zu den Schutzmaßnahmen. Für künftige Besetzungen gibt es zwei Vorschläge. Beide lassen die feste Amtszeit und den Schutz vor vorzeitiger Entlassung bestehen.\n\n- **Vorschlag Parlament:** $\\frac{2}{3}$ der Parlamentsmitglieder müssen der Wahl zustimmen. Bis zur Einigung bleibt die bisherige Leitung im Amt.\n- **Vorschlag Redaktion:** Die Beschäftigten der Nachrichtenredaktion wählen die Leitung des Senders mit einfacher Mehrheit. Das Parlament hat dabei keine Stimme.\n\n**c)** Beurteile beide Vorschläge nach ihrer Wirkung auf die Unabhängigkeit des Senders und je einer möglichen Nebenfolge. Entscheide, welcher Vorschlag vorzuziehen ist. Begründe, welches Ziel für deine Entscheidung schwerer wiegt.\n\n**d)** Angenommen, die Nachrichten bleiben auch nach der Reform einseitig. Nenne für den von dir gewählten Vorschlag eine mögliche Ursache, die die Reform nicht beseitigt. Erkläre, wie die Öffentlichkeit helfen könnte, diese Ursache zu prüfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** **Vorschlag Parlament:** Mit der 2/3-Hürde kann eine einfache Mehrheit die Leitung nicht mehr allein bestimmen. Man braucht Stimmen aus beiden Lagern, deshalb hat eher jemand eine Chance, den beide Seiten akzeptieren. Das stärkt die Unabhängigkeit. Eine mögliche Nebenfolge ist eine Blockade: Wenn man sich nicht einigt, bleibt die bisherige Leitung unbegrenzt im Amt, auch über ihre Amtszeit hinaus. Wer mit ihr zufrieden ist, hier vielleicht die Präsidentenpartei, kann mit mehr als 1/3 der Sitze jede Nachfolge verhindern. Möglich wäre auch, dass die Parteien Posten unter sich aushandeln.\n\n**Vorschlag Redaktion:** Parlament und Parteien haben bei der Wahl keinen direkten Einfluss mehr, das schützt gut vor Druck aus der Politik. Eine Nebenfolge ist, dass sich die Redaktion praktisch selbst kontrolliert. Die gewählte Leitung hängt von den Beschäftigten ab, deren Arbeit sie leiten soll. Wenn die Redaktion mehrheitlich eine Richtung hat, kann sich diese verfestigen, und die Öffentlichkeit, die den Sender bezahlt, hat keine Mitsprache.\n\n**Entscheidung:** Ich ziehe den Vorschlag Parlament vor. Am wichtigsten ist mir, dass keine einzelne Seite den Sender beherrscht und die Leitung trotzdem demokratisch gewählt und damit der Öffentlichkeit gegenüber verantwortbar ist. Das wiegt für mich schwerer als ein möglichst großer Abstand zur Politik, den der Redaktionsvorschlag besser erreichen würde. Dafür nehme ich die Gefahr einer Blockade in Kauf. Man könnte sie verringern, etwa durch eine Schlichtung nach einer Frist, aber das steht nicht im Vorschlag.\n\n**d)** Eine Ursache, die die Reform nicht beseitigt: Die Direktorin braucht zwar eine breite Mehrheit, aber sie bestimmt weiter allein, wer die Nachrichtenredaktion leitet. Sie oder diese Leitung kann trotzdem einseitig auswählen. Auch finanzieller Druck wäre denkbar, falls die Regierung oder das Parlament über das Geld des Senders entscheidet und die Redaktion aus Sorge vor Kürzungen vorsichtig wird.\n\nDie Öffentlichkeit könnte das prüfen, indem zum Beispiel eine Universität oder ein unabhängiger Verein die Sendungen über mehrere Monate auswertet: Wer kommt wie lange zu Wort, welche Themen fehlen und wie kritisch wird nachgefragt? Außerdem könnte man verlangen, dass der Sender Budget und Auswahlregeln offenlegt, und schauen, ob sich die Berichte nach Kürzungsdrohungen verändern. Journalistinnen oder Beschäftigte könnten auch Eingriffe melden. Einseitigkeit allein zeigt noch nicht, woran sie liegt.",
+   "coach": [
+    "**Das Lernziel „Die Widerstandskraft einer Demokratie beurteilen“ ist gemeistert und gespeichert.**\n\nDu hast gezeigt, wie das Regierungssystem die Gegenwehr beeinflusst. Außerdem hast du beide Vorschläge nach Wirkung und Nebenfolgen abgewogen, dich begründet entschieden und Schwachstellen samt Prüfmöglichkeiten benannt. Besonders stark war, dass du auch die Schwäche deiner eigenen Wahl offen benannt hast: die Blockadegefahr.\n\nEin kleiner Hinweis zur Schärfung bei d): Einen Vergleich vor und nach Kürzungsdrohungen kann man nutzen, um finanziellen Druck zu prüfen. Aussagekräftiger wird er, wenn sich die Nachrichtenlage selbst nicht gleichzeitig verändert hat, etwa durch ein neues großes Ereignis.\n\nAls Nächstes steht eine **Prüfungsaufgabe** an: „Selun zehn Jahre nach der ersten freien Wahl“ mit höchstens 12 Punkten. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal ab, Rückmeldung gibt es erst danach.\n\nMöchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Stoff?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e747292-635d-5153e-546b-33418d89a856",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e747292-635d-5153e-546b-33418d89a856",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Selun zehn Jahre nach der ersten freien Wahl\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Rückmeldung gibt es erst danach.\n\n---\n\n## Material aus dem erfundenen Land Selun\n\n**2016.** Erstmals wählen die Menschen in freier Konkurrenz das Parlament und getrennt davon die Präsidentin. Die Präsidentin hat eine feste Amtszeit. Sie ernennt den Premierminister. Eine Mehrheit aller Abgeordneten kann die Regierung durch ein Misstrauensvotum zum Rücktritt zwingen. Die Präsidentin bleibt dann im Amt. Unabhängige Gerichte können fehlerhafte Entscheidungen der unabhängigen Wahlbehörde vor der Wahl aufheben.\n\n**2019.** Die Parlamentsmehrheit gibt der Präsidentin das Recht, alle Mitglieder der Wahlbehörde allein zu ernennen und jederzeit zu entlassen.\n\n**2021.** Ein weiteres Gesetz ändert die Regeln für Gerichtsverfahren. Über Beschwerden gegen den Ausschluss von Wahllisten dürfen Gerichte nur noch nach der Wahl entscheiden. Ein rechtswidriger Ausschluss führt weder zu einer Wiederholung der Wahl noch zu einer Änderung der Sitzverteilung.\n\n**2026.** Die Wahlbehörde schließt die größte Oppositionsliste in $\\frac{1}{3}$ der Wahlgebiete wegen angeblich fehlender Unterstützungsunterschriften aus. Freie Zeitungen veröffentlichen Kopien der vollständigen Nachweise. Unabhängige Gerichte bestätigen nach der Wahl, dass die Unterschriften ausreichten. In den übrigen Gebieten standen genug Sitze für eine Parlamentsmehrheit zur Wahl. Die Opposition verfehlte die Mehrheit knapp. Einige Mitglieder der Regierungsmehrheit erwägen nun ein Misstrauensvotum.\n\n### Zwei Vorschläge für die nächste Wahl\n\n- **Gericht.** Gerichte entscheiden vor der Wahl über Beschwerden und können rechtswidrige Ausschlüsse aufheben. Nötigenfalls wird die Wahl im betroffenen Gebiet verschoben.\n- **Öffentliche Prüfung.** Ausgeloste Bürgerinnen und Bürger dürfen vor der endgültigen Entscheidung die Unterschriften nachzählen und ihren Befund veröffentlichen. Die Wahlbehörde entscheidet weiterhin allein. Die bisherige Gerichtsregel bleibt bestehen.\n\n## Aufgaben\n\n**A.** Eine Zeitung schreibt, Selun sei 2026 noch genauso demokratisch wie bei seiner ersten freien Wahl, weil die Opposition eine Mehrheit hätte gewinnen können. Prüfe diese Behauptung. Ordne die Herrschaft 2026 als Demokratie, Mischform oder Diktatur ein. Erkläre dazu, wie ein weiterhin wirksames demokratisches Merkmal und ein Eingriff in den Wettbewerb zusammenwirken. Nenne auch den Anteil der Wahlgebiete, in denen die größte Oppositionsliste fehlte.\n\n**B.** Gehe vom Ergebnis aus, dass die betroffene Liste trotz ihres Erfolgs vor Gericht in den betreffenden Gebieten keine Sitze erhalten konnte. Erkläre rückwärts, wie die Änderungen von 2021 und 2019 dazu beigetragen haben können. Trenne dabei die belegte Macht der Präsidentin von einer Vermutung über ihr Handeln. Nenne einen Beleg, mit dem sich diese Vermutung prüfen ließe. Zeige anschließend an einem möglichen weiteren Schritt, wie aus der Lage in Selun eine Diktatur entstehen könnte. Berücksichtige dabei sowohl Parlamentswahlen als auch Präsidentschaftswahlen.\n\n**C.** Angenommen, eine Mehrheit aller Abgeordneten entzieht der Regierung das Vertrauen. Bestimme das Regierungssystem Seluns anhand der Stellung der Präsidentin und der Regierung. Erkläre, welche Möglichkeit zur Gegenwehr das Misstrauensvotum eröffnet und welche Macht über die Wahlbehörde es unberührt lässt. Vergleiche diese Möglichkeit zur Gegenwehr mit einem präsidentiellen System, in dem das Parlament den Regierungschef wegen eines politischen Streits nicht absetzen kann. Nenne auch, wer in Selun den neuen Premierminister ernennt.\n\n**D.** Selun kann vor der nächsten Wahl nur einen der beiden Vorschläge umsetzen. Beurteile für jeden Vorschlag die Wirkung gegen ungerechtfertigte Ausschlüsse und eine mögliche Nebenfolge. Entscheide dich für einen Vorschlag. Wäge dazu die stärksten Gründe beider Seiten anhand eines ausdrücklich genannten demokratischen Werts ab. Benenne eine Schwachstelle, die bei deiner Wahl bestehen bleibt. Gib zum Schluss eine Bedingung an, unter der du den anderen Vorschlag vorziehen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Behauptung der Zeitung**\n\nDie Behauptung stimmt nicht. Dass die Opposition noch eine Mehrheit hätte gewinnen können, reicht nicht. Die größte Oppositionsliste fehlte rechtswidrig in 1/3 der Wahlgebiete, sie musste ihre Mehrheit also aus den übrigen 2/3 holen. Die Regierungsseite hatte diese Beschränkung nach dem Material nicht. Der Wettbewerb war damit nicht mehr gleich wie 2016, zumal sie die Mehrheit nur knapp verfehlte.\n\nEinordnung: **Mischform**. Es gibt weiter eine Wahl, bei der in den übrigen Gebieten um genug Sitze für eine Mehrheit konkurriert wird. Auch freie Zeitungen und unabhängige Gerichte bestehen noch. Gleichzeitig greift die Wahlbehörde in den Wettbewerb ein, und das Urteil nach der Wahl ändert nichts. Beides wirkt zusammen: Die Wahl ist nicht bloß Fassade, weil die Opposition noch stark abschneiden kann, aber die Bedingungen sind zu ihrem Nachteil verzerrt. Zeitungen und Gerichte können das Unrecht aufdecken, aber nicht beheben. Eine Diktatur ist es noch nicht, weil ein Machtwechsel schwerer, aber nicht ausgeschlossen ist.\n\n**B. Rückwärts erklärt**\n\n- Keine Sitze trotz Erfolg vor Gericht, weil das Urteil erst nach der Wahl kommen durfte und weder Wiederholung noch neue Sitzverteilung folgt (2021).\n- Vorher konnte die Wahlbehörde die Liste ausschließen. Ihre Mitglieder werden seit 2019 allein von der Präsidentin ernannt und können jederzeit entlassen werden. Sie könnten deshalb in ihrem Sinn entscheiden, um ihr Amt zu behalten.\n\nBelegt ist die **Macht** der Präsidentin, alle Mitglieder zu ernennen und zu entlassen. Eine **Vermutung** ist, dass sie den Ausschluss veranlasst oder Druck ausgeübt hat. Prüfen ließe sich das etwa mit Nachrichten oder Protokollen aus ihrem Büro an die Behörde, in denen der Ausschluss verlangt oder mit Entlassung gedroht wird. Fehlt so etwas, ist die Vermutung damit noch nicht widerlegt.\n\nMöglicher Schritt zur Diktatur: Die Behörde schließt bei der nächsten Parlamentswahl alle ernsthaften Oppositionslisten in so vielen Gebieten aus, dass keine Mehrheit gegen die Regierungsseite mehr möglich ist. Außerdem lässt sie bei der Präsidentschaftswahl keine aussichtsreichen Gegenkandidaten zu, und auch hier können Gerichte erst danach und ohne Folgen entscheiden. Das ist eine Annahme, denn das Gesetz von 2021 nennt nur Wahllisten. Dann könnte man weder die Parlamentsmehrheit noch die Präsidentin durch Wahlen ablösen. Wenn nur eine der beiden Wahlen verschlossen wäre, bliebe über die andere noch eine Gegenmacht.\n\n**C. Regierungssystem und Misstrauensvotum**\n\nSelun hat ein **semipräsidentielles System**: Die Präsidentin ist direkt gewählt und hat eine feste Amtszeit. Daneben gibt es eine Regierung mit Premierminister, die vom Parlament gestürzt werden kann.\n\nDas Misstrauensvotum zwingt die Regierung zum Rücktritt. So kann das Parlament, auch mit Abweichlern aus der Regierungsmehrheit, Widerstand zeigen und eine andere Regierung verlangen. Den **neuen Premierminister ernennt die Präsidentin**. Sie bleibt im Amt und behält das Recht, die Mitglieder der Wahlbehörde allein zu ernennen und zu entlassen. Das Votum ändert daran nichts. Dafür bräuchte es ein neues Gesetz. Ob die Präsidentin ein Veto hat, sagt das Material nicht.\n\nIn einem präsidentiellen System wie in Sila könnte das Parlament den Regierungschef wegen eines politischen Streits nicht absetzen. Es bliebe nur Gegenwehr, etwa über Gesetze oder deren Ablehnung. In Selun hat das Parlament mit dem Sturz der Regierung ein zusätzliches Mittel, das aber nicht bis zur Präsidentin reicht.\n\n**D. Die beiden Vorschläge**\n\n**Gericht:** Wirkung stark, weil ein rechtswidriger Ausschluss vor der Wahl verbindlich aufgehoben werden kann. Nebenfolge: Wahlen in einzelnen Gebieten können sich verschieben. Das Parlament ist dann eventuell vorerst unvollständig, und spätere Wählende kennen schon die anderen Ergebnisse.\n\n**Öffentliche Prüfung:** Wirkung schwach bis mittel. Ein veröffentlichter Befund kann Druck erzeugen und Fehler vor der Wahl sichtbar machen, aber die Behörde darf ihn übergehen, und die Gerichtsregel bleibt. Nebenfolge: Ausgeloste sehen, wer unterschrieben hat. Werden Namen bekannt, könnten Unterstützer eingeschüchtert werden.\n\n**Entscheidung: Gericht.** Mein Maßstab ist die politische Gleichheit, also dass alle Listen die gleiche Chance haben, gewählt zu werden, und alle Wählenden ihre Wahl treffen können. Für die öffentliche Prüfung spricht am stärksten, dass sie Transparenz schafft und Bürger beteiligt, sodass nicht nur Amtsträger urteilen. Für das Gericht spricht, dass es den Ausschluss tatsächlich stoppen kann. Das wiegt schwerer, weil 2026 die Kopien der Nachweise schon öffentlich waren und Öffentlichkeit allein die verlorene Chance nicht zurückbringt. Eine Verschiebung nehme ich dafür in Kauf.\n\n**Schwachstelle:** Die Präsidentin kontrolliert weiter die Wahlbehörde. Diese kann neue Ausschlüsse versuchen, und das Gericht wird erst tätig, wenn jemand klagt. Bei Zeitdruck kann das zu Verschiebungen gerade in Oppositionsgebieten führen.\n\n**Bedingung für den anderen Vorschlag:** Wenn die Gerichte nicht mehr unabhängig wären, etwa weil die Präsidentin Richter nach Belieben entlassen kann, würde ich die öffentliche Prüfung vorziehen. Sie könnte dann wenigstens unabhängig von diesen Richtern Beweise öffentlich machen, auch wenn sie nichts erzwingen kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (zum Bestehen nötig waren 10). Die Prüfung „Selun zehn Jahre nach der ersten freien Wahl“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du vergleichst mit 2016 und begründest die Mischform damit, dass ein Machtwechsel noch möglich, der Wettbewerb aber verzerrt ist. Der Anteil von 1/3 ist genannt. |\n| **B** | 3 / 3 | Du erklärst den Weg von 2021 zurück zu 2019 und trennst belegte Macht von Vermutung. Du nennst einen Prüfbeleg und beziehst beide Wahlen in den Weg zur Diktatur ein. |\n| **C** | 3 / 3 | Das semipräsidentielle System ist richtig begründet. Du zeigst, dass das Votum die Regierung trifft, aber nicht die Macht der Präsidentin über die Wahlbehörde. |\n| **D** | 3 / 3 | Beide Vorschläge sind mit Wirkung und Nebenfolge beurteilt und am Wert der politischen Gleichheit abgewogen. Schwachstelle und Wechselbedingung sind genannt. |\n\n**Vergleich mit der Musterlösung** (Anregungen, kein Abzug):\n\n- **A:** Die Musterlösung hält ausdrücklich fest, dass offen bleibt, ob die Opposition ohne den Ausschluss gewonnen hätte. In einer Klausur schützt dieser Satz vor dem Vorwurf, zu viel zu behaupten.\n- **B:** Zur Diktatur ergänzt sie, dass eine so gesicherte regierungstreue Mehrheit auch jedes Misstrauensvotum abwehren könnte. Das verbindet B gut mit C.\n- **D:** Dein Einwand zu den bekannt werdenden Namen ist richtig gedacht. Allerdings haben die Zeitungen die vollständigen Nachweise schon veröffentlicht, deshalb wiegt diese Nebenfolge in Selun vermutlich weniger. Auch das Gegenurteil für die öffentliche Prüfung wäre bei guter Begründung voll gezählt worden.\n\nAls Nächstes käme **„Parteitypen und den Wandel eines Parteiensystems erklären“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Selun bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+      "expectedStateVersion": 40,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e21e67b3-a1f8-54b2-b881-98c3cf44c64c",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 23.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,1027 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "b3924a3e-9ff7-5915-ac9d-f9d02a5f943c",
+ "label": "promoting-democracy",
+ "title": "Demokratie fördern",
+ "taskId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+ "contentSha256": "sha256:d64047e109aa602440d9caf4de89517e5eaf5ff05ead9661cb0265d2f559cede",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "forms-of-protest",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 163,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/autopilot/walk-autopilot-transcript-163.json",
+   "finalSha256": "sha256:e2763c5132d728f8ba1cdb05fe925c48274ec9b5973fc7f63d16df212cc9cec4",
+   "sha256": "sha256:25d968859276eb674b113eafaeaa09426baa739bbf4194541cc03b2d64f16509",
+   "bytes": 713041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 138,
+   "firstGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+   "chosenBy": "backend",
+   "startedInTurn": 137
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+     "completed": true,
+     "turn": 140,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+     "completed": true,
+     "turn": 143,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+     "completed": true,
+     "turn": 147,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+     "completed": true,
+     "turn": 150,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 144,
+   "conversation": 29,
+   "stoppedAtGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 145,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:35ef8b267b1dfb12ce3eb691c180e7ae58e2d58588f8c5a81b5026f50341c056",
+    "rubricRevision": "sha256:374f5ba86e773476848fd521a6f73597f1f0337455bd990e0d19dac73432a2ae",
+    "fingerprint": "sha256:1866ad3d6533ca7dd3521aaa052d782c472d0afeda3030657bf20a0fd42dbded",
+    "passedAt": "2027-01-01T12:53:59.775131Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 151,
+   "taskCoverage": 1,
+   "handedInTurn": 152,
+   "evaluatedInTurn": 152,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 152,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 152,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:35ef8b267b1dfb12ce3eb691c180e7ae58e2d58588f8c5a81b5026f50341c056",
+    "rubricRevision": "sha256:374f5ba86e773476848fd521a6f73597f1f0337455bd990e0d19dac73432a2ae",
+    "fingerprint": "sha256:1866ad3d6533ca7dd3521aaa052d782c472d0afeda3030657bf20a0fd42dbded",
+    "passedAt": "2027-01-01T12:53:59.775131Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+   "toTitle": "Reformen für die Vereinten Nationen beurteilen",
+   "to": {
+    "block": "reforming-the-united-nations",
+    "unitId": "3ebabd5b-1b7a-5c00-8b3c-54709f3d8188"
+   },
+   "turn": 152,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 137,
+   "goalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 140,
+   "goalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 143,
+   "goalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 147,
+   "goalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 150,
+   "goalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 152,
+   "goalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:50:10.227Z",
+   "endedAt": "2027-01-01T12:51:35.095Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:51:36.151Z",
+   "endedAt": "2027-01-01T12:54:07.648Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7d9ed677-fafa-53a60-4165-54242bb8afa7": "Den Aufbau eines Staates untersuchen",
+  "191a099e-8f35-5b2c0-f4c7-0965baa83185": "Innere und äußere Wege der Demokratisierung unterscheiden",
+  "7f561796-523d-5cd16-816d-28f88f39a9fc": "Das Zusammenwirken von Demokratisierungsmaßnahmen beurteilen",
+  "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b": "Chancen und Grenzen der Demokratieförderung beurteilen",
+  "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d": "Wahlkampf auf den Plätzen Luriens",
+  "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a": "Reformen für die Vereinten Nationen beurteilen",
+  "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff": "Die Kinder am Flusshafen"
+ },
+ "cost": {
+  "coachUsd": 0.7694,
+  "learnerUsd": 0.2021,
+  "totalUsd": 0.9715
+ },
+ "startedAt": "2027-01-01T12:50:10.227Z",
+ "finishedAt": "2027-01-01T12:54:07.648Z",
+ "transcript": [
+  {
+   "index": 137,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Daro im Gefangenenlager**\n\n- **Schutz trotz früherer Kämpfe:** Daro wurde gefangen genommen. Damit ist er nach Art. 3 GA IV „außer Kampf gesetzt“ und nimmt nach Art. 4 Abs. 1 ZP II nicht mehr an den Feindseligkeiten teil. Er muss also menschlich behandelt werden, und seine Person und Ehre sind zu achten. Dass er früher gekämpft hat, hebt das nicht auf.\n- **Besonderer Kinderschutz:** Er ist 14, also unter 15. Nach Art. 4 Abs. 3 d gilt der besondere Schutz auch dann weiter, wenn er unmittelbar gekämpft hat und gefangen wurde. Dazu gehören die nötige Pflege und Hilfe und nach Buchst. b Maßnahmen, die die Zusammenführung getrennter Familien erleichtern. Briefe an die Familie dienen genau dem.\n- **Schreibverbot:** Es ist als Strafe nicht erlaubt. Bestraft werden alle Kinder für den Fluchtversuch eines Erwachsenen, obwohl keines beteiligt war. Das ist eine Kollektivstrafe und nach Art. 4 Abs. 2 b verboten.\n- **Zwei Fähigkeiten nach Art. 1:** Die Gebietskontrolle muss der Gruppe ermöglichen, anhaltende, koordinierte Kampfhandlungen durchzuführen und das Protokoll anzuwenden. Laut Bericht ist beides am Flussufer gegeben.\n\n**B. Iva auf dem Fluss**\n\n- **Schluss des Mitarbeiters:** Die Angaben stimmen, Iva war unbewaffnet und kein Mitglied. Er schließt daraus aber, dass bei der Bootsfahrt noch kein Kriegsverbrechen vorliegen konnte. Das ist falsch, weil § 8 Abs. 1 Nr. 5 neben Zwangsverpflichtung und Eingliederung auch den **Einsatz zur aktiven Teilnahme an Feindseligkeiten** nennt. Dafür braucht es weder Waffe noch Mitgliedschaft.\n- **Anwendung:** Iva war 14. Sie brachte während eines Gefechts einer Einheit den Befehl, den Angriff abzubrechen. Damit wirkte sie direkt an der Führung der Kampfhandlungen mit. Dass der Befehl den Angriff beendet, ändert daran nichts, denn auch das ist militärische Steuerung. Der Zusammenhang mit dem innerstaatlichen Konflikt ist gegeben, und die Anführerin hat sie geschickt. Aus meiner Sicht ist der Tatbestand deshalb schon durch die Bootsfahrt erfüllt, auch wenn es nur einmal war.\n- **Spätere Aufnahme:** Sie geschah erst nach dem 15. Geburtstag. Die Eingliederung eines Kindes unter 15 liegt damit nicht vor, die Aufnahme allein erfüllt Nr. 5 also nicht.\n- **Gefahr:** Sie muss nicht nachgewiesen sein. Die Vorschrift verlangt nur den Einsatz zur aktiven Teilnahme, keine eingetretene Gefahr oder Verletzung.\n\n**C. Fehlzeiten in der Hafenstadt**\n\n- **Mögliche Erklärung:** Den Kindern fehlt Geld für Schulmaterial. Wenn am Hafen Arbeit angeboten wird, gehen sie hin statt zur Schule. Dort bietet auch die Gruppe Geld für Botengänge. Ein Kind könnte so wieder in Kontakt mit ihr kommen, erst harmlos, dann mit Aufgaben für den Konflikt, und erneut eingebunden werden. Je mehr es fehlt, desto schwächer wird außerdem die Bindung an die Schule.\n- **Hilfe:** Die Organisation stellt das Schulmaterial kostenlos und unauffällig bereit, möglichst mit einem kleinen Zuschuss an die Gastfamilie, und eine Betreuungsperson hält regelmäßig Kontakt. Dann entfällt ein Grund, am Hafen Geld zu suchen. Das wirkt aber nicht sicher, etwa wenn ein Kind Druck von der Gruppe bekommt.\n- **Andere Erklärung:** Die Kinder arbeiten am Hafen bei anderen Arbeitgebern, um etwas für sich oder ihre Familie zu verdienen, ohne Kontakt zur Gruppe.\n- **Warum keine sichere Entscheidung:** Man weiß nicht, wo die fehlenden Kinder sind. Nur zwei Kinder berichten von Geldmangel, und der Bericht sagt nicht, ob es gerade die fehlenden sind. Dass Fehltage und Arbeitsangebote zusammenfallen, beweist keinen Botengang für die Gruppe.\n- **Frage:** „Magst du mir erzählen, wie der Tag für dich war, an dem du nicht in der Schule warst?“\n\n**D. Die Kinder von der Insel: Ich empfehle den Plan „Insel“**\n\n- **Familienleben:** Auf der Insel leben die Kinder jeden Tag mit ihren Familien. In der Stadt sehen sie sie nur am Wochenende und pendeln ständig zwischen zwei Orten.\n- **Anschluss an die Schule:** In der Stadt bleiben sie in vertrauten Klassen und holen gezielt nach, das ist klar besser. Auf der Insel gibt es eine altersgemischte Klasse mit wenig Zeit für Lücken, der Anschluss wird also wahrscheinlich schwerer.\n- **Stärkster Grund für „Stadt“:** verlässliche Bildung ohne Bruch, was nach versäumter Zeit für die Zukunft der Kinder wichtig ist.\n- **Stärkster Grund für „Insel“:** Die Kinder wollen zurück, die Insel ist sicher, und Art. 4 Abs. 3 b ZP II verlangt, die Zusammenführung vorübergehend getrennter Familien zu erleichtern. Auch Art. 39 der Kinderrechtskonvention spricht dafür, weil er Erholung und Wiedereingliederung fordert.\n- **Abwägung:** Für mich wiegt das Zusammenleben mit der Familie und der eigene Wunsch schwerer. Der Nachteil beim Lernen ist auf die Zeit bis zum nächsten Halbjahr begrenzt, und es gibt in der Zeit trotzdem Unterricht. Der Wunsch allein entscheidet aber nicht, sondern zählt, weil hier auch die Sicherheit gegeben ist. Die Lücken sollte man beim Schulstart prüfen und dann gezielt fördern.\n- **Wann ich anders entscheiden würde:** Wenn die Schule auf der Insel auch im nächsten Halbjahr keine Plätze zusagen kann, würde ich „Stadt“ wählen, weil der Nachteil dann nicht mehr befristet wäre. Dann müsste man das aber wieder mit den Kindern und Familien besprechen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Die Kinder am Flusshafen“ ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du begründest Daros Schutz trotz seiner Kämpfe, erkennst die Kollektivstrafe an der fremden Tat und nennst beide Fähigkeiten. |\n| **B** | 3 / 3 | Du prüfst Bootsfahrt und Aufnahme getrennt, mit dem jeweils richtigen Alter. Den Bezug zum laufenden Gefecht arbeitest du klar heraus. |\n| **C** | 3 / 3 | Deine Kette führt vom Geldmangel zur Gefährdung, mit passender Hilfe, Gegenerklärung und offener Frage. Du behandelst den Kontakt zur Gruppe nicht als bewiesen. |\n| **D** | 3 / 3 | Du vergleichst beide Pläne, wägst nach Kindeswohl ab und nennst eine Bedingung, unter der du anders entscheidest. |\n\n**Zum Feinschliff (ohne Punktabzug):**\n- **B:** Dass keine konkrete Gefahr nachgewiesen werden muss, begründest du am besten in einem Satz: Entscheidend ist, wie eng die Aufgabe mit den Kämpfen zusammenhängt. Beides steht bei dir, nur an verschiedenen Stellen. Aus der Nichtanwendbarkeit von Nr. 5 auf die spätere Aufnahme folgt außerdem keine allgemeine Erlaubnis, 15-Jährige aufzunehmen.\n- **D:** Art. 39 würde noch stärker wirken, wenn du sagst, *wie* das Leben in der Familie Erholung, Selbstachtung oder Würde fördert.\n\n**Vergleich mit der Musterlösung:** Sie kommt in A bis C im Wesentlichen zu denselben Ergebnissen. In D wählt sie als ein mögliches Urteil ebenfalls „Insel“ und würde umentscheiden, wenn dort der Unterricht ganz ausfiele. „Stadt“ wäre gut begründet genauso möglich gewesen, etwa wenn man die wachsenden Lernlücken höher gewichtet.\n\nAls Nächstes käme **„Den Aufbau eines Staates untersuchen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+      "expectedStateVersion": 51,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b6c0e8d7-e579-5b16-a074-ef5e5517b5ff",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 20
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Aufbau eines Staates untersuchen\n\nAm Ende kannst du an einem Fall klären, **was eine neue staatliche Einrichtung braucht**, **was die Beteiligten damit wollen** und **ob sie das Land demokratischer macht**.\n\n**Unser Fall:** Im erfundenen Land Mera bezahlt die Regierung den Bau neuer Schulen. Eine Abgeordnete der Opposition entdeckt, dass für ein Dorf zweimal Geld für dasselbe Dach ausgegeben wurde. Der Minister sagt, seine Mitarbeiter hätten alle Rechnungen geprüft.\n\nDas Parlament will deshalb einen **Rechnungshof** gründen, also eine Behörde, die prüft, wie der Staat mit öffentlichem Geld umgeht. Solche Einrichtungen aufzubauen und dauerhaft arbeitsfähig zu machen, nennt man **Staatsaufbau**.\n\n**Deine erste Idee:** Ein Gesetz, das den Rechnungshof gründet, reicht noch nicht. Was braucht die Behörde, damit sie die doppelte Zahlung wirklich aufdecken kann? Nenne, was dir einfällt, und sag kurz, warum es nötig ist.\n\nWenn dir das Thema neu ist, erkläre ich es dir auch erst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "191a099e-8f35-5b2c0-f4c7-0965baa83185"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Rechnungshof braucht das Recht, alle Rechnungen und Belege einzusehen, und genug Fachpersonal und Geld, sonst findet er die doppelte Zahlung gar nicht. Außerdem muss er von der Regierung unabhängig sein, damit der Minister weder die Prüfung stoppen noch das Ergebnis unterdrücken kann.",
+   "coach": [
+    "Das trifft den Kern. Du nennst **Befugnisse** (Einsicht), **Menschen und Mittel** sowie **Unabhängigkeit** und begründest, was ohne sie schiefgeht.\n\nZwei Dinge kannst du noch ergänzen:\n- **Die Belege müssen überhaupt existieren.** Wenn die Gemeinden ihre Zahlungen nicht festhalten, hilft auch das beste Einsichtsrecht wenig.\n- **Das Recht muss durchsetzbar sein.** Verweigert der Minister die Unterlagen, braucht es zum Beispiel ein unabhängiges Gericht, das die Herausgabe anordnen kann.\n\nJetzt probierst du das Ganze selbst an einem neuen Fall:\n\n**Wer steht im Verzeichnis der Wahlberechtigten?**\n\nIm erfundenen Land Nural darf bei einer Wahl nur abstimmen, wer im Verzeichnis der Wahlberechtigten steht. Bisher führte jedes Dorf eine eigene Liste. Nach einem Umzug standen manche Menschen auf zwei Listen, andere auf keiner.\n\nDie Regierung gründet ein landesweites Amt. Sie will verhindern, dass jemand zweimal abstimmen kann. Ein Verband von Menschen, die häufig den Arbeitsort wechseln, unterstützt das Amt. Er will erreichen, dass niemand nach einem Umzug seine Stimme verliert.\n\nDas Amt darf die Listen der Dörfer zusammenführen. Geschulte Beschäftigte gleichen die Einträge ab. Einige Bergdörfer können Änderungen wegen fehlender Verbindungen zur Hauptstadt erst nach der Wahl melden. Nur das Innenministerium darf die fertige Liste einsehen und Änderungen anordnen.\n\n**a)** Erkläre an zwei Angaben, was das Amt für seine Arbeit schon hat. Zeige an einer weiteren Angabe, welche Voraussetzung noch fehlt und welche Folge das haben kann.\n\n**b)** Vergleiche die Ziele der Regierung und des Verbands. Erkläre, weshalb das Löschen eines vermeintlich doppelten Eintrags für beide Seiten unterschiedliche Folgen haben kann.\n\n**c)** Die Regierung meldet nach der Wahl: „Wir haben alle doppelten Einträge beseitigt. Damit ist die Wahl demokratischer geworden.“ Prüfe, wie weit dieser Schluss trägt.\n\n**d)** Entwirf eine Regel, mit der Wahlberechtigte einen fehlenden Eintrag auch gegen den Willen des Ministeriums rechtzeitig korrigieren lassen können. Nenne eine praktische Voraussetzung dafür.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Wenn dir vorher etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Was das Amt schon hat und was fehlt**\n- **Befugnis:** Es darf die Listen der Dörfer zusammenführen. Ohne dieses Recht könnte es gar nicht erkennen, ob jemand auf zwei Listen steht.\n- **Personal:** Geschulte Beschäftigte gleichen die Einträge ab. Damit gibt es Menschen mit den nötigen Kenntnissen.\n- **Es fehlt:** eine funktionierende Verbindung zu den Bergdörfern. Deren Änderungen kommen erst nach der Wahl an. Dann ist die Liste veraltet: Zugezogene können fehlen und nicht abstimmen, und alte Einträge bleiben stehen, sodass jemand doppelt geführt sein kann.\n\n**b) Ziele im Vergleich**\n- Die Regierung will verhindern, dass jemand **zweimal** abstimmt. Der Verband will, dass jeder nach einem Umzug noch **einmal** abstimmen kann. Beides passt grundsätzlich zu „eine Person, eine Stimme“, setzt aber verschiedene Schwerpunkte.\n- Wird ein vermeintlich doppelter Eintrag gelöscht, ist das Ziel der Regierung scheinbar erfüllt. Wurde aber der falsche (aktuelle) Eintrag gestrichen oder waren es zwei Personen mit gleichem Namen, verliert jemand sein Stimmrecht. Genau das will der Verband verhindern. Gerade Menschen, die oft umziehen, sind davon betroffen.\n\n**c) Wie weit trägt der Schluss?**\n- Er trägt nur teilweise. Wenn wirklich alle Doppeleinträge weg sind, schützt das die **Gleichheit** der Wahl.\n- Demokratischer ist die Wahl aber nur, wenn auch alle Berechtigten abstimmen können (**Allgemeinheit**). Darüber sagt die Meldung nichts: Es könnten Leute fälschlich gestrichen worden sein oder fehlen.\n- Dass „alle“ beseitigt sind, ist auch zweifelhaft, weil die Änderungen aus den Bergdörfern erst nach der Wahl kommen.\n- Außerdem kann nur das Innenministerium die Liste einsehen und ändern. Niemand Unabhängiges kann prüfen, ob die Regierung zum Beispiel gezielt Gegner streicht. Das heißt nicht, dass sie es getan hat, man kann es nur nicht kontrollieren.\n- Prüfen müsste man: Wie viele wurden gestrichen, wie viele davon zu Unrecht, und wie viele wurden am Wahltag abgewiesen?\n\n**d) Regel**\n„Die Liste wird spätestens sechs Wochen vor der Wahl offengelegt, und jede Person kann ihren Eintrag im eigenen Dorf einsehen. Gegen einen fehlenden oder falschen Eintrag kann sie bis drei Wochen vor der Wahl Einspruch beim Amt einlegen. Lehnt das Amt oder das Ministerium ab, entscheidet ein unabhängiges Gericht bis eine Woche vor der Wahl. Seine Entscheidung ist verbindlich und muss sofort in die Liste eingetragen werden.“\n\n**Praktische Voraussetzung:** Die Bergdörfer brauchen einen Weg, Liste und Einsprüche rechtzeitig zu übermitteln, zum Beispiel durch Kuriere oder eine Außenstelle vor Ort mit Entscheidungsfrist. Sonst steht das Recht für sie nur auf dem Papier.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Starke Lösung. Dieses Lernziel hast du aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.**\n\n- **Voraussetzungen:** Du hast Befugnis und Personal an den Angaben belegt und bei der fehlenden Verbindung die Folge für die Wahl erklärt.\n- **Ziele:** Du zeigst gut, dass dieselbe Löschung für die Regierung wie ein Erfolg aussehen und zugleich genau das bewirken kann, was der Verband verhindern will.\n- **Demokratisierung:** Das war besonders überzeugend. Du trennst Gleichheit und Allgemeinheit der Wahl und unterscheidest sauber zwischen „Missbrauch ist nicht kontrollierbar“ und „Missbrauch ist passiert“.\n- **Korrekturregel:** Fristen, unabhängiges Gericht und verbindliche Eintragung machen sie auch gegen das Ministerium wirksam. Die Außenstelle oder der Kurierweg sorgt dafür, dass das Recht auch in den Bergdörfern nutzbar ist.\n\nAls Nächstes käme **„Innere und äußere Wege der Demokratisierung unterscheiden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Wählerverzeichnis?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d9ed677-fafa-53a60-4165-54242bb8afa7",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Innere und äußere Wege der Demokratisierung unterscheiden\n\nDie Leitfrage: **Wer treibt eine Demokratisierung voran, von innen oder von außen, und mit welcher Absicht?**\n\n**Beispiel Südafrika:** Lange durften große Teile der Bevölkerung wegen ihrer Hautfarbe nicht mitentscheiden.\n- **1990** ließ die Regierung den Afrikanischen Nationalkongress (ANC) und andere verbotene Organisationen wieder zu.\n- **Ab 1991** verhandelten Parteien über eine neue politische Ordnung.\n- **1992** scheiterten die Gespräche zunächst. ANC und Gewerkschaften machten mit Streiks und Demonstrationen Druck.\n- **1993** einigte man sich unter anderem auf eine vorläufige Verfassung und eine unabhängige Wahlkommission.\n- **April 1994** konnten erstmals alle Wahlberechtigten unabhängig von ihrer Hautfarbe die Nationalversammlung wählen. Die südafrikanische Kommission leitete die Wahl, und Beobachter der Vereinten Nationen prüften unter anderem, ob die Parteien frei Wahlkampf führen konnten.\n\n**Deine erste Idee:** Welche dieser Schritte sind **innere** und welche **äußere** Wege der Demokratisierung? Und woran machst du den Unterschied fest?\n\nWenn du magst, erkläre ich dir die Unterscheidung auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Innere Wege sind für mich die Zulassung des ANC, die Verhandlungen, die Streiks und Demonstrationen, die Einigung von 1993 und die Wahl unter der südafrikanischen Kommission, weil hier Akteure im Land selbst handeln. Äußerer Weg sind die UN-Beobachter, weil sie von außen kommen und den Prozess mit ihrer Prüfung unterstützen, ihn aber nicht selbst lenken.",
+   "coach": [
+    "Richtig zugeordnet. Du begründest auch gut, warum die UN-Beobachter den Prozess **unterstützt, aber nicht geleitet** haben.\n\nOffen ist noch die zweite Frage: Was **wollen** die Beteiligten? Beides prüfst du jetzt an einem neuen Fall.\n\n**Eine Zeitung für die Hafenstädte**\n\nIm erfundenen Land Belan darf bisher nur die Regierung Zeitungen herausgeben. Beschäftigte mehrerer Druckereien sammeln Unterschriften für das Recht, unabhängige Zeitungen zu gründen. Sie wollen auch über Fehler der Hafenverwaltung berichten können.\n\nDie Regierung eines Nachbarlands bietet Belan Geld für neue Hafenanlagen an. Sie zahlt aber erst, wenn unabhängige Zeitungen zugelassen sind. In einer internen Besprechung sagt ihr Handelsminister: „Dann erfahren auch unsere Reedereien eher, wenn die Hafenverwaltung einzelne Firmen bevorzugt.“ Reedereien sind Unternehmen, die Schiffe betreiben.\n\nNach Verhandlungen mit den Beschäftigten erlaubt Belans Parlament unabhängige Zeitungen. Eine Stiftung aus einem weiteren Land bezahlt einen Kurs. Eine Stiftung ist hier eine Organisation, die Geld für bestimmte Zwecke einsetzt. Eine Redakteurin aus Belan leitet den Kurs. Sie zeigt, wie man Berichte über die Hafenverwaltung mit Dokumenten prüft.\n\n**a)** Ordne die Unterschriftensammlung, die Bedingung für das Hafengeld und die Änderung der Regeln jeweils als innere oder äußere Maßnahme ein. Begründe jede Zuordnung.\n\n**b)** Zerlege den Kurs in einen inneren und einen äußeren Beitrag. Erkläre, weshalb der Ort des Kurses für die Zuordnung allein nicht genügt.\n\n**c)** Vergleiche das Ziel der Beschäftigten mit dem Interesse des Handelsministers. Prüfe die Behauptung: „Weil der Minister an die eigenen Reedereien denkt, kann sein Vorschlag die Demokratie in Belan nicht fördern.“\n\n**d)** Ein späterer Bericht schreibt die Reform allein dem Druck des Nachbarlands zu. Nenne zwei Angaben, die du zusätzlich bräuchtest, um das Gewicht des äußeren Drucks gegenüber dem inneren Protest besser einzuschätzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- **Unterschriftensammlung: innere Maßnahme.** Beschäftigte aus Belan setzen sich selbst für unabhängige Zeitungen ein.\n- **Bedingung für das Hafengeld: äußere Maßnahme.** Die Regierung eines anderen Landes übt von außen Druck aus, indem sie das Geld an die Zulassung knüpft.\n- **Änderung der Regeln: innere Maßnahme.** Belans eigenes Parlament beschließt sie, auch wenn der Druck von außen dabei eine Rolle gespielt haben kann. Ich ordne danach zu, wer handelt, nicht danach, was ihn dazu bewegt hat.\n\n**b) Der Kurs**\n- **Äußerer Beitrag:** Die Stiftung aus einem anderen Land bezahlt den Kurs.\n- **Innerer Beitrag:** Eine Redakteurin aus Belan leitet ihn und vermittelt, wie man Berichte mit Dokumenten prüft.\n- **Warum der Ort nicht genügt:** Auch ein Kurs in Belan kann von außen finanziert sein. Umgekehrt könnten Leute aus Belan einen Kurs im Ausland selbst organisieren. Entscheidend ist, wer handelt, bezahlt und über die Inhalte bestimmt. Ob die Stiftung bei den Inhalten mitredet, wissen wir nicht.\n\n**c) Ziele und Behauptung**\n- Die Beschäftigten wollen das Recht, unabhängige Zeitungen zu gründen und auch über Fehler der Hafenverwaltung zu berichten. Der Minister will, dass die eigenen Reedereien schneller erfahren, wenn andere Firmen bevorzugt werden. Er verfolgt also ein wirtschaftliches Interesse. Beide profitieren aber davon, dass über die Hafenverwaltung berichtet werden darf.\n- **Die Behauptung stimmt so nicht.** Aus dem Motiv folgt noch nicht die Wirkung. Auch ein eigennützig begründeter Vorschlag kann dazu führen, dass die Bevölkerung mehr erfährt und die Verwaltung öffentlich kontrolliert wird.\n- **Grenzen:** Das Interesse könnte dazu führen, dass der Druck nachlässt, sobald die Reedereien zufrieden sind, oder dass er sich nur für Berichte über den Hafen interessiert. Ob die Demokratie wirklich gestärkt wird, hängt davon ab, ob die Zeitungen dauerhaft frei berichten können, zum Beispiel ohne Verbote oder Strafen.\n\n**d) Zusätzliche Angaben**\n1. **Zeitlicher Ablauf:** Wann begannen Unterschriftensammlung und Verhandlungen, wann kam das Angebot, und wann änderte das Parlament seine Haltung? Hatte es schon vor dem Angebot Zugeständnisse gemacht, spräche das gegen „allein äußerer Druck“.\n2. **Begründungen im Parlament:** Was haben Abgeordnete in Debatten oder Protokollen als Grund genannt, etwa das Hafengeld oder die Forderungen der Beschäftigten? Dazu würde ich auch schauen, wie dringend Belan das Geld brauchte und wie viele Menschen unterschrieben haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Auch dieses Lernziel hast du aus meiner Sicht erreicht, es ist als gemeistert gespeichert.**\n\n- **Zuordnung:** Besonders wichtig ist dein Satz, dass du danach ordnest, **wer handelt**, und nicht danach, was ihn dazu bewegt. Deshalb bleibt der Parlamentsbeschluss trotz des äußeren Drucks eine innere Maßnahme.\n- **Kurs:** Du trennst Geld und Leitung sauber und benennst offen, dass wir nicht wissen, ob die Stiftung bei den Inhalten mitredet.\n- **Motiv und Wirkung:** Du widerlegst die Behauptung überzeugend und zeigst auch, wo das Eigeninteresse die Wirkung begrenzen könnte.\n- **Gewicht des Drucks:** Ablauf und Begründungen sind gut gewählt. Behalte im Kopf, dass die Reihenfolge allein noch keine Ursache beweist. Und was Abgeordnete öffentlich sagen, muss nicht ihr eigentlicher Grund sein.\n\nAls Nächstes käme **„Das Zusammenwirken von Demokratisierungsmaßnahmen beurteilen“**. Dort geht es darum, wie sich solche Maßnahmen gegenseitig stützen oder behindern. Wollen wir weitermachen, oder hast du noch Fragen zum Fall Belan?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "191a099e-8f35-5b2c0-f4c7-0965baa83185",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden Erfolge von heute sind gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das Zusammenwirken von Demokratisierungsmaßnahmen beurteilen\n\nDie Frage dahinter: Helfen zwei gut gemeinte Reformen einander immer, oder können sie sich auch im Weg stehen?\n\n**Ein erfundener Fall:** Im Land Sora soll die Bevölkerung Vorschläge für eine neue Verfassung machen.\n\n- Das Parlament stellt seinen Entwurf ins Internet und verspricht, jeden rechtzeitig eingegangenen Vorschlag öffentlich zu beantworten.\n- Eine ausländische Stiftung bezahlt Übersetzungen in alle im Land verbreiteten Sprachen. Jede Übersetzung muss vorher von einer zweiten Fachkraft geprüft werden.\n- Damit noch vor der nächsten Wahl entschieden werden kann, ist die Frist für Vorschläge kurz.\n\nTrotzdem kommen aus manchen Regionen kaum Vorschläge.\n\n**Deine erste Idee:** Wie könnten sich diese Maßnahmen gegenseitig helfen, und wo könnten sie einander behindern?\n\nEine Vermutung in ein paar Sätzen reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst am Fall. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Online-Entwurf und Übersetzungen helfen sich, weil mehr Menschen den Text in ihrer Sprache verstehen und durch die versprochene Antwort eher mitmachen. Die Übersetzungsprüfung braucht aber Zeit, sodass bei der kurzen Frist manche Sprachgruppen zu spät drankommen, und Regionen ohne gutes Internet erreicht man so vielleicht gar nicht.",
+   "coach": [
+    "Das ist eine gute erste Idee. Du hast beide Richtungen erklärt: Die Übersetzung macht den Entwurf verständlich, und die versprochene Antwort gibt einen Anreiz zum Mitmachen. Die gründliche Prüfung und die kurze Frist haben jeweils einen sinnvollen Zweck, stehen sich aber zusammen im Weg.\n\nEine Unterscheidung dazu: Fehlendes Internet ist ein eigenes Hindernis und entsteht nicht erst durch das Zusammenspiel von Prüfung und Frist. Ob es in Sora wirklich bremst, ist bisher eine Vermutung.\n\nJetzt beurteilst du selbst an einem neuen Fall.\n\n### Wer stellt den Kandidierenden Fragen?\n\nIm erfundenen Land Oren haben alle Parteien vor der Wahl gleich viel Zeit im öffentlichen Radio. Bürgervereine sammeln Fragen aus der Bevölkerung. Eine ausländische Organisation bezahlt zusätzliche Sendungen, in denen die Parteien diese Fragen beantworten.\n\nDie Vereine versprechen, die Namen der Fragenden geheim zu halten. Viele Beschäftigte staatlicher Betriebe befürchten berufliche Nachteile, wenn sie die Regierung öffentlich kritisieren. Die Geldgeberin verlangt, dass vor jeder gesendeten Frage der volle Name der fragenden Person genannt wird. Sie will verhindern, dass die Redaktion Fragen erfindet.\n\nJede Person reichte genau eine Frage ein. Alle Zahlen sind Modelldaten.\n\n| Was geschah mit den eingereichten Fragen? | Zahl |\n|---|---|\n| Nach Bekanntgabe der Namenspflicht zurückgezogen | 54 |\n| Wegen fehlender Sendezeit nicht gesendet | 13 |\n| Gesendet und beantwortet | 33 |\n\nVon den Menschen, die ihre Frage zurückzogen, nannten 46 in einer vertraulichen Rückmeldung die Sorge vor beruflichen Nachteilen. Die übrigen machten keine Angabe.\n\n**a)** Erkläre, wie die Arbeit der Vereine und die zusätzlichen Sendungen einander stützen können.\n\n**b)** Erkläre, weshalb die Namenspflicht dieses Zusammenspiel stört. Berücksichtige auch den Grund der Geldgeberin.\n\n**c)** Ein Redakteur schlägt vor, zuerst mehr Sendezeit zu kaufen. Beurteile anhand der Zahlen, welches Hindernis für die eingereichten Fragen schwerer wog. Nenne eine Grenze deines Urteils.\n\n**d)** Entwirf eine Änderung, die den Zweck der Namenspflicht erfüllt und zugleich die Fragenden schützt. Erkläre, wie sie beides leistet.\n\nStichpunkte oder kurze Sätze reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Vereine holen Fragen aus der Bevölkerung, und die zusätzlichen Sendungen schaffen Platz, damit die Parteien sie beantworten. Ohne Fragen wäre die Sendezeit weniger bürgernah, ohne Sendezeit blieben die Fragen unbeantwortet. Das Versprechen der Geheimhaltung hilft, dass sich auch kritische Leute trauen.\n\n**b)** Die Namenspflicht bricht das Geheimhaltungsversprechen. Beschäftigte staatlicher Betriebe fürchten dann Nachteile und ziehen zurück, sodass vermutlich gerade regierungskritische Fragen fehlen. Der Zweck ist trotzdem berechtigt, weil erfundene Fragen die Sendungen manipulieren und das Vertrauen zerstören könnten. Das Problem ist das Mittel: Die Echtheit muss nicht öffentlich bewiesen werden.\n\n**c)** Insgesamt sind es 54 + 13 + 33 = 100 Fragen. 54 % wurden zurückgezogen, 13 % scheiterten an der Sendezeit. Mindestens 46 % aller Fragen (46 von 100) wurden nachweislich aus Sorge um den Beruf zurückgezogen, das sind etwa 85 % der Rückzüge (46 : 54). Die Namenspflicht wog also deutlich schwerer, und mehr Sendezeit allein könnte höchstens die 13 zusätzlich unterbringen, aber keine zurückgezogene Frage zurückholen.\n\nGrenze: Bei 8 Personen kennen wir den Grund nicht, und es ist offen, ob alle 54 bei Anonymität wieder mitmachen würden. Außerdem reicht es vielleicht nicht, nur die Namenspflicht zu ändern: Wenn die Sendezeit schon bei 33 Fragen voll ist, würden zurückkehrende Fragen an ihr scheitern. Danach bräuchte es also wohl auch mehr Zeit.\n\n**d)** Die Fragenden nennen ihren Namen nur vertraulich einer unabhängigen Stelle, die nicht zum Staat gehört, z. B. einer Notarin. Sie prüft, dass es die Person gibt und dass sie nur eine Frage eingereicht hat, und vergibt eine Nummer. Im Radio wird nur die Nummer genannt, und erkennbare Angaben wie der Betrieb werden weggelassen. Die Geldgeberin bekommt eine Bestätigung und kann Stichproben durch eine zur Verschwiegenheit verpflichtete Prüferin verlangen, ohne selbst die Namen zu erhalten.\n\nSo werden erfundene Fragen verhindert, und trotzdem erfahren Arbeitgeber und Regierung nicht, wer gefragt hat. Ein Restrisiko bleibt, falls die Liste in falsche Hände gerät oder die Leute der Stelle nicht trauen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr stark gelöst. Das Lernziel „Das Zusammenwirken von Demokratisierungsmaßnahmen beurteilen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a) und b):** Du zeigst, was Fragen und Sendezeit jeweils zum Nutzen des anderen beitragen. Du erkennst auch, dass der Zweck der Namenspflicht berechtigt ist, das Mittel aber die Beteiligung bremst.\n- **c):** Deine Rechnung stimmt, und die Gewichtung ist gut begründet. Besonders gut ist dein Hinweis, dass nach Wegfall der Namenspflicht die Sendezeit zum Engpass werden könnte.\n- **d):** Die vertrauliche Prüfstelle verbindet Echtheitskontrolle und Schutz, und du benennst das Restrisiko.\n\n**Eine kleine Präzisierung:** Bei den 46 Personen würde ich „nach eigener Angabe“ statt „nachweislich“ schreiben. Die Rückmeldung belegt, welchen Grund sie genannt haben.\n\nAls nächstes Thema folgt **„Chancen und Grenzen der Demokratieförderung beurteilen“**: Was kann Hilfe von außen, etwa durch Wahlbeobachtung, tatsächlich bewirken?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f561796-523d-5cd16-816d-28f88f39a9fc",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chancen und Grenzen der Demokratieförderung beurteilen\n\nEben ging es darum, wie Maßnahmen zusammenwirken. Jetzt fragst du: Hat Hilfe von außen ihr Ziel erreicht, und welchen Anteil hatte sie daran?\n\n**Ein Fall: Südafrika, Wahl im April 1994**\n\nInternationale Beobachter sollten unter anderem prüfen, ob die Menschen ungehindert ins Wahllokal kamen und geheim abstimmen konnten, und Probleme melden. Sie berichteten, dass die Menschen frei abstimmen konnten.\n\nLaut UN-Abschlussbericht vom Juni 1994 hielten an beiden betrachteten Tagen (27. und 28. April) rund 81 % der **besuchten** Wahllokale die Verfahren ein. Rund 76 % hatten genug Wahlmaterial. Mancherorts fehlten Stimmzettel, und in einigen Gebieten wurde die Wahl verlängert.\n\n**Deine erste Einschätzung:** Hatten die Beobachter selbst für die freie Wahl gesorgt? Was kannst du aus diesen Angaben schließen, und was nicht?\n\nEin paar Sätze reichen. Wenn du lieber erst eine Erklärung möchtest, wie man die Wirkung solcher Hilfe prüft, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, allein haben die Beobachter wohl nicht für die freie Wahl gesorgt. Sie sollten prüfen und Probleme melden, organisiert und abgestimmt haben aber andere. Vielleicht hat ihre Anwesenheit Manipulationen abgeschreckt oder Vertrauen geschaffen, doch das belegen die Angaben nicht, weil wir nicht wissen, wie die Wahl ohne sie verlaufen wäre.\n\nSchließen kann ich, dass die Wahl in den besuchten Lokalen überwiegend ordnungsgemäß lief, es aber echte Probleme gab: Bei rund 19 % wurden die Verfahren nicht eingehalten und bei rund 24 % fehlte genug Material. Auf alle Wahllokale kann ich das nicht einfach übertragen, weil unklar ist, wie die besuchten ausgewählt wurden. Dass Beobachter von freier Stimmabgabe berichten, heißt also nicht, dass alles reibungslos war.",
+   "coach": [
+    "Das ist gut beurteilt. Du trennst den Verlauf der Wahl vom Beitrag der Beobachter, behauptest keine Wirkung ohne Vergleich und begrenzt die Zahlen auf die besuchten Lokale. Dass Abschreckung und Vertrauen mögliche, aber hier nicht belegte Wirkungen sind, ist genau richtig formuliert.\n\nJetzt ein Fall, in dem du mehr vergleichen kannst.\n\n### Wer darf im Rat das Wort ergreifen?\n\nIm erfundenen Land Delin dürfen Einwohnerinnen und Einwohner in öffentlichen Ratssitzungen Fragen stellen. Eine ausländische Stiftung will erreichen, dass ein größerer Anteil der Menschen, die sich zu Wort melden, tatsächlich eine Frage stellen kann.\n\nIn der Küstenregion bezahlt sie ein Jahr lang zusätzliche Sitzungen am Abend. Die dortigen Räte hatten selbst darum gebeten. Im selben Jahr führen die Räte der Küstenregion aus eigener Initiative eine feste Höchstdauer für die Antworten der Ratsmitglieder ein. In der Hochebene gibt es keine dieser beiden Änderungen. In beiden Regionen werden die Sitzungstermine seit diesem Jahr früher bekannt gegeben.\n\nDie Büros der Räte haben alle Wortmeldungen und tatsächlich gestellten Fragen erfasst. Jede Person meldete sich im jeweiligen Jahr nur einmal und durfte höchstens eine Frage stellen. Alle Zahlen sind Modelldaten.\n\n| Region | Wortmeldungen vorher | Fragen vorher | Wortmeldungen nachher | Fragen nachher |\n|---|---|---|---|---|\n| Küste | 150 | 75 | 180 | 144 |\n| Hochebene | 120 | 72 | 140 | 98 |\n\nDie Stiftung will künftig nur zahlen, wenn sie selbst die Themen der zusätzlichen Sitzungen festlegt. Sie will sicherstellen, dass auch unbequeme Fragen zur Verwendung öffentlicher Gelder zur Sprache kommen. Die Räte verlangen, dass die Bevölkerung die Themen weiterhin selbst vorschlagen kann.\n\n**a)** Berechne für beide Regionen den Anteil der Wortmeldungen, die zu einer Frage führten, vorher und nachher. Vergleiche die Veränderungen in Prozentpunkten.\n\n**b)** Die Stiftung schreibt: „Der gesamte Anstieg an der Küste ist unser Verdienst.“ Prüfe diese Aussage. Erkläre eine mögliche Wirkung der zusätzlichen Sitzungen und zwei weitere mögliche Ursachen für die Entwicklung.\n\n**c)** Welche zusätzliche Beobachtung würde helfen, den Beitrag der Abendtermine von dem der kürzeren Antworten zu unterscheiden? Beschreibe einen passenden Vergleich.\n\n**d)** Beurteile, ob die Räte die neue Bedingung annehmen sollen. Trenne die erwartete Wirkung von der Frage, wer über die Themen bestimmen sollte. Wäge zwei Gründe gegeneinander ab und nenne eine Bedingung, unter der dein Urteil anders ausfiele.\n\n**e)** Nenne je eine Bedingung, die die Wirkung der Abendsitzungen begünstigen und eine, die sie begrenzen kann. Begründe kurz und sag, was davon im Fall belegt ist und was du nur vermutest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anteile**\n- Küste: vorher 75 : 150 = 50 %, nachher 144 : 180 = 80 %, also **+30 Prozentpunkte**.\n- Hochebene: vorher 72 : 120 = 60 %, nachher 98 : 140 = 70 %, also **+10 Prozentpunkte**.\n- Der Anstieg an der Küste ist 20 Prozentpunkte größer. Probe: 80 % von 180 = 144, 70 % von 140 = 98.\n\n**b) „Alles unser Verdienst“**\n\nDas ist so nicht haltbar. Auch die Hochebene hat sich ohne Abendsitzungen um 10 Punkte verbessert. Wenn sich die Küste ohne beide Änderungen genauso entwickelt hätte, blieben etwa 20 Punkte zusätzlich. Diese kann man aber nicht allein der Stiftung zurechnen.\n\n- Mögliche Wirkung der Abendsitzungen: Es gibt mehr Sitzungszeit, also kommen mehr der Gemeldeten dran.\n- Weitere Ursache 1: Durch die Höchstdauer für Antworten bleibt in jeder Sitzung mehr Zeit für Fragen.\n- Weitere Ursache 2: Die früheren Terminankündigungen helfen, sich vorzubereiten und Fragen kurz zu formulieren. Das gab es in beiden Regionen und könnte einen Teil der 10 Punkte erklären, belegt ist das aber nicht.\n\n**c) Zusätzliche Beobachtung**\n\nMan erfasst an der Küste Wortmeldungen und Fragen getrennt nach Tages- und Abendsitzungen. Noch besser wäre ein Vergleich ähnlicher Räte: nur Abendsitzungen, nur Höchstdauer, beides, keines von beidem. Für jede Gruppe vergleicht man den Anteil vorher und nachher. Grenze: Wenn die Räte selbst wählen, was sie einführen, können sich die Gruppen auch sonst unterscheiden, zum Beispiel im Engagement.\n\n**d) Neue Bedingung**\n\nErwartete Wirkung: Feste Themen könnten dafür sorgen, dass die Verwendung öffentlicher Gelder wirklich besprochen wird. Sie könnten aber auch dazu führen, dass andere Anliegen herausfallen und sich weniger Menschen melden. Beides ist nicht belegt.\n\nWer bestimmen sollte: Die Räte und die Bevölkerung, denn es sind ihre öffentlichen Sitzungen und die Stiftung ist von außen und nicht gewählt.\n\nAbwägung: Für die Bedingung spricht, dass unbequeme Fragen sonst vielleicht vermieden werden und ohne Geld die Zusatzsitzungen wegfallen könnten. Dagegen spricht die Selbstbestimmung vor Ort. Das wiegt für mich schwerer, deshalb sollten die Räte **so nicht annehmen**. Als Kompromiss könnten sie einen festen Teil jeder Sitzung für Fragen zu öffentlichen Geldern reservieren, den sie selbst beschließen, und die übrigen Themen bleiben offen.\n\nAnders würde ich urteilen, wenn belegt wäre, dass die Räte Fragen zu Geldern systematisch blockieren, und die Bevölkerung selbst der Themenfestlegung für die zusätzlichen Sitzungen zustimmt. Dann wäre sie befristet vertretbar.\n\n**e) Bedingungen**\n- Begünstigend: Die Räte wollen die Sitzungen selbst und setzen sie deshalb eher ernsthaft um. Dass sie darum gebeten haben, ist belegt. Dass dies die Wirkung verstärkt, ist meine Vermutung.\n- Begrenzend: Wenn abends kein Bus fährt oder Menschen Schicht arbeiten oder Kinder betreuen, kommen manche trotzdem nicht. Das ist eine reine Vermutung, dazu steht nichts im Fall. Außerdem ist die Finanzierung nur für ein Jahr genannt. Dass die Wirkung danach ohne Geld wegfallen könnte, vermute ich ebenfalls.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Wieder sehr überzeugend. Das Lernziel „Chancen und Grenzen der Demokratieförderung beurteilen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a):** Alle Anteile und Veränderungen stimmen.\n- **b) und c):** Du trennst den beobachteten Anstieg vom Beitrag der Stiftung und machst deine Vergleichsannahme offen. Dein Vierervergleich kann beide Änderungen auseinanderhalten, und du nennst auch seine Grenze.\n- **d):** Du trennst Wirkung und Mitbestimmung, wägst ab und nennst eine klare Bedingung für ein anderes Urteil.\n- **e):** Du kennzeichnest sauber, was belegt und was vermutet ist.\n\n**Ein Punkt zum Verfeinern:** Beim Vergleich von Tages- und Abendsitzungen können abends andere Menschen mit anderen Fragen kommen. Ein Unterschied läge dann nicht unbedingt nur am Termin.\n\nAls Nächstes steht eine **Prüfung** an: **„Wahlkampf auf den Plätzen Luriens“** mit maximal 12 Punkten. Sie läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal, bearbeitest sie ohne Hilfen und gibst einmal vollständig ab. Die Rückmeldung folgt danach.\n\nMöchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc633f41-23f9-5cf9f-2b01-36d6cb0c0d2b",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wahlkampf auf den Plätzen Luriens\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Aufgaben allein und gib sie einmal vollständig ab.\n\n---\n\n### Material: Zwei Wahlen in Lurien\n\nLurien ist ein erfundenes Land. Alle Zahlen sind Modelldaten.\n\nNach dem Ende der Militärregierung demonstriert das Platzbündnis für gleiche Chancen im Wahlkampf. Bei der ersten Wahl entscheiden die Behörden noch selbst über Beschwerden gegen ihre Verbote von Kundgebungen. Das sind öffentliche Versammlungen, auf denen Parteien für ihre Ziele werben.\n\nVor der zweiten Wahl erreicht das Bündnis in Verhandlungen mit der Regierung die Einrichtung unabhängiger Gerichte in allen Bezirken. Die Regierung will Streit über Verbote vor dem Veranstaltungstermin beilegen. Geschulte Richter können ein Verbot noch am Eingangstag aufheben. Die Polizei muss ihre Entscheidungen umsetzen und tut dies auch. Beschwerden müssen persönlich beim Gericht abgegeben werden.\n\nEine ausländische Regierung macht einen günstigen Kredit für Lurien von öffentlichen Gerichtsverhandlungen abhängig. In einer internen Anweisung steht: „Willkür bei Verboten soll sichtbar werden. Nutzt die Kreditgespräche auch, um Bauaufträge für unsere Firmen zu sichern.“ Lurien öffnet die Verhandlungen für die Öffentlichkeit.\n\nIm Westbezirk organisiert das Platzbündnis zur zweiten Wahl mit örtlichen Vereinen Fahrten zum Gericht. Die Vereine buchen die Mietwagen und müssen die Vermieter im Voraus bezahlen. Eine ausländische Stiftung erstattet den Vereinen die Kosten gegen Vorlage der bezahlten Rechnung. Sie will erreichen, dass ein größerer Anteil der zunächst verbotenen Kundgebungen der Opposition wie geplant stattfindet. Von 5 ausgefallenen Fahrten scheiterten 4 trotz verfügbarer Wagen an leeren Vereinskassen. Bei 1 Fahrt fehlte ein Wagen, Geld war vorhanden.\n\n**Aufzeichnungen der Wahlverwaltung über Kundgebungen der Opposition**\n\n| Bezirk | Zunächst verboten bei der ersten Wahl | Davon wie geplant abgehalten | Zunächst verboten bei der zweiten Wahl | Davon wie geplant abgehalten |\n|---|---|---|---|---|\n| Westbezirk | 25 | 11 | 25 | 18 |\n| Ostbezirk ohne Fahrtenprogramm | 25 | 12 | 25 | 16 |\n\n---\n\n### Aufgaben\n\n**A.** Untersuche am Aufbau der Gerichte, wie sich die Kontrolle staatlicher Macht verändert hat. Erkläre dazu zwei Voraussetzungen für eine wirksame gerichtliche Entscheidung und vergleiche die Ziele der Regierung und des Platzbündnisses. Beurteile, inwiefern der Staatsaufbau hier zur Demokratisierung beiträgt. Nenne außerdem ein Merkmal einer freien Wahl, über das die Angaben zu den Gerichten nichts aussagen.\n\n**B.** Untersuche für die Einrichtung der Gerichte und für die Öffnung ihrer Verhandlungen jeweils, wer nachweislich Einfluss nahm und wie. Ordne die belegten Beiträge als innere oder äußere Maßnahmen ein. Untersuche anhand der internen Anweisung zwei Interessen der ausländischen Regierung. Beurteile die Deutung: „Ohne den Kredit hätte Lurien keine unabhängigen Gerichte bekommen.“ Nenne eine fehlende Angabe zum zeitlichen Ablauf, die helfen würde, diese Deutung zu prüfen.\n\n**C.** Erkläre, wie die Fahrten des Platzbündnisses und das Geld der Stiftung einer Oppositionspartei helfen können, ihre Kundgebung wie geplant abzuhalten. Welche Ursache führte bei den 5 erfassten Fahrten häufiger zum Ausfall? Belege deine Antwort mit den Zahlen. Erkläre, was ein Ausfall für eine Partei bedeuten konnte, die auf die Fahrt angewiesen war. Ändere die Zahlungsregel so, dass der Verein den Wagen buchen kann, ohne eigenes Geld vorzustrecken. Gib dazu an, wer wann an wen zahlt.\n\n**D.** Die Stiftung erklärt: „Im Westen fand bei der zweiten Wahl ein größerer Anteil aller geplanten Kundgebungen der Opposition wie vorgesehen statt als bei der ersten.“ Berechne für beide Bezirke und beide Wahlen die Anteile, die sich aus der Tabelle ermitteln lassen. Prüfe, ob sie die Aussage der Stiftung belegen. Beurteile anhand des Bezirksvergleichs, wie weit die Stiftung ihr Ziel erreicht hat und was sich über den Beitrag der Fahrten sagen lässt. Gib auch an, um wie viele Prozentpunkte sich die beiden Anstiege unterscheiden. Entscheide, ob die Stiftung das Fahrtenprogramm weiter fördern soll. Wäge je einen Materialgrund für und gegen die Fortsetzung ab und erkläre dabei, welche Bedingung den Beitrag der Fahrten zum Förderziel begünstigt oder begrenzt. Beziehe einen demokratischen Wert ein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gerichte und Kontrolle staatlicher Macht**\n\nBei der ersten Wahl entschieden die Behörden selbst über Beschwerden gegen ihre eigenen Verbote. Sie kontrollierten sich also selbst. Bei der zweiten Wahl prüfen unabhängige Gerichte, damit ist die kontrollierende Stelle von der verbietenden getrennt (Gewaltenteilung).\n\nZwei Voraussetzungen für eine wirksame Entscheidung:\n- Sie kommt rechtzeitig. Die Richter können noch am Eingangstag aufheben. Nach dem Termin würde die Aufhebung der Kundgebung nichts mehr nützen.\n- Sie wird umgesetzt. Die Polizei muss das und tut es auch, sonst stünde das Recht nur auf dem Papier.\n\nZiele: Die Regierung will Streit vor dem Termin beilegen, ihr geht es nach den Angaben um eine geordnete, schnelle Klärung. Das Bündnis will gleiche Chancen im Wahlkampf. Beides passt zu den Gerichten, ist aber nicht dasselbe.\n\nUrteil: Der Staatsaufbau trägt zur Demokratisierung bei, weil die Opposition sich gegen Verbote wehren kann. Die Grenze ist, dass man persönlich zum Gericht muss. Wer nicht hinkommt, hat davon wenig.\n\nNicht ausgesagt wird z. B., ob die Wahl geheim ist.\n\n**B. Einfluss**\n- Gerichte: Das Platzbündnis erreichte sie in Verhandlungen mit der Regierung, die Regierung stimmte zu. Beides sind innere Maßnahmen.\n- Öffentliche Verhandlungen: Die ausländische Regierung machte den Kredit davon abhängig (äußere Maßnahme), Lurien öffnete die Verhandlungen (innere Umsetzung).\n\nInteressen laut Anweisung: erstens ein rechtsstaatliches, Willkür soll sichtbar werden. Zweitens ein wirtschaftliches, Bauaufträge für die eigenen Firmen. Das zweite schließt das erste nicht aus, zeigt aber, dass die Hilfe nicht uneigennützig ist.\n\nDie Deutung „ohne Kredit keine Gerichte“ ist nicht belegt. Die Bedingung betrifft nur die Öffentlichkeit der Verhandlungen, die Gerichte hat laut Material das Bündnis ausgehandelt. Fehlende Angabe: Wann wurde die Kreditbedingung erstmals angesprochen, vor oder nach der Einigung über die Gerichte? Käme sie erst danach, spräche das klar gegen die Deutung. Käme sie davor, wäre ein Einfluss möglich, aber noch nicht bewiesen.\n\n**C. Fahrten und Geld**\n\nBeschwerden müssen persönlich abgegeben werden. Die Fahrt bringt die Partei zum Gericht, das Geld der Stiftung macht den Mietwagen bezahlbar. Dann kann das Gericht am selben Tag aufheben, die Polizei setzt das um, und die Kundgebung kann wie geplant stattfinden.\n\nVon 5 ausgefallenen Fahrten scheiterten 4 an leeren Kassen (4 : 5 = 80 %) und 1 am fehlenden Wagen (20 %). Geldmangel war also häufiger. Die Erstattung kommt erst nach bezahlter Rechnung und hilft einem Verein mit leerer Kasse deshalb nicht.\n\nEin Ausfall konnte bedeuten: keine Beschwerde, das Verbot bleibt, die Kundgebung fällt aus oder verschiebt sich, und die Partei erreicht weniger Wähler als andere.\n\nNeue Regel: Der Verein bucht, der Vermieter schickt die Rechnung an die Stiftung, und die Stiftung zahlt vor der Fahrt direkt an den Vermieter. Dafür sagt sie die Übernahme schon bei der Buchung verbindlich zu. Nach der Fahrt bestätigt der Verein, dass sie stattgefunden hat.\n\n**D. Zahlen und Förderung**\n\n| Bezirk | 1. Wahl | 2. Wahl | Veränderung |\n|---|---|---|---|\n| West | 11 : 25 = 44 % | 18 : 25 = 72 % | +28 Prozentpunkte |\n| Ost | 12 : 25 = 48 % | 16 : 25 = 64 % | +16 Prozentpunkte |\n\nDie Anstiege unterscheiden sich um 12 Prozentpunkte.\n\nDie Aussage der Stiftung ist so nicht belegt. Die Tabelle erfasst nur die **zunächst verbotenen** Kundgebungen, nicht alle geplanten. Wie viele insgesamt geplant waren und wie viele davon stattfanden, wissen wir nicht.\n\nZiel: Bezogen auf die verbotenen Kundgebungen ist der Anteil im Westen deutlich gestiegen, das Ziel wurde also teilweise erreicht. 7 von 25 fanden aber weiter nicht wie geplant statt. Auch der Osten stieg ohne Fahrten um 16 Punkte, vermutlich helfen also die Gerichte oder anderes in beiden Bezirken. Wäre der Westen ohne Programm wie der Osten verlaufen, wären dort 44 + 16 = 60 % zu erwarten, also 15 statt 18 Kundgebungen. Die 12 Punkte sind ein Hinweis auf einen Beitrag der Fahrten, aber kein Beweis. Es geht nur um 3 Kundgebungen, die Bezirke können sich auch sonst unterscheiden, und wir wissen nicht, wie oft die Fahrten genutzt wurden.\n\nEntscheidung: Ja, weiter fördern, aber befristet, mit Direktzahlung und Erfassung, welche Kundgebung von welcher Fahrt abhing.\n- Dafür: 4 von 5 Ausfällen lagen am Geld, dort kann die Stiftung gezielt helfen.\n- Dagegen: Der Anstieg im Osten zeigt, dass ein großer Teil der Verbesserung auch ohne Fahrten möglich sein kann. Der eigene Anteil der Fahrten ist unsicher.\n\nDas Dafür wiegt für mich schwerer, weil es um Chancengleichheit geht: Das Recht auf Beschwerde soll nicht davon abhängen, ob ein Verein Geld vorstrecken kann.\n\nBegünstigend ist, dass die Gerichte am selben Tag entscheiden können und die Polizei die Entscheidungen umsetzt. Dann führt eine gelungene Fahrt eher zur Kundgebung. Begrenzend ist, wenn kein Wagen verfügbar ist (1 von 5 Fällen), denn dann hilft auch das Geld nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden mit 12 von 12 Punkten.** „Wahlkampf auf den Plätzen Luriens“ ist nach meiner Einschätzung gemeistert und gespeichert. Bestanden war sie ab 10 Punkten.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Gerichte | 3 / 3 | Wechsel von der Selbstkontrolle zur unabhängigen Prüfung, Rechtzeitigkeit und Durchsetzung, Vergleich der Ziele, Urteil mit Grenze, Wahlgeheimnis als offenes Merkmal |\n| **B** Einflüsse | 3 / 3 | Innere und äußere Beiträge, beide Interessen, klare Trennung zwischen der Einrichtung der Gerichte und der Öffnung der Verhandlungen, passende Zeitangabe |\n| **C** Fahrten | 3 / 3 | Wirkungskette, 4 zu 1 belegt, Folge eines Ausfalls, Direktzahlung ohne Vorkasse |\n| **D** Förderung | 3 / 3 | Richtige Anteile und 12 Prozentpunkte Unterschied, Schluss nur auf verbotene Kundgebungen, vorsichtige Aussage zu den Fahrten, abgewogene Entscheidung |\n\n**Zum Vergleich mit der Musterlösung**\n- **Ziel der Stiftung (D):** Du schreibst „teilweise erreicht“. Das Ziel war aber nur ein *größerer* Anteil, nicht alle Kundgebungen. Für die verbotenen Kundgebungen im Westen ist es mit dem Anstieg von 44 % auf 72 % erreicht. Offen ist, welchen Anteil die Fahrten daran hatten. Das kostet keinen Punkt.\n- **Zeitangabe (B):** Die Musterlösung fragt, ob die Gerichte schon vor dem Kreditangebot verbindlich beschlossen waren. Deine Frage nach dem Zeitpunkt der Kreditbedingung leistet dasselbe.\n- **Förderentscheidung (D):** Auch ein vorläufiges Aussetzen wäre begründbar gewesen, wenn man die Unsicherheit über den Nutzen der Fahrten stärker gewichtet.\n\nAls Nächstes folgt **„Reformen für die Vereinten Nationen beurteilen“**: Wer sollte im Sicherheitsrat dauerhaft mitentscheiden, und kann der Rat dann noch handeln?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+      "expectedStateVersion": 56,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "981ca060-8499-5bc7-8a1a-bd8a44e9dc2d",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4f8a9d7-b4d5-5ef9e-dc02-4f9c4083833a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 22.1
+   }
+  }
+ ]
+}

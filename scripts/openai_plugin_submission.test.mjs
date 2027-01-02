@@ -40,7 +40,8 @@ const bindings = { snapshotManifestSha256: 'a'.repeat(64) }
 const input = { manifest, contract, mcp, metadata, suite, justifications, bindings }
 const clone = value => structuredClone(value)
 const expectedCandidate = { contractSha256: digest(contract), snapshotManifestSha256: bindings.snapshotManifestSha256 }
-const validateTrace = (source, trace) => validateBoundTrace(source, trace, expectedCandidate)
+const hostCandidate = { ...expectedCandidate, archiveSha256: digest('synthetic test ZIP') }
+const validateTrace = (source, trace) => validateBoundTrace(source, trace, hostCandidate)
 
 test('all portal and internal cases validate without asserting model acceptance', () => {
   assert.equal(validateSuite(suite, manifest, contract), suite)
@@ -65,6 +66,10 @@ test('all portal and internal cases validate without asserting model acceptance'
     else assert.deepEqual(row.tools_triggered.split(/, |\n/u), testCase.tools.required)
   }
   assert.match(draft.test_cases[2].user_prompt, /Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen/u)
+  assert.match(draft.test_cases[2].user_prompt, /Jetzt möchte ich die Kartenprüfung zu dieser Einheit machen\.$/u)
+  assert.match(draft.test_cases[2].description, /same calendar day.*Europe\/Berlin/u)
+  assert.match(draft.test_cases[2].expected_output, /tomorrow/u)
+  assert.doesNotMatch(draft.test_cases[2].tools_triggered, /verified_recall/u)
 })
 
 test('mapped evidence references executable selectors and negative cases require zero calls', () => {
@@ -148,6 +153,8 @@ test('prepared trace has no fabricated observations or approvals and cannot pass
   assert.deepEqual(trace.cases.map(entry => entry.id), suite.cases.map(entry => entry.id))
   assert.equal(trace.runId, '')
   assert.ok(Object.values(trace.hostEvidence).every(value => value === ''))
+  assert.equal(trace.hostEvidence.distribution, '')
+  assert.equal(trace.hostEvidence.archiveSha256, '')
   assert.throws(() => validateTrace(suite, trace), /run ID/u)
   trace.runId = 'test-incomplete-template'
   const result = validateTrace(suite, trace)
@@ -339,10 +346,29 @@ test('package and audit-zip produce and verify exact ZIP bytes and reject corrup
   const report = JSON.parse(readFileSync(join(output, 'submission-package.json')))
   const path = join(output, report.archiveName)
   assert.doesNotThrow(() => main(['audit-zip', '--zip', path]))
+  const tracePath = join(output, 'trace-template.json')
+  const trace = JSON.parse(readFileSync(tracePath))
+  trace.runId = 'synthetic-incomplete-test'
+  trace.hostEvidence.distribution = 'directory-zip'
+  trace.hostEvidence.archiveSha256 = report.archiveSha256
+  writeFileSync(tracePath, JSON.stringify(trace))
+  const validate = ['validate-trace', '--trace', tracePath]
+  assert.throws(() => main(validate), /requires .*--zip/u)
+  const previousExitCode = process.exitCode
+  try {
+    const result = main([...validate, '--zip', path])
+    assert.equal(result.passed, false)
+    assert.deepEqual(result.failures.filter(failure => !failure.includes('missing events')), [
+      'Real-host trace is missing recording/time/reviewer provenance',
+    ])
+  } finally {
+    process.exitCode = previousExitCode
+  }
   const bytes = readFileSync(path)
   bytes[40] ^= 1
   writeFileSync(path, bytes)
   assert.throws(() => main(['audit-zip', '--zip', path]), /differs from the current reviewed source/u)
+  assert.throws(() => main([...validate, '--zip', path]), /differs from the current reviewed source/u)
 })
 
 test('alternate contract input must match its adjacent candidate snapshot bytes and identity', t => {
@@ -442,11 +468,25 @@ test('expected outputs cannot be truncated, omitted, copied from tools or exceed
 
 test('P3 total momentum and P4 contextual interpretation cannot silently disappear', () => {
   const changed = clone(suite)
-  changed.cases.find(entry => entry.id === 'P3').turns = changed.cases.find(entry => entry.id === 'P3').turns.map(turn => ({ ...turn, text: turn.text.replace('P=p₁+p₂', '') }))
+  const evidence = changed.cases.find(entry => entry.id === 'P3').turns.find(turn => turn.id === 'concept-evidence')
+  evidence.text = evidence.text.replace('+2', '')
   assert.throws(() => validateSuite(changed, manifest, contract), /their total/u)
   const changedExam = clone(suite)
   changedExam.cases.find(entry => entry.id === 'P4').turns = changedExam.cases.find(entry => entry.id === 'P4').turns.map(turn => ({ ...turn, text: turn.text.replaceAll(/maximal|höchstens/gu, '') }))
   assert.throws(() => validateSuite(changedExam, manifest, contract), /covered area/u)
+})
+
+test('P3 cannot require a check of the card released today', () => {
+  for (const mutate of [
+    p3 => p3.turns.push({ id: 'answers', kind: 'user', text: 'Meine Antwort.' }),
+    p3 => { p3.portalSummary = 'The check starts immediately.' },
+    p3 => p3.tools.forbidden.pop(),
+    p3 => p3.tools.order[0].push('start_skillpilot_verified_recall'),
+  ]) {
+    const changed = clone(suite)
+    mutate(changed.cases.find(entry => entry.id === 'P3'))
+    assert.throws(() => validateSuite(changed, manifest, contract), /P3/u)
+  }
 })
 
 test('saved export audit detects field changes, missing negatives, truncation and tool-list substitution without values', () => {
@@ -560,4 +600,36 @@ test('claiming real ChatGPT requires explicit recording provenance and still doe
   assert.equal(result.passed, false)
   assert.ok(result.failures.includes('Real-host trace is missing recording/time/reviewer provenance'))
   assert.match(result.caveat, /neither executes a model/u)
+})
+
+test('real ChatGPT evidence binds the observed distribution and the verified submission archive independently', () => {
+  const hostEvidence = {
+    distribution: 'directory-zip', archiveSha256: hostCandidate.archiveSha256,
+    sha256: digest('synthetic recording'), recordingReference: 'fixture', observedAt: '2027-01-01T10:00:00Z', reviewer: 'fixture',
+  }
+  for (const layer of ['chatgpt-desktop', 'chatgpt-web', 'chatgpt-ios', 'chatgpt-android']) {
+    const trace = { ...incompleteTrace(), layer, hostEvidence }
+    assert.throws(() => validateBoundTrace(suite, trace, expectedCandidate), /verified archiveSha256/u)
+    const baseline = validateTrace(suite, trace)
+    assert.equal(baseline.failures.length, suite.cases.length)
+    assert.ok(baseline.failures.every(failure => failure.includes('missing execution')))
+    for (const [field, value, reason] of [
+      ['distribution', undefined, 'distribution'],
+      ['distribution', 'private-app', 'distribution'],
+      ['distribution', 'git-beta', 'distribution'],
+      ['archiveSha256', undefined, 'archiveSha256'],
+      ['archiveSha256', digest('previous ZIP, same version'), 'archiveSha256'],
+      ['archiveSha256', hostEvidence.sha256, 'archiveSha256'],
+    ]) {
+      const result = validateTrace(suite, { ...trace, hostEvidence: { ...hostEvidence, [field]: value } })
+      assert.equal(result.passed, false)
+      assert.equal(result.realHostEvidence, false)
+      assert.ok(result.failures.some(failure => failure.includes(reason)))
+    }
+  }
+  for (const layer of ['model-replay', 'backend-fixture']) {
+    const result = validateBoundTrace(suite, { ...incompleteTrace(), layer }, expectedCandidate)
+    assert.equal(result.realHostEvidence, false)
+    assert.equal(result.failures.length, suite.cases.length)
+  }
 })

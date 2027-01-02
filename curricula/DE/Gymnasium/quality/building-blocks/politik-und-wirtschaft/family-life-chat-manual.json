@@ -1,0 +1,1174 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "6660c50e-6701-5647-8571-153a432c8447",
+ "label": "family-life",
+ "title": "Wie Familien leben",
+ "taskId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+ "contentSha256": "sha256:28a5aad5ef2f2038959c1df3799ec9eda5af80d95533c2b0a2f4cf8073be51ee",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4bda94a4cc6730a16de041e1f4cf2eff2bc8358f225ed35892304fdb6beeb0a5",
+    "rubricRevision": "sha256:1186399a88c00b91b72bb33563520d666911b932f1a50505422c52d0575bde59",
+    "fingerprint": "sha256:d1dae3a49cf94cc852d6fc6b2bfa52426ea6c8507306868f92e0b2e0ce0717c5",
+    "passedAt": "2027-01-01T11:19:58.991191Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4bda94a4cc6730a16de041e1f4cf2eff2bc8358f225ed35892304fdb6beeb0a5",
+    "rubricRevision": "sha256:1186399a88c00b91b72bb33563520d666911b932f1a50505422c52d0575bde59",
+    "fingerprint": "sha256:d1dae3a49cf94cc852d6fc6b2bfa52426ea6c8507306868f92e0b2e0ce0717c5",
+    "passedAt": "2027-01-01T11:19:58.991191Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+   "toTitle": "Ungeschriebene Regeln einer Gruppe erschließen",
+   "to": {
+    "block": "belonging-and-making-your-own-choices",
+    "unitId": "0c92d454-501a-533a-9236-418d40055c11"
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:16:32.772Z",
+   "endedAt": "2027-01-01T11:17:32.997Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:17:34.409Z",
+   "endedAt": "2027-01-01T11:20:18.956Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "61e864a9-de2a-58b4-8952-32547495a76c": "Formen des Zusammenlebens vergleichen",
+  "1f78d816-ca1a-549a-a4f2-63503f4ad7e3": "Die Arbeit zu Hause fair aufteilen",
+  "d80a47af-dd6c-5d0b-8891-47ee98b3a162": "Den Schutz der Familie im Grundgesetz erklären",
+  "89426c2c-2d91-5678-9f6e-37e8a4dd7b31": "Drei Familien im Kastanienhof",
+  "eae80308-0ec4-57d2-996b-e17c20a561e8": "Ungeschriebene Regeln einer Gruppe erschließen",
+  "6b96d30e-8289-5429-b785-fdeb56834f77": "Einen Rollenkonflikt untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.8945,
+  "learnerUsd": 0.1204,
+  "totalUsd": 1.0149
+ },
+ "startedAt": "2027-01-01T11:16:32.772Z",
+ "finishedAt": "2027-01-01T11:20:18.956Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Formen des Zusammenlebens vergleichen\n\nHier geht es darum, **wer mit wem zusammenlebt** und **was Menschen dabei füreinander leisten**.\n\n**Ein erfundenes Haus:** Oben wohnen drei befreundete Erwachsene, die sich Miete und Kochen teilen. Unten wohnt Jona mit seiner Mutter. Sein Vater wohnt am anderen Ende der Stadt, holt ihn regelmäßig ab, lernt mit ihm und tröstet ihn.\n\n**Formen des Zusammenlebens**\n- Oben ist eine **Wohngemeinschaft (WG)**. Die drei bilden einen **Haushalt**, weil sie zusammen wohnen und den Alltag organisieren.\n- Jonas Mutter lebt ohne Partner mit ihrem Sohn. Sie ist **alleinerziehend**.\n- **Haushalt und Familie sind nicht dasselbe.** Jonas Vater wohnt woanders und gehört trotzdem zu Jonas Familie.\n\n**Aufgaben der Familie**\n- **Versorgen** (wirtschaftliche Aufgabe): Die Mutter bezahlt die Miete, Jona hat ein Zuhause.\n- **Rückhalt geben:** Der Vater hört zu und tröstet.\n- **Erziehen:** Jona lernt zum Beispiel, wie man sich nach einem Streit entschuldigt.\n\nWie die Aufgaben verteilt sind, ist nicht festgelegt. Früher hieß es oft: Der Vater verdient das Geld, die Mutter betreut die Kinder. Solche Vorstellungen nennt man **Rollenbilder**, und sie können sich ändern. Bei Jona verdienen beide Eltern Geld und kümmern sich beide.\n\n**Jetzt du:**\nEmil lebt bei seinen Großeltern. Sein Opa bringt ihm bei, sein Taschengeld einzuteilen. Nebenan wohnen zwei Studentinnen, die sich den Kühlschrank und die Stromkosten teilen.\n\nWorin unterscheiden sich die beiden Haushalte, und welche Aufgabe übernimmt der Opa für Emil? Schreib einfach deine erste Idee. Fragen sind jederzeit willkommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1f78d816-ca1a-549a-a4f2-63503f4ad7e3"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Formen des Zusammenlebens vergleichen\n\nDu lernst dabei, Formen des Zusammenlebens zu unterscheiden und zu erklären, was sie für ihre Mitglieder leisten.\n\nStell dir dieses erfundene Haus vor:\n\n- **Oben** wohnen drei befreundete Erwachsene. Sie teilen sich die Miete, kochen abwechselnd und haben ein gemeinsames Wohnzimmer.\n- **Unten** wohnt Jona mit seiner Mutter.\n- **Jonas Vater** wohnt am anderen Ende der Stadt. Er holt Jona regelmäßig von der Schule ab, übt mit ihm für Klassenarbeiten und tröstet ihn, wenn er Streit mit Freunden hat.\n\n**Was denkst du:** Sind die drei oben eine Familie? Und gehört Jonas Vater noch zu Jonas Familie? Begründe kurz, so wie du es gerade siehst.\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1f78d816-ca1a-549a-a4f2-63503f4ad7e3"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, die drei oben sind keine Familie, sondern eine WG, weil sie befreundet sind und nicht verwandt, und es gibt keine Eltern mit Kindern. Jonas Vater gehört auf jeden Fall noch zu Jonas Familie, auch wenn er woanders wohnt, weil er sein Vater ist und sich um ihn kümmert (abholen, lernen, trösten).",
+   "coach": [
+    "Da liegst du richtig. Die drei oben bilden eine **Wohngemeinschaft**: Sie führen gemeinsam einen Haushalt, sind aber Freunde. Und Jonas Vater gehört zur Familie, auch über zwei Wohnungen hinweg. **Haushalt und Familie sind also nicht dasselbe.**\n\nEine Ergänzung: Zu einer Familie kann man auch gehören, ohne blutsverwandt zu sein, zum Beispiel durch Adoption oder in einer Patchworkfamilie.\n\nDu hast schon genannt, was der Vater *tut*. Spannend ist auch, was so eine Tätigkeit für den anderen *bewirkt*. Familien haben nämlich unter anderem diese Aufgaben:\n\n- **Versorgung:** Die Mitglieder haben, was sie zum Leben brauchen.\n- **Rückhalt:** Man wird unterstützt und aufgefangen.\n- **Erziehung:** Kinder lernen, im Leben und mit anderen zurechtzukommen.\n\nProbier das jetzt an zwei neuen, erfundenen Fällen aus. Beim Schulfest erzählen zwei Jugendliche:\n\n**Lina:** „Ich wohne mit meinem Vater, seiner neuen Partnerin und ihrem Sohn zusammen. Mein Vater und seine Partnerin bezahlen gemeinsam das Essen für uns alle. Als ich vor meinem ersten Auftritt mit der Schulband furchtbar aufgeregt war, blieb seine Partnerin bei mir, bis ich auf die Bühne musste.“\n\n**Malik:** „Ich wohne mit meinen beiden Müttern zusammen. Sie bezahlen gemeinsam unser Essen. Eine meiner Mütter arbeitet oft abends. Dann kocht die andere mit mir. Inzwischen kann ich selbst ein Essen planen und weiß, wie ich beim Einkauf mit dem Geld auskomme.“\n\n**a)** Vergleiche die beiden Haushalte. Nenne eine Gemeinsamkeit und einen Unterschied in der Zusammensetzung der Familien.\n\n**b)** Erkläre an zwei verschiedenen Tätigkeiten in Linas Familie, was sie für Lina leisten. Welche weitere Aufgabe erkennst du beim gemeinsamen Kochen in Maliks Familie? Begründe deine Antwort.\n\n**c)** Jemand hört nur den Satz „Bei uns bezahlen zwei Erwachsene gemeinsam das Essen“ und meint, damit sei klar, wer die Eltern des Kindes sind. Erkläre den Denkfehler mit beiden Fällen.\n\n**d)** Formuliere eine Frage zu einer festen Erwartung an die Aufgabenverteilung, die Maliks Bericht offenlässt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Gemeinsam ist: Lina und Malik leben beide mit Erwachsenen zusammen, die gemeinsam das Essen bezahlen und sich um sie kümmern.\nUnterschied: Lina lebt in einer Patchworkfamilie mit ihrem Vater, seiner neuen Partnerin und deren Sohn. Malik lebt mit zwei Müttern, und von einem weiteren Kind wird nichts erzählt.\n\n**b)** Bei Lina:\n- Ihr Vater und seine Partnerin bezahlen das Essen. Das ist **Versorgung**, weil Lina dadurch hat, was sie zum Leben braucht.\n- Die Partnerin bleibt vor dem Auftritt bei ihr. Das ist **Rückhalt**, weil Lina mit ihrer Aufregung nicht allein ist und aufgefangen wird.\n\nBeim Kochen in Maliks Familie erkenne ich **Erziehung**. Malik bekommt dabei nicht nur etwas zu essen, sondern lernt auch etwas: Er kann jetzt selbst ein Essen planen und beim Einkauf mit dem Geld auskommen. Damit wird er selbstständiger.\n\n**c)** Dass zwei Erwachsene zusammen das Essen bezahlen, zeigt nur, dass sie das Kind mit versorgen, aber nicht, wer die Eltern sind. Bei Lina bezahlen ihr Vater und seine Partnerin, die aber nach dem Bericht nicht ihre Mutter ist. Bei Malik bezahlen zwei Frauen, und beide sind seine Mütter. Der gleiche Satz passt also auf verschiedene Familien. Er könnte sogar auf eine WG passen, wo sich Erwachsene die Kosten teilen, ohne Eltern von jemandem zu sein.\n\n**d)** Wird in Maliks Familie von der Mutter, die abends nicht arbeitet, einfach erwartet, dass sie immer das Kochen übernimmt, oder haben die beiden das gemeinsam so abgesprochen und können es auch ändern?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst! **Das Lernziel „Formen des Zusammenlebens vergleichen“ hast du gemeistert, und das ist gespeichert.**\n\n- **a)** Du hast die Gemeinsamkeit und den Unterschied in der Zusammensetzung klar benannt: Patchworkfamilie bei Lina, zwei Mütter bei Malik.\n- **b)** Du hast nicht nur die Aufgaben genannt (Versorgung, Rückhalt, Erziehung), sondern auch erklärt, was die Tätigkeiten für Lina und Malik bewirken.\n- **c)** Mit beiden Fällen hast du gezeigt, warum gemeinsames Bezahlen nicht verrät, wer die Eltern sind. Dein Hinweis auf die WG ist ein gutes zusätzliches Gegenbeispiel.\n- **d)** Deine Frage zielt genau auf eine feste Erwartung und lässt offen, ob die beiden sie abgesprochen haben und ändern können.\n\nAls Nächstes würde **„Die Arbeit zu Hause fair aufteilen“** passen. Dabei geht es darum, wer in einem Haushalt wie viel unbezahlte Arbeit leistet und wie man sie gerecht verteilen kann.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Familienformen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61e864a9-de2a-58b4-8952-32547495a76c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1f78d816-ca1a-549a-a4f2-63503f4ad7e3"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Arbeit zu Hause fair aufteilen\n\nNeben **bezahlter Arbeit**, etwa im Betrieb, gibt es **unbezahlte Arbeit**: Kochen, Putzen, Kinder betreuen, Angehörige pflegen oder Termine vereinbaren. Beides kostet Zeit.\n\nIm erfundenen Haushalt von Derya und Paul braucht der Vater Hilfe beim Anziehen und beim Essen. Derya sagt: „Ich habe zu Hause doppelt so lange gearbeitet wie du.“ Paul antwortet: „Und trotzdem hatten wir gleich viel Zeit für uns.“\n\nIhr Wochenplan enthält alle Arbeiten der beiden, ohne Überschneidungen:\n\n| Arbeit | Derya | Paul |\n|---|---|---|\n| im Betrieb | 24 Stunden | 28 Stunden |\n| Essen zubereiten | 6 × 1 Stunde | 1 × 1 Stunde |\n| Vater beim Anziehen helfen | 4 × 30 Minuten | 6 × 30 Minuten |\n\nAlle anderen festen Zeiten, zum Beispiel Schlaf oder Wege, sind bei beiden gleich lang.\n\n**Dein erster Versuch:** Kann es sein, dass beide recht haben? Rechne nach und zeig kurz deinen Weg.\n\nWenn du lieber erst ein Beispiel zum Rechnen sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d80a47af-dd6c-5d0b-8891-47ee98b3a162"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Schön, dass du heute dabei warst!\n\nWenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Arbeit zu Hause fair aufteilen\n\nDie Geschwister Derya und Paul leben mit ihrem Vater, der Hilfe beim Anziehen und beim Essen braucht. Am Sonntag streiten sie:\n\n> **Derya:** „Ich habe zu Hause doppelt so lange gearbeitet wie du.“\n> **Paul:** „Und trotzdem hatten wir gleich viel Zeit für uns.“\n\n**Können beide recht haben?** Genau das findest du jetzt heraus. Danach geht es darum, welche Aufteilung fair ist.\n\nDafür unterscheidest du zwei Arten von Arbeit:\n- **Bezahlte Arbeit:** Man bekommt Lohn dafür, zum Beispiel im Betrieb.\n- **Unbezahlte Arbeit:** Sie kostet auch Zeit, bringt aber kein Geld, zum Beispiel Kochen, Putzen oder Pflege.\n\nDas ist ihre Woche (erfundene Zahlen, nichts überschneidet sich):\n\n| Arbeit | Derya | Paul |\n|---|---|---|\n| im Betrieb | 24 Stunden | 28 Stunden |\n| Essen zubereiten | 6 × 1 Stunde | 1 × 1 Stunde |\n| Vater beim Anziehen helfen | 4 × 30 Minuten | 6 × 30 Minuten |\n\nAlle anderen festen Zeiten, etwa Schlaf oder Arbeitsweg, sind bei beiden gleich lang.\n\n**Probier es zuerst selbst:** Wie viele Stunden arbeitet jeder der beiden unbezahlt, und haben Derya und Paul beide recht? Schreib deinen Rechenweg dazu.\n\nWenn du unsicher bist, sag einfach Bescheid, dann rechne ich dir den Anfang vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d80a47af-dd6c-5d0b-8891-47ee98b3a162"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Derya: Essen 6 × 1 h = 6 h, Anziehen 4 × 0,5 h = 2 h, also 8 h unbezahlt.\nPaul: Essen 1 × 1 h = 1 h, Anziehen 6 × 0,5 h = 3 h, also 4 h unbezahlt.\n\nZusammen mit dem Betrieb: Derya 24 + 8 = 32 h, Paul 28 + 4 = 32 h.\n\nBeide haben recht. Derya hat zu Hause doppelt so lange gearbeitet (8 h statt 4 h). Insgesamt haben aber beide 32 h gearbeitet, und weil die anderen festen Zeiten gleich lang sind, bleibt beiden gleich viel Zeit für sich.",
+   "coach": [
+    "Stimmt alles. Du hast die Minuten richtig in Stunden umgerechnet und auch gut begründet, **warum** beide recht haben: Derya arbeitet zu Hause mehr, Paul dafür im Betrieb.\n\nJetzt beurteilst du selbst zwei Vorschläge. Dafür brauchst du einen **Maßstab**, also eine Regel, nach der du entscheidest, was fair oder besser ist.\n\n**Ein freier Abend für beide?**\nSilke und Jan leben mit einem kleinen Kind. Die Tabelle zeigt ihre gesamte unbezahlte Arbeit in einer Woche (erfundene Zahlen, nichts überschneidet sich):\n\n| Tätigkeit | Silke | Jan |\n|---|---|---|\n| Kind morgens versorgen | 4 × 45 Minuten | 3 × 60 Minuten |\n| einkaufen und putzen | 2 × 2 Stunden | 1 × 2 Stunden |\n| Kind abends betreuen | Montag bis Donnerstag je 2 Stunden | Freitag bis Sonntag je 2 Stunden |\n\nWer abends betreut, bleibt den ganzen Abend zu Hause. Die anderen Tätigkeiten liegen vor dem Abend. Beide können an jedem Abend die Betreuung übernehmen.\n\nFür nächste Woche gibt es zwei Pläne, morgens und tagsüber bleibt alles gleich:\n- **Plan Sonne:** Die Abende bleiben wie bisher verteilt.\n- **Plan Mond:** Jan übernimmt zusätzlich den Mittwochabend von Silke. Dafür übernimmt Silke den Samstagabend von Jan.\n\n**Maßstab:** Beide wünschen sich, dass jeder am Wochenende (nur Samstag und Sonntag) mindestens einen Abend frei hat.\n\n**a)** Berechne für beide die unbezahlte Arbeitszeit dieser Woche (wie bisher) in Stunden, mit Rechenweg.\n\n**b)** Welche Wochenendabende hat jede Person nach jedem Plan frei? Beurteile beide Pläne nach dem Wunsch. Nenne auch einen Vorteil des anderen Plans, falls Silke gern beide Wochenendabende frei hätte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nSilke: morgens 4 × 45 min = 180 min = 3 h, einkaufen/putzen 2 × 2 h = 4 h, abends 4 × 2 h = 8 h. Zusammen **15 h**.\nJan: morgens 3 × 60 min = 3 h, einkaufen/putzen 1 × 2 h = 2 h, abends 3 × 2 h = 6 h. Zusammen **11 h**.\n\n**b)**\n**Plan Sonne:** Silke betreut Mo–Do, Jan Fr–So. Am Wochenende hat Silke Samstag und Sonntag frei, Jan keinen Abend. Der Wunsch ist **nicht erfüllt**.\n\n**Plan Mond:** Silke betreut Mo, Di, Do und Sa, Jan Mi, Fr und So. Am Wochenende hat Silke den Sonntag frei und Jan den Samstag. Der Wunsch ist **erfüllt**.\n\nWenn Silke gern beide Wochenendabende frei hätte, ist Plan Sonne für sie besser, weil sie nur dort Samstag und Sonntag frei hat. Gemessen am gemeinsamen Wunsch würde ich trotzdem Plan Mond nehmen.\n\nKurz geprüft: Beim Tausch gibt jeder einen 2-h-Abend ab und bekommt einen dazu, die Stunden bleiben also bei 15 h und 11 h. Mond ändert nur, wer wann frei hat, nicht den Unterschied bei der Arbeitszeit.",
+   "coach": [
+    "**Alles richtig, und dieses Lernziel hast du nach meiner Einschätzung sicher erreicht. Es ist gespeichert.**\n\n- **Rechnen:** 15 h für Silke und 11 h für Jan stimmen. Du hast alles in Stunden umgerechnet.\n- **Beurteilen:** Du hast beide Pläne am gemeinsamen Wunsch gemessen und auch gesehen, was Silke bei Plan Sonne gewinnt. So wird klar, dass das Urteil vom Maßstab abhängt.\n- **Dein Zusatz:** Der Tausch ändert nicht, wie viel jeder arbeitet, sondern nur, **wann**. Auch das kann für die freie Zeit viel ausmachen.\n\nAls Nächstes würde **„Den Schutz der Familie im Grundgesetz erklären“** folgen. Dabei geht es darum, wie der Staat Familien schützen muss und wann er eingreifen darf.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen zur Aufteilung der Arbeit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f78d816-ca1a-549a-a4f2-63503f4ad7e3",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d80a47af-dd6c-5d0b-8891-47ee98b3a162"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Schutz der Familie im Grundgesetz erklären\n\nDu hast gerade gesehen, wie sich eine Familie die Arbeit aufteilen kann. Jetzt geht es darum, was der **Staat** mit Familien zu tun hat.\n\n**Ein Fall:** Im erfundenen Ort Birkenried erziehen zwei unverheiratete Eltern gemeinsam ihre Tochter. Weil es oft Streit über die Schlafenszeit gibt, bitten sie die Beratungsstelle des Ortes um Hilfe.\n**Darf die Beraterin ihnen eine feste Schlafenszeit vorschreiben?**\n\nDafür brauchst du das **Grundgesetz**, die Verfassung Deutschlands. An seine Regeln muss sich der Staat halten, also auch die Stellen einer Gemeinde.\n\n> **Artikel 6 Absatz 1:** „Ehe und Familie stehen unter dem besonderen Schutze der staatlichen Ordnung.“\n>\n> **Artikel 6 Absatz 2:** „Pflege und Erziehung der Kinder sind das natürliche Recht der Eltern und die zuvörderst ihnen obliegende Pflicht. Über ihre Betätigung wacht die staatliche Gemeinschaft.“\n\n- **„zuvörderst“** heißt „in erster Linie“.\n- **Familie** und **Ehe** sind getrennt genannt. Eltern und Kinder sind auch dann eine geschützte Familie, wenn die Eltern nicht verheiratet sind.\n\n**Deine erste Einschätzung:** Darf die Beraterin die Schlafenszeit vorschreiben? Begründe mit einer Stelle aus Artikel 6. Überlege auch: Was müsste in dem Fall anders sein, damit der Staat sich einmischen muss?\n\nDu darfst ruhig vermuten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eae80308-0ec4-57d2-996b-e17c20a561e8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, die Beraterin darf die Schlafenszeit nicht vorschreiben. Nach Artikel 6 Absatz 2 ist die Erziehung das natürliche Recht der Eltern, und die beiden sind auch unverheiratet eine Familie. Sie darf also nur beraten.\n\nEinmischen müsste sich der Staat erst, wenn das Wohl der Tochter ernsthaft in Gefahr wäre, zum Beispiel wenn sie vernachlässigt oder geschlagen würde, denn die staatliche Gemeinschaft „wacht“ über die Erziehung.",
+   "coach": [
+    "Richtig, und gut begründet: Die Eltern sind auch ohne Trauschein mit ihrer Tochter eine Familie, und über die Abendregel entscheiden sie. Die Beraterin darf etwas vorschlagen, aber nichts vorschreiben.\n\nEine Feinheit zur Grenze: Der Staat muss schon dann **nachprüfen**, wenn es konkrete Anzeichen für eine Gefahr gibt, auch wenn noch nichts bewiesen ist. Wie er danach eingreifen darf, hängt davon ab, was er herausfindet.\n\nBisher ging es darum, wann sich der Staat **zurückhalten** muss. Absatz 1 verlangt aber auch, dass er Familien **schützt**. Das prüfst du jetzt an einem neuen Fall.\n\n**Zuschuss für die Ferienbetreuung**\nDie erfundene Gemeinde Lindental will Eltern bei den Kosten für die Ferienbetreuung ihrer Kinder helfen. Der Vorschlag lautet: „Den Zuschuss bekommen nur verheiratete Eltern, denn die Ehe steht unter besonderem Schutz.“\nFrau Kaya erzieht ihren Sohn allein und hat dieselben Betreuungskosten.\n\n> **Artikel 6 Absatz 1:** „Ehe und Familie stehen unter dem besonderen Schutze der staatlichen Ordnung.“\n>\n> **Artikel 3 Absatz 1:** „Alle Menschen sind vor dem Gesetz gleich.“\n\n1. Was bedeutet der Schutz der Familie hier: Wie kann der Staat Familien **aktiv** helfen?\n2. Darf die Gemeinde Frau Kaya vom Zuschuss ausschließen? Begründe mit dem **Zweck** der Hilfe und prüfe das Argument aus dem Vorschlag."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Staat kann Familien aktiv helfen, zum Beispiel mit Geld wie Kindergeld oder Zuschüssen, mit Betreuungsplätzen in Kita und Ferien oder mit Beratungsstellen. Er soll sie also nicht nur in Ruhe lassen, sondern auch unterstützen.\n\n**2.** Nein, die Gemeinde darf Frau Kaya nicht ausschließen.\n- Sie und ihr Sohn sind eine Familie, auch ohne Ehe. Artikel 6 Absatz 1 schützt die Familie getrennt von der Ehe.\n- Der Zweck ist, Eltern bei den Kosten für die Ferienbetreuung zu helfen. Frau Kaya hat dieselben Kosten. Ob jemand verheiratet ist, hat damit nichts zu tun.\n- Nach Artikel 3 Absatz 1 braucht es für eine Ungleichbehandlung einen sachlichen Grund, und den sehe ich hier nicht.\n- Das Argument aus dem Vorschlag reicht nicht: Die Ehe darf zwar besonders geschützt werden, aber daraus folgt nicht, dass man Familien ohne Trauschein bei Kosten für ihre Kinder benachteiligen darf. Sonst würde vor allem das Kind schlechter gestellt, obwohl es nichts dafür kann.",
+   "coach": [
+    "**Sehr gut, auch dieses Lernziel hast du nach meiner Einschätzung erreicht. Es ist gespeichert.**\n\n- **Schutz:** Du hast erklärt, dass der Staat Familien nicht nur in Ruhe lassen, sondern auch unterstützen soll, und passende Beispiele genannt.\n- **Grenzen:** Im Fall aus Birkenried hast du begründet, warum die Eltern entscheiden und wann der Staat sich einmischen muss.\n- **Zuschuss:** Du hast vom Zweck der Hilfe aus argumentiert und das Ehe-Argument überzeugend geprüft. Eine Ergänzung: Bei einer solchen Benachteiligung reicht nicht irgendein Grund. Er muss **gewichtig** sein und zum Zweck der Hilfe passen.\n\nAls Nächstes käme die Prüfung **„Drei Familien im Kastanienhof“**, der Abschluss zu „Wie Familien leben“. Du vergleichst Familien, ergänzt einen Wochenplan, beurteilst zwei Vorschläge zur Arbeitsteilung und prüfst eine Regel mit dem Grundgesetz. Wie bei einer Klassenarbeit arbeitest du allein: Hilfen gibt es währenddessen nicht, und die Rückmeldung kommt nach der Abgabe.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d80a47af-dd6c-5d0b-8891-47ee98b3a162",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89426c2c-2d91-5678-9f6e-37e8a4dd7b31"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Familien im Kastanienhof\n\n**Prüfung, höchstens 12 Punkte.** Du bearbeitest alle Teile A bis D allein und gibst **einmal** alles zusammen ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nIm erfundenen Kastanienhof leben drei Haushalte. Alle haben dieselbe Adresse. Die Menschen aus den verschiedenen Wohnungen kennen sich nur als Nachbarn. Alle Zahlen zum Wochenplan sind Modelldaten.\n\n**Im Erdgeschoss** wohnen die verheirateten Eltern Nele und Finn mit ihrer Tochter. Sie bezahlen gemeinsam die Kleidung des Kindes.\n\n**Im ersten Stock** lebt Armin allein mit seinem Sohn. Er repariert dessen kaputten Schulranzen, damit der Sohn ihn weiter benutzen kann. Nach einem Streit übt er mit seinem Sohn, wie man jemandem widerspricht, ohne ihn zu beleidigen.\n\n**Im Dachgeschoss** lebt Ruth seit Jahren mit ihrem Enkel. Sie versorgt ihn täglich. Wenn er sich vor einer Klassenarbeit fürchtet, hört sie ihm zu und macht ihm Mut.\n\n**Neles und Finns Wochenplan**\n\n| Tätigkeit | Nele | Finn |\n|---|---|---|\n| bezahlte Arbeit | 34 Stunden | 26 Stunden |\n| kochen | 4 × 1 Stunde | 6 × 1 Stunde |\n| Tochter nachmittags betreuen | 2 × 4 Stunden | keine |\n| putzen und Wäsche waschen | 3 × 2 Stunden | keine |\n| einkaufen | keine | 2 × 2 Stunden |\n| Finns Mutter pflegen | keine | 2 gleich lange Besuche, Dauer unleserlich |\n\nZusammen leisten beide 36 Stunden unbezahlte Arbeit. Der Plan ist vollständig. Zeiten überschneiden sich nicht.\n\nNele arbeitet von zu Hause aus. Finn braucht jede Woche zusätzlich 6 Stunden für den Weg zur Arbeit und zurück. Die Fahrzeit zählt hier nicht als Arbeitszeit. Alle übrigen festen Zeiten sind für beide gleich lang.\n\n**Zwei Pläne für die nächste Woche**\n- **Plan Hof** behält die Aufteilung bei.\n- Bei **Plan Garten** übernimmt Finn beide Nachmittage mit der Tochter. Nele übernimmt dafür beide Einkäufe. Alles andere bleibt gleich. Beide Pläne sind durchführbar.\n\n**Die Gemeinde plant eine Familienkarte.** Sie soll die Kosten der Kindererziehung durch günstigere Ferienkurse senken. Alle Eltern dürfen die Karte beantragen. Sie bekommen sie aber nur, wenn sie sich verpflichten, ihrem Kind jede Woche Taschengeld zu geben. So sollen Kinder den Umgang mit Geld lernen.\n\nNele und Finn geben ihrer Tochter wöchentlich Taschengeld. Armin plant stattdessen mit seinem Sohn die Ausgaben für die Woche. Beide Familien möchten denselben Ferienkurs buchen. Hinweise auf eine Gefährdung der Kinder gibt es nicht.\n\nDie Gemeinde meint: „Die Eltern können doch einfach auf die Karte verzichten.“\n\n**Aus dem Grundgesetz**\n> **Artikel 3 Absatz 1:** „Alle Menschen sind vor dem Gesetz gleich.“\n>\n> **Artikel 6 Absatz 1:** „Ehe und Familie stehen unter dem besonderen Schutze der staatlichen Ordnung.“\n>\n> **Artikel 6 Absatz 2:** „Pflege und Erziehung der Kinder sind das natürliche Recht der Eltern und die zuvörderst ihnen obliegende Pflicht. Über ihre Betätigung wacht die staatliche Gemeinschaft.“\n\n---\n\n**A.** Jemand meint: „Alle haben dieselbe Adresse. Also sind sie eine einzige Familie.“ Prüfe die Aussage. Beschreibe dazu, wer in jedem Haushalt als Familie zusammenlebt und wie die Menschen aus verschiedenen Wohnungen zueinander stehen. Erkläre für jeden Haushalt an einer Tätigkeit, welche Aufgabe die Familie damit für das Kind erfüllt. Nenne außerdem eine Aufgabe, die in zwei Haushalten durch unterschiedliche Tätigkeiten erfüllt wird, und ordne ihr beide Tätigkeiten zu.\n\n**B.** Ermittle aus dem Wochenplan für Nele und Finn getrennt die unbezahlte Arbeitszeit. Rekonstruiere aus der gemeinsamen Wochenzeit, wie lange jeder der beiden Pflegebesuche dauert. Zeige deinen Rechenweg. Gib außerdem an, wie viele Stunden beide zusammen pro Woche für Kochen und Einkaufen aufwenden.\n\n**C.** Nele und Finn wollen, dass beiden möglichst gleich viel Zeit für sich bleibt. Beurteile Plan Hof und Plan Garten nach diesem Maßstab. Berechne für beide Personen unter jedem Plan die gesamte Arbeitszeit. Berücksichtige dann auch die Arbeitswege. Wie groß ist bei jedem Plan der Unterschied in der freien Zeit? Erkläre einen Vorteil jedes Plans und begründe, welcher Vorteil nach dem genannten Maßstab schwerer wiegt. Gib außerdem an, wie viele Stunden Nele durch einen Wechsel von Hof zu Garten für sich gewinnen würde.\n\n**D.** Vergleiche mit Artikel 3 Absatz 1 und Artikel 6 Absatz 1 die Lage beider Familien beim Bezahlen des Ferienkurses. Wäge den Vorteil, mit Taschengeld selbstständig wirtschaften zu lernen, gegen den Zweck der Karte und Armins Vorgehen ab. Erkläre, was ein Verzicht auf die Karte für Armin finanziell bedeutet und wie das seine Entscheidung beeinflussen kann. Prüfe den Einwand der Gemeinde mit beiden Sätzen von Artikel 6 Absatz 2. Begründe, ob die Taschengeldbedingung insgesamt gerechtfertigt ist. Nenne außerdem eine Möglichkeit, wie die Gemeinde Eltern beim Thema Geld unterstützen könnte, ohne ihnen diese Entscheidung abzunehmen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eae80308-0ec4-57d2-996b-e17c20a561e8"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Eine Familie oder drei?**\n\nDie Aussage stimmt nicht. Eine gemeinsame Adresse macht noch keine Familie. Es sind drei Familien, die zueinander Nachbarn sind:\n- **Erdgeschoss:** Nele, Finn und ihre Tochter (verheiratete Eltern mit Kind). Sie bezahlen die Kleidung, damit erfüllen sie die Aufgabe der **materiellen Versorgung**.\n- **Erster Stock:** Armin und sein Sohn (Ein-Eltern-Familie). Er übt mit ihm, zu widersprechen, ohne zu beleidigen. Das ist **Erziehung**: Der Sohn lernt, wie man mit anderen umgeht.\n- **Dachgeschoss:** Ruth und ihr Enkel (Großmutter mit Enkel). Sie hört ihm zu und macht ihm Mut, gibt ihm also **emotionalen Rückhalt**.\n\n**Gleiche Aufgabe, andere Tätigkeit:** Die materielle Versorgung erfüllen Nele und Finn, indem sie die Kleidung bezahlen, und Armin, indem er den Schulranzen repariert.\n\n**B. Unbezahlte Arbeit**\n\n- Nele: Kochen 4 h + Betreuen 8 h + Putzen und Wäsche 6 h = **18 h**\n- Finn ohne Pflege: Kochen 6 h + Einkaufen 4 h = 10 h\n- Pflege: 36 − 18 − 10 = 8 h, also dauert jeder der 2 Besuche **4 h**.\n- Finn insgesamt: 10 h + 8 h = **18 h**\n- Kochen und Einkaufen zusammen: 4 + 6 + 4 = **14 h**\n\n**C. Die zwei Pläne**\n\n**Plan Hof:**\n- Nele: 34 + 18 = 52 h, ohne Arbeitsweg also 52 h\n- Finn: 26 + 18 = 44 h, mit 6 h Weg 50 h\n- Unterschied in der freien Zeit: **2 h**, Finn hat mehr\n\n**Plan Garten:**\n- Nele: unbezahlt 18 − 8 + 4 = 14 h, gesamt 34 + 14 = **48 h**\n- Finn: unbezahlt 18 + 8 − 4 = 22 h, gesamt 26 + 22 = **48 h**, mit Weg 54 h\n- Unterschied in der freien Zeit: **6 h**, Nele hat mehr\n\n**Vorteil Hof:** Die freie Zeit ist viel gleicher verteilt.\n**Vorteil Garten:** Beide arbeiten gleich lange (je 48 h), Nele wird entlastet, und Finn hat mehr Zeit mit der Tochter.\n\nNach dem Maßstab „möglichst gleich viel Zeit für sich“ wiegt der Vorteil von **Plan Hof** schwerer (2 h statt 6 h Unterschied). Die gleiche Arbeitszeit bei Garten täuscht, weil Finns Arbeitsweg dazukommt.\n\nNele würde durch den Wechsel zu Garten 52 − 48 = **4 h** für sich gewinnen.\n\n**D. Die Familienkarte**\n\n**Vergleich:** Beide Familien wollen denselben Kurs buchen und sind nach Artikel 6 Absatz 1 geschützt, Armin und sein Sohn auch ohne Ehe. Nele und Finn erfüllen die Bedingung schon und zahlen weniger. Armin müsste dafür seine Erziehung ändern, sonst zahlt er den vollen Preis. Nach Artikel 3 Absatz 1 braucht diese Ungleichbehandlung einen gewichtigen Grund, der zum Zweck passt.\n\n**Abwägung:** Mit Taschengeld können Kinder lernen, selbst zu wirtschaften, auch mal Fehler zu machen und zu sparen. Das ist ein echter Vorteil. Der Zweck der Karte ist aber, Erziehungskosten zu senken, und diese Kosten hat Armin genauso. Außerdem lernt sein Sohn den Umgang mit Geld auch beim gemeinsamen Planen. Der Vorteil des Taschengelds reicht deshalb nicht, um Armin auszuschließen.\n\n**Verzicht:** Armin bekommt dann keine Vergünstigung und muss für denselben Kurs mehr bezahlen. Wenn das Geld knapp ist, gibt er vielleicht nur wegen der Karte Taschengeld, obwohl er es anders richtig findet, oder er bucht den Kurs nicht. Ganz frei ist der Verzicht also nicht.\n\n**Artikel 6 Absatz 2:**\n- Satz 1: Erziehung ist Recht und Pflicht zuerst der Eltern. Ob ein Kind Taschengeld bekommt, gehört dazu. Die Gemeinde drängt Eltern mit Geld zu einer bestimmten Entscheidung.\n- Satz 2: Der Staat wacht zwar über die Erziehung, hier gibt es aber keine Hinweise auf eine Gefährdung. Ein fehlendes Taschengeld ist auch keine.\n\n**Urteil:** Die Bedingung ist **nicht gerechtfertigt**. Der Einwand mit dem Verzicht überzeugt nicht.\n\n**Alternative:** Die Gemeinde könnte kostenlose, freiwillige Elternabende oder eine Beratung zum Thema „Kinder und Geld“ anbieten, unabhängig von der Karte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Bewertung ist die Prüfung damit geschafft, und sie ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Familien | 3 / 3 | Du hast drei Familien unterschieden, die nur Nachbarn sind, jeder Tätigkeit eine Aufgabe für das Kind zugeordnet und die gemeinsame Versorgung mit zwei Tätigkeiten belegt. |\n| **B** Wochenplan | 3 / 3 | Beide 18 h, Pflege 8 h, also 4 h je Besuch, Kochen und Einkaufen 14 h. Der Rechenweg ist klar. |\n| **C** Zwei Pläne | 3 / 3 | Du hast erkannt, dass gleiche Arbeitszeit wegen Finns Arbeitsweg nicht gleiche freie Zeit bedeutet, und Plan Hof am Maßstab begründet. |\n| **D** Familienkarte | 3 / 3 | Du hast beide Familien verglichen, abgewogen, den Druck durch den Preis gesehen, beide Sätze von Absatz 2 genutzt und eine freiwillige Alternative genannt. |\n\n**Vergleich mit der Musterlösung:** Dein Ergebnis stimmt in allen Teilen damit überein. Bei D zeigt sie zusätzlich, dass auch ein anderes Urteil möglich wäre: Bei einem **kleinen Rabatt** könnte man den Lerngewinn durch Taschengeld stärker gewichten. Wie groß der Druck auf Armin ist, hängt also von der Höhe des Rabatts ab, und die nennt die Aufgabe nicht.\n\n**Ein kleiner Tipp zur Darstellung:** In C stand „Nele: 52 h, ohne Arbeitsweg also 52 h“. Klarer wäre „52 h, kein Arbeitsweg“. Punkte kostet das nicht.\n\nAls Nächstes käme **„Ungeschriebene Regeln einer Gruppe erschließen“**: Woran merkt man, was in einer Gruppe gilt, obwohl es niemand ausgesprochen hat?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89426c2c-2d91-5678-9f6e-37e8a4dd7b31",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eae80308-0ec4-57d2-996b-e17c20a561e8"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ungeschriebene Regeln einer Gruppe erschließen\n\nVorhin ging es um Regeln im Grundgesetz. In Gruppen gelten aber auch Regeln, die nirgends stehen und die niemand beschlossen hat. Man erkennt sie daran, wie die anderen **reagieren**: Zustimmung zeigt, was erwünscht ist, Ablehnung, was nicht.\n\n**Ein Fall:** In der großen Pause knacken ein paar Jugendliche zusammen Rätsel.\n\n- **Erstes Rätsel:** Paula liest vor. Nach wenigen Sätzen ruft Tom die richtige Lösung. Die anderen stöhnen. „Jetzt können wir das Rätsel gleich weglegen“, sagt Paula, und das Blatt wird zur Seite geschoben.\n- **Nächstes Rätsel:** Aylin hat schnell eine Idee, fragt aber nur: „Ist euch etwas am Fenster aufgefallen?“ Alle lesen noch einmal und kommen gemeinsam auf die Lösung. Tom sagt: „Guter Tipp! Lies du morgen das Rätsel vor.“\n\n**Deine erste Idee:**\n1. Welche ungeschriebene Regel gilt in dieser Gruppe? Deine Regel sollte **beide** Reaktionen erklären.\n2. Jule ist neu und hat alles beobachtet. Am nächsten Tag kennt sie das Rätsel schon. Wie könnten die Reaktionen von gestern beeinflussen, was sie tut, und warum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b96d30e-8289-5429-b785-fdeb56834f77"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eae80308-0ec4-57d2-996b-e17c20a561e8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.7
+   }
+  }
+ ]
+}

@@ -7,8 +7,10 @@ import { NODE_HEIGHT, NODE_WIDTH, OVERVIEW_BOX_LIMIT, type LayoutDirection, type
   type LearningScopeLayout } from './layoutTypes'
 import { singleColumnLayout } from './singleColumnLayout'
 
-/** Up to this many columns stay readable side by side on a laptop; a longer board continues in further rows. */
-const MAX_COLUMNS_PER_ROW = 6
+/** A board up to this width shows its titles in at least 9 px on a laptop. That is room for six columns, or for five whose boxes show a picture; a longer board continues in further rows. */
+const READABLE_BOARD_WIDTH = 1750
+/** The empty edge around a board. */
+const PADDING = 24
 /** Up to this many boxes stay readable below each other on a laptop; more groups without an arrow between them stand side by side. */
 const MAX_GROUPS_PER_COLUMN = 5
 
@@ -163,7 +165,8 @@ export async function computeLearningScopeLayout(
   // A long chain continues in a second row instead of shrinking until nobody can read it. Many boxes without a
   // modelled order are explored by moving over them; rows would not bring them onto one screen.
   const columns = Math.max(0, ...(layers ?? layersBehindPredecessors(ids, edges))?.values() ?? []) + 1
-  const wrappable = direction === 'RIGHT' && columns > MAX_COLUMNS_PER_ROW
+  const columnGap = modelledOrder ? 52 : 76
+  const wrappable = direction === 'RIGHT' && 2 * PADDING + columns * (nodeWidth + columnGap) - columnGap > READABLE_BOARD_WIDTH
     && (modelledOrder || ids.length <= OVERVIEW_BOX_LIMIT)
   const wrapped = wrappable && options.wrap !== false
   // Boxes that nothing connects would all stand in the first column. Groups without an opening before them or a deck
@@ -183,12 +186,12 @@ export async function computeLearningScopeLayout(
       'elk.direction': direction,
       'elk.edgeRouting': 'ORTHOGONAL',
       'elk.randomSeed': '17',
-      'elk.padding': '[top=24,left=24,bottom=24,right=24]',
+      'elk.padding': `[top=${PADDING},left=${PADDING},bottom=${PADDING},right=${PADDING}]`,
       'elk.spacing.nodeNode': '34',
       'elk.spacing.edgeNode': '20',
       'elk.spacing.edgeEdge': '10',
       'elk.spacing.componentComponent': '50',
-      'elk.layered.spacing.nodeNodeBetweenLayers': modelledOrder ? '52' : '76',
+      'elk.layered.spacing.nodeNodeBetweenLayers': String(columnGap),
       'elk.layered.spacing.edgeNodeBetweenLayers': '22',
       'elk.layered.spacing.edgeEdgeBetweenLayers': '12',
       'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',

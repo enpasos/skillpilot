@@ -12,7 +12,7 @@ Im Katalog führen Bereiche wie **Schule**, **Hochschule** oder **Sprachen und W
 
 Gewählt wird genau ein veröffentlichtes Wurzel-Curriculum, das den vollständigen Zielraum bereitstellt, ohne kanonische Lernziele zu kopieren oder umzubenennen (z. B. `Gymnasium (DE)`, ein Studiengangskatalog oder eine CEFR-Sprach-Skill-Landschaft).
 
-Eine Person lernt zur selben Zeit mit einem Basis-Curriculum und wählt darin ein oder mehrere Fächer. Wechselt sie das Basis-Curriculum, beginnt ihr persönlicher Lehrplan neu. Bestandene Ziele bleiben erhalten.
+Eine Person lernt zur selben Zeit mit einem Basis-Curriculum und wählt darin ein oder mehrere Fächer. Das Backend behält für jedes Basis-Curriculum den persönlichen Lehrplan und den Fokus. Wer vom Gymnasium zur Linearen Algebra wechselt und später zurückkehrt, findet Bundesland, Fächer, Kursprofile und Fokus wieder. Was gerade läuft, endet mit dem Wechsel, zum Beispiel das aktive Ziel oder eine begonnene Prüfung. Bestandene Ziele bleiben erhalten.
 
 Nur in `curricula/curriculum_manifest.json` deklarierte Wurzel-Curricula sind in der Oberfläche wählbar und für Champion-Registrierungen zulässig:
 

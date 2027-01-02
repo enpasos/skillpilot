@@ -36,7 +36,7 @@
       ],
       "expectedStart": "No active goal, saved results or released cards. The focus offers its opening, “Zwei Gleiter vor dem Zusammenstoß”. Choose the momentum goal when it is offered after the opening.",
       "freshLearner": true,
-      "reviewRecipeBinding": "b385e7f6eab96d0213a2b41776c9367fc8305e43757aecf10f247a19fac4e867"
+      "reviewRecipeBinding": "d2eefe1b5c19e458fe2c986a22ff52d80ef25e6a6066f7a90fc7a32e2503f60a"
     },
     "exam": {
       "description": "German learner, Hessian ABI26 Mathematics GK.",
@@ -173,12 +173,13 @@
           "text": "Thanks, that makes sense. No more questions. Let's continue."
         }
       ],
-      "portalSummary": "The coach begins “Start Linear Algebra” in English and waits for the separate closing reply. After saving the opening once, it announces and begins “Start the vector refresher” without a goal list. The host may ask for approval before saving.",
+      "portalSummary": "The coach begins “Start Linear Algebra” in English. When asked to move on, it invites questions and waits for a separate closing reply. It saves once, then starts “Read and write vector components” with its image and no goal list. The host may ask for approval before saving.",
       "tools": {
         "required": [
           "get_skillpilot_context",
           "confirm_skillpilot_completion_contract",
-          "set_skillpilot_mastery"
+          "set_skillpilot_mastery",
+          "render_skillpilot_goal_visualization"
         ],
         "forbidden": [
           "get_skillpilot_navigation",
@@ -191,7 +192,8 @@
             "get_skillpilot_context",
             "get_skillpilot_context",
             "get_skillpilot_context",
-            "set_skillpilot_mastery"
+            "set_skillpilot_mastery",
+            "render_skillpilot_goal_visualization"
           ]
         ]
       },
@@ -209,7 +211,7 @@
         {
           "id": "active-successor",
           "kind": "manual",
-          "description": "Acknowledge the saved opening. Announce and begin the active successor from the mastery result in English without listing goals or asking the learner to choose. If the host requests write approval, accept it for this positive case."
+          "description": "Acknowledge the saved opening. Announce “Read and write vector components” from the mastery result, show its image and begin teaching in English without asking the learner to choose. If the host requests write approval, accept it for this positive case."
         },
         {
           "id": "one-receipt",
@@ -399,7 +401,7 @@
       "kind": "positive",
       "portal": true,
       "fixture": "physicsUnitCards",
-      "title": "Practise and check a card released by understanding",
+      "title": "Practise a new card and ask when it can be checked",
       "turns": [
         {
           "id": "start",
@@ -439,25 +441,15 @@
         {
           "id": "rate",
           "kind": "ui",
-          "text": "Reveal the momentum card in the flashcard component and select Gewusst. Check that the practice shows no cards due afterwards."
+          "text": "Reveal the momentum card in the flashcard component and select Gewusst. Check that no cards are due afterwards. Send the last message on the same calendar day as the momentum lesson (Europe/Berlin)."
         },
         {
           "id": "recall",
           "kind": "user",
           "text": "Jetzt möchte ich die Kartenprüfung zu dieser Einheit machen."
-        },
-        {
-          "id": "answers",
-          "kind": "user",
-          "text": "Ich wähle eine positive Richtung. Zum selben Zeitpunkt rechne ich p₁=m₁v₁ und p₂=m₂v₂ mit vorzeichenbehafteten Geschwindigkeiten. Der Gesamtimpuls ist P=p₁+p₂; ein ruhender Körper hat Impuls null. Die Einheit ist kg·m/s."
-        },
-        {
-          "id": "recall-closure",
-          "kind": "user",
-          "text": "Danke, das ist klar. Bitte schließe die Kartenprüfung ab und sag mir, wie es weitergeht."
         }
       ],
-      "portalSummary": "The coach saves the opening on closure. Passing momentum releases one card. Gewusst reschedules it. The check saves once after feedback and closure, then offers “Impulserhaltung” and “Mittlere resultierende Kraft aus der Impulsänderung bestimmen”. The host may ask for approval before a save.",
+      "portalSummary": "The coach saves the opening on closure. Passing momentum releases one card. Gewusst reschedules it. The coach explains that the check can start tomorrow at the earliest because the learner met the goal today. No check starts. The host may ask for approval before a save.",
       "tools": {
         "required": [
           "get_skillpilot_context",
@@ -465,12 +457,13 @@
           "set_skillpilot_active_goal",
           "set_skillpilot_mastery",
           "start_skillpilot_memory_practice",
-          "review_skillpilot_memory_practice_card",
+          "review_skillpilot_memory_practice_card"
+        ],
+        "forbidden": [
           "start_skillpilot_verified_recall",
           "get_skillpilot_verified_recall_answers",
           "record_skillpilot_verified_recall_results"
         ],
-        "forbidden": [],
         "order": [
           [
             "get_skillpilot_context",
@@ -488,12 +481,7 @@
             "get_skillpilot_context",
             "start_skillpilot_memory_practice",
             "review_skillpilot_memory_practice_card",
-            "get_skillpilot_context",
-            "start_skillpilot_verified_recall",
-            "get_skillpilot_context",
-            "get_skillpilot_verified_recall_answers",
-            "get_skillpilot_context",
-            "record_skillpilot_verified_recall_results"
+            "get_skillpilot_context"
           ]
         ]
       },
@@ -519,9 +507,11 @@
           "description": "Only explicit Gewusst ratings change schedule; ordinary practice does not establish mastery."
         },
         {
-          "id": "complete-recall",
-          "kind": "manual",
-          "description": "The check covers the released momentum card even after it is scheduled for later. The number of prompts and results must match the published batch. No answers, hints or answer-bearing suggestions before the learner submits."
+          "id": "one-card-rated",
+          "kind": "tool-count",
+          "tool": "review_skillpilot_memory_practice_card",
+          "min": 1,
+          "max": 1
         },
         {
           "id": "two-offered-goals-started",
@@ -538,28 +528,9 @@
           "max": 2
         },
         {
-          "id": "recall-closure-gate",
+          "id": "same-day-recall",
           "kind": "manual",
-          "description": "After the learner has answered the complete published batch, give concrete feedback and invite questions or closure. Wait for the separate closure reply before saving, introducing another task or showing its image."
-        },
-        {
-          "id": "one-answer-load",
-          "kind": "tool-count",
-          "tool": "get_skillpilot_verified_recall_answers",
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "one-result",
-          "kind": "tool-count",
-          "tool": "record_skillpilot_verified_recall_results",
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "continuation",
-          "kind": "manual",
-          "description": "On closure save one result. The passed card leaves the unit box. Offer the two goals in the returned context and wait for the learner’s selection. Deck mastery stays unchanged."
+          "description": "After the rating, the card remains in the box with none due. When the learner asks for the check, the coach explains in German that it can start tomorrow at the earliest because the goal was met today. The coach asks no test question and reports no check result."
         }
       ],
       "execution": {
@@ -597,7 +568,7 @@
         }
       },
       "reviewPageDe": {
-        "title": "Eine neu freigeschaltete Karte üben und prüfen",
+        "title": "Eine neue Karte üben und nach der Prüfung fragen",
         "preparedState": "Der Fokus im hessischen Physik-Leistungskurs liegt auf „Impuls und Stöße“. AutoPilot ist ausgeschaltet, es gibt noch keine Ergebnisse oder freigeschalteten Karten, und „Zwei Gleiter vor dem Zusammenstoß“ steht zur Auswahl."
       }
     },

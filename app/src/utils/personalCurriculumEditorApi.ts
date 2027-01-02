@@ -72,6 +72,14 @@ export interface PersonalizationPlan {
   problemCode: string | null
 }
 
+/** A curriculum that is not selected now. The server keeps its setup, so the learner can go back to it. */
+export interface KeptCurriculum {
+  curriculumId: string
+  title: string
+  titleEn: string
+  plan: PersonalizationPlan
+}
+
 export interface PersonalCurriculumEditorRequestOptions {
   apiBase?: string
   fetchImpl?: typeof fetch
@@ -266,9 +274,18 @@ export const parsePersonalizationPlan = (value: unknown): PersonalizationPlan =>
   return plan
 }
 
+const parseKeptCurriculum = (value: unknown): KeptCurriculum => {
+  const kept = asRecord(value, 'Invalid kept curriculum')
+  const curriculumId = optionalString(kept.curriculumId)
+  const title = optionalString(kept.title)
+  if (!curriculumId || !title) throw new Error('Invalid kept curriculum')
+  return { curriculumId, title, titleEn: optionalString(kept.titleEn) ?? title, plan: parsePersonalizationPlan(kept.plan) }
+}
+
 export const buildPersonalCurriculumEditorEndpoint = (
   skillpilotId: string,
   action:
+    | 'kept-curricula'
     | 'personalization-plan'
     | 'personalization-options'
     | 'personalization-reopen'
@@ -329,6 +346,20 @@ export const requestPersonalizationPlan = async (
     },
   )
   return readPlanResponse(response)
+}
+
+export const requestKeptCurricula = async (
+  skillpilotId: string,
+  options: PersonalCurriculumEditorRequestOptions = {},
+): Promise<KeptCurriculum[]> => {
+  const response = await (options.fetchImpl ?? fetch)(
+    buildPersonalCurriculumEditorEndpoint(skillpilotId, 'kept-curricula', options.apiBase),
+    { credentials: 'include', signal: options.signal },
+  )
+  await requireSuccessfulResponse(response)
+  const body: unknown = await response.json()
+  if (!Array.isArray(body)) throw new Error('Invalid kept curricula')
+  return body.map(parseKeptCurriculum)
 }
 
 export const applyPersonalizationOption = async (

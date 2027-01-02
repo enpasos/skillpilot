@@ -1,0 +1,1188 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "06f558e0-69e8-5c82-a63a-7525271cd548",
+ "label": "germany-and-its-partners",
+ "title": "Deutschland und seine Partner",
+ "taskId": "914209fb-7379-52de-95e0-52efac7805db",
+ "contentSha256": "sha256:2c6eee3ae97f303301a2262dc8c13f51fea990be8781b71b175eca5f410dc48a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 193,
+   "firstGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 192
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+     "completed": true,
+     "turn": 196,
+     "conversation": 35,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+     "completed": true,
+     "turn": 205,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 198,
+   "conversation": 35,
+   "stoppedAtGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 36,
+   "turn": 199,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "914209fb-7379-52de-95e0-52efac7805db",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fbb62356647504fef66a18377b7be563d496948e5743ae91788769701c597fe6",
+    "rubricRevision": "sha256:c4e77b597dae3d1dced67e943c27df9fd9dc4f46ac6fd7f260b7f0724c4c3926",
+    "fingerprint": "sha256:e2ec8c1b5e16ff10626c92d055eda1f7e951f957eee1660855fae2fb08b8e22f",
+    "passedAt": "2027-01-01T12:12:20.606872Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 207,
+   "taskCoverage": 1,
+   "handedInTurn": 208,
+   "evaluatedInTurn": 208,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 208,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 208,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fbb62356647504fef66a18377b7be563d496948e5743ae91788769701c597fe6",
+    "rubricRevision": "sha256:c4e77b597dae3d1dced67e943c27df9fd9dc4f46ac6fd7f260b7f0724c4c3926",
+    "fingerprint": "sha256:e2ec8c1b5e16ff10626c92d055eda1f7e951f957eee1660855fae2fb08b8e22f",
+    "passedAt": "2027-01-01T12:12:20.606872Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+   "toTitle": "Wege zum Frieden vergleichen und einen Weg empfehlen",
+   "to": {
+    "block": "finding-a-way-to-peace",
+    "unitId": "ec01da7c-8ffb-5dd0-9a79-5f96be1dc221"
+   },
+   "turn": 209,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 192,
+   "goalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 197,
+   "goalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 207,
+   "goalId": "914209fb-7379-52de-95e0-52efac7805db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 209,
+   "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 35,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:08:49.864Z",
+   "endedAt": "2027-01-01T12:09:58.864Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 36,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:09:59.548Z",
+   "endedAt": "2027-01-01T12:12:40.865Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a0ae6b87-e966-537f-be43-e01b5e4a85d4": "Ziele deutscher Außenpolitik im Grundgesetz finden",
+  "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac": "Deutschlands Mitgliedschaft in internationalen Organisationen beurteilen",
+  "914209fb-7379-52de-95e0-52efac7805db": "Vier Entscheidungen in einer Grenzkrise",
+  "154c40b7-9706-5c7d-ac09-0404291a54fa": "Wege zum Frieden vergleichen und einen Weg empfehlen",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.8173,
+  "learnerUsd": 0.1776,
+  "totalUsd": 0.9949
+ },
+ "startedAt": "2027-01-01T12:08:49.864Z",
+ "finishedAt": "2027-01-01T12:12:40.865Z",
+ "transcript": [
+  {
+   "index": 192,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ziele deutscher Außenpolitik im Grundgesetz finden\n\nStell dir vor: Mehrere Staaten schlagen Deutschland eine Vereinbarung vor. Alle sollen große Militärübungen vorher ankündigen, und Teams aus den anderen Staaten dürfen vor Ort prüfen, was passiert. Eine Abgeordnete ist skeptisch: „Fremde Prüfer bei unserer Bundeswehr? Darf Deutschland das überhaupt?“\n\nUm solche Fragen geht es jetzt:\n\n- **Ziele:** Was gibt das Grundgesetz der deutschen Außenpolitik vor?\n- **Grenzen:** Was darf Deutschland dabei nicht tun?\n- **Entscheidung:** Wie misst man einen konkreten Plan daran?\n\n**Was vermutest du:** Welches Ziel im Grundgesetz könnte für die Vereinbarung sprechen, und wo könnte bei der Außenpolitik eine Grenze liegen?\n\nEin erster Gedanke reicht. Wenn du lieber erst eine Erklärung mit den passenden Artikeln möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 113
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 35,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ziele deutscher Außenpolitik im Grundgesetz finden\n\nEin Zug voller Soldaten fährt zur Grenze. Im Nachbarland fragt sich eine Schülerin, ob sie morgen noch zur Schule gehen kann. Woher soll sie wissen, ob das eine Übung ist oder ein Angriff?\n\n**Unser erfundener Fall:** Mehrere Staaten bieten Deutschland eine Vereinbarung an. Alle müssen große Militärübungen vorher ankündigen, und Teams der anderen Staaten dürfen vor Ort prüfen, was geschieht.\n\nAußenpolitik ist das Handeln eines Staates gegenüber anderen Staaten und internationalen Organisationen. Dafür gibt das Grundgesetz Ziele und Grenzen vor. Hier sind drei Auszüge:\n\n- **Präambel** (Einleitung): Deutschland will „als gleichberechtigtes Glied in einem vereinten Europa dem Frieden der Welt“ dienen.\n- **Artikel 1 Absatz 2:** Die Menschenrechte sind Grundlage „des Friedens und der Gerechtigkeit in der Welt“.\n- **Artikel 24 Absatz 2:** Der Bund darf sich „zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit“ einordnen, also einem Verbund, in dem Staaten den Frieden gemeinsam nach festen Regeln sichern. Dafür darf er Hoheitsrechte beschränken, also Befugnisse, selbst verbindlich zu entscheiden. Die Vereinbarung soll in unserem Fall Teil eines solchen Systems sein.\n\n**Deine erste Idee:** Sollte Deutschland den fremden Teams erlauben, seine Übungen zu prüfen? Begründe mit einem oder zwei der Auszüge und nenne auch, was Deutschland dabei aus der Hand gibt.\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich würde die Prüfungen erlauben, solange alle Staaten die gleichen Regeln haben. Artikel 24 Absatz 2 passt dazu, weil so der Frieden gemeinsam gesichert wird und die Schülerin im Nachbarland eher weiß, dass es nur eine Übung ist. Deutschland gibt dabei aber ein Stück weit aus der Hand, allein zu entscheiden, wer bei seinem Militär zuschauen darf.",
+   "coach": [
+    "Das ist gut begründet. Du verbindest das **Ziel** (den Frieden gemeinsam sichern) mit einer Wirkung für die Schülerin und benennst auch den Preis: Deutschland **beschränkt seine Hoheitsrechte**. Das Gegenrecht zählt ebenfalls, denn wegen der gleichen Regeln darf auch Deutschland bei den anderen prüfen. Wie viel das bringt, hängt davon ab, ob die Teams wirklich Zugang bekommen.\n\nJetzt geht es um die **Grenzen**. Versuch diesen neuen Fall selbstständig.\n\n### Schutz für ein Lebensmittellager\n\nIm Modellland K plündern bewaffnete Gruppen Lebensmittellager. Viele Menschen bekommen deshalb keine Lebensmittel mehr. Die Regierung von K bittet Deutschland um bewaffnete Soldaten zum Schutz der Lager.\n\nDie Bundesregierung, also die Regierung Deutschlands, will die Bundeswehr schicken. Der Bundestag, das gewählte Parlament Deutschlands, stimmt zu. Für diesen erfundenen Fall steht fest, dass der Einsatz nicht der Verteidigung dient und keine Bestimmung des Grundgesetzes ihn ausdrücklich erlaubt.\n\n**Regeln für die Prüfung:**\n- **Artikel 1 Absatz 2 Grundgesetz:** „Das Deutsche Volk bekennt sich darum zu unverletzlichen und unveräußerlichen Menschenrechten als Grundlage jeder menschlichen Gemeinschaft, des Friedens und der Gerechtigkeit in der Welt.“\n- **Artikel 87a Absatz 2 Grundgesetz, vereinfacht:** Außer zur Verteidigung darf Deutschland seine Streitkräfte nur einsetzen, wenn das Grundgesetz dies ausdrücklich erlaubt.\n- **Parlamentsbeteiligungsgesetz, vereinfacht:** Ein bewaffneter Auslandseinsatz der Bundeswehr braucht grundsätzlich vorher die Zustimmung des Bundestages. Bei Gefahr im Verzug, wenn also ein Abwarten den Erfolg des Einsatzes gefährden würde, darf die Bundesregierung sofort handeln. Dann muss sie die Zustimmung unverzüglich nachträglich beantragen. Lehnt der Bundestag ab, muss der Einsatz enden.\n\n**a)** Erkläre mit Artikel 1 und den Angaben über die Lager, welches Ziel für den Vorschlag spricht. Erkläre auch, wie der Schutz der Lager den Menschen helfen könnte.\n\n**b)** Eine Abgeordnete sagt: „Wir haben zugestimmt. Damit ist der Einsatz erlaubt.“ Prüfe ihre Aussage mit beiden Regeln für den Einsatz.\n\n**c)** Ändere genau eine Angabe über die rechtliche Grundlage des Einsatzes so, dass der Einwand aus Artikel 87a entfällt. Lass den Zweck des Einsatzes gleich.\n\n**d)** Nimm zusätzlich zur Änderung in c an, dass der Bundestag noch nicht entschieden hat und ein Abwarten den Einsatz gefährden würde. Die Bundesregierung schickt die Soldaten sofort. Erkläre, was sie jetzt tun muss und welche Entscheidung des Bundestages sie zum Rückzug zwingt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Für den Vorschlag spricht Artikel 1 Absatz 2: Die Menschenrechte sind Grundlage des Friedens und der Gerechtigkeit in der Welt, also ist der Schutz der Menschenrechte ein Ziel. In K bekommen viele Menschen keine Lebensmittel mehr, weil die Lager geplündert werden, und das trifft ihr Recht auf Leben und Gesundheit. Wenn Soldaten die Lager bewachen, könnten die Lebensmittel dort bleiben und an die Menschen verteilt werden. Das klappt aber nur, wenn auch die Verteilung funktioniert.\n\n**b)** Die Aussage stimmt nicht.\n- Parlamentsbeteiligungsgesetz: Die Zustimmung des Bundestages liegt vor, diese Bedingung ist also erfüllt.\n- Artikel 87a Absatz 2: Der Einsatz dient nicht der Verteidigung und das Grundgesetz erlaubt ihn nicht ausdrücklich. Diese Bedingung ist nicht erfüllt.\n\nBeides muss passen. Die Zustimmung ersetzt die Erlaubnis im Grundgesetz nicht, deshalb ist der Einsatz trotzdem nicht erlaubt. Ein gutes Ziel aus Artikel 1 reicht dafür auch nicht.\n\n**c)** Ich ändere nur diese Angabe: Eine Bestimmung des Grundgesetzes erlaubt diesen Einsatz ausdrücklich (statt keine). Der Zweck bleibt der Schutz der Lebensmittellager, und der Einwand aus Artikel 87a fällt weg.\n\n**d)** Weil Gefahr im Verzug ist, darf die Bundesregierung die Soldaten sofort schicken. Sie muss dann aber unverzüglich beim Bundestag die nachträgliche Zustimmung beantragen. Wenn der Bundestag ablehnt, muss der Einsatz enden und die Soldaten müssen zurück.",
+   "coach": [
+    "Alle vier Teile stimmen. Stark ist vor allem **b**: Du prüfst beide Regeln getrennt und erkennst, dass weder die Zustimmung des Bundestages noch ein gutes Ziel die fehlende Erlaubnis im Grundgesetz ersetzt. Auch dein Hinweis in **a**, dass die Verteilung funktionieren muss, ist ein guter Punkt.\n\nEine Grenze fehlt noch, dafür kommt eine letzte kurze Aufgabe.\n\n**Artikel 26 Absatz 1 Grundgesetz** (Auszug): Handlungen, „die geeignet sind und in der Absicht vorgenommen werden, das friedliche Zusammenleben der Völker zu stören“, sind verfassungswidrig, verstoßen also gegen das Grundgesetz.\n\n**Neuer erfundener Fall:** Zwischen den Staaten A und B ist die Lage sehr angespannt.\n\n1. Eine deutsche Ministerin lässt ein **gefälschtes Video** verbreiten. Es zeigt angeblich, wie Truppen aus A die Grenze zu B überschreiten. Sie will, dass B zurückschießt, und B hält deutsche Quellen für zuverlässig.\n2. Ein deutscher Minister gibt eine **falsche Truppenmeldung** weiter, die ebenfalls Kämpfe auslösen könnte. Er hält sie aber für echt und will A und B damit warnen, um einen Krieg zu verhindern.\n\n**Prüfe beide Fälle:** Ist das jeweils nach Artikel 26 verfassungswidrig? Begründe mit dem Wortlaut."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1 (Ministerin mit gefälschtem Video): verfassungswidrig.**\nArtikel 26 verlangt zwei Dinge, die beide erfüllt sein müssen:\n- **Geeignet:** Das Video kann das friedliche Zusammenleben stören. Die Lage ist sehr angespannt, und B hält deutsche Quellen für zuverlässig, also könnte B wirklich schießen.\n- **Absicht:** Die Ministerin will, dass B zurückschießt. Sie will den Frieden also stören.\n\n**Fall 2 (Minister mit falscher Truppenmeldung): nach Artikel 26 nicht verfassungswidrig.**\n- **Geeignet:** Ja, die Meldung könnte Kämpfe auslösen.\n- **Absicht:** Nein. Er hält sie für echt und will warnen, um einen Krieg zu verhindern.\n\nIm Wortlaut steht „geeignet sind **und** in der Absicht vorgenommen werden“, deshalb reicht die Gefahr allein nicht. Das heißt aber nicht, dass sein Verhalten gut oder ungefährlich war. Er hätte die Meldung vorher prüfen sollen.",
+   "coach": [
+    "Beide Fälle sind richtig gelöst. Du prüfst **Eignung** und **Absicht** getrennt und siehst: Gefährlich allein reicht für Artikel 26 nicht. Dass Fall 2 deshalb noch nicht gut oder unbedenklich ist, hast du auch richtig unterschieden.\n\n**Das Lernziel „Ziele deutscher Außenpolitik im Grundgesetz finden“ hast du gemeistert, und es ist gespeichert.** Du hast gezeigt, dass du:\n- **Ziele** mit dem Grundgesetz begründen kannst (Frieden und Menschenrechte),\n- **Grenzen** anwenden kannst (Artikel 87a und Artikel 26),\n- **Entscheidungen** daran messen kannst, also bei der Übungsprüfung und beim Einsatz in K.\n\nAls Nächstes käme **„Deutschlands Mitgliedschaft in internationalen Organisationen beurteilen“**. Dort geht es darum, was Deutschland in NATO, EU, Europarat und Vereinten Nationen erreichen kann und welche Pflichten es dabei übernimmt.\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0ae6b87-e966-537f-be43-e01b5e4a85d4",
+      "savedMastery": 1,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Deutschlands Mitgliedschaft in internationalen Organisationen beurteilen\n\n**Unser erfundener Fall:** Das europäische Modellland R wird angegriffen, und die Schule fällt aus. Ada filmt die Schäden für die Schülerzeitung, doch eine Behörde in R verbietet ihr, den Film zu zeigen. Wer kann R helfen? Und wer kann Ada vor ihrem eigenen Staat schützen?\n\nR und Deutschland sind beide in der NATO und im Europarat. R ist nicht in der EU.\n\n| Organisation | Was sie hier tun kann | Was Deutschland dabei bindet |\n|---|---|---|\n| **NATO** (Verteidigungsbündnis) | R wurde im geschützten Gebiet angegriffen und bittet um gemeinsame Abwehr. Dann müssen die Verbündeten helfen (Artikel 5, vereinfacht). | Deutschland muss unverzüglich helfen, entscheidet aber in Abstimmung mit den Partnern selbst, mit welchen Mitteln. |\n| **EU** | Sie kann aus ihrem gemeinsamen Haushalt Hilfe für Menschen in Not bezahlen, auch außerhalb der EU. Über einzelne Hilfen entscheidet die Europäische Kommission. | Deutschland muss sich an die gemeinsamen Regeln halten. Die Hilfe richtet sich nach der Not und bevorzugt keine Seite. |\n| **Vereinte Nationen** | Der Sicherheitsrat kann eine Mission beschließen, in der unbewaffnete Beobachter eine Kampfpause überwachen. Die wichtigsten Konfliktparteien müssen zustimmen. Erzwingen dürfen die Beobachter nichts. | Verbindliche Beschlüsse muss Deutschland befolgen. Eine bloße Bitte um Personal verpflichtet nicht zum Entsenden. |\n| **Europarat** (nicht Teil der EU) | Ada kann eine Verletzung ihrer Rechte aus der Europäischen Menschenrechtskonvention vor den Gerichtshof in Straßburg bringen. | Auch Deutschland muss endgültige Urteile gegen sich befolgen. Das Ministerkomitee überwacht die Umsetzung. |\n\nFür Ada gilt eine Reihenfolge: Erst muss sie sich in R auf allen verfügbaren wirksamen Wegen wehren. Ab der endgültigen Entscheidung dort hat sie grundsätzlich 4 Monate Zeit für die Beschwerde in Straßburg.\n\n**Deine erste Idee:** Nimm die NATO. Was gewinnt Deutschland durch die Mitgliedschaft, und welche Pflicht nimmt es dafür auf sich? Findest du, dass sich das lohnt? Wenn dir an der Tabelle etwas unklar ist, frag gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 115
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 35,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Du hast heute das Ziel zur deutschen Außenpolitik im Grundgesetz gemeistert, und das ist gespeichert.\n\nBeim nächsten Mal geht es mit den internationalen Organisationen weiter. Dafür startest du auf skillpilot.com wieder über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 36,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Deutschlands Mitgliedschaft in internationalen Organisationen beurteilen\n\nEs geht darum, was Deutschland durch eine Mitgliedschaft erreichen kann und welche Pflichten es dafür übernimmt. Wir vergleichen **NATO, EU, Europarat und Vereinte Nationen (UN)**.\n\n**Unser Fall:** R ist ein erfundenes europäisches Land. Es gehört zur NATO und zum Europarat, aber nicht zur EU. Auch Deutschland ist in allen vier Organisationen Mitglied.\n\nR wird mit Waffen angegriffen, und die Schule fällt aus. Ada filmt die Schäden für die Schülerzeitung. Eine Behörde in R verbietet ihr, den Film zu zeigen.\n\n**Was vermutest du: Wer könnte R helfen, und wer könnte Ada vor ihrem eigenen Staat schützen?**\n\nNenne einfach deine erste Idee, sie muss noch nicht stimmen. Wenn du lieber erst eine Erklärung zu den vier Organisationen möchtest, sag Bescheid. Und falls du zu diesem Lernziel schon Aufgaben gelöst hast, schreib kurz dazu, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei dem Waffenangriff könnte die NATO helfen, weil R Mitglied ist und Deutschland und die anderen dann Beistand leisten. Ada könnte der Europarat schützen, also der Europäische Gerichtshof für Menschenrechte, weil es um ihre Meinungsfreiheit geht und die EU nicht zuständig ist, da R nicht dazugehört.",
+   "coach": [
+    "Das ist ein guter Start, beide Zuordnungen passen. Du hast auch begründet, warum: R ist NATO-Mitglied, und Adas Fall betrifft die Meinungsfreiheit. Zwei Dinge fehlen noch:\n\n- **NATO:** R muss um gemeinsame Abwehr bitten. Dann muss Deutschland helfen, entscheidet aber in Abstimmung mit den Partnern selbst, ob etwa mit Fahrzeugen, Soldaten oder anderem.\n- **Europarat:** Ada kann nicht sofort nach Straßburg gehen. Zuerst muss sie alle verfügbaren wirksamen Rechtswege in R nutzen. Nach der endgültigen Entscheidung dort hat sie grundsätzlich 4 Monate Zeit. Urteile gegen Deutschland muss übrigens auch Deutschland befolgen.\n\nAuch die anderen beiden können eine Rolle spielen:\n\n- **EU:** Sie kann auch außerhalb der EU Hilfe für Menschen in Not bezahlen. Deutschland finanziert das mit und hält sich an die gemeinsamen Regeln.\n- **UN:** Sie kann eine Kampfpause beobachten lassen. Dafür braucht es die Zustimmung der wichtigsten Konfliktparteien und einen Beschluss des Sicherheitsrats.\n\nJetzt wendest du das auf neue, erfundene Fälle an. Die Redaktion eines Schulpodcasts prüft drei Meldungen, wir beginnen mit der ersten.\n\n**Meldung Nord**\n\nIm europäischen Modellland F streiten zwei Seiten über die Sicherheit an einer Grenze. Deutschland schlägt vor, ein Team ohne militärische Aufgaben zu schicken. Es soll beobachten und berichten. Im Rat der EU, in dem die Regierungen der Mitgliedstaaten vertreten sind, stimmt eine Regierung dagegen. Alle anderen stimmen zu.\n\nFür eine solche zivile Beobachtermission der EU gilt vereinfacht: Ein Mitgliedstaat oder der Hohe Vertreter der EU für Außen- und Sicherheitspolitik kann sie vorschlagen. Der Rat der EU entscheidet einstimmig über die Mission, ihr Ziel und ihren Umfang. Ein Nein verhindert den Beschluss. Eine einfache Enthaltung steht der Einstimmigkeit nicht im Weg.\n\n**a)**\n1. Erkläre, wer die Mission vorschlagen und wer sie beschließen darf.\n2. Erschließe aus dem Abstimmungsergebnis, was sich bei einer neuen Abstimmung mindestens ändern müsste.\n3. Kann Deutschland nach dem Nein im Rat der EU allein entscheiden, dass stattdessen UN-Beobachter nach F kommen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorschlagen und beschließen:** Vorschlagen dürfen die Mission ein Mitgliedstaat, also auch Deutschland, oder der Hohe Vertreter der EU für Außen- und Sicherheitspolitik. Beschließen darf sie nur der Rat der EU, und zwar einstimmig, auch mit Ziel und Umfang. Deutschland hat also vorgeschlagen, kann aber nicht allein entscheiden.\n\n**2. Neue Abstimmung:** Das eine Nein hat den Beschluss verhindert. Die Regierung, die dagegen war, müsste also mindestens zustimmen oder sich einfach enthalten, und alle anderen müssten bei ihrem Ja bleiben. Dafür könnte man zum Beispiel Ziel oder Umfang der Mission ändern, damit sie nicht mehr dagegen ist.\n\n**3. UN-Beobachter:** Nein, Deutschland kann das nicht allein entscheiden. UN-Beobachter sind eine Sache der UN und nicht der EU. Dafür braucht es einen Beschluss des Sicherheitsrats und die Zustimmung der wichtigsten Konfliktparteien, so wie du es vorhin erklärt hast. Deutschland könnte das höchstens vorschlagen oder sich dafür einsetzen. Das Nein im Rat der EU gibt Deutschland dafür keine zusätzlichen Rechte.",
+   "coach": [
+    "Alle drei Antworten stimmen. Besonders gut: Du hast gesehen, dass schon eine einfache Enthaltung genügen würde, und klar zwischen Vorschlagen und Entscheiden unterschieden.\n\n**Meldung West**\n\nDas europäische NATO-Mitglied G erleidet einen bewaffneten Angriff im geschützten Gebiet. Seine Regierung lehnt gemeinsames Handeln ausdrücklich ab. Im Podcast heißt es: „Deutschland muss wegen des Angriffs sofort Truppen schicken.“\n\nNach einem solchen Angriff müssen die Verbündeten helfen, wenn der angegriffene Staat um gemeinsame Abwehr bittet (Artikel 5 Nordatlantikvertrag, vereinfacht). Zur Meldepflicht heißt es in Artikel 5: „Von jedem bewaffneten Angriff und allen daraufhin getroffenen Gegenmaßnahmen ist unverzüglich dem Sicherheitsrat Mitteilung zu machen.“ Die Verbündeten müssen ihre Maßnahmen beenden, sobald der UN-Sicherheitsrat die nötigen Schritte zur Sicherung des Friedens ergriffen hat.\n\n**b)**\n1. Finde zwei Fehler in der Aussage des Podcasts.\n2. Erkläre, was Deutschland tun müsste und was es selbst entscheiden dürfte, wenn G morgen um gemeinsame Abwehr bittet.\n3. Nenne auch die beiden Pflichten gegenüber dem Sicherheitsrat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei Fehler:**\n- Deutschland muss jetzt noch gar nicht gemeinsam mit G handeln, weil G das ausdrücklich ablehnt. Der Angriff allein reicht nicht, G muss um gemeinsame Abwehr bitten.\n- Deutschland muss nicht unbedingt Truppen schicken. Auch wenn die Beistandspflicht gilt, ist die Art der Hilfe nicht automatisch festgelegt.\n\n**2. Wenn G morgen bittet:** Dann muss Deutschland helfen, einfach nichts zu tun geht nicht. Wie es hilft, entscheidet Deutschland aber selbst in Abstimmung mit den Partnern, zum Beispiel mit Fahrzeugen, Material, Sanitätern oder auch Soldaten.\n\n**3. Pflichten gegenüber dem Sicherheitsrat:**\n- Der bewaffnete Angriff und alle Gegenmaßnahmen müssen ihm sofort gemeldet werden.\n- Die Maßnahmen müssen beendet werden, sobald der Sicherheitsrat die nötigen Schritte zur Sicherung des Friedens ergriffen hat.",
+   "coach": [
+    "Auch das stimmt vollständig. Du hast beide Fehler getrennt: Ohne Bitte von G greift die Beistandspflicht nicht, und selbst mit Bitte sind Truppen nicht vorgeschrieben.\n\n**Meldung Süd**\n\nEine Behörde des Modelllands H hat nach Ansicht von Ben ein eigenes Recht aus der Europäischen Menschenrechtskonvention verletzt. H gehört zur EU und zum Europarat. Ben hat noch eine wirksame Möglichkeit, vor einem Gericht in H dagegen vorzugehen. Die Behörde hat in diesem Fall kein EU-Recht durchgeführt.\n\nDie EU setzt in ihren Zuständigkeitsbereichen verbindliches Recht. Darüber wacht der Gerichtshof der EU in Luxemburg. Die EU-Grundrechtecharta ist ein Verzeichnis geschützter Rechte. Die Charta bindet die Organe der EU. Für die Mitgliedstaaten gilt sie, wenn sie EU-Recht durchführen.\n\n**c)** Der Podcast meint, Ben könne sich hier auf die EU-Grundrechtecharta berufen.\n1. Prüfe das.\n2. Erkläre, welchen Weg Ben für seine Beschwerde aus der Konvention gehen müsste."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Charta prüfen:** Nein, Ben kann sich hier nicht auf die EU-Grundrechtecharta berufen. H ist zwar in der EU, aber die Charta gilt für die Mitgliedstaaten nur, wenn sie EU-Recht durchführen. Das hat die Behörde in diesem Fall nicht getan. Die EU-Mitgliedschaft allein reicht also nicht.\n\n**2. Weg für die Beschwerde:**\n- Zuerst muss Ben vor das Gericht in H gehen, weil er dort noch eine wirksame Möglichkeit hat. Gibt es danach noch weitere wirksame Rechtswege, muss er die auch nutzen.\n- Wenn dann endgültig entschieden ist und er sein Recht immer noch verletzt sieht, kann er sich an den Europäischen Gerichtshof für Menschenrechte in Straßburg wenden. Dafür hat er grundsätzlich 4 Monate Zeit ab der endgültigen Entscheidung.\n- Der Gerichtshof der EU in Luxemburg ist für diese Beschwerde nicht der richtige, weil es um die Konvention des Europarats geht.",
+   "coach": [
+    "Richtig. Du hast sauber geprüft, warum die EU-Mitgliedschaft allein nicht reicht, und Luxemburg und Straßburg nicht verwechselt.\n\n**d)** Ein Redaktionsmitglied meint: „Deutschland sollte sich bei der EU für Entscheidungen mit Mehrheit über zivile Beobachtermissionen einsetzen.“\n\nBeurteile den Vorschlag. Nach der vorgeschlagenen Regel genügen mehr Ja-Stimmen als Nein-Stimmen. Wäge die Aussicht, dass die Beobachtung früher beginnen kann, gegen das Recht jeder Regierung ab, die Mission aufzuhalten. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 36,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Mein Urteil:** Ich bin eher **dagegen**, dass Deutschland sich für Mehrheitsentscheidungen über zivile Beobachtermissionen einsetzt.\n\n**Dafür spricht:** Die Mission könnte früher beginnen. In Meldung Nord hätte ein einziges Nein nicht mehr gereicht, um alles aufzuhalten. Bei einem Streit an einer Grenze kann Zeit wichtig sein, weil Beobachter früh berichten können und sich die Lage vielleicht nicht so schnell verschärft. Deutschland könnte so eigene Vorschläge leichter durchbringen.\n\n**Dagegen spricht:** Jede Regierung verliert das Recht, die Mission aufzuhalten, auch Deutschland. Deutschland könnte also überstimmt werden und müsste eine Mission mittragen, die es für falsch oder zu riskant hält. Außerdem wirkt eine Mission vermutlich weniger geschlossen, wenn einige Staaten offen dagegen sind.\n\n**Abwägung:** Mir ist das Vetorecht hier wichtiger, weil es um Außen- und Sicherheitspolitik geht und Menschen in ein Konfliktgebiet geschickt werden. Es ist auch nicht sicher, dass die Mission durch die neue Regel wirklich früher startet, denn Personal und Ausrüstung müssen trotzdem erst bereitstehen. Und durch Enthaltungen kann eine skeptische Regierung den Weg schon heute frei machen.\n\n**Anders urteilen würde ich,** wenn sich zeigen würde, dass wichtige Missionen immer wieder an einzelnen Vetos scheitern oder viel zu spät kommen. Dann wäre ich für die Mehrheitsregel, vor allem wenn kein Staat gezwungen wird, eigenes Personal zu schicken.",
+   "coach": [
+    "Das ist ein begründetes Urteil. Du hast beide Seiten abgewogen, auch Deutschlands mögliche Niederlage bedacht und eine klare Bedingung für ein anderes Urteil genannt. Das Gegenteil wäre ebenso vertretbar, wenn man die Schnelligkeit höher gewichtet.\n\nDamit sind alle drei Meldungen geprüft. Zum Lernziel fehlt noch **der Vergleich aller vier Mitgliedschaften**, deshalb eine letzte Aufgabe.\n\n**Zum Schluss der Podcastfolge sagt jemand:**\n„Wer Menschen und ihre Rechte schützen will, braucht nur den Europarat. Die anderen Mitgliedschaften bringen Deutschland dafür nichts und verpflichten es auch zu nichts.“\n\n**Beurteile diese Aussage.** Gehe kurz auf NATO, EU, Europarat und UN ein:\n- Was kann die Organisation zum Schutz beitragen, mit welchem Mittel, und wo liegt ihre Grenze?\n- Was erreicht Deutschland durch die Mitgliedschaft?\n- Welche Pflicht übernimmt es dabei?\n\nStichworte pro Organisation reichen, dein Gesamturteil begründe bitte in ein paar Sätzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 36,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Gesamturteil: Die Aussage stimmt nicht.** Der Europarat ist wichtig, um Rechte gegenüber dem eigenen Staat zu schützen, aber er kann keinen Angriff abwehren. Und Deutschland hat in allen vier Organisationen etwas davon und auch Pflichten.\n\n**NATO**\n- **Beitrag und Mittel:** Schutz vor bewaffneten Angriffen durch Abschreckung und gemeinsame Verteidigung (Artikel 5).\n- **Grenze:** gilt für Mitglieder im geschützten Gebiet und bei Bitte um gemeinsame Abwehr. Sie schützt Ada nicht vor dem Verbot ihrer Behörde.\n- **Deutschland erreicht:** selbst Beistand, falls es angegriffen wird.\n- **Pflicht:** bei einem Angriff auf Verbündete helfen (Art der Hilfe selbst gewählt), dem Sicherheitsrat melden, eigene Verteidigungsfähigkeit und Beiträge leisten.\n\n**EU**\n- **Beitrag und Mittel:** verbindliches Recht mit der Grundrechtecharta und dem Gerichtshof in Luxemburg, außerdem Geld für Hilfe und zivile Beobachtermissionen.\n- **Grenze:** nur in ihren Zuständigkeiten, die Charta gilt für Staaten nur bei der Durchführung von EU-Recht, Missionen brauchen Einstimmigkeit.\n- **Deutschland erreicht:** gemeinsames Handeln und mehr Gewicht als allein, gemeinsame Regeln, auch Vorteile wie den Binnenmarkt.\n- **Pflicht:** EU-Recht und Urteile befolgen, mitfinanzieren.\n\n**Europarat**\n- **Beitrag und Mittel:** Europäische Menschenrechtskonvention und Gerichtshof in Straßburg.\n- **Grenze:** erst alle wirksamen Rechtswege im Staat, dann grundsätzlich 4 Monate Frist. Er kann keine Truppen schicken, und Urteile müssen vom Staat erst umgesetzt werden.\n- **Deutschland erreicht:** gemeinsame Menschenrechtsstandards in Europa und zusätzlichen Schutz für Menschen in Deutschland.\n- **Pflicht:** die Konvention achten und Urteile gegen sich befolgen.\n\n**UN**\n- **Beitrag und Mittel:** Beschlüsse des Sicherheitsrats, Friedensmissionen und Beobachter, humanitäre Hilfe.\n- **Grenze:** Die fünf ständigen Mitglieder im Sicherheitsrat haben ein Veto, und Beobachter brauchen die Zustimmung der wichtigsten Konfliktparteien.\n- **Deutschland erreicht:** Mitsprache und Zusammenarbeit mit fast allen Staaten der Welt, auch bei Konflikten außerhalb Europas.\n- **Pflicht:** die UN-Charta einhalten, Streit friedlich lösen, keine verbotene Gewalt anwenden, verbindliche Beschlüsse des Sicherheitsrats umsetzen, Beiträge zahlen.\n\n**Begründung:** Die vier ergänzen sich. Im Fall von R könnte die NATO beim Angriff helfen, der Europarat Ada beim Filmverbot, die EU mit Geld für Menschen in Not und die UN mit der Beobachtung einer Kampfpause. Keine davon kann alles, und jede kostet Deutschland auch etwas, nämlich Geld, Einsatz oder einen Teil der freien Entscheidung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Dein Gesamturteil überzeugt: Du hast die vier Organisationen mit Mitteln, Grenzen, Nutzen und Pflichten verglichen. Stark ist auch, dass du am Fall R zeigst, wie sie sich ergänzen, und dass Mitgliedschaft Deutschland immer auch etwas kostet.\n\n**Das Lernziel „Deutschlands Mitgliedschaft in internationalen Organisationen beurteilen“ hast du damit gemeistert, und es ist gespeichert.**\n\nAus dieser Lerneinheit ist **1 Karteikarte** fällig. Danach wäre als Nächstes „Vier Entscheidungen in einer Grenzkrise“ vorgeschlagen, eine Prüfungsaufgabe.\n\n**Möchtest du jetzt mit der Karteikarte weitermachen, oder hast du erst noch Fragen zum Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a94b78cf-ad95-5c5d-b81c-c9a8d9091eac",
+      "savedMastery": 1,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "914209fb-7379-52de-95e0-52efac7805db"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib einfach **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "06f558e0-69e8-5c82-a63a-7525271cd548",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 116,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vier Entscheidungen in einer Grenzkrise\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie **einmal zusammen** ab. Vor der Abgabe prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\n## Die Lage in den Modellländern L, P und T\n\nDie Armee von P hat das europäische NATO-Mitglied L in seinem geschützten Staatsgebiet angegriffen. L bittet um gemeinsame Abwehr. Deutschland könnte sofort seine einzige einsatzbereite Gruppe für die Reparatur zerstörter Stromnetze schicken. In L warten Krankenhäuser auf Strom. Bei einem Unwetter in Deutschland würde die Gruppe hier fehlen. Andere Hilfe könnte Deutschland erst später leisten.\n\n**Zwei Anfragen an Deutschland**\n- Im Nachbarland T sind Menschen vor den Kämpfen geflohen. T liegt außerhalb der EU. Deutschland soll bei der Europäischen Kommission Geld aus dem gemeinsamen Haushalt für Trinkwasser beantragen. Ein Minister will nur Menschen aus L versorgen, obwohl Menschen aus P ebenso dringend Wasser brauchen.\n- In einem Grenzabschnitt haben L und P einen Waffenstillstand vereinbart. Beide stimmen einer Mission zu. Der Sicherheitsrat hat die Mission beschlossen und ihre Aufgabe festgelegt. Unbewaffnete Militärbeobachter sollen prüfen, ob beide Armeen den vereinbarten Abstand zur Grenze einhalten. Die Mission bittet Deutschland um Beobachter.\n\n**Eine Nachricht aus T**\nT gehört dem Europarat an. Ein Mann hat wegen der Verletzung eines eigenen Rechts aus der Europäischen Menschenrechtskonvention gegen T geklagt. Ein internationales Gericht hat ihm endgültig recht gegeben und eine Entschädigung zugesprochen. Die Beschwerdefrist hatte er eingehalten.\n\n**Ein geheimer Plan**\nEin deutscher Minister will gemeinsam mit L einen Angriffskrieg gegen das unbeteiligte T vorbereiten, um dessen Hafen zu erobern. Die Planungen können den Krieg tatsächlich ermöglichen. Der Minister verspricht sich davon ein schnelleres Ende der Kämpfe zwischen L und P.\n\n## Rechtsgrundlagen für die Prüfung\n\n**Präambel des Grundgesetzes:** „[…] als gleichberechtigtes Glied in einem vereinten Europa dem Frieden der Welt zu dienen […]“.\n\n**Artikel 24 Absatz 2 Grundgesetz:** „Der Bund kann sich zur Wahrung des Friedens einem System gegenseitiger kollektiver Sicherheit einordnen; er wird hierbei in die Beschränkungen seiner Hoheitsrechte einwilligen, die eine friedliche und dauerhafte Ordnung in Europa und zwischen den Völkern der Welt herbeiführen und sichern.“\n\n**Artikel 26 Absatz 1 Grundgesetz:** „Handlungen, die geeignet sind und in der Absicht vorgenommen werden, das friedliche Zusammenleben der Völker zu stören, insbesondere die Führung eines Angriffskrieges vorzubereiten, sind verfassungswidrig. […]“\n\n**Artikel 46 Absatz 1 Europäische Menschenrechtskonvention:** „Die Hohen Vertragsparteien verpflichten sich, in allen Rechtssachen, in denen sie Partei sind, das endgültige Urteil des Gerichtshofs zu befolgen.“\n\n„Hohe Vertragsparteien“ sind die Staaten, die an die Konvention gebunden sind. Nach Artikel 46 Absatz 2, vereinfacht, überwacht das Ministerkomitee des Europarats die Durchführung des Urteils.\n\n---\n\n## Aufgaben\n\n**A.** Ordne die beiden Anfragen jeweils einer internationalen Organisation zu. Begründe die Zuordnung mit ihrem Mittel und ihrer Aufgabe. Erkläre für jede Anfrage einen Vorteil der Zusammenarbeit für Deutschland. Prüfe den Vorschlag des Ministers zur Wasserverteilung anhand der Regeln für die Hilfe. Erkläre, welche Beschlüsse des Sicherheitsrats Deutschland befolgen muss und ob die Bitte der Mission es verpflichtet, Beobachter zu schicken. Was sollen die Beobachter bei einem Verstoß tun, und was dürfen sie nicht?\n\n**B.** Erschließe aus der Nachricht aus T, welches Gericht entschieden hat und zu welcher Organisation es gehört. Erkläre rückwärts, was der Mann vor seiner internationalen Beschwerde in T grundsätzlich getan haben muss. Welchen Schutz bietet der Europarat über die EU-Grundrechtecharta hinaus, wenn eine deutsche Behörde kein EU-Recht durchführt? Erkläre mit Artikel 46, was das Urteil für T bedeutet und welche Pflicht Deutschland in einem entsprechenden Fall gegen Deutschland hätte. Nenne auch die Stelle, die die Umsetzung überwacht.\n\n**C.** Der Minister verteidigt den geheimen Plan: „Wir handeln mit einem Partner für den Frieden. Solange noch niemand geschossen hat, erlaubt uns das Grundgesetz die Vorbereitung.“ Prüfe diese Begründung mit der Präambel und beiden abgedruckten Artikeln des Grundgesetzes. Erkläre, welche Zusammenarbeit erlaubt ist, und prüfe am Plan die beiden Merkmale des Verbots. Entscheide, ob die Bundesregierung dem Plan zustimmen darf. Nenne außerdem das Wort in Artikel 24, an dem du erkennst, ob Deutschland einem solchen Sicherheitssystem beitreten muss.\n\n**D.** Eine Abgeordnete sagt: „Wegen unserer Mitgliedschaft müssen wir sofort bewaffnete Soldaten schicken. Für Deutschland wäre es deshalb besser, diesem Bündnis nicht anzugehören.“ Prüfe, wozu die Bitte von L um Abwehr Deutschland verpflichtet und was Deutschland selbst entscheiden darf. Vergleiche diesen Spielraum mit deinem Ergebnis aus A zur Bitte um Beobachter. Nutze den Vergleich für dein Urteil über die NATO-Mitgliedschaft. Wäge den gegenseitigen Schutz gegen die Folgen der Hilfspflicht ab. Deutschland kann sofort nur die Reparaturgruppe schicken. Erkläre, was das für die Krankenhäuser in L und bei einem Unwetter für Deutschland bedeuten könnte. Begründe, was für Deutschlands Sicherheit schwerer wiegt, und nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "914209fb-7379-52de-95e0-52efac7805db"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "914209fb-7379-52de-95e0-52efac7805db",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "914209fb-7379-52de-95e0-52efac7805db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "154c40b7-9706-5c7d-ac09-0404291a54fa"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "914209fb-7379-52de-95e0-52efac7805db",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die zwei Anfragen**\n\n**Trinkwasser für T: EU**\n- **Mittel und Aufgabe:** Die EU leistet humanitäre Hilfe und bezahlt sie aus dem gemeinsamen Haushalt, auch außerhalb der EU. Die Kommission ist dafür zuständig. Hier geht es um die Versorgung geflohener Menschen in Not.\n- **Vorteil für Deutschland:** Die Kosten und die Organisation werden geteilt, und Deutschland muss nicht alles allein tun. Wenn die Menschen in T versorgt sind, wird die Region auch stabiler.\n- **Vorschlag des Ministers:** Er ist nicht zulässig. Humanitäre Hilfe richtet sich nach dem Bedarf und ist unparteiisch und neutral. Menschen aus P, die ebenso dringend Wasser brauchen, dürfen nicht wegen ihrer Herkunft ausgeschlossen werden, auch wenn die Armee von P angegriffen hat.\n\n**Beobachter an der Grenze: UN**\n- **Mittel und Aufgabe:** Der Sicherheitsrat hat eine Beobachtermission beschlossen. Sie soll den Waffenstillstand sichern, indem sie den vereinbarten Abstand prüft. L und P stimmen zu.\n- **Vorteil für Deutschland:** Deutschland kann zum Frieden in Europa beitragen, ohne zu kämpfen, bekommt Informationen aus erster Hand und kann mitreden. Eine ruhigere Grenze nützt auch Deutschlands Sicherheit.\n- **Verbindlichkeit:** Deutschland muss die verbindlichen Beschlüsse des Sicherheitsrats befolgen (Artikel 25 UN-Charta), bloße Empfehlungen sind nicht verpflichtend. Der Beschluss über die Mission und die Bitte der Mission zwingen Deutschland nicht, eigene Beobachter zu schicken. Das entscheidet Deutschland selbst.\n- **Bei einem Verstoß:** Die Beobachter sollen ihn festhalten und melden. Sie dürfen nicht mit Gewalt eingreifen, nicht kämpfen und die Armeen nicht zum Rückzug zwingen.\n\n**B. Nachricht aus T**\n- **Gericht:** Der Europäische Gerichtshof für Menschenrechte in Straßburg. Er gehört zum Europarat. Das erkenne ich daran, dass es um die Konvention geht und T Mitglied des Europarats ist.\n- **Rückwärts:** Der Mann hat ein endgültiges Urteil bekommen und die Frist eingehalten. Davor muss er also nach der endgültigen innerstaatlichen Entscheidung innerhalb von grundsätzlich 4 Monaten geklagt haben. Und davor muss er in T alle verfügbaren wirksamen Rechtswege genutzt haben.\n- **Mehr Schutz als die Charta:** Führt eine deutsche Behörde kein EU-Recht durch, gilt die Charta für sie nicht. Die Konvention gilt trotzdem. Man kann dann nach den Rechtswegen in Deutschland wegen eines Rechts aus der Konvention nach Straßburg gehen.\n- **Artikel 46:** T war Partei, also muss T das endgültige Urteil befolgen und die Entschädigung zahlen. Deutschland müsste ein endgültiges Urteil gegen sich genauso befolgen. Das Ministerkomitee des Europarats überwacht die Umsetzung.\n\n**C. Der geheime Plan**\n- **Präambel:** Deutschland will dem Frieden der Welt dienen. Ein Krieg zur Eroberung eines Hafens widerspricht dem.\n- **Artikel 24 Absatz 2:** Erlaubt ist die Einordnung in ein System gegenseitiger kollektiver Sicherheit **zur Wahrung des Friedens**, also zum Beispiel gemeinsame Verteidigung. Ein gemeinsamer Angriff auf das unbeteiligte T fällt nicht darunter, auch wenn L ein Partner ist.\n- **Artikel 26 Absatz 1, erstes Merkmal (geeignet):** Die Planungen können den Krieg tatsächlich ermöglichen. Das ist erfüllt.\n- **Zweites Merkmal (Absicht, das friedliche Zusammenleben zu stören):** Der Minister will T angreifen und den Hafen erobern. Er will also gezielt Krieg gegen einen unbeteiligten Staat führen. Dass er damit den Krieg zwischen L und P schneller beenden will, ändert nichts daran. Das ist erfüllt.\n- **„Noch niemand hat geschossen“:** Das hilft nicht, denn Artikel 26 verbietet ausdrücklich schon das Vorbereiten eines Angriffskrieges.\n- **Ergebnis:** Die Bundesregierung darf nicht zustimmen.\n- **Wort in Artikel 24:** „**kann**“. Deutschland darf beitreten, muss aber nicht.\n\n**D. NATO**\n- **Pflicht:** L ist angegriffen worden und bittet um Abwehr. Deutschland muss deshalb helfen. Es entscheidet aber in Abstimmung mit den Partnern selbst über die Art der Hilfe. Bewaffnete Soldaten sind nicht vorgeschrieben. Die Abgeordnete hat also nur darin recht, dass Deutschland etwas tun muss.\n- **Vergleich mit A:** Bei der Bitte um Beobachter darf Deutschland auch ganz Nein sagen. Bei der Bitte von L darf es nur über das Wie entscheiden, nicht über das Ob. Der Spielraum ist also kleiner, aber vorhanden.\n- **Folgen hier:** Sofort kann Deutschland nur die Reparaturgruppe schicken. In L könnten die Krankenhäuser dann früher wieder Strom bekommen, was Leben retten kann. Bei einem Unwetter würde die Gruppe in Deutschland fehlen, Reparaturen würden länger dauern, und auch hier könnten Haushalte oder Krankenhäuser ohne Strom bleiben.\n- **Abwägung:** Gegenseitiger Schutz heißt, dass Deutschland bei einem Angriff selbst auf Hilfe zählen kann und Angreifer abgeschreckt werden. Dafür muss es auch helfen, wenn es unbequem ist. Das Unwetter ist nur möglich, der Strommangel in L ist schon da.\n- **Urteil:** Ich halte die Mitgliedschaft für richtig, weil der Schutz vor einem Angriff für Deutschlands Sicherheit schwerer wiegt als das Risiko, eine Zeit lang eine Gruppe zu entbehren. Ich würde die Gruppe jetzt schicken, mit der Abmachung, sie bei einer schweren Unwetterwarnung zurückzuholen oder ablösen zu lassen.\n- **Anders urteilen würde ich,** wenn sich zeigen würde, dass die Partner Deutschland im Ernstfall nicht beistehen. Dann hätte Deutschland die Pflichten, aber den Schutz nicht wirklich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden\n\n**Die Prüfung ist damit gemeistert und gespeichert.**\n\n**A. Die zwei Anfragen: 3/3**\n- Du hast EU und UN richtig zugeordnet, mit Mittel, Aufgabe und jeweils einem Vorteil für Deutschland.\n- Bei der Wasserhilfe hast du klar begründet, dass die Not entscheidet und nicht die Herkunft.\n- Du hast verbindliche Beschlüsse von der bloßen Bitte unterschieden und gesagt, dass die Beobachter melden, aber nichts erzwingen.\n\n**B. Nachricht aus T: 3/3**\n- Gericht, Europarat und Ausschöpfen der Rechtswege stimmen.\n- Du hast gezeigt, dass die Konvention auch ohne Anwendung von EU-Recht schützt.\n- Artikel 46 und das Ministerkomitee sind richtig.\n- Für noch mehr Genauigkeit: Der Mann muss die Verletzung seines Rechts schon vor den Gerichten in T auch **vorgebracht** haben.\n\n**C. Der geheime Plan: 3/3**\n- Du hast die Eignung und die Absicht getrennt am Plan belegt.\n- Du hast beide Ausreden entkräftet, den Partner und den fehlenden ersten Schuss.\n- „Kann“ ist das gesuchte Wort.\n\n**D. NATO: 3/3**\n- Der Vergleich „nur über das Wie, nicht über das Ob“ trifft den Kern.\n- Du hast die Folgen in L und in Deutschland abgewogen und eine Bedingung für ein anderes Urteil genannt.\n- Kleine Ergänzung: Die Hilfe muss **unverzüglich** kommen.\n\n**Zur Musterlösung:** Sie kommt inhaltlich auf dasselbe hinaus. Sie weist auch darauf hin, dass das Gegenurteil in D möglich ist: Wer schnelle Hilfe im Inland für wichtiger hält, kann die Mitgliedschaft bei so knappen Mitteln kritisch sehen. Dein Vorschlag, die Gruppe bei einer Unwetterwarnung zurückzuholen, ist eine gute eigene Idee. In der Praxis müsste man ihn mit den Partnern absprechen.\n\nAls Nächstes ist **„Wege zum Frieden vergleichen und einen Weg empfehlen“** vorgeschlagen.\n\n**Wollen wir damit weitermachen, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "914209fb-7379-52de-95e0-52efac7805db",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "914209fb-7379-52de-95e0-52efac7805db",
+      "expectedStateVersion": 118,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "914209fb-7379-52de-95e0-52efac7805db",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "154c40b7-9706-5c7d-ac09-0404291a54fa"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wege zum Frieden vergleichen und einen Weg empfehlen\n\nHier vergleichst du **Diplomatie, Sanktionen, Friedensmissionen und militärische Mittel** danach, was sie bewirken, was sie riskieren und ob sie rechtlich gerechtfertigt sind. Am Ende empfiehlst du, was Deutschland unterstützen sollte.\n\n**Der Einstiegsfall:** Zwei erfundene Staaten haben um eine Grenzbrücke gekämpft, und seitdem fährt der Schulbus nicht mehr. Beide Regierungen wollen die Gebühren für die Überfahrt kassieren. Im Moment schweigen die Waffen.\n\n**Was würdest du als Erstes versuchen, damit der Bus wieder über die Brücke kommt, und was könnte dabei schiefgehen?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung zu den vier Wegen und ihren Rechtsgrundlagen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 120
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "154c40b7-9706-5c7d-ac09-0404291a54fa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.4
+   }
+  }
+ ]
+}

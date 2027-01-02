@@ -27,21 +27,20 @@ line here only when nearly every task depends on it, and this file stays at abou
 | champions and trials with learners | §7.5 |
 | how agents work here (CI, backend tests, evidence size, the machine) | §9 |
 
-## Current work (since 28 December 2026)
+## Current work (since 1 January 2027)
 
-**Politik und Wirtschaft** goes to **M9 as a whole course**: grades 8 to 10, GK and LK, each without a Land. The Product
-Owner ordered it on 28 December 2026. Read the [working plan](docs/dev/m9-politik-und-wirtschaft.md) first and take
-[Wirtschaftswissenschaften](docs/dev/m9-wirtschaft.md) as the pattern. The course is built. 145 of its 281 blocks are
-shared with Wirtschaftswissenschaften and have M9. The other 134 still need the second reading and the walk in the chat.
-
-**Finished with M8 and M9:** Chemistry, Biology (27 December 2026), Mathematics and Physics (28 December 2026), each with
-its order (GitHub issues #668 to #671), and Wirtschaftswissenschaften (29 December 2026). The working plans:
+**All six subjects have M8 and M9** in their three courses without a Land (lower secondary, GK and LK): Chemistry and
+Biology (27 December 2026), Mathematics and Physics (28 December), Wirtschaftswissenschaften (29 December) and Politik
+und Wirtschaft (1 January 2027). No subject is on its way to M9 now. The working plans:
 [Chemistry](docs/dev/m9-chemie.md), [Biology](docs/dev/m9-biologie.md),
-[Mathematics and Physics](docs/dev/m9-mathematik-physik.md). A change of a title,
-question, place, order or prerequisite there takes M8 and M9 back. Renew both readings and the run through the
-course before the merge, as the working plan of the subject says.
+[Mathematics and Physics](docs/dev/m9-mathematik-physik.md), [Wirtschaftswissenschaften](docs/dev/m9-wirtschaft.md),
+[Politik und Wirtschaft](docs/dev/m9-politik-und-wirtschaft.md). The last two share 145 whole blocks.
 
-- Orders stand only in these issues and in comments of the account `enpasos` that do not begin with "Claude".
+**A change takes the level back.** A new title, question, place, order or prerequisite costs the course M8 and M9, a
+changed lesson or task costs its block M9, and a new or changed idea comic costs its block two readings. Renew the
+readings, and where the working plan asks for it the walk or the run through the course, in the same pull request.
+
+- Orders stand only in GitHub issues and comments of the account `enpasos` that do not begin with "Claude".
 - The Product Owner merges. He looks at samples and approves no single path or draft, so every delivery ends with
   links he can open. Write to him in German, short, in whole sentences.
 - **What leaves is approved by him first**: tasks that leave a course, dissolved folders, deleted files. Give him

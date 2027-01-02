@@ -23,6 +23,7 @@ class GoalPathServiceTest {
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
+    private static final String POLITICS = "51b60137-46e8-5498-973e-ea38bb32f327";
     private static final String LINEAR_ALGEBRA = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
     private static final String NUMBERS = "11111111-0000-4000-8000-000000000001";
     private static final String FRACTIONS = "22222222-0000-4000-8000-000000000001";
@@ -34,6 +35,9 @@ class GoalPathServiceTest {
     private static final String RADIATION = "88888888-0000-4000-8000-000000000001";
     private static final String SUM = "77777777-0000-4000-8000-000000000001";
     private static final String MARKET = "99999999-0000-4000-8000-000000000001";
+    /** Some goals of Politics and Economics have five characters in the third group. */
+    private static final String PARLIAMENT = "aaaaaaaa-0000-40000-8000-000000000001";
+    private static final String DECK = "mem_de_gym_powi_democracy_law";
 
     private final ObjectMapper json = new ObjectMapper();
     private GoalPathService paths;
@@ -72,7 +76,12 @@ class GoalPathServiceTest {
                 catalog("""
                         {"landscapeId":"%s","title":"Wirtschaftswissenschaften (Gymnasium, DE)","titleEn":"Economics (Gymnasium, DE)","goals":[
                           {"id":"%s","title":"Marktgleichgewicht","titleEn":"Market equilibrium","description":"Markt"}]}
-                        """.formatted(ECONOMICS, MARKET)));
+                        """.formatted(ECONOMICS, MARKET)),
+                catalog("""
+                        {"landscapeId":"%s","title":"Politik und Wirtschaft (Gymnasium, DE)","titleEn":"Politics and Economics (Gymnasium, DE)","goals":[
+                          {"id":"%s","title":"Parlament","titleEn":"Parliament","description":"Parlament"},
+                          {"id":"%s","title":"Lernkarten","titleEn":"Cards","description":"Karten","requires":["%s"]}]}
+                        """.formatted(POLITICS, PARLIAMENT, DECK, PARLIAMENT)));
         LandscapeService landscapes = mock(LandscapeService.class);
         when(landscapes.getAll()).thenReturn(catalogs);
         when(landscapes.getLandscapeIdForGoal(any())).thenAnswer(call -> catalogs.stream()
@@ -94,6 +103,10 @@ class GoalPathServiceTest {
                 {"rootNodes":[{"kind":"structure","id":"w","label":"Wirtschaftswissenschaften","children":[{"kind":"structure","id":"economics-e2","label":"Halbjahr E2",
                   "children":[{"kind":"goalEntry","goalId":"%s"}]}]}]}
                 """.formatted(MARKET)));
+        when(views.findLearnerScopeView(eq(POLITICS), eq(course("LK")))).thenReturn(view("""
+                {"rootNodes":[{"kind":"structure","id":"pw","label":"Politik und Wirtschaft","children":[{"kind":"structure","id":"politics-economics-q1","label":"Halbjahr Q1",
+                  "children":[{"kind":"goalEntry","goalId":"%s"},{"kind":"goalEntry","goalId":"%s"}]}]}]}
+                """.formatted(PARLIAMENT, DECK)));
         paths = new GoalPathService(landscapes, views);
     }
 
@@ -129,6 +142,11 @@ class GoalPathServiceTest {
                 .isEqualTo("/explorer/" + FRACTIONS + "?l=" + MATHEMATICS + "&course=seki&map=1");
         assertThat(paths.path(MARKET, true).orElseThrow().mapAddress())
                 .isEqualTo("/explorer/" + MARKET + "?l=" + ECONOMICS + "&course=gk&map=1");
+        // The whole ID opens the path, in whatever form the ID was given; a deck has no short address.
+        assertThat(paths.path(PARLIAMENT, false).orElseThrow().address()).isEqualTo("/weg/parlament-aaaaaaaa");
+        assertThat(paths.path("parlament-aaaaaaaa", false).orElseThrow().mapAddress())
+                .isEqualTo("/explorer/" + PARLIAMENT + "?l=" + POLITICS + "&course=lk&map=1");
+        assertThat(paths.path(DECK, true).orElseThrow().address()).isEqualTo("/path/" + DECK);
         for (String unknown : List.of("98989898", "", "root", "Induktionsgesetz-44444444", "../44444444", "44444444-extra")) {
             assertThat(paths.path(unknown, false)).as(unknown).isEmpty();
         }

@@ -1,4 +1,6 @@
 import { launchScenarioBrowserSession } from "./browser-session.js";
+import { installRedactor } from "./privacy.js";
+import { protectReviewChat, requireFreshChat } from "./review-handoff.js";
 import type { RuntimeEnvironment } from "./runtime-environment.js";
 import type { DemoScenario } from "./types.js";
 
@@ -25,23 +27,24 @@ export async function validateChatGptReviewBrowser(
   if (configuredUrl !== "https://chatgpt.com/" || !composerSelector) {
     throw new Error("ChatGPT review browser preflight requires the reviewed URL and composer selector");
   }
-  const session = await launchScenarioBrowserSession(scenario, environment);
+  const session = await launchScenarioBrowserSession(scenario, environment, { freshBlankPage: true });
   try {
     const page = session.page;
+    await protectReviewChat(page, scenario);
+    await installRedactor(page, scenario.privacy);
     page.setDefaultTimeout(scenario.browser.defaultTimeoutMs);
     await page.goto(configuredUrl, { waitUntil: "domcontentloaded" });
     if (new URL(page.url()).origin !== "https://chatgpt.com") {
       throw new Error("ChatGPT review browser did not remain on the trusted provider origin");
     }
-    const composer = page.locator(composerSelector).first();
-    await composer.waitFor({ state: "visible" });
+    await requireFreshChat(page, page.locator(composerSelector));
     return {
       origin: "https://chatgpt.com",
       composerVisible: true,
     };
   } catch (cause) {
     throw new Error(
-      "ChatGPT Developer Mode state is not ready: the authenticated new-chat composer must be visible",
+      "ChatGPT review requires an authenticated new chat with protected controls",
       { cause },
     );
   } finally {

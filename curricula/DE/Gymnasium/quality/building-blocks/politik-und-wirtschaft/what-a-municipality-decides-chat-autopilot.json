@@ -1,0 +1,846 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "04effbfa-b774-5509-ad08-ac6b224f1dfc",
+ "label": "what-a-municipality-decides",
+ "title": "Was eine Gemeinde entscheidet",
+ "taskId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+ "contentSha256": "sha256:e9eb2fb48445c826a39c51f0c0622d7d4acd6f3ffd52cd0741a1d28fd9a1a974",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 72,
+   "firstGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+   "chosenBy": "backend",
+   "startedInTurn": 71
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+     "completed": true,
+     "turn": 74,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+     "completed": true,
+     "turn": 79,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 15,
+   "stoppedAtGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a75287f5a27a8a4f6861211d0933ef7bcc8b71a773a6bca5b31afaf6f8e11684",
+    "rubricRevision": "sha256:675cddbe1a317f95daa408712b900a3af03ec5022b60164f24860023fc0402f8",
+    "fingerprint": "sha256:8257ab0789a8802221b48d135b56fa9cfef0979c07d884abdd94570a02b5efe0",
+    "passedAt": "2027-01-01T11:33:54.397525Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 80,
+   "taskCoverage": 1,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 81,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 81,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a75287f5a27a8a4f6861211d0933ef7bcc8b71a773a6bca5b31afaf6f8e11684",
+    "rubricRevision": "sha256:675cddbe1a317f95daa408712b900a3af03ec5022b60164f24860023fc0402f8",
+    "fingerprint": "sha256:8257ab0789a8802221b48d135b56fa9cfef0979c07d884abdd94570a02b5efe0",
+    "passedAt": "2027-01-01T11:33:54.397525Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+   "toTitle": "Stimmen bei einer Kommunalwahl verteilen",
+   "to": {
+    "block": "voting-in-local-elections",
+    "unitId": "cbe66ba3-b7d5-59e0-b788-26352b087c15"
+   },
+   "turn": 81,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 71,
+   "goalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 79,
+   "goalId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 81,
+   "goalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:31:38.469Z",
+   "endedAt": "2027-01-01T11:32:19.746Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:32:20.423Z",
+   "endedAt": "2027-01-01T11:34:00.109Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ae6dc130-23d3-5024-90b4-1ad5d250fc94": "Aufgaben und Organe einer Gemeinde zuordnen",
+  "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5": "Mit dem Haushalt einer Gemeinde argumentieren",
+  "840731f2-0add-5f25-88ca-aef09596e0ff": "Schuldach, Freibad, Bücherei: Auenfeld plant das nächste Jahr",
+  "be9a5a5c-8fd3-511a-98f4-5c0a003b03df": "Stimmen bei einer Kommunalwahl verteilen",
+  "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc": "Ein ruhiger Ort für die Mittagspause",
+  "21575a88-37f1-5b45-bca9-9c7bac3057be": "Die Auswahl von Nachrichten erklären",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.5863,
+  "learnerUsd": 0.1159,
+  "totalUsd": 0.7022
+ },
+ "startedAt": "2027-01-01T11:31:38.469Z",
+ "finishedAt": "2027-01-01T11:34:00.109Z",
+ "transcript": [
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussagen im Protokollentwurf**\n\n1. *„Mit der Einladung bekommt die Kartenspielgruppe eine Stimme.“* **Falsch.** In der Einladung steht ausdrücklich, dass die Gruppe als Gast kein Stimmrecht hat. Das ist eine Anhörung: Sie darf vor der Abstimmung erklären, was ihr wichtig ist, aber nicht mitentscheiden.\nRichtig: „Mit der Einladung wird die Kartenspielgruppe angehört, sie stimmt aber nicht mit ab.“\n2. *„Der Schülerrat hat ein Recht auf die Übersicht.“* **Richtig.** Nach § 62 hat er Anspruch auf die Informationen, die er für seine Aufgaben braucht, und er braucht die Übersicht für seine Beratung. Das ist Information, noch keine Mitentscheidung.\n3. *„Über die Schulordnung stimmt der Schülerrat als Ganzes mit ab.“* **Falsch.** Über die Schulordnung entscheidet die Schulkonferenz (§ 65). Dort stimmen die gewählten Vertretungen mit ab (§ 66), nicht der ganze Schülerrat. Der Schülerrat darf Anträge stellen (§ 74).\nRichtig: „Über die Schulordnung entscheidet die Schulkonferenz, in der die gewählten Schülervertreter mit abstimmen.“\n\n**B. Frühere Abstimmung**\n\n- Die Stimme der Schulleiterin gibt nur bei Stimmengleichheit den Ausschlag (§ 66). Also stand es vorher gleich: 12 : 2 = **6 Ja und 6 Nein**.\n- Ja-Stimmen von Lehrkräften und Eltern zusammen: 6 − 4 (Schüler) = **2**.\n- Mögliche Verteilung: 1 Ja von den Lehrkräften und 1 Ja von den Eltern (also je 3 Nein). Probe: 4 + 1 + 1 = 6 Ja, 3 + 3 = 6 Nein.\n\nZur Behauptung: Der erste Satz stimmt, alle 4 Schülermitglieder waren dafür. Der zweite ist falsch: Bei einer Mehrheit für Ja gibt es keine Stimmengleichheit, dann kann die Stimme der Schulleiterin den Antrag nicht kippen.\n\n**C. Vergleich der beiden Wege**\n\nAufgaben:\n- Der **Klassenrat** berät am Montag, formuliert den Wunsch und kann Nele bitten oder ihn an den Schülerrat geben. Er entscheidet nicht über die Schulordnung.\n- Der **Schülerrat** als Teil der SV vertritt alle Schüler, berät und darf einen Antrag stellen.\n- Die **Schulkonferenz** entscheidet.\n\n*Weg 1 (Schülerrat):* Er tagt erst am Donnerstag, die Einladung geht aber schon am Mittwoch raus. Der Antrag kommt also zu spät, um sicher auf der Tagesordnung zu stehen. Er könnte nur in der Sitzung ergänzt werden, wenn die Mehrheit dafür ist. Sonst wird er erst in der nächsten Sitzung behandelt.\n\n*Weg 2 (Nele):* Ihr Antrag geht am Dienstag ein, also vor dem Versand am Mittwoch. Er **muss** deshalb auf die Tagesordnung der kommenden Sitzung.\n\nFür die Abstimmung heißt das: Bei Weg 2 kann schon in der nächsten Woche beraten und abgestimmt werden. Es ist aber nicht sicher, dass die Regel eine Mehrheit bekommt.\n\nVorteil von Weg 1: Der Wunsch wird vorher mit Vertretern der ganzen Schülerschaft besprochen. Der Antrag hat dann mehr Rückhalt, und Einwände können vorher eingearbeitet werden. (Der Schülerrat könnte Neles Antrag am Donnerstag auch noch unterstützen.)\n\n**D. Antrag**\n\n> **Antrag an die Schulkonferenz: Änderung der Schulordnung zur Mittagspause**\n>\n> Die Schulkonferenz möge beschließen, die Schulordnung so zu ergänzen:\n> „In der Mittagspause ist Raum A ein Leseraum. Dort wird nicht unterhalten; nur kurze, geflüsterte Absprachen sind erlaubt. In Raum B sind Gespräche in Zimmerlautstärke und gemeinsame Kartenspiele weiterhin erlaubt. Beide Räume bleiben geöffnet und beaufsichtigt.“\n>\n> Begründung: Manche möchten mittags in Ruhe lesen und sich erholen. Das geht schlecht, wenn im selben Raum gespielt und geredet wird. Andere möchten gemeinsam Karten spielen und sich dabei unterhalten. Mit einem Raum für jedes Bedürfnis kommen beide Gruppen zu ihrem Recht, und niemand wird aus der Pause verdrängt.\n>\n> Die Regel soll ab dem Montag der zweiten Woche nach dem Beschluss gelten, damit vorher alle informiert werden und Schilder an den Räumen hängen können.\n>\n> Nele, Mitglied der Schulkonferenz\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Ein ruhiger Ort für die Mittagspause“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast Anhörung, Information und Mitentscheidung sauber getrennt, die erste und dritte Aussage berichtigt und § 62 genannt. |\n| **B** | 3/3 | Du hast den Gleichstand von 6 : 6 erschlossen, 2 Ja-Stimmen von Lehrkräften und Eltern berechnet, eine Verteilung genannt und die Behauptung über die Schulleiterin widerlegt. |\n| **C** | 3/3 | Du hast die Aufgaben erklärt, Neles Weg mit dem Zeitplan begründet, den offenen Ausgang festgehalten und einen Vorteil des anderen Weges genannt. |\n| **D** | 3/3 | Dein Antrag ist abstimmbar, berücksichtigt beide Interessen und sagt, ab wann die Regel gilt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt zu denselben Ergebnissen. Zwei kleine Anregungen ohne Punktabzug:\n- Bei B wäre auch möglich, dass beide Ja-Stimmen aus derselben Gruppe kamen.\n- Bei D ist die Musterlösung knapper: „In Raum A verzichten alle auf Gespräche.“ Deine Ausnahme für kurzes Flüstern ist aber ebenso gut vertretbar.\n\nAls Nächstes käme **„Aufgaben und Organe einer Gemeinde zuordnen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben und Organe einer Gemeinde zuordnen\n\nDabei geht es darum, **was eine Gemeinde tun muss, was sie tun darf und wer im Rathaus dabei was macht**.\n\n**Ein Fall zum Einstieg:** In der erfundenen Gemeinde Wiesenbrück in Nordrhein-Westfalen ist die Heizung der Grundschule kaputt. Die Gemeinde ist für das Schulgebäude verantwortlich. Gleichzeitig wünschen sich Jugendliche einen Skatepark, den kein Gesetz vorschreibt.\n\n**Was meinst du: Kann die Gemeinde beides ablehnen? Und warum?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es zusammen durch. Falls du an diesem Ziel schon einmal gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Gemeinde kann den Skatepark ablehnen, weil er freiwillig ist, die Heizung in der Schule aber nicht, weil sie als Schulträger dafür sorgen muss, dass die Gebäude benutzbar sind. Beim Skatepark entscheidet wahrscheinlich der Rat, ob dafür Geld da ist.",
+   "coach": [
+    "Ja, das stimmt, und du hast beides gut begründet. Die Heizung ist eine **Pflichtaufgabe**, weil die Gemeinde als Schulträger handeln muss. Der Skatepark ist **freiwillig**, und darüber entscheidet der Rat. Dabei geht es nicht nur ums Geld: Er darf auch Nein sagen, wenn Geld da wäre, er es aber lieber für etwas anderes ausgeben möchte.\n\nJetzt schauen wir genauer darauf, **was** entschieden werden darf und **wer** was macht.\n\n**Neuer Fall:** In der erfundenen Gemeinde Lindental in Nordrhein-Westfalen sind die Fenster der Grundschule so undicht, dass es in die Klassenräume hineinregnet. Außerdem wünschen sich Jugendliche einen Basketballplatz, den kein Gesetz verlangt. Der Bürgermeister findet die Idee super und sagt: „Ich bin der Chef im Rathaus, ich lasse den Platz einfach bauen.“ Der Rat hat ihm dafür keine Entscheidung übertragen.\n\n1. Was darf die Gemeinde bei den Fenstern noch selbst entscheiden und was nicht?\n2. Hat der Bürgermeister beim Basketballplatz recht? Beschreibe den Weg vom Wunsch bis zum fertigen Platz: Wer bereitet vor, wer beschließt, wer führt aus?\n\nAntworte in deinen eigenen Worten. Wenn dir Rat, Bürgermeister und Verwaltung noch unklar sind, erkläre ich sie dir vorher."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Fenster:** Die Gemeinde darf nicht entscheiden, *ob* sie etwas tut. Als Schulträger muss sie dafür sorgen, dass es nicht mehr hineinregnet. Sie darf aber entscheiden, *wie* sie das macht, also zum Beispiel reparieren oder ganz neue Fenster einbauen, welches Material und welche Firma (dabei muss sie sich vermutlich an Vergaberegeln halten). Auch beim Zeitpunkt hat sie etwas Spielraum, aber nicht viel, weil es schon hineinregnet.\n\n2. **Basketballplatz:** Der Bürgermeister hat nicht recht. Er leitet zwar die Verwaltung, aber über so eine freiwillige Sache entscheidet der Rat, und der hat ihm das hier nicht übertragen. Der Weg wäre so:\n- Die Jugendlichen bringen ihren Wunsch ein.\n- Die Verwaltung unter dem Bürgermeister bereitet vor: Sie prüft Standort und Kosten und schreibt eine Vorlage. Vielleicht berät auch erst ein Ausschuss darüber.\n- Der Rat beschließt, ob der Platz gebaut wird und dafür Geld im Haushalt ist. Er kann auch Nein sagen.\n- Bei einem Ja führt die Verwaltung den Beschluss aus, vergibt den Auftrag und kümmert sich um den Bau.\n\nEine Frage habe ich noch: Darf der Bürgermeister im Rat eigentlich selbst mit abstimmen?",
+   "coach": [
+    "**Das war sehr gut: Das Lernziel „Aufgaben und Organe einer Gemeinde zuordnen“ ist geschafft und gespeichert.**\n\n- **Fenster:** Du hast das *Ob* und das *Wie* sauber getrennt. Auch dein Hinweis auf die Vergaberegeln stimmt.\n- **Basketballplatz:** Vorbereiten, beschließen und ausführen hast du richtig zugeordnet, und du hast begründet, warum der Bürgermeister nicht allein entscheiden darf.\n- **Eine Ergänzung:** Nach der Ausführung kontrolliert der Rat noch, ob sein Beschluss richtig umgesetzt wurde.\n\n**Zu deiner Frage:** In Nordrhein-Westfalen ja. Der Bürgermeister leitet die Ratssitzungen und hat dort grundsätzlich auch eine Stimme. Bei einigen Fragen darf er aber nicht mitstimmen, zum Beispiel wenn der Rat darüber entscheidet, ob er ihn für seine Haushaltsführung entlastet. Das gilt auch, wenn er persönlich von einer Sache betroffen ist. Er hat aber nur *eine* Stimme und kann den Rat damit nicht ersetzen. In anderen Bundesländern ist das teils anders, in Hessen etwa gehört er der Gemeindevertretung nicht an.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit „Mit dem Haushalt einer Gemeinde argumentieren“ weiter: Wofür reicht das Geld einer Gemeinde?\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Ergebnis zu den Aufgaben und Organen der Gemeinde ist gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute ist **1 Lernkarte** aus „Was eine Gemeinde entscheidet“ fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "be9a5a5c-8fd3-511a-98f4-5c0a003b03df"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "expectedStateVersion": 35,
+      "practiceScopeId": "04effbfa-b774-5509-ad08-ac6b224f1dfc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mit dem Haushalt einer Gemeinde argumentieren\n\n**Darum geht es:** Das Freibad von Wiesenbrück soll schließen. 900 Menschen fordern: „Das Freibad bleibt offen wie bisher.“ Warum könnte es trotzdem schließen?\n\nDer **Haushalt** ist der Plan für alle Einnahmen und Ausgaben einer Gemeinde in einem Jahr. **Vorgeschriebene Ausgaben** muss sie leisten, weil ein Gesetz oder Vertrag sie dazu verpflichtet, zum Beispiel für die Schulheizung.\n\n| Modelldaten | Euro im Jahr |\n|---|---|\n| Einnahmen ohne Freibadeintritte | 20 000 000 |\n| vorgeschriebene Ausgaben | 18 800 000 |\n| Bücherei, Sportplätze, Musikschule | 750 000 |\n| Freibadkosten abzüglich Eintrittseinnahmen | 600 000 |\n\n**Dein erster Versuch:** Jemand sagt: „Bei 20 Millionen Euro sind 600 000 Euro doch locker drin.“ Stimmt das, wenn die anderen Angebote unverändert bleiben sollen? Rechne nach und schreib deinen Rechenweg dazu.\n\nWenn dir das Thema noch neu ist, sag einfach „erklär mir das“, dann gehen wir es zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "be9a5a5c-8fd3-511a-98f4-5c0a003b03df"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das stimmt nicht, denn von den 20 Millionen ist das meiste schon fest verplant.\n\n1. Nach den vorgeschriebenen Ausgaben: 20 000 000 − 18 800 000 = 1 200 000 €\n2. Nach Bücherei, Sportplätzen und Musikschule: 1 200 000 − 750 000 = 450 000 €\n3. Freibad: 450 000 − 600 000 = −150 000 €\n\nProbe: 18 800 000 + 750 000 + 600 000 = 20 150 000 €, also 150 000 € mehr als die Einnahmen.\n\nWenn alles andere gleich bleibt, fehlen also 150 000 € im Jahr. Deshalb könnte das Freibad trotz der 900 Unterschriften schließen oder nicht mehr „wie bisher“ offen bleiben, weil die Unterschriften ja kein zusätzliches Geld bringen.",
+   "coach": [
+    "Richtig, und sauber gerechnet. Du hast zuerst die vorgeschriebenen Ausgaben abgezogen und nur mit dem Rest weitergearbeitet, und deine Probe bestätigt die Lücke von 150 000 €. Auch dein Punkt stimmt: Unterschriften zeigen, was viele wollen, bringen aber kein Geld.\n\nJetzt geht es einen Schritt weiter, vom Rechnen zum Beurteilen.\n\n### Reicht das Geld für den Bolzplatz?\n\nIn der erfundenen Gemeinde Kirchfelde in Nordrhein-Westfalen wünschen sich Jugendliche einen frei zugänglichen Bolzplatz mit Licht. Er kostet 200 000 Euro. Erspartes gibt es nicht, und Kredite sind ausgeschlossen. Der Rat plant das nächste Jahr mit diesen Modelldaten:\n\n| Posten | Euro |\n|---|---|\n| Einnahmen | 15 000 000 |\n| vorgeschriebene Ausgaben | 14 100 000 |\n| Bücherei | 350 000 |\n| Zuschüsse an Vereine | 280 000 |\n\nBolzplatz, Bücherei und Zuschüsse sind in diesem Fall freiwillige Aufgaben. Ein Zuschuss ist Geld, das die Gemeinde dazugibt.\n\n**a)** Berechne, wie viel Geld nach den vorgeschriebenen Ausgaben bleibt. Berechne dann, was übrig ist, wenn Bücherei und Vereine wie geplant Geld bekommen.\n\n**b)** Prüfe, ob der Bolzplatz bezahlbar ist. Ein Jugendlicher sagt: „Wenn das Geld reicht, muss der Rat den Platz auch bauen.“ Stimmt das?\n\n**c)** Nun kommt eine Nachricht: Kirchfelde ist Trägerin der Grundschule. Dort lassen sich Fenster nicht mehr sicher schließen. Zwei Räume sind gesperrt. Neue Fenster kosten 120 000 Euro und sind nötig, damit dort wieder Unterricht stattfinden kann. Berechne, wie sich die Lage für den Bolzplatz ändert. Ein Ratsmitglied sagt: „640 Menschen haben für den Bolzplatz unterschrieben, für die Fenster niemand. Also zuerst der Bolzplatz.“ Finde den Denkfehler.\n\n**d)** Neuer Vorschlag: Der Rat ersetzt die Fenster, kürzt die Zuschüsse an Vereine um 50 000 Euro und baut den Bolzplatz. Beurteile ihn. Prüfe, ob das Geld reicht. Nenne einen starken Grund dafür und einen dagegen und wäge ab. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Nach den vorgeschriebenen Ausgaben: 15 000 000 − 14 100 000 = 900 000 €\n- Nach Bücherei und Vereinen: 900 000 − 350 000 − 280 000 = **270 000 €**\n\n**b)** 270 000 − 200 000 = 70 000 €. Der Bolzplatz ist also bezahlbar, und es bleiben 70 000 € übrig.\n\nDer Jugendliche hat aber nicht recht. Der Bolzplatz ist eine freiwillige Aufgabe. Dass das Geld reicht, heißt nur, dass der Rat ihn bauen *kann*, nicht dass er *muss*. Er kann das Geld auch für etwas anderes ausgeben oder nicht ausgeben.\n\n**c)**\n- Nach den Fenstern: 270 000 − 120 000 = 150 000 €\n- Für den Bolzplatz: 150 000 − 200 000 = −50 000 €, es fehlen also **50 000 €**.\n\nDer Denkfehler ist, dass die Zahl der Unterschriften nicht darüber entscheidet, was Pflicht ist. Die Gemeinde ist Trägerin der Grundschule und muss dafür sorgen, dass dort Unterricht stattfinden kann. Die Fenster gehen deshalb vor, auch wenn niemand dafür unterschrieben hat. Vermutlich haben viele gar nichts davon gewusst. Die 640 Unterschriften zeigen einen Wunsch, den der Rat ernst nehmen sollte, mehr aber nicht.\n\n**d)**\nZuschüsse neu: 280 000 − 50 000 = 230 000 €\nAusgaben: 14 100 000 + 120 000 + 350 000 + 230 000 + 200 000 = 15 000 000 €\nDas Geld reicht also genau, es bleibt 0 € übrig.\n\n- **Dafür:** Die Schule kann wieder alle Räume nutzen, und die Jugendlichen bekommen einen Platz, den alle kostenlos nutzen können, auch wer in keinem Verein ist.\n- **Dagegen:** Die Vereine verlieren 50 000 €, also fast 18 % ihrer Zuschüsse. Dann könnten Beiträge steigen oder Angebote für Kinder wegfallen. Außerdem gibt es keine Reserve mehr, falls etwas Unerwartetes passiert.\n\n**Abwägung:** Ich würde dem Vorschlag eher zustimmen. Die Fenster müssen sowieso sein, und der Bolzplatz nützt vielen Jugendlichen dauerhaft. Die Kürzung ist spürbar, aber der größte Teil der Zuschüsse bleibt. Der Nachteil ist, dass Licht und Pflege wahrscheinlich auch in den nächsten Jahren Geld kosten, was in den Daten nicht steht.\n\n**Bedingung:** Wenn durch die Kürzung Angebote für Kinder oder ärmere Familien wegfallen würden (z. B. das Jugendtraining), wäre ich dagegen und würde den Bolzplatz lieber um ein Jahr verschieben.",
+   "coach": [
+    "Sehr gut gelöst, alle Rechnungen stimmen. **„Mit dem Haushalt einer Gemeinde argumentieren“ ist damit gemeistert und gespeichert.**\n\n- **Können und Müssen:** Du hast klar getrennt, dass der Bolzplatz bezahlbar ist, der Rat ihn aber nicht bauen muss.\n- **Schulfenster:** Entscheidend ist die Pflicht der Gemeinde als Schulträgerin, nicht die Zahl der Unterschriften.\n- **Urteil:** Du hast Gründe dafür und dagegen abgewogen und eine klare Bedingung genannt. Stark ist auch dein Hinweis auf spätere Kosten für Licht und Pflege, die in den Daten fehlen.\n\nEin kleiner Tipp: Beim Dafür-Grund kannst du den Wert ausdrücklich nennen, hier **Teilhabe**. Inhaltlich steckt er mit „auch wer in keinem Verein ist“ schon drin.\n\nAls Nächstes käme die Prüfungsaufgabe **„Schuldach, Freibad, Bücherei: Auenfeld plant das nächste Jahr“** (12 Punkte). Du bearbeitest sie wie eine Klassenarbeit allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schuldach, Freibad, Bücherei: Auenfeld plant das nächste Jahr\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite A bis D allein und gib alles auf einmal ab.\n\n---\n\nDie Gemeinde Auenfeld in Nordrhein-Westfalen ist erfunden. Alle Zahlen sind Modelldaten für das nächste Jahr.\n\n**Die Lage.** Das Dach der Grundschule ist undicht. In zwei Klassenräume regnet es hinein. Sie sind gesperrt, Ersatzräume gibt es nicht, und deshalb fällt Unterricht aus. Auenfeld ist der Schulträger. Die Gemeinde betreibt außerdem ein Freibad und eine Bücherei. Kein Gesetz verlangt von ihr, ein eigenes Freibad oder eine eigene Bücherei zu haben.\n\n| Posten | Euro |\n|---|---|\n| Einnahmen ohne Freibadeintritte | 9 600 000 |\n| vorgeschriebene Ausgaben ohne das Schuldach | 8 700 000 |\n| Freibadkosten abzüglich Eintrittseinnahmen | 420 000 |\n| Bücherei | 310 000 |\n\nAußer diesen Posten und dem Schuldach ist nichts geplant. Erspartes hat Auenfeld nicht. Kredite und zusätzliche Einnahmen sind ausgeschlossen.\n\n**Drei Angebote für das Schuldach**\n\n| Angebot | Kosten in Euro | Ergebnis laut Fachleuten |\n|---|---|---|\n| Planen | 10 000 | Es tropft weniger, aber die zwei Räume bleiben gesperrt. |\n| Reparatur | 240 000 | Das Dach ist dicht und sicher. Alle Räume sind nutzbar. Es hält etwa 10 Jahre. |\n| Neues Dach | 400 000 | Das Dach ist dicht und sicher. Alle Räume sind nutzbar. Es hält etwa 40 Jahre. |\n\n**Eine Woche im Rathaus**\n- Montag: Die Verwaltung stellt zusammen, was die Bücherei kostet.\n- Dienstag: Bürgermeister Wolters schreibt für den Gemeinderat einen Vorschlag: Die Bücherei soll schließen.\n- Mittwoch: Er beauftragt eine Firma, die Bücherei auszuräumen. An die Tür hängt er einen Zettel: „Ab Juli für immer geschlossen.“\n- Freitag: Er muss den Auftrag zurücknehmen und den Zettel abhängen. Der Gemeinderat tagt erst in zwei Wochen.\n\n**Freibad und Bücherei im Vergleich**\n\n| | Freibad | Bücherei |\n|---|---|---|\n| geöffnet | Mai bis September | das ganze Jahr |\n| Besuche im Jahr | 18 000 | 12 000 |\n| Eintritt für Jugendliche | 3 Euro | kostenlos |\n| besonderes Angebot | Schwimmkurse in den Ferien | Hausaufgabenhilfe an drei Nachmittagen |\n| nächste Einrichtung dieser Art | 15 km entfernt, kein direkter Bus | 9 km entfernt, jede Stunde ein Bus |\n\n**Gesetzesauszüge**\n- § 79 Schulgesetz NRW: „Die Schulträger sind verpflichtet, die für einen ordnungsgemäßen Unterricht erforderlichen Schulanlagen, Gebäude, Einrichtungen und Lehrmittel bereitzustellen und zu unterhalten […].“\n- § 41 Absatz 1 Gemeindeordnung NRW: „Die Entscheidung über folgende Angelegenheiten kann der Rat nicht übertragen: […] die Errichtung, Übernahme, Erweiterung, Einschränkung und Auflösung von […] öffentlichen Einrichtungen […].“\n\nFreibad und Bücherei sind öffentliche Einrichtungen. „Nicht übertragen“ heißt: Der Rat darf diese Entscheidung niemand anderem überlassen.\n\n---\n\n**A.** Bestimme für das Schuldach, das Freibad und die Bücherei, ob die Gemeinde die Aufgabe erfüllen muss oder frei darüber entscheiden kann. Begründe deine Zuordnung jeweils mit dem Material. Prüfe dann mit § 79, welche der drei Angebote für das Schuldach der Gemeinderat wählen darf. Erkläre dabei, was ihm das Gesetz vorschreibt und was es offenlässt. Belege deine Entscheidung zu den Planen mit der Angebotstabelle.\n\n**B.** Ordne die Ereignisse von Montag, Dienstag und Mittwoch den Schritten zu, in denen eine Gemeinde entscheidet. Erschließe daraus, warum Herr Wolters am Freitag alles zurücknehmen musste: Welcher Schritt fehlte, und wer ist dafür zuständig? Begründe, warum Herr Wolters diesen Schritt nicht allein ersetzen darf. Gib außerdem an, was er tun muss, wenn dabei herauskommt, dass die Bücherei offen bleibt.\n\n**C.** Ein Ratsmitglied sagt: „Auenfeld nimmt ohne die Freibadeintritte 9 600 000 Euro ein. Freibad und Bücherei kosten uns zusammen nach Abzug der Eintrittseinnahmen nicht einmal ein Zehntel davon. Also können wir beide bezahlen, ganz gleich, welches Dach wir wählen.“ Berechne für jedes in A zugelassene Dachangebot, wie viel Geld für weitere Aufgaben bleibt. Hast du keines zugelassen, rechne probeweise mit einem Angebot deiner Wahl. Erkläre, warum der Rest für die Bezahlbarkeit zählt, und beurteile damit die Behauptung. Prüfe auch den Vergleich mit einem Zehntel der genannten Einnahmen. Gib bei jeder Rechnung an, wie viel Geld für Freibad und Bücherei zusammen fehlt oder übrig bleibt.\n\n**D.** Die Liste Talblick schlägt vor: „Das Freibad hat mehr Besuche. Deshalb soll es offen bleiben. Die Bücherei soll zu Beginn des Planjahrs schließen.“ Bei diesem Vorschlag entfällt der Büchereiposten für das ganze Jahr. Beurteile diesen Vorschlag. Prüfe zuerst mit deinem Restbetrag aus C für ein Dachangebot, ob das Geld für den Vorschlag reicht. Stelle dann einen Grund für den Vorschlag und einen Grund dagegen gegenüber. Stütze beide auf das Material und verbinde mindestens einen davon mit einem Wert, zum Beispiel Teilhabe oder Gerechtigkeit. Entscheide, ob der Rat dem Vorschlag folgen soll, und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Pflicht oder freiwillig?**\n\n- **Schuldach: Pflicht.** Auenfeld ist Schulträger und muss nach § 79 die Gebäude bereitstellen und unterhalten, die für einen ordnungsgemäßen Unterricht erforderlich sind. Zwei Räume sind gesperrt und Unterricht fällt aus.\n- **Freibad: freiwillig.** Laut Material verlangt kein Gesetz ein eigenes Freibad.\n- **Bücherei: freiwillig**, aus demselben Grund.\n\n**Angebote nach § 79:**\n- **Planen: nicht zulässig** als Lösung. Laut Tabelle tropft es zwar weniger, aber die zwei Räume bleiben gesperrt. Ersatzräume gibt es nicht, also fällt weiter Unterricht aus.\n- **Reparatur und neues Dach: beide zulässig**, weil das Dach danach dicht ist und alle Räume nutzbar sind.\n\nDas Gesetz schreibt also vor, *dass* die Gemeinde für nutzbare Räume sorgen muss. Es lässt offen, *wie*, also ob durch Reparatur oder neues Dach.\n\n**B. Die Woche im Rathaus**\n\n- Montag: Informationen sammeln und die Entscheidung vorbereiten (Verwaltung)\n- Dienstag: Vorschlag (Beschlussvorlage) an den Rat\n- Mittwoch: Ausführung\n\nDazwischen fehlt **die Beratung und vor allem der Beschluss**. Zuständig ist der Gemeinderat. Die Bücherei ist eine öffentliche Einrichtung, und nach § 41 Absatz 1 kann der Rat die Entscheidung über ihre Auflösung nicht übertragen. Deshalb darf Herr Wolters sie nicht allein treffen, auch nicht als Bürgermeister. Ein Vorschlag ist noch kein Beschluss.\n\nBeschließt der Rat, dass die Bücherei offen bleibt, muss Herr Wolters diesen Beschluss ausführen: Die Bücherei läuft weiter, und er darf sie nicht ausräumen lassen.\n\n**C. Die Behauptung des Ratsmitglieds**\n\nNach den vorgeschriebenen Ausgaben: 9 600 000 − 8 700 000 = 900 000 €\nFreibad und Bücherei: 420 000 + 310 000 = 730 000 €\n\n| | Reparatur | Neues Dach |\n|---|---|---|\n| bleibt für weitere Aufgaben | 900 000 − 240 000 = 660 000 € | 900 000 − 400 000 = 500 000 € |\n| nach Freibad und Bücherei | 660 000 − 730 000 = **−70 000 €** | 500 000 − 730 000 = **−230 000 €** |\n\nEs fehlen also 70 000 € bzw. 230 000 €.\n\nVergleich mit dem Zehntel: 9 600 000 : 10 = 960 000 €, und 730 000 € sind tatsächlich weniger. Das sagt aber nichts über die Bezahlbarkeit, weil der größte Teil der Einnahmen schon für vorgeschriebene Ausgaben und das Dach gebraucht wird. Bezahlen kann man nur aus dem Rest.\n\n**Die Behauptung ist falsch:** Bei keinem zulässigen Dachangebot reicht das Geld für beide.\n\n**D. Vorschlag der Liste Talblick**\n\n**Reicht das Geld?** Mit der Reparatur: 660 000 − 420 000 = **240 000 € übrig**. Auch mit dem neuen Dach würde es reichen: 500 000 − 420 000 = 80 000 € übrig.\n\n**Dafür:** Das Freibad hat 18 000 statt 12 000 Besuche, und das schon in nur fünf Monaten. Außerdem ist das nächste Bad 15 km entfernt und ohne direkten Bus. Besonders Kinder kämen schwer dorthin, und die Schwimmkurse wären für sie schwer zu ersetzen.\n\n**Dagegen:** Die Bücherei ist das ganze Jahr geöffnet, für Jugendliche kostenlos und bietet an drei Nachmittagen Hausaufgabenhilfe. Das dient der **Teilhabe und Chancengerechtigkeit**: Wer zu Hause keine Hilfe oder wenig Geld hat, bekommt sie hier.\n\n**Urteil:** Der Rat soll dem Vorschlag **nicht** folgen. Mehr Besuche allein heißen nicht, dass das Freibad wichtiger ist, denn es können dieselben Leute mehrmals kommen. Für mich wiegt die kostenlose, ganzjährige Hilfe beim Lernen schwerer. Die 9 km zur nächsten Bücherei mit Bus sind zwar machbar, aber dreimal in der Woche zur Hausaufgabenhilfe zu fahren, kostet Zeit und Fahrgeld.\n\nDa beides zusammen nicht geht, würde ich stattdessen die Bücherei behalten und das Freibad schließen. Mit der Reparatur bleiben dann 660 000 − 310 000 = 350 000 € übrig, mit neuem Dach 500 000 − 310 000 = 190 000 €. Der Nachteil ist, dass Schwimmen dann schwer erreichbar ist.\n\n**Bedingung:** Wenn die Hausaufgabenhilfe ohne die Bücherei weiterlaufen könnte, zum Beispiel kostenlos in der Schule, und es für das Schwimmen keine Lösung gäbe, würde ich dem Vorschlag zustimmen. Die Kosten dafür müsste man aber noch einrechnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nZum Bestehen waren 10 Punkte nötig. **„Auenfeld plant das nächste Jahr“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Pflicht oder freiwillig | 3 / 3 | Pflicht mit § 79 begründet, Wahl zwischen Reparatur und neuem Dach erklärt, Planen mit den weiter gesperrten Räumen ausgeschlossen |\n| **B** Woche im Rathaus | 3 / 3 | Fehlenden Ratsbeschluss erkannt, mit § 41 begründet und gesagt, dass Herr Wolters den Beschluss ausführen muss |\n| **C** Behauptung | 3 / 3 | Beide Angebote richtig berechnet und gezeigt, dass der Zehntel-Vergleich zwar stimmt, aber nichts über die Bezahlbarkeit sagt |\n| **D** Urteil | 3 / 3 | Bezahlbarkeit geprüft, Gründe mit Material und Wert abgewogen, Bedingung genannt |\n\n**Zum Vergleich mit der Musterlösung:** Dein Rechenweg und deine Ergebnisse stimmen mit ihr überein. Bei D sind beide Urteile möglich: Man könnte dem Vorschlag auch folgen, wenn man die schwere Erreichbarkeit des nächsten Freibads höher gewichtet. Deine Entscheidung für die Bücherei ist genauso gut begründet.\n\n**Ein Gedanke zum Weiterdenken:** Du schlägst vor, statt der Bücherei das Freibad zu schließen. Auch darüber müsste nach § 41 der Rat selbst entscheiden.\n\nAls Nächstes käme **„Stimmen bei einer Kommunalwahl verteilen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "840731f2-0add-5f25-88ca-aef09596e0ff",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be9a5a5c-8fd3-511a-98f4-5c0a003b03df",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:a4b28b8b8e1af283441e952619f8b0951f8edeb2dfe3a6f1311af34cc94a8967
+Closing task: What is missing from the animation? (be32c1b7-61dc-5966-aa07-6b9f21562fc4)
+Read with its idea comics: q1-01-dna-doppelhelix-und-replikation
+The texts of the block are unchanged since the former reading (how-cells-copy-their-dna-path-2026-12-25.md); the comics are new or changed.
+
+Idea comics: In both languages I traced every strand in panels 1 and 3 from end label to end label. The upper template runs $5'$ left to $3'$ right and the lower one $3'$ left to $5'$ right, and the crossings in the drawn helices keep these ends consistent. With the fork opening to the left, the leading strand starts at the red RNA primer at its right $5'$ end and its arrow points left to the fork. Lagging pieces 1 and 2 start with a red primer on the left and grow to the right, so all new strands grow $5' \rightarrow 3'$. Piece 3 no longer has a primer, and ligase sits at its right $3'$ end, where it meets the older DNA, which fits sealing after primer replacement. The pairs A–T and G–C, the box with 2 double strands of 1 old and 1 new strand each, and the sheet texts agree with this. The answer to the primase question is correct for both cases: existing $3'$ ends and unused primers can still be extended in case A, and no new DNA strand can start in case B.
+
+Path: The prior goals secure base pairing A–T and G–C and the semiconservative result with one old and one new strand. Lesson 1 adds the nucleotide, the $5'$ and $3'$ ends and hydrogen bonds; its exercise gives $3'$-ACG TTA-$5'$ with 2 A, 2 T, 1 C and 1 G, so the envelope is exactly enough. Lesson 2 adds ribose, uracil and short RNA bound to DNA; its exercise gives $5'$-CUU AGC-$3'$ and the order $5'$-GCT AAG-$3'$. The comic stands at goal 3 and uses the same leftward fork, the same template directions and the same enzyme roles as the lesson beside it, in both languages. The exercise with two forks then trains the derivation for both directions: with the top template $3' \rightarrow 5'$ from left to right, the leading strand is on top at the right fork and below at the left fork. Every method needed in the closing task is therefore taught before it: completing strands, comparing sugar and bases, deducing fork direction from growing ends, and primer replacement with ligase.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic panel 3, German and English, numbers 1, 2, 3 on the lagging strand: The pieces are numbered from left to right, but with the fork moving left piece 3 formed first and piece 1 last. A learner can read the numbers as the order of formation, and the closing task asks about the youngest piece.
+- Comic page and exercise 3 “Zwei Gabeln an einer Stelle” / “Two forks at one site”: The printed answer to Pilot's question covers most of the exercise's second question on the primase failure: existing $3'$ ends keep growing, new lagging pieces lack primers.
+- German comic panel 3, label “Leitstrang (kontinuierlich)”: The German lesson and the sheet text use “fortlaufend”; “kontinuierlich” appears only in the picture.
+- English comic panel 3, label “Leading Strand (continuous 5′ → 3′ ←)”: Two arrows pointing in opposite directions stand side by side in one label, one for the chemical direction and one for the direction on the page.
+- English comic, title: The picture says “Semiconservative DNA Replication” in the second title line, while the sheet title says only “DNA Replication”.

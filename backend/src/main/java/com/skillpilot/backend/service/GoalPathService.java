@@ -35,14 +35,16 @@ public class GoalPathService {
     private static final List<String> SCHOOL_SUBJECTS = List.of(
             "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
             "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", "08a43a1b-d97e-522c-9dfa-c950a493364e",
-            "605bdaf6-32d5-56fd-8d92-5a80c2fd2901");
+            "605bdaf6-32d5-56fd-8d92-5a80c2fd2901", "51b60137-46e8-5498-973e-ea38bb32f327");
     /** The end of a section ID in a national view says which year or semester it is, in this order. */
     private static final Pattern STAGE_ID = Pattern.compile("(?:^|-)(j\\d+|[eq]\\d|extensions)$");
     private static final List<String> STAGES = List.of("j5", "j6", "j7", "j8", "j9", "j10", "e1", "e2", "q1", "q2", "q3", "q4", "extensions");
     private static final int LAST_LOWER_STAGE = STAGES.indexOf("j10");
-    /** An address ends in the first eight characters of the goal ID; the words before it are only for people. */
+    /**
+     * An address ends in the first eight characters of the goal ID; the words before it are only for people. A card deck
+     * whose ID is a name instead of a UUID keeps its whole ID.
+     */
     private static final Pattern NAME = Pattern.compile("(?:[a-z0-9-]*-)?([0-9a-f]{8})");
-    private static final Pattern GOAL_ID = Pattern.compile("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}");
 
     private final LandscapeService landscapes;
     private final CompositionViewService views;
@@ -132,7 +134,8 @@ public class GoalPathService {
 
     private static Entry find(Index current, String name) {
         if (name == null) return null;
-        if (GOAL_ID.matcher(name).matches()) return current.goals().get(name);
+        Entry named = current.goals().get(name);
+        if (named != null) return named;
         Matcher matcher = NAME.matcher(name);
         List<String> found = matcher.matches() ? current.byKey().getOrDefault(matcher.group(1), List.of()) : List.of();
         return found.size() == 1 ? current.goals().get(found.getFirst()) : null;
@@ -145,7 +148,7 @@ public class GoalPathService {
 
     private static String address(Index current, Entry target, boolean english) {
         String id = target.goal().getId();
-        if (current.byKey().get(key(id)).size() > 1) return (english ? ENGLISH_PREFIX : GERMAN_PREFIX) + id;
+        if (!NAME.matcher(key(id)).matches() || current.byKey().get(key(id)).size() > 1) return (english ? ENGLISH_PREFIX : GERMAN_PREFIX) + id;
         String words = slug(new Text(target.goal().getTitle(), target.goal().getTitleEn()).in(english));
         return (english ? ENGLISH_PREFIX : GERMAN_PREFIX) + (words.isEmpty() ? "" : words + "-") + key(id);
     }

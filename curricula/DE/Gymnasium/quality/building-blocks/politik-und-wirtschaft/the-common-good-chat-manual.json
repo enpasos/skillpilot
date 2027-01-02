@@ -1,0 +1,1350 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "86ca1fcf-2f37-59f3-841c-ca9e9d21ea2b",
+ "label": "the-common-good",
+ "title": "Was das Gemeinwohl ist",
+ "taskId": "3731b663-c870-59fc-8260-a1772c9720e6",
+ "contentSha256": "sha256:83e7c8c786c7b4f7120748b86b45aa5023435662165548b1ec2ab0b43f8aa2fe",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:83a5e6eb0d66aecff74902803204fe9a228a47ab9e9f2197a52ba0c5e4aba506"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 22,
+  "sequence": [
+   "what-the-basic-law-protects",
+   "freedom-and-security",
+   "the-federal-constitutional-court",
+   "parliament-and-government",
+   "who-shapes-a-law",
+   "the-federation-and-the-federal-states",
+   "a-democracy-that-defends-itself",
+   "political-parties-today",
+   "from-votes-to-government",
+   "deciding-by-referendum",
+   "having-a-say-between-elections",
+   "who-speaks-for-the-people",
+   "the-role-of-a-free-press",
+   "politics-on-stage",
+   "political-debate-online",
+   "interest-groups-and-lobbying",
+   "the-common-good",
+   "a-controversial-law",
+   "how-the-eu-makes-rules",
+   "who-has-the-final-say",
+   "how-democratic-is-the-eu",
+   "a-wider-or-a-more-closely-integrated-eu"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 306,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-gk/manual/walk-manual-transcript-306.json",
+   "finalSha256": "sha256:b9655c5ef4c6f8382c975de70a5454533d220992f2c669182a574f902f5485e6",
+   "sha256": "sha256:22c676fd99c42e70e0675b703c604831fb7af5a7f8e44a4272d67a7b5307b1dd",
+   "bytes": 1294898,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 215,
+   "firstGoalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 214
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+     "completed": true,
+     "turn": 217,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+     "completed": true,
+     "turn": 224,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+     "completed": true,
+     "turn": 227,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 221,
+   "conversation": 33,
+   "stoppedAtGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 222,
+   "newLearningSession": true,
+   "resumedAtGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3731b663-c870-59fc-8260-a1772c9720e6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c3bf6bf7f674d83894b1d369c5168d251fc424abe515c3c15ef15e35752c1f5",
+    "rubricRevision": "sha256:211b67cb64b9e78daf0c43bc034bb879ec1aed028547dbae68a51af8bd08a553",
+    "fingerprint": "sha256:cca3e4746ad4e369936ead31d735295cc0877f9664afa6239344a2c1f910801a",
+    "passedAt": "2027-01-01T12:23:03.355534Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 228,
+   "taskCoverage": 1,
+   "handedInTurn": 229,
+   "evaluatedInTurn": 229,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 229,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 229,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c3bf6bf7f674d83894b1d369c5168d251fc424abe515c3c15ef15e35752c1f5",
+    "rubricRevision": "sha256:211b67cb64b9e78daf0c43bc034bb879ec1aed028547dbae68a51af8bd08a553",
+    "fingerprint": "sha256:cca3e4746ad4e369936ead31d735295cc0877f9664afa6239344a2c1f910801a",
+    "passedAt": "2027-01-01T12:23:03.355534Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+   "toTitle": "Form, Prozess und Inhalt der Politik unterscheiden",
+   "to": {
+    "block": "a-controversial-law",
+    "unitId": "68386f5d-4240-5166-b3cc-872e77624784"
+   },
+   "turn": 230,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 214,
+   "goalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 220,
+   "goalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 226,
+   "goalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 228,
+   "goalId": "3731b663-c870-59fc-8260-a1772c9720e6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 230,
+   "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:19:04.504Z",
+   "endedAt": "2027-01-01T12:20:27.311Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:20:28.066Z",
+   "endedAt": "2027-01-01T12:23:25.084Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1": "Identitäts- und Pluralismustheorie vergleichen",
+  "22e4ef25-1440-5484-ac17-915882e151a9": "Einzelinteresse und Gemeinwohl abwägen",
+  "ba111c22-0e04-59cf-8462-92303b7703b8": "Einen Streit im Dialog zu einer Lösung führen",
+  "3731b663-c870-59fc-8260-a1772c9720e6": "Windräder am Hang oder am Kanal?",
+  "36ce46a9-06ea-50c8-9f88-1ee666ec015f": "Form, Prozess und Inhalt der Politik unterscheiden",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4": "Einen politischen Konflikt untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.9633,
+  "learnerUsd": 0.1649,
+  "totalUsd": 1.1282
+ },
+ "startedAt": "2027-01-01T12:19:04.504Z",
+ "finishedAt": "2027-01-01T12:23:25.084Z",
+ "transcript": [
+  {
+   "index": 214,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Identitäts- und Pluralismustheorie vergleichen\n\n**Der Fall:** Im erfundenen Modellland regnet es seit Monaten kaum. Das Parlament hat ein Gesetz vorbereitet: Solange Wasser knapp ist, darf niemand Rasen in Gärten oder auf Sportplätzen mit Trinkwasser bewässern. Soll das Parlament das beschließen, oder muss das Volk selbst das letzte Wort haben?\n\nZwei Theorien geben darauf verschiedene Antworten. Lies dazu zwei kurze Stimmen:\n\n> **Jean-Jacques Rousseau**, „Gesellschaftsvertrag“ (1762): „Jedes Gesetz, das das Volk nicht persönlich bestätigt hat, ist null und nichtig.“\n\n> **Ernst Fraenkel**, Politikwissenschaftler: Das Gemeinwohl lasse sich „lediglich a posteriori“ erreichen, also erst im Nachhinein.\n\nRousseau ist ein Bezugspunkt der **Identitätstheorie**, Fraenkel steht für die **Pluralismustheorie**. Beide fragen, wie der **Volkswille** und das **Gemeinwohl** zustande kommen.\n\n**Was vermutest du:** Warum könnte Rousseau auf die Zustimmung des Volkes selbst bestehen? Und was könnte Fraenkel damit meinen, dass man das Gemeinwohl erst *im Nachhinein* kennt?\n\nEine erste Idee genügt. Wenn dir die beiden Theorien neu sind, erkläre ich sie dir zuerst am Wasserbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+      "expectedStateVersion": 140,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 141
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 141,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+      "expectedStateVersion": 141,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Identitäts- und Pluralismustheorie vergleichen\n\nDie Leitfrage dahinter: **Woher wissen wir, was dem Gemeinwohl dient, und wer darf darüber entscheiden?** Am Ende kannst du zeigen, wie zwei Demokratietheorien darauf verschieden antworten.\n\n**Der Fall:** Im Modellland regnet es seit Monaten kaum. Ein Gesetzentwurf verbietet, Gärten und Sportplätze mit Trinkwasser zu bewässern, solange Wasser knapp ist. Darf das Parlament das beschließen, oder muss das Volk das letzte Wort haben?\n\n**Identitätstheorie (anknüpfend an Rousseau)**\n- Wer dem Gesetz unterliegt, entscheidet als Volk auch selbst darüber. Abgeordnete dürfen es vorbereiten, zustimmen muss aber das Volk.\n- Rousseau unterscheidet den **Willen aller**, also die Summe einzelner Wünsche („Ich will meinen Rasen gießen“), vom **Gemeinwillen**, der auf das gemeinsame Interesse zielt („Wie haben wir alle genug Trinkwasser?“).\n\n**Pluralismustheorie (Ernst Fraenkel)**\n- Das Gemeinwohl steht nicht vorher fest. Es ergibt sich erst im Nachhinein aus dem Streit der Interessen, für den gemeinsame Grundwerte und faire Regeln gelten.\n- Verbände bündeln Anliegen: Der Sportverband warnt vor unbespielbaren Plätzen, die Wasserversorger zeigen, wie knapp das Wasser ist.\n- Parteien machen daraus Vorschläge, etwa Regenwasser für Sportplätze zu sammeln. Das gewählte Parlament wägt ab und entscheidet.\n\n**Vorsicht, Denkfehler:** Eine große Mehrheit ist noch nicht der Gemeinwille, denn alle könnten nur an den eigenen Garten gedacht haben. Und ein Kompromiss im Parlament ist nicht automatisch fair, wenn nur gut organisierte Gruppen mitreden konnten.\n\n**Dein erster Gedanke:** Stell dir vor, das Parlament beschließt das Wasserverbot nach Anhörung beider Verbände. Was würde eine Vertreterin der Identitätstheorie daran bemängeln, und wie würde ein Vertreter der Pluralismustheorie die Entscheidung verteidigen?\n\nAntworte ruhig in Stichworten. Du kannst auch zuerst nachfragen, wenn etwas unklar ist. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 141,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+      "expectedStateVersion": 141,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Identitätstheorie würde bemängeln, dass am Ende nur das Parlament entschieden hat und nicht das Volk selbst zustimmen durfte, obwohl es dem Verbot unterliegt. Ein Pluralist würde sagen, dass das Gemeinwohl hier erst aus dem Streit entsteht, weil beide Verbände gehört wurden und das gewählte Parlament nach fairen Regeln abgewogen hat.",
+   "coach": [
+    "Beides stimmt. Die Identitätstheorie stört, dass das Volk, das dem Verbot unterliegt, nicht selbst zugestimmt hat. Für den Pluralisten hast du das Wichtige genannt: Anhörung, faire Regeln und Abwägung durch das gewählte Parlament. Er würde allerdings noch prüfen, ob auch schwach organisierte Interessen zu Wort kamen, denn zwei angehörte Verbände allein garantieren das nicht.\n\nOffen sind noch die Arbeit mit Textstellen, die Rolle von Parteien und Verbänden in *beiden* Ansätzen und der Unterschied zwischen Willen aller und Gemeinwillen. Das kannst du an einem neuen Fall zeigen:\n\n### Ein ruhiger Tag in Wohnstraßen\n\nIm Modellland liegt ein Gesetz vor. An einem festen Tag der Woche sollen Lieferwagen in Wohnstraßen nur noch dringend benötigte Waren ausliefern dürfen. Viele Menschen wünschen sich einen ruhigen Tag. Kleine Geschäfte fürchten, dass ihnen frische Ware fehlt.\n\nZwei Texte für eine öffentliche Diskussion sind erfunden.\n\n**Text Grün:** „Auch die besten Abgeordneten können uns die letzte Entscheidung nicht abnehmen. Überlegen wir gemeinsam, welche Regel wir als Bewohner einer Straße ebenso wie als Kunden eines Geschäfts gutheißen können.“\n\n**Text Blau:** „Lassen wir die verschiedenen Gruppen ihre Gründe vortragen und einander widersprechen. Was allen am ehesten nützt, wissen wir erst, wenn die gewählten Abgeordneten die Vorschläge beraten und gegeneinander abgewogen haben. Dabei müssen für alle faire Regeln gelten.“\n\n**a)** Ordne jedem Text eine Demokratietheorie zu. Belege deine Zuordnung jeweils mit einer kurzen Textstelle und erkläre, wie nach dem Text der Volkswille zustande kommen soll.\n\n**b)** Nenne zum Lieferstreit einen Beitrag eines Verbands und einen Vorschlag einer Partei. Erkläre für beide Texte, wer diese Beiträge abwägt und warum diese Seite das letzte Wort hat.\n\n**c)** Bei einer Volksabstimmung stimmen viele nur deshalb für den Ruhetag, weil sie an diesem Tag selbst nie etwas bestellen. Das Gesetz erhält eine Mehrheit. Ein Schüler sagt: „Damit ist alles erfüllt, was Text Grün verlangt.“ Prüfe seine Aussage mit Rousseaus Unterscheidung zwischen dem Willen aller und dem Gemeinwillen.\n\nStichpunkte oder kurze Sätze reichen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n\n- **Text Grün: Identitätstheorie.** Beleg: „Auch die besten Abgeordneten können uns die letzte Entscheidung nicht abnehmen.“ Der Volkswille entsteht, indem die Bürger gemeinsam überlegen, welche Regel sie gutheißen können, also mit Blick auf das gemeinsame Interesse (Bewohner *und* Kunden), und dann selbst entscheiden.\n- **Text Blau: Pluralismustheorie.** Beleg: „Was allen am ehesten nützt, wissen wir erst, wenn die gewählten Abgeordneten die Vorschläge beraten … haben.“ Der Wille bildet sich im Nachhinein: Gruppen tragen Gründe vor und streiten, die gewählten Abgeordneten wägen nach fairen Regeln ab und beschließen.\n\n**b) Verband und Partei**\n\n- Verband: Der Händlerverband erklärt, dass Bäckereien und Gemüseläden an dem Tag keine frische Ware bekämen.\n- Partei: Sie schlägt vor, dass Lieferungen frischer Lebensmittel bis 9 Uhr erlaubt bleiben.\n- Nach Text Grün: Die Bürger selbst wägen beides ab. Verband und Partei dürfen informieren und Vorschläge machen, und Abgeordnete können vorbereiten. Das letzte Wort hat aber das Volk, weil es dem Gesetz selbst unterliegt.\n- Nach Text Blau: Das gewählte Parlament wägt ab und hat das letzte Wort, weil es von allen gewählt ist und dort die verschiedenen Interessen nach fairen Regeln beraten werden. Das Gemeinwohl steht vorher nicht fest. Auch schwach organisierte Gruppen, z. B. Menschen, die auf Lieferungen angewiesen sind, müssten gehört werden.\n\n**c) Aussage des Schülers**\n\nDie Aussage stimmt nicht. Richtig ist nur, dass das Volk selbst abgestimmt hat, das verlangt Grün auch. Wenn viele aber nur zustimmen, weil sie selbst an dem Tag nie bestellen, denken sie an ihren eigenen Vorteil (Ruhe ohne eigene Kosten). Die Mehrheit ist dann eine Summe von Einzelinteressen, also eher Wille aller. Der Gemeinwille würde fragen: Welche Regel ist für uns alle gut, auch für die Geschäfte und für Leute, die Lieferungen brauchen? Grün verlangt genau diesen Perspektivwechsel („als Bewohner … ebenso wie als Kunden“). Das heißt nicht, dass das Ruhetagsgesetz automatisch gegen den Gemeinwillen ist. Die Mehrheit allein beweist ihn nur nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe. Nach meiner Einschätzung ist dieses Lernziel erreicht, und das ist gespeichert.\n\n- **a)** Du hast beide Texte mit passenden Belegen zugeordnet und erklärt, wie sich der Volkswille jeweils bildet.\n- **b)** Dein Beispiel mit Händlerverband und Frühlieferungen zeigt klar den Unterschied: Bei Grün informieren Verband und Partei, und das Volk entscheidet. Bei Blau wägt das Parlament ab und entscheidet.\n- **c)** Du hast getrennt, *wer* abgestimmt hat und *woran* sich die Abstimmenden orientiert haben. Richtig ist auch deine Einschränkung, dass das Gesetz deshalb nicht automatisch gegen den Gemeinwillen verstößt.\n\nEine Ergänzung zu Blau: Das Parlament ist nicht nur von allen gewählt, sondern **auf Zeit** gewählt. Die Bürger können die Abgeordneten also bei der nächsten Wahl zur Verantwortung ziehen.\n\nJetzt sind **2 Lernkarten** aus diesem Halbjahr fällig. Danach ginge es mit „Einzelinteresse und Gemeinwohl abwägen“ weiter.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+      "expectedStateVersion": 141,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1",
+      "savedMastery": 1,
+      "stateVersion": 142,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "22e4ef25-1440-5484-ac17-915882e151a9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 8
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung mit deinen fälligen Lernkarten gestartet. Bearbeite und bewerte die Karten direkt im Kartenfenster, nicht hier im Chat.\n\nWenn du fertig bist, schreib einfach wieder „weiter“. Dann schauen wir, ob noch eine Karte fällig ist, und machen sonst mit „Einzelinteresse und Gemeinwohl abwägen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 142,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 142,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus diesem Halbjahr ist noch **1 Lernkarte** fällig, sie liegt in einem anderen Stapel („Beteiligung, Parteien und Medien“).\n\nMöchtest du sie noch machen? Mit einem „Ja“ öffne ich sie. Mit „weiter“ starten wir direkt mit **„Einzelinteresse und Gemeinwohl abwägen“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 143,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "22e4ef25-1440-5484-ac17-915882e151a9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einzelinteresse und Gemeinwohl abwägen\n\nBeim letzten Ziel ging es darum, wer entscheiden darf. Jetzt geht es darum, ob ein Ausgleich auch **fair** war.\n\n**Der Fall:** Eine Stadt muss die Öffnungszeiten ihrer Bücherei kürzen. Der Lesekreis will den Dienstagvormittag behalten, Auszubildende den Donnerstagabend. Das Geld reicht nur für einen der beiden Termine pro Woche.\n\n**1. Eigener Vorteil oder Grund für alle?**\n- „Am Dienstag können alle aus unserem Kreis kommen.“ Das ist ein Einzelinteresse. Es darf trotzdem zählen.\n- „Ohne Abendöffnung kann niemand ausleihen, der vormittags arbeitet.“ Das ist ein Gemeinwohlgrund mit dem Maßstab gleicher Zugang.\n- Auch der Lesekreis kann so argumentieren: Nur dienstagvormittags fährt ein Bus aus den Dörfern zur Bücherei und zurück.\n\n**2. Konnte jede Seite wirklich etwas ändern?**\nDer Lesekreis durfte schon vor dem ersten Entwurf mitreden, die Auszubildenden erst nach ihrem Einspruch. Der Entwurf war aber noch offen, und auf ihren Vorschlag beschließt der Stadtrat, die Termine wöchentlich abzuwechseln.\n\nNach Fraenkel müssen dafür Grundrechte und faire Regeln schon vorher gelten. Gleiche Redezeit allein beweist noch keine Fairness.\n\n**3. Ist der Ausgleich fair?**\n- **Sachurteil (wie wirkt die Lösung?):** Beide Gruppen kommen jede zweite Woche zum Zug, müssen aber womöglich länger warten.\n- **Werturteil (wie schwer wiegt das?):** Ein fester Termin ist verlässlich. Der Wechsel schließt keine Gruppe ganz aus.\n\n**Dein erster Gedanke:** Hältst du den Wechsel für fair? Nenne einen Punkt, der dafür oder dagegen spricht. Denk auch daran, was dein Urteil ändern könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+      "expectedStateVersion": 143,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 144
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 144,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+      "expectedStateVersion": 144,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 222,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einzelinteresse und Gemeinwohl abwägen**\n\n**Zuerst zur Wahl:** In diesem Kursteil ist 1 Lernkarte fällig. Wenn du damit starten willst, sag „Karte“.\n\n**Oder wir steigen direkt ins Lernziel ein**, mit einem erfundenen Fall:\n\nEine Stadt muss die Öffnungszeiten ihrer Bücherei kürzen. Das Geld reicht nur noch für *einen* von zwei Terminen pro Woche:\n\n- Ein **Lesekreis** will den Dienstagvormittag behalten. Die Leiterin sagt: „Am Dienstag können alle aus unserem Kreis kommen.“\n- **Auszubildende** wollen den Donnerstagabend. Einer sagt: „Wer am Dienstagvormittag arbeiten muss, kann ohne Abendöffnung keine Bücher mehr ausleihen.“\n\nBeide Gruppen behaupten, sie sprächen für das Gemeinwohl.\n\n**Deine erste Einschätzung:** Worin unterscheiden sich die beiden Aussagen? Ist das jeweils nur ein Eigeninteresse oder schon ein Grund, der auch andere überzeugen kann, und woran machst du das fest?\n\nEine Vermutung reicht völlig. Wenn du lieber erst eine Erklärung möchtest oder an diesem Lernziel schon gearbeitet hast, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 144,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+      "expectedStateVersion": 144,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 223,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Leiterin nennt eigentlich nur, was ihrem eigenen Kreis passt („alle aus unserem Kreis“). Der Azubi spricht zwar auch für sich, nennt aber einen Grund, der für alle gilt, die dienstagvormittags arbeiten, nämlich dass sie sonst gar nicht mehr ausleihen können. Das könnte auch jemanden überzeugen, der nicht selbst betroffen ist.",
+   "coach": [
+    "**Richtig, und gut begründet.** Entscheidend ist dein letzter Satz: Der Grund kann auch jemanden überzeugen, der selbst nichts davon hat. Der Maßstab dahinter ist der **gleiche Zugang** zu einer öffentlichen Einrichtung, auch bei unterschiedlichen Arbeitszeiten. Dass der Azubi selbst profitiert, entwertet seinen Grund nicht.\n\nNur eine Ergänzung: Das Urteil gilt für *diesen Satz* der Leiterin, nicht automatisch für den Lesekreis. Würde sie etwa sagen, dass manche nur dienstagvormittags mit dem Bus aus den Dörfern kommen können, wäre das ebenfalls ein Gemeinwohlgrund.\n\nJetzt ein neuer Fall, den du selbstständig bearbeitest. Dabei geht es auch darum, ob das **Verfahren** fair war.\n\n### Wem gehört der freie Nachmittag in der Sporthalle?\n\nIn einer erfundenen Gemeinde ist die Sporthalle nur noch am Mittwochnachmittag frei. Ein Turnverein und eine Gruppe Jugendlicher ohne Verein möchten die Halle jede Woche nutzen. Alle Zeitangaben sind Modelldaten.\n\nDer Vorsitzende des Turnvereins sagt: „Unsere Mannschaft braucht den Termin für den nächsten Wettkampf. Außerdem können wir eine Trainerin stellen, die allen Kindern im Ort kostenlos das Turnen beibringt.“\n\nEine Jugendliche sagt: „Wir wollen selbst bestimmen, was wir spielen. Wenn alle Hallenzeiten an Vereine gehen, gibt es im ganzen Ort keinen überdachten Platz mehr, an dem man ohne feste Anmeldung Sport treiben kann.“\n\nDer Verein hat den ersten Entwurf zusammen mit dem Bürgermeister geschrieben. Danach sollen alle Mittwoche an den Verein gehen. Die Jugendlichen erfahren davon vor der Ratssitzung. Sie dürfen dort genauso lange sprechen wie der Verein. Sie schlagen vor, den Nachmittag zu teilen. Der Rat prüft die Zeiten. Nach der Schule bleiben nur 2 Stunden. Beide Gruppen brauchen jeweils mindestens 1,5 Stunden. Der Rat beschließt auf einen weiteren Vorschlag der Jugendlichen hin, dass sich die Gruppen wöchentlich abwechseln. Die Trainerin kann an allen Mittwochen kommen.\n\n**a)** Arbeite aus jeder Stellungnahme ein Einzelinteresse und einen Grund des Gemeinwohls heraus. Nenne für jeden Gemeinwohlgrund den Maßstab.\n\n**b)** Schließe vom Beschluss auf das Verfahren zurück. Woran erkennst du, dass der Rat die Jugendlichen ernst genommen hat, obwohl er ihren ersten Vorschlag ablehnte? Nenne zwei Belege.\n\n**c)** Beurteile mit Fraenkels Pluralismustheorie, ob ein fairer Ausgleich gelungen ist. Wäge einen Einwand zum Verfahren gegen einen Vorteil der Lösung ab. Erkläre, unter welcher veränderten Bedingung dein Urteil anders ausfallen könnte.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Wenn du bei Fraenkel eine Auffrischung brauchst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 224,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu a)**\n\n*Vorsitzender des Turnvereins*\n- Einzelinteresse: Die eigene Mannschaft braucht den Termin für den nächsten Wettkampf.\n- Gemeinwohlgrund: Die Trainerin bringt allen Kindern im Ort kostenlos Turnen bei.\n- Maßstab: Förderung aller Kinder, unabhängig vom Geld (gleiche Teilhabe, Gesundheit).\n\n*Jugendliche*\n- Einzelinteresse: Sie wollen selbst bestimmen, was sie spielen.\n- Gemeinwohlgrund: Es soll im Ort einen überdachten Platz geben, an dem man ohne feste Anmeldung Sport treiben kann.\n- Maßstab: offener, gleicher Zugang zu einer öffentlichen Einrichtung, auch für Nichtmitglieder.\n\n**Zu b)**\n\nErst die Zeitrechnung: 1,5 h + 1,5 h = 3 h, es gibt aber nur 2 h. Es fehlt 1 h, also können nicht beide am selben Mittwoch die Mindestzeit bekommen. Die Ablehnung der Teilung hat damit einen sachlichen Grund.\n\nBelege dafür, dass der Rat die Jugendlichen ernst genommen hat:\n1. Er hat ihren Vorschlag geprüft (die Zeiten nachgesehen) und ihn nicht einfach übergangen.\n2. Er hat ihren zweiten Vorschlag, den wöchentlichen Wechsel, beschlossen. Damit wurde der erste Entwurf (alle Mittwoche an den Verein) tatsächlich geändert.\n\n**Zu c)**\n\nNach Fraenkel steht das Gemeinwohl nicht vorher fest, sondern ergibt sich erst aus dem offenen Streit der verschiedenen Interessen, und zwar nach fairen Regeln und auf der Grundlage eines gemeinsamen Minimalkonsenses. Dass der Verein und die Jugendlichen für ihre Interessen eintreten, ist also legitim.\n\n- Einwand zum Verfahren: Der Verein durfte den ersten Entwurf mit dem Bürgermeister schreiben, die Jugendlichen haben erst später davon erfahren. Die Chancen auf Einfluss waren ungleich, auch weil eine Gruppe ohne Verein schlechter organisiert ist.\n- Vorteil der Lösung: Beide bekommen alle zwei Wochen die vollen 2 h, also mehr als die nötigen 1,5 h. Die Trainerin kann trotzdem kommen, und der offene Zugang bleibt erhalten.\n\nMein Urteil: Im Ergebnis ist ein fairer Ausgleich gelungen. Der Vorteil wiegt für mich schwerer, weil die Jugendlichen vor der Entscheidung gleich lange sprechen konnten und der Entwurf noch geändert wurde. Der ungleiche Start bleibt aber ein Mangel, und beim nächsten Mal sollten beide von Anfang an beteiligt werden.\n\nAnders würde ich urteilen, wenn der Beschluss schon vor der Sitzung festgestanden hätte, die Jugendlichen also nur zum Schein hätten reden dürfen. Dann wäre es kein fairer Ausgleich, selbst wenn am Ende zufällig ein Wechsel herauskäme. Auch wenn der Verein für seinen Wettkampf jede Woche trainieren müsste, müsste man neu abwägen, dann aber nach einem Ersatz für eine der Gruppen suchen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst.** Damit ist das Lernziel **„Einzelinteresse und Gemeinwohl abwägen“** gemeistert und gespeichert.\n\n- **a)** Du hast bei beiden Seiten den eigenen Vorteil sauber vom Gemeinwohlgrund getrennt und jeweils einen passenden Maßstab genannt.\n- **b)** Die Rechnung (3 Stunden nötig, nur 2 vorhanden) erklärt, warum die Teilung nicht ging. Prüfung und geänderter Entwurf sind zwei treffende Belege.\n- **c)** Du erklärst Fraenkel richtig, wägst Einwand und Vorteil ab und kommst zu einem eigenen Urteil. Besonders gut: Gleiche Redezeit allein genügt dir nicht, entscheidend ist, ob sich noch etwas ändern ließ.\n\n**Zum Schärfen:** Auch deine Lösung hat einen Preis, den du beim Abwägen offen nennen kannst: Jede Gruppe hat die Halle nur noch jede zweite Woche. Das trifft besonders den Verein vor dem Wettkampf.\n\n**Wie es weitergehen kann:** In diesem Kursteil sind 2 Lernkarten fällig. Danach käme **„Einen Streit im Dialog zu einer Lösung führen“**.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zu diesem Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+      "expectedStateVersion": 144,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "22e4ef25-1440-5484-ac17-915882e151a9",
+      "savedMastery": 1,
+      "stateVersion": 145,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ba111c22-0e04-59cf-8462-92303b7703b8"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 225,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht's mit den 2 fälligen Lernkarten. Du bearbeitest und bewertest sie direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit **„Einen Streit im Dialog zu einer Lösung führen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 145,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 145,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 226,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Streit im Dialog zu einer Lösung führen**\n\nDu hast Interessen und Verfahren beurteilt. Jetzt führst du selbst das Gespräch. Der Kern an einem kurzen Beispiel:\n\nEine Gruppe fordert: „Der Bus soll direkt fahren.“ Fragt jemand, *was dahintersteht*, kommt vielleicht heraus: „Die Fahrt soll höchstens 25 Minuten dauern.“ Aus einer festen Forderung wird so eine Bedingung, über die man verhandeln kann. Eine Lösung muss dabei nicht einstimmig sein, aber **mehrheitsfähig**.\n\nProbier es nun selbst:\n\n### Ein Platz für den Wochenmarkt\n\nIm erfundenen Talheim soll der Wochenmarkt umziehen. Alle Zahlen sind Modelldaten. Zur Wahl stehen der gepflasterte Kirchplatz und die Wiese am Fluss. Dort gibt es bisher keine befestigten Wege. Auf der Wiese kann die Gemeinde entweder feste Wege anlegen oder ein Dach über den Ständen bauen. Für beides zusammen fehlt das Geld. Auf dem Kirchplatz ist kein Dach möglich.\n\nIm Rat stimmen alle 13 Mitglieder ab. Mehr als die Hälfte muss zustimmen. Jede der folgenden Gruppen stimmt geschlossen ab, also mit allen ihren Stimmen gleich.\n\n- **Marktstände, 5 Sitze.** Die Gruppe will ein Dach, damit der Markt auch bei starkem Regen stattfindet. Sie akzeptiert stattdessen einen festen Boden, wenn die Gemeinde bei Regen einen nahen Saal als Ersatz bereitstellt.\n- **Zugang, 4 Sitze.** Die Gruppe stimmt nur zu, wenn Menschen mit Rollstuhl alle Stände auf festem Boden erreichen können.\n- **Flusswiese, 4 Sitze.** Die Gruppe will die Wiese für alle frei halten. Sie unterstützt den Kirchplatz.\n\nNeben dem Kirchplatz steht ein Saal mit stufenlosem Eingang. Er ist an Markttagen frei und bietet Platz für alle Stände. Die Gemeinde kann ihn ohne weitere Kosten bereitstellen. Auf der Wiese gibt es keinen solchen Saal.\n\n**a)** Eine Sprecherin berichtet nach einem Gespräch: „Wir haben uns auf die Wiese mit Dach geeinigt. Das reicht für eine Mehrheit.“ Prüfe rückwärts, welche Gruppen sie dafür gewonnen haben müsste und ob das zu deren Bedingungen passt.\n\n**b)** Schreib einen Dialog mit allen drei Gruppen. Lass eine Gruppe auf einen Einwand eingehen und ihren ersten Vorschlag ändern. Führe das Gespräch zu einer Lösung, die eine Mehrheit finden kann.\n\n**c)** Gib die erwartete Stimmenzahl für deine Lösung an. Nenne einen möglichen Nachteil deiner Lösung.\n\nDer Dialog darf knapp sein. Wenn du vorher eine ausführlichere Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 147,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ba111c22-0e04-59cf-8462-92303b7703b8"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+      "expectedStateVersion": 147,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 148
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 148,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+      "expectedStateVersion": 148,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 227,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu a) Rückwärts geprüft**\n\nMehr als die Hälfte von 13 heißt mindestens 7 Stimmen.\n\n- **Marktstände (5):** passt, sie wollen ein Dach. Allein reichen 5 aber nicht, es müsste also mindestens eine weitere Gruppe zugestimmt haben.\n- **Zugang (4):** passt nicht. Mit dem Dach ist das Geld für feste Wege weg, und die Wiese hat bisher keine. Die Bedingung \"fester Boden\" ist nicht erfüllt.\n- **Flusswiese (4):** passt nicht. Sie will die Wiese frei halten und unterstützt den Kirchplatz.\n\nMit den genannten Bedingungen kommt \"Wiese mit Dach\" nur auf 5 Stimmen. Die Behauptung der Sprecherin stimmt so nicht, außer eine Gruppe hätte ihre Bedingung geändert, und davon berichtet sie nichts.\n\n**Zu b) Dialog**\n\n**Moderation:** Marktstände, was steckt hinter eurem Wunsch nach einem Dach?\n**Marktstände:** Der Markt soll auch bei starkem Regen stattfinden, sonst fehlen uns Einnahmen. Deshalb schlagen wir die Wiese mit Dach vor.\n**Zugang:** Dann gibt es dort keine festen Wege. Mit Rollstuhl kommt man nicht zu allen Ständen, so stimmen wir nicht zu.\n**Flusswiese:** Und die Wiese soll für alle frei bleiben. Wir sind für den Kirchplatz.\n**Moderation:** Auf dem Kirchplatz geht kein Dach. Gibt es einen anderen Weg, euren Regenschutz zu sichern?\n**Marktstände:** Wenn die Gemeinde bei starkem Regen den Saal nebenan bereitstellt, ändern wir unseren Vorschlag und gehen auf den Kirchplatz.\n**Moderation:** Der Saal ist an Markttagen frei, fasst alle Stände und kostet nichts zusätzlich.\n**Zugang:** Der Kirchplatz ist gepflastert und der Saal hat einen stufenlosen Eingang. Wenn alle Stände so erreichbar sind, stimmen wir zu.\n**Flusswiese:** Wir auch.\n\n**Lösung:** Der Markt zieht auf den Kirchplatz, bei starkem Regen in den Saal.\n\n**Zu c)**\n\nStimmen: 5 + 4 + 4 = **13 von 13**, also klar über den nötigen 7.\n\nMöglicher Nachteil: Draußen gibt es kein Dach. Bei starkem Regen müssen die Stände in den Saal umziehen, das macht Aufwand, und bei plötzlichem Regen klappt das vielleicht nicht rechtzeitig. Außerdem könnte im Saal weniger Laufkundschaft vorbeikommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gemacht.** Damit ist **„Einen Streit im Dialog zu einer Lösung führen“** gemeistert und gespeichert.\n\n- **a)** Du hast die Mehrheitsschwelle bestimmt, jede Gruppe an ihrer Bedingung gemessen und die Behauptung der Sprecherin zu Recht zurückgewiesen.\n- **b)** Jede Gruppe hat eine eigene Stimme und einen Grund. Aus dem Einwand zum Rollstuhlzugang und zur freien Wiese folgt eine echte Änderung: Die Marktstände wechseln zum Kirchplatz, weil der Saal den Regenschutz sichert.\n- **c)** Stimmenzahl und Nachteile sind nachvollziehbar, besonders der plötzliche Regen.\n\n**Ein kleiner Tipp:** Lass am Schluss jede Gruppe sagen, *warum* sie mitgeht. „Wir auch.“ von der Flusswiese wird stärker mit dem Zusatz: „denn so bleibt die Wiese frei.“\n\nAls Nächstes käme die **Prüfungsaufgabe „Windräder am Hang oder am Kanal?“**, die diesen Lernabschnitt abschließt. Sie läuft wie eine Klausur: Du bearbeitest sie allein, gibst alles auf einmal ab und bekommst erst danach Rückmeldung.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Dialog?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+      "expectedStateVersion": 148,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ba111c22-0e04-59cf-8462-92303b7703b8",
+      "savedMastery": 1,
+      "stateVersion": 149,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3731b663-c870-59fc-8260-a1772c9720e6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 228,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Windräder am Hang oder am Kanal?**\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Rückmeldung bekommst du erst danach.\n\n---\n\n### Material zum erfundenen Dorf Weidenau\n\nAlle Zahlen sind Modelldaten. Eine verbindliche Regel soll festlegen, wie viele Windräder an welchem Ort gebaut werden dürfen. Darüber dürfen entweder die Stimmberechtigten selbst oder der gewählte Gemeinderat entscheiden.\n\n**Zwei Auffassungen in vereinfachter Form**\n\n- **Text Sonne:** „Wer einer Regel unterliegt, muss als Teil des Volkes selbst über sie entscheiden. Dabei sollen alle das gemeinsame Interesse suchen.“\n- **Text Wind:** „Gemeinsame Grundwerte und faire Regeln gelten von Anfang an. Erst im fairen Streit der Interessen zeigt sich, was dem Gemeinwohl dient. Gewählte Vertreter dürfen die Beiträge abwägen und entscheiden.“\n\n**Standorte und Stellungnahmen**\n\nInsgesamt sind 0 bis 3 Windräder möglich, je Standort höchstens 2. Eine Stromeinheit ist im Modell eine feste Menge Strom.\n\n| Je Windrad | Strom im Jahr | Folge |\n|---|---|---|\n| Hang | 6 Einheiten | in 1 weiteren Wohnhaus ist das Rad nachts zu hören |\n| Kanal | 4 Einheiten | der einzige Fußweg zur Schule wird beim Bau für weitere 2 Wochen gesperrt |\n\nEin Umweg zur Schule ist nur mit dem Bus möglich.\n\n- **Grundstücksbesitzerin:** „Für jedes Rad am Hang erhalte ich Pacht, also Geld für die Nutzung meines Bodens.“\n- **Schulwegverband:** „Ohne Fußweg sind alle Schulkinder auf den Bus angewiesen. Der hat zu Schulbeginn zu wenige Plätze.“\n- **Anwohner:** „Ich will nachts meine Ruhe. Wer am Hang wohnt, sollte nicht allein die dauerhaften Nachteile der Stromversorgung des ganzen Dorfes tragen.“\n\n**Bisherige Beratung**\n\nEin Ausschuss des Rates, eine kleinere Gruppe von Ratsmitgliedern, plante 2 Räder am Hang und 1 am Kanal. Nur die Grundstücksbesitzerin und der Schulwegverband waren früh eingeladen. Laut Protokoll strich der Ausschuss das Rad am Kanal, weil der Schulwegverband auf fehlende Busplätze hingewiesen hatte. Erst danach kamen die Anwohner zu Wort. Laut Protokoll beantragten sie wegen des nächtlichen Lärms, am Hang nur 1 Rad zu bauen. Der Ausschuss lehnte den Antrag ohne Begründung ab.\n\n**Entscheidung im Rat**\n\nDer Rat darf jetzt beide Standorte neu beraten. Alle Mitglieder stimmen ab. Jede Gruppe stimmt geschlossen genau dann zu, wenn ihre Bedingung erfüllt ist. Mehr als die Hälfte aller Stimmen ist nötig.\n\n| Gruppe | Sitze | Bedingung |\n|---|---|---|\n| Dorfstrom | 4 | mindestens 14 Stromeinheiten im Jahr |\n| Nachtruhe | 3 | höchstens 1 Rad am Hang |\n| Schulweg | 2 | höchstens 1 Rad am Kanal |\n\n---\n\n### Aufgaben\n\n**A.** Nimm für diesen Teil an, der Schulwegverband trägt die Anliegen der Familien vor. Eine Partei verbindet Schulweg und Stromversorgung in einem Vorschlag. Der Rat beschließt genau den Plan, den auch die Stimmberechtigten in einer Volksabstimmung wählen würden. Darf der Rat nach der jeweiligen Auffassung anstelle der Stimmberechtigten entscheiden? Welche Rolle spielt dabei das gleiche Ergebnis? Nenne beide Theorien und begründe deine Antwort mit je einer Textstelle. Vergleiche am Verband und an der Partei, wann ihr Einfluss auf den Volkswillen die Suche nach dem Gemeinwohl fördert oder erschwert. Nenne außerdem den Verfasser, an den Text Sonne anknüpft.\n\n**B.** Untersuche die drei Stellungnahmen. Benenne jeweils das Einzelinteresse, den Grund des Gemeinwohls oder beides, soweit es in der Aussage vorkommt. Begründe deine Einordnung am Wortlaut und nenne für jeden Gemeinwohlgrund einen passenden Maßstab. Formuliere zusätzlich eine Frage, mit der sich die Angabe des Schulwegverbands über den Bus prüfen ließe.\n\n**C.** Ein Ausschussmitglied sagt: „Am Ende durften alle sprechen. Damit haben wir einen fairen Ausgleich erreicht.“ Schließe zuerst von der Änderung des Plans auf den Einfluss einer Gruppe zurück und belege deinen Schluss mit dem Protokoll. Beurteile dann die Aussage mit Fraenkels Pluralismustheorie. Vergleiche, was das Protokoll über die Mitsprache des Schulwegverbands und der Anwohner belegt und was offenbleibt. Erkläre getrennt davon die Folgen des geänderten Ausschussplans für den Schulweg und die Nachtruhe. Begründe, was für dein Urteil über die Fairness der Beratung den Ausschlag gibt. Nenne zusätzlich eine konkrete Möglichkeit, die Beratung im Rat fairer zu gestalten.\n\n**D.** Schreib einen Dialog der drei Ratsgruppen. Lass jede Gruppe ihre Bedingung mit einer Folge für das Dorf begründen. Mindestens eine Gruppe soll einen Einwand einer anderen aufgreifen und ihren Vorschlag ändern. Führe das Gespräch zu einem konkreten, mehrheitsfähigen Plan. Zeige mit der jährlichen Strommenge und den Stimmen der Gruppen, warum er eine Mehrheit findet. Nenne am Ende einen Nachteil des gewählten Plans."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3731b663-c870-59fc-8260-a1772c9720e6",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 150
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 150,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3731b663-c870-59fc-8260-a1772c9720e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3731b663-c870-59fc-8260-a1772c9720e6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 229,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu A**\n\n- **Text Sonne** ist die identitäre Demokratietheorie und knüpft an **Rousseau** an. Danach darf der Rat **nicht** anstelle der Stimmberechtigten entscheiden. Textstelle: „Wer einer Regel unterliegt, muss als Teil des Volkes selbst über sie entscheiden.“ Das gleiche Ergebnis ändert daran nichts, weil es darauf ankommt, *wer* entscheidet.\n- **Text Wind** ist die Pluralismustheorie von **Fraenkel**. Danach **darf** der Rat entscheiden: „Gewählte Vertreter dürfen die Beiträge abwägen und entscheiden.“ Auch hier ist das gleiche Ergebnis nicht ausschlaggebend. Die Entscheidung ist durch die Wahl der Vertreter und das faire Verfahren gerechtfertigt, sie müsste nicht mit einer Volksabstimmung übereinstimmen.\n\n**Verband und Partei:** Der Verband bündelt vor allem *ein* Anliegen (Schulweg der Familien), die Partei verbindet mehrere (Schulweg und Strom).\n- Fördernd ist das, weil der Verband auf ein Problem aufmerksam macht, das sonst übersehen würde, und die Partei schon einen Ausgleich vorbereitet.\n- Erschwerend ist es, wenn der Verband sein Anliegen als das Interesse aller ausgibt oder mehr Zugang hat als andere, oder wenn die Partei Betroffene wie die Anwohner in ihrem Paket übergeht und geschlossen abstimmen lässt.\n- Für Fraenkel gehören beide notwendig zur Willensbildung, solange der Streit fair ist. Rousseau sieht solche Teilgruppen kritisch, weil sie den Blick vom gemeinsamen Interesse auf Sonderinteressen lenken.\n\n**Zu B**\n\n- **Grundstücksbesitzerin:** nur Einzelinteresse. „erhalte **ich** Pacht, also Geld“ nennt allein ihren Vorteil.\n- **Schulwegverband:** Gemeinwohlgrund. „**alle Schulkinder**“ und „zu wenige Plätze“ betreffen eine ganze Gruppe. Ein eigener Vorteil des Verbands wird nicht genannt. Maßstab: sicherer und gleicher Zugang zur Schule.\n- **Anwohner:** beides. Einzelinteresse: „**Ich** will nachts **meine** Ruhe.“ Gemeinwohlgrund: Wer am Hang wohnt, soll nicht allein die Nachteile „des **ganzen Dorfes**“ tragen. Maßstab: faire Verteilung der Lasten.\n\n**Prüffrage:** Wie viele Kinder müssten während der Sperrung zu Schulbeginn den Bus nehmen, und wie viele freie Plätze hat er dann (Zählung und Auskunft des Busbetriebs)?\n\n**Zu C**\n\n**Rückschluss:** Der Plan wurde von 2 Hang + 1 Kanal auf 2 Hang + 0 Kanal geändert. Laut Protokoll geschah das, „weil der Schulwegverband auf fehlende Busplätze hingewiesen hatte“. Der Verband hatte also Einfluss.\n\n**Vergleich:**\n- Belegt ist: Der Verband war früh eingeladen und sein Hinweis hat den Plan geändert. Die Anwohner kamen erst danach zu Wort, ihr Antrag wurde ohne Begründung abgelehnt.\n- Offen bleibt: ob der Ausschuss den Antrag trotzdem intern abgewogen hat, welche Gründe er hatte und wie lange beide jeweils sprechen konnten.\n\n**Folgen der Änderung:**\n- Schulweg: Das Kanalrad entfällt, also gibt es auch die weiteren 2 Wochen Sperrung nicht.\n- Nachtruhe: Es bleibt bei 2 Rädern am Hang, also 2 weiteren Wohnhäusern mit Lärm. Für die Anwohner wird nichts besser.\n- Nebenbei sinkt der Strom von 16 auf 12 Einheiten.\n\n**Urteil:** „Alle durften sprechen“ reicht nach Fraenkel nicht. Der Streit muss nach fairen Regeln laufen, mit einer echten Chance auf Einfluss. Das war hier nicht gesichert. Den Ausschlag gibt für mich, dass die Anwohner erst nach der ersten Änderung gehört wurden und keine Begründung bekamen. Dass ihr Antrag abgelehnt wurde, wäre allein noch nicht unfair. Weil der Rat neu berät, kann der Mangel noch behoben werden.\n\n**Vorschlag:** Alle drei Anliegen werden vor einem neuen Entwurf mit gleicher Redezeit gehört, und der Rat begründet schriftlich, warum er einen Antrag annimmt oder ablehnt.\n\n**Zu D**\n\nRechnung: 4 + 3 + 2 = 9 Sitze, für die Mehrheit braucht man mindestens 5.\n\n**Dorfstrom:** Wir brauchen mindestens 14 Einheiten, damit das Dorf genug eigenen Strom hat.\n**Nachtruhe:** Höchstens 1 Rad am Hang, sonst hört man in einem zusätzlichen Haus nachts den Lärm.\n**Schulweg:** Höchstens 1 Rad am Kanal, sonst ist der Fußweg länger gesperrt und der Bus reicht nicht.\n**Nachtruhe:** Dann schlage ich 1 am Hang und 1 am Kanal vor.\n**Dorfstrom:** Das sind nur 6 + 4 = 10 Einheiten. Wir schlagen 2 am Hang und 1 am Kanal vor.\n**Nachtruhe:** Damit tragen wieder die Hangbewohner die Last.\n**Dorfstrom:** Den Einwand nehme ich auf. Wir ändern auf 1 am Hang und 2 am Kanal. Das sind 6 + 8 = 14 Einheiten.\n**Schulweg:** Dann wird der Weg beim Bau länger gesperrt, und die Kinder kommen nicht sicher zur Schule. Dem stimmen wir nicht zu.\n**Dorfstrom:** Wir beantragen zusätzlich, vor Baubeginn zu prüfen, ob während der Sperrung ein zweiter Bus fahren kann oder in den Ferien gebaut werden kann.\n**Nachtruhe:** Dem Plan stimmen wir zu, weil nur in einem weiteren Haus der Lärm zu hören ist.\n**Schulweg:** Wir lehnen trotzdem ab, denn zugesagt ist noch nichts.\n\n**Plan:** 1 Rad am Hang, 2 am Kanal (3 Räder, also zulässig).\n**Strom:** 1 · 6 + 2 · 4 = **14 Einheiten** pro Jahr.\n**Stimmen:** Dorfstrom 4 + Nachtruhe 3 = **7 von 9**, also Mehrheit. Schulweg 2 dagegen.\n\nEine Lösung für alle gibt es nicht: Mit höchstens 1 Rad je Standort kommt man nur auf 10 Einheiten.\n\n**Nachteil:** Zwei Kanalräder bedeuten, wenn die 2 Wochen je Rad gelten, bis zu 4 zusätzliche Wochen Sperrung. Die Schulkinder tragen dann die Last, und der zweite Bus ist noch nicht gesichert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nNötig waren 10 Punkte. Die Prüfung **„Windräder am Hang oder am Kanal?“** ist damit gemeistert und gespeichert.\n\n**A – Demokratietheorien: 3/3**\nBeide Theorien sind richtig zugeordnet, mit Textstelle und Rousseau. Du hast klar erkannt, dass das gleiche Ergebnis nicht entscheidet. Verband und Partei hast du auch auf fördernde und erschwerende Wirkungen hin verglichen.\n\n**B – Stellungnahmen: 3/3**\nDie Trennung am Wortlaut („ich“, „meine“, „des ganzen Dorfes“) ist sehr sauber. Beide Maßstäbe passen, und deine Prüffrage lässt sich tatsächlich beantworten.\n\n**C – Fairness der Beratung: 3/3**\nDu belegst den Einfluss des Verbands mit dem Protokoll, trennst Belegtes von Offenem und unterscheidest die Folgen des Plans vom Verfahren. Dazu kommt ein konkreter Verbesserungsvorschlag.\n\n**D – Dialog: 3/3**\nAlle Gruppen begründen ihre Bedingung, ein Einwand führt zu einer Änderung, und die Mehrheit ist belegt (14 Einheiten, 7 von 9 Stimmen). Auch den Nachteil benennst du offen.\n\n**Vergleich mit der Musterlösung**\n- Sie kommt in D zum selben Plan: 1 Rad am Hang, 2 am Kanal.\n- Andere Mehrheiten wären ebenfalls möglich: 2 Räder am Hang und 1 am Kanal mit Dorfstrom und Schulweg (6 Stimmen), oder gar keine Windräder mit Nachtruhe und Schulweg (5 Stimmen).\n- In C lässt sie neben „unfair“ auch ein offenes Urteil gelten, weil nicht belegt ist, ob der Einwand der Anwohner geprüft wurde.\n\n**Ein Tipp zum Schärfen:** In D hätte „damit das Dorf genug eigenen Strom hat“ konkreter sein können. Was passiert im Dorf, wenn weniger als 14 Einheiten erzeugt werden?\n\nAls Nächstes käme **„Form, Prozess und Inhalt der Politik unterscheiden“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3731b663-c870-59fc-8260-a1772c9720e6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3731b663-c870-59fc-8260-a1772c9720e6",
+      "expectedStateVersion": 150,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3731b663-c870-59fc-8260-a1772c9720e6",
+      "savedMastery": 1,
+      "stateVersion": 151,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "36ce46a9-06ea-50c8-9f88-1ee666ec015f"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 28.4
+   }
+  },
+  {
+   "index": 230,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Form, Prozess und Inhalt der Politik unterscheiden**\n\nDenselben politischen Streit kannst du mit drei Fragen untersuchen. Als Beispiel dient ein erfundenes Gesetz zum Verbot nächtlicher Lieferungen:\n\n| Begriff | Frage | Beispiel |\n|---|---|---|\n| **Polity** (Form) | Wer darf was entscheiden? | Die Länderkammer muss dem Gesetz zustimmen. |\n| **Politics** (Prozess) | Wer setzt sich wofür ein? | Landesregierungen drohen mit einem Nein, um eine Ausnahme zu erreichen. |\n| **Policy** (Inhalt) | Was soll gelten? | Nachts darf nur noch in geschlossenen Hallen entladen werden. |\n\nDie drei wirken aufeinander: Das Zustimmungsrecht gibt ein Druckmittel, und der geänderte Inhalt schafft neue Mehrheiten.\n\nJetzt du, an einem neuen Fall:\n\n### Wem gehört der Platz am Fluss?\n\nIn einer erfundenen Stadt will der Stadtrat den Platz am Fluss dauerhaft für Autos sperren. Dort sollen Bänke und Spielgeräte stehen.\n\nNach den Regeln der Stadt kann die Bevölkerung mit genügend Unterschriften eine Abstimmung über den Plan verlangen. Dann entscheiden die Stimmberechtigten anstelle des Rates über den ganzen Plan. Der Rat darf ihn vor der Abstimmung noch ändern.\n\nEin Zusammenschluss von Marktständen sammelt genügend Unterschriften. Die Sprecherin erklärt, ohne Zufahrt könnten die Händler ihre schweren Waren kaum zum Markt bringen. Eine Spielplatzinitiative wirbt für die Sperrung. Sie will verhindern, dass Autos zwischen spielenden Kindern fahren.\n\nDer Rat erlaubt daraufhin die Zufahrt an Markttagen vor Öffnung des Spielplatzes. In der Begründung nennt er die Schwierigkeiten beim Transport der Waren. Beide Gruppen werben nun für den geänderten Plan. Bei der Abstimmung stimmt die Mehrheit dafür.\n\n**a)** Nenne je eine Angabe zur Polity, zur Politics und zur Policy. Begründe jede Zuordnung mit der passenden Frage aus der Lektion.\n\n**b)** Erkläre, wie die Unterschriften den weiteren Entscheidungsweg verändert haben und wie die Änderung am Plan auf den Streit zurückgewirkt hat.\n\n**c)** Ein Ratsmitglied sagt: „Die Marktstände haben die Zufahrt beschlossen. Das sieht man doch an der Begründung.“ Prüfe die Aussage. Unterscheide dabei den Einfluss auf den Text von der Entscheidung über ihn.\n\n**d)** Stell dir vor, der geänderte Plan wäre bei der Abstimmung gescheitert. Welche Aussage über den Einfluss der Marktstände auf den Text wäre immer noch belegt? Welche Aussage über den Grund der Niederlage könntest du ohne weitere Angaben nicht treffen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+      "expectedStateVersion": 151,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 152
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 152,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0f69c92-efa1-57c0-bd97-bd2d91bcd4c4"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+      "expectedStateVersion": 152,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36ce46a9-06ea-50c8-9f88-1ee666ec015f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.7
+   }
+  }
+ ]
+}

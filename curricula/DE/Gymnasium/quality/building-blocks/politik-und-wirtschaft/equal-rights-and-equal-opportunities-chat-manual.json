@@ -1,0 +1,1274 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ff161ce7-4f73-535d-bd0f-f5c31103285c",
+ "label": "equal-rights-and-equal-opportunities",
+ "title": "Gleiche Rechte und gleiche Chancen",
+ "taskId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+ "contentSha256": "sha256:8c25b70c3bd40ec057faee083305b0d646ff6ea57edd4ec3172519e2140ef79b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/manual/walk-manual-transcript-159.json",
+   "finalSha256": "sha256:b8fb9d801a1ec7de0a04f2647f86894436dee26d4d121dee91b1f1cda22e4fd6",
+   "sha256": "sha256:47e187a6eb5164ff65ec0722bbb433e6bf41c29854708cabf382023e58c6d388",
+   "bytes": 618413,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+     "completed": true,
+     "turn": 36,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+     "completed": true,
+     "turn": 42,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+     "completed": true,
+     "turn": 45,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 39,
+   "conversation": 5,
+   "stoppedAtGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 40,
+   "newLearningSession": true,
+   "resumedAtGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ca8c08481b6e003a7e03d06af95855be020ceb07495d5e5e0d292422821a55f",
+    "rubricRevision": "sha256:21d222cf226aab5d3fffa6efc413db836c44986be12f0aae6b985fe98567d02a",
+    "fingerprint": "sha256:e3ae88268bbdf298cf8201b4fc48d99434d7a924f5110707933ed4ef78b24411",
+    "passedAt": "2027-01-01T11:27:53.575318Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 46,
+   "taskCoverage": 1,
+   "handedInTurn": 47,
+   "evaluatedInTurn": 47,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 47,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 47,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ca8c08481b6e003a7e03d06af95855be020ceb07495d5e5e0d292422821a55f",
+    "rubricRevision": "sha256:21d222cf226aab5d3fffa6efc413db836c44986be12f0aae6b985fe98567d02a",
+    "fingerprint": "sha256:e3ae88268bbdf298cf8201b4fc48d99434d7a924f5110707933ed4ef78b24411",
+    "passedAt": "2027-01-01T11:27:53.575318Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+   "toTitle": "Aufgaben gesellschaftlicher Institutionen erklären",
+   "to": {
+    "block": "recognising-social-change",
+    "unitId": "dcbe42c2-4ead-50db-bbc7-8babfc791828"
+   },
+   "turn": 48,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 43,
+   "goalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 46,
+   "goalId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 48,
+   "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:24:20.844Z",
+   "endedAt": "2027-01-01T11:25:30.437Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:25:31.208Z",
+   "endedAt": "2027-01-01T11:28:12.629Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0e270b78-4e42-503ab-ffb8-e1d02c175f53": "Geschlechterrollen im Wandel untersuchen",
+  "57eb470b-04d8-5e69a-e26a-54d41ca0e721": "Benachteiligung im Berufsleben untersuchen",
+  "deabe52e-f50e-51756-5e79-08cb323d1715": "Schutz vor Diskriminierung beurteilen",
+  "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c": "Wer übernimmt die Schichtleitung in der städtischen Werkstatt?",
+  "af5870d3-ceb7-59cb-a038-ee9f273f9847": "Aufgaben gesellschaftlicher Institutionen erklären",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21": "Mit einer Theorie des Wertewandels erklären"
+ },
+ "cost": {
+  "coachUsd": 0.984,
+  "learnerUsd": 0.1423,
+  "totalUsd": 1.1263
+ },
+ "startedAt": "2027-01-01T11:24:20.844Z",
+ "finishedAt": "2027-01-01T11:28:12.629Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Geschlechterrollen im Wandel untersuchen**\n\nVorweg: **2 Lernkarten** dieser Einheit sind fällig. Du kannst mit ihnen beginnen oder direkt ins Thema einsteigen.\n\n**Die Frage zum Einstieg:** Wen ruft die Schule an, wenn ein Kind krank wird?\n\nIn einer erfundenen Stadt steht auf den alten Anmeldebögen ganz oben „Telefonnummer der Mutter“. Die Schulzeitung hat Eltern aus verschiedenen Zeiten befragt:\n\n| Ausgabe | Mutter | Vater |\n|---|---|---|\n| **2001** | „Ich holte Jule ab. Meine Kollegin übernahm dann meine Kundengespräche.“ | „Ich fuhr auch an solchen Tagen zu Kunden. Im Büro wusste man, dass meine Frau das regelt.“ |\n| **2025** (andere Familie) | „Wenn ich einen Kunden besuche, holt mein Mann unseren Sohn ab.“ | „Wir wechseln uns ab. Manchmal übernimmt meine Kollegin meine Termine.“ |\n\nWie möchtest du weitermachen?\n1. **Lernkarten** üben\n2. **Gleich loslegen:** Was hat sich zwischen den beiden Berichten verändert, und wem hilft oder schadet der Eintrag „Telefonnummer der Mutter“?\n3. **Erst eine Erklärung** bekommen, was ein Geschlechterrollenbild ist und wie es wirkt"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57eb470b-04d8-5e69a-e26a-54d41ca0e721"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschlechterrollen im Wandel untersuchen\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** 2 Lernkarten dieser Einheit sind fällig.\n2. **Mit dem Lernziel weitermachen:** Wir schauen uns an, wie sich die Aufgaben von Frauen und Männern in Familie und Beruf verändert haben. Los geht es mit der Frage, wen die Schule anruft, wenn ein Kind krank wird."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57eb470b-04d8-5e69a-e26a-54d41ca0e721"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir ins Thema ein. Das Beispiel ist erfunden: In einer Stadt steht auf den alten Anmeldebögen der Schule ganz oben **„Telefonnummer der Mutter“**. Die Schulzeitung hat Eltern gefragt, wer sich um ein krankes Kind kümmert:\n\n| Ausgabe | Mutter | Vater |\n|---|---|---|\n| 2001 | „Ich holte Jule ab. Meine Kollegin übernahm dann meine Kundengespräche.“ | „Ich fuhr auch an solchen Tagen zu Kunden. Im Büro wusste man, dass meine Frau das regelt.“ |\n| 2025 (eine andere Familie) | „Wenn ich einen Kunden besuche, holt mein Mann unseren Sohn ab.“ | „Wir wechseln uns ab. Manchmal übernimmt meine Kollegin meine Termine.“ |\n\nDahinter steckt ein **Geschlechterrollenbild**, also eine Vorstellung davon, welche Aufgaben Frauen oder Männer übernehmen sollen.\n\n**Was meinst du:** Was hat sich zwischen den beiden Berichten bei der Aufgabenteilung verändert? Und inwiefern hilft das alte Formular dem Schulbüro, engt aber zugleich die Eltern ein?\n\nSchreib einfach deine erste Idee auf. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: 2001 hat fast nur die Mutter das kranke Kind abgeholt und ihre Arbeit dafür abgegeben, während der Vater weitergearbeitet hat, 2025 wechseln sich beide ab und auch beim Vater springt mal eine Kollegin ein (wobei es zwei verschiedene Familien sind, also beweist das noch keinen allgemeinen Wandel). Das Formular hilft dem Büro, weil es sofort weiß, wen es anrufen soll, aber es legt die Eltern darauf fest, dass die Mutter zuständig ist, auch wenn eigentlich der Vater besser Zeit hätte.",
+   "coach": [
+    "Das ist eine starke erste Idee. Du hast den Unterschied in Familie und Beruf benannt und die Grenze der Quellen gleich mitgedacht: Zwei Familien belegen noch keinen allgemeinen Wandel. Auch beim Formular hast du beide Seiten erfasst, Orientierung und Einengung.\n\nOffen ist noch, wie **Politik** solche Rollenbilder beeinflussen kann. Probier das an einem neuen, ebenfalls erfundenen Fall aus:\n\n**Wer führt den Hofladen?**\n\n**Brief einer Landwirtin an ihre Schwester, 1986:**\n„Seit Schwiegervater täglich Hilfe braucht, koche ich für ihn und begleite ihn zum Arzt. Mein Mann hat die Leitung unseres Hofladens übernommen. Ich hatte die Lieferanten gerade erst für unsere neuen Waren gewonnen. Aber bei uns im Dorf erwartet man von der Schwiegertochter, dass sie sich kümmert.“\n\n**Gespräch eines Dorfmuseums mit einem Landwirt, 2024:**\n„Meine Frau verhandelt mit den Lieferanten und leitet den Laden. Ich arbeite auf dem Feld. An den Tagen, an denen meine Mutter zu Hause Hilfe braucht, bleibe ich bei ihr. Dann übernimmt mein Bruder die Feldarbeit. Früher hätte ich mich kaum getraut, ihn darum zu bitten.“\n\nSeit 2019 bezahlt die Gemeinde einen Dienst, der ältere Menschen an einigen Wochentagen zu Hause versorgt. Der Landwirt sagt, dass seine Mutter diesen Dienst nutzt.\n\n**Deine Aufgabe:** Erkläre in zwei Schritten, wie der Beschluss der Gemeinde dazu beitragen kann, dass sich die Vorstellung von der Aufgabe einer Schwiegertochter ändert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Schritt 1:** Die Gemeinde bezahlt den Dienst, der die Mutter an einigen Wochentagen versorgt. Dadurch muss die Familie weniger Pflege selbst übernehmen, und die Schwiegertochter (oder wer sonst zuständig wäre) hat mehr Zeit, zum Beispiel für die Leitung des Hofladens.\n\n**Schritt 2:** Wenn man im Dorf dann öfter sieht, dass eine Schwiegertochter den Laden führt und Pflege von einem Dienst, vom Sohn oder von anderen übernommen wird, wirkt das mit der Zeit normaler. Die Erwartung „die Schwiegertochter kümmert sich“ kann so schwächer werden.\n\nIch würde aber nur „kann“ sagen: Der Dienst kommt nur an einigen Tagen, und aus den zwei Quellen weiß man nicht, ob der Beschluss wirklich der Grund für die Veränderung ist. Es sind wieder zwei verschiedene Höfe bzw. Personen, und zwischen 1986 und 2024 kann sich auch sonst viel geändert haben.",
+   "coach": [
+    "Sehr gut erklärt. Deine zwei Schritte bilden eine saubere Kette: Der bezahlte Dienst entlastet die Familie, und wenn eine andere Arbeitsteilung sichtbar wird, kann sich die Erwartung an die Schwiegertochter abschwächen. Auch dein „kann“ ist richtig begründet, denn die Quellen belegen nicht, dass der Beschluss die Ursache der Veränderung war.\n\n**„Geschlechterrollen im Wandel untersuchen“ hast du damit nach meiner Einschätzung erreicht, und das ist gespeichert.**\n\nAls Nächstes sind 2 Lernkarten dieser Einheit fällig. Danach kann es mit „Benachteiligung im Berufsleben untersuchen“ weitergehen. Ist es für dich in Ordnung, mit den Karten weiterzumachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e270b78-4e42-503ab-ffb8-e1d02c175f53",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "57eb470b-04d8-5e69a-e26a-54d41ca0e721"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib einfach „weiter“, dann machen wir mit „Benachteiligung im Berufsleben untersuchen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "ff161ce7-4f73-535d-bd0f-f5c31103285c",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Benachteiligung im Berufsleben untersuchen\n\nDer Fall ist erfunden: In einer Druckerei will Daria lernen, wie man eine neue Maschine einrichtet. Der Meister sagt: **„Zum Lehrgang schicke ich nur Männer.“**\n\nNach einem Protest zieht er den Satz zurück. Jetzt darf mitfahren, **wer schon in der Nachtschicht gearbeitet hat**. Für die Nachtschicht hat er bisher nur Männer eingeteilt. Tagsüber und nachts werden dieselben Maschinen eingerichtet, und Daria kann das längst.\n\n**Deine erste Einschätzung:** Hat Daria mit der neuen Regel eine faire Chance? Worin unterscheidet sich die Benachteiligung vorher und nachher?\n\nWenn dir das noch neu ist, erkläre ich es dir auch gern zuerst. Außerdem ist noch 1 Lernkarte dieser Einheit fällig, falls du sie vorher machen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57eb470b-04d8-5e69a-e26a-54d41ca0e721"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "deabe52e-f50e-51756-5e79-08cb323d1715"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Benachteiligung im Berufsleben untersuchen\n\nIn dieser Einheit ist außerdem **1 Lernkarte fällig**. Du kannst zuerst die Karte üben oder direkt mit dem Lernziel weitermachen.\n\nFür das Lernziel hier der Einstieg mit einem erfundenen Fall:\n\n> In einer Druckerei will Daria lernen, eine neue Maschine einzurichten. Der Meister sagt: „Zum Lehrgang schicke ich nur Männer.“ Nach einem Protest zieht er den Satz zurück. Jetzt darf mitfahren, wer schon in der Nachtschicht gearbeitet hat. Bisher hat er nur Männer für die Nachtschicht eingeteilt. Tagsüber und nachts werden dieselben Maschinen eingerichtet, und Daria kann das längst.\n\n**Hat Daria mit der neuen Regel eine faire Chance? Was hat sich gegenüber dem ersten Satz geändert und was nicht?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "deabe52e-f50e-51756-5e79-08cb323d1715"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich finde, sie hat keine faire Chance. Der offene Satz „nur Männer“ ist zwar weg, aber die neue Regel wirkt genauso, weil bisher nur Männer in der Nachtschicht waren. Und die Nachtschicht sagt nichts darüber, ob jemand die Maschine einrichten kann, denn Daria kann das ja längst.",
+   "coach": [
+    "Ja, das stimmt, und du begründest es gut. Der offene Ausschluss ist weg, aber er wirkt über die Vorgeschichte weiter. Das nennt man **verdeckte Benachteiligung**. Du hast auch den entscheidenden Punkt geprüft: Die verlangte Erfahrung ist für die Aufgabe nicht nötig.\n\nJetzt geht es darum, welche **Maßnahme** an der Ursache ansetzt und welcher **Vorstellung von Gerechtigkeit** sie folgt. Dafür ein neuer, erfundener Fall:\n\n> Ein Betrieb baut Musikinstrumente. Für die Kundenberatung muss man die Instrumente genau kennen und verständlich erklären können, wie sie funktionieren.\n>\n> Früher sagte die Verkaufsleiterin zu Männern aus der Werkstatt: „Für die Beratung nehme ich nur Frauen.“ Heute dürfen sich alle bewerben. Am Ende jedes Gesprächs fragt sie aber die bisherige Beratungsgruppe: „Wen kennt ihr schon gut genug, um ihm oder ihr Kunden anzuvertrauen?“\n>\n> Die Gruppe lernt neue Beschäftigte fast nur beim Mittagessen kennen. Alle Frauen aus der Werkstatt essen zur selben Zeit wie die Gruppe. Fast alle Männer haben wegen der bisherigen Arbeitseinteilung erst später Pause. Über die Kenntnisse der einzelnen Personen weiß man noch nichts.\n\nDrei Vorschläge stehen zur Wahl:\n\n- **Vorführung:** Alle dürfen dasselbe Instrument erklären. Wer die wenigsten Fehler macht und am verständlichsten erklärt, bekommt die Stelle. Die bisherige Frage entfällt.\n- **Treffen:** Vor der Entscheidung stellt der Betrieb alle Bewerberinnen und Bewerber für ein gleich langes Gespräch mit der Beratungsgruppe von der Arbeit frei. Die bisherige Frage bleibt.\n- **Hilfe:** Wer sich die Fahrt zu einem auswärtigen Beratungskurs sonst nicht leisten kann, bekommt sie bezahlt. Die Auswahl im Betrieb bleibt unverändert.\n\n**Deine Aufgaben:**\n\n1. Wodurch werden die Männer heute benachteiligt?\n2. Welchem Maßstab folgt jeder Vorschlag am deutlichsten: **Leistung, Bedarf oder gleiche Chancen**? Begründe jeweils kurz, nach welcher Regel hier etwas verteilt wird.\n3. Was beseitigt die Ursache besser, das **Treffen** oder die **Vorführung**? Begründe und nenne auch einen Vorteil des anderen Vorschlags."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wodurch werden die Männer benachteiligt?**\nNicht mehr durch ein offenes Verbot, sondern verdeckt durch die Frage an die Beratungsgruppe. Wer „gut genug bekannt“ ist, hängt vor allem vom Mittagessen ab, und fast alle Männer haben wegen der Arbeitseinteilung später Pause. Sie haben also weniger Gelegenheit, bekannt zu werden. Das sagt aber nichts darüber, ob sie die Instrumente kennen und erklären können.\n\n**2. Maßstäbe**\n- **Vorführung: Leistung.** Die Stelle bekommt, wer beim Erklären am besten abschneidet.\n- **Treffen: gleiche Chancen.** Alle bekommen gleich viel bezahlte Zeit, um die Gruppe kennenzulernen, unabhängig von ihrer Pause.\n- **Hilfe: Bedarf.** Das Geld für die Fahrt bekommt nur, wer sie sich sonst nicht leisten kann.\n\n**3. Treffen oder Vorführung?**\nIch finde, die Vorführung beseitigt die Ursache besser. Die Frage nach der Bekanntheit fällt ganz weg, und damit spielt die Pausenzeit keine Rolle mehr. Außerdem wird genau das geprüft, was man für die Beratung braucht. Beim Treffen bleibt die Frage, und ein einziges Gespräch gleicht wahrscheinlich nicht aus, dass die Frauen die Gruppe schon lange vom Mittagessen kennen.\n\nEin Vorteil des Treffens ist, dass die Gruppe auch Dinge mitbekommen kann, die eine einzelne Vorführung nicht zeigt, zum Beispiel wie jemand auf Fragen eingeht oder ob man gut zusammenarbeiten kann. An einem schlechten Tag bei der Vorführung hängt dann nicht alles.",
+   "coach": [
+    "**Das hast du richtig gelöst, und das Lernziel „Benachteiligung im Berufsleben untersuchen“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Verdeckte Benachteiligung:** Du hast die Kette vollständig erklärt: Arbeitseinteilung, spätere Pause, weniger Bekanntheit, schlechtere Chance auf eine Empfehlung.\n- **Maßstäbe:** Alle drei stimmen, jeweils mit der passenden Verteilungsregel.\n- **Ursache:** Dein Urteil für die Vorführung überzeugt, weil sie die Bekanntheitsfrage abschafft und das prüft, was für die Beratung nötig ist.\n\nEin Hinweis zum Vorteil des Treffens: Dein Argument, dass nicht alles an einem Tag hängt, trägt. Bei „gut zusammenarbeiten“ wäre ich vorsichtiger, denn im Fall werden nur Instrumentenkenntnis und verständliches Erklären verlangt.\n\nVon deinen Lernkarten dieser Einheit ist **1 fällig**. Die kannst du zuerst üben, danach käme **„Schutz vor Diskriminierung beurteilen“**.\n\nIst das Weitermachen für dich in Ordnung, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "57eb470b-04d8-5e69a-e26a-54d41ca0e721",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "deabe52e-f50e-51756-5e79-08cb323d1715"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schutz vor Diskriminierung beurteilen\n\nEben ging es um Benachteiligung im Beruf. Jetzt fragst du, wie man Betroffene **schützen** kann und was Recht, Bildung und Zivilcourage dabei jeweils leisten.\n\nEin erfundener Fall zum Einstieg:\n\n> Bei einer städtischen Jugendversammlung gibt es Streit um die wenigen Plätze im Musikraum. Plätze fehlen, weil die Stadt einen Raum wegen eines Wasserschadens gesperrt hat. Trotzdem behauptet ein Mitglied des Vorbereitungsteams, die jüdischen Jugendlichen seien schuld. Daraufhin streicht der städtische Versammlungsleiter Rahel, die jüdisch ist, von der Redeliste. Mit der Vergabe der Plätze hatte sie nichts zu tun.\n\n**Was würdest du tun, um Rahel zu schützen, und warum glaubst du, dass gerade sie den Ärger abbekommt?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung zu den Begriffen und den drei Möglichkeiten möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "af5870d3-ceb7-59cb-a038-ee9f273f9847"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sofort widersprechen und sagen, dass Rahel wieder auf die Redeliste gehört, weil sie mit der Platzvergabe nichts zu tun hat, und ich würde danach zu ihr gehen und sie fragen, was sie möchte. Sie bekommt den Ärger wohl ab, weil sie als Sündenbock herhalten muss: Die Plätze fehlen wegen des Wasserschadens, aber die Schuld wird einer Gruppe zugeschoben, gegen die es alte antisemitische Vorurteile gibt.",
+   "coach": [
+    "Da liegst du richtig. Du erklärst Rahels Lage mit dem **Sündenbock**: Die wirkliche Ursache ist der Wasserschaden, die Schuld wird aber auf eine Gruppe geschoben, gegen die es alte antisemitische Vorurteile gibt. Und dein Vorgehen ist **Zivilcourage**. Gut finde ich, dass du Rahel danach fragst, was sie möchte, statt nur für sie zu entscheiden.\n\nOffen ist noch, welche Folgen so eine Benachteiligung hat und was außer Zivilcourage auch **Recht** und **Bildung** leisten können. Dafür ein zweiter, erfundener Fall:\n\n> Ein städtisches Jugendhaus vergibt Plätze für einen Tonkurs. Wer den Einführungskurs abgeschlossen hat, darf sich anmelden. Die Plätze werden in der Reihenfolge der Anmeldung vergeben.\n>\n> Samir hat den Einführungskurs abgeschlossen und dort alle Anweisungen richtig umgesetzt. Als er sich anmeldet, ist noch ein Platz frei. Eine Mitarbeiterin sagt wegen seiner Hautfarbe: „Der kommt bestimmt von woanders und versteht unsere Anweisungen nicht.“ Sie gibt den Platz einer später angemeldeten Person.\n>\n> Ein Kollege hat die Bemerkung gehört. Er erzählt später, die Mitarbeiterin habe diesen Satz in ihrer Ausbildung oft von ihrem damaligen Vorgesetzten gehört. Er selbst hat Angst, dass sie künftig keine Dienste mehr mit ihm tauscht, wenn er widerspricht.\n>\n> Der Kurs beginnt morgen. Die Hausleitung kann die Liste heute noch berichtigen.\n\n**Deine Aufgaben:**\n\n1. Woran erkennst du Rassismus? Unterscheide, woher das Vorurteil kommen könnte und wodurch Samir den Platz verliert.\n2. Nenne eine sichere und eine mögliche weitere Folge für Samir.\n3. Was können jeweils erreicht werden durch ein Eingreifen des Kollegen, eine Entscheidung der Hausleitung nach Artikel 3 Absatz 1 Grundgesetz („Alle Menschen sind vor dem Gesetz gleich.“) und eine Fortbildung des Teams? Nenne auch jeweils eine Grenze.\n4. Die Hausleitung schlägt vor, nur die nächste Fortbildung abzuwarten. Beurteile das und begründe mit dem Gleichheitsgebot, was heute geschehen soll. Denk dabei auch an die später angemeldete Person."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Woran erkenne ich Rassismus?**\nDie Mitarbeiterin schließt von Samirs Hautfarbe darauf, dass er „von woanders“ kommt und die Anweisungen nicht versteht. Sie schaut nicht darauf, was er wirklich kann, obwohl er im Einführungskurs alles richtig umgesetzt hat.\n- **Woher das Vorurteil kommen könnte:** Vielleicht hat sie es in der Ausbildung von ihrem Vorgesetzten übernommen, weil sie den Satz dort oft gehört hat. Das weiß man nur aus der Erzählung des Kollegen, und es entschuldigt sie nicht.\n- **Wodurch er den Platz verliert:** durch ihre Entscheidung, den Platz entgegen der Reihenfolge an eine später angemeldete Person zu geben. Das Vorurteil allein nimmt ihm noch nichts weg, erst die Handlung.\n\n**2. Folgen**\n- **Sicher:** Er hat den Platz im Moment nicht und kann so morgen nicht am Kurs teilnehmen, wenn nichts geändert wird.\n- **Möglich:** Er fühlt sich abgewertet und meldet sich nicht mehr im Jugendhaus an.\n\n**3. Was kann was erreichen?**\n- **Kollege:** Er kann sofort widersprechen, der Hausleitung berichten, was er gehört hat, und Samir unterstützen. Grenze: Er kann die Liste nicht selbst verbindlich ändern und riskiert, dass sie keine Dienste mehr mit ihm tauscht.\n- **Hausleitung mit Art. 3 Abs. 1:** Das städtische Jugendhaus ist an das Grundgesetz gebunden. Die Leitung kann die Liste berichtigen und die Regel für alle gleich anwenden, sodass Samir den Platz bekommt. Grenze: Damit ändert sich das Vorurteil im Kopf noch nicht, und die Kränkung ist nicht ungeschehen.\n- **Fortbildung:** Das Team kann lernen, solche Vorurteile zu erkennen und zu widersprechen. Grenze: Sie wirkt erst später, vielleicht auch gar nicht bei allen, und gibt Samir den Platz für morgen nicht zurück.\n\n**4. Nur die Fortbildung abwarten?**\nDas reicht nicht, weil der Kurs morgen beginnt und Samir dann leer ausgeht. Gleichheit vor dem Gesetz heißt für mich hier, dass für alle dieselbe Regel gilt: abgeschlossener Einführungskurs und Reihenfolge der Anmeldung. Die Hautfarbe ist kein sachlicher Grund für eine andere Behandlung (soweit ich weiß, verbietet das auch Art. 3 Abs. 3 ausdrücklich). Also muss Samir heute den Platz bekommen.\n\nDie später angemeldete Person kann nichts dafür, hat aber nach der Regel keinen Anspruch auf diesen Platz vor Samir. Man sollte es ihr heute ehrlich erklären, sich entschuldigen und sie auf die Warteliste oder in den nächsten Kurs setzen. Die Fortbildung sollte trotzdem zusätzlich stattfinden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Schutz vor Diskriminierung beurteilen“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Ursachen:** Du trennst sauber zwischen dem möglicherweise gelernten Vorurteil und der Entscheidung, die Samir den Platz nimmt.\n- **Folgen:** Sichere und mögliche Folge sind klar unterschieden.\n- **Vergleich:** Für Kollege, Hausleitung und Fortbildung hast du jeweils Wirkung und Grenze genannt.\n- **Gleichheitsgebot:** Du begründest mit denselben sachlichen Regeln für beide Anmeldungen und denkst an die später angemeldete Person.\n\nDeine Vermutung zu **Artikel 3 Absatz 3** stimmt: Niemand darf unter anderem wegen seiner Abstammung, Rasse oder Herkunft benachteiligt oder bevorzugt werden. Darunter fällt auch eine Benachteiligung wegen der Hautfarbe. Für deinen Fall ist das sogar das passendere, speziellere Argument.\n\nEs ist wieder **1 Lernkarte dieser Einheit fällig**, die du zuerst üben kannst. Danach käme die Abschlussaufgabe der Einheit, **„Wer übernimmt die Schichtleitung in der städtischen Werkstatt?“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfen allein bearbeitest und einmal vollständig abgibst.\n\nIst es für dich in Ordnung weiterzumachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "deabe52e-f50e-51756-5e79-08cb323d1715",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer übernimmt die Schichtleitung in der städtischen Werkstatt?\n\nDas ist die Prüfungsaufgabe, du kannst maximal **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n**Material aus einem erfundenen Fall**\n\nDie Stadt betreibt selbst eine Werkstatt für ihre Fahrzeuge. In der Werkstattzeitung berichten Beschäftigte über Elternpaare, bei denen beide hier arbeiten.\n\n**2006, eine Mechanikerin**\n„Bei allen Paaren hier holen die Mütter die Kinder ab. Wir reparieren vormittags Fahrzeuge. Die Väter bleiben nachmittags und verteilen die nächsten Aufträge.“\n\n**2025, ein Mechaniker**\n„Inzwischen wechseln sich die meisten Paare beim Abholen ab. Mütter und Väter teilen auch abwechselnd die Aufträge ein.“\n\nSeit 2018 zahlt die Stadt Paaren einen Zuschuss, wenn beide Eltern jeweils Elternzeit nehmen, um ihr Kind zu betreuen.\n\n**Aus der laufenden Auswahl für die Schichtleitung**\nVor der Entscheidung über die Endrunde hörten die zur gespielten Besprechung zugelassenen Personen einzeln dieselbe fehlerhafte Anweisung. Wer die sprechende Person unterbrach und den Fehler benannte, wurde beim Merkmal „Führung“ besser bewertet. Unter den teilnehmenden Männern tat das die Mehrheit, unter den teilnehmenden Frauen eine Minderheit. Die Bewertung für Führung war eines von mehreren Kriterien für das Weiterkommen. Fast nur Männer kamen in die Endrunde.\n\nDie bisherigen Schichtleiter waren alle Männer und griffen auf diese Weise ein. In der Ausbildung hatte man bei Männern dieses Verhalten gelobt, bei Frauen vor allem aufmerksames Zuhören.\n\nDie Schichtleitung soll Aufträge klar verteilen und Fehler im Arbeitsplan erkennen. Ein Werkstattbericht hält fest: „Die Teams beginnen oft schon während der Ansage mit der Arbeit. Gestern unterbrach der Schichtleiter eine falsche Anweisung und verhinderte so, dass wir das falsche Fahrzeug zerlegten.“\n\nVor der Besprechung strich ein Vorarbeiter Selma von der Liste. „Frauen können keine Schicht führen. So hat es schon mein Ausbilder gesagt.“ Selma erfüllte alle Bedingungen für die Teilnahme. Ein Kollege hörte den Satz. Er fürchtet Ärger mit dem Vorarbeiter, wenn er widerspricht. Die Werkstattleiterin will Selma zum Ausgleich sofort die Stelle geben. Noch ist Zeit, Leistungen zu prüfen.\n\n**Zwei Pläne für die nächste Auswahl**\n- **Plan Probe.** Der bisherige Maßstab für Führung entfällt. In einer schriftlichen Arbeitsprobe zählen klare Auftragsverteilung und richtige Fehlererkennung gleich viel. Wer insgesamt am besten abschneidet, kommt weiter.\n- **Plan Training.** Alle üben mit einer Trainerin, eine falsche Anweisung zu unterbrechen und den Fehler zu benennen. Der bisherige Maßstab bleibt.\n\nDie Stadt kann vor der nächsten Auswahl nur einen Plan umsetzen.\n\n**Rechtsgrundlage**\nArtikel 3 Absatz 1 des Grundgesetzes lautet: „Alle Menschen sind vor dem Gesetz gleich.“\nArtikel 3 Absatz 3 des Grundgesetzes verbietet eine Benachteiligung wegen des Geschlechts.\n\n---\n\n**Aufgaben**\n\n**A.** Vergleiche mit Belegen aus beiden Ausgaben der Werkstattzeitung, wie sich die Aufgaben von Frauen und Männern in Familie und Beruf verändert haben. Erkläre an der früheren Aufteilung, wie ein Rollenbild eine berufliche Möglichkeit begrenzen konnte. Zeige dann in zwei Schritten, wie der Zuschuss der Stadt ein Rollenbild beeinflussen kann. Nenne eine fehlende Angabe, die du bräuchtest, um den Beitrag des Zuschusses zum beobachteten Wandel zu prüfen.\n\n**B.** Ein Mitglied der Auswahlgruppe sagt: „Für Führung gilt bei allen derselbe Maßstab. Dass fast nur Männer weiterkamen, kann also nichts mit unserer Auswahl zu tun haben.“ Prüfe den Schluss. Gehe vom Ergebnis rückwärts und erkläre mit der Ausbildung und dem Vorbild der bisherigen Schichtleiter, wie der Maßstab zur Hürde werden und zum Ergebnis beitragen konnte. Unterscheide diese Hürde vom Ausschluss Selmas. Nenne eine Beobachtung aus einer weiteren Auswahl mit demselben Maßstab und einer vergleichbaren Bewerbergruppe, die deine Erklärung schwächen würde.\n\n**C.** Erkläre am Vorfall mit Selma eine Ursache des Sexismus und eine sichere Folge für sie. Vergleiche, was die Werkstattleiterin mithilfe des Rechts, der Kollege durch Zivilcourage und das Team durch Bildung gegen den Vorfall oder seine Ursachen erreichen können. Beurteile mit dem Gleichheitsgebot den Vorschlag, Selma sofort die Stelle zu geben. Begründe dabei, was Selma und den anderen Bewerbenden zusteht. Nenne eine konkrete Möglichkeit, Selmas Leistung noch unter gleichwertigen Bedingungen zu prüfen.\n\n**D.** Entscheide, welchen der beiden Pläne die Stadt für die nächste Auswahl umsetzen soll. Ordne jedem Plan einen passenden Maßstab der Gerechtigkeit zu und begründe die Zuordnung. Prüfe für beide, wie sie auf die Ursache der bisherigen Hürde wirken und welche Fähigkeiten für die Schichtleitung der jeweilige Auswahlmaßstab erfasst. Gehe bei der schriftlichen Probe auf beide bewerteten Fähigkeiten ein. Wäge einen starken Grund für jeden Plan ab und erkläre, welcher schwerer wiegt. Nenne zum Schluss eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "af5870d3-ceb7-59cb-a038-ee9f273f9847"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wandel in Familie und Beruf**\n\n- **2006:** „Bei allen Paaren“ holen die Mütter die Kinder ab und reparieren vormittags, die Väter bleiben nachmittags und verteilen die nächsten Aufträge.\n- **2025:** „Die meisten Paare“ wechseln sich beim Abholen ab, und Mütter und Väter teilen abwechselnd die Aufträge ein.\n- **Vergleich:** Kinderbetreuung und Auftragseinteilung sind gleichmäßiger verteilt, aber laut Bericht nicht bei allen Paaren gleich.\n- **Rollenbild früher:** Wenn Mütter als zuständig für die Kinder gelten, gehen sie mittags. Dann sind sie nicht da, wenn die Aufträge verteilt werden, und können darin keine Erfahrung sammeln, die für eine Leitung wichtig wäre.\n- **Zuschuss:** (1) Weil es Geld gibt, wenn beide Elternzeit nehmen, betreuen eher auch Väter ihr Kind. (2) Wenn Väter und andere Beschäftigte das erleben, wird die Vorstellung schwächer, dass Betreuung Sache der Mütter ist.\n- **Fehlende Angabe:** Wie oft sich Paare schon vor 2018 abgewechselt haben, im Vergleich zu danach, am besten getrennt nach Paaren mit und ohne Zuschuss. Sonst könnte der Wandel auch andere Gründe haben.\n\n**B. „Derselbe Maßstab, also liegt es nicht an der Auswahl“**\n\nDer Schluss stimmt nicht. Eine Regel kann für alle gleich sein und trotzdem verschieden wirken.\n\nRückwärts: Fast nur Männer kamen in die Endrunde. Dafür zählte unter anderem die Bewertung für Führung. Gut bewertet wurde, wer unterbrach, und das tat bei den Männern die Mehrheit, bei den Frauen nur eine Minderheit. In der Ausbildung wurde dieses Verhalten bei Männern gelobt, bei Frauen eher das Zuhören. Außerdem waren alle bisherigen Schichtleiter Männer, die so eingriffen. Dadurch gilt ihre Art leicht als *die* Art zu führen. So kann der Maßstab für Frauen zur Hürde werden und zum Ergebnis beitragen. Wie stark, weiß man nicht, weil es noch andere Kriterien gab.\n\n**Unterschied zu Selma:** Sie wurde offen wegen ihres Geschlechts gestrichen und durfte gar nicht teilnehmen. Die Hürde beim Maßstab ist verdeckt und trifft Frauen, die teilnehmen.\n\n**Schwächende Beobachtung:** In einer weiteren vergleichbaren Auswahl unterbrechen Frauen genauso oft wie Männer und werden bei Führung gleich bewertet, trotzdem kommen fast nur Männer weiter. Dann läge es wohl eher an etwas anderem.\n\n**C. Vorfall mit Selma**\n\n- **Ursache:** Ein Rollenbild („Frauen können keine Schicht führen“), das der Vorarbeiter nach eigener Aussage von seinem Ausbilder gehört und offenbar übernommen hat. Das entschuldigt ihn nicht.\n- **Sichere Folge:** Selma steht nicht auf der Liste und ist von der Besprechung ausgeschlossen, wenn das nicht geändert wird.\n- **Werkstattleiterin mit Recht:** Die städtische Werkstatt ist an das Grundgesetz gebunden. Nach Art. 3 Abs. 3 kann sie die Streichung aufheben und Selma wieder zulassen. Grenze: Das Vorurteil ist damit nicht weg.\n- **Kollege mit Zivilcourage:** Er kann widersprechen, den Satz bei der Leitung bezeugen und Selma unterstützen, vielleicht zusammen mit anderen, weil er Ärger fürchtet. Grenze: Er kann die Liste nicht verbindlich ändern.\n- **Team durch Bildung:** Es kann lernen, solche Rollenbilder zu erkennen und zu hinterfragen. Das setzt an der Ursache an, wirkt aber langsam und nicht sicher bei allen.\n\n**Sofort die Stelle?** Nein. Selma steht zu, dass sie unter gleichen Bedingungen teilnimmt, weil sie alle Voraussetzungen erfüllt. Die Stelle steht ihr deshalb noch nicht zu. Die anderen haben auch Anspruch darauf, dass nach denselben Kriterien verglichen wird (Art. 3 Abs. 1). Eine Vergabe ohne Prüfung würde sie ungleich behandeln.\n\n**Prüfung:** Selma bekommt vor der Entscheidung über die Endrunde einzeln eine neue, gleich schwere fehlerhafte Anweisung (die alte könnte sie schon kennen), mit derselben Vorbereitung, denselben Bewertenden und Kriterien. Auch die übrigen Kriterien werden wie bei den anderen geprüft.\n\n**D. Probe oder Training?**\n\nIch entscheide mich für **Plan Training**.\n\n**Maßstäbe**\n- **Probe: Leistung**, weil weiterkommt, wer insgesamt am besten abschneidet.\n- **Training: gleiche Chancen**, weil alle das verlangte Verhalten üben können, bevor verglichen wird. Danach wird zwar auch nach Leistung ausgewählt, aber der Plan selbst gleicht die Voraussetzungen an.\n\n**Wirkung auf die Ursache**\n- **Probe:** Der Maßstab, der von den männlichen Vorbildern geprägt ist, fällt weg. Das unterschiedlich gelernte Unterbrechen spielt dann keine Rolle mehr.\n- **Training:** Es setzt beim unterschiedlichen Lernen an, weil auch die Frauen das Eingreifen üben. Der Maßstab bleibt aber, und eine kurze Übung gleicht jahrelanges Lob vielleicht nicht aus.\n\n**Erfasste Fähigkeiten**\n- **Probe:** Klare Auftragsverteilung und Fehlererkennung, beides gleich viel, also genau die zwei genannten Aufgaben. Schriftlich sieht man aber nicht, ob jemand während einer Ansage sofort eingreift.\n- **Training (bisheriger Maßstab):** Fehler erkennen und sofort benennen. Ob jemand Aufträge klar verteilt, zeigt das Unterbrechen nicht.\n\n**Abwägung:** Für die Probe spricht stark, dass sie beide Aufgaben prüft und die bisherige Hürde beseitigt. Für das Training spricht, dass die Teams oft schon während der Ansage anfangen. Dann muss ein Fehler sofort gestoppt werden, sonst wird zum Beispiel das falsche Fahrzeug zerlegt. Das wiegt für mich schwerer, weil eine schriftliche Probe genau das nicht erfasst. Die Auftragsverteilung sollte trotzdem über die anderen Kriterien geprüft werden.\n\n**Anders entscheiden** würde ich, wenn die Teams erst nach der vollständigen und geprüften Ansage mit der Arbeit beginnen würden. Dann wäre sofortiges Unterbrechen nicht nötig, und ich würde die Probe nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Wandel | 3/3 | Belege aus beiden Jahren, berufliche Grenze durch das Rollenbild, Wirkung des Zuschusses in zwei Schritten, passende fehlende Angabe |\n| **B** Auswahlmaßstab | 3/3 | Die verdeckte Hürde vom Ergebnis her erklärt, vom offenen Ausschluss Selmas abgegrenzt, vorsichtig beim „wie stark“ |\n| **C** Selma | 3/3 | Ursache und Folge, drei Wege mit Grenzen, klare Begründung gegen die sofortige Vergabe, gut durchdachte Prüfung |\n| **D** Pläne | 3/3 | Beide Maßstäbe begründet, beide Pläne an Ursache und Fähigkeiten geprüft, klare Abwägung mit Bedingung |\n\n**Im Vergleich mit der Musterlösung**\n- **Zu B:** Die Musterlösung nennt einen schärferen Test: Wer unterbricht, kommt genauso oft weiter wie wer nicht unterbricht. Dann hätte die bessere Führungsbewertung im Gesamtergebnis keinen erkennbaren Vorteil gebracht. Deine Beobachtung zählt auch, sie prüft die Erklärung aber eher indirekt.\n- **Zu D:** Die Musterlösung wählt als eine Möglichkeit die Probe, weil sie beide Leitungsaufgaben prüft. Dein Urteil für das Training ist genauso gültig, weil du es mit dem frühen Arbeitsbeginn der Teams begründest.\n- **Ein Tipp:** Du schreibst, die Auftragsverteilung solle über die anderen Kriterien geprüft werden. Das Material sagt nicht, ob diese das tun. Besser formulierst du es als Forderung oder Bedingung.\n\nEs ist noch **1 Lernkarte fällig**, die du zuerst üben kannst. Danach käme **„Aufgaben gesellschaftlicher Institutionen erklären“**.\n\nIst das Weitermachen für dich in Ordnung, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37f3d43a-cd98-5c2e-b2c2-298f1800ff4c",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "af5870d3-ceb7-59cb-a038-ee9f273f9847"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 24.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben gesellschaftlicher Institutionen erklären\n\nDamit beginnt eine neue Einheit: **„Woran man sozialen Wandel erkennt“**. Zuerst schauen wir uns an, was im Zusammenleben dauerhaft geregelt ist.\n\nEin erfundener Fall:\n\n> In einem Ort hat die Schule einen Wasserschaden. Die Klassen ziehen für einige Monate ins Rathaus. Die Lehrerin für Werken geht in den Ruhestand, ein neuer Lehrer übernimmt. Jeden Montag bringen die Jugendlichen ihre Werkstücke mit, er zeigt ihnen, wie man sie prüft, und sie dürfen Fehler verbessern. Am Monatsende zeigt jede Person, was sie inzwischen allein kann.\n>\n> Tischlereien im Ort geben der Schule regelmäßig Holzreste und Zeichnungen von Fensterrahmen. Später bilden sie Jugendliche aus dieser Schule aus.\n\n**Deine erste Idee:** Die Schule hat ihr Gebäude und eine Lehrkraft gewechselt. Was ist trotzdem „die Schule“ geblieben, und welche Aufgabe erfüllt sie?\n\nWenn dir der Begriff **Institution** noch neu ist, erkläre ich ihn dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bbce8b4-b33b-567c6-853c-ae5d53b7ac21"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af5870d3-ceb7-59cb-a038-ee9f273f9847",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

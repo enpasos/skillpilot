@@ -1,0 +1,790 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "caa2d1fe-4f3f-5bf4-837b-b9c6cff95fa8",
+ "label": "what-home-means",
+ "title": "Was Heimat bedeutet",
+ "taskId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+ "contentSha256": "sha256:63674148db3d552314814424965f45d4c938f7f4e7a94f5d8eff00ccac1f7539",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "forms-of-protest",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 163,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/autopilot/walk-autopilot-transcript-163.json",
+   "finalSha256": "sha256:e2763c5132d728f8ba1cdb05fe925c48274ec9b5973fc7f63d16df212cc9cec4",
+   "sha256": "sha256:25d968859276eb674b113eafaeaa09426baa739bbf4194541cc03b2d64f16509",
+   "bytes": 713041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 72,
+   "firstGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+   "chosenBy": "backend",
+   "startedInTurn": 71
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+     "completed": true,
+     "turn": 74,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+     "completed": true,
+     "turn": 79,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 17,
+   "stoppedAtGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3065e17d27d97d019cda2a0a46db7e33a261af71c2a22d204e401d23767dcd3b",
+    "rubricRevision": "sha256:10aa8eb21efa5a77b30db34b4f078f395b1e393f332cfa2a2e885ff9af7d9239",
+    "fingerprint": "sha256:2a8d18c393a28933f52868da120cfd1f1f33bbe75b41f8728f34de620cf88b7f",
+    "passedAt": "2027-01-01T12:34:51.408412Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 80,
+   "taskCoverage": 1,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 81,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 81,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3065e17d27d97d019cda2a0a46db7e33a261af71c2a22d204e401d23767dcd3b",
+    "rubricRevision": "sha256:10aa8eb21efa5a77b30db34b4f078f395b1e393f332cfa2a2e885ff9af7d9239",
+    "fingerprint": "sha256:2a8d18c393a28933f52868da120cfd1f1f33bbe75b41f8728f34de620cf88b7f",
+    "passedAt": "2027-01-01T12:34:51.408412Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+   "toTitle": "Einflüsse auf die Gesundheit unterscheiden",
+   "to": {
+    "block": "health-and-the-role-of-the-state",
+    "unitId": "ac1c72e2-8dc7-5181-8b18-76d5cef53f71"
+   },
+   "turn": 81,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 71,
+   "goalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 79,
+   "goalId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 81,
+   "goalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:31:54.586Z",
+   "endedAt": "2027-01-01T12:32:45.562Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:32:46.535Z",
+   "endedAt": "2027-01-01T12:34:59.748Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0ad1f657-1b64-5159-b374-0210defc9cf3": "Vorstellungen von Heimat vergleichen",
+  "43134ce5-75ec-5853-9ebb-a7b2a043838c": "Den Wandel einer Region untersuchen",
+  "a8dce6fc-3b36-550f-99d9-82069d5ff61e": "Das erste Talfest nach der Werksschließung",
+  "f80f41b1-bd79-584c-bf6a-90129e07e7b7": "Einflüsse auf die Gesundheit unterscheiden",
+  "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01": "Ein sicherer Radweg zur Fähre"
+ },
+ "cost": {
+  "coachUsd": 0.6392,
+  "learnerUsd": 0.2005,
+  "totalUsd": 0.8397
+ },
+ "startedAt": "2027-01-01T12:31:54.586Z",
+ "finishedAt": "2027-01-01T12:34:59.748Z",
+ "transcript": [
+  {
+   "index": 71,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Drei Protestmittel**\n\n- **Schilder am Straßenrand:** Druck über die Öffentlichkeit. Das Anliegen wird sichtbar, und Ratsmitglieder sollen Zustimmung oder Kritik in der Bevölkerung mitbedenken.\n- **Parkplatz meiden (Boykott):** wirtschaftlicher Druck auf den Betreiber.\n- **Sitzblockade:** Druck durch direkte Behinderung und den Streit, den sie auslöst.\n\nWenn viele den Parkplatz meiden, verliert der Betreiber Gebühren, muss aber dieselbe Pacht zahlen.\n\n- **Für den Radweg:** Der Boykott soll bis zur Zustimmung des Rats dauern. Der Betreiber könnte sich deshalb für den Radweg einsetzen, weil ihn der Verlust einer Reihe weniger kostet als ein langer Boykott auf dem ganzen Platz.\n- **Gegen den Radweg:** Nach dem Bau fehlt ihm dauerhaft eine Reihe, die bisher voll ist und Gewinn bringt. Gerade wenn ihm schon Einnahmen fehlen, könnte er bei der Anhörung besonders stark dagegen kämpfen und auf seine Verluste hinweisen.\n\nBelegt ist nicht, dass jemand dem Aufruf folgt. Im Material steht nur, dass die Gruppe dazu aufruft.\n\n**B. Reihenfolge der Fahrzeuge**\n\nVorn fährt die **Autofahrerin**, dahinter der **Kleinbus**.\n\n- Vor der Autofahrerin sitzen nur Menschen. Körperlich könnte sie weiterfahren, sie hält aus Sorge um sie. Das ist ein psychisches Hindernis, und das reicht nach der Rechtsprechung nicht für Gewalt.\n- Vor dem Kleinbus steht das Auto. Das ist ein körperliches Hindernis, und die Gruppe setzt es bewusst als Sperre ein. Deshalb kann ihr diese Gewalt zugerechnet werden (soweit ich weiß, nennt man das „Zweite-Reihe-Rechtsprechung“).\n\nZur Gegenauffassung: Ich verstehe darunter die Ansicht, die diesen Umweg über das erste Fahrzeug ablehnt, weil auch dahinter alles nur auf der psychischen Hemmung der ersten Person beruht. Dann läge gegenüber **beiden** keine Gewalt vor. Bei gleichen Ergebnissen für beide ließe sich die Reihenfolge **nicht** erschließen. Dasselbe gälte für eine Ansicht, die auch psychischen Zwang als Gewalt ansieht und sie deshalb bei beiden bejaht.\n\n**C. Die Behauptung des Ratsmitglieds**\n\n*Schluss 1 (Gewalt, also unfriedlich):* Er ist falsch. „Friedlich“ in Art. 8 GG ist nicht das Gegenteil des weiten strafrechtlichen Gewaltbegriffs. Unfriedlich wird eine Versammlung erst durch Gewalttätigkeiten oder Ausschreitungen. Hier wird niemand angegriffen und nichts beschädigt. Die Versammlung ist friedlich, und Art. 8 ist mitzubedenken.\n\n*Schluss 2 (Gewalt, also strafbar):* Er ist auch falsch. Nach § 240 Abs. 2 muss die Gewalt zum angestrebten Zweck zusätzlich verwerflich sein.\n\n*Abwägung:*\n\n- Für die Gruppe: Versammlungsfreiheit (alle sind Deutsche), nur 12 Minuten, friedlich, und der Protest findet genau dort statt, um dessen Aufteilung es geht.\n- Gegen die Gruppe: Art. 2 Abs. 1 GG der Fahrenden (sich fortbewegen), dazu die Ausbildung der Azubis. Die Blockade war unangekündigt, niemand konnte vorbei oder wenden, und die Folge waren 75 Minuten Wartezeit. Die Azubis entscheiden nicht über den Radweg.\n\n**Ergebnis:** Ich halte die Gewalt für **verwerflich**. Die Blockade war zwar kurz, aber ihre Folge ging weit über die 12 Minuten hinaus und traf Leute, die nicht ausweichen und nichts entscheiden konnten. Das ist knapp. Mit Ankündigung oder Durchlass könnte ich anders urteilen.\n\nAusklammern muss das Gericht die Frage, ob der Radweg bzw. diese Aufteilung der Straße politisch richtig ist.\n\n*Gesetzesbruch und ziviler Ungehorsam:* Nach meinem Urteil ist die Nötigung rechtswidrig, die Gruppe hat also ein Gesetz gebrochen. Dass sie es bewusst tat, liegt nahe, weil sie das Auto gezielt als Sperre einsetzt und die Sprecherin den Gesetzesbruch in Kauf nimmt. Damit ist es für mich ziviler Ungehorsam: bewusster Regelverstoß, öffentlich, gewaltfrei im politischen Sinn, mit politischem Ziel. Offen ist, ob sie auch die Folgen tragen will. Die Aussage allein reicht nicht: Bereit zu sein, ein Gesetz zu brechen, heißt noch nicht, dass eines gebrochen wurde. Wäre die Tat nicht verwerflich, gäbe es trotz des Satzes keinen Gesetzesbruch und nach der Definition keinen zivilen Ungehorsam.\n\n**D. Annahmen, Maßstab, Empfehlung**\n\n**Mira** nimmt an: Eine Ratsmehrheit bewegt sich erst durch spürbare Störung, und mehr davon bringt auch die Zustimmung. Das Protokoll zeigt, dass der Streit über die Blockade den Ausschlag für die Anhörung gab. Offen bleibt, ob eine zweite Blockade Stimmen *für* den Radweg bringt oder kostet. Außerdem wurde die Untersuchung schon vor jedem Protest beschlossen, der Rat war also nicht völlig untätig.\n\n**Jonas** nimmt an: Eine Mehrheit gewinnt man durch breite Unterstützung, auch von Betroffenen, ohne neue Belastung. Dazu passt nur begrenzt, dass Schilder und Zeitungsbericht schon da waren und trotzdem keine Anhörung folgte. Das zeigt, dass Sichtbarkeit dafür offenbar nicht genügte. Offen bleibt, ob ein gemeinsames Bild mit den Azubis bei der Abstimmung wirkt und ob sie überhaupt mitmachen wollen.\n\n**Zusätzliche Beobachtung:** nach der Anhörung unentschiedene Ratsmitglieder fragen, was ihre Stimme beeinflusst und wie sie eine neue Blockade sähen.\n\n**Mein Maßstab**, beide Bedingungen müssen erfüllt sein:\n\n1. Mildere Mittel wurden versucht, und es fehlt noch eine faire Möglichkeit, im Verfahren gehört zu werden.\n2. Die Belastung ist begrenzt: kurz, angekündigt, und wer dringende Wege hat, kommt durch.\n\n**Gegenprobe:** Blockiert die Parkplatz-Initiative unter gleichen Umständen, urteile ich genauso. Hätte sie Schilder versucht und keine Anhörung bekommen, wäre Bedingung 1 erfüllt, Bedingung 2 aber nicht. Der Maßstab hängt also nicht davon ab, ob mir das Anliegen gefällt.\n\n**Empfehlung:** keine neue Blockade. Die Gruppe sollte an der Anhörung teilnehmen, mit Schildern vor der Sitzung stehen und die Azubis einladen, nachdem sie sich bei ihnen entschuldigt hat.\n\n- Die Anhörung kam durch die Blockade zustande. Das spricht dafür, dass Druck wirkt.\n- Jetzt gibt es diese Anhörung, also ist Bedingung 1 nicht mehr erfüllt. Das spricht gegen eine neue Sperre.\n- Die Azubis haben ihre Fähre verpasst. Das spricht ebenfalls dagegen.\n- Die Unfalluntersuchung läuft. Das spricht dafür, ihre Ergebnisse als Argument zu nutzen.\n- Der Betreiber wird angehört und hat bei vollen Reihen einen Grund, dagegen zu sein. Die Gruppe braucht deshalb gute Sachargumente. Den Boykott würde ich bis nach der Anhörung aussetzen.\n\n**Stärkster Einwand:** „Nur die Blockade hat etwas bewegt. Ohne Druck lehnt der Rat ab, und die Unfallgefahr bleibt.“ Das kann passieren. Die Blockade hat aber nur belegt eine Anhörung gebracht, keine Zustimmung. Eine zweite kurz vor der Abstimmung könnte so wirken, als solle der Rat gezwungen werden, und Unentschiedene abschrecken. Außerdem träfe sie wieder Unbeteiligte. Lehnt der Rat ab, kann die Gruppe weiter legal protestieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 11,5 von 12 Punkten.** Die Prüfung ist aus meiner Sicht erfolgreich abgeschlossen und gespeichert. Starke Arbeit!\n\n| Aufgabe | Punkte |\n|---|---|\n| A. Protestmittel und Boykottfolgen | 3 / 3 |\n| B. Reihenfolge der Fahrzeuge | 2,5 / 3 |\n| C. Verwerflichkeit und ziviler Ungehorsam | 3 / 3 |\n| D. Annahmen, Maßstab, Empfehlung | 3 / 3 |\n\n**A.** Du hast die drei Druckwege unterschieden, beide Reaktionen des Betreibers erklärt und richtig festgehalten, dass eine Beteiligung am Boykott nicht belegt ist. Beim Widerstand gegen den Radweg war die Verbindung zum Boykott knapp. Deutlicher wäre: Er rechnet damit, dass die Kundschaft auch ohne Radweg zurückkommt, und will die jetzigen Ausfälle dann mit allen Reihen ausgleichen.\n\n**B.** Reihenfolge, Begründung der Rechtsprechung und der fehlende Rückschluss nach der Gegenauffassung stimmen. **Abzug 0,5:** Du hast den Grund der Gegenauffassung nicht genannt. Sie verlangt eine **Einwirkung auf den Körper** des Fahrers, und die fehlt auch beim Kleinbusfahrer, obwohl das Auto ihm den Weg versperrt.\n\n**C.** Du hast beide Schlüsse widerlegt, abgewogen und dein Urteil folgerichtig auf den zivilen Ungehorsam übertragen. Auch das Gegenurteil wäre vertretbar: kurze Sperre genau an dem Ort, um den es geht, also nicht verwerflich. Dann gäbe es keinen Gesetzesbruch und keinen zivilen Ungehorsam. Für dein Urteil hättest du noch anführen können, dass die Gruppe auch vom Straßenrand aus auf die Engstelle hinweisen konnte.\n\n**D.** Beide Annahmen sind an Fallangaben geprüft, die Gegenprobe ist konsequent und die Empfehlung abgewogen. Ein Tipp: Begründe deine zwei Bedingungen direkt dort, wo du sie aufstellst. Bei dir ergibt sich die Begründung eher erst aus der Anwendung und dem Einwand. Auch eine erneute Blockade hätte man mit passender Begründung empfehlen können.\n\nAls Nächstes wäre **„Vorstellungen von Heimat vergleichen“** dran. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+      "expectedStateVersion": 29,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f7afec5-a4cc-5e18-b61d-ee1d4a84fd01",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.5,
+    "learner": 35.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vorstellungen von Heimat vergleichen\n\nDabei geht es um zwei Dinge: was Menschen in Texten mit „Heimat“ meinen, und wen jemand ein- oder ausschließt, der das Wort politisch benutzt.\n\n**Gehört die Fähre auch zu Jaros Heimat?**\nIn einer erfundenen Stadt soll eine Brücke die alte Flussfähre ersetzen. Vor der Entscheidung bittet der Stadtrat um Vorschläge für die Zukunft der Fähre. In der Stadtzeitung schreiben zwei Menschen:\n\n> **Mira**, die inzwischen weit weg wohnt: „Als Kind bin ich mit meinem Großvater übergesetzt. Wenn die Kette der Fähre über den Boden rasselt, höre ich ihn wieder lachen. Das ist für mich Heimat.“\n\n> **Jaro:** „Ich bin erst im Herbst hergezogen. Auf der Fähre habe ich die Leute kennengelernt, mit denen ich jetzt jeden Morgen zur Arbeit fahre. Seit wir auch abends zusammen kochen, fühle ich mich hier zu Hause.“\n\nAußerdem wirbt die Liste Uferweg für den Erhalt der Fähre. Auf ihrem Flugblatt steht:\n\n> „Wir, die hier aufgewachsen sind, wissen, was unsere Heimat braucht.“\n\n**Dein erster Gedanke:**\n1. Was haben Miras und Jaros Vorstellungen von Heimat gemeinsam, und worin unterscheiden sie sich? Belege das kurz mit ihren Worten.\n2. Wen schließt das „Wir“ auf dem Flugblatt ein, und wen nicht?\n\nEin paar Sätze reichen, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "43134ce5-75ec-5853-9ebb-a7b2a043838c"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Gedanke:\n\n1. Beide verbinden Heimat mit der Fähre und mit anderen Menschen. Bei Mira ist es eine Erinnerung an früher und an ihren Großvater („Als Kind bin ich … übergesetzt“, „höre ich ihn wieder lachen“), obwohl sie jetzt weit weg wohnt. Bei Jaro ist es das Leben heute und etwas, das erst entstanden ist („erst im Herbst hergezogen“, „jeden Morgen“, „seit wir auch abends zusammen kochen“). Heimat hängt bei ihm also nicht an der Herkunft.\n\n2. Das „Wir“ schließt nur die ein, die hier aufgewachsen sind. Jaro und andere Zugezogene gehören nicht dazu, auch wenn sie die Fähre jeden Tag nutzen. Bei Mira bin ich unsicher: Sie ist wohl dort aufgewachsen und wäre dabei, obwohl sie gar nicht mehr da wohnt.",
+   "coach": [
+    "Das ist eine starke Antwort. Du nennst eine Gemeinsamkeit und einen Unterschied, belegst beides und trennst, woran Heimat bei den beiden hängt: bei Mira an einer Erinnerung, die über die Entfernung hält, bei Jaro an gemeinsamen Erlebnissen, die gerade erst entstehen. Auch beim Flugblatt triffst du den Kern: Das „Wir“ knüpft an das Aufwachsen an, nicht daran, wer die Fähre heute nutzt.\n\nDass du bei Mira vorsichtig bist, ist richtig. Dass sie als Kind übergesetzt ist, legt nahe, dass sie dort aufgewachsen ist, beweist es aber nicht. Sie könnte auch nur den Großvater besucht haben. Genauso ist es streng genommen bei Jaro: Er ist im Herbst hergezogen, sagt aber nicht, wo er aufgewachsen ist.\n\nJetzt ein neuer Fall, um zu sehen, ob du das übertragen kannst.\n\n**Welche Stimmen kommen ins Stadtarchiv?**\nIn einer erfundenen Stadt sammelt das Stadtarchiv Tonaufnahmen für die Zukunft. Der Stadtrat bezahlt eine Reihe mit dem Titel „So klingt unsere Heimat“. Zwei Menschen bieten Aufnahmen an.\n\n- **Nele** wohnt seit ihrer Geburt in der Stadt. „Wenn meine Schwester und ich die alten Wörter aus unserer Gegend benutzen, verstehen wir schon am Ton, wann die andere einen Spaß macht. So klingt Heimat für mich.“\n- **Samir** zog als Erwachsener in die Stadt. „Jeden Freitag übt unser Chor im Hinterhof. Wir singen in verschiedenen Sprachen. Wenn nach dem letzten Lied noch alle zum Essen bleiben, weiß ich, dass ich hier hingehöre.“\n\nDer Stadtrat beschließt für die Reihe: „Wir nehmen Gespräche in der alten Mundart der Stadt auf. Alle, die sie sprechen, können mitmachen.“ Eine Mundart ist eine Form der Sprache, die für eine bestimmte Gegend typisch ist. Nele und Samir sprechen beide die alte Mundart. Samir hat sie nach seinem Umzug gelernt.\n\n**a)** Vergleiche, was Heimat für Nele und Samir bedeutet. Nenne eine Gemeinsamkeit und einen Unterschied und belege beides am Text.\n\n**b)** Prüfe getrennt, wer mitmachen darf und ob die angebotenen Aufnahmen in die Reihe passen. Nele bietet ein Gespräch mit ihrer Schwester in der alten Mundart an, Samir eine Aufnahme der Lieder seines Chors.\n\n**c)** Ein Ratsmitglied sagt: „An unserer Auswahl wird man später hören, was für alle Menschen in der Stadt Heimat war.“ Erkläre an Samir, was an diesem Schluss nicht stimmt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich**\n\nGemeinsam ist beiden, dass Heimat mit Klang und mit vertrauten Menschen zu tun hat. Nele sagt „So klingt Heimat für mich“ und spricht von ihrer Schwester. Samir spricht vom Singen im Chor und davon, dass „alle zum Essen bleiben“.\n\nDer Unterschied: Bei Nele hängt Heimat an der Sprache der Gegend und an einer langen Vertrautheit, durch die man sich schon am Ton versteht („die alten Wörter aus unserer Gegend“). Bei Samir entsteht Zugehörigkeit durch gemeinsames Tun, das sich jede Woche wiederholt („Jeden Freitag“), und sie ist nicht an eine Sprache gebunden („in verschiedenen Sprachen“).\n\n**b) Wer darf mitmachen, und was passt?**\n\nMitmachen: Beide dürfen, weil beide die alte Mundart sprechen. Die Regel fragt nicht, wo man geboren ist, also zählt auch Samir, obwohl er sie erst nach dem Umzug gelernt hat.\n\nAufnahmen: Neles Gespräch mit ihrer Schwester passt, weil es ein Gespräch in der alten Mundart ist. Samirs Chorlieder passen nicht, weil Lieder keine Gespräche sind und der Chor in verschiedenen Sprachen singt. Das wäre auch so, wenn ein Lied in der Mundart dabei wäre. Samir könnte aber mit einem Gespräch in der Mundart teilnehmen.\n\n**c) Der Schluss des Ratsmitglieds**\n\nMan wird nur hören, was in die Auswahl passt, nämlich Gespräche in der alten Mundart. Samirs Heimat, also der Chor im Hinterhof, die vielen Sprachen und das Essen danach, kommt so nicht vor. Selbst wenn er mit einem Mundartgespräch dabei ist, ist seine Stimme zwar zu hören, aber nicht unbedingt das, was für ihn Heimat ist. Und wer die Mundart gar nicht spricht, fehlt ganz. Deshalb kann man von der Reihe nicht auf „alle Menschen in der Stadt“ schließen, auch wenn sie „unsere Heimat“ im Titel hat.",
+   "coach": [
+    "**Das Lernziel „Vorstellungen von Heimat vergleichen“ hast du nach meiner Einschätzung erreicht, und es ist gespeichert.**\n\n- **Vergleich:** Gemeinsamkeit und Unterschied sind klar und am Text belegt. Du zeigst, dass Zugehörigkeit bei Nele an der Sprache und langer Vertrautheit hängt, bei Samir am regelmäßigen gemeinsamen Tun.\n- **Teilnahme und Aufnahmen:** Du hast sauber getrennt. Samir darf mitmachen, aber seine Chorlieder passen trotzdem nicht in die Reihe.\n- **Schluss des Ratsmitglieds:** Das war dein stärkster Punkt. Samirs Stimme kann zu hören sein, ohne dass man erfährt, was für ihn Heimat ist. Wer die Mundart nicht spricht, fehlt ganz.\n\nAls Nächstes käme **„Den Wandel einer Region untersuchen“**: Dabei prüfst du mit Daten und Berichten, ob ein verbreitetes Bild von einer Region stimmt. Wollen wir damit weitermachen, oder hast du noch Fragen zum Thema Heimat?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0ad1f657-1b64-5159-b374-0210defc9cf3",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel zum Thema Heimat ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Wandel einer Region untersuchen\n\n**Ist das Apfelland noch das Land der Obstbauern?** In dieser erfundenen Region wirbt der Fremdenverkehrsverein 2024 mit einem alten Foto der Apfelernte. Im Heft für Feriengäste steht:\n\n> „Hier lebt die Mehrheit noch immer vom Obstbau. Seit Jahren bleibt die Bevölkerung gleich groß. Hier kennt man sich von klein auf.“\n\nDas regionale Statistikamt zählt die Beschäftigten an ihrem Arbeitsort, auch wenn sie außerhalb der Region wohnen (Modelldaten):\n\n| Jahr | Beschäftigte im Obstbau | Beschäftigte insgesamt |\n|---|---|---|\n| 2004 | 1 560 | 2 400 |\n| 2024 | 1 260 | 3 600 |\n\nDu sollst am Ende mit Zahlen und Berichten zeigen können, wie sich eine Region verändert, und prüfen, ob ein verbreitetes Bild von ihr noch stimmt.\n\n**Dein erster Versuch:** Was sagen die Zahlen über den Wandel im Apfelland? Und was kannst du damit über den ersten Satz aus dem Heft prüfen, und was nicht?\n\nEine Vermutung reicht für den Anfang. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon an diesem Ziel gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f80f41b1-bd79-584c-bf6a-90129e07e7b7"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Anteil der Obstbau-Beschäftigten ist von 65 % (1 560 von 2 400) auf 35 % (1 260 von 3 600) gesunken, also arbeitet am Arbeitsort Apfelland keine Mehrheit mehr im Obstbau. Ob die Mehrheit der *Bewohner* vom Obstbau lebt, kann ich damit aber nicht sicher prüfen, weil auch Einpendler mitgezählt sind, auswärts arbeitende Bewohner fehlen und Angehörige oder Rentner gar nicht vorkommen.",
+   "coach": [
+    "Das stimmt, und du hast sauber getrennt. Die Anteile sind richtig berechnet, und die Mehrheit im Obstbau ist für 2024 am Arbeitsort widerlegt. Die Zahlen sagen aber nichts Sicheres darüber, wovon die Bewohner leben, und die Gründe dafür hast du genau benannt.\n\nJetzt fehlt noch, wie du mit **Berichten** arbeitest und ein Bild für eine ganze Region prüfst. Probier das an einem neuen Fall.\n\n### Ein See voller Hotels?\n\nDer erfundene Seenkreis besteht aus den Orten Strand und Höhe. Eine Reisezeitschrift schreibt 2025 für ihre Leserinnen und Leser: „Rund um den See arbeitet inzwischen die Mehrheit im Hotel. Die Hotels haben überall die Werkstätten verdrängt.“\n\nDas Statistikamt des Kreises zählt die Beschäftigten an ihrem Arbeitsort. Alle Zahlen sind Modelldaten. Die Grenzen der Orte blieben gleich.\n\n| Ort und Jahr | in Hotels | in Werkstätten | insgesamt |\n|---|---|---|---|\n| Strand 2005 | 432 | 324 | 1 080 |\n| Strand 2025 | 810 | 108 | 1 080 |\n| Höhe 2005 | 324 | 864 | 4 320 |\n| Höhe 2025 | 540 | 972 | 4 320 |\n\nDie übrigen Beschäftigten arbeiten in anderen Bereichen.\n\nEin Hotelier aus Strand erzählt 2025 in der Kreiszeitung: „In der früheren Bootswerkstatt nebenan servieren wir heute das Frühstück.“\n\nEine Mechanikerin aus Höhe berichtet: „Unsere Werkstatt repariert inzwischen auch die Lieferwagen der Hotels. Dafür haben wir Leute eingestellt.“\n\n**a)** Berechne für 2025 den Anteil der Hotelbeschäftigten in jedem Ort. Berechne ihn für den ganzen Kreis für beide Jahre. Prüfe für 2025, ob die Hotelbeschäftigten in Strand, in Höhe und im ganzen Kreis jeweils die Mehrheit stellen.\n\n**b)** Prüfe mit der Tabelle und beiden Berichten, ob die Hotels überall Werkstätten verdrängt haben. Unterscheide, was belegt ist und was nur eine mögliche Erklärung ist.\n\n**c)** Ein Gast hat auf einem Spaziergang fast nur Hotels gesehen. Erkläre rückwärts, wo sein Weg gelegen haben könnte und warum seine Beobachtung zu den Zahlen für den ganzen Kreis passt. Nenne eine Angabe, mit der du deine Vermutung prüfen könntest.\n\n**d)** Schreib für die Reisezeitschrift eine neue Überschrift mit einem kurzen Vorspann. Mach darin den Wandel und einen Unterschied zwischen den Orten deutlich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anteile der Hotelbeschäftigten**\n\n- Strand 2025: 810 / 1 080 = **75 %**, also Mehrheit.\n- Höhe 2025: 540 / 4 320 = **12,5 %**, also keine Mehrheit.\n- Kreis 2005: (432 + 324) / (1 080 + 4 320) = 756 / 5 400 = **14 %**\n- Kreis 2025: (810 + 540) / 5 400 = 1 350 / 5 400 = **25 %**, also keine Mehrheit.\n\nKontrolle: Strand hat 1 080 von 5 400, also 20 % aller Beschäftigten, Höhe 80 %. 0,2 · 75 % + 0,8 · 12,5 % = 15 % + 10 % = 25 %. Passt.\n\n**b) Haben die Hotels überall Werkstätten verdrängt?**\n\nNein, \"überall\" stimmt nicht.\n\n- In Strand sind die Werkstattbeschäftigten von 324 auf 108 zurückgegangen (30 % auf 10 %), die Hotelbeschäftigten von 432 auf 810 gestiegen.\n- In Höhe sind die Werkstattbeschäftigten von 864 auf 972 gestiegen (20 % auf 22,5 %), obwohl auch die Hotels gewachsen sind.\n- Im ganzen Kreis gab es nur einen leichten Rückgang von 1 188 auf 1 080.\n\nBelegt ist durch den Hotelier, dass in *einem* Gebäude aus einer Bootswerkstatt ein Frühstücksraum wurde. Nicht belegt ist, dass das Hotel die Werkstatt verdrängt hat. Sie könnte auch vorher aus anderen Gründen geschlossen oder umgezogen sein. Dass die Hotels den Rückgang in Strand verursacht haben, ist also nur eine mögliche Erklärung.\n\nDie Mechanikerin berichtet, dass ihre Werkstatt wegen der Aufträge der Hotels Leute eingestellt hat. Das ist ein Beispiel dafür, dass Hotels Werkstätten auch stützen können. Ob das den ganzen Zuwachs in Höhe erklärt, weiß man nicht.\n\n**c) Der Spaziergang**\n\nDer Gast ist vermutlich in Strand gelaufen, vielleicht direkt am Seeufer. Dort arbeiten 75 % in Hotels. Strand stellt aber nur ein Fünftel aller Beschäftigten im Kreis. Im viel größeren Höhe ist es nur jeder Achte, deshalb sind es im ganzen Kreis nur 25 %. Sein Ausschnitt steht also nicht für den ganzen Kreis.\n\nPrüfen könnte ich das mit seiner Wegstrecke und einem Verzeichnis, wo die Hotels und Werkstätten liegen. Beschäftigtenzahlen sagen allein nichts darüber, wie viele Gebäude man sieht.\n\n**d) Neue Überschrift**\n\n**Am See mehr Hotelarbeit, aber nicht überall das gleiche Bild**\n\nVon 2005 bis 2025 ist der Anteil der Hotelbeschäftigten im Seenkreis von 14 auf 25 % gestiegen. In Strand arbeiten inzwischen drei von vier Beschäftigten im Hotel, und die Werkstattarbeit ist stark geschrumpft. In Höhe ist es nur jeder Achte, und die Werkstätten haben sogar Beschäftigte dazugewonnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Bei a) stimmen die Anteile, und deine Gegenrechnung ist eine gute Kontrolle. Bei b) und c) trennst du klar zwischen Belegtem und Vermutung. Deine Überschrift zeigt den Wandel und den Unterschied zwischen den Orten.\n\nBevor das Ziel abgeschlossen ist, fehlen noch zwei Dinge: Veränderungen bei der **Bevölkerung** und die Frage, was **unter bestimmten Annahmen** passiert wäre. Dazu eine letzte, kurze Aufgabe.\n\n### Bleibt im Bergtal alles beim Alten?\n\nEin Prospekt der erfundenen Region Bergtal schreibt Anfang 2025: „Seit Jahren leben hier gleich viele Menschen, und es sind noch immer dieselben.“\n\nModelldaten für 2024, die Grenzen blieben gleich:\n\n- Einwohner am Jahresanfang: 8 000\n- Einwohner am Jahresende: 8 000\n- Geburten: 60\n- Sterbefälle: 110\n- Wegzüge: 240\n\nEine Pflegerin berichtet: „Ich bin 2024 wegen der neuen Klinik hergezogen.“\n\n**a)** Wie viele Zuzüge gab es 2024?\n\n**b)** Nimm an, ohne die Klinik wären 40 Menschen weniger zugezogen und 15 Menschen mehr fortgezogen. Geburten und Sterbefälle bleiben gleich. Wie viele Einwohner hätte das Bergtal dann am Jahresende gehabt?\n\n**c)** Prüfe den Satz aus dem Prospekt. Was ist belegt, was folgt nur unter der Annahme aus b), und was bleibt offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuzüge 2024**\n\nEndbestand = Anfang + Geburten − Sterbefälle + Zuzüge − Wegzüge\n8 000 = 8 000 + 60 − 110 + Z − 240\n8 000 = 7 710 + Z, also **Z = 290**\n\nKontrolle: Der natürliche Saldo ist 60 − 110 = −50, der Wanderungssaldo 290 − 240 = +50. Beides gleicht sich aus.\n\n**b) Ohne Klinik (nach der Annahme)**\n\n- Zuzüge: 290 − 40 = 250\n- Wegzüge: 240 + 15 = 255\n- Endbestand: 8 000 + 60 − 110 + 250 − 255 = **7 945**\n\nKontrolle: 40 + 15 = 55 Menschen weniger, und 8 000 − 55 = 7 945. Passt.\n\n**c) Prüfung des Prospektsatzes**\n\n*Belegt:*\n- 2024 war die Einwohnerzahl am Anfang und am Ende gleich (8 000).\n- \"Noch immer dieselben\" stimmt nicht: 240 Menschen sind weggezogen und 110 gestorben, 290 sind zugezogen und 60 geboren worden. Gleiche Zahl heißt also nicht gleiche Menschen.\n- Die Pflegerin belegt, dass mindestens eine Person wegen der Klinik gekommen ist.\n\n*Nur unter der Annahme aus b):*\n- Ohne die Klinik wäre die Bevölkerung auf 7 945 geschrumpft, die Klinik hätte sie also stabil gehalten. Das ist kein gemessener Wert.\n\n*Offen:*\n- Ob \"seit Jahren\" stimmt, weil nur Daten für 2024 vorliegen.\n- Wie viele wirklich wegen der Klinik zugezogen oder geblieben sind, denn ein einzelner Bericht lässt sich nicht auf alle 290 übertragen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig gerechnet und sauber eingeordnet: **„Den Wandel einer Region untersuchen“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n- **Wandel mit Daten:** Du hast Anteile mit den passenden Gesamtzahlen berechnet und zwischen Orten und Jahren verglichen.\n- **Bilder prüfen:** Du hast gezeigt, dass gleich viele Einwohner nicht dieselben Menschen bedeutet und dass ein örtlicher Eindruck nicht für den ganzen Kreis gelten muss.\n- **Belege einordnen:** Belegtes, Annahmen und Offenes hast du klar getrennt.\n\nEine kleine Präzisierung zu c): Dass die Klinik die Bevölkerung stabil gehalten hat, folgt nur, wenn genau deine angenommenen Zahlen stimmen. So hast du es auch gekennzeichnet.\n\nAls Nächstes wäre die Prüfungsaufgabe **„Das erste Talfest nach der Werksschließung“** dran (12 Punkte). Du bearbeitest sie selbstständig und gibst alle Teile in einem Mal ab, Hinweise gibt es erst nach der Bewertung.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "43134ce5-75ec-5853-9ebb-a7b2a043838c",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das erste Talfest nach der Werksschließung\n\nDies ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer vollständigen Abgabe ab.\n\n---\n\n### Material zum Talfest im erfundenen Erlental\n\n2025 schloss das alte Stahlwerk. Im selben Jahr eröffneten mehrere kleinere Fabriken. Anfang 2026 veröffentlicht die Talzeitung vor dem ersten Talfest nach der Schließung drei Stimmen.\n\n- **Ruth** zog 2025 aus dem Tal fort. „Mit der Schließung fiel meine Stelle weg. Die Leute, die ich im Werk ausgebildet habe, rufen mich immer noch an. Wenn wir am Telefon zusammen ein Problem lösen, ist ein Stück Heimat da.“\n- **Ben** zog 2025 wegen einer Stelle in einer neu eröffneten Pumpenfabrik ins Tal und wohnt seither dort. „Anfangs fühlte ich mich hier fremd. Erst als mich die Nachbarn baten, den neuen Spielplatz mitzuplanen, wurde das Tal für mich Heimat.“\n- **Ida** ist im Tal aufgewachsen und wohnt dort. „Mein Vater hat mir die schmalen Wege durch den Auwald gezeigt. Heute führe ich meine Tochter dort entlang. So gebe ich ein Stück Heimat weiter.“\n\nWeder Ida noch Ben haben im Stahlwerk gearbeitet. Das Stahlwerk und die Pumpenfabrik zählen zur Industrie.\n\n**Angaben des Talbüros, Modelldaten**\n\nDas Büro zählt die Beschäftigten am Arbeitsort jeweils zum Jahresende. Die Gebietsgrenzen blieben gleich.\n\n| Jahr | Landwirtschaft | Industrie | Dienstleistungen | insgesamt |\n|---|---|---|---|---|\n| 2015 | 396 | 4 092 | 2 112 | 6 600 |\n| 2024 | 300 | 4 500 | 4 200 | 9 000 |\n| 2025 | 276 | 4 232 | 4 692 | 9 200 |\n\n2025 stieg die Einwohnerzahl um 135. Erfasst wurden 186 Geburten, 279 Sterbefälle und 642 Zuzüge. Niemand zog in diesem Jahr mehrmals zu oder mehrmals weg.\n\n**Zwei Redebeiträge im Talrat**\n\nAlle dürfen das Fest besuchen. Der Rat hat Geld für ein einziges Plakat. Zwei politische Listen schlagen vor, wer darauf im Namen „unserer Heimat“ sprechen soll.\n\n**Liste Werkstor**\n„Unsere Heimat ist stärker von der Industrie geprägt als 2015. Zählt doch, wie viele Menschen damals und heute in der Industrie arbeiten. Wenn es im Beruf knifflig wird, hilft noch immer der Rat aus der alten Werkhalle. Diese Leistung reicht weit über die letzte Schicht hinaus. Für das ‚Wir‘ auf unserem Plakat würde ich das Verzeichnis aller aufschlagen, die je im Stahlwerk gearbeitet haben.“\n\n**Liste Talplatz**\n„Die Industrie hat seit 2015 an Gewicht verloren. Seit Ende 2024 geht sogar die Zahl der Menschen zurück, die dort arbeiten. Was unsere Heimat ausmacht, erleben wir am Spielplatz. Menschen, die sich vor Kurzem noch fremd waren, gestalten gemeinsam ihren künftigen Alltag. Für das ‚Wir‘ auf unserem Plakat würde ich das heutige Einwohnerverzeichnis aufschlagen.“\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche die Vorstellungen von Heimat in den drei persönlichen Berichten. Arbeite eine Gemeinsamkeit und je eine Besonderheit heraus. Erschließe dann für jede Liste, welche unausgesprochene Annahme über Zugehörigkeit von ihrer Beobachtung zu ihrem Vorschlag führt. Prüfe an Ruth, Ben und Ida, wen jedes „Wir“ einschließt und welche Bindung an das Tal es übergeht. Gib auch an, wer bei beiden Vorschlägen das Fest besuchen darf.\n\n**B.** Prüfe, wie weit die gegensätzlichen Bilder der Industrie in den beiden Reden tragen. Berechne dazu für alle drei Jahre den Anteil der Industriebeschäftigten und vergleiche die Beschäftigtenzahlen von Ende 2025 mit beiden früheren Jahren. Erkläre, wie die Wahl des Maßstabs und des Vergleichsjahres das Urteil verändert. Kann man aus der Veränderung im Jahr 2025 ablesen, wie viele Stellen durch die Schließung des Stahlwerks wegfielen? Begründe mit beiden beruflichen Erfahrungen aus der Talzeitung. Nenne außerdem den größten Wirtschaftsbereich Ende 2025.\n\n**C.** Ein Ratsmitglied behauptet „Ohne die neuen Fabriken wäre die Einwohnerzahl 2025 gesunken.“ Ermittle zunächst aus den Angaben des Talbüros die tatsächliche Zahl der Wegzüge. Prüfe dann die Behauptung mit zwei selbst entworfenen Rechnungen für ein Erlental ohne die neuen Fabriken. In beiden Fällen sollen gleich viele Zuzüge entfallen. Wähle diese Zahl selbst. Geburten und Sterbefälle bleiben unverändert. Lass durch unterschiedliche Annahmen über die Wegzüge einmal die Einwohnerzahl wachsen und einmal sinken. Begründe beide Verläufe und erkläre, was Bens Bericht zur Entscheidung zwischen ihnen beiträgt. Bei wie vielen Wegzügen bliebe die Einwohnerzahl in deinem Entwurf gleich?\n\n**D.** Entwirf für den Talrat einen eigenen Plakattext aus zwei oder drei Sätzen mit den Wörtern „wir“ und „Heimat“. Wähle und begründe selbst einen Maßstab dafür, was das Plakat beim ersten Fest nach der Schließung leisten soll. Verteidige deinen Text anhand von mindestens drei Angaben aus dem Material, die für unterschiedliche Entscheidungen sprechen. Erkläre, wen dein „Wir“ nicht erfasst. Formuliere den stärksten Einwand gegen diese Grenze und antworte darauf. Nenne einen anderen Festanlass, bei dem du die Grenze anders ziehen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Heimatvorstellungen**\n\n*Gemeinsamkeit:* Bei allen dreien entsteht oder lebt Heimat durch etwas, das sie mit anderen Menschen tun.\n\n*Besonderheiten:*\n- Ruth: Heimat hängt nicht am Wohnort. Sie lebt in Arbeitsbeziehungen weiter, beim Problemlösen am Telefon.\n- Ben: Heimat kann neu entstehen, und zwar durch Beteiligung am Ort, als er gebeten wird, den Spielplatz mitzuplanen.\n- Ida: Heimat ist an die Landschaft gebunden und wird zwischen den Generationen weitergegeben.\n\n*Unausgesprochene Annahmen:*\n- Werkstor: Aus \"die Hilfe aus der Werkhalle wirkt weiter\" folgt nur dann das Werksverzeichnis, wenn man annimmt, dass die gemeinsame Arbeit im Stahlwerk dauerhaft und vorrangig zugehörig macht.\n- Talplatz: Aus \"am Spielplatz gestaltet man gemeinsam\" folgt nur dann das Einwohnerverzeichnis, wenn man annimmt, dass zugehörig ist, wer jetzt hier wohnt und den künftigen Alltag mitgestalten kann.\n\n| | Werkstor | Talplatz |\n|---|---|---|\n| Ruth | eingeschlossen | ausgeschlossen, ihre fortbestehende Bindung an die früheren Auszubildenden wird übergangen |\n| Ben | ausgeschlossen, seine Beteiligung am Ort wird übergangen | eingeschlossen |\n| Ida | ausgeschlossen, Aufwachsen, Auwald und Weitergabe werden übergangen | eingeschlossen, aber das Verzeichnis erfasst nur ihren Wohnsitz, nicht diese Bindung |\n\nDas Fest besuchen dürfen bei beiden Vorschlägen alle. Das \"Wir\" regelt nur, wer auf dem Plakat sprechen soll.\n\n**B. Bilder der Industrie**\n\nAnteile:\n- 2015: 4 092 / 6 600 = **62 %**\n- 2024: 4 500 / 9 000 = **50 %**\n- 2025: 4 232 / 9 200 = **46 %**\n\nBeschäftigtenzahl Ende 2025:\n- gegenüber 2015: 4 232 − 4 092 = **+140** (etwa +3,4 %)\n- gegenüber 2024: 4 232 − 4 500 = **−268** (etwa −6,0 %)\n\nWerkstor hat recht, dass 2025 mehr Menschen in der Industrie arbeiten als 2015. \"Stärker geprägt\" trägt aber nicht, wenn man den Anteil nimmt, denn er fiel um 16 Prozentpunkte. Die Gesamtbeschäftigung ist viel stärker gewachsen als die Industrie.\n\nTalplatz hat beim Anteil recht. Auch der Rückgang seit Ende 2024 stimmt, er beschreibt aber nur ein Jahr. Gegenüber 2015 gibt es ein Plus. Maßstab (Anzahl oder Anteil) und Vergleichsjahr ändern also das Urteil.\n\nDie −268 sind **nicht** die Zahl der durch die Schließung weggefallenen Stellen. Sie sind ein Saldo in der ganzen Industrie: Ruths Stelle fiel weg, Bens Stelle in der Pumpenfabrik gehört zu den neu eröffneten Betrieben. Verluste und Zugewinne verrechnen sich, und auch andere Betriebe können sich verändert haben.\n\nGrößter Bereich Ende 2025 sind die Dienstleistungen mit 4 692 (51 %).\n\n**C. Die Behauptung des Ratsmitglieds**\n\nTatsächliche Wegzüge:\n135 = 186 − 279 + 642 − W, also 135 = 549 − W und **W = 414**.\n\nEntwurf: Ohne die neuen Fabriken entfallen 100 Zuzüge, es bleiben 542.\n\n- **Wachstum:** Die Wegzüge bleiben bei 414. Annahme: Wer wie Ruth wegen der Werksschließung geht, wäre auch so gegangen, und die neuen Stellen haben kaum jemanden im Tal gehalten. 186 − 279 + 542 − 414 = **+35**\n- **Rückgang:** Die Wegzüge steigen auf 500. Annahme: Einige Entlassene haben in den neuen Fabriken Arbeit gefunden und wären ohne sie fortgezogen. 186 − 279 + 542 − 500 = **−51**\n\nGleich bliebe die Einwohnerzahl bei 186 − 279 + 542 = **449 Wegzügen**.\n\nBens Bericht zeigt, dass eine neue Fabrik zumindest einen Zuzug mit veranlasst hat. Er sagt nichts darüber, wie viele Zuzüge so zustande kamen oder wer ohne die Fabriken fortgezogen wäre. Er entscheidet also nicht zwischen den beiden Verläufen. Die Behauptung ist möglich, aber nicht belegt.\n\n**D. Mein Plakat**\n\n*Maßstab:* Beim ersten Fest nach der Schließung soll das Plakat Menschen wieder oder neu zusammenbringen, die durch den Umbruch getrennt wurden oder dazugekommen sind.\n\n> **\"Heimat ist, was wir hier miteinander begonnen haben und weiter pflegen: am Telefon, am Spielplatz und auf den Wegen durch den Auwald. Ob du geblieben, fortgezogen oder neu bist: Wenn du daran mitmachen willst, gehörst du zu unserem Wir.\"**\n\n*Verteidigung:*\n- Ruth ist fortgezogen, hält aber Kontakt. Das spricht gegen eine Grenze nach Wohnsitz.\n- 642 Menschen sind 2025 zugezogen, darunter Ben. Das spricht gegen eine Grenze nach Werksvergangenheit.\n- Die Industrie hat noch 46 % der Beschäftigten und 140 mehr als 2015. Das spräche für ein Industriemotiv. Dagegen stellen die Dienstleistungen inzwischen 51 %, deshalb mache ich die Industrie nicht zum Kern.\n- Idas Weitergabe zeigt eine Bindung, die weder mit Arbeit noch mit Zuzug zu tun hat.\n\n*Nicht erfasst* sind Menschen, die nicht mitmachen wollen, etwa Tagesgäste, die nur feiern, oder Ehemalige, die mit dem Tal abgeschlossen haben. Sie dürfen trotzdem kommen.\n\n*Stärkster Einwand:* \"Mitmachen\" benachteiligt Menschen, die sich noch fremd fühlen oder keine Zeit und Kraft haben. Ben wurde erst durch eine Einladung Teil des Ganzen. Auch wer still hier lebt, kann das Tal als Heimat empfinden.\n\n*Antwort:* Deshalb verlangt mein Text nur den Willen und keine Leistung oder Dauer, und niemand prüft ihn. Ganz auflösen lässt sich der Einwand nicht. Der Rat sollte beim Fest aktiv einladen, so wie Bens Nachbarn.\n\n*Anderer Anlass:* Bei einem Fest zur Eröffnung des neuen Spielplatzes mit Abstimmung über seine Nutzungsregeln würde ich das \"Wir\" auf die heutigen Bewohner beziehen, weil sie den Platz im Alltag nutzen und die Folgen tragen. Ruth könnte zu Gast sein, würde aber nicht mitentscheiden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** „Das erste Talfest nach der Werksschließung“ ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Gemeinsamkeit und drei Besonderheiten, beide unausgesprochenen Annahmen, für jedes „Wir“ die Eingeschlossenen und übergangenen Bindungen, Zutritt für alle |\n| **B** | 3 / 3 | Anteile und Veränderungen richtig, Einfluss von Maßstab und Vergleichsjahr erklärt, Saldo nicht mit den Verlusten im Stahlwerk gleichgesetzt, Dienstleistungen als größter Bereich |\n| **C** | 3 / 3 | 414 Wegzüge, je ein begründeter Verlauf mit Wachstum (+35) und Rückgang (−51), Bens Bericht richtig begrenzt, Gleichstand bei 449 |\n| **D** | 3 / 3 | Erkennbare Grenze mit eigenem Maßstab, Angaben gegeneinander abgewogen, Einwand beantwortet, anderer Anlass genannt |\n\n**Besonders stark** ist in A, dass bei Ida das Einwohnerverzeichnis zwar sie selbst erfasst, aber nicht ihre Bindung an Auwald und Weitergabe.\n\n**Zum Weiterdenken (ohne Punktabzug):** Deine Grenze in D hängt davon ab, wer mitmachen *will*. Das schließt sehr wenige aus, und von außen lässt sich kaum erkennen, wer dazugehört. Die Musterlösung zieht eine schärfere Grenze:\n\n> „Wir, die heute im Erlental wohnen oder früher im Stahlwerk gearbeitet haben, feiern unsere Heimat. Bringt die Geschichten aus der Werkhalle und die Ideen für das Tal von morgen mit.“\n\nDort fehlt zum Beispiel eine fortgezogene Lehrerin, die nie im Werk war. Das macht den Einwand greifbarer, kostet aber Offenheit. Beide Wege sind vertretbar.\n\nIn C nimmt die Musterlösung beim Rückgang 454 statt 500 Wegzüge an und kommt auf −5. Deine Wahl ist genauso gültig, weil beides Annahmen sind.\n\nAls Nächstes käme das Thema **„Einflüsse auf die Gesundheit unterscheiden“**. **Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+      "expectedStateVersion": 32,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8dce6fc-3b36-550f-99d9-82069d5ff61e",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f80f41b1-bd79-584c-bf6a-90129e07e7b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 33.9
+   }
+  }
+ ]
+}

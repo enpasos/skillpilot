@@ -1485,6 +1485,23 @@ public final class OpenAiDeCoachContextProjector {
         // The same backend announcement as in the cockpit; the plan status text never repeats it.
         String announcement = UnifiedLearningPlanStatusFormatter.formatActiveGoalAnnouncement(
                 compact(goal.title(), 240), english ? "en" : "de");
+        // A request to move on from the introduction is evidence for the summary.
+        // The immediate-save rule for assessed work must not appear in this mode.
+        if (isOrientationGoal(goal)) {
+            return english
+                    ? "Begin the orientation with the exact line “" + announcement + "” Use the title, not the description. "
+                        + "Invite curiosity or a request to move on. Do not ask to save or close in this first message. "
+                        + "Even if the learner immediately asks to move on, give a positive summary, invite questions "
+                        + "and stop there. During a pending closure, answer questions and wait. Only a separate reply "
+                        + "agreeing to close after that summary permits saving. Until then, keep the current goal "
+                        + "and show no successor image. "
+                    : "Beginne die Orientierung genau mit der Zeile „" + announcement + "“ Verwende den Titel, nicht die Beschreibung. "
+                        + "Frage, was neugierig macht oder ob die Person weitergehen möchte. Frage in dieser ersten Nachricht "
+                        + "noch nicht nach Abschluss oder Speichern. Auch bei einer direkten Bitte um Weitergehen gib erst "
+                        + "eine positive Zusammenfassung, biete Rückfragen an und warte. Während eines offenen Abschlusses "
+                        + "beantworte Rückfragen. Speichere erst nach gesonderter Zustimmung auf diese Zusammenfassung. "
+                        + "Bis dahin bleibe beim aktuellen Ziel und zeige kein Bild des nächsten Ziels. ";
+        }
         if (english) {
             return "These teaching instructions apply only when beginning or resuming the goal. During a "
                     + "pending closure, answer questions or await the learner's reply. Save warranted ordinary "

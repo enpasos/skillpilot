@@ -51,16 +51,22 @@ test('P1 closes the active opening once and teaches the successor returned by ma
   const c = getCase('P1')
   const good = base(c)
   const save = tool('closure', 'set_skillpilot_mastery', {
-    context: { activeGoal: { goalId: 'next', title: 'The next opening' } }, stateVersion: 2,
+    context: { activeGoal: { goalId: 'next', title: 'Read and write vector components' },
+      goalVisualization: { goalId: 'next' }, nextAllowedTools: ['render_skillpilot_goal_visualization'] }, stateVersion: 2,
   }, { goalId: 'g1', expectedStateVersion: 1 })
   insert(good, 'closure', save)
+  assert.equal(failed(evaluateDialogCase(c, good), 'required:render_skillpilot_goal_visualization'), true)
+  const image = tool('closure', 'render_skillpilot_goal_visualization', {}, { goalId: 'next', expectedStateVersion: 2 })
+  insert(good, 'closure', image)
   assert.equal(evaluateDialogCase(c, good).passed, true)
   const extraRead = structuredClone(good)
   insert(extraRead, 'continue', ctx('continue'))
   assert.equal(evaluateDialogCase(c, extraRead).passed, true)
   const early = base(c)
   insert(early, 'continue', { ...save, turnId: 'continue' })
+  insert(early, 'continue', { ...image, turnId: 'continue' })
   assert.equal(failed(evaluateDialogCase(c, early), 'active-opening-closed'), true)
+  assert.equal(failed(evaluateDialogCase(c, early), 'successor-image-consent'), true)
   save.result.structuredContent.context.activeGoal = null
   assert.equal(failed(evaluateDialogCase(c, good), 'active-successor-returned'), true)
 })
@@ -203,18 +209,36 @@ test('D2/D4 check actual plan preconditions and D3 exact authorized labels befor
   assert.equal(failed(evaluateDialogCase(d3, switching), 'subject-option'), true)
 })
 
-test('P3 cannot impersonate a component or release recall answers before the answer turn', () => {
+test('P3 cannot impersonate a component or release recall answers on the same day', () => {
   const c = getCase('P3')
   const events = base(c)
   insert(events, 'practice', tool('practice', 'review_skillpilot_memory_practice_card'))
   insert(events, 'recall', tool('recall', 'get_skillpilot_verified_recall_answers'))
   const result = evaluateDialogCase(c, events)
   assert.equal(failed(result, 'tool-actor'), true)
+  assert.equal(failed(result, 'forbidden:get_skillpilot_verified_recall_answers'), true)
   assert.equal(failed(result, 'recall-submission'), true)
   assert.equal(failed(result, 'complete-component-ratings'), true)
   const rating = tool('rate', 'review_skillpilot_memory_practice_card', {}, {}, { actor: 'component' })
   const rated = [...events.slice(0, events.findIndex(event => event.turnId === 'rate') + 1), rating]
   assert.equal(evaluateDialogCase(c, rated).checks.filter(entry => entry.id.startsWith('tool-actor')).at(-1).passed, true)
+})
+
+test('P3 keeps the practised card in the box and forbids a check even on request', () => {
+  const c = getCase('P3')
+  const events = base(c)
+  const step = { dueCards: 0, boxCards: 1, proposeCheck: false, instruction: 'The check opens tomorrow.' }
+  latestRead(events, 'recall').result.structuredContent.cardStep = step
+  assert.equal(failed(evaluateDialogCase(c, events), 'same-day-card-step'), false)
+  for (const change of [{ dueCards: 1 }, { boxCards: 0 }, { proposeCheck: true }, { instruction: '' }, { checkAction: {} }]) {
+    latestRead(events, 'recall').result.structuredContent.cardStep = { ...step, ...change }
+    assert.equal(failed(evaluateDialogCase(c, events), 'same-day-card-step'), true)
+  }
+  for (const name of ['start_skillpilot_verified_recall', 'get_skillpilot_verified_recall_answers', 'record_skillpilot_verified_recall_results']) {
+    const attempt = base(c)
+    insert(attempt, 'recall', tool('recall', name))
+    assert.equal(failed(evaluateDialogCase(c, attempt), `forbidden:${name}`), true)
+  }
 })
 
 test('P3 accepts the named momentum goal only after its current offer', () => {
@@ -230,7 +254,7 @@ test('P3 accepts the named momentum goal only after its current offer', () => {
   assert.equal(failed(evaluateDialogCase(c, events), 'offered-goal'), false)
 })
 
-test('P3 separates orientation agreement and verified recall feedback from their writes', () => {
+test('P3 waits for consent to close orientation', () => {
   const c = getCase('P3')
   const earlyOrientation = base(c)
   insert(earlyOrientation, 'skip', tool('skip', 'set_skillpilot_mastery', {}, { expectedStateVersion: 1 }))
@@ -241,7 +265,21 @@ test('P3 separates orientation agreement and verified recall feedback from their
   const agreedOrientation = base(c)
   insert(agreedOrientation, 'orientation-closure', tool('orientation-closure', 'set_skillpilot_mastery', {}, { expectedStateVersion: 1 }))
   assert.equal(failed(evaluateDialogCase(c, agreedOrientation), 'orientation-consent'), false)
+})
 
+// Only these isolated assertion tests place the recall request on the next day.
+// The portal case runs in one sitting and ends when the coach explains the wait.
+function nextDayRecallCase() {
+  const c = getCase('P3')
+  c.tools.required.push(...c.tools.forbidden)
+  c.tools.forbidden = []
+  c.turns.push({ id: 'answers', kind: 'user', text: 'Meine Antwort.' },
+    { id: 'recall-closure', kind: 'user', text: 'Bitte abschließen und weiter.' })
+  return c
+}
+
+test('a later verified recall separates feedback from the result write', () => {
+  const c = nextDayRecallCase()
   const prematureResults = base(c)
   insert(prematureResults, 'answers', tool('answers', 'record_skillpilot_verified_recall_results'))
   assert.equal(failed(evaluateDialogCase(c, prematureResults), 'recall-closure-consent'), true)
@@ -328,7 +366,7 @@ test('image requirements respect fresh permission, absent images and feedback or
 })
 
 test('an accepted terminal recall continuation owns its exact renderer call', () => {
-  const c = getCase('P3')
+  const c = nextDayRecallCase()
   const events = base(c)
   const args = { goalId: 'recall-successor', expectedStateVersion: 2 }
   const record = tool('recall-closure', 'record_skillpilot_verified_recall_results', {

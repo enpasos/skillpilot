@@ -1,0 +1,1082 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "d8239237-41d7-5b78-b509-fbbb70abe5c5",
+ "label": "when-two-rights-conflict",
+ "title": "Wenn zwei Rechte aufeinandertreffen",
+ "taskId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+ "contentSha256": "sha256:2b05e986816a624e562777be128732ea333afac5bc4fead9a2e532d184e0592a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 149,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/manual/walk-manual-transcript-149.json",
+   "finalSha256": "sha256:952fa9d52d72d4e72752f66a2bb01fa9a55a65cd4a4b7ce912f52ccc6a59ae8a",
+   "sha256": "sha256:7718c13a13c6e271e06f3cae5da9c0f6390118e2feb44f29eb6f1dec8ac9b5ca",
+   "bytes": 563219,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 36,
+   "firstGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 35
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+     "completed": true,
+     "turn": 38,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+     "completed": true,
+     "turn": 43,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 40,
+   "conversation": 7,
+   "stoppedAtGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 41,
+   "newLearningSession": true,
+   "resumedAtGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:657aeb3167b6aa1dc74b2b68ea864faeb14e1b8ff9a1a6690565b5ec57f4a639",
+    "rubricRevision": "sha256:85ea271bd523c01ad0c1690082e65b1254ed7f64629d13fc3c97ea844e52c5ec",
+    "fingerprint": "sha256:65ecbc3dfa3035334579a4bfa0aec6c112a088bc179961303933cac3a764ee10",
+    "passedAt": "2027-01-01T11:28:11.395814Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:657aeb3167b6aa1dc74b2b68ea864faeb14e1b8ff9a1a6690565b5ec57f4a639",
+    "rubricRevision": "sha256:85ea271bd523c01ad0c1690082e65b1254ed7f64629d13fc3c97ea844e52c5ec",
+    "fingerprint": "sha256:65ecbc3dfa3035334579a4bfa0aec6c112a088bc179961303933cac3a764ee10",
+    "passedAt": "2027-01-01T11:28:11.395814Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+   "toTitle": "Demokratie und Diktatur unterscheiden",
+   "to": {
+    "block": "what-makes-a-democracy",
+    "unitId": "ab62a44b-0bab-5875-a475-fbc1082c2b47"
+   },
+   "turn": 47,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 35,
+   "goalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 45,
+   "goalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 47,
+   "goalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:25:15.035Z",
+   "endedAt": "2027-01-01T11:26:21.394Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:26:22.264Z",
+   "endedAt": "2027-01-01T11:28:30.946Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "20336e7f-a4f3-505e-9ff1-facd160f5acf": "Einen Grundrechtskonflikt abwägen",
+  "984f7be8-b66b-5daa-bcba-8c820f019eef": "Sich vor Gericht gegen eine Anordnung wehren",
+  "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43": "Ein Herz vor der Kinderklinik",
+  "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d": "Demokratie und Diktatur unterscheiden",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "9de55616-78dc-57a1-bb7f-83f50513d613": "Grundentscheidungen des Grundgesetzes zuordnen"
+ },
+ "cost": {
+  "coachUsd": 0.7504,
+  "learnerUsd": 0.1183,
+  "totalUsd": 0.8687
+ },
+ "startedAt": "2027-01-01T11:25:15.035Z",
+ "finishedAt": "2027-01-01T11:28:30.946Z",
+ "transcript": [
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Grundrechtskonflikt abwägen\n\nVorher ist noch **1 Karteikarte** aus dieser Einheit fällig.\n\n**Möchtest du zuerst die Karte machen oder direkt mit dem neuen Thema beginnen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "984f7be8-b66b-5daa-bcba-8c820f019eef"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Grundrechtskonflikt abwägen\n\n**Zuerst die Lernkarten:** In dieser Einheit ist 1 Lernkarte fällig. Möchtest du damit beginnen?\n\n**Oder direkt zum Thema.** Ein erfundener Fall:\n\n> Auszubildende wollen in Nordrhein-Westfalen friedlich vor einem Krankenhaus gegen die Streichung von Ausbildungsplätzen demonstrieren, mit Lautsprechern. Heute kommt dort die Klinikleitung vorbei. Drinnen liegen frisch operierte Menschen.\n\nHier geht es nicht einfach darum, wer gewinnt. Gesucht ist eine Lösung, die **beide Rechte möglichst weitgehend wahrt**.\n\nWas meinst du: Welche Rechte treffen hier aufeinander, und was müsste man wissen, bevor man den Protest einschränkt?\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "984f7be8-b66b-5daa-bcba-8c820f019eef"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, hier treffen die Versammlungsfreiheit (und Meinungsfreiheit) der Azubis auf das Recht der Patienten auf körperliche Unversehrtheit, also Ruhe und Gesundheit. Bevor man einschränkt, müsste man wissen, wie laut die Lautsprecher sind, wie nah und wie lange demonstriert wird, wo die Patientenzimmer liegen und ob ein milderes Mittel reicht, z. B. leiser sein oder ein Stück weiter weg, aber noch in Sichtweite der Klinikleitung.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du hast beide Seiten erkannt, nach den entscheidenden Tatsachen gefragt und schon an **mildere Mittel** gedacht, die den Protest in Sichtweite lassen. Auch die Meinungsfreiheit passt, denn die Azubis äußern ja ihre Position.\n\nEine kleine Schärfung: „Ruhe“ allein ist nicht das geschützte Recht. Es kommt darauf an, ob der Lärm die **Gesundheit** gefährdet.\n\nJetzt wägst du selbst an einem neuen Fall ab:\n\n**Wann darf die Trommelgruppe spielen?**\n\nIn einer erfundenen Stadt in Nordrhein-Westfalen wollen Jugendliche mit einem Demonstrationszug für bessere Busverbindungen am Abend werben. Alle sind Deutsche. Der Zug soll friedlich und ohne Waffen durch die Stadt ziehen. Eine Trommelgruppe begleitet ihn.\n\nAn einer Klinik führt der Weg über einen Platz. Dort wollen die Jugendlichen um 16:00 Uhr trommeln. Um diese Zeit kommen die Beschäftigten des Busunternehmens aus einer Versammlung auf den Platz. Die Jugendlichen möchten mit ihnen ins Gespräch kommen.\n\n**a)** Die Klinikleitung schreibt zunächst nur: „Vor einer Klinik muss es ruhig sein.“ Welche beiden Grundrechte kommen hier in Betracht? Prüfe, ob das Schreiben allein eine Beschränkung zum Schutz der Gesundheit trägt.\n\n**b)** Nun erklärt ein Arzt, dass zwischen 15:00 und 17:00 Uhr in den Räumen am Platz eine Behandlung stattfindet. Lautes Trommeln würde dabei sehr wahrscheinlich schwere gesundheitliche Beschwerden auslösen. Normale Gespräche sind ungefährlich. Nach 17:00 Uhr sind die Räume leer. Vergleiche zwei Vorschläge der Polizei. Was schützen sie jeweils? Was geht dem Protest jeweils verloren?\n\n1. Der ganze Zug startet so viel später, dass er erst um 18:00 Uhr auf dem Platz ankommt. Dann sind die Beschäftigten längst weg.\n2. Der Zug bleibt im Zeitplan. Solange die Gruppe auf dem Platz ist, müssen die Trommeln schweigen. Gespräche sind dort erlaubt. Auf dem übrigen Weg darf die Gruppe trommeln.\n\n**c)** Empfiehl eine der beiden Auflagen (also verbindlichen Vorgaben). Begründe, warum sie beiden Seiten möglichst viel lässt. Nenne eine Änderung im Fall, durch die der andere Vorschlag für die Jugendlichen günstiger werden könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Welche Rechte, und reicht das Schreiben?**\nIn Betracht kommen die Versammlungsfreiheit der Jugendlichen (Art. 8 GG: Sie sind Deutsche, friedlich und ohne Waffen) und das Recht der Menschen in der Klinik auf körperliche Unversehrtheit (Art. 2 Abs. 2 GG). Die Meinungsfreiheit (Art. 5) spielt auch mit.\n\nDas Schreiben allein reicht nicht. Unter freiem Himmel darf die Versammlungsfreiheit zwar durch Gesetz beschränkt werden, aber „vor einer Klinik muss es ruhig sein“ ist nur eine pauschale Behauptung. Man erfährt nicht, wer wann und wo betroffen ist und welche Gesundheitsgefahr durch das Trommeln droht. Das müsste erst geklärt werden.\n\n**b) Vergleich der Vorschläge**\n1. Ankunft erst um 18:00 Uhr:\n- Geschützt wird die Gesundheit, weil die Behandlung um 17:00 Uhr vorbei ist und die Räume leer sind. Die Jugendlichen dürfen auch auf dem Platz trommeln.\n- Verloren geht das Gespräch mit den Beschäftigten, weil sie dann längst weg sind. Außerdem verschiebt sich der ganze Zug, und manche können dann vielleicht nicht mehr mitgehen.\n\n2. Zeitplan bleibt, Trommeln schweigen auf dem Platz:\n- Geschützt wird auch hier die Gesundheit, weil nur das laute Trommeln gefährlich ist und normale Gespräche nicht.\n- Erhalten bleiben die Uhrzeit, der Weg, das Gespräch um 16:00 Uhr und das Trommeln auf der übrigen Strecke.\n- Verloren geht nur das Trommeln auf dem Platz, also dort etwas Aufmerksamkeit.\n\n**c) Empfehlung**\nIch empfehle Vorschlag 2. Er schützt die Gesundheit genauso gut, greift aber weniger in die Versammlungsfreiheit ein, ist also das mildere Mittel. Den Jugendlichen bleibt ihr wichtigstes Ziel, mit den Beschäftigten über die Busse zu reden. Kurz geprüft: Das setzt voraus, dass die Trommeln wirklich auf dem ganzen Platz schweigen und vom übrigen Weg aus nicht laut bis in die Behandlungsräume zu hören sind.\n\nAnders wäre es, wenn die Beschäftigten erst um 18:00 Uhr aus der Versammlung kämen. Dann könnte Vorschlag 1 günstiger sein, weil die Jugendlichen sie treffen und trotzdem auf dem Platz trommeln könnten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark abgewogen. **Das Lernziel „Einen Grundrechtskonflikt abwägen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Du hast beide Grundrechte richtig zugeordnet und erkannt, dass eine pauschale Behauptung ohne konkrete Gesundheitsgefahr nicht reicht.\n- **b)** Du hast bei beiden Vorschlägen Schutz und Verlust verglichen.\n- **c)** Dein Kernargument trägt: gleicher Schutz bei geringerem Eingriff. Auch deine Bedingung zum Lärm vom übrigen Weg ist klug, und deine Änderung (Beschäftigte kommen erst um 18:00 Uhr) spricht wirklich für Vorschlag 1.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach käme das Thema **„Sich vor Gericht gegen eine Anordnung wehren“**.\n\nIst es für dich in Ordnung weiterzumachen, am besten zuerst mit der Karte, oder hast du noch Fragen zum Grundrechtskonflikt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "984f7be8-b66b-5daa-bcba-8c820f019eef"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sich vor Gericht gegen eine Anordnung wehren\n\nWir bleiben beim Krankenhaus-Fall:\n\n> Am Morgen bekommt die Veranstalterin einen Brief von der Polizei: Heute darf die Gruppe **gar keine** Lautsprecher benutzen. Die Polizei ordnet außerdem die **sofortige Vollziehung** an. Die Auszubildenden halten das Verbot für zu streng, und die Klinikleitung kommt schon heute vorbei.\n\nDazu diese Gesetzesauszüge:\n\n- **Art. 19 Abs. 4 GG:** „Wird jemand durch die öffentliche Gewalt in seinen Rechten verletzt, so steht ihm der Rechtsweg offen. […]“\n- **§ 42 Abs. 1 VwGO (Verwaltungsgerichtsordnung):** Mit der Anfechtungsklage kann man verlangen, dass eine Anordnung der Behörde aufgehoben wird.\n- **§ 80 Abs. 1 VwGO:** Widerspruch und Anfechtungsklage haben **aufschiebende Wirkung**, die Anordnung darf also vorerst nicht durchgesetzt werden.\n- **§ 80 Abs. 2 VwGO (vereinfacht):** Diese Wirkung entfällt, wenn die Behörde die sofortige Vollziehung besonders anordnet.\n- **§ 80 Abs. 5 VwGO (vereinfacht):** Auf Antrag kann das Gericht die aufschiebende Wirkung dann wiederherstellen. Der Antrag ist schon vor der Klage möglich.\n\n**Was meinst du:** An wen kann sich die Veranstalterin wenden, und hilft ihr eine Klage allein noch rechtzeitig?\n\nEine erste Idee reicht. Ich kann dir den Weg auch zuerst erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Einen Grundrechtskonflikt abwägen“ hast du heute geschafft, und das ist gespeichert.\n\nWenn du weitermachen möchtest, kannst du mit „Sich vor Gericht gegen eine Anordnung wehren“ wieder einsteigen. Starte dazu am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sich vor Gericht gegen eine Anordnung wehren\n\nVorab: **1 Lernkarte dieser Einheit ist fällig.**\n\n1. **Erst die Lernkarte**\n2. **Direkt zum Lernziel:** Eine Veranstalterin erfährt am Morgen, dass ihre Gruppe noch heute bei der Kundgebung keine Lautsprecher benutzen darf. Wer kann ihr noch rechtzeitig helfen?\n\nWomit möchtest du anfangen? Wenn du gleich ins Thema willst, schreib mir auch gern schon deine erste Idee zu der Frage."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich will gleich ins Thema: Ich vermute, sie kann sich an das Verwaltungsgericht wenden und dort einen Eilantrag stellen, weil eine normale Klage bis zur Kundgebung viel zu lange dauern würde.",
+   "coach": [
+    "Ja, das passt: **Verwaltungsgericht und Eilantrag** sind hier der richtige Weg, und die Zeit spielt dabei eine entscheidende Rolle.\n\nEin Baustein fehlt noch: Eine Klage *kann* eine Anordnung auch sofort vorläufig stoppen, lange vor dem Urteil. Dass das Verfahren lange dauert, erklärt also noch nicht allein, warum man einen Eilantrag braucht. Warum er hier trotzdem nötig ist, kannst du an einem neuen Fall selbst herausfinden.\n\n## Kann das Gericht noch rechtzeitig helfen?\n\n**Zwei erfundene Fälle in Nordrhein-Westfalen**\n\n**Der Demonstrationszug.** Jugendliche wollen morgen für bessere Busverbindungen demonstrieren. Um 16:00 Uhr möchten sie auf einem Platz Beschäftigte des Busunternehmens treffen. Wegen einer Behandlung in der Klinik am Platz dürfen dort bis 17:00 Uhr keine lauten Trommeln zu hören sein. Gespräche sind ungefährlich.\n\nAm Vorabend ordnet die Kreispolizeibehörde an, dass der Zug den Platz erst um 18:00 Uhr erreichen darf. Sie ordnet die sofortige Vollziehung an. Der Veranstalter hält die Auflage für zu streng. Er sagt: „Wir könnten auf dem Platz einfach mit dem Trommeln aufhören. Aber bis ein Gericht entscheidet, ist sowieso alles vorbei.“\n\n**Das Gartenhaus.** Das Bauamt verlangt von Frau Kern, dass sie ihr Gartenhaus innerhalb eines halben Jahres entfernt. Sie meint, das Amt habe die Unterlagen zum falschen Grundstück geprüft. Laut Bescheid kann sie innerhalb eines Monats direkt beim Verwaltungsgericht klagen. Eine Klage hat hier aufschiebende Wirkung. Frau Kern hat den Bescheid gestern erhalten.\n\n**Gesetzesauszüge**\n\n- **Artikel 19 Absatz 4 Grundgesetz (GG):** „Wird jemand durch die öffentliche Gewalt in seinen Rechten verletzt, so steht ihm der Rechtsweg offen. […]“\n- **§ 42 Absatz 1 Verwaltungsgerichtsordnung (VwGO):** „Durch Klage kann die Aufhebung eines Verwaltungsakts (Anfechtungsklage) […] begehrt werden.“\n- **§ 80 Absatz 1 VwGO:** „Widerspruch und Anfechtungsklage haben aufschiebende Wirkung. […]“\n- **§ 80 Absatz 2 Satz 1 Nummer 4 VwGO, vereinfacht:** Die aufschiebende Wirkung entfällt, wenn die Behörde die sofortige Vollziehung besonders anordnet.\n- **§ 80 Absatz 5 VwGO, vereinfacht:** Auf Antrag kann das Gericht die aufschiebende Wirkung dann ganz oder teilweise wiederherstellen. Der Antrag ist schon vor der Klage möglich.\n\n**Aufgaben**\n\n**a)** Wer hat die Auflage für den Demonstrationszug angeordnet? Erkläre mit Artikel 19 Absatz 4 GG, warum der Veranstalter sie unabhängig prüfen lassen kann. Nenne das zuständige Gericht und erkläre, was er mit einer Anfechtungsklage erreichen will.\n\n**b)** Prüfe seine Befürchtung, das Gericht werde zu spät entscheiden. Warum reicht eine Klage allein hier nicht? Erkläre mit den Uhrzeiten und § 80 VwGO, was er noch am Vorabend tun kann.\n\n**c)** Am nächsten Morgen meldet der Veranstalter: „Wir dürfen den Platz vorerst schon um 16:00 Uhr erreichen. Ob die Auflage rechtmäßig ist, steht noch nicht fest.“ Welche Entscheidung des Gerichts kann hinter dieser Nachricht stehen? Erkläre, warum beide Sätze zusammenpassen.\n\n**d)** Frau Kern meint: „Ich habe ein halbes Jahr Zeit, um zu klagen. Dann brauche ich bestimmt auch einen Eilantrag.“ Prüfe beide Sätze mit dem Bescheid und § 80 VwGO. Erkläre, was eine rechtzeitige Klage für das Gartenhaus bewirkt.\n\nBeantworte die Teile in deinen eigenen Worten. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Angeordnet hat die Auflage die Kreispolizeibehörde, also eine staatliche Stelle und damit „öffentliche Gewalt“. Nach Art. 19 Abs. 4 GG steht dem Veranstalter der Rechtsweg offen, wenn er in seinen Rechten verletzt wird. Hier geht es um seine Versammlungsfreiheit. Ein unabhängiges Gericht kann deshalb prüfen, ob die Behörde das durfte. Zuständig ist das Verwaltungsgericht. Mit der Anfechtungsklage (§ 42 Abs. 1 VwGO) will er erreichen, dass die Auflage aufgehoben wird.\n\n**b)** Seine Befürchtung stimmt für ein normales Klageverfahren, aber nicht für das Eilverfahren. Normalerweise hätte die Klage aufschiebende Wirkung (§ 80 Abs. 1). Hier hat die Behörde aber die sofortige Vollziehung angeordnet, deshalb entfällt sie (§ 80 Abs. 2 Nr. 4). Die Auflage gilt also trotz Klage, und er dürfte erst um 18 Uhr auf den Platz. Die Beschäftigten will er aber um 16 Uhr treffen.\n\nEr kann noch am Vorabend beim Verwaltungsgericht beantragen, die aufschiebende Wirkung wiederherzustellen (§ 80 Abs. 5). Das geht auch schon vor der Klage. Er könnte beantragen, dass er ab 16 Uhr auf den Platz darf und bis 17 Uhr nicht getrommelt wird. Dann wäre die Klinik geschützt, und Gespräche sind trotzdem möglich. Ob das Gericht ihm recht gibt, ist aber nicht sicher.\n\n**c)** Das Gericht hat wahrscheinlich im Eilverfahren die aufschiebende Wirkung ganz oder teilweise wiederhergestellt, zum Beispiel nur für die Uhrzeit, mit Trommelverzicht bis 17 Uhr. „Vorerst“ passt dazu, dass noch nicht fest steht, ob die Auflage rechtmäßig ist: Das Gericht hat nur vorläufig geregelt, was bis zur Entscheidung gilt. Die Auflage ist damit noch nicht aufgehoben. Darüber würde erst im Klageverfahren entschieden.\n\n**d)** Der erste Satz ist falsch: Das halbe Jahr ist die Frist, um das Gartenhaus zu entfernen. Klagen muss sie innerhalb eines Monats, und weil sie den Bescheid gestern bekommen hat, läuft dieser Monat schon.\n\nDer zweite Satz stimmt auch nicht: Ihre Klage hat aufschiebende Wirkung, und von einer angeordneten sofortigen Vollziehung steht nichts im Fall. Wenn sie rechtzeitig klagt, muss sie das Gartenhaus vorerst nicht entfernen. Einen Eilantrag braucht sie dafür nicht. Ob sie am Ende recht bekommt, ist damit noch offen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast alle vier Teile richtig gelöst. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.**\n\n- **a)** Du hast sauber von der Kreispolizeibehörde als „öffentlicher Gewalt“ über Art. 19 Abs. 4 GG zum Verwaltungsgericht und zur Aufhebung der Auflage argumentiert.\n- **b)** Das war der Kern: Die sofortige Vollziehung nimmt der Klage die aufschiebende Wirkung, deshalb braucht er den Eilantrag. Gut war auch dein Vorschlag, der die Klinik schützt und Gespräche ab 16 Uhr ermöglicht.\n- **c)** Du hast die vorläufige Regelung klar von der noch offenen Rechtmäßigkeit getrennt.\n- **d)** Du hast die Frist zum Entfernen von der Klagefrist unterschieden und begründet, warum hier die rechtzeitige Klage genügt.\n\n**1 Lernkarte dieser Einheit ist fällig.** Danach ginge es mit der Prüfungsaufgabe **„Ein Herz vor der Kinderklinik“** weiter.\n\nIst es für dich in Ordnung, so weiterzumachen, erst mit der Karte, oder möchtest du noch bei Fragen zum Eilantrag bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "984f7be8-b66b-5daa-bcba-8c820f019eef",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet: **1 Karte ist fällig.** Bearbeite und bewerte sie direkt in der Lernkarten-Ansicht.\n\nWenn du fertig bist, schreib mir wieder „weiter“. Dann geht es mit **„Ein Herz vor der Kinderklinik“** weiter. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und am Ende vollständig abgibst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "8bd48eb6-248a-5fcf-9e7e-42b6f5f11e8f",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Herz vor der Kinderklinik\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite A bis D allein und gib alles zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**Ein erfundener Fall in Nordrhein-Westfalen**\n\nEine Kinderklinik soll schließen. Morgen beraten die Mitglieder der Klinikleitung darüber. Eine Jugendgruppe will vor der Beratung am Haupteingang gegen die Schließung protestieren und der Klinikleitung ein großes Herz aus roten Schirmen zeigen. Alle Teilnehmenden sind Deutsche. Sie versammeln sich friedlich und ohne Waffen unter freiem Himmel.\n\nÜber den Vorplatz führt die einzige Zufahrt für Rettungswagen zur Notaufnahme. Die Gruppe will auch auf der Fahrbahn stehen. Bei einer Probe dauerte es mehrere Minuten, bis alle mit ihren offenen Schirmen die Fahrbahn geräumt hatten. Während der Kundgebung wird ein Rettungswagen mit einem schwer kranken Kind erwartet. Laut der behandelnden Ärztin würde eine solche Verzögerung sehr wahrscheinlich zu einem schweren Gesundheitsschaden führen.\n\nDie Polizei hat zwei Möglichkeiten geprüft. Beide halten die Zufahrt durchgehend frei.\n\n| Ort | Was ist dort möglich? |\n|---|---|\n| Breiter Gehweg am Haupteingang | Alle können dort in einer Reihe stehen und der Klinikleitung persönlich Flugblätter geben. Für das Herz fehlt der Platz. |\n| Wiese gegenüber | Das ganze Herz ist vom Haupteingang gut zu sehen. Die Klinikleitung kommt aber nicht an der Gruppe vorbei. |\n\nIn einer erfundenen Umfrage im Ort spricht sich eine Mehrheit der Befragten für ein Verbot aus.\n\nAm Vorabend erhält die Veranstalterin eine Anordnung. Die Gruppe darf nur auf der Wiese demonstrieren und muss die Zufahrt frei halten. Die Behörde ordnet die sofortige Vollziehung an. Die Veranstalterin möchte, dass die Gruppe auch den Gehweg nutzen darf.\n\n**Gesetzesauszüge**\n\n- **Artikel 1 Absatz 1 Grundgesetz (GG):** „Die Würde des Menschen ist unantastbar. […]“\n- **Artikel 2 Absatz 2 GG:** „Jeder hat das Recht auf Leben und körperliche Unversehrtheit. […]“\n- **Artikel 8 Absatz 1 GG:** „Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln.“\n- **Artikel 8 Absatz 2 GG:** „Für Versammlungen unter freiem Himmel kann dieses Recht durch Gesetz oder auf Grund eines Gesetzes beschränkt werden.“\n- **Artikel 19 Absatz 4 GG:** „Wird jemand durch die öffentliche Gewalt in seinen Rechten verletzt, so steht ihm der Rechtsweg offen. […]“\n- **§ 13 Absatz 1 Versammlungsgesetz NRW:** „Die zuständige Behörde kann eine Versammlung unter freiem Himmel beschränken, um eine unmittelbare Gefahr für die öffentliche Sicherheit abzuwehren. […]“\n- **§ 13 Absatz 2 Versammlungsgesetz NRW:** „Die zuständige Behörde kann eine Versammlung verbieten oder auflösen, wenn ihre Durchführung die öffentliche Sicherheit unmittelbar gefährdet und die Gefahr nicht anders abgewehrt werden kann. […]“\n- **§ 42 Absatz 1 Verwaltungsgerichtsordnung (VwGO):** „Durch Klage kann die Aufhebung eines Verwaltungsakts (Anfechtungsklage) […] begehrt werden.“\n- **§ 80 Absatz 1 VwGO:** „Widerspruch und Anfechtungsklage haben aufschiebende Wirkung. […]“\n- **§ 80 Absatz 2 Satz 1 Nummer 4 VwGO, vereinfacht:** Die aufschiebende Wirkung entfällt, wenn die Behörde die sofortige Vollziehung besonders anordnet.\n- **§ 80 Absatz 5 VwGO, vereinfacht:** Auf Antrag kann das Gericht die aufschiebende Wirkung dann ganz oder teilweise wiederherstellen. Der Antrag ist schon vor der Klage möglich.\n\n**A.** Bestimme die beiden Grundrechte, die beim geplanten Herz auf dem Vorplatz in Konflikt geraten. Ordne jedem Recht einen Artikel und die geschützten Personen zu. Zeige an den Merkmalen aus Artikel 8 Absatz 1, warum der gemeinsame Protest geschützt ist. Erkläre, was die Aktion für das geschützte Recht des Kindes bedeutet. Gib außerdem an, welcher Absatz des Grundgesetzes für diese Kundgebung ausdrücklich eine Beschränkung auf gesetzlicher Grundlage ermöglicht und warum er hier gilt.\n\n**B.** Die Ärztin befürchtet einen schweren Gesundheitsschaden, obwohl die Gruppe friedlich bleibt. Erkläre ausgehend von dieser Folge rückwärts, wie die geplante Aktion dem Kind schaden könnte. Prüfe mit § 13 Absatz 1, ob eine unmittelbare Gefahr vorliegt. Unterscheide dabei, was die Probe gezeigt hat und was für morgen erwartet wird. Nenne eine Änderung an der Zufahrt, durch die diese Gefahr entfiele.\n\n**C.** Erkläre mit Artikel 19 Absatz 4 GG, warum die Veranstalterin die Anordnung unabhängig prüfen lassen kann und bei welchem Gericht und mit welcher Klage sie die Aufhebung der Wiesenpflicht verlangt. Begründe mit § 80 VwGO und dem Termin, warum die Klage allein nicht rechtzeitig hilft. Formuliere für die Veranstalterin, was sie im Eilantrag vorläufig erreichen will. Begründe, warum dafür nur ein Teil der Anordnung ausgesetzt werden soll. Gib an, ob sie zuerst Klage erheben muss.\n\n**D.** Ein Anwohner sagt: „Die Mehrheit will ein Verbot. Außerdem geht die Gesundheit immer vor. Also muss die ganze Kundgebung ausfallen.“ Prüfe beide Gründe und beurteile das geforderte Verbot mit § 13 Absatz 2. Erkläre, warum die Zufahrt trotz des geplanten Herzens frei bleiben muss. Empfiehl dann den Gehweg oder die Wiese. Nenne für jeden der beiden Orte einen Vorteil für die Gruppe und begründe, welcher Vorteil hier schwerer wiegt. Nenne zum Schluss eine Änderung am Ziel der Gruppe, die deine Empfehlung ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Beim geplanten Herz auf dem Vorplatz stehen sich zwei Grundrechte gegenüber:\n\n- **Versammlungsfreiheit, Art. 8 Abs. 1 GG:** Sie schützt die Teilnehmenden der Jugendgruppe.\n- **Recht auf Leben und körperliche Unversehrtheit, Art. 2 Abs. 2 GG:** Es schützt das kranke Kind im Rettungswagen.\n\nDer Protest ist geschützt, weil alle Merkmale erfüllt sind: Die Teilnehmenden sind Deutsche, sie kommen gemeinsam mit einem Ziel zusammen (gegen die Schließung), sie sind friedlich und haben keine Waffen. Eine Anmeldung oder Erlaubnis verlangt Art. 8 Abs. 1 dafür nicht.\n\nFür das Kind bedeutet die Aktion eine Bedrohung: Wenn die Gruppe auf der einzigen Zufahrt steht, kommt es später in die Notaufnahme und seine Gesundheit kann schwer geschädigt werden.\n\nBeschränkt werden darf die Kundgebung nach **Art. 8 Abs. 2 GG**, weil sie unter freiem Himmel stattfindet. Das Gesetz dafür ist hier das Versammlungsgesetz NRW.\n\n**B.** Rückwärts gedacht: schwerer Gesundheitsschaden ← Behandlung beginnt zu spät ← Rettungswagen muss mehrere Minuten warten ← Fahrbahn ist nicht frei ← Teilnehmende stehen dort mit offenen Schirmen und brauchen lange zum Räumen.\n\n- **Die Probe hat gezeigt:** Das Räumen dauert mehrere Minuten. Das ist schon beobachtet.\n- **Für morgen erwartet:** Während der Kundgebung kommt ein Rettungswagen, und laut Ärztin führt so eine Verzögerung sehr wahrscheinlich zu einem schweren Schaden. Das ist eine Prognose.\n\nNach § 13 Abs. 1 liegt eine unmittelbare Gefahr vor: Wenn die Gruppe wie geplant auf der Fahrbahn steht, ist der Schaden bald und sehr wahrscheinlich zu erwarten. Dass alle friedlich bleiben, ändert daran nichts. Die Gefahr entfiele, wenn es eine zweite, gleich schnelle Zufahrt zur Notaufnahme gäbe, die nicht über den Vorplatz führt, und der Rettungswagen diese nutzt.\n\n**C.** Die Anordnung kommt von einer Behörde, also von der öffentlichen Gewalt, und schränkt die Versammlungsfreiheit ein. Wenn die Veranstalterin dadurch in ihrem Recht verletzt ist, steht ihr nach Art. 19 Abs. 4 GG der Rechtsweg offen. Sie kann beim **Verwaltungsgericht** mit einer **Anfechtungsklage** (§ 42 Abs. 1 VwGO) die Aufhebung der Wiesenpflicht verlangen.\n\nDie Klage allein hilft nicht rechtzeitig: Wegen der angeordneten sofortigen Vollziehung hat sie keine aufschiebende Wirkung (§ 80 Abs. 2 Nr. 4). Die Wiesenpflicht gilt also auch morgen, und bis zum Urteil wäre die Beratung längst vorbei.\n\nIhr Eilantrag nach § 80 Abs. 5 könnte so lauten: „Ich beantrage, die aufschiebende Wirkung meiner Klage teilweise wiederherzustellen, soweit wir nur auf der Wiese demonstrieren dürfen, damit wir vorläufig auch den Gehweg am Haupteingang nutzen können. Die Zufahrt halten wir frei.“\n\nNur ein Teil soll ausgesetzt werden, weil sie sich nur gegen die Beschränkung auf die Wiese wehrt. Die Pflicht, die Zufahrt frei zu halten, muss zum Schutz des Kindes weiter gelten. Sie muss **nicht** zuerst Klage erheben, der Antrag ist schon vorher möglich.\n\n**D.** **Mehrheit:** Das ist kein Grund für ein Verbot. Grundrechte gelten auch für Minderheiten und für Meinungen, die vielen nicht gefallen. § 13 fragt nach der Gefahr und nicht nach einer Umfrage.\n\n**Gesundheit:** Sie wiegt hier sehr schwer, deshalb darf die Gruppe nicht auf die Zufahrt. Daraus folgt aber nicht, dass alles ausfallen muss. Ein Verbot ist nach § 13 Abs. 2 nur erlaubt, wenn die Gefahr nicht anders abgewehrt werden kann. Gehweg und Wiese halten beide die Zufahrt frei, also wäre ein Verbot nicht zulässig.\n\nDie Zufahrt muss trotz des Herzens frei bleiben, weil dem Kind ein schwerer Schaden droht, der sich vielleicht nicht mehr gutmachen lässt. Die Gruppe kann ihre Meinung dagegen auch an einem anderen Platz zeigen.\n\n**Vorteile:**\n\n- Gehweg: Die Gruppe kann der Klinikleitung persönlich Flugblätter geben.\n- Wiese: Das ganze Herz ist möglich und vom Haupteingang gut zu sehen.\n\n**Meine Empfehlung ist die Wiese.** Die Gruppe will vor allem protestieren und der Klinikleitung das große Herz zeigen, und das geht nur dort. Nachteil ist, dass die Leitung nicht direkt an der Gruppe vorbeikommt. Wäre das Ziel der Gruppe stattdessen, die Mitglieder der Klinikleitung persönlich mit Flugblättern und Argumenten zu erreichen, und das Herz wäre nebensächlich, würde ich den Gehweg empfehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n**Nach meiner Bewertung ist „Ein Herz vor der Kinderklinik“ gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A: Grundrechte** | 3/3 | Beide Rechte mit Artikel und geschützten Personen, alle Merkmale von Art. 8 Abs. 1, die Gefahr für das Kind und Art. 8 Abs. 2 wegen „unter freiem Himmel“. |\n| **B: Gefahr** | 3/3 | Eine lückenlose Kette vom Schaden zurück zur Aktion, Beobachtung aus der Probe klar von der Prognose getrennt und eine passende Änderung an der Zufahrt. |\n| **C: Rechtsschutz** | 3/3 | Richtiges Gericht und richtige Klage, die fehlende aufschiebende Wirkung erklärt, den Eilantrag auf die Wiesenpflicht begrenzt und erkannt, dass er vor der Klage möglich ist. |\n| **D: Urteil** | 3/3 | Mehrheit und Gesundheitsargument geprüft, das Verbot mit § 13 Abs. 2 verworfen und deine Wahl mit Vorteilen beider Orte abgewogen. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Ortswahl:** Sie führt als ein Beispiel den Gehweg an, weil die Gruppe kurz vor der Beratung konkrete Gründe übergeben kann. Deine Wahl der Wiese zählt genauso, weil du sie mit dem Ziel begründet hast, das Herz zu zeigen.\n- **Ein Feinschliff für D:** Du kannst noch deutlicher sagen, dass „Die Gesundheit geht immer vor“ als pauschale Regel nicht stimmt. Sie rechtfertigt nicht automatisch jedes Verbot. In der Sache hast du das richtig begründet.\n\nAls Nächstes schlage ich **„Demokratie und Diktatur unterscheiden“** vor. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51cfb9af-f2c7-5ec6-88a1-0f150d28fc43",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 19.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Demokratie und Diktatur unterscheiden\n\nStell dir das erfundene Land Flussbogen vor: Eine Schülerin berichtet im Schulradio über teure Dienstreisen des Verkehrsministers. Ihre Klasse stimmt darüber ab, ob sie ihn zum Gespräch einlädt. Einige Wochen später verliert seine Partei die Wahl.\n\n**Wo zeigt sich hier Demokratie? Und reicht es, dass in einem Land gewählt wird, um es demokratisch zu nennen?**\n\nSchreib einfach deine erste Idee. Wenn du lieber zuerst eine kurze Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9de55616-78dc-57a1-bb7f-83f50513d613"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d86fac32-f3f0-5cf6-bcb9-e067ac883d4d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

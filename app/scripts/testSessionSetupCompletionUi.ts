@@ -644,10 +644,18 @@ try {
   await freshPage.close()
 
   // ---------------------------------------------------------------------------------------------------------------------
-  // One curriculum at a time: who leaves the Gymnasium is told what gets lost, and decides.
+  // One curriculum at a time. Going to another one and back costs nothing, because the server keeps the setup of each.
   const switching = await openFirstPage(context)
+  const EXISTING = 'DE-HE G9 SekII Mathematik LK Physik GK'
+  const keptCourses = async () => (await switching.page.getByTestId('kept-courses').getByRole('button').allTextContents()).map(text => text.replaceAll('\u00ad', ''))
+  const chooseLinearAlgebra = async () => {
+    await press(switching.page, 'Anderes Curriculum')
+    await question(switching.page, 'Was möchtest du lernen?')
+    await switching.page.getByRole('button', { name: /Lineare Algebra/u }).click()
+  }
   await openLearner(switching.page, existingLearnerId)
   await ready(switching.page)
+  assert(await switching.page.getByTestId('kept-courses').count() === 0, 'a learner with one curriculum sees no others')
   await press(switching.page, 'Anderes Curriculum')
   await question(switching.page, 'Was möchtest du lernen?')
   assert((await marked(switching.page)).join(', ') === 'Mathematik, Physik', 'the subjects of the learner are marked')
@@ -655,38 +663,72 @@ try {
   await switching.page.getByRole('button', { name: /Lineare Algebra/u }).click()
   assert((await marked(switching.page)).every(name => name.includes('Lineare Algebra')), 'a course of the university excludes the subjects of the Gymnasium')
   await press(switching.page, 'Weiter')
-  await question(switching.page, 'Zu „Lineare Algebra“ wechseln?')
-  const leaving = (await switching.page.locator('.ls-leaving').textContent() ?? '').replaceAll('\u00ad', '')
+  await ready(switching.page)
+  assert(switching.apiMetrics.course(existingLearnerId) === LINEAR_ALGEBRA && switching.apiMetrics.curriculumSaveRequests === 1, 'another curriculum needs no question')
+  await switching.page.getByTestId('kept-course').waitFor()
+  assert((await keptCourses()).join() === 'Hessen · G9Mathematik und PhysikWechseln', `the school stands in one box: ${await keptCourses()}`)
+  await switching.page.getByTestId('kept-course').click()
+  await ready(switching.page)
   assert(
-    ['Mathematik', 'Leistungskurs', 'Physik', 'Grundkurs'].every(value => leaving.includes(value)) && switching.apiMetrics.curriculumSaveRequests === 0,
-    'before anything is stored the learner sees which setup would get lost',
+    switching.apiMetrics.course(existingLearnerId) === EXISTING && switching.apiMetrics.answerRequests + switching.apiMetrics.rewindRequests === 0
+      && (await ownCourse(switching.page)).join(' ') === 'Hessen · G9MathematikLeistungskurs Hessen · G9PhysikGrundkurs',
+    'one click brings the whole setup back, and nothing is answered again',
   )
-  await press(switching.page, 'Nicht wechseln')
+  await switching.page.getByTestId('kept-course').waitFor()
+  assert((await keptCourses()).length === 1 && (await keptCourses())[0].includes('Lineare Algebra'), `now the other course is the kept one: ${await keptCourses()}`)
+
+  // Who comes back to the Gymnasium through the first page finds the own subjects there and adds to them.
+  await chooseLinearAlgebra()
+  await press(switching.page, 'Weiter')
+  await ready(switching.page)
+  await press(switching.page, 'Anderes Curriculum')
   await question(switching.page, 'Was möchtest du lernen?')
-  assert(
-    switching.apiMetrics.course(existingLearnerId) === 'DE-HE G9 SekII Mathematik LK Physik GK' && switching.apiMetrics.curriculumSaveRequests === 0,
-    'who stays keeps the setup',
-  )
+  await press(switching.page, 'Biologie')
+  assert((await marked(switching.page)).join(', ') === 'Mathematik, Physik, Biologie', `a further subject joins the own ones: ${await marked(switching.page)}`)
+  await press(switching.page, 'Weiter')
+  await question(switching.page, 'Grundkurs oder Leistungskurs?')
+  assert((await marked(switching.page)).join(', ') === 'Mathematik Leistungskurs, Physik Grundkurs', `the own subjects keep their levels: ${await marked(switching.page)}`)
+  await chooseLevel(switching.page, 'Biologie', 'Grundkurs')
+  await press(switching.page, 'Weiter')
+  await ready(switching.page)
+  assert(switching.apiMetrics.course(existingLearnerId) === `${EXISTING} Biologie GK`, `only the new subject needed an answer: ${switching.apiMetrics.course(existingLearnerId)}`)
+  await chooseLinearAlgebra()
+  await press(switching.page, 'Weiter')
+  await ready(switching.page)
+  await press(switching.page, 'Anderes Curriculum')
+  await question(switching.page, 'Was möchtest du lernen?')
+  await switching.page.getByRole('button', { name: 'Weitere Fächer' }).click()
+  await question(switching.page, 'Welche Fächer möchtest du lernen?')
+  assert((await marked(switching.page)).join(', ') === 'Mathematik, Physik, Biologie', `the list of all subjects knows the own ones: ${await marked(switching.page)}`)
+  await press(switching.page, 'Biologie')
+  await press(switching.page, 'Weiter')
+  await ready(switching.page)
+  assert(switching.apiMetrics.course(existingLearnerId) === EXISTING, `a subject leaves only when the learner takes it out: ${switching.apiMetrics.course(existingLearnerId)}`)
+
   // Every other curriculum stands in the list below the boxes. It is loaded when somebody opens it.
+  await press(switching.page, 'Anderes Curriculum')
+  await question(switching.page, 'Was möchtest du lernen?')
   assert(switching.apiMetrics.landscapeRequests === 0, 'the list of curricula is not loaded before somebody opens it')
   await switching.page.getByText('Andere Curricula', { exact: true }).click()
   await switching.page.getByRole('button', { name: 'Alle', exact: true }).first().click()
   const curriculumSelect = switching.page.locator('#sessionCurriculumSelect')
   await curriculumSelect.selectOption(alternativeLandscape.curriculumId)
   // The list may still be loading when it can already be used.
-  await switching.page.waitForTimeout(150)
-  const landscapeRequests = switching.apiMetrics.landscapeRequests
+  for (let before = 0; before !== switching.apiMetrics.landscapeRequests;) {
+    before = switching.apiMetrics.landscapeRequests
+    await switching.page.waitForTimeout(400)
+  }
+  const landscapeRequests = switching.apiMetrics.landscapeRequests, saveRequests = switching.apiMetrics.curriculumSaveRequests
   await press(switching.page, 'Damit lernen')
-  await question(switching.page, `Zu „${alternativeLandscape.title}“ wechseln?`)
-  await press(switching.page, 'Wechseln')
   await ready(switching.page)
   await switching.page.waitForTimeout(150)
   assert(
     switching.apiMetrics.course(existingLearnerId) === alternativeLandscape.curriculumId
-      && switching.apiMetrics.curriculumSaveRequests === 1 && switching.apiMetrics.resumeRequests === 1
+      && switching.apiMetrics.curriculumSaveRequests === saveRequests + 1 && switching.apiMetrics.resumeRequests === 1
       && switching.apiMetrics.landscapeRequests === landscapeRequests,
     'the change saves the curriculum once, opens the learner only once and loads the list only once',
   )
+  assert((await keptCourses()).map(text => text.replace(/Wechseln$/u, '')).join(', ') === 'Hessen · G9Mathematik und Physik, Hochschule · MathematikLineare Algebra', `both others can be taken again: ${await keptCourses()}`)
   noErrors(switching, 'curriculum change')
   await switching.page.close()
 

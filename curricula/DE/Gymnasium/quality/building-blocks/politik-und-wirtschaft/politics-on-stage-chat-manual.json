@@ -1,0 +1,1269 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "c6fdbbb7-f782-53dc-8ac2-d3762cf7130c",
+ "label": "politics-on-stage",
+ "title": "Politik auf der Bühne",
+ "taskId": "9752d832-e34f-5921-af30-99245c724762",
+ "contentSha256": "sha256:53a979608a7b8cbb7adf795390b1b41fd9edfc56cafd9e45244f8fefbcbdc42e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:83a5e6eb0d66aecff74902803204fe9a228a47ab9e9f2197a52ba0c5e4aba506"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 22,
+  "sequence": [
+   "what-the-basic-law-protects",
+   "freedom-and-security",
+   "the-federal-constitutional-court",
+   "parliament-and-government",
+   "who-shapes-a-law",
+   "the-federation-and-the-federal-states",
+   "a-democracy-that-defends-itself",
+   "political-parties-today",
+   "from-votes-to-government",
+   "deciding-by-referendum",
+   "having-a-say-between-elections",
+   "who-speaks-for-the-people",
+   "the-role-of-a-free-press",
+   "politics-on-stage",
+   "political-debate-online",
+   "interest-groups-and-lobbying",
+   "the-common-good",
+   "a-controversial-law",
+   "how-the-eu-makes-rules",
+   "who-has-the-final-say",
+   "how-democratic-is-the-eu",
+   "a-wider-or-a-more-closely-integrated-eu"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 306,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-gk/manual/walk-manual-transcript-306.json",
+   "finalSha256": "sha256:b9655c5ef4c6f8382c975de70a5454533d220992f2c669182a574f902f5485e6",
+   "sha256": "sha256:22c676fd99c42e70e0675b703c604831fb7af5a7f8e44a4272d67a7b5307b1dd",
+   "bytes": 1294898,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 172,
+   "firstGoalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 171
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+     "completed": true,
+     "turn": 174,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+     "completed": true,
+     "turn": 180,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+     "completed": true,
+     "turn": 183,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 177,
+   "conversation": 27,
+   "stoppedAtGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 178,
+   "newLearningSession": true,
+   "resumedAtGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9752d832-e34f-5921-af30-99245c724762",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d162f09bd380c0329d23fd62bd75c7bcdccd91fa3d3d3f7112399f1a1d4ecead",
+    "rubricRevision": "sha256:aed34871c459dce97fe643ba4e6752796b4caa97c26f1a1105ff518941767a3e",
+    "fingerprint": "sha256:68334b7177eccefdd8b1eb5e7703f05de4c63935a4354c04e2738a9e21c85e7a",
+    "passedAt": "2027-01-01T12:11:33.076941Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 184,
+   "taskCoverage": 1,
+   "handedInTurn": 185,
+   "evaluatedInTurn": 185,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 185,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 185,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d162f09bd380c0329d23fd62bd75c7bcdccd91fa3d3d3f7112399f1a1d4ecead",
+    "rubricRevision": "sha256:aed34871c459dce97fe643ba4e6752796b4caa97c26f1a1105ff518941767a3e",
+    "fingerprint": "sha256:68334b7177eccefdd8b1eb5e7703f05de4c63935a4354c04e2738a9e21c85e7a",
+    "passedAt": "2027-01-01T12:11:33.076941Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+   "toTitle": "Desinformation erkennen und einordnen",
+   "to": {
+    "block": "political-debate-online",
+    "unitId": "a65a9c00-a3b9-5cca-9b03-d4629f6d01ad"
+   },
+   "turn": 186,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 171,
+   "goalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 176,
+   "goalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 181,
+   "goalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 184,
+   "goalId": "9752d832-e34f-5921-af30-99245c724762",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 186,
+   "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:08:03.547Z",
+   "endedAt": "2027-01-01T12:09:12.950Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:09:13.790Z",
+   "endedAt": "2027-01-01T12:11:51.592Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a3385cdf-8d2d-5651-a36a-c1425a26f539": "Agenda-Setting und Framing untersuchen",
+  "438707cf-9c72-5898e-b73a-c4ef5fc79f6f": "Politische Selbstdarstellung untersuchen",
+  "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7": "Medienethisch urteilen",
+  "9752d832-e34f-5921-af30-99245c724762": "Der Besuch der Ministerin im Krankenhaus",
+  "85a384c3-6b67-5a13-bb5b-a00e4b3d8718": "Desinformation erkennen und einordnen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "be347619-0bb5-5d6e4-9a1d-55e94157e866": "Den politischen Streit im Netz beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.8947,
+  "learnerUsd": 0.1536,
+  "totalUsd": 1.0483
+ },
+ "startedAt": "2027-01-01T12:08:03.547Z",
+ "finishedAt": "2027-01-01T12:11:51.592Z",
+ "transcript": [
+  {
+   "index": 171,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Agenda-Setting und Framing untersuchen\n\nMedien berichten nicht nur, *dass* etwas passiert ist. Sie entscheiden auch, wie groß ein Thema erscheint und in welchem Licht man es sieht.\n\n**Der Fall (erfunden):** Der Bürgermeister hatte versprochen, dass das Flutlicht auf dem Bolzplatz bis Mitternacht anbleibt. Nach Lärmbeschwerden stimmt er im Stadtrat dafür, es früher auszuschalten. Der Vorschlag findet eine Mehrheit. Außerdem gibt es zwei weitere Neuigkeiten: Eine neue Musikschule eröffnet, und die Parkgebühren steigen. Beide Redaktionen wissen von allem.\n\n| | **Morgenblatt** | **Stadtjournal** |\n|---|---|---|\n| Bolzplatz | obere Hälfte der Titelseite | kurze Meldung unter den Sportergebnissen |\n| Überschrift dazu | „Wortbruch auf dem Bolzplatz“ | „Endlich Ruhe für die Nachbarschaft“ |\n| Im Beitrag betont | Versprechen und Abstimmung nebeneinander | wie lange die Anwohner abends wach lagen |\n| Musikschule | im Innenteil | groß auf der Titelseite |\n| Parkgebühren | fehlen | fehlen |\n\n**Dein erster Gedanke:** Wie wichtig lässt jede Zeitung den Bolzplatz erscheinen, und welche Sicht auf die Entscheidung legt sie nahe?\n\nStichworte reichen. Wenn dir **Agenda-Setting** und **Framing** noch nichts sagen, schreib „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 116
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Agenda-Setting und Framing untersuchen\n\nWie Redaktionen Nachrichten auswählen und wie man zwei Berichte vergleicht, hast du schon nachgewiesen. Jetzt geht es darum, was Auswahl und Darstellung beim Publikum nahelegen können.\n\n**Ein erfundener Fall:** Ein Bürgermeister hat versprochen, dass das Flutlicht auf dem Bolzplatz bis Mitternacht anbleibt. Anwohner beschweren sich über den Lärm. Daraufhin stimmt er im Stadtrat dafür, das Licht früher auszuschalten, und der Vorschlag findet eine Mehrheit.\n\nAm nächsten Tag berichten zwei Zeitungen:\n\n- **Morgenblatt:** füllt die obere Hälfte der Titelseite mit der Schlagzeile „Wortbruch auf dem Bolzplatz“ und stellt das Versprechen neben die Abstimmung.\n- **Stadtjournal:** bringt eine neue Musikschule groß auf der Titelseite. Unter den Sportergebnissen steht eine kurze Meldung, „Endlich Ruhe für die Nachbarschaft“, die schildert, wie lange die Menschen abends wach lagen.\n\n**Was meinst du:** Worin unterscheiden sich die beiden Zeitungen darin, *wie wichtig* sie das Thema machen und *wie* sie die Entscheidung erscheinen lassen?\n\nEine erste Vermutung reicht. Wenn dir die Begriffe **Agenda-Setting** und **Framing** noch nichts sagen, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Das Morgenblatt macht das Thema durch die große Schlagzeile oben auf der Titelseite viel wichtiger als das Stadtjournal, wo es nur als kurze Meldung unter den Sportergebnissen steht (das wäre wohl Agenda-Setting). Beim Framing stellt das Morgenblatt die Entscheidung als gebrochenes Versprechen des Bürgermeisters dar, das Stadtjournal dagegen als Erleichterung für die Anwohner, die nicht schlafen konnten.",
+   "coach": [
+    "Gute erste Vermutung, beides trifft. Du hast **Gewicht** und **Deutung** sauber getrennt:\n\n- **Agenda-Setting:** Eine große Schlagzeile oben auf der Titelseite gibt dem Thema mehr Gewicht als eine kurze Meldung unter den Sportergebnissen. Der Gedanke dahinter: Diese Gewichtung kann mitprägen, welche Themen das Publikum wichtig findet.\n- **Framing:** Dasselbe Ereignis erscheint einmal als gebrochenes Versprechen, einmal als Erleichterung. Noch genauer wird es, wenn du zeigst, welche Wörter das bewirken. „Wortbruch“ legt einen Vertrauensbruch nahe, „Endlich“ eine längst fällige Hilfe.\n\nProbier das jetzt an einem neuen Fall selbst aus.\n\n### Ein Fund unter der künftigen Bibliothek\n\nIn einer erfundenen Stadt kommen beim Bau der Bibliothek alte Mauerreste zum Vorschein. Der Stadtrat beschließt am Mittwoch, die Arbeiten bis zum Ende der Untersuchung zu unterbrechen. Die Eröffnung verschiebt sich. Die bisherige Bibliothek bleibt bis dahin geöffnet. Beide Stadtzeitungen kennen diese Angaben. Außerdem liegen ihnen Berichte über einen Streit um den Wochenmarkt und über ein Schulfest vor.\n\n**Zeitung am Fluss, Donnerstag**\nGanz oben auf der Startseite steht „Ein Schatz unter unseren Füßen“. Der Bericht beginnt mit den Spuren einer alten Werkstatt im Mauerwerk. Eine Forscherin erklärt, was sich daraus über das Leben früherer Bewohner erfahren lässt. Am Schluss steht der neue Zeitplan. Darunter folgt das Schulfest. Der Wochenmarkt fehlt.\n\n**Stadtkurier, Donnerstag**\nDie Startseite füllt der Streit um den Wochenmarkt. Unter „Weitere Nachrichten“ steht „Schon wieder warten auf die Bibliothek“. Die Meldung beginnt damit, dass die Eröffnung bereits im Vorjahr verschoben worden war. Sie nennt die Untersuchung der Mauerreste als Grund für die neue Verzögerung. Das Schulfest fehlt.\n\n**a)** Vergleiche, welches Gewicht die beiden Zeitungen dem Fund geben. Beziehe ihre Auswahl aus den übrigen Meldungen ein.\n\n**b)** Zeige für jede Zeitung an einer Einzelheit und einer Formulierung, welche Deutung des Baustopps sie nahelegt.\n\n**c)** Ein Leser meint, nach diesen Berichten fänden die Menschen in der Stadt alte Mauern wichtiger als Bücher. Prüfe, was die Berichte für diesen Schluss hergeben.\n\n**d)** Ändere beim Stadtkurier nur die Überschrift und den Einstieg der Meldung so, dass der Baustopp als verantwortungsvolle Entscheidung erscheint. Erkläre, was sich dadurch an der Platzierung und am Deutungsrahmen ändert.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gewicht**\n\nDie Zeitung am Fluss gibt dem Fund viel Gewicht: Er steht ganz oben auf der Startseite, noch vor dem Schulfest, und den Wochenmarkt lässt sie ganz weg. Beim Stadtkurier ist er nachrangig: Der Wochenmarkt füllt die Startseite, und die Bibliothek steht nur unter „Weitere Nachrichten“. Das Schulfest fehlt dort, der Baustopp war der Redaktion also immerhin wichtig genug, um überhaupt vorzukommen.\n\n**b) Deutung**\n\n- **Zeitung am Fluss:** Der Baustopp erscheint als Chance, etwas Wertvolles zu entdecken. Die Formulierung ist „Ein Schatz unter unseren Füßen“. Die Einzelheit: Der Bericht beginnt mit der alten Werkstatt, und eine Forscherin erklärt, was man daraus lernen kann. Der neue Zeitplan kommt erst am Schluss, die Verzögerung wirkt dadurch nebensächlich.\n- **Stadtkurier:** Der Baustopp erscheint als weiteres Ärgernis. Die Formulierung ist „Schon wieder warten auf die Bibliothek“. Die Einzelheit: Die Meldung beginnt mit der Verschiebung aus dem Vorjahr. So wirkt es wie eine Serie von Pannen, obwohl diesmal die Mauerreste der Grund sind.\n\n**c) Der Schluss des Lesers**\n\nDas geben die Berichte nicht her. Sie zeigen nur, was zwei Redaktionen ausgewählt und wie sie es dargestellt haben, aber nicht, was die Menschen in der Stadt denken. Agenda-Setting heißt ja nur, dass die Gewichtung mitprägen *kann*, welche Themen das Publikum wichtig findet. Außerdem gewichten die beiden Zeitungen unterschiedlich, und keine stellt Mauern gegen Bücher (die alte Bibliothek bleibt ja auch offen). Um das zu prüfen, bräuchte man z. B. eine Befragung von zufällig ausgewählten Einwohnern. Und um eine Wirkung der Zeitungen zu zeigen, müsste man vergleichen, wie Leser vorher und nachher denken.\n\n**d) Neue Überschrift und neuer Einstieg**\n\nÜberschrift: „Stadtrat sichert Spuren der Vergangenheit“\nEinstieg: „Bevor weitergebaut wird, sollen die gefundenen Mauerreste sorgfältig untersucht werden. Das hat der Stadtrat am Mittwoch beschlossen. Die bisherige Bibliothek bleibt solange geöffnet, die Eröffnung des Neubaus verschiebt sich.“\n\nAn der Platzierung ändert sich nichts: Die Meldung bleibt unter „Weitere Nachrichten“, der Wochenmarkt füllt weiter die Startseite. Das Gewicht ist also gleich. Anders ist der Deutungsrahmen: Statt Ärger über das erneute Warten steht jetzt der sorgfältige Umgang mit dem Fund im Vordergrund. Die Verzögerung verschweige ich nicht, sie wirkt aber wie ein begründeter Preis dafür.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. In meiner Einschätzung hast du dieses Lernziel erreicht, und es ist gespeichert.**\n\n- **Gewicht:** Du hast Platzierung und Auswahl verglichen, auch was jeweils fehlt.\n- **Deutung:** Beide Rahmen hast du mit Formulierung und Einzelheit belegt. Dass der Einstieg mit dem Vorjahr eine Pannenserie nahelegt, ist genau beobachtet.\n- **Publikum:** Du hast klar getrennt zwischen dem, was Zeitungen zeigen, und dem, was Menschen denken.\n- **Umformulierung:** Du hast den Rahmen geändert, ohne die Verzögerung zu verschweigen, und erkannt, dass das Gewicht gleich bleibt.\n\nEine kleine Ergänzung zu c): Auch ein Vorher-nachher-Vergleich könnte andere Einflüsse erfassen, etwa Gespräche in der Stadt. Aussagekräftiger wird er mit einer Vergleichsgruppe, die die Berichte nicht gelesen hat.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme **„Politische Selbstdarstellung untersuchen“**: wie sich Politikerinnen und Politiker in den Medien in Szene setzen.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a3385cdf-8d2d-5651-a36a-c1425a26f539",
+      "savedMastery": 1,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "438707cf-9c72-5898e-b73a-c4ef5fc79f6f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte ist in der Lernkarten-Ansicht bereit. Beantworte und bewerte sie dort.\n\nWenn du damit fertig bist, schreib einfach „weiter“. Dann geht es mit **„Politische Selbstdarstellung untersuchen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 117,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Politische Selbstdarstellung untersuchen\n\nEben ging es darum, wie Redaktionen ein Thema gewichten und deuten. Jetzt geht es darum, wie Politikerinnen und Politiker sich selbst in Szene setzen und ob uns das hilft, ihre Aussage einzuschätzen.\n\n**Ein erfundener Fall:** Eine Stadträtin lädt ein Fernsehteam in der Mittagspause auf einen Schulhof ein. Sie stellt sich in der prallen Sonne neben eine Bank und sagt: „Hier habe ich selbst als Kind in der Pause gestanden. Auf jeden Schulhof gehört ein schattiger Platz.“\n\nAm Abend veröffentlicht sie auf ihrem eigenen Social-Media-Konto einen kurzen Film: Sie spannt mit einem Hausmeister ein Sonnensegel auf und sagt „Ich packe an“.\n\n**Was meinst du:** Welchen Eindruck will die Stadträtin von sich vermitteln, und woran erkennst du das bei den beiden Auftritten?\n\nEine erste Idee reicht. Wenn du möchtest, erkläre ich dir auch zuerst die Begriffe **politische Selbstdarstellung** und **Personalisierung**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "438707cf-9c72-5898e-b73a-c4ef5fc79f6f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 119
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf skillpilot.com wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Politische Selbstdarstellung untersuchen\n\nDu bist im Abschnitt „Politik auf der Bühne“. Es geht darum, wie sich Politikerinnen und Politiker in Szene setzen und ob uns das hilft oder hindert, ihre Aussage einzuschätzen.\n\n**Ein erfundener Fall:** Eine Stadträtin lädt im Sommer ein Fernsehteam zur Mittagspause auf einen Schulhof ein. Sie stellt sich in die pralle Sonne neben eine Bank und sagt: „Hier habe ich selbst als Kind in der Pause gestanden. Auf jeden Schulhof gehört ein schattiger Platz.“\n\nAm Abend stellt sie einen eigenen kurzen Film in ein soziales Medium. Darin spannt sie mit dem Hausmeister ein Sonnensegel auf und sagt: „Ich packe an.“\n\n**Was meinst du?**\n1. Mit welchen Mitteln vermittelt die Stadträtin einen Eindruck von sich?\n2. Was hilft dir an ihrem Auftritt, die Forderung zu beurteilen, und was lenkt eher davon ab?\n\nEine erste Vermutung in ein paar Sätzen genügt. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Sie inszeniert sich als nahbar und tatkräftig: mit dem Ort, an dem sie selbst als Kind stand, der prallen Sonne, dem Fernsehteam und dann im eigenen Film mit dem Sonnensegel und dem Satz „Ich packe an“.\n2. Die Sonne auf dem Schulhof hilft, weil man das Problem direkt sieht. Die Kindheitserinnerung und das Anpacken lenken eher ab, weil sie nichts darüber sagen, ob wirklich auf jedem Schulhof Schatten fehlt, was das kostet und ob sie sich dafür im Stadtrat einsetzt.",
+   "coach": [
+    "Das ist eine gute Analyse. Du benennst konkrete Mittel und trennst klar zwischen dem Eindruck von der Person und dem, was offen bleibt: ob überall Schatten fehlt, was er kostet und ob sie sich dafür einsetzt.\n\nEine Feinheit: Die sonnige Bank macht vor allem das **Problem** sichtbar. Eine andere Frage ist, ob die Betonung der **Person** auch etwas zum Beurteilen beitragen kann. Außerdem lohnt sich der Blick darauf, wie sich Fernsehen und eigener Film unterscheiden. Beides kannst du an einem neuen, erfundenen Fall zeigen:\n\n**Der letzte Vorhang im Stadttheater?**\n\nIn einer Stadt soll die Unterstützung für das Theater sinken. Ein Kandidat für das Bürgermeisteramt will den bisherigen Betrag erhalten. Das Theater erklärt, dass es wegen gestiegener Kosten selbst mit diesem Betrag weniger Vorstellungen anbieten müsste.\n\nFür ein Gespräch im Lokalradio bittet der Kandidat die Reporterin auf die Bühne. Er lässt den schweren Vorhang herunterfahren. Als das Geräusch verstummt, sagt er: „So still soll es hier nie werden.“ Im gesendeten Gespräch fragt die Reporterin nach den gestiegenen Kosten. Der Kandidat antwortet: „Ich kann den bisherigen Zuschuss versprechen, keine bestimmte Zahl an Vorstellungen.“ (Der Zuschuss ist das Geld, das die Stadt dem Theater gibt.)\n\nAuf seinem eigenen Konto veröffentlicht der Kandidat einen Film. Er steht auf der Bühne und nimmt unter lautem Beifall einen Blumenstrauß entgegen. Eingeblendet ist: „Mit mir geht das Stück weiter.“ Der Beifall stammt vom Ende einer Aufführung am Vorabend. Im Film ist der Wechsel zwischen den Aufnahmen nicht zu erkennen.\n\n**a)** Erkläre für Radio und Film jeweils, mit welchem Mittel der Kandidat einen Eindruck von sich vermittelt. Wer entscheidet, was das Radio sendet? Wer veröffentlicht den fertigen Film?\n\n**b)** Jemand sagt: „Das Publikum hat dem Kandidaten für seine Zusage applaudiert.“ Wie entsteht dieser Eindruck, und stimmt er nach dem Material?\n\n**c)** Wie gut hilft die Betonung der Person dabei, die Zukunft des Theaterprogramms einzuschätzen? Wäge einen Vorteil gegen einen Nachteil ab. Nenne eine zusätzliche Angabe, die dein Urteil verändern könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Im **Radio** nutzt der Kandidat vor allem den Ort und das Geräusch: Er bittet die Reporterin auf die Bühne, lässt den Vorhang herunterfahren und sagt in die Stille: „So still soll es hier nie werden.“ So wirkt er wie ein Retter des Theaters, der sich um die Kultur kümmert. Was gesendet wird, entscheidet aber nicht er, sondern der Sender bzw. die Redaktion mit der Reporterin. Sie kann auch nachfragen, wie hier nach den Kosten.\n\nIm **Film** wirkt er durch das Bild auf der Bühne, den Blumenstrauß, den lauten Beifall und den Satz „Mit mir geht das Stück weiter“. Er erscheint gefeiert und unverzichtbar. Den Film veröffentlicht er selbst auf seinem Konto, er bestimmt also Auswahl und Schnitt, und niemand fragt kritisch nach.\n\n**b)** Der Eindruck entsteht, weil Beifall, Blumen und seine Zusage so zusammengeschnitten sind, dass man den Wechsel nicht merkt. Man denkt, die Leute klatschen für ihn und sein Versprechen. Nach dem Material stimmt das nicht: Der Beifall stammt vom Ende der Aufführung am Vorabend. Er zeigt also keine Zustimmung zu seiner Zusage. Ob manche im Publikum sie gut finden würden, weiß man nicht.\n\n**c)** Ein Vorteil der Betonung der Person ist, dass man weiß, wer für das Versprechen verantwortlich ist. Man kann ihn später daran messen, und seine Inszenierung macht auch auf das Thema aufmerksam. Ein Nachteil ist, dass es so aussieht, als hinge alles an ihm und wäre mit ihm gesichert. Dabei sagt er selbst im Radio, dass er keine bestimmte Zahl an Vorstellungen versprechen kann, und laut Theater gäbe es auch mit dem bisherigen Betrag weniger. Außerdem entscheidet ein Bürgermeister wahrscheinlich nicht allein über den Haushalt, sondern der Stadtrat muss zustimmen.\n\nFür mich überwiegt der Nachteil: Zur Zukunft des Programms hilft die Person nur wenig, vor allem der Film lenkt ab.\n\nMein Urteil könnte sich ändern, wenn es eine Angabe gäbe, dass er im Stadtrat schon eine Mehrheit für den Zuschuss hat und einen konkreten Plan, wie die Mehrkosten gedeckt werden, zum Beispiel durch Sponsoren. Dann wäre seine Person für die Einschätzung wichtiger, weil er tatsächlich etwas bewirken könnte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Lösung. **Das Lernziel „Politische Selbstdarstellung untersuchen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Darstellung:** Du hast für Radio und Film die Mittel benannt. Richtig ist auch der Unterschied: Beim Radio entscheidet die Redaktion, und es gibt Nachfragen. Den Film veröffentlicht der Kandidat selbst.\n- **Beifall:** Du hast erkannt, dass erst der unsichtbare Schnitt Applaus und Zusage verbindet. Du hast auch sauber getrennt, was das Material nicht zeigt, nämlich ob das Publikum die Zusage gut findet.\n- **Urteil:** Du wägst Verantwortlichkeit und Aufmerksamkeit gegen den Eindruck ab, mit ihm sei alles gesichert. Dein Hinweis auf eine Mehrheit im Stadtrat und einen Finanzierungsplan zeigt genau, was dein Urteil ändern könnte.\n\nEine kleine Ergänzung: Beim eigenen Film bestimmt der Kandidat zwar, was er veröffentlicht, aber nicht allein, wer ihn zu sehen bekommt.\n\nAls Nächstes käme **„Medienethisch urteilen“**: Dabei prüfst du an einer umstrittenen Veröffentlichung, ob die Redaktion richtig gehandelt hat. Wollen wir damit weitermachen, oder hast du noch Fragen zur Selbstdarstellung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "438707cf-9c72-5898e-b73a-c4ef5fc79f6f",
+      "savedMastery": 1,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Medienethisch urteilen\n\nGerade ging es darum, wie sich Politiker selbst in Szene setzen. Jetzt wechselst du die Seite: Hat eine **Redaktion** richtig gehandelt?\n\nDein Werkzeug ist der **Pressekodex**, die gemeinsamen Berufsregeln der Presse. Drei davon brauchst du hier, vereinfacht:\n\n- **Ziffer 1:** Die Presse achtet die Wahrheit und die Menschenwürde und informiert wahrhaftig.\n- **Ziffer 2:** Sie prüft sorgfältig. Überschriften dürfen den Sinn nicht verfälschen, und Unbestätigtes muss als solches erkennbar sein.\n- **Ziffer 8:** Sie schützt das Privatleben. Wer Persönliches ohne Einwilligung veröffentlicht, braucht dafür ein öffentliches Interesse, das schwerer wiegt als der Schutz der Person. Bloße Neugier genügt nicht. Über Krankheiten wird in der Regel nur mit Zustimmung berichtet.\n\n**Ein erfundener Fall:** Eine Bürgermeisterin fehlt seit Wochen im Rathaus. Sie hat öffentlich erklärt, alle Bauanträge würden trotzdem pünktlich bearbeitet. Eine Zeitung erhält eine Liste mit verspäteten Bescheiden und einen Arztbrief mit der Diagnose der Bürgermeisterin.\n\n**Was meinst du:** Was müsste die Zeitung vor dem Druck prüfen, und was davon sollte sie veröffentlichen? Begründe kurz. Eine erste Einschätzung genügt, und Fragen zu den Regeln beantworte ich gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 121
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "85a384c3-6b67-5a13-bb5b-a00e4b3d8718"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Zeitung müsste prüfen, ob die Liste echt ist und die Bescheide wirklich wegen Fristüberschreitung verspätet sind, und die Bürgermeisterin bzw. das Rathaus dazu befragen. Veröffentlichen sollte sie die bestätigten Verspätungen, weil sie ihrer öffentlichen Aussage widersprechen, aber nicht die Diagnose oder den Arztbrief: Das ist privat (Ziffer 8), und für die Frage, ob die Anträge pünktlich bearbeitet werden, muss man die Krankheit nicht kennen.",
+   "coach": [
+    "Das ist eine treffende Einschätzung. Du willst erst prüfen und die Betroffene anhören, bevor gedruckt wird. Und du fragst bei der Diagnose das Richtige: Trägt sie etwas zur Aufklärung bei?\n\nJetzt ein neuer Fall, in dem schon veröffentlicht wurde:\n\n**Der Auftrag für das Stadtfest**\n\nIn einer erfundenen Stadt wählt eine Jury die Firma aus, die das Stadtfest ausrichten soll. Eine Onlinezeitung prüft die Unterlagen der Firmen und das Protokoll der Sitzung. Dem Vorsitzenden der Jury gehört ein Teil der ausgewählten Firma. Laut Protokoll nahm er an der Beratung teil, war bei der Abstimmung aber abwesend und gab keine Stimme ab. Die Redaktion kennt auch seine schriftliche Stellungnahme, die mit dem Protokoll übereinstimmt.\n\nDie Zeitung veröffentlicht unter der Überschrift **„Jurychef stimmt für eigene Firma“** einen Bericht. Im Text gibt sie den Ablauf der Sitzung richtig wieder. Als Beleg zeigt sie ein Dokument, auf dem der Name des Vorsitzenden, sein Anteil an der Firma und seine private Wohnanschrift stehen. Er hat der Veröffentlichung der Anschrift widersprochen. Die Anschrift spielt für die Vergabe keine Rolle.\n\n**a)** Prüfe Überschrift und Bericht anhand von Wahrheit und Sorgfalt. Formuliere eine passende neue Überschrift.\n\n**b)** Die Redakteurin sagt: „Wenn wir seinen Namen zeigen, können wir auch die ganze Seite zeigen.“ Beurteile die Veröffentlichung von Name und Wohnanschrift getrennt. Wäge jeweils das Interesse an Aufklärung gegen den Schutz des Vorsitzenden ab.\n\n**c)** Der Vorsitzende möchte, dass eine Stelle den Beitrag am Pressekodex misst. Außerdem verlangt er von der Zeitung Schadensersatz, also Geld als Ausgleich für einen Schaden. Die Zeitung lehnt ab. Erkläre, an wen er sich mit welchem Anliegen wenden kann.\n\n**d)** Im nächsten Wahlkampf schickt ein Kandidat der Redaktion einen fertigen Film über sich selbst. Sie könnte Arbeit sparen und ihn unverändert als eigenen Beitrag veröffentlichen. Beurteile das anhand von Wahrheit und Sorgfalt. Erkläre auch, was sich zwischen Politik und Medien ändert, wenn Redaktionen solche Filme übernehmen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Überschrift und Bericht**\n\nDie Überschrift „Jurychef stimmt für eigene Firma“ ist falsch. Laut Protokoll und Stellungnahme war er bei der Abstimmung abwesend und hat keine Stimme abgegeben. Das verstößt gegen Wahrheit (Ziffer 1) und Sorgfalt (Ziffer 2), weil Überschriften den Sinn nicht verfälschen dürfen. Die Redaktion kannte die Unterlagen sogar. Dass der Text den Ablauf richtig wiedergibt, heilt das nicht, weil viele nur die Überschrift lesen.\n\nDer Bericht selbst ist nach dem Material korrekt. Dass der Vorsitzende an der Beratung für eine Firma teilnahm, an der er beteiligt ist, ist ein berechtigtes Thema.\n\nNeue Überschrift: **„Auftrag fürs Stadtfest: Jurychef beriet mit, obwohl ihm Teil der Siegerfirma gehört“**\n\n**b) Name und Wohnanschrift**\n\n- **Name:** Das Interesse an Aufklärung überwiegt. Es geht um die Vergabe eines Auftrags und um einen möglichen Interessenkonflikt in seiner Funktion als Vorsitzender. Ohne Namen und Firmenanteil kann man den Vorwurf schlecht nachvollziehen. Er wird zwar belastet, aber wegen seines Handelns im Amt. Die Veröffentlichung ist deshalb vertretbar.\n- **Anschrift:** Hier überwiegt sein Schutz (Ziffer 8). Sie spielt für die Vergabe keine Rolle, er hat widersprochen, und es könnten Leute bei ihm zu Hause auftauchen. Die Redaktion hätte sie schwärzen müssen.\n\nDas Argument der Redakteurin stimmt also nicht: Jede Angabe muss einzeln gerechtfertigt sein.\n\n**c) An wen kann er sich wenden?**\n\n- Für die Prüfung am Pressekodex: an den **Deutschen Presserat**, mit einer Beschwerde. Der kann zum Beispiel einen Hinweis, eine Missbilligung oder eine Rüge aussprechen, aber kein Geld zusprechen.\n- Für den Schadensersatz: an ein **Zivilgericht** mit einer Klage gegen die Zeitung, am besten mit anwaltlicher Hilfe. Das Gericht prüft nach dem Recht, zum Beispiel ob sein Persönlichkeitsrecht verletzt wurde und ob ihm ein Schaden entstanden ist. Ein Verstoß gegen den Kodex heißt nicht automatisch, dass er Geld bekommt.\n\n**d) Der Wahlkampffilm**\n\nDie Redaktion sollte den Film nicht unverändert als eigenen Beitrag veröffentlichen. Das Publikum würde glauben, Journalisten hätten das recherchiert und geprüft, obwohl es Werbung des Kandidaten ist. Das widerspricht der wahrhaftigen Information (Ziffer 1). Außerdem wären Aussagen und Schnitt ungeprüft (Ziffer 2), so wie beim Beifall im Theaterfilm. Wenn der Film selbst eine Nachricht wert ist, kann sie Ausschnitte zeigen, klar als Material des Kandidaten kennzeichnen, prüfen und einordnen. Arbeit zu sparen ist kein ausreichender Grund.\n\nFür Politik und Medien heißt das: Wenn Redaktionen solche Filme übernehmen, bestimmen Politiker selbst, was als Bericht erscheint. Die Medien verlieren ihre Rolle als Prüfer und Kritiker, weil niemand nachfragt. Die Politik gewinnt Einfluss und bekommt zusätzlich die Glaubwürdigkeit der Zeitung. Kandidaten mit mehr Geld für gute Filme hätten vermutlich einen Vorteil, und die Leute könnten weniger zwischen Werbung und Bericht unterscheiden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Medienethisch urteilen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Du hast Überschrift und Bericht getrennt geprüft. Deine neue Überschrift hält Beratung und Abstimmung sauber auseinander.\n- **b)** Name und Anschrift hast du einzeln abgewogen, beides klar begründet. „Jede Angabe muss einzeln gerechtfertigt sein“ trifft den Kern.\n- **c)** Richtig: Der Presserat prüft nach dem Kodex, über Schadensersatz entscheidet ein Gericht nach dem Recht.\n- **d)** Du begründest überzeugend, warum der Film nicht als eigener Beitrag erscheinen darf und was dabei für die Kontrolle der Politik verloren geht.\n\nAls Nächstes käme die Abschlussprüfung **„Der Besuch der Ministerin im Krankenhaus“**. Darin vergleichst du die Berichterstattung zweier Zeitungen, beurteilst die Selbstdarstellung der Ministerin und prüfst ein Patientenfoto mit Bildunterschrift nach dem Pressekodex. Sie läuft wie eine Klassenarbeit: Du bearbeitest sie allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d9eb7ff-2ce9-5cc5-9ef5-9a2bdd8f1dd7",
+      "savedMastery": 1,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9752d832-e34f-5921-af30-99245c724762"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Besuch der Ministerin im Krankenhaus\n\nDas ist die Prüfung, du kannst höchstens **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie zusammen ab. Vorher gebe ich zu keinem Teil Rückmeldung.\n\n---\n\n## Material zum erfundenen Fall\n\nAm Montag stellt die Gesundheitsministerin im Modellland die neuen Geräte zur Anmeldung im Krankenhaus vor. Sie erklärt: „Auch wer zum ersten Mal kommt, soll sich ohne Hilfe anmelden können.“ Der Schalter bleibt geöffnet.\n\nBeim Pressetermin zieht die Ministerin wie die Wartenden eine Nummer und meldet sich am Gerät an. Am Morgen hat sie den Ablauf geübt.\n\nZwei Onlinezeitungen veröffentlichen jeden Abend eine neue Ausgabe.\n\n**Morgenblatt**\nAm Montag steht ganz oben auf der Startseite „Endlich die Wahl bei der Anmeldung“. Der Bericht beginnt mit dem weiterhin besetzten Schalter und zeigt die Ministerin mit ihrer Nummer in der Warteschlange. Am Dienstag und Mittwoch erscheint kein Beitrag mehr zur Anmeldung.\n\n**Abendkurier**\nVon Montag bis Mittwoch steht jeden Abend ein neuer kurzer Beitrag zur Anmeldung ganz unten auf der Startseite. Am Montag lautet die Überschrift „Die einstudierte Premiere“. Der Bericht beginnt mit der Probe am Morgen.\n\n**Film auf dem eigenen Konto der Ministerin**\nIhr Team zeigt ihre Hände bei jedem Schritt der gelungenen Anmeldung. Zum Schluss lächelt sie in die Kamera und sagt: „So einfach wie am Handy.“ Die Probe fehlt.\n\n**Foto im Abendkurier am Montag**\nIm Hintergrund wirbt ein Mann auf einem Klinikplakat mit dem Satz „Hier melde ich mich allein an“. Im Vordergrund steht derselbe Mann nachmittags als Patient am Gerät. Eine Person aus dem Klinikteam tippt auf den Bildschirm. Beide Gesichter des Mannes sind deutlich erkennbar. Er widersprach der Veröffentlichung seines Besuchs. Die Redaktion stützte sich allein auf die Beobachtung dieses Moments und prüfte den Ablauf nicht weiter. Die Bildunterschrift lautet: „Selbst der Mann vom Plakat schafft die Anmeldung nicht allein.“\n\n---\n\n## Aufgaben\n\n**A.** Beurteile, ob eine der Zeitungen der Anmeldung von Montag bis Mittwoch insgesamt mehr Gewicht gibt. Wäge dazu die Platzierung gegen die Häufigkeit ab, mit der die Redaktionen das Thema auswählen. Erkläre für jede Zeitung an einer hervorgehobenen Einzelheit und an der Wortwahl der Überschrift vom Montag, welche Deutung sie nahelegt. Nenne eine mögliche Wirkung der unterschiedlichen Gewichtung darauf, wie wichtig das Publikum das Thema findet. Nenne auch eine Grenze dieser Aussage.\n\n**B.** Eine Zuschauerin schreibt: „Die Ministerin ist eine von uns. Jetzt kann ich einschätzen, ob auch Neulinge allein zurechtkommen.“ Erschließe aus dem Eindruck „eine von uns“ je ein passendes Mittel der Selbstdarstellung beim Pressetermin und im eigenen Film. Erkläre, wer für das Morgenblatt und wer für den eigenen Film der Ministerin die gezeigten Szenen auswählt. Beurteile dann den zweiten Satz der Zuschauerin. Wäge für das erklärte Ziel der Ministerin einen Vorteil und einen Nachteil der Betonung ihrer Person ab. Nenne eine zusätzliche Beobachtung, die dein Urteil verändern könnte.\n\n**C.** Geh von der Bildunterschrift des Abendkuriers aus. Erkläre, was vor dem fotografierten Moment geschehen sein könnte, damit die Behauptung zutrifft, und was geschehen sein könnte, obwohl sie falsch ist. Prüfe daran nach dem Pressekodex, ob die Redaktion wahrheitsgemäß und sorgfältig berichtet hat. Formuliere eine Bildunterschrift, die nur belegte Angaben enthält.\n\n**D.** Die Redaktion verteidigt das unveränderte Foto mit dem Satz: „Wer auf dem Plakat für die Klinik wirbt, hat damit auch der Veröffentlichung seines Klinikbesuchs zugestimmt.“ Prüfe diesen Schluss. Beurteile nach dem Pressekodex, ob der Abendkurier den Patienten auf dem Foto erkennbar zeigen sollte, selbst wenn die Bildunterschrift nur belegte Angaben enthält. Wäge einen Grund für das öffentliche Interesse an seiner Erkennbarkeit gegen einen Grund für seinen Schutz ab. Erkläre, was bei einer schonenderen Veröffentlichung an Information erhalten bliebe oder verloren ginge. Nenne zum Schluss eine Stelle, die eine Beschwerde nach dem Pressekodex prüfen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9752d832-e34f-5921-af30-99245c724762",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9752d832-e34f-5921-af30-99245c724762",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "85a384c3-6b67-5a13-bb5b-a00e4b3d8718"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9752d832-e34f-5921-af30-99245c724762",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gewichtung und Deutung**\n\n- **Platzierung und Häufigkeit:** Das Morgenblatt bringt das Thema nur am Montag, dafür ganz oben. Der Abendkurier wählt es dreimal aus, setzt es aber jedes Mal ganz unten hin. Für mich gibt keine Zeitung insgesamt eindeutig mehr Gewicht. Oben wird ein Beitrag eher gesehen, drei Beiträge zeigen dagegen, dass die Redaktion das Thema länger wichtig findet. Ohne Klick- oder Lesezahlen lässt sich beides nicht sicher verrechnen.\n- **Morgenblatt:** Hervorgehoben ist am Anfang der weiterhin besetzte Schalter, dazu die Ministerin mit Nummer in der Schlange. „Endlich die Wahl“ legt nahe, dass die Geräte eine lang erwartete Verbesserung und ein zusätzliches Angebot sind, zu dem niemand gezwungen wird.\n- **Abendkurier:** Hervorgehoben ist die Probe am Morgen. „Die einstudierte Premiere“ legt nahe, dass der Auftritt inszeniert war und wenig darüber sagt, ob es wirklich so einfach ist.\n- **Mögliche Wirkung:** Wer den Abendkurier liest, könnte das Thema durch die Wiederholung für wichtiger oder noch ungeklärt halten. Beim Morgenblatt könnte es am Montag sehr wichtig wirken und dann als erledigt.\n- **Grenze:** Das ist nur eine Möglichkeit. Wir wissen nicht, wer die Beiträge liest, ob die Leser ganz nach unten scrollen und was sie vorher schon über das Thema dachten.\n\n**B. Selbstdarstellung**\n\n- **Mittel:** Beim Pressetermin zieht sie wie die Wartenden eine Nummer und meldet sich selbst an. Im Film sieht man ihre eigenen Hände bei jedem Schritt, und sie sagt: „So einfach wie am Handy.“ Das ist eine Alltagserfahrung, die viele teilen.\n- **Auswahl:** Beim Morgenblatt entscheidet die Redaktion, welche Szenen gezeigt werden. Beim Film entscheiden die Ministerin und ihr Team, und die Probe fehlt dort.\n- **Zweiter Satz:** Er stimmt so nicht. Die Ministerin hat am Morgen geübt, ist also beim Termin kein Neuling. Außerdem ist sie nur eine einzelne Person, und nicht alle sind mit dem Handy vertraut.\n- **Vorteil für ihr Ziel:** Ihre Person bringt Aufmerksamkeit, und manche trauen sich dann vielleicht, das Gerät auszuprobieren.\n- **Nachteil:** Es wirkt, als könne das jeder sofort. Wo Erstnutzer tatsächlich Probleme haben, gerät aus dem Blick, und wer scheitert, schämt sich vielleicht.\n- **Beobachtung:** Wie viele von zum Beispiel 20 Erstnutzern ohne Übung, auch ältere, die Anmeldung allein schaffen. Schaffen es fast alle, würde ich die Forderung eher für erfüllt halten und den Auftritt weniger kritisch sehen. Brauchen viele Hilfe, wäre er irreführend.\n\n**C. Bildunterschrift**\n\n- **Behauptung trifft zu:** Der Mann hat es zuerst allein versucht, kam nicht weiter und bat um Hilfe, worauf die Person auf den Bildschirm tippte.\n- **Behauptung ist falsch:** Die Person tippt ungefragt, obwohl er es allein gekonnt hätte. Oder er hatte sich schon angemeldet und stellte nur eine Zusatzfrage.\n- **Prüfung:** Das Foto zeigt nur einen Moment, nämlich dass jemand tippt. Die Redaktion hat den Ablauf nicht weiter geprüft und stellt trotzdem eine Vermutung als Tatsache dar. Das verletzt die Sorgfalt (Ziffer 2) und damit auch die wahrhaftige Information (Ziffer 1). Selbst wenn es zufällig stimmen sollte, war es nicht belegt. „Selbst der Mann vom Plakat“ stellt ihn außerdem bloß.\n- **Neue Bildunterschrift:** „Eine Person aus dem Klinikteam tippt auf den Bildschirm des Anmeldegeräts, an dem ein Patient steht.“\n\n**D. Das Foto**\n\n- **Schluss der Redaktion:** Er ist falsch. Wer für eine Klinik wirbt, stimmt damit den Werbebildern zu, aber nicht dazu, als Patient bei einem Besuch gezeigt zu werden. Das ist ein anderer Zweck und eine andere Situation, und er hat sogar ausdrücklich widersprochen.\n- **Für öffentliches Interesse:** Der Gegensatz zwischen Werbespruch und Wirklichkeit könnte zeigen, dass die Klinik mit etwas wirbt, das so nicht klappt.\n- **Für seinen Schutz:** Ein Klinikbesuch betrifft die Gesundheit und ist privat (Ziffer 8). Er könnte als jemand dastehen, der es nicht schafft oder etwas Falsches beworben hat.\n- **Urteil:** Er sollte nicht erkennbar sein. Der Schutz überwiegt, weil der Gegensatz gar nicht belegt ist und man die Frage, ob die Anmeldung funktioniert, auch ohne sein Gesicht klären kann.\n- **Schonender:** Beide Gesichter unkenntlich machen, auch das auf dem Plakat, oder das Plakat wegschneiden, und nicht erwähnen, dass es derselbe Mann ist. Erhalten bleibt, dass am Gerät jemand aus dem Team mit eingreift. Verloren geht der Bezug zwischen Plakat und Patient und damit ein Teil der Zuspitzung.\n- **Stelle:** Der Deutsche Presserat kann eine Beschwerde nach dem Pressekodex prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung hast du die Prüfung „Der Besuch der Ministerin im Krankenhaus“ geschafft, und das ist gespeichert.\n\n**A. Gewichtung und Deutung: 3/3**\nDu hast Spitzenplatz und Wiederholung gegeneinander abgewogen und die Deutung beider Zeitungen an Einzelheit und Überschrift belegt. Wirkung und Grenze stimmen. Dass du keinen eindeutigen Vorrang siehst, ist gut begründet. Die Musterlösung lässt auch zu, eine Zeitung vorn zu sehen.\n\n**B. Selbstdarstellung: 3/3**\nMittel, Auswahl, Vorteil, Nachteil und eine passende Beobachtung sind da. Für eine nächste Klausur: Sag ausdrücklich, was **schwerer wiegt**, Vorteil oder Nachteil. Bei dir ergibt sich das nur indirekt aus dem Urteil über den zweiten Satz. In der Musterlösung wiegt die fehlende Erfahrung ohne Übung schwerer als die gelungene Vorführung.\n\n**C. Bildunterschrift: 3/3**\nDu hast zwei passende Abläufe gefunden und sauber getrennt: „nicht belegt“ heißt nicht „falsch“. Deine neue Bildunterschrift beschreibt nur, was feststeht.\n\n**D. Foto: 3/3**\nWerbung ist keine Zustimmung zur Veröffentlichung eines Patientenbesuchs. Du hast abgewogen, erklärt, was bei der schonenderen Fassung verloren geht, und den Presserat genannt. Die Musterlösung nennt für die Erkennbarkeit noch ein schärferes Argument: Das Publikum könnte am Foto selbst prüfen, ob wirklich der Mann vom Plakat am Gerät steht. Auch sie gibt dem Schutz den Vorrang.\n\nAls Nächstes käme **„Desinformation erkennen und einordnen“**: Dabei prüfst du, was an einer Meldung stimmt, ob jemand täuschen will und warum man so etwas leicht teilt. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9752d832-e34f-5921-af30-99245c724762",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9752d832-e34f-5921-af30-99245c724762",
+      "expectedStateVersion": 123,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9752d832-e34f-5921-af30-99245c724762",
+      "savedMastery": 1,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "85a384c3-6b67-5a13-bb5b-a00e4b3d8718"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 20.6
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Desinformation erkennen und einordnen\n\nZuletzt ging es darum, ob eine Redaktion sauber gearbeitet hat. Jetzt nimmst du einen Beitrag aus dem Netz auseinander.\n\n**Desinformation** sind falsche oder irreführende Informationen, die jemand **absichtlich** verbreitet, um zu täuschen. Für eine Prüfung trennt man zwei Fragen: Was stimmt an den Aussagen? Und was wollte, wer sie verbreitet?\n\n**Ein erfundener Fall:** In einer Stadt teilen viele diesen Beitrag:\n\n> „Ausverkauf am See! Am Montag haben Arbeiter am Ufer einen Zaun aufgestellt. Die Stadt hat den öffentlichen Badeplatz für immer geschlossen. Dort soll ein Hotel entstehen. Teilt das, bevor die Bagger kommen!“\n\nDazu zeigt ein Foto den Zaun und ein Schild mit der Aufschrift „Badeplatz gesperrt“.\n\n**Was meinst du:** Welche einzelnen Aussagen stecken darin, und was müsstest du herausfinden, um sie zu prüfen? Und was an der Aufmachung verleitet dazu, den Beitrag sofort weiterzuschicken?\n\nEine erste Idee genügt. Fragen beantworte ich gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 125
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "be347619-0bb5-5d6e4-9a1d-55e94157e866"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.5
+   }
+  }
+ ]
+}

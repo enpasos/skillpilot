@@ -1,5 +1,5 @@
 import { ARRIVAL, clamp, mix, NEXT_AT, NEXT_LANDING, NEXT_START, PAPER, planeAt, REACHED, REACHED_AT, ROUTE, routeShare, share, STEPS, TAKE_OFF, TOTAL, viewAt, world, type View } from './storyPath'
-import { cardSprite, DARK, faint, glowSprite, GOLD, haloSprite, labelSprite, LIGHT, markSprite, nameSprite, paperPlane, shadowSprite, type Palette, type Picture, type Sprite } from './storySprites'
+import { cardSprite, DARK, faint, glowSprite, GOLD, HAND, haloSprite, labelSprite, LIGHT, markSprite, nameSprite, paperPlane, shadowSprite, type Palette, type Picture, type Sprite } from './storySprites'
 import { createStoryDust } from './storyDust'
 import { isDark, savesData, type Stage } from './storyStage'
 import { CARD_HEIGHT, CARD_WIDTH, STEP_X, STEP_Y, STORY_ARROWS, STORY_PATH, STORY_REGIONS, STORY_STEP, STORY_SURROUNDINGS, type StoryPoint } from './storyWorld'
@@ -71,6 +71,8 @@ export function createStoryMap(stage: Stage, { language, nextStep, focus: middle
     halos = STORY_REGIONS.map(({ look }) => haloSprite(colours.looks[look])); mark = markSprite(colours, density()); label = labelSprite(nextStep, density())
   }
 
+  /** A surface keeps the letters it was painted with, so the names are written again once the handwriting is there. */
+  const loadHand = () => document.fonts.load(`700 156px ${HAND}`).then(() => { if (!signal.aborted) { paintNames(); refresh() } }, () => undefined)
   /** First one small sheet with all cards, then the sharp ones, the path before its surroundings. */
   const loadCards = async () => {
     try {
@@ -215,7 +217,7 @@ export function createStoryMap(stage: Stage, { language, nextStep, focus: middle
 
   return {
     measure, scatter, through,
-    load: loadCards,
+    load: () => Promise.all([loadHand(), loadCards()]),
     ground: () => colours.ground,
     /** Paints everything for the light or the dark page. */
     paint() { paintAll() },

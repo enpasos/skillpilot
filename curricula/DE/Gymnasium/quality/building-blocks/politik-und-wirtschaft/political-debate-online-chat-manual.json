@@ -1,0 +1,1258 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "a65a9c00-a3b9-5cca-9b03-d4629f6d01ad",
+ "label": "political-debate-online",
+ "title": "Streiten im Netz",
+ "taskId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+ "contentSha256": "sha256:2afe335fff756a8c75581914b3ef7808f484b17bf2f8521d0068db135fc69ba9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:83a5e6eb0d66aecff74902803204fe9a228a47ab9e9f2197a52ba0c5e4aba506"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 22,
+  "sequence": [
+   "what-the-basic-law-protects",
+   "freedom-and-security",
+   "the-federal-constitutional-court",
+   "parliament-and-government",
+   "who-shapes-a-law",
+   "the-federation-and-the-federal-states",
+   "a-democracy-that-defends-itself",
+   "political-parties-today",
+   "from-votes-to-government",
+   "deciding-by-referendum",
+   "having-a-say-between-elections",
+   "who-speaks-for-the-people",
+   "the-role-of-a-free-press",
+   "politics-on-stage",
+   "political-debate-online",
+   "interest-groups-and-lobbying",
+   "the-common-good",
+   "a-controversial-law",
+   "how-the-eu-makes-rules",
+   "who-has-the-final-say",
+   "how-democratic-is-the-eu",
+   "a-wider-or-a-more-closely-integrated-eu"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 306,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-gk/manual/walk-manual-transcript-306.json",
+   "finalSha256": "sha256:b9655c5ef4c6f8382c975de70a5454533d220992f2c669182a574f902f5485e6",
+   "sha256": "sha256:22c676fd99c42e70e0675b703c604831fb7af5a7f8e44a4272d67a7b5307b1dd",
+   "bytes": 1294898,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 187,
+   "firstGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 186
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+     "completed": true,
+     "turn": 189,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+     "completed": true,
+     "turn": 195,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+     "completed": true,
+     "turn": 198,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 192,
+   "conversation": 29,
+   "stoppedAtGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 193,
+   "newLearningSession": true,
+   "resumedAtGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e7fd384f6a4855f3cfb22476cb1cbe4b064758f0200ed3a49f0121b8b003fa69",
+    "rubricRevision": "sha256:7f0a004cdf6174077286e38f49e6b4d6214d7ced2354afb0984aaac0c6b92663",
+    "fingerprint": "sha256:1e3c4f4d474e16a10facfc9521cd25f2fa7fde6a6ba57e1a4d6738740c02f965",
+    "passedAt": "2027-01-01T12:15:32.455167Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 199,
+   "taskCoverage": 1,
+   "handedInTurn": 200,
+   "evaluatedInTurn": 200,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 200,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 200,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e7fd384f6a4855f3cfb22476cb1cbe4b064758f0200ed3a49f0121b8b003fa69",
+    "rubricRevision": "sha256:7f0a004cdf6174077286e38f49e6b4d6214d7ced2354afb0984aaac0c6b92663",
+    "fingerprint": "sha256:1e3c4f4d474e16a10facfc9521cd25f2fa7fde6a6ba57e1a4d6738740c02f965",
+    "passedAt": "2027-01-01T12:15:32.455167Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "261c1f18-09b0-51ea-ad91-2b2a842fcd0f",
+   "toTitle": "Aufgaben und Mittel von Verbänden erklären",
+   "to": {
+    "block": "interest-groups-and-lobbying",
+    "unitId": "2eec9029-82e2-52e4-831e-6491699aa4a0"
+   },
+   "turn": 201,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 186,
+   "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 191,
+   "goalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 196,
+   "goalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 199,
+   "goalId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 201,
+   "goalId": "261c1f18-09b0-51ea-ad91-2b2a842fcd0f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:11:52.313Z",
+   "endedAt": "2027-01-01T12:13:01.062Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:13:01.822Z",
+   "endedAt": "2027-01-01T12:15:53.431Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "85a384c3-6b67-5a13-bb5b-a00e4b3d8718": "Desinformation erkennen und einordnen",
+  "be347619-0bb5-5d6e4-9a1d-55e94157e866": "Den politischen Streit im Netz beurteilen",
+  "b22f5984-5a30-596ef-d440-fa7a81caa441": "Regeln gegen Desinformation abwägen",
+  "8f25e46a-15d3-5098-ba7f-e1169dec9855": "Eine Stimme vor der Parlamentswahl",
+  "261c1f18-09b0-51ea-ad91-2b2a842fcd0f": "Aufgaben und Mittel von Verbänden erklären",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1": "Identitäts- und Pluralismustheorie vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.8998,
+  "learnerUsd": 0.1632,
+  "totalUsd": 1.063
+ },
+ "startedAt": "2027-01-01T12:11:52.313Z",
+ "finishedAt": "2027-01-01T12:15:53.431Z",
+ "transcript": [
+  {
+   "index": 186,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Desinformation erkennen und einordnen\n\nZuletzt ging es darum, ob eine Redaktion sauber gearbeitet hat. Jetzt nimmst du einen Beitrag aus dem Netz auseinander.\n\n**Desinformation** sind falsche oder irreführende Informationen, die jemand **absichtlich** verbreitet, um zu täuschen. Für eine Prüfung trennt man zwei Fragen: Was stimmt an den Aussagen? Und was wollte, wer sie verbreitet?\n\n**Ein erfundener Fall:** In einer Stadt teilen viele diesen Beitrag:\n\n> „Ausverkauf am See! Am Montag haben Arbeiter am Ufer einen Zaun aufgestellt. Die Stadt hat den öffentlichen Badeplatz für immer geschlossen. Dort soll ein Hotel entstehen. Teilt das, bevor die Bagger kommen!“\n\nDazu zeigt ein Foto den Zaun und ein Schild mit der Aufschrift „Badeplatz gesperrt“.\n\n**Was meinst du:** Welche einzelnen Aussagen stecken darin, und was müsstest du herausfinden, um sie zu prüfen? Und was an der Aufmachung verleitet dazu, den Beitrag sofort weiterzuschicken?\n\nEine erste Idee genügt. Fragen beantworte ich gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 125
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "be347619-0bb5-5d6e4-9a1d-55e94157e866"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Desinformation erkennen und einordnen\n\nEine Meldung auf ihre Belege zu prüfen, hast du schon nachgewiesen. Jetzt kommen zwei Fragen dazu: Will jemand täuschen? Und warum wird so etwas weitergeteilt?\n\nZum Einstieg ein erfundener Fall:\n\n> „Ausverkauf am See! Am Montag haben Arbeiter am Ufer einen Zaun aufgestellt. Die Stadt hat den öffentlichen Badeplatz für immer geschlossen. Dort soll ein Hotel entstehen. Teilt das, bevor die Bagger kommen!“\n\nDazu zeigt ein Foto den Zaun und ein Schild mit der Aufschrift „Badeplatz gesperrt“. Viele Menschen in der Stadt teilen den Beitrag.\n\nAußerdem ist bekannt:\n- Zwei Anwohner haben unabhängig voneinander gesehen, wie Arbeiter am Montag den Zaun aufgestellt haben.\n- Neben dem Schild hängt ein zweites, das auf dem Foto fehlt: „Bis Freitag wegen Reparatur des Stegs“.\n- Am Samstag beobachtet eine Reporterin, wie die Stadt den Badeplatz wieder öffnet.\n\n**Was meinst du: Was davon ist zutreffend, falsch oder noch ungeklärt? Und ist belegt, dass der Verfasser täuschen wollte?**\n\nEine erste Vermutung genügt. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir auch gern zuerst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "be347619-0bb5-5d6e4-9a1d-55e94157e866"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen: Dass der Zaun am Montag aufgestellt wurde, stimmt, „für immer geschlossen“ ist falsch (er wurde ja am Samstag wieder geöffnet), und ob dort ein Hotel geplant ist, ist noch ungeklärt. Eine Täuschungsabsicht ist für mich nicht sicher belegt, auch wenn das fehlende zweite Schild verdächtig wirkt, denn der Verfasser könnte es übersehen haben, und viele teilen so etwas vielleicht einfach aus Sorge um ihren Badeplatz.",
+   "coach": [
+    "Das passt genau. Du hast die drei Aussagen getrennt geprüft, statt dich vom echten Foto für die ganze Geschichte überzeugen zu lassen. Auch bei der Absicht liegst du richtig: Das fehlende Schild ist verdächtig, aber kein Beweis. Das gilt ebenso für alle, die den Beitrag nur weiterteilen.\n\nOffen ist noch, **wie die Aufmachung selbst zum Teilen anregt**. Deine „Sorge um den Badeplatz“ ist ein möglicher Beweggrund. Jetzt geht es darum, ihn an einem Merkmal des Beitrags festzumachen. Probier das an einem neuen Fall:\n\n### Ein Brief aus dem Theater\n\nIn einer erfundenen Stadt verbreitet sich ein Beitrag mit einem Foto eines echten Briefes der Theaterleitung. Im Brief steht: „Ab Herbst entfallen die kostenlosen Vormittagsvorstellungen für Schulklassen.“\n\nDie Überschrift über dem Foto lautet: „Ab Herbst kostet jeder Theaterbesuch für Schulklassen Geld.“ Im Beitrag steht weiter: „Der Bürgermeister hat die Kürzung persönlich verlangt. Schickt den Brief heute noch an alle Elternvertretungen. Morgen soll der Stadtrat über die Theaterfinanzierung beraten!“\n\nWeitere Belege:\n- Das neue Programm des Theaters bietet Schulklassen ab Herbst kostenlose Vorstellungen am frühen Nachmittag an. Vormittags gibt es dann keine kostenlosen Vorstellungen mehr.\n- Auf der veröffentlichten Tagesordnung des Stadtrats steht für morgen die Finanzierung des Theaters.\n- Die Verfasserin des Beitrags hat vor der Veröffentlichung einem Bekannten geschrieben: „Die kostenlosen Nachmittage kenne ich. Die lasse ich weg, damit alle denken, die Klassen müssten künftig immer zahlen.“ Die Nachricht ist echt.\n- Ein Vater hat den Beitrag mit dem Zusatz geteilt: „Weiß jemand, ob das stimmt?“\n\n**a)** Prüfe die Aussage im Brief und die drei Aussagen im Beitrag über die Eintrittspreise, den Bürgermeister und die Beratung im Stadtrat. Begründe jede Einordnung.\n\n**b)** Entscheide getrennt für die Verfasserin und den Vater, ob eine Täuschungsabsicht belegt ist.\n\n**c)** Was könnte jemanden dazu bewegen, die Behauptung über die Preise weiterzugeben? Was könnte zum Teilen des Vorwurfs gegen den Bürgermeister anregen? Erkläre das an je einem Merkmal des Beitrags.\n\n**d)** Eine Schülerin meint: „Wer den ganzen Brief zeigt, kann niemanden täuschen.“ Erkläre den Denkfehler. Schreibe eine Überschrift, die das kostenlose Angebot für Schulklassen ab Herbst genau wiedergibt.\n\nStichpunkte reichen, solange die Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Aussagen prüfen**\n\n- **Brief** („kostenlose Vormittagsvorstellungen für Schulklassen entfallen“): **zutreffend**. Das neue Programm bestätigt, dass es vormittags keine kostenlosen Vorstellungen mehr gibt.\n- **„Jeder Theaterbesuch kostet für Schulklassen Geld“**: **falsch**. Ab Herbst gibt es am frühen Nachmittag weiterhin kostenlose Vorstellungen, also kostet nicht jeder Besuch etwas.\n- **„Der Bürgermeister hat die Kürzung persönlich verlangt“**: **ungeklärt**. Dafür wird kein Beleg genannt, weder im Brief noch in den anderen Informationen. Es ist aber auch nicht widerlegt.\n- **„Morgen soll der Stadtrat über die Theaterfinanzierung beraten“**: **zutreffend**, weil es so auf der veröffentlichten Tagesordnung steht. Das belegt aber nicht, dass es dabei um diese Kürzung geht oder dass der Bürgermeister sie wollte.\n\n**b) Täuschungsabsicht**\n\n- **Verfasserin: belegt.** In ihrer echten Nachricht schreibt sie, dass sie die kostenlosen Nachmittage kennt und sie absichtlich weglässt, damit alle denken, die Klassen müssten immer zahlen. Das gilt für die Preisbehauptung. Ob sie beim Bürgermeister auch bewusst täuscht, sagt die Nachricht nicht.\n- **Vater: nicht belegt.** Er fragt, ob es stimmt. Das spricht eher dafür, dass er unsicher ist. Er verbreitet den Beitrag zwar weiter, aber das allein zeigt keine Absicht.\n\n**c) Anreize zum Teilen**\n\n- **Preise:** Die Überschrift ist sehr zugespitzt („jeder Theaterbesuch kostet Geld“). Das kann Sorge auslösen, vor allem bei Eltern, und man will andere warnen. Das Foto vom echten Brief lässt es außerdem glaubwürdig wirken.\n- **Bürgermeister:** „Persönlich verlangt“ macht eine bestimmte Person verantwortlich, das kann Ärger oder Empörung auslösen. Dazu kommt der Aufruf „heute noch“, weil morgen beraten wird. Durch den Zeitdruck teilt man vielleicht, bevor man prüft.\n\n**d) Denkfehler und Überschrift**\n\nDer Brief kann echt und vollständig sein und trotzdem nur einen Teil der Lage zeigen. Er sagt in dem zitierten Satz nur etwas über die Vormittage, nichts über das neue Angebot am Nachmittag. Durch die Überschrift und das Weglassen kann daraus ein falscher Eindruck entstehen. Echtheit des Dokuments heißt also nicht, dass die Behauptung darüber stimmt.\n\n**Überschrift:** „Ab Herbst: Kostenlose Vorstellungen für Schulklassen nur noch am frühen Nachmittag statt am Vormittag“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **„Desinformation erkennen und einordnen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Einordnen:** Alle vier Aussagen stimmen. Besonders gut ist, dass der Tagesordnungspunkt für dich weder die Kürzung noch die Rolle des Bürgermeisters belegt.\n- **Absicht:** Du hast Verfasserin und Vater getrennt geprüft und den Beleg bei der Verfasserin auf die Preisbehauptung begrenzt.\n- **Teilen:** Du hast die Anreize an konkreten Merkmalen festgemacht, nämlich an der zugespitzten Überschrift, der persönlichen Schuldzuweisung und dem Zeitdruck.\n- **Echtheit:** Ein echtes Dokument macht noch keine Behauptung darüber wahr. Deine neue Überschrift gibt das Angebot genau wieder.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach geht es mit „Den politischen Streit im Netz beurteilen“ weiter.\n\n**Möchtest du jetzt die Karte wiederholen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "85a384c3-6b67-5a13-bb5b-a00e4b3d8718",
+      "savedMastery": 1,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "be347619-0bb5-5d6e4-9a1d-55e94157e866"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung mit deiner fälligen Lernkarte gestartet. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit **„Den politischen Streit im Netz beurteilen“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 126,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den politischen Streit im Netz beurteilen\n\nEben ging es um einen einzelnen Beitrag. Jetzt geht es um die ganze Debatte: Bekommen wir online noch die andere Seite zu sehen, und tun soziale Medien der Demokratie gut?\n\nStell dir vor: Im Modellland soll der letzte Nachtzug gestrichen werden. Eine Krankenpflegerin veröffentlicht nach ihrer Schicht einen Film vom vollen Bahnsteig. Bisher hatte keine Zeitung über diese Fahrt berichtet. Nun sammeln Reisende im Netz Unterschriften. Ein Fahrgast wundert sich: „Wie kann die Bahn den Zug streichen wollen? In meinem Feed sind doch alle dagegen!“\n\nDie Bahn hat allerdings erklärt, dass die Wagen morgens auf einer überfüllten Strecke fehlen.\n\nDazu gehört die **Filterblasenthese**: Programme wählen passende Beiträge aus und können Menschen so weit von anderen Sichtweisen abschirmen, dass sie fast nur noch Bestätigung finden.\n\n**Was meinst du: Warum könnte der Fahrgast in seinem Feed nur Gegner der Streichung sehen? Liegt das zwingend am Programm?**\n\nEine erste Idee genügt. Wenn du magst, erkläre ich dir auch zuerst, wie man das prüft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "be347619-0bb5-5d6e4-9a1d-55e94157e866"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 128
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b22f5984-5a30-596ef-d440-fa7a81caa441"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Desinformation erkennen und einordnen“ hast du heute gemeistert, und es ist gespeichert. Beim nächsten Mal kannst du mit dem Nachtzug-Fall weitermachen. Falls deine Lernsitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den politischen Streit im Netz beurteilen\n\nDie Leitfrage: **Macht das Netz den politischen Streit besser oder schlechter?**\n\n**Ein Fall aus dem Modellland:** Der letzte Nachtzug soll gestrichen werden. Eine Krankenpflegerin filmt nach ihrer Schicht den vollen Bahnsteig, und im Netz werden Unterschriften gesammelt. Ein Fahrgast wundert sich: „Wie kann die Bahn den Zug streichen wollen? In meinem Feed sind doch alle dagegen!“\n\nDie **Filterblasenthese** besagt: Programme wählen passende Beiträge aus und können Menschen so stark von anderen Sichtweisen abschirmen, dass sie fast nur noch Bestätigung finden.\n\nDass sein Feed einseitig wirkt, beweist aber noch nicht, dass das Programm daran schuld ist.\n\n**Deine erste Idee:** Welche anderen Gründe könnte es geben, dass der Fahrgast fast nur Gegner der Streichung sieht? Und wie könntest du herausfinden, welchen Anteil das Programm daran hat?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b22f5984-5a30-596ef-d440-fa7a81caa441"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Vielleicht folgt der Fahrgast vor allem Pendlern und Leuten aus seiner Region, die den Zug selbst nutzen, oder wer die Streichung okay findet, postet einfach nichts dazu. Den Anteil des Programms könnte man prüfen, indem man seinen sortierten Feed mit einer rein zeitlich geordneten Ansicht derselben abonnierten Konten vergleicht und zählt, wie viele Beiträge jeweils dafür und dagegen sind.",
+   "coach": [
+    "**Gute Vermutung, beide Gründe sind plausibel.** Im ersten Fall sind schon seine Kontakte einseitig ausgewählt. Im zweiten fehlt die Gegenseite, weil sie schweigt. In beiden Fällen kann der Feed einseitig aussehen, ohne dass das Programm etwas aussortiert.\n\nAuch dein Vergleich trifft den Kern: Bei **denselben abonnierten Konten** bleibt das Angebot gleich, und du änderst nur die Sortierung.\n\n**Jetzt du an einem neuen Fall: Was im Streit um den Flugplatz fehlt**\n\nAuf einem stillgelegten Flugplatz im Modellland soll ein Solarpark entstehen. Eine Gruppe möchte dort lieber Wiesen erhalten. Eine andere will auf der Fläche Strom erzeugen.\n\nEine Forscherin untersucht die Konten von Menschen, die vor der Untersuchung für die Wiesen waren. Sie ermittelt für jede Stufe den Anteil der Beiträge, die für den Solarpark sprechen. Alle übrigen Beiträge zum Thema sprechen für die Wiesen. Die Angaben sind Modelldaten.\n\n| Stufe | Anteil für den Solarpark |\n|---|---|\n| Alle Beiträge zum Thema, die Freunde dieser Menschen teilen | 36 % |\n| Beiträge zum Thema, die im oberen Teil ihrer Feeds erscheinen | 24 % |\n| Beiträge zum Thema, die sie dort anklicken | 12 % |\n\nDie Plattform ordnet die Beiträge nach persönlichen Empfehlungen. Wie die Feeds bei zeitlicher Sortierung ausgesehen hätten, ist unbekannt.\n\nEin Mitglied der Wiesengruppe veröffentlicht die bisher wenig beachtete Karte des Planungsamts. Auf ihr fehlt ein viel genutzter Weg. Nach vielen Hinweisen aus der Bevölkerung berichtigt das Amt die Karte. Eine Onlinebefragung nach der Berichtigung ergibt, dass Menschen, die häufig über den Flugplatz posten, dem Planungsamt seltener vertrauen als Menschen, die selten darüber posten. Frühere Angaben zum Vertrauen fehlen.\n\n**a)** Erkläre, was sich von der ersten zur zweiten und von der zweiten zur dritten Stufe ändert. Prüfe, wie weit die Tabelle die Filterblasenthese stützt.\n\n**b)** Die Forscherin will herausfinden, welchen Unterschied allein die Sortierung macht. Entwirf einen Vergleich und nenne das Ergebnis, das für eine stärkere Abschirmung durch Empfehlungen sprechen würde.\n\n**c)** Ein Mann sagt: „Die Befragung beweist, dass häufiges Posten das Vertrauen in das Amt zerstört.“ Prüfe seinen Schluss und erkläre eine andere mögliche Richtung der Wirkung.\n\n**d)** Beurteile den Streit im Netz an zwei Aufgaben freier Medien. Wäge einen Gewinn für die Beteiligung gegen eine Gefahr für die Debatte ab. Nenne eine Bedingung, unter der dein Urteil anders ausfiele.\n\nDu kannst alles auf einmal beantworten oder mit **a)** anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Stufe 1 zu 2:** Der Anteil für den Solarpark sinkt von 36 % auf 24 %. Rechnung: 36 − 24 = 12 Prozentpunkte, und 12 : 36 ist ein Drittel weniger. Hier geht es darum, was im Feed oben landet. Schon bei den Freunden überwiegen aber die Wiesen-Beiträge (100 − 36 = 64 %), das Netzwerk ist also vorher einseitig.\n- **Stufe 2 zu 3:** Der Anteil sinkt von 24 % auf 12 %, wieder 12 Prozentpunkte, aber diesmal die Hälfte. Hier wählen die Menschen selbst aus, was sie anklicken.\n- **These:** Die Tabelle stützt sie nur begrenzt. Der Rückgang von Stufe 1 zu 2 passt zu einer Abschirmung durch das Programm. Er beweist sie aber nicht, weil der Vergleich mit der zeitlichen Sortierung fehlt. Außerdem ist fast jeder vierte Beitrag oben für den Solarpark, das ist nicht „fast nur Bestätigung“. Die Daten gelten auch nur für Wiesen-Befürworter.\n\n**b)** Ich würde Wiesen-Befürworter per Los in zwei Gruppen teilen. Eine bekommt die empfohlene Sortierung, die andere die zeitliche. Beide behalten ihre abonnierten Konten, und der Zeitraum ist derselbe. Dann vergleiche ich in beiden Gruppen den Anteil der Solarpark-Beiträge im oberen Teil des Feeds, mit gleich vielen Beiträgen. Für stärkere Abschirmung durch Empfehlungen spräche, wenn der Anteil dort deutlich niedriger ist, zum Beispiel 24 % gegenüber 35 % bei zeitlicher Sortierung (ausgedachte Zahl).\n\n**c)** Der Schluss ist nicht bewiesen. Die Befragung zeigt nur einen Zusammenhang zu einem Zeitpunkt, und frühere Vertrauenswerte fehlen. Es kann auch umgekehrt sein: Wer dem Amt schon vorher misstraut, postet häufiger, um zu warnen oder zu protestieren. Möglich ist auch ein dritter Grund, etwa dass Leute, die den fehlenden Weg selbst nutzen, mehr posten und wegen des Fehlers weniger vertrauen. Bei einer Onlinebefragung ist außerdem unklar, wer überhaupt mitgemacht hat.\n\n**d)**\n- **Kritik und Kontrolle:** Das ist der Gewinn. Ein Mitglied macht die wenig beachtete Karte bekannt, viele weisen auf den Fehler hin, und das Amt berichtigt ihn. Hier können Menschen mitwirken, die sonst kaum gehört würden.\n- **Information und Meinungsbildung mit verschiedenen Sichtweisen:** Hier liegt die Gefahr. Wiesen-Befürworter sehen und klicken immer weniger Gegenbeiträge. Dann kennen sie die Argumente für den Strom schlechter, und ein Kompromiss wird schwerer.\n- **Urteil:** In diesem Fall macht das Netz den Streit eher besser. Die berichtigte Karte ist ein nachweisbarer Gewinn für alle. Die Abschirmung durch das Programm ist dagegen noch nicht belegt.\n- **Bedingung:** Anders würde ich urteilen, wenn der Vergleich aus b) eine starke Abschirmung zeigt und die Gegenseite dadurch kaum noch vorkommt. Dann wäre der Schaden für die Debatte größer als dieser einzelne Gewinn.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Starke Arbeit. Nach meiner Einschätzung hast du das Lernziel erreicht, und es ist jetzt als gemeistert gespeichert.**\n\n- **a)** Du trennst das Angebot der Freunde, die Anzeige im Feed und das eigene Anklicken. Richtig ist auch, dass die Tabelle die These nur begrenzt stützt.\n- **b)** Losentscheid, gleiche Konten, gleicher Zeitraum und ein klar benanntes Ergebnis: So lässt sich der Einfluss der Sortierung erkennen.\n- **c)** Du erklärst die umgekehrte Richtung und nennst zusätzlich einen dritten Grund.\n- **d)** Du wägst den Gewinn gegen die Gefahr ab und sagst, wann dein Urteil kippen würde.\n\n**Ein Feinschliff zu d):** „Sehen und klicken immer weniger Gegenbeiträge“ klingt nach einer Entwicklung über die Zeit. Die Tabelle vergleicht aber nur drei Stufen. Besser wäre: „Von Stufe zu Stufe ist der Anteil der Gegenbeiträge kleiner.“\n\nAls Nächstes schlage ich **„Regeln gegen Desinformation abwägen“** vor. Ist es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zum Streit im Netz klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be347619-0bb5-5d6e4-9a1d-55e94157e866",
+      "savedMastery": 1,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b22f5984-5a30-596ef-d440-fa7a81caa441"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regeln gegen Desinformation abwägen\n\nGerade ging es darum, was das Netz mit dem Streit macht. Jetzt fragst du, **was man gegen gezielte Täuschung tun darf, ohne den Streit selbst abzuwürgen.**\n\n**Der Fall:** Am Donnerstag berät eine erfundene Stadt öffentlich über einen neuen Deich. Am Mittwoch verbreitet jemand absichtlich ein verändertes Plakat mit der Aufschrift „Beratung abgesagt“.\n\n**Der Maßstab:** Artikel 11 der EU-Grundrechtecharta schützt die Meinungsfreiheit und auch die Freiheit, Informationen ohne behördliche Eingriffe zu empfangen und weiterzugeben. „Der Deich ist zu teuer“ ist ein Urteil, über das man streiten kann. „Die Beratung ist abgesagt“ lässt sich dagegen überprüfen.\n\n**Zwei Vorschläge:**\n1. **Radiodurchsagen:** Die Stadt bezahlt zusätzliche Durchsagen mit dem richtigen Termin.\n2. **Empfehlungsstopp:** Ein Gesetz verpflichtet die Plattform, das Bild nach bestätigter Fälschung nicht mehr automatisch zu empfehlen. Es bleibt auffindbar und lässt sich weiterleiten.\n\n**Deine erste Einschätzung:** Wo hat jeder der beiden Vorschläge eine Schwachstelle, entweder bei der Wirkung oder bei der Meinungsfreiheit?\n\nEin erster Gedanke reicht. Wenn du willst, erkläre ich dir vorher, wie man so etwas abwägt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 130
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 130,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "261c1f18-09b0-51ea-ad91-2b2a842fcd0f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beim Radio sehe ich die Schwäche bei der Wirkung: Wer das gefälschte Plakat im Netz sieht, hört die Durchsage vielleicht gar nicht, auch wenn die Meinungsfreiheit dabei kaum berührt wird. Der Empfehlungsstopp greift näher an der Quelle, aber das Bild lässt sich weiterleiten, und es ist ein gesetzlicher Eingriff, bei dem klar sein muss, wer die Fälschung bestätigt, damit nicht auch Meinungen wie „Der Deich ist zu teuer“ gebremst werden.",
+   "coach": [
+    "**Guter Einstieg.** Du trennst Wirkung und Freiheit, und mit der Frage, wer die Fälschung bestätigt, triffst du einen wunden Punkt.\n\nEines kommt noch dazu: Der Empfehlungsstopp kann auch eine **Warnung** bremsen, die das falsche Bild zeigt, um die Täuschung aufzudecken. Eine Regel sollte klare Widerlegungen deshalb ausnehmen. Rechtlich passt dazu, dass das EU-Gesetz über digitale Dienste (Art. 34 und 35) von sehr großen Plattformen verlangt, Risiken zu prüfen und angemessen, verhältnismäßig und wirksam zu mindern. Dabei ist besonders auf die Grundrechte zu achten. Alles Falsche zu löschen, schreiben diese Artikel nicht vor.\n\n**Jetzt du an einem neuen Fall: Wer bezahlt die Anzeige?**\n\nIm Modellland wird über eine neue Straßenbahnlinie gestritten. Eine Gruppe bezahlt die Plattform dafür, dass ein Beitrag auch Menschen außerhalb ihres eigenen Leserkreises angezeigt wird. Eine solche bezahlte Veröffentlichung heißt Anzeige.\n\nDie Anzeige behauptet: „Für die Straßenbahn muss die Stadt alle Häuser am Hang abreißen.“ Der veröffentlichte Bauplan sieht dort keinen Abriss vor. Eine echte Nachricht der Gruppe belegt, dass sie die Behauptung erfunden hat, um Unterstützung gegen die Strecke zu gewinnen. Viele Menschen teilen die Anzeige anschließend als gewöhnlichen Beitrag.\n\nZwei erfundene Vorschläge stehen zur Wahl:\n\n- **Werkstätten:** Die Stadt bezahlt Kurse, in denen eine unabhängige Redaktion an örtlichen Beispielen zeigt, wie man Baupläne liest und die Herkunft von Anzeigen prüft. Die Kurse beginnen in zwei Wochen.\n- **Kennzeichnung:** Ein Gesetz verpflichtet die Plattform, bei jeder bezahlten politischen Anzeige gut sichtbar anzugeben, wer sie bezahlt. Bei gewöhnlichen Beiträgen erscheint dieser Hinweis nicht. Auch kleine Gruppen, die vor öffentlichem Druck Sorge haben, müssten bei Anzeigen ihren Namen nennen.\n\nDer Stadtrat entscheidet in einer Woche über die Strecke.\n\n**a)** Trenne die überprüfbare Aussage der Anzeige von einer möglichen Meinung gegen die Strecke. Formuliere diese Meinung selbst.\n\n**b)** Erkläre für jeden Vorschlag, wie er gegen Täuschung helfen kann und wo seine Wirkung im Fall eine Grenze hat.\n\n**c)** Eine Stadträtin sagt: „Solange man nichts löscht, kann die Freiheit, eine Meinung zu verbreiten, gar nicht leiden.“ Prüfe die Behauptung am Beispiel der Kennzeichnung.\n\n**d)** Empfiehl für das Modellland einen der beiden Vorschläge. Wäge Wirksamkeit und Meinungsfreiheit gegeneinander ab. Nenne eine Änderung der Umstände, die für den anderen Vorschlag spräche."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Überprüfbare Aussage:** „Für die Straßenbahn muss die Stadt alle Häuser am Hang abreißen.“ Das lässt sich am Bauplan prüfen, und der sieht dort keinen Abriss vor. Die echte Nachricht der Gruppe zeigt außerdem, dass die Täuschung Absicht war.\n- **Mögliche Meinung:** „Ich bin gegen die Strecke, weil mir das Geld bei den Buslinien besser angelegt wäre.“ Darüber kann man streiten.\n\n**b)**\n- **Werkstätten:** Wer Baupläne lesen und die Herkunft von Anzeigen prüfen kann, erkennt die Täuschung eher selbst, auch bei späteren Fällen und bei geteilten Beiträgen. Grenze: Sie beginnen erst in zwei Wochen, der Stadtrat entscheidet aber schon in einer. Für diese Entscheidung kommen sie zu spät. Außerdem nehmen wahrscheinlich nicht alle teil.\n- **Kennzeichnung:** Man sieht, wer bezahlt, und kann das Interesse dahinter einschätzen, also dass hier Gegner der Strecke werben. Grenzen: Der Name sagt nicht, ob die Behauptung stimmt. Und wenn die Anzeige als gewöhnlicher Beitrag geteilt wird, verschwindet der Hinweis. Ich nehme auch an, dass das Gesetz nicht innerhalb einer Woche beschlossen und umgesetzt ist, dazu steht im Fall aber nichts.\n\n**c)** Die Behauptung stimmt so nicht. Bei der Kennzeichnung wird nichts gelöscht, aber eine kleine Gruppe, die Druck fürchtet, muss ihren Namen nennen, wenn sie eine Anzeige schalten will. Sie könnte deshalb ganz darauf verzichten, auch wenn ihre Meinung ehrlich und zulässig ist. Dann erreicht die Meinung weniger Menschen. Das ist eine Einschränkung durch Abschreckung. Sie ist nicht automatisch unzulässig, weil auch die Leser ein Interesse daran haben zu wissen, wer bezahlt, man muss es aber abwägen.\n\n**d)** Ich empfehle die **Werkstätten**.\n- **Wirksamkeit:** Beide helfen bei der Entscheidung in einer Woche vermutlich nicht. Auf längere Sicht wirken die Kurse auch bei weitergeteilten und unbezahlten Beiträgen, die Kennzeichnung nur bei Anzeigen. Gegen diese Täuschung hilft das Wissen über Baupläne direkt, der Name des Bezahlers nur indirekt.\n- **Meinungsfreiheit:** Die Kurse verpflichten niemanden und schrecken keine Gruppe ab. Weil die Stadt bezahlt und vielleicht selbst für die Strecke ist, muss die Redaktion wirklich unabhängig bleiben.\n- **Nachteil:** Die Kurse erreichen wohl nur wenige, und die Kennzeichnung würde für alle Anzeigen gelten. Für die laufende Woche bräuchte es zusätzlich eine schnelle, öffentliche Richtigstellung mit dem Bauplan.\n- **Anderes Urteil:** Wenn die Täuschung vor allem über bezahlte Anzeigen läuft, die kaum weitergeteilt werden, und die Kennzeichnung schon vor einer länger dauernden Abstimmungsphase gelten kann, wäre ich für die Kennzeichnung. Dann träfe sie den Hauptweg der Täuschung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Nach meiner Einschätzung hast du auch dieses Lernziel erreicht, und es ist als gemeistert gespeichert.**\n\n- **a)** Tatsachenbehauptung und Meinung sind klar getrennt, und deine Meinung ist wirklich eine, über die man streiten kann.\n- **b)** Für beide Vorschläge nennst du Wirkungsweg und Grenze. Besonders treffend: Die Kurse kommen zu spät, und beim Weiterteilen verschwindet der Hinweis.\n- **c)** Du zeigst, dass auch Abschreckung die Meinungsfreiheit einschränken kann, ohne dass etwas gelöscht wird.\n- **d)** Du empfiehlst begründet, benennst den Nachteil und sagst, wann du anders entscheiden würdest.\n\n**Ein Feinschliff zu d):** Du sagst selbst, dass beide Vorschläge für die Abstimmung in einer Woche wohl nicht helfen. Dann gehört deutlich ins Urteil: „Die Werkstätten sind die bessere *langfristige* Maßnahme.“ Deine schnelle Richtigstellung mit dem Bauplan schließt die Lücke gut.\n\nAls Nächstes käme die Prüfung **„Eine Stimme vor der Parlamentswahl“**. Dort arbeitest du allein und gibst einmal alles zusammen ab. Möchtest du damit weitermachen, oder erst noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b22f5984-5a30-596ef-d440-fa7a81caa441",
+      "savedMastery": 1,
+      "stateVersion": 131,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8f25e46a-15d3-5098-ba7f-e1169dec9855"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Stimme vor der Parlamentswahl\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Du arbeitest allein und gibst alle Teile A–D einmal zusammen ab. Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\n### Material aus einem erfundenen Modellland\n\nAm Freitag vor der Parlamentswahl am Sonntag verbreitet sich ein Beitrag mit Tonaufnahme rasch.\n\n„Wahlbetrug! Gestern sprach die Wahlleiterin im Radio. Sie kündigte an, keine einzige gültige Briefwahlstimme zu zählen. Die Liste Brückenbogen hat bereits protestiert. Hört selbst und schickt es sofort weiter!“\n\nIm Ausschnitt sagt die Wahlleiterin „Wir zählen keine Briefwahlstimmen.“ Die vollständige Aufnahme der gestrigen Radiosendung lautet an dieser Stelle „Wir zählen keine Briefwahlstimmen vor Ende der Abstimmung. Danach zählen wir alle gültigen Stimmen, auch die per Brief.“\n\nEine echte Nachricht des Verfassers vor der Veröffentlichung lautet „Ich schneide den Schluss ab. Alle sollen glauben, ihre Briefe seien wertlos.“\n\nDie Landeszeitung bringt auf der Titelseite groß den Wohnungsbau. Im Innenteil vergleicht sie unter „Die fehlenden Worte“ beide Aufnahmen.\n\n### Plattformversuch am Freitag\n\nAlle Teilnehmenden hielten den Vorwurf zur Briefwahlauszählung vor dem Versuch für plausibel. Bei gleichem Angebot entschied das Los über die Sortierung. Die Tabelle zeigt die Anteile aller oben angezeigten Beiträge je Gruppe. Die Angaben sind Modelldaten.\n\n| Inhalt | Neueste zuerst | Persönliche Empfehlungen |\n|---|---|---|\n| Stützt den Betrugsverdacht | 11 % | 57 % |\n| Widerlegt den Betrugsverdacht | 22 % | 14 % |\n| Wohnungsbau | 67 % | 29 % |\n\n### Zwei öffentliche Kommentare\n\nEine Wählerin schreibt „Nach diesem Ausschnitt traue ich der Wahlleitung nichts mehr zu. Am Sonntag bleibe ich zu Hause.“\n\nEin Wähler schreibt „Ich habe die ganze Sendung verlinkt und die Wahlleitung öffentlich gefragt, wie wir die Auszählung beobachten können.“ Die Wahlleitung veröffentlicht daraufhin eine Anleitung.\n\n### Zwei Vorschläge für künftige Wahlen\n\n- **Berichtigung:** Das Parlament finanziert eine unabhängige Redaktion. Sobald feststeht, dass der Ausschnitt irreführend geschnitten wurde, schickt die mitwirkende Plattform allen, die den Beitrag geöffnet haben oder noch öffnen, sofort den Vergleich mit dem Original. Der Beitrag bleibt verfügbar.\n- **Sperre:** Ein Gesetz verpflichtet die Plattform, den Ausschnitt bis zum Wahlschluss zu sperren, sobald feststeht, dass er irreführend geschnitten wurde. Das Programm sperrt jede Kopie des Ausschnitts, auch in Widerlegungen. Beschwerden werden erst nach der Wahl geprüft. Die vollständige Sendung bleibt verfügbar.\n\n---\n\n### Aufgaben\n\n**A.** Prüfe die drei Aussagen des Beitrags über den Radioauftritt, die Ankündigung der Wahlleiterin und den Protest der Liste. Begründe jeweils, was zutrifft, falsch ist oder ungeklärt bleibt. Entscheide anhand der Belege, ob der Verfasser Desinformation verbreitet hat. Erkläre an je einem Merkmal des Beitrags, was zum Teilen der Behauptung über die Ankündigung und der Meldung über den Protest anregen kann. Welche der drei Aussagen könntest du auch ohne die Nachricht des Verfassers widerlegen, und was bliebe dann über seine Absicht offen?\n\n**B.** Zwei Personen überfliegen am Freitag jeweils nur ein Angebot. Eine hält den Wohnungsbau für das wichtigste Thema im Land, die andere den Streit um die Briefwahl. Erschließe aus diesen Eindrücken, wie die Landeszeitung und der Feed mit Empfehlungen dazu beigetragen haben könnten. Erkläre daran, wer mitbestimmt, worüber das Land spricht. Prüfe anhand des Versuchs, wie weit die Daten die Filterblasenthese stützen. Beurteile dabei die Behauptung „Die Empfehlungen schirmen alle, die den Betrugsverdacht für plausibel halten, vollständig von Gegenpositionen ab.“ Was lässt sich über einzelne Feeds sagen? Gib auch für beide Sortierungen den Gesamtanteil der Beiträge zum Streit um die Briefwahl an.\n\n**C.** Beurteile, ob die sozialen Medien die öffentliche Debatte in diesem Fall insgesamt verbessern oder verschlechtern. Entwickle aus den beiden Kommentaren je eine mögliche Wirkungskette zum Nutzen und zum Schaden. Beziehe dabei insgesamt alle drei Aufgaben freier Medien, die politische Beteiligung und das Vertrauen in die Wahlleitung ein. Begründe, welche Wirkung für dein Urteil schwerer wiegt. Welche Handlung kündigt die Wählerin im ersten Kommentar an, und was bleibt offen?\n\n**D.** Empfiehl dem Parlament für künftige Wahlen die Berichtigung oder die Sperre. Vergleiche an der Tonaufnahme, wie wirksam beide Vorschläge die Täuschung vor Wahlschluss eindämmen können und welche Folgen sie für die Freiheit haben, Meinungen und Informationen zu verbreiten und zu erhalten. Wäge den stärksten Grund für jeden Vorschlag gegen den anderen ab. Leite zum Schluss aus einer unerwünschten Folge der Sperre eine konkrete Verbesserung dieser Regel ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 132
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 132,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "261c1f18-09b0-51ea-ad91-2b2a842fcd0f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Beitrag**\n\n- **Radioauftritt („Gestern sprach die Wahlleiterin im Radio“):** trifft zu, denn die vollständige Aufnahme der gestrigen Sendung liegt vor.\n- **Ankündigung („keine gültige Briefwahlstimme zählen“):** falsch. Im Original heißt es, dass nur nicht *vor Ende der Abstimmung* gezählt wird und danach alle gültigen Stimmen gezählt werden, auch die Briefe.\n- **Protest der Liste Brückenbogen:** ungeklärt. Im Material gibt es dafür keinen Beleg, aber auch keinen Gegenbeleg.\n- **Desinformation:** ja, bei der Ankündigung. Sie ist falsch, und die Nachricht des Verfassers zeigt die Täuschungsabsicht („Ich schneide den Schluss ab“).\n- **Anreiz zum Teilen:** Bei der Ankündigung ist es die echte Stimme mit „Hört selbst“: Man glaubt, es selbst überprüft zu haben, und ist empört. Beim Protest ist es das Wort „bereits“: Es wirkt, als würden sich schon andere wehren und als müsse man sich schnell anschließen.\n- **Ohne die Nachricht:** Widerlegen könnte ich nur die Ankündigung, und zwar mit der ganzen Aufnahme. Offen bliebe dann, ob der Verfasser absichtlich gekürzt, schlampig geschnitten oder einen fremden Ausschnitt ungeprüft übernommen hat.\n\n**B. Themen und Filterblase**\n\n- **Eindrücke:** Die Person mit dem Thema Wohnungsbau hat vermutlich nur die Titelseite der Landeszeitung überflogen. Dort steht er groß, die Briefwahl nur im Innenteil. Die andere Person hat vermutlich den Feed mit Empfehlungen gesehen.\n- **Wer mitbestimmt:** Die Redaktion durch Platzierung, das Programm durch die Sortierung und die Nutzer durch Posten, Teilen und Klicken. Sie beeinflussen, worüber man spricht, legen aber nicht fest, was man darüber denkt.\n- **Gesamtanteil zur Briefwahl:** Neueste zuerst 11 + 22 = **33 %**, Empfehlungen 57 + 14 = **71 %**. Probe: 33 + 67 = 100 und 71 + 29 = 100.\n- **Anteil der Widerlegungen an den Streitbeiträgen:** Neueste zuerst 22 : 33 ≈ 67 %, Empfehlungen 14 : 71 ≈ 20 %.\n- **Filterblasenthese:** Die Daten stützen eine *teilweise* Abschirmung. Das Angebot war gleich und die Sortierung wurde ausgelost, also liegt der Unterschied an der Sortierung (abgesehen von Zufallsschwankungen).\n- **Die Behauptung „alle vollständig“:** Sie ist so nicht haltbar, weil in der Empfehlungsgruppe immer noch 14 % der oben angezeigten Beiträge widerlegen.\n- **Einzelne Feeds:** Darüber sagen die Gruppenwerte nichts Genaues. Manche Feeds könnten gar keine Widerlegung enthalten, andere viele. Man weiß auch nicht, was gelesen oder geglaubt wurde. Die Werte gelten nur für Leute, die den Vorwurf vorher plausibel fanden, und nur für diesen Versuch am Freitag.\n\n**C. Besser oder schlechter?**\n\n- **Schaden (erster Kommentar):** Geschnittener Ausschnitt wird empfohlen und geteilt → falsche Information → die Meinungs- und Willensbildung beruht auf einer Täuschung → Misstrauen gegen die Wahlleitung → Wahlverzicht, also weniger Beteiligung.\n- **Nutzen (zweiter Kommentar):** Ganze Sendung wird verlinkt (Information) → öffentliche Frage an die Wahlleitung (Kritik und Kontrolle) → Anleitung zur Beobachtung → andere können sich selbst ein Bild machen (Meinungsbildung) und mitwirken → Vertrauen kann wachsen, weil es nachprüfbar wird.\n- **Urteil:** In diesem Fall **verschlechtern** die sozialen Medien die Debatte insgesamt. Der Schaden trifft die Wahl selbst kurz vor Sonntag, und eine nicht abgegebene Stimme lässt sich nachher nicht nachholen. Außerdem wurden im Versuch mit Empfehlungen viel mehr stützende (57 %) als widerlegende (14 %) Beiträge angezeigt. Der Nutzen durch den Wähler ist echt, aber wie viele er erreicht, ist unbekannt.\n- **Wählerin:** Sie kündigt an, am Sonntag nicht zu wählen. Offen ist, ob sie das wirklich tut, ob sie nach dem Original umdenkt und wie viele so reagieren.\n\n**D. Empfehlung: die Berichtigung**\n\n- **Wirksamkeit der Berichtigung:** Sie erreicht gezielt die, die den Beitrag geöffnet haben, und zwar mit dem Original. Grenzen: Nicht alle lesen oder glauben sie, wer nur die Überschrift sieht oder die Aufnahme anderswo hört, wird nicht erreicht, und der Ausschnitt verbreitet sich weiter.\n- **Wirksamkeit der Sperre:** Sie stoppt die Verbreitung auf der Plattform stärker. Wer schon getäuscht wurde, erfährt dadurch aber nichts, und andere Wege bleiben offen. Beide greifen erst, wenn die Irreführung feststeht.\n- **Freiheit:** Bei der Berichtigung bleibt alles verfügbar, es kommt eine Information dazu. Die Redaktion muss dafür wirklich unabhängig sein. Die Sperre schränkt das Verbreiten und Empfangen ein, trifft auch Widerlegungen, und Beschwerden helfen erst, wenn es zu spät ist.\n- **Abwägung:** Der stärkste Grund für die Sperre ist, dass sie neue Täuschungen vor Wahlschluss bremst. Der stärkste Grund für die Berichtigung ist, dass sie bereits Getäuschte erreicht, ohne Kritik und Aufklärung zu behindern. Dieser wiegt für mich schwerer, weil eine Sperre, die auch Widerlegungen trifft, den Betrugsverdacht sogar verstärken kann („Das soll vertuscht werden“).\n- **Verbesserung der Sperre:** Unerwünschte Folge ist, dass auch Widerlegungen gesperrt werden. Deshalb sollten Beiträge ausgenommen werden, die den Ausschnitt deutlich als irreführend kennzeichnen und mit dem Original zusammen zeigen. Beschwerden sollte eine unabhängige Stelle noch vor Wahlschluss innerhalb weniger Stunden prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist die Prüfung „Eine Stimme vor der Parlamentswahl“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was getragen hat |\n|---|---|---|\n| **A** Beitrag prüfen | 3/3 | Radioauftritt belegt, Ankündigung widerlegt, Protest offengelassen. Die Absicht belegst du mit der Nachricht, nicht bloß mit der Falschheit. Beide Teilanreize sind am Beitrag festgemacht. |\n| **B** Themen und Filterblase | 3/3 | 33 % und 71 % stimmen. Du verneinst die vollständige Abschirmung und lässt einzelne Feeds offen. |\n| **C** Gesamturteil | 3/3 | Nutzen- und Schadenskette mit allen Medienaufgaben, Beteiligung und Vertrauen, dazu ein begründeter Vorrang. |\n| **D** Berichtigung oder Sperre | 3/3 | Wirkung und Freiheit für beide verglichen, abgewogen und eine passende Verbesserung abgeleitet. |\n\n**Zwei Hinweise, ohne Punktabzug:**\n- **B:** Schreib den entscheidenden Vergleich direkt hin: Bei Empfehlungen stützen 57 statt 11 % den Verdacht, und nur 14 statt 22 % widerlegen ihn. Bei dir musste man das aus mehreren Stellen zusammensetzen.\n- **D:** Dass die Sperre den Betrugsverdacht verstärken kann, ist plausibel, aber durch das Material nicht belegt. Stärker ist dein Grund, dass sie den hörbaren Vergleich in Widerlegungen verhindert.\n\n**Zur Musterlösung:**\n- In **C** hält sie beispielhaft den Nutzen für überwiegend, weil die Anleitung vielen eine eigene Prüfung ermöglicht. Dein gegenteiliges Urteil ist ebenso richtig.\n- In **D** wählt sie wie du die Berichtigung. Als Verbesserung schlägt sie vor, dass Menschen Beschwerden über gesperrte Widerlegungen sofort prüfen und diese noch vor Wahlschluss freigeben.\n\nAls Nächstes schlage ich **„Aufgaben und Mittel von Verbänden erklären“** vor. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+      "expectedStateVersion": 132,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f25e46a-15d3-5098-ba7f-e1169dec9855",
+      "savedMastery": 1,
+      "stateVersion": 133,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "261c1f18-09b0-51ea-ad91-2b2a842fcd0f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 23.9
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben und Mittel von Verbänden erklären\n\nDamit wechselst du von den Medien zur Frage, **wie Gruppen ihre Interessen in eine politische Entscheidung einbringen.**\n\n**Der Fall:** Bei einer Waschmaschine ist nur ein kleiner Schalter kaputt. Der Hersteller verkauft aber nur die ganze Bedienleiste. Die Werkstätten wollen erreichen, dass es künftig einzelne Ersatzteile gibt.\n\nEin **Verband** ist ein auf Dauer angelegter Zusammenschluss, der gemeinsame Interessen seiner Mitglieder vertritt. Er **bündelt** sie: Kleine Werkstätten wollen günstig reparieren, größere wollen verlässlich planen. Daraus muss eine gemeinsame Forderung werden, und nicht jeder Wunsch schafft es hinein.\n\nIm Fall arbeitet ein Bundesministerium gerade an einem Gesetzentwurf über Reparaturen.\n\n**Deine erste Idee:** Was könnte der Verband jetzt tun, um Einfluss zu nehmen, und an wen sollte er sich wenden? Würde sich daran etwas ändern, wenn der Entwurf schon im Bundestag liegt?\n\nEine Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "261c1f18-09b0-51ea-ad91-2b2a842fcd0f",
+      "expectedStateVersion": 133,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 134
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 134,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "261c1f18-09b0-51ea-ad91-2b2a842fcd0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bdcf03c8-4c93-5adf-8172-1dd4688ec0e1"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "261c1f18-09b0-51ea-ad91-2b2a842fcd0f",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "261c1f18-09b0-51ea-ad91-2b2a842fcd0f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.1
+   }
+  }
+ ]
+}

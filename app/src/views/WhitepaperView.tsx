@@ -163,7 +163,7 @@ export const WhitepaperView: React.FC = () => {
     )
   }, [location.key, location.pathname, location.search, navigate])
 
-  const labels = getMarkdownDocumentViewCopy(activeLanguage, 'whitepaper')
+  const labels = getMarkdownDocumentViewCopy(activeLanguage)
   const overview = getSkillPilotOverviewCopy(activeLanguage)
 
   const switchLanguage = activeLanguage === 'en' ? 'de' : 'en'

@@ -1,0 +1,1070 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "0db34b0d-ddaa-53a7-ae61-4a17e9011cb6",
+ "label": "more-freedom-more-risk",
+ "title": "Mehr Freiheit, mehr Risiko",
+ "taskId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+ "contentSha256": "sha256:00b80338c9aed963bc5b7458d37b3c5788b12cc6e1779ff0a26fc43be8159dcf",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adcd7a677f00c1c9bc92273f30e06c3bff9830cd8406332cd66b185210ff40e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "how-society-shapes-us",
+   "families-and-the-state",
+   "equal-rights-and-equal-opportunities",
+   "recognising-social-change",
+   "changing-values",
+   "more-freedom-more-risk",
+   "an-ageing-population",
+   "migration-and-belonging",
+   "how-sociologists-describe-society",
+   "class-social-stratum-or-social-milieu",
+   "who-moves-up"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-e1/manual/walk-manual-transcript-159.json",
+   "finalSha256": "sha256:b8fb9d801a1ec7de0a04f2647f86894436dee26d4d121dee91b1f1cda22e4fd6",
+   "sha256": "sha256:47e187a6eb5164ff65ec0722bbb433e6bf41c29854708cabf382023e58c6d388",
+   "bytes": 618413,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 75,
+   "firstGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 74
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+     "completed": true,
+     "turn": 77,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+     "completed": true,
+     "turn": 82,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 79,
+   "conversation": 11,
+   "stoppedAtGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 80,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fd6eef8a6873c23d099aa103bc1420c507b4562d059068e0f2cd59ddf03fdc8a",
+    "rubricRevision": "sha256:bc6ccfb6eec605a0acc565ab194a153e384fce38a955705217a2d19f655ed7a8",
+    "fingerprint": "sha256:085514d9498cb53312033cce6a211232ec720ee04336cdac8db5c597646049d8",
+    "passedAt": "2027-01-01T11:37:31.910129Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 84,
+   "taskCoverage": 1,
+   "handedInTurn": 85,
+   "evaluatedInTurn": 85,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 85,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 85,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fd6eef8a6873c23d099aa103bc1420c507b4562d059068e0f2cd59ddf03fdc8a",
+    "rubricRevision": "sha256:bc6ccfb6eec605a0acc565ab194a153e384fce38a955705217a2d19f655ed7a8",
+    "fingerprint": "sha256:085514d9498cb53312033cce6a211232ec720ee04336cdac8db5c597646049d8",
+    "passedAt": "2027-01-01T11:37:31.910129Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+   "toTitle": "Bevölkerungsdaten auswerten und mögliche Entwicklungen ableiten",
+   "to": {
+    "block": "an-ageing-population",
+    "unitId": "9eb676b4-73e7-5b57-a4d8-8931c228a1f6"
+   },
+   "turn": 86,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 74,
+   "goalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 86,
+   "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:34:39.894Z",
+   "endedAt": "2027-01-01T11:35:40.322Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:35:41.853Z",
+   "endedAt": "2027-01-01T11:37:57.174Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3": "Lebensläufe im Wandel vergleichen",
+  "dc69f905-f886-5f545-165a-93421b6d47a5": "Die These der Individualisierung prüfen",
+  "540b8122-5f2c-550a-89a0-e643bf19de55": "Das erste eigene Zimmer im Flussviertel",
+  "237feda9-e701-56ae0-c47d-e814a35ac70e": "Bevölkerungsdaten auswerten und mögliche Entwicklungen ableiten",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "9a273d03-a033-5f26-a4bb-50c1de568634": "Ursachen von Migration als Wirkungskette erklären"
+ },
+ "cost": {
+  "coachUsd": 0.745,
+  "learnerUsd": 0.0989,
+  "totalUsd": 0.8439
+ },
+ "startedAt": "2027-01-01T11:34:39.894Z",
+ "finishedAt": "2027-01-01T11:37:57.174Z",
+ "transcript": [
+  {
+   "index": 74,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebensläufe im Wandel vergleichen\n\nStell dir diesen erfundenen Fall vor:\n\nLene und ihr Enkel Jan haben jeweils gerade die Schule im Dorf abgeschlossen. Beide erfüllen die Bedingungen für die höhere Schule in der Stadt und hätten sie auch gern besucht. Beiden hat die Tischlerei im Dorf einen Ausbildungsplatz angeboten, und beide beginnen dort die Ausbildung.\n\n- **Zu Lenes Zeit** fährt der einzige Bus erst nach Unterrichtsbeginn in die Stadt. Einen anderen Weg gibt es für sie nicht, und ein Zimmer in der Stadt kann ihre Familie nicht bezahlen.\n- **Zu Jans Zeit** fährt ein früher Bus, und die Fahrt kann er sich leisten. Er besucht die höhere Schule zur Probe und entscheidet sich dann für die Tischlerei, weil er gern am Abend sieht, was er gebaut hat.\n\n**Deine erste Einschätzung:** Beide machen dieselbe Ausbildung. Hat sich für junge Menschen im Dorf also wenig verändert? Woran machst du das fest?\n\nEine Vermutung reicht. Wenn du möchtest, erkläre ich dir auch zuerst, worauf man beim Vergleich von Lebensläufen achtet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "237feda9-e701-56ae0-c47d-e814a35ac70e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebensläufe im Wandel vergleichen\n\nStarten wir mit einem erfundenen Fall:\n\nLene und ihr Enkel Jan haben beide gerade die Dorfschule abgeschlossen. Beide erfüllen die Aufnahmebedingungen der höheren Schule in der Stadt, und beiden bietet die Tischlerei im Dorf einen Ausbildungsplatz an. **Beide beginnen die Ausbildung.**\n\n- **Zu Lenes Zeit** fährt der einzige Bus erst nach Unterrichtsbeginn in die Stadt. Einen anderen Schulweg gibt es für sie nicht, und ein Zimmer in der Stadt kann ihre Familie nicht bezahlen.\n- **Zu Jans Zeit** fährt ein früher Bus, den er sich leisten kann. Er besucht die Schule zur Probe und entscheidet sich dann für die Tischlerei, weil er gern am Abend sieht, was er gebaut hat.\n\nJemand sagt: *„Beide machen dieselbe Ausbildung. Für junge Menschen im Dorf hat sich also wenig verändert.“*\n\n**Was meinst du dazu?** Vergleiche, welche Wege Lene und Jan jeweils wirklich wählen konnten, und erkläre, woher ein möglicher Unterschied kommt.\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "237feda9-e701-56ae0-c47d-e814a35ac70e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Aussage stimmt nicht: Lene konnte eigentlich nur die Tischlerei wählen, weil sie ohne passenden Bus und ohne Geld für ein Zimmer trotz erfüllter Bedingungen nicht zur Schule kam, während Jan wirklich zwischen Schule und Ausbildung entscheiden konnte. Der Unterschied kommt also nicht von den beiden selbst, sondern von den äußeren Bedingungen (Busverbindung und Kosten), auch wenn am Ende derselbe Weg herauskommt.",
+   "coach": [
+    "Ja, das trifft den Kern. Du trennst sauber zwischen dem Weg, den jemand einschlägt, und den Wegen, die für ihn erreichbar waren, und führst den Unterschied auf Bus und Kosten zurück. Wichtig ist dabei: Die äußeren Bedingungen erklären, warum Jan mehr wählen *konnte*. Warum er sich dann für die Tischlerei entschied, liegt an dem, was ihm an der Arbeit gefällt.\n\nProbier das jetzt an einem neuen Fall aus:\n\n**Ein freier Nachmittag für die Bühne**\n\nIn einer erfundenen Hafenstadt probt eine Theatergruppe jeden Mittwoch ab Mittag. Wer mitspielen will, muss bei jeder Probe dabei sein. Zwei Beschäftigte des Hafens möchten im Alter von jeweils 32 Jahren eine Rolle übernehmen. Alle Zahlen sind Modelldaten.\n\n- Zu **Ralfs** Zeit bietet der Hafen nur Stellen mit 40 Stunden Arbeit pro Woche an. Alle arbeiten von Montag bis Freitag bis in den Nachmittag. Ralf braucht den Lohn aus mindestens 30 Stunden pro Woche für seinen Lebensunterhalt. Er bleibt am Hafen und verzichtet auf die Rolle.\n- Viele Jahre später kann **Derya** am Hafen zwischen 40 und 32 Stunden pro Woche wählen. Bei 40 Stunden arbeitet sie mittwochs bis in den Nachmittag, bei 32 Stunden hat sie mittwochs frei. Auch Derya braucht den Lohn aus mindestens 30 Stunden. Sie wählt die kürzere Arbeitszeit und spielt mit.\n- Für beide ist der Hafen der einzige erreichbare Arbeitgeber. Wer dort weniger Stunden arbeitet, bekommt entsprechend weniger Lohn.\n\n**a)** Vergleiche, welche Arbeitszeiten Ralf und Derya jeweils wählen können und ob sich die Arbeit mit dem Theater vereinbaren lässt. Erkläre den Unterschied.\n\n**b)** Ein Kollege meint, Derya spiele mit, weil ihr das Theater wichtiger sei als Ralf. Prüfe, ob die Angaben diesen Schluss tragen.\n\n**c)** Stell dir vor, zu Deryas Zeit hätte der Hafen neben der unveränderten Stelle mit 40 Stunden nur eine Stelle mit 24 Stunden und freiem Mittwoch angeboten. Erkläre, was sich gegenüber Ralfs Lage beim Angebot und bei den tatsächlich erreichbaren Möglichkeiten geändert hätte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ralf kann nur 40 Stunden wählen. Er bräuchte zwar nur den Lohn aus 30 Stunden (40 ≥ 30), aber eine kürzere Stelle gibt es nicht. Da er mittwochs bis nachmittags arbeitet und die Probe ab Mittag ist, geht das Theater nicht.\nDerya kann zwischen 40 und 32 Stunden wählen. Beides reicht für den Lebensunterhalt (40 ≥ 30 und 32 ≥ 30), aber nur bei 32 Stunden ist der Mittwoch frei. Sie kann also Arbeit und Theater vereinbaren, wenn sie auf den Lohn für 8 Stunden verzichtet. Der Unterschied kommt vom Angebot des Arbeitgebers: Zu ihrer Zeit gibt es eine kürzere Stelle, die für sie auch bezahlbar ist.\n\n**b)** Den Schluss tragen die Angaben nicht. Ralf wollte auch eine Rolle übernehmen, hatte aber keine Möglichkeit, die Proben zu besuchen und gleichzeitig seinen Lebensunterhalt zu verdienen. Dass er verzichtet, zeigt deshalb nicht, dass ihm das Theater weniger wichtig war. Wem es wichtiger ist, lässt sich daraus nicht ablesen. Man sieht nur, dass Derya bereit ist, dafür weniger zu verdienen. Ob Ralf das auch getan hätte, wissen wir nicht.\n\n**c)** Das Angebot hätte sich verändert: Statt nur 40 Stunden gäbe es 40 oder 24 Stunden, und bei 24 wäre der Mittwoch frei. Die wirklich erreichbaren Möglichkeiten wären aber gleich geblieben, weil 24 < 30 ist und der Lohn nicht zum Leben reicht (es fehlt der Lohn für 6 Stunden). Derya könnte also praktisch nur die 40-Stunden-Stelle nehmen und nicht mitspielen, genau wie Ralf. Mehr Angebote heißt also nicht automatisch, dass man auch mehr wählen kann.",
+   "coach": [
+    "Alle drei Teile stimmen. **Damit hast du „Lebensläufe im Wandel vergleichen“ gemeistert, und das ist gespeichert.**\n\n- **a)** Du hast beide an denselben Bedingungen gemessen, Lohn und Teilnahme, und den Unterschied mit der zusätzlichen, bezahlbaren Stelle erklärt.\n- **b)** Aus Ralfs Verzicht lässt sich nicht ablesen, wie wichtig ihm das Theater war, weil er keine nutzbare Alternative hatte.\n- **c)** Besonders stark: Du hast Angebot und erreichbare Möglichkeit klar getrennt. Die 24-Stunden-Stelle gibt es zwar, Derya kann aber nicht von ihr leben.\n\nAls Nächstes bietet sich **„Die These der Individualisierung prüfen“** an. Dabei geht es darum, wie gut diese These Freiheiten und Zwänge in einem Fall erklärt und was das für den Zusammenhalt bedeutet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a5f93514-4be5-5f4b-90f0-6d80ed97b2c3",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dc69f905-f886-5f545-165a-93421b6d47a5"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die These der Individualisierung prüfen\n\nBeim letzten Thema ging es darum, welche Wege jemand wirklich wählen kann. Jetzt kommt die Frage dazu, warum mit mehr Freiheit oft auch mehr Unsicherheit entsteht.\n\n**Der Fall:** Salims Großmutter wusste schon als Kind, dass sie den Gasthof ihrer Eltern übernehmen würde. Die Familie erwartete das, dafür waren ihr Arbeit und Wohnung sicher. Salims Eltern wollen den Gasthof nun verkaufen und sagen: „Such dir selbst aus, was du machen möchtest.“ Salim könnte zum Beispiel Lokführer werden. Dafür braucht er einen Ausbildungsplatz und den Abschluss, den die Bahn in diesem Fall verlangt. Er kocht aber auch seit Jahren gern mit seiner Großmutter und überlegt, Koch zu werden.\n\n**Die These:** Ulrich Beck beschrieb 1986 in „Risikogesellschaft“ die *Individualisierung*: Vertraute Bindungen verlieren an Kraft, und Menschen müssen ihren Lebensweg stärker selbst gestalten. Er unterscheidet drei Seiten:\n\n1. **Freisetzung:** Man wird aus alten Vorgaben gelöst. Salim *muss* den Gasthof nicht mehr übernehmen.\n2. **Stabilitätsverlust:** Gewohnte Regeln geben keine verlässliche Orientierung mehr.\n3. **Wiedereinbindung:** Es entstehen neue Abhängigkeiten, etwa vom Arbeitsmarkt oder von staatlichen Regeln.\n\nEine These ist eine Behauptung, die man an Beobachtungen prüft. Man fragt also auch, was sie *nicht* erklärt.\n\n**Versuch es selbst:** Woran erkennst du bei Salim den Stabilitätsverlust und die Wiedereinbindung? Und was an seinen Plänen könnte Becks These allein nicht erklären?\n\nEine erste Idee genügt. Wenn dir die Begriffe noch unklar sind, erkläre ich sie dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "237feda9-e701-56ae0-c47d-e814a35ac70e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest und diese Sitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die These der Individualisierung prüfen\n\nFalls du daran schon gearbeitet hast: Was hast du bereits gelöst? Sonst steigen wir hier ein.\n\n**Die Leitfrage: Warum wachsen Freiheit und Unsicherheit zugleich?**\n\nSalims Großmutter wusste schon als Kind, dass sie den Gasthof ihrer Eltern übernehmen würde. Salim dagegen darf selbst wählen, weil seine Eltern den Gasthof verkaufen. Das freut ihn, aber eine sichere Stelle hat er damit nicht mehr.\n\nUlrich Beck nennt das **Individualisierung**: Vertraute Bindungen verlieren an Kraft, und Menschen müssen ihren Lebensweg stärker selbst gestalten. Er unterscheidet drei Seiten:\n\n| Seite | Bedeutung | Bei Salim |\n|---|---|---|\n| **Freisetzung** | Man wird aus alten Vorgaben und Bindungen gelöst. | Er muss den Gasthof nicht übernehmen, hat dort aber auch keine Stelle mehr. |\n| **Stabilitätsverlust** | Gewohnte Regeln geben keine Orientierung mehr. | „Wir führen den Gasthof weiter“ beantwortet seine Zukunftsfrage nicht mehr. |\n| **Wiedereinbindung** | Neue Abhängigkeiten entstehen. | Er braucht einen Ausbildungsplatz und später eine Stelle. |\n\nBeck liefert eine **These**, also eine Behauptung, die man prüfen muss. Sie erklärt vielleicht nicht alles.\n\n**Deine erste Idee dazu:** Salim kocht seit Jahren gern mit seiner Großmutter und überlegt jetzt, Koch zu werden. Was sagt das darüber, wie „frei“ seine Wahl ist? Und passt das ohne Weiteres zu Becks These?\n\nEin paar Sätze reichen, auch als Vermutung. Wenn dir etwas unklar ist, frag einfach zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "237feda9-e701-56ae0-c47d-e814a35ac70e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Ganz frei ist Salims Wahl nicht, weil seine Lust aufs Kochen aus den Jahren mit der Großmutter kommt, also aus genau der Familienbindung, die laut Beck an Kraft verliert, und außerdem braucht er erst noch einen Ausbildungsplatz. Die These passt also nur teilweise: Er muss den Gasthof zwar nicht übernehmen, aber seine Herkunft prägt trotzdem noch, was er sich aussucht.",
+   "coach": [
+    "Da hast du etwas Wichtiges gesehen: Salim darf wählen, aber **was** er gern wählt, kann trotzdem aus seiner Herkunft stammen. Wie stark sie wirkt, sagt Becks These für den Einzelfall nicht voraus.\n\nEine Unterscheidung noch: Dass Salim einen Ausbildungsplatz braucht, spricht nicht *gegen* Beck. Genau diese neue Abhängigkeit meint er mit **Wiedereinbindung**. Offen lässt die These eher, warum Salim lieber kochen als etwas anderes möchte.\n\nJetzt prüfst du das selbst an einem neuen Fall.\n\n### Wer fährt am Sonntag zum Wettkampf?\n\nIn einem erfundenen Tal war es lange üblich, dass Kinder dem Sportverein ihrer Eltern beitraten. Zu den Wettkämpfen kam man nur mit der Fahrgemeinschaft der Familien. Sie nahm nur Mitglieder mit, deren Familie ein Auto stellte. Für sie war ein Platz sicher.\n\nInzwischen können Jugendliche im ganzen Tal ihre Sportart selbst wählen. Jule erzählt, sie habe lange nicht gewusst, welcher Verein zu ihr passe. Schließlich hat sie sich für das Rudern entschieden. Schon als Kind war sie oft mit ihrem Vater im Ruderboot unterwegs.\n\nDer Ruderverein verlangt vor der Aufnahme einen bestandenen Schwimmtest. Jule hat ihn bestanden. Für die Fahrt zum Training bezahlt die Gemeinde eine Buskarte, solange Jule eine Schule besucht. Sonntags fährt kein Bus. Die alten Fahrgemeinschaften gibt es nicht mehr.\n\nJule und andere Mitglieder vermitteln jetzt über eine gemeinsame Liste freie Plätze in Autos. So kamen beim letzten Wettkampf erstmals auch Jugendliche mit, deren Familien früher kein Auto stellen konnten. Einige andere mussten zu Hause bleiben, weil zugesagte Fahrten kurzfristig ausfielen.\n\n**a)** Prüfe an Jule alle drei Seiten von Becks These. Erkläre jeweils, welche Angabe dafür spricht. Nenne außerdem einen Hinweis darauf, dass ihre Herkunft noch eine Rolle spielen könnte.\n\n**b)** Ein Trainer sagt, ohne den Schwimmtest könne Jule ihren Sport völlig unabhängig von anderen ausüben. Prüfe seine Behauptung. Erkläre auch, welche konkrete Schwierigkeit nach dem Ende der Schulzeit entstehen könnte.\n\n**c)** Beurteile, ob die neue Art, Fahrten zu organisieren, den Zusammenhalt im Tal eher stärkt oder schwächt. Wäge zwei Folgen nach den Werten **gleicher Zugang** und **Verlässlichkeit** ab. Nenne eine Veränderung, die dein Urteil beeinflussen würde.\n\nSchreib in deinen eigenen Worten. Du kannst alles auf einmal schicken oder mit a) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n- **Freisetzung:** Jugendliche können ihre Sportart jetzt selbst wählen. Jule muss also nicht mehr in den Verein ihrer Eltern.\n- **Stabilitätsverlust:** Die alte Regel „Man geht in den Verein der Eltern“ gibt ihr keine Orientierung mehr. Dafür spricht, dass sie lange nicht wusste, welcher Verein zu ihr passt.\n- **Wiedereinbindung:** Sie hängt jetzt von anderen Dingen ab: vom Schwimmtest für die Aufnahme, von der Buskarte der Gemeinde (nur während der Schulzeit) und sonntags von freien Plätzen auf der Liste.\n- **Herkunft:** Sie war schon als Kind oft mit ihrem Vater im Ruderboot. Das könnte erklären, warum sie gerade Rudern gewählt hat. Sicher ist das aber nicht.\n\n**b)** Die Behauptung stimmt nicht. Auch ohne den Schwimmtest bräuchte Jule den Verein, die Buskarte der Gemeinde für das Training und sonntags jemanden, der sie im Auto mitnimmt. Nach dem Ende der Schulzeit bekommt sie die Buskarte nicht mehr. Dann muss sie die Fahrt zum Training selbst bezahlen oder eine Mitfahrt finden, und wenn beides nicht klappt, kann sie vielleicht nicht weiter rudern, obwohl sie den Sport frei gewählt hat.\n\n**c)** Ich finde, die Liste stärkt den Zusammenhalt eher, aber nur mit Einschränkung.\n\n- **Gleicher Zugang:** Er ist besser geworden, weil erstmals auch Jugendliche mitkamen, deren Familien kein Auto stellen konnten.\n- **Verlässlichkeit:** Sie ist schlechter geworden, weil zugesagte Fahrten kurzfristig ausfielen und einige zu Hause bleiben mussten. Früher hatten Mitglieder mit Auto in der Familie einen sicheren Platz.\n\nMir ist der gleiche Zugang hier wichtiger, weil früher manche von vornherein ausgeschlossen waren und sich jetzt auch Leute helfen, die nicht über das Auto der Familie dazugehören. Mein Urteil würde sich ändern, wenn Fahrten regelmäßig ausfallen und es vor allem immer die ohne eigenes Auto trifft. Dann gäbe es den gleichen Zugang nur auf dem Papier, und ich würde sagen, dass die neue Art den Zusammenhalt eher schwächt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: „Die These der Individualisierung prüfen“ hast du damit gemeistert, und das ist gespeichert.**\n\n- **a)** Du hast alle drei Seiten mit passenden Angaben belegt. Den Einfluss der Herkunft hast du vorsichtig als Möglichkeit formuliert, nicht als Beweis.\n- **b)** Du hast gezeigt, dass Jule auch ohne Schwimmtest auf andere angewiesen bleibt. Du hast auch erklärt, warum ihre freie Wahl nach der Schulzeit am Weg zum Training scheitern könnte.\n- **c)** Du hast Zugang und Verlässlichkeit gegeneinander abgewogen und deine Gewichtung begründet. Besonders gut ist deine Bedingung: Treffen die Ausfälle vor allem die ohne eigenes Auto, besteht der gleiche Zugang nur auf dem Papier.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Ich schlage vor, sie zuerst zu machen. Danach käme die Prüfungsaufgabe **„Das erste eigene Zimmer im Flussviertel“**.\n\nMöchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zur Individualisierung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc69f905-f886-5f545-165a-93421b6d47a5",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "540b8122-5f2c-550a-89a0-e643bf19de55"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte zu „Mehr Freiheit, mehr Risiko“ steht für dich in der Kartenansicht bereit. Beantworte sie erst selbst, dreh sie dann um und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib einfach **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "0db34b0d-ddaa-53a7-ae61-4a17e9011cb6",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 64,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das erste eigene Zimmer im Flussviertel\n\nDas ist eine **Prüfungsaufgabe**, sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Erreichbar sind **12 Punkte**.\n\n---\n\n### Material zum Flussviertel\n\nDie Lebensläufe und Regeln im Modellland sind erfunden. Alle Zahlen sind Modelldaten. Die drei Personen beginnen mit jeweils 20 Jahren im Flussviertel zu arbeiten. Alle sind unverheiratet, können bei ihren Eltern bleiben und verdienen genug für die laufende Zimmermiete. Sie wollen im Viertel wohnen.\n\n**Frieda, Jahrgang 1940.** Sie möchte ausziehen. Doch im Viertel vermieten damals alle Zimmer nur an Ehepaare. Frieda bleibt bei ihren Eltern.\n\n**Uwe, Jahrgang 1970.** Inzwischen vermietet ein Wohnverein freie Zimmer auch an Alleinstehende. Andere Zimmer kommen für Uwe nicht infrage. Vor dem Einzug verlangt der Verein eine einmalige Zahlung. Uwe kann sie nur leisten, weil seine Eltern ihm das Geld schenken. Er zieht ein.\n\n**Mira, Jahrgang 2000.** Ihre Eltern sagen „In unserer Familie blieb man früher bis zur Hochzeit zu Hause. Entscheide selbst.“ Mira vermisst eine klare Regel. Ein städtisches Wohnhaus bietet Zimmer ohne Einmalzahlung an. Wer einziehen will, braucht eine abgeschlossene Ausbildung und eine Stelle. Mira hat beides und zieht ein. Verliert sie ihre Stelle, bleiben ihr 3 Monate, um eine neue zu finden. Sonst muss sie das Zimmer räumen.\n\n**Hilfe bei Krankheit.** Zu Friedas Zeit erledigten Verwandte im Viertel die Einkäufe für ihre Kranken zuverlässig. Wer dort keine Verwandten hatte, blieb ohne Hilfe. Heute entscheiden die Mitglieder einer offenen Nachbarschaftsgruppe selbst, ob sie helfen. Sie kaufen auch für Menschen ohne Verwandte ein. Die Gruppe vergibt jede Woche alle Einkaufstermine in der Reihenfolge der Anfragen. Die Termine reichen nicht für alle.\n\n### Aufgaben\n\n**A.** Vergleiche Friedas und Uwes Entscheidungsspielräume beim Wohnen. Erkläre für beide, wie die Regeln für die Vermietung und die verfügbaren Mittel ihre Möglichkeiten bestimmen. Nenne zusätzlich Friedas eigenen Wohnwunsch.\n\n**B.** Ein weiterer unverheirateter Bewohner aus Uwes Jahrgang 1970 blieb bei Arbeitsbeginn bei seinen Eltern. Für ihn galten dieselben Wohnangebote und Regeln wie für Uwe. Auch sein Lohn reichte für die laufende Miete. Rekonstruiere zwei mögliche Erklärungen für das Ergebnis. In einer soll er eine echte Wahl gehabt haben, in der anderen nicht. Im folgenden Jahr konnte er die Einmalzahlung leisten. Klärt das, ob er bei Arbeitsbeginn eine Wahl hatte? Begründe kurz.\n\n**C.** Beurteile, wie gut Becks These der Individualisierung Miras Lage erklärt. Verknüpfe die drei Seiten der These zu einer Erklärung ihrer Freiheit und ihres Risikos. Zeige an Uwe, wo die Erklärung an eine Grenze stößt, wenn man den Einfluss der Familie beurteilen will. Gib zusätzlich an, wie lange Mira bei einem Stellenverlust Zeit für die Arbeitssuche hat, bevor sie das Zimmer räumen muss.\n\n**D.** Eine Bewohnerin sagt „Heute entscheidet jeder selbst, ob er bei den Einkäufen hilft. Deshalb ist der Zusammenhalt zwangsläufig schwächer.“ Prüfe ihren Schluss am Beispiel der Gruppe. Nenne auch, wer früher fest mit Hilfe rechnen konnte.\n\nDie Gruppe plant, Menschen, denen sie bereits regelmäßig hilft, feste wöchentliche Einkaufstermine zu geben. Für neue Anfragen bleiben nur die übrigen Termine. Die Gesamtzahl der Termine bleibt gleich.\n\nBeurteile, ob dieser Plan den Zusammenhalt gegenüber heute stärken würde. Wäge ab, was sich für Menschen ändert, denen die Gruppe bisher regelmäßig hilft, und welche Termine für neue Anfragen offenbleiben. Begründe, wie du Verlässlichkeit und gleichen Zugang gewichtest und welches Urteil daraus folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "540b8122-5f2c-550a-89a0-e643bf19de55"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "237feda9-e701-56ae0-c47d-e814a35ac70e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Frieda:** Sie möchte ausziehen. Im Viertel wird aber nur an Ehepaare vermietet, und sie ist unverheiratet. Obwohl sie genug für die Miete verdient, hilft ihr das Geld nicht, weil die Regel sie ausschließt. Ihr bleibt nur, bei den Eltern zu wohnen. Das ist keine echte Wahl.\n- **Uwe:** Der Wohnverein vermietet auch an Alleinstehende, die Regel lässt ihn also zu. Er muss aber eine Einmalzahlung leisten, und sein Lohn allein reicht dafür nicht. Erst das Geschenk der Eltern macht den Einzug möglich.\n- **Vergleich:** Uwe hat mehr Spielraum als Frieda. Bei ihr scheitert es an der Regel, bei ihm hängt es an den Mitteln, und die kommen aus der Familie.\n\n**B.**\n- **Mit echter Wahl:** Er hätte die Einmalzahlung leisten können, zum Beispiel durch Erspartes oder Geld der Eltern, und blieb trotzdem lieber zu Hause, etwa weil er sich dort wohlfühlte.\n- **Ohne echte Wahl:** Er wollte ausziehen, hatte das Geld für die Einmalzahlung aber nicht, und seine Eltern konnten oder wollten es ihm nicht geben. Andere Zimmer kamen nicht infrage.\n\nDass er ein Jahr später zahlen konnte, klärt das nicht. Es sagt nur, dass er *dann* das Geld hatte, nicht, ob er es bei Arbeitsbeginn schon hatte oder bekommen konnte. Auch was er damals wollte, wissen wir nicht.\n\n**C.**\n- **Freisetzung:** Miras Eltern geben ihr keine Vorgabe mehr, sie soll selbst entscheiden. Das Wohnhaus nimmt sie ohne Heirat und ohne Einmalzahlung.\n- **Stabilitätsverlust:** Die frühere Regel „bis zur Hochzeit zu Hause“ gilt für sie nicht mehr als Orientierung, und sie vermisst eine klare Regel.\n- **Wiedereinbindung:** Für das Zimmer braucht sie eine Ausbildung und eine Stelle. Verliert sie die Stelle, hat sie **3 Monate**, um eine neue zu finden, sonst muss sie räumen.\n\nZusammen: Mira ist freier, weil die Familienregel sie nicht mehr bindet. Dafür muss sie selbst entscheiden, und ihr Zimmer hängt am Arbeitsmarkt. Becks These erklärt ihre Lage deshalb gut.\n\n**Grenze bei Uwe:** Uwe zieht allein aus, was nach Individualisierung aussieht. Möglich ist das aber nur durch das Geld der Eltern. Die Familie verliert hier also nicht einfach an Bedeutung. Wie stark sie im Einzelfall noch wirkt, sagt die These nicht. Dafür muss man sich ansehen, wer was bezahlt oder vorgibt.\n\n**D.**\nDer Schluss ist nicht zwingend. Die Mitglieder helfen freiwillig, und sie kaufen auch für Menschen ohne Verwandte ein, die früher ohne Hilfe blieben. Das ist auch Zusammenhalt. Schwächer ist aber die Sicherheit: Früher konnten Kranke **mit Verwandten im Viertel** fest mit Hilfe rechnen, heute reichen die Termine nicht für alle.\n\n**Zum Plan:** Wer schon regelmäßig Hilfe bekommt, hätte feste Termine und könnte sich darauf verlassen. Da die Gesamtzahl gleich bleibt, bekommt aber insgesamt niemand zusätzliche Hilfe. Für neue Anfragen bleibt nur der Rest. Wenn die festen Termine fast alles belegen, haben Neue kaum eine Chance, auch wenn sie dringend Hilfe brauchen und keine Verwandten haben.\n\nMir ist der gleiche Zugang hier etwas wichtiger als die Verlässlichkeit, weil die Gruppe gerade die auffangen kann, die sonst niemanden haben. Deshalb würde der Plan **in dieser Form den Zusammenhalt nicht stärken**: Er bindet die bisherigen Hilfeempfänger fester ein, schließt aber neue eher aus. Anders würde ich urteilen, wenn jede Woche ein fester Teil der Termine für neue Anfragen frei bliebe. Dann hätte man Verlässlichkeit, ohne die Neuen ganz nach hinten zu schieben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Bestehensgrenze lag bei 10 Punkten. „Das erste eigene Zimmer im Flussviertel“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Frieda und Uwe | 3 / 3 | Du trennst klar: Bei Frieda sperrt die Regel, bei Uwe entscheidet das Geld der Eltern. Auch Friedas Wunsch nennst du. |\n| **B** Bleiben als Wahl oder Zwang | 3 / 3 | Deine zwei Erklärungen lassen wirklich unterschiedliche Möglichkeiten offen. Du begründest auch, warum das spätere Geld nichts klärt. |\n| **C** Becks These | 3 / 3 | Du verknüpfst die drei Seiten zu einer Erklärung, zeigst an Uwe die Grenze und nennst die 3 Monate. |\n| **D** Zusammenhalt | 3 / 3 | Du weist den „zwangsläufigen“ Schluss zurück, wägst beide Folgen ab und begründest deine Gewichtung. |\n\n**Ein Feinschliff zu D:** Dass der Plan Neue „eher ausschließt“, steht nicht sicher fest. Die regelmäßig Unterstützten belegen auch heute schon Termine. Offen ist daher, ob nach der Reservierung wirklich mehr neue Anfragen leer ausgehen. Sicher ist nur, dass weniger Termine frei vergeben werden. Deine Formulierung „Wenn die festen Termine fast alles belegen“ war deshalb gut.\n\n**Zur Musterlösung:** Sie lässt in D beide Urteile zu. Man kann auch sagen, der Plan stärke den Zusammenhalt, weil sich die regelmäßig Unterstützten dann jede Woche auf ihren Einkauf verlassen können. Entscheidend ist die begründete Gewichtung.\n\nAls Nächstes käme **„Bevölkerungsdaten auswerten und mögliche Entwicklungen ableiten“**. Passt es, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "540b8122-5f2c-550a-89a0-e643bf19de55",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "237feda9-e701-56ae0-c47d-e814a35ac70e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bevölkerungsdaten auswerten und mögliche Entwicklungen ableiten\n\nVorher sind in dieser Einheit noch **3 Lernkarten fällig**. Möchtest du zuerst die Karten machen oder direkt mit dem neuen Thema anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9a273d03-a033-5f26-a4bb-50c1de568634"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "237feda9-e701-56ae0-c47d-e814a35ac70e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.8
+   }
+  }
+ ]
+}

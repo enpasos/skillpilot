@@ -1,0 +1,1070 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "2f798955-7d66-5839-ba85-ccb4ceec106f",
+ "label": "federal-state-and-municipal-government",
+ "title": "Bund, Land und Gemeinde",
+ "taskId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+ "contentSha256": "sha256:c8b7df87febaaf38e89db8db358d8b9c977188c6efdbd87a0132a8ad50acf66b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 149,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/manual/walk-manual-transcript-149.json",
+   "finalSha256": "sha256:952fa9d52d72d4e72752f66a2bb01fa9a55a65cd4a4b7ce912f52ccc6a59ae8a",
+   "sha256": "sha256:7718c13a13c6e271e06f3cae5da9c0f6390118e2feb44f29eb6f1dec8ac9b5ca",
+   "bytes": 563219,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 125,
+   "firstGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 124
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+     "completed": true,
+     "turn": 127,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+     "completed": true,
+     "turn": 132,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 129,
+   "conversation": 19,
+   "stoppedAtGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 130,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8d9a6244bedcc0d0f5092c48050f1ed3a8a4836946e6c0d759b3e449bf7a4da",
+    "rubricRevision": "sha256:2df9c4f7c019cde55199f2308d7bcf3fb90a67d0949381fb819956859fcb5b42",
+    "fingerprint": "sha256:be7d8e2803d1392e1a9a5bb8c883b4d795c963e850132424a094cd5ffb627324",
+    "passedAt": "2027-01-01T11:54:27.944562Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 134,
+   "taskCoverage": 1,
+   "handedInTurn": 135,
+   "evaluatedInTurn": 135,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 135,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 135,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8d9a6244bedcc0d0f5092c48050f1ed3a8a4836946e6c0d759b3e449bf7a4da",
+    "rubricRevision": "sha256:2df9c4f7c019cde55199f2308d7bcf3fb90a67d0949381fb819956859fcb5b42",
+    "fingerprint": "sha256:be7d8e2803d1392e1a9a5bb8c883b4d795c963e850132424a094cd5ffb627324",
+    "passedAt": "2027-01-01T11:54:27.944562Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+   "toTitle": "Eine Entscheidung mit dem Politikzyklus untersuchen",
+   "to": {
+    "block": "from-problem-to-decision",
+    "unitId": "7e3ffb44-6631-55b6-ad1a-c72a9fc5891e"
+   },
+   "turn": 136,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 124,
+   "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 128,
+   "goalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 134,
+   "goalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 136,
+   "goalId": "20d702df-1eca-5a33-af43-15742072c118",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:47:15.675Z",
+   "endedAt": "2027-01-01T11:48:13.386Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:52:45.158Z",
+   "endedAt": "2027-01-01T11:54:47.362Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4": "Aufgaben und Organe eines Landes erklären",
+  "0108e6fc-c68c-5d4c-b746-c71c402093a9": "Die passende Ebene für eine Entscheidung begründen",
+  "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b": "Eine neue Schule in Bayern",
+  "20d702df-1eca-5a33-af43-15742072c118": "Eine Entscheidung mit dem Politikzyklus untersuchen",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "e2f3bc42-9854-554c-86ca-2ad53e61dbae": "Beteiligte einer politischen Entscheidung untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.6986,
+  "learnerUsd": 0.1017,
+  "totalUsd": 0.8003
+ },
+ "startedAt": "2027-01-01T11:47:15.675Z",
+ "finishedAt": "2027-01-01T11:54:47.362Z",
+ "transcript": [
+  {
+   "index": 124,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben und Organe eines Landes erklären\n\nVom Bund geht es jetzt in die Länder. Jedes Bundesland hat eine eigene Verfassung mit den Grundregeln für das Land.\n\n**Der Fall:** Jasmin wohnt in Bayern und baut gern kleine Maschinen. Abgeordnete wollen Werkstatttage an Schulen einführen, damit Jugendliche wie sie ausprobieren können, ob eine technische Ausbildung zu ihnen passt. Schulbildung ist vor allem Sache der Länder.\n\n**Auszüge aus der Bayerischen Verfassung**\n\n- **Art. 118 Abs. 1:** „Vor dem Gesetz sind alle gleich.“\n- **Art. 128 Abs. 1:** „Jeder Bewohner Bayerns hat Anspruch darauf, eine seinen erkennbaren Fähigkeiten und seiner inneren Berufung entsprechende Ausbildung zu erhalten.“\n- **Zu den Organen (sinngemäß zusammengefasst):** Der gewählte Landtag beschließt Gesetze. Der Ministerpräsident bildet mit den Ministerinnen und Ministern die Staatsregierung, die die Gesetze ausführt.\n\n**Probier es erst einmal selbst:**\n\n1. Was sichern die beiden Artikel Jasmin zu? Kann sie allein aus Art. 128 Werkstatttage verlangen?\n2. Wie müssten Landtag und Staatsregierung zusammenwirken, damit aus der Idee wirklich Werkstatttage werden?\n3. Angenommen, das Gesetz gilt: Alle aus Jasmins Klasse dürfen teilnehmen. Die Schule lehnt Jasmin wegen ihres Nachnamens ab. Welches Recht hilft ihr, und warum?\n\nDu kannst vieles vom Gesetzgebungsweg des Bundes übertragen, aber nicht alles. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20d702df-1eca-5a33-af43-15742072c118"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben und Organe eines Landes erklären\n\nDazu ein erfundener Fall: Jasmin wohnt in Bayern und baut gern kleine Maschinen. Einige Abgeordnete wollen **Werkstatttage an Schulen** einführen, damit Jugendliche wie sie ausprobieren können, ob eine technische Ausbildung zu ihnen passt.\n\nIn der Verfassung des Freistaates Bayern steht dazu in Artikel 128 Absatz 1:\n\n> „Jeder Bewohner Bayerns hat Anspruch darauf, eine seinen erkennbaren Fähigkeiten und seiner inneren Berufung entsprechende Ausbildung zu erhalten.“\n\nEin Anspruch auf Werkstatttage folgt daraus allein noch nicht. Dafür bräuchte es eine genaue Regel.\n\n**Was vermutest du: Wer kann aus der Idee ein Gesetz machen, und wer sorgt danach dafür, dass es an den Schulen umgesetzt wird?**\n\nRate ruhig, auch in Stichworten. Wenn dir das Thema neu ist, erkläre ich dir zuerst, wie Landtag und Landesregierung zusammenarbeiten. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20d702df-1eca-5a33-af43-15742072c118"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Landtag kann aus der Idee ein Gesetz machen, weil dort die gewählten Abgeordneten darüber abstimmen. Umsetzen muss es dann die Landesregierung, vor allem das Kultusministerium, zusammen mit den Schulen.",
+   "coach": [
+    "**Deine Vermutung stimmt.** Du hast richtig getrennt: Der Landtag **beschließt** das Gesetz, die Landesregierung (in Bayern: die Staatsregierung) **führt es aus**.\n\nZwei Ergänzungen:\n- Bevor der Landtag abstimmen kann, braucht es einen **Gesetzentwurf**. Den können nicht nur Abgeordnete einbringen.\n- Auch das Volk kann in Bayern selbst Gesetze beschließen.\n\nJetzt ein neuer Fall für dich. Er ist erfunden.\n\n> Die Staatsregierung möchte kostenlose Schwimmkurse an Schulen einführen. In ihrem Vorschlag steht: Teilnehmen dürfen nur Kinder, deren Eltern in Bayern geboren sind.\n\n**Auszüge aus der Bayerischen Verfassung**\n- **Art. 43 Abs. 1:** „Die Staatsregierung ist die oberste leitende und vollziehende Behörde des Staates.“\n- **Art. 71:** „Die Gesetzesvorlagen werden vom Ministerpräsidenten namens der Staatsregierung, aus der Mitte des Landtags oder vom Volk (Volksbegehren) eingebracht.“\n- **Art. 72 Abs. 1:** „Die Gesetze werden vom Landtag oder vom Volk (Volksentscheid) beschlossen.“\n- **Art. 118 Abs. 1:** „Vor dem Gesetz sind alle gleich.“\n\n**Deine Aufgabe:**\n1. Welches Recht ist hier berührt, und warum ist die geplante Regel damit ein Problem?\n2. Wie wirken Staatsregierung und Landtag vom Vorschlag bis zu den Schwimmkursen zusammen? Was könnte der Landtag mit diesem Entwurf tun?\n\nAntworte in deinen eigenen Worten, ein paar Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Berührt ist die Gleichheit vor dem Gesetz (Art. 118 Abs. 1). Die Regel behandelt Kinder unterschiedlich, nur weil ihre Eltern woanders geboren sind. Dafür können die Kinder nichts, und mit dem Schwimmenlernen hat es auch nichts zu tun. Ein Kind, das in Bayern lebt, aber z. B. Eltern aus Hessen oder Syrien hat, muss genauso schwimmen lernen. Deshalb halte ich die Regel für verfassungswidrig.\n\n2. Die Staatsregierung bringt den Vorschlag als Gesetzentwurf in den Landtag ein, der Ministerpräsident macht das in ihrem Namen (Art. 71). Der Landtag berät darüber und kann den Entwurf annehmen, ändern oder ablehnen (Art. 72). Hier sollte er die Bedingung mit dem Geburtsort der Eltern streichen oder den Entwurf so ablehnen. Wenn das Gesetz beschlossen ist, führt die Staatsregierung es aus (Art. 43), also organisiert vor allem das Kultusministerium mit den Schulen die Schwimmkurse. Der Landtag kann danach auch nachfragen und kontrollieren, ob das wirklich passiert.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Aufgaben und Organe eines Landes erklären“ ist damit geschafft und gespeichert.**\n\n- **Recht:** Du hast die Gleichheit vor dem Gesetz nicht nur genannt, sondern begründet: Der Geburtsort der Eltern hat mit dem Schwimmenlernen nichts zu tun. Ohne sachlichen Grund darf der Staat Kinder nicht unterschiedlich behandeln.\n- **Zusammenwirken:** Die Reihenfolge stimmt: Die Staatsregierung bringt den Entwurf ein, der Landtag berät und entscheidet, die Staatsregierung führt das Gesetz aus.\n- **Kontrolle:** Dass der Landtag danach nachfragen und kontrollieren kann, war ein guter Zusatz, nach dem ich gar nicht gefragt hatte.\n\nAls Nächstes käme **„Die passende Ebene für eine Entscheidung begründen“**: Sollte eine Aufgabe von der Gemeinde, vom Land oder vom Bund geregelt werden?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum letzten Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0108e6fc-c68c-5d4c-b746-c71c402093a9"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die passende Ebene für eine Entscheidung begründen\n\nLeo wohnt in Bayern und will mit seiner Cousine aus einem anderen Bundesland in den Sommerferien zelten. Als seine Ferien anfangen, muss sie schon bald wieder zur Schule.\n\nPolitik wird auf drei Ebenen gemacht: **Gemeinde, Land und Bund**. Wenn du überlegst, welche Ebene für eine Aufgabe passt, helfen dir zwei Fragen:\n\n1. **Wer darf entscheiden?** Nach Art. 70 Grundgesetz machen die Länder die Gesetze, soweit das Grundgesetz diese Befugnis nicht dem Bund gibt. Schule ist vor allem Ländersache.\n2. **Was ist sinnvoller?** Wo hilft es, die Lage vor Ort zu kennen und eigene Lösungen zu finden? Und wo nützt eine einheitliche Regel allen?\n\n**Deine erste Einschätzung:** Jemand schlägt vor: „Der Bund soll festlegen, dass alle Länder gleichzeitig Sommerferien haben.“\n\nWas spricht **für** einen gemeinsamen Termin und was **für** unterschiedliche Termine? Und wie würdest du entscheiden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20d702df-1eca-5a33-af43-15742072c118"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“.\n\nBis bald und einen schönen Neujahrstag!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die passende Ebene für eine Entscheidung begründen\n\nEs geht darum, ob **Gemeinde, Land oder Bund** etwas regeln sollte und was dabei für einheitliche oder für eigene Lösungen spricht.\n\n**Ein Beispiel:** Leo wohnt in Bayern und will in den Sommerferien mit seiner Cousine aus einem anderen Bundesland zelten. Als seine Ferien anfangen, muss sie schon bald wieder zur Schule.\n\nDas liegt daran, dass für die Schulen vor allem die **Länder** zuständig sind. Sie stimmen sich in der Kultusministerkonferenz ab und beginnen absichtlich versetzt, damit sich die Urlaubsreisen besser verteilen. Eine gemeinsame Absprache geht also auch **ohne Bundesgesetz**.\n\nZwei Fragen helfen bei jedem Fall:\n1. **Wer darf entscheiden?** Nach dem Grundgesetz (Art. 70) machen die Länder die Gesetze, soweit es dem Bund diese Befugnis nicht gibt. Örtliche Angelegenheiten können die Gemeinden im Rahmen der Gesetze selbst regeln.\n2. **Was ist sinnvoll?** Wo hilft es, die Lage vor Ort genau zu kennen, und wo nützen gleiche Regeln allen?\n\n**Deine erste Idee:** Eine Gemeinde überlegt, wann ihr Jugendhaus in den Ferien öffnet. Sollte das die Gemeinde selbst entscheiden, oder sollte es überall in Deutschland gleich sein? Begründe kurz und nenne auch einen Vorteil der anderen Lösung.\n\nWenn du lieber erst Fragen stellen oder eine genauere Erklärung haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20d702df-1eca-5a33-af43-15742072c118"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich finde, die Gemeinde sollte das selbst entscheiden, weil sie am besten weiß, wann die Jugendlichen vor Ort Zeit haben, wie viel Personal da ist und was das Haus kosten darf. Ein Vorteil einer einheitlichen Regel wäre, dass Jugendliche überall ähnlich gute Öffnungszeiten hätten und eine Gemeinde mit wenig Geld das Jugendhaus nicht einfach fast die ganzen Ferien zumachen könnte.",
+   "coach": [
+    "Das ist gut begründet. Du nennst, was man nur vor Ort gut weiß (Zeit der Jugendlichen, Personal, Kosten), und wägst es gegen ähnlich gute Angebote überall ab. Auch ein Mittelweg ist denkbar: eine gemeinsame Mindestöffnungszeit, während die Gemeinde die genauen Zeiten selbst festlegt. Dann bliebe allerdings zu klären, wer das bei knappen Kassen bezahlt.\n\nWende das jetzt allein auf einen neuen Fall an.\n\n**Ein Ausweis für alle Musikräume?**\n\nIn einem erfundenen Bundesland betreiben mehrere Gemeinden Musikräume für Jugendliche. Dort kann man Instrumente ausleihen und mit einer Band proben. Im Rahmen der geltenden Gesetze entscheiden die Gemeinden selbst über die Nutzung ihrer Räume.\n\nBislang braucht man in jeder Gemeinde einen eigenen Ausweis. Viele Bands haben Mitglieder aus verschiedenen Orten und proben abwechselnd in Bergtal und Uferort. Deshalb braucht jedes Mitglied bisher die Ausweise beider Gemeinden.\n\nDie Gemeinden überlegen, einen gemeinsamen Ausweis einzuführen. Dafür müssten sie sich auf dieselben Angaben im Ausweis einigen. Außerdem sollen alle Räume zu denselben Zeiten öffnen.\n\nIn Bergtal fährt der letzte Bus am frühen Abend. Dort wünschen sich Jugendliche vor allem Termine direkt nach der Schule. In Uferort brauchen viele Jugendliche den Nachmittag für den Weg von der Schule nach Hause. Dort sind späte Termine besonders gefragt. Für längere Öffnungszeiten fehlt in beiden Orten das Geld.\n\n**a)** Erkläre, auf welcher Ebene bisher über die Nutzung der Musikräume entschieden wird. Begründe, warum diese Ebene die Wünsche vor Ort gut berücksichtigen kann.\n\n**b)** Ein Jugendlicher sagt: „Wenn der Ausweis in mehreren Gemeinden gelten soll, muss das Land ein Gesetz machen.“ Prüfe seine Begründung. Beschreibe einen anderen Weg zu einem gemeinsamen Ausweis.\n\n**c)** Beurteile den Vorschlag, sowohl den Ausweis als auch die Öffnungszeiten zu vereinheitlichen. Nenne für jeden Teil eine Folge. Wäge den Vorteil gemeinsamer Regeln gegen den Vorteil eigener Lösungen ab. Nutze als Maßstab, wie gut Jugendliche die Räume tatsächlich nutzen können.\n\n**d)** Angenommen, die Gemeinden führen den gemeinsamen Ausweis ein. Trotzdem finden manche Bands keinen Termin mehr, zu dem alle kommen können. Welche zusätzliche Entscheidung könnte das erklären? Begründe deine Vermutung mit dem Fall.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bisher entscheiden die **Gemeinden** über die Nutzung ihrer Musikräume, also die kommunale Ebene, im Rahmen der geltenden Gesetze.\nSie kann die Wünsche vor Ort gut berücksichtigen, weil sie die Lage kennt, zum Beispiel wann der letzte Bus fährt oder wie lange der Schulweg dauert. Deshalb kann Bergtal frühe und Uferort späte Termine anbieten.\n\n**b)** Die Begründung stimmt so nicht. Dass etwas in mehreren Gemeinden gelten soll, heißt noch nicht, dass das Land ein Gesetz machen muss. Die Gemeinden dürfen über ihre Räume selbst entscheiden und können sich deshalb auch freiwillig absprechen.\nAnderer Weg: Die beteiligten Gemeinden schließen eine Vereinbarung, die ihre Gemeinderäte beschließen. Darin steht, welche Angaben auf den Ausweis kommen und dass jede Gemeinde den Ausweis der anderen anerkennt. Das ist so ähnlich wie bei den Ländern, die sich bei den Ferien ohne Bundesgesetz abstimmen.\n\n**c)** Ich würde den Ausweis vereinheitlichen, die Öffnungszeiten aber nicht.\n- **Ausweis:** Folge: Bandmitglieder brauchen nur noch einen Ausweis statt zwei und können leichter in beiden Orten proben. Die Gemeinden müssen sich dafür einmal auf dieselben Angaben einigen, das ist etwas Aufwand.\n- **Öffnungszeiten:** Folge: Bei gleichen Zeiten passt es für mindestens einen Ort schlechter. Sind die Räume früh offen, schaffen es viele aus Uferort nicht. Sind sie spät offen, kommen die aus Bergtal nicht mehr mit dem Bus heim. Länger öffnen geht nicht, weil das Geld fehlt.\n\nAbwägung: Gemeinsame Zeiten wären übersichtlicher und leichter zu merken. Für die tatsächliche Nutzung bringt das aber wenig, wenn Jugendliche zu den Zeiten gar nicht kommen können. Beim Ausweis hilft die gemeinsame Regel bei der Nutzung und nimmt den Orten nichts Wichtiges weg. Bei den Zeiten sind eigene Lösungen besser.\n\n**d)** Vermutlich wurden zusätzlich die **gleichen Öffnungszeiten** eingeführt. Das ist eine andere Entscheidung als der gemeinsame Ausweis, denn der Ausweis regelt nur, wer reindarf, und nicht wann. Liegen die Zeiten zum Beispiel spät, müssen Bandmitglieder aus Bergtal früher weg, um den Bus zu kriegen. Liegen sie früh, sind die aus Uferort noch auf dem Heimweg. Dann findet die Band keinen Termin für alle. Sicher ist das aber nicht, es könnte auch einfach sein, dass die Räume schon ausgebucht sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Die passende Ebene für eine Entscheidung begründen“ hast du gemeistert, und es ist gespeichert.**\n\n- **a)** Du hast die Gemeinden richtig zugeordnet und ihre Ortskenntnis an Busfahrt und Schulweg belegt.\n- **b)** Du hast den Fehlschluss erkannt und mit der gegenseitigen Anerkennung per Vereinbarung einen Weg ohne Landesgesetz beschrieben.\n- **c)** Besonders stark ist, dass du nicht pauschal für oder gegen Einheitlichkeit bist. Du entscheidest für Ausweis und Öffnungszeiten getrennt und misst beides an der tatsächlichen Nutzung.\n- **d)** Deine Erklärung passt zum Fall, und du kennzeichnest sie als Vermutung und nennst eine andere mögliche Ursache.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Eine neue Schule in Bayern“**.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0108e6fc-c68c-5d4c-b746-c71c402093a9",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte zu „Bund, Land und Gemeinde“ ist bereit. Beantworte und bewerte sie direkt in der Lernkarten-Ansicht.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "2f798955-7d66-5839-ba85-ccb4ceec106f",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 85,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine neue Schule in Bayern\n\nDas ist jetzt eine **Prüfungsaufgabe**, sie läuft wie eine Klassenarbeit. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Maximal erreichbar sind **12 Punkte**.\n\n---\n\n## Der Umzug\n\nIm erfundenen Fall zieht eine Familie aus einem anderen Bundesland nach Bayern. Die Tochter Nele ist musikalisch besonders begabt und möchte Musikerin werden. Eine Schule mit einem passenden Musikangebot hat sie aufgenommen. Sie kann die Schule nur mit der Bahn erreichen. Ihr Mitschüler Tom ist ebenfalls musikalisch besonders begabt. Für seinen Schulweg braucht er den Bus. Beide Familien können die nötige Fahrkarte ohne Hilfe nicht bezahlen. Nele meint, die Verfassung schreibe vor, dass das Land ihrer Familie das Geld überweisen muss.\n\n### Aus einer Akte über ein erfundenes bayerisches Gesetz\n\n- Der Ministerpräsident bringt im Namen der Staatsregierung einen Entwurf ein. Er sieht für begabte Jugendliche, die auf Hilfe angewiesen sind, nur kostenlose Busfahrkarten vor.\n- Das Blatt mit dem entscheidenden Beschluss fehlt.\n- Nach dem veröffentlichten Gesetz haben begabte Jugendliche, die auf Hilfe angewiesen sind, je nach Schulweg Anspruch auf eine kostenlose Busfahrkarte oder Bahnfahrkarte. Das Gesetz ist im parlamentarischen Verfahren zustande gekommen.\n- Das Schulministerium weist die zuständigen Ämter an, die Fahrkarten auszugeben.\n\n### Die Prüfung des Bruders\n\nNeles Bruder David steht vor dem Schulabschluss. Die Stadt darf selbst entscheiden, welchen Raum ihres Bürgerhauses sie für einen zusätzlichen Lerntreff bereitstellt. Sie möchte außerdem durch eine eigene Regel festlegen, welche Hilfsmittel bei den schulischen Abschlussprüfungen erlaubt sind. Für diesen Fall gilt, dass das Grundgesetz dem Bund keine Befugnis gibt, darüber ein Gesetz zu erlassen. Das Land hat die Entscheidung über die Hilfsmittel keiner Gemeinde übertragen.\n\nIn der erfundenen Deutschprüfung müssen Jugendliche Gründe in Reden und Zeitungsartikeln prüfen können. In manchen Gemeinden haben sie bisher vor allem mit Reden geübt, in anderen mit Zeitungsartikeln.\n\nDas Land fördert Lerntreffs mit je zwei Terminen. Pro Termin bleibt Zeit für einen Text. David möchte den ersten Termin an seinem Schulort besuchen und den zweiten an seinem Wohnort. Beide Orte liegen in Bayern.\n\n### Auszüge aus der Verfassung des Freistaates Bayern\n\n- **Artikel 13 Absatz 2:** „Die Abgeordneten sind Vertreter des Volkes, nicht nur einer Partei. […]“\n- **Artikel 43 Absatz 1:** „Die Staatsregierung ist die oberste leitende und vollziehende Behörde des Staates.“\n- **Artikel 71:** „Die Gesetzesvorlagen werden vom Ministerpräsidenten namens der Staatsregierung, aus der Mitte des Landtags, oder vom Volk (Volksbegehren) eingebracht.“\n- **Artikel 118 Absatz 1, vereinfacht:** Alle sind vor dem Gesetz gleich. Für vergleichbare Fälle gilt derselbe Maßstab. Unterschiede in der Behandlung brauchen einen sachlichen Grund.\n- **Artikel 128 Absatz 1:** „Jeder Bewohner Bayerns hat Anspruch darauf, eine seinen erkennbaren Fähigkeiten und seiner inneren Berufung entsprechende Ausbildung zu erhalten.“\n- **Artikel 128 Absatz 2:** „Begabten ist der Besuch von Schulen und Hochschulen, nötigenfalls aus öffentlichen Mitteln zu ermöglichen.“\n\n### Auszüge aus dem Grundgesetz\n\n- **Artikel 28 Absatz 2:** „Den Gemeinden muß das Recht gewährleistet sein, alle Angelegenheiten der örtlichen Gemeinschaft im Rahmen der Gesetze in eigener Verantwortung zu regeln.“\n- **Artikel 70 Absatz 1:** „Die Länder haben das Recht der Gesetzgebung, soweit dieses Grundgesetz nicht dem Bunde Gesetzgebungsbefugnisse verleiht.“\n\n---\n\n## Aufgaben\n\n**A.** Erkläre mit beiden Absätzen von Artikel 128, warum Nele für ihren Schulweg Unterstützung braucht. Prüfe ihre Behauptung über die Überweisung. Erkläre mit Artikel 118 am Beispiel von Nele und Tom, ob Gleichbehandlung dieselbe Art von Fahrkarte verlangt. Nenne die Fahrkarte, auf die Nele nach dem erfundenen Gesetz Anspruch hat.\n\n**B.** Rekonstruiere den fehlenden Beschluss in der Akte. Erkläre mit Artikel 13, Artikel 43 und Artikel 71, wen der Landtag vertritt und wie Staatsregierung und Landtag vom Entwurf bis zur Ausgabe der Fahrkarten zusammenwirken. Zeige dabei, wie der Beschluss und seine Ausführung die Gleichbehandlung von Nele und Tom sichern. Nenne außerdem einen anderen Weg, auf dem nach Artikel 71 ein Entwurf eingebracht werden kann.\n\n**C.** Ein Mitglied des Stadtrats sagt: „Wir stellen den Raum zum Lernen bereit. Dann dürfen wir auch die Hilfsmittel für die Abschlussprüfungen festlegen.“ Prüfe beide Entscheidungen mit Artikel 28 und Artikel 70 des Grundgesetzes und den Angaben zum Fall. Erkläre, welche Ebene jeweils entscheiden darf und warum auch der Bund hier kein Gesetz über die Hilfsmittel erlassen darf. Nenne einen Vorteil, den die Stadt bei der Wahl des Raums durch ihre Ortskenntnis hat.\n\n**D.** Für die geförderten Lerntreffs sind im Modell zwei Wege erlaubt. Das Land könnte überall für den ersten Termin eine Rede und für den zweiten einen Zeitungsartikel vorgeben. Oder jede Gemeinde könnte selbst auswählen, welche Textart sie an jedem Termin üben lässt.\n\nEine Schülerin sagt: „Nur wenn das Land für alle dasselbe vorgibt, haben alle die gleichen Chancen.“\n\nPrüfe, ob faire Lernchancen auch möglich sind, wenn die Gemeinden die Textarten auswählen. Erkläre für jeden Weg eine mögliche Folge anhand des Materials. Wäge die beiden Folgen anhand eines ausdrücklich genannten Wertes ab und begründe, welche Ebene entscheiden sollte. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20d702df-1eca-5a33-af43-15742072c118"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Art. 128 Abs. 1:** Jeder in Bayern hat Anspruch auf eine Ausbildung, die zu seinen Fähigkeiten und seiner inneren Berufung passt. Nele ist musikalisch besonders begabt, will Musikerin werden und ist an einer passenden Schule aufgenommen.\n- **Art. 128 Abs. 2:** Begabten ist der Schulbesuch zu ermöglichen, nötigenfalls aus öffentlichen Mitteln. Nele kommt nur mit der Bahn hin und die Familie kann die Karte nicht allein bezahlen. Ohne Unterstützung könnte sie die Schule also nicht besuchen.\n- **Überweisung:** Die Behauptung geht zu weit. In Art. 128 steht nichts von einer Überweisung an die Familie. Verlangt wird, den Besuch zu ermöglichen, und das geht auch mit einer kostenlosen Fahrkarte.\n- **Art. 118:** Nele und Tom sind vergleichbar (beide begabt, beide auf Hilfe angewiesen), also gilt derselbe Maßstab: Beide bekommen den nötigen Schulweg bezahlt. Das heißt nicht dieselbe Fahrkarte. Der unterschiedliche Schulweg (Bahn oder Bus) ist ein sachlicher Grund für den Unterschied.\n- Nele hat nach dem Gesetz Anspruch auf eine **kostenlose Bahnfahrkarte**.\n\n**B.**\n- **Fehlender Beschluss:** Der Landtag hat das Gesetz in geänderter Fassung beschlossen. Statt nur Busfahrkarten gibt es je nach Schulweg Bus- oder Bahnfahrkarten.\n- **Art. 13:** Die Abgeordneten im Landtag vertreten das Volk, nicht nur ihre Partei.\n- **Ablauf:** Der Ministerpräsident bringt den Entwurf namens der Staatsregierung ein (Art. 71). Der Landtag berät, ändert und beschließt. Das Gesetz wird veröffentlicht. Danach führt die Staatsregierung es aus, sie ist oberste vollziehende Behörde (Art. 43): Das Schulministerium weist die Ämter an, die Karten auszugeben.\n- **Gleichbehandlung:** Nach dem ersten Entwurf hätte nur Tom Hilfe bekommen und Nele nicht, obwohl beide vergleichbar sind. Der Beschluss erfasst auch die Bahn. Bei der Ausführung müssen die Ämter dann jedem die Karte geben, die zu seinem Schulweg passt.\n- **Anderer Weg:** Ein Entwurf kann auch aus der Mitte des Landtags kommen oder durch ein Volksbegehren.\n\n**C.**\n- **Raum:** Die **Stadt** darf entscheiden. Welcher Raum im eigenen Bürgerhaus genutzt wird, ist eine Angelegenheit der örtlichen Gemeinschaft (Art. 28 Abs. 2), und laut Fall darf sie das selbst.\n- **Hilfsmittel:** Hier entscheidet das **Land**. Abschlussprüfungen sind keine bloß örtliche Sache. Das Land hat die Gesetzgebung, soweit das Grundgesetz sie nicht dem Bund gibt (Art. 70). Es hat die Entscheidung auch keiner Gemeinde übertragen.\n- **Bund:** Er darf hier kein Gesetz machen, weil ihm laut Fall das Grundgesetz dafür keine Befugnis gibt. Dass einheitliche Regeln vielleicht praktisch wären, reicht nicht.\n- **Das Argument des Stadtrats** stimmt also nicht: Wer den Raum stellt, darf deshalb noch nicht die Prüfungsregeln festlegen.\n- **Vorteil der Ortskenntnis:** Die Stadt weiß, welcher Raum ruhig, gut erreichbar und zur passenden Zeit frei ist.\n\n**D.**\n- **Land gibt vor:** David übt am Schulort eine Rede und am Wohnort einen Zeitungsartikel. Er hat also sicher beides geübt. Nachteil: Eine Gemeinde, in der bisher fast nur Reden geübt wurden, kann nicht beide Termine für Artikel nutzen, obwohl dort gerade das fehlt.\n- **Gemeinden wählen:** Sie können auf die bisherige Übung reagieren und die Textart nehmen, die vor Ort zu kurz kam. Weil David den Ort wechselt, kann es aber passieren, dass er zweimal eine Rede bekommt und keinen Artikel übt.\n- **Sind faire Chancen auch so möglich?** Ja. Gleiche Chancen heißt, dass alle beides lernen können, nicht dass alle am selben Termin dasselbe machen. Das klappt, wenn die Gemeinden ihre Wahl so treffen oder absprechen, dass jeder beide Textarten üben kann. Die Aussage der Schülerin ist mit dem „nur“ also zu streng. Garantiert ist es bei freier Wahl aber nicht.\n- **Abwägung (Wert: Chancengleichheit):** Die Prüfung verlangt beides. Dass jemand eine Textart gar nicht übt, wiegt für mich schwerer als der Verlust an Anpassung vor Ort. Deshalb sollte das **Land** die Reihenfolge Rede und Zeitungsartikel vorgeben.\n- **Bedingung für ein anderes Urteil:** Wenn sich die Gemeinden verbindlich absprechen, dass auch bei einem Ortswechsel jeder beide Textarten bekommt, würde ich die Gemeinden entscheiden lassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Bewertung beherrschst du „Eine neue Schule in Bayern“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Schulweg | 3/3 | Du nutzt beide Absätze von Art. 128, widerlegst die Überweisung und erklärst, warum gleicher Maßstab nicht gleiche Fahrkarte heißt. Die Bahnfahrkarte ist genannt. |\n| **B** Gesetz | 3/3 | Du rekonstruierst den geänderten Beschluss des Landtags, trennst Beschließen und Ausführen und verbindest beides mit der Gleichbehandlung. Auch die anderen Einbringungswege stimmen. |\n| **C** Zuständigkeit | 3/3 | Du ordnest den Raum der Stadt und die Hilfsmittel dem Land zu, begründest, warum der Bund nicht darf, und nennst einen konkreten Vorteil der Ortskenntnis. |\n| **D** Lerntreffs | 3/3 | Du zeigst für beide Wege eine Folge, wägst mit Chancengleichheit ab, entscheidest dich und nennst eine Bedingung für ein anderes Urteil. |\n\n**Vergleich mit der Musterlösung:** In A bis C argumentiert sie im Kern wie du. In D zeigt sie beide Urteile als möglich. Für die Gemeinden spricht dort, dass sie gezielt Lücken schließen können. Für das Land spricht, dass David trotz Ortswechsel beides übt. Dein Urteil für das Land ist also vollwertig begründet.\n\nAls Nächstes käme **„Eine Entscheidung mit dem Politikzyklus untersuchen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+      "expectedStateVersion": 87,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f5d44f0-ba84-5cf7-9610-398a3ee1a66b",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "20d702df-1eca-5a33-af43-15742072c118"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Entscheidung mit dem Politikzyklus untersuchen\n\n**Ein Beispiel:** Mila kauft eine Konzertkarte und erfährt erst beim letzten Klick, dass die Buchung extra kostet. Wenn viele so etwas erleben und eine gemeinsame Regel fordern, wird aus dem Ärger ein **politisches Problem**.\n\nDer **Politikzyklus** ist ein Modell, mit dem man den weiteren Weg ordnet:\n\n| Phase | Im erfundenen Fall |\n|---|---|\n| **Problem** | Viele können Preise kaum vergleichen und fordern eine Regel. |\n| **Tagesordnung** | Die Bundesregierung kündigt an, darüber zu beraten. |\n| **Auseinandersetzung** | Der Gesamtpreis sofort oder erst nach der Auswahl? |\n| **Entscheidung** | Der Bundestag beschließt das Gesetz, der Bundesrat stimmt hier zu. |\n| **Umsetzung** | Das Gesetz gilt, die Anbieter ändern ihre Seiten. |\n| **Bewertung** | Eine Verbraucherorganisation prüft, ob man Preise jetzt besser vergleichen kann. |\n\nDas Modell ist ein **Kreislauf**: Die Prüfung könnte zeigen, dass nun bei manchen Anbietern eine Versicherung schon angekreuzt ist. Dann kann das Thema erneut auf die Tagesordnung kommen. Die Wirklichkeit läuft aber nicht immer sauber nacheinander ab, und manche Forderung kommt nie auf die Tagesordnung.\n\n**Deine erste Idee:** Warum ist mit dem Beschluss des Gesetzes noch nicht sicher, dass das Problem gelöst ist?\n\nWenn du Fragen hast oder gleich einen neuen Fall selbst bearbeiten möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "20d702df-1eca-5a33-af43-15742072c118",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2f3bc42-9854-554c-86ca-2ad53e61dbae"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20d702df-1eca-5a33-af43-15742072c118",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20d702df-1eca-5a33-af43-15742072c118",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2
+   }
+  }
+ ]
+}

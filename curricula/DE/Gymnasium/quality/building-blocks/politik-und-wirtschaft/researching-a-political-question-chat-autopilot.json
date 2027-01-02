@@ -1,0 +1,857 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "962ca1b4-5eab-598c-89da-98fe054cd6de",
+ "label": "researching-a-political-question",
+ "title": "Eine politische Frage recherchieren",
+ "taskId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+ "contentSha256": "sha256:1e0cc9e793a8618f0a47b3c1cbd72c9f27b3a4affeb2ed24aea5b55a24cdf676",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 150,
+   "firstGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+   "chosenBy": "backend",
+   "startedInTurn": 149
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+     "completed": true,
+     "turn": 152,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+     "completed": true,
+     "turn": 156,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 153,
+   "conversation": 31,
+   "stoppedAtGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 154,
+   "newLearningSession": true,
+   "resumedAtGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f606064794addcd218c62b7f06c68daa2e009a59f95e4541f46c9aa3a5538339",
+    "rubricRevision": "sha256:7a8ffd8c8f91b93277feba8acb03d3e96914c89768ce1ade5a99e38b1d439470",
+    "fingerprint": "sha256:6557604056efa63a26bede1a897061ec15230f909320ae23af9f14e98180ebad",
+    "passedAt": "2027-01-01T11:56:49.028092Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 157,
+   "taskCoverage": 1,
+   "handedInTurn": 158,
+   "evaluatedInTurn": 158,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 158,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 158,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f606064794addcd218c62b7f06c68daa2e009a59f95e4541f46c9aa3a5538339",
+    "rubricRevision": "sha256:7a8ffd8c8f91b93277feba8acb03d3e96914c89768ce1ade5a99e38b1d439470",
+    "fingerprint": "sha256:6557604056efa63a26bede1a897061ec15230f909320ae23af9f14e98180ebad",
+    "passedAt": "2027-01-01T11:56:49.028092Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+   "toTitle": "Bedürfnisse, Güter und Knappheit unterscheiden",
+   "to": {
+    "outside": true
+   },
+   "turn": 159,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 149,
+   "goalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 152,
+   "goalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 156,
+   "goalId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 159,
+   "goalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:54:45.703Z",
+   "endedAt": "2027-01-01T11:55:23.669Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T11:55:24.398Z",
+   "endedAt": "2027-01-01T11:57:15.297Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee": "Eine politische Frage eingrenzen und Quellen auswählen",
+  "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d": "Ein politisches Urteil mit Quellen begründen",
+  "c82b3693-1962-5cbe-bbb9-861547d5b811": "Samstags ohne Autos durch die Marktgasse?",
+  "28b52e20-7b05-5fb2-9156-5303dfd3c218": "Bedürfnisse, Güter und Knappheit unterscheiden",
+  "2e940d79-00ff-55dd-bc25-f4cdb94ed907": "Eine App und längere Öffnungszeiten für die Schulmensa",
+  "caf3ceaa-b376-519e-bc36-c3f819082402": "Konsumdaten grafisch darstellen und interpretieren"
+ },
+ "cost": {
+  "coachUsd": 0.5796,
+  "learnerUsd": 0.1293,
+  "totalUsd": 0.7089
+ },
+ "startedAt": "2027-01-01T11:54:45.703Z",
+ "finishedAt": "2027-01-01T11:57:15.297Z",
+ "transcript": [
+  {
+   "index": 149,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Auswahl für die neue Umfrage**\n\n- **Grundgesamtheit:** alle Schülerinnen und Schüler der Kastanienschule.\n- **Stichprobe:** Ich nehme die vollständige Schulliste, gebe jedem Namen eine Nummer und lasse einen Zufallsgenerator 60 verschiedene Nummern ziehen. Diese 60 werden eingeladen.\n- **Warum fairer:** Jede Person hat die gleiche Chance, ausgewählt zu werden. Am Dienstag konnten nur Leute drankommen, die an diesem Tag in der Schlange vor der Mensakasse standen. Wer sein Essen mitbringt, die Mensa nicht nutzt oder nicht da war, hatte keine Chance.\n- **Freiwilliger Ersatz:** nicht annehmen. Die Person wurde nicht ausgelost, und wer sich selbst meldet, interessiert sich vielleicht besonders für das Thema. Das würde die Zufallsauswahl verzerren. Besser erinnert man die ausgeloste Person noch einmal und gibt sonst an, dass ihre Antwort fehlt.\n\n**B. Die Frage**\n\nZwei Kombinationen, die zu Nein führen können:\n1. **App ja, länger öffnen nein:** Die Person möchte per App bestellen, hält längere Zeiten aber für unnötig. Weil sie nicht beides will, kreuzt sie Nein an.\n2. **App nein, länger öffnen ja:** Die Person isst oft spät und will länger Zeit haben, möchte aber keine App, zum Beispiel weil sie kein Smartphone hat. Deshalb sagt sie Nein.\n\nNeue Fragen:\n1. „Soll die Mensa zusätzlich zur Bestellung am Tresen Bestellungen über eine App annehmen?“ Ja / Nein / Weiß nicht\n2. „Soll die Mensa nach der letzten Mittagspause eine halbe Stunde länger geöffnet bleiben?“ Ja / Nein / Weiß nicht\n\nSo sieht die Schule für jede Änderung einzeln, wie viele dafür sind, und kann getrennt entscheiden.\n\nLenkendes Wort in der alten Frage: **„endlich“**. Es klingt, als wäre die Änderung längst überfällig. Auch „praktische“ bewertet die App schon positiv.\n\n**C. Vergleich der Pausen**\n\n- Frühe Pause: 21/28 = 0,75 = **75 %**\n- Späte Pause: 27/45 = 0,6 = **60 %**\n- Abstand: 75 − 60 = **15 Prozentpunkte**\n\nIn der frühen Pause stimmten 75 % der 28 Antwortenden mit Ja, in der späten Pause 60 % der 45 Antwortenden.\n\nInsgesamt mehr Ja-Stimmen gab es in der **späten Pause** (27 gegenüber 21).\n\n**D. Die Überschrift**\n\n- Angesprochen: 36 + 64 = 100\n- Antworten: 28 + 45 = 73\n- Ja: 21 + 27 = 48, Nein: 7 + 18 = 25 (Kontrolle: 48 + 25 = 73)\n- Ohne Antwort: 100 − 73 = 27\n\nMehr als die Hälfte von 100 sind mindestens 51. Es müssten also 51 − 48 = **mindestens 3** der 27 Personen ohne Antwort für beide Änderungen sein.\n\nEine Mehrheit unter den Angesprochenen steht **nicht fest**. Sicher sind nur 48 von 100 (48 %), möglich wären bis zu 75 von 100 (75 %).\n\n**Weitere Grenze:** Befragt wurde nur in der Schlange vor der Mensakasse, und nur an einem Dienstag. Dort stehen vor allem Leute, die die Mensa nutzen. Sie haben vielleicht eine andere Meinung als Schüler, die nie dort essen. Über die ganze Schule kann man deshalb nichts Sicheres sagen.\n\n**Neue Überschrift:** „48 von 73 Antworten aus der Mensaschlange: Ja zur gemeinsamen Frage nach App und längerer Öffnung“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Auswahl | 3/3 | Du hast die Grundgesamtheit genannt und eine durchführbare Zufallsauswahl von 60 Personen beschrieben. Du hast erklärt, dass so auch Schüler eine Chance haben, die die Mensa nicht nutzen, und den freiwilligen Ersatz begründet abgelehnt. |\n| **B** Frage | 3/3 | Du hast zwei verschiedene Gründe für ein Nein erklärt, zwei getrennte neutrale Fragen formuliert und „endlich“ und „praktische“ als lenkend erkannt. |\n| **C** Vergleich | 3/3 | 75 %, 60 % und 15 Prozentpunkte sind richtig. Du hast die Bezugsgruppen genannt und Anteil und Anzahl auseinandergehalten. |\n| **D** Überschrift | 3/3 | Du hast gezeigt, dass mindestens 3 weitere Ja-Stimmen nötig wären und deren Meinung unbekannt ist. Auch die Grenze durch den Befragungsort und deine neue Überschrift stimmen. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Beim Auslosen nimmt sie Lose aus einer Schachtel, dein Zufallsgenerator ist genauso gut. Ein Gedanke daraus ergänzt D: Manche meiden die Mensa vielleicht gerade *wegen* der jetzigen Öffnungszeiten. Ihre Meinung wäre für die Entscheidung besonders wichtig.\n\n**Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.**\n\nAls Nächstes kommt das Thema **„Eine politische Frage eingrenzen und Quellen auswählen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+      "expectedStateVersion": 63,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2e940d79-00ff-55dd-bc25-f4cdb94ed907",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine politische Frage eingrenzen und Quellen auswählen\n\nIm Briefkasten einer erfundenen Schülerzeitung liegt ein Zettel: **„Wir sollten endlich etwas gegen die Langeweile in den Pausen tun!“** Die Redaktion möchte darüber berichten, aber „etwas gegen Langeweile“ lässt sich so noch kaum untersuchen.\n\nProbier es mit einer ersten Idee:\n\n1. **Welche Frage** würdest du daraus machen? Denk an eine konkrete Änderung, über die die Schule entscheiden könnte.\n2. **Wen oder was** würdest du befragen oder nachlesen, um sie zu beantworten, und warum?\n\nEs muss noch nicht perfekt sein. Wenn das Thema neu für dich ist, sag einfach „Erklär mir das erst“, dann zeige ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Frage wäre: „Soll unsere Schule in den großen Pausen eine Spieleausleihe (Bälle, Tischtennisschläger, Kartenspiele) einrichten?“\n\nIch würde Schülerinnen und Schüler aus verschiedenen Klassenstufen befragen, weil sie sagen können, ob sie so etwas nutzen würden, und außerdem die Schulleitung oder die SV, weil die wissen, was es an Geld, Platz und Aufsicht gibt und wer darüber entscheidet.",
+   "coach": [
+    "**Deine Frage ist gut eingegrenzt.** Sie sagt, wer etwas tun soll (eure Schule), wann (in den großen Pausen) und was sich ändern würde (eine Spieleausleihe). Man kann darüber entscheiden.\n\n**Auch deine Quellen sind sinnvoll begründet:** Die Befragten sagen etwas zum Bedarf, Schulleitung oder SV zu Geld, Platz, Aufsicht und Zuständigkeit.\n\nEine Sache ist noch offen: Ob du etwas nutzen würdest, ist eine Seite. Eine Änderung kann aber auch Leute treffen, die dadurch **Nachteile** haben. Wenn du nur „verschiedene Klassenstufen“ befragst, ist nicht sicher, dass du diese Stimmen erwischst.\n\nProbier das an einem neuen, erfundenen Fall:\n\n> In der Stadt Lindfeld gibt es einen kleinen Park mit Wiese, Bänken und Spielplatz. Einige Jugendliche sagen: „Für uns gibt es in dieser Stadt nichts!“\n\n1. Mach daraus eine **Frage**, über die die Stadt entscheiden kann.\n2. Wähle **drei Quellen**, die zusammen verschiedene Seiten zu Wort kommen lassen. Schreib zu jeder kurz, was du von ihr erfährst und welches Interesse oder welche Sorge dahintersteckt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Frage:** „Soll die Stadt Lindfeld in dem kleinen Park einen Treffpunkt für Jugendliche (z. B. einen überdachten Unterstand mit Bänken) aufstellen?“\n\n**Quellen:**\n\n1. **Jugendliche aus Lindfeld:** Von ihnen erfahre ich, was ihnen fehlt, ob sie so einen Unterstand nutzen würden und zu welchen Uhrzeiten. Ihr Interesse ist, einen eigenen Ort zu haben, wo sie nicht weggeschickt werden.\n2. **Anwohnerinnen und Anwohner am Park, auch Eltern, die mit kleinen Kindern den Spielplatz nutzen:** Von ihnen erfahre ich, welche Nachteile sie befürchten. Ihre Sorge könnte Lärm am Abend, Müll oder weniger Platz für die Kinder sein.\n3. **Stadtverwaltung (z. B. das Jugend- oder Grünflächenamt):** Dort erfahre ich, was das kostet, ob es im Park erlaubt ist, wer sich um die Reinigung kümmert und wer entscheidet. Ihr Interesse ist, dass das Geld reicht und es möglichst wenig Beschwerden und Folgekosten gibt.",
+   "coach": [
+    "**Stark gelöst, das Lernziel „Eine politische Frage eingrenzen und Quellen auswählen“ ist geschafft und gespeichert.**\n\n- **Frage:** Bei Lindfeld ist klar, wer entscheidet (die Stadt), wo (im kleinen Park), für wen (Jugendliche) und was sich ändern würde (ein Treffpunkt).\n- **Quellen:** Deine drei bringen wirklich Verschiedenes mit: den Wunsch der Jugendlichen, die Sorgen der Anwohner und Eltern und das, was die Verwaltung zu Kosten, Regeln und Zuständigkeit weiß. Du hast auch an die gedacht, für die der Treffpunkt Nachteile haben könnte.\n\n**Ein kleiner Tipp:** „Lärm und Müll“ sind bisher deine Vermutungen über die Sorgen der Anwohner. Bei der Recherche würdest du offen fragen, was sie tatsächlich befürchten. Vielleicht ist es etwas ganz anderes, oder manche finden die Idee sogar gut.\n\nAls Nächstes käme **„Ein politisches Urteil mit Quellen begründen“**: Wie wird aus dem, was deine Quellen sagen, eine eigene, belegte Meinung? Ist es für dich okay weiterzumachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Ein politisches Urteil mit Quellen begründen**\n\nEs geht darum, wie du zu einer Streitfrage Stellung nimmst und dabei nur behauptest, was deine Quellen wirklich hergeben.\n\nAn der Erlenbachschule ist der erste Freitag mit Musik vorbei. Die Schülerzeitung möchte schreiben: **„Die Musik kommt gut an. Sie soll bleiben.“**\n\nDas sind die Notizen der Redaktion (Modelldaten):\n\n| Quelle vom Freitag | Was steht darin? |\n|---|---|\n| **B**, Bericht der Redaktion, Absatz 1 | „An allen Sitzplätzen mussten wir während der Musik lauter sprechen, um uns zu verstehen.“ |\n| **M**, Gespräch mit dem Musikteam | „Zum ersten Mal haben Jugendliche aus verschiedenen Klassen miteinander getanzt.“ |\n| **L**, Gespräch mit der Lesegruppe | „Wir haben das Vorlesen abgebrochen, weil wir einander kaum verstanden haben.“ |\n| **U**, Umfrage, Ergebnistabelle | Von 50 ausgelosten Jugendlichen antworteten alle. 32 wollten die Musik behalten. |\n\n**Was meinst du: Tragen diese Belege die Schlagzeile?** Schreib deine erste Idee auf und nenne mit den Buchstaben, auf welche Quellen du dich stützt. Sie muss noch nicht perfekt sein.\n\nWenn du lieber zuerst eine Erklärung möchtest, wie man von Belegen zu einem Urteil kommt, sag einfach Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Schlagzeile geht zu weit. Dass die Musik gut ankommt, stützen U (32 von 50, also 64 %) und M, aber B und L zeigen, dass sie beim Reden und Vorlesen stört, und „soll bleiben“ ist ein Urteil, das die Belege allein nicht entscheiden.",
+   "coach": [
+    "Das ist eine starke erste Einschätzung. Du hast jede Aussage einer Quelle zugeordnet, die Gegenbelege mitgenommen und erkannt, dass „soll bleiben“ ein Werturteil ist. 32 von 50 sind tatsächlich 64 %.\n\nEine Feinheit: **U** zeigt, dass eine Mehrheit der Befragten die Musik behalten will. **M** belegt, dass Jugendliche aus verschiedenen Klassen miteinander getanzt haben, sagt aber nicht, wie viele die Musik gut fanden.\n\nUm über „soll bleiben“ zu entscheiden, brauchst du einen **Maßstab**, also einen Wert, nach dem du die Folgen vergleichst. Probier das jetzt an einem neuen Fall selbst aus.\n\n### Wie viel Pfand beim Jugendfest?\n\nBeim Jugendfest der erfundenen Stadt Lindenau gibt es Getränke in Bechern, die gespült und wieder benutzt werden. Für jeden Becher hinterlegt man Geld. Dieses Pfand bekommt man bei der Rückgabe vollständig zurück. Die Stadt überlegt, ob sie beim nächsten Fest das höhere Pfand beibehalten soll.\n\n**A. Abrechnung der Festleiterin (Modelldaten)**\n\n| | Voriges Fest | Letztes Fest |\n|---|---|---|\n| Pfand je Becher | 1 Euro | 4 Euro |\n| ausgegebene Becher | 800 | 800 |\n| zurückgegebene Becher | 680 | 760 |\n\n**B. Bericht des Helferteams nach dem letzten Fest**\n„Diesmal hatten wir zusätzlich eine Rückgabestelle direkt am Ausgang. Dort wurden viele Becher abgegeben.“\n\n**C. Beitrag der Jugendgruppe nach dem letzten Fest**\n„Ein Getränk kostete 2 Euro. Mehrere Gäste erzählten uns, dass sie die Summe für Getränk und Pfand zusammen nicht dabeihatten. Sie konnten deshalb am Stand nichts kaufen.“\n\n**D. Aussage der Festleiterin**\n„Das höhere Pfand allein hat die Rückgabe verbessert. Damit ist bewiesen, dass wir es behalten sollten.“\n\n**Deine Aufgaben**\n\n**a)** Berechne für beide Feste, wie viele Becher fehlten. Schreibe einen Satz über die Veränderung mit der passenden Quellenangabe.\n\n**b)** Prüfe beide Schlüsse der Festleiterin. Erkläre mit den Quellen, welche andere Erklärung für die Veränderung möglich ist und welche Frage zum Besuch des Festes offen bleibt.\n\n**c)** Schreibe eine kurze Antwort für die Stadt:\n- Beurteile das höhere Pfand nach dem Maßstab der **Teilhabe am Fest**.\n- Beziehe auch den Vorteil für die Wiederverwendung der Becher ein.\n- Ordne jeder Angabe ihre Quelle zu.\n- Erkläre, was umstritten ist, und begründe, welcher Grund für dich schwerer wiegt.\n- Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Rechnung (Quelle A):\n- Voriges Fest: 800 − 680 = 120 fehlende Becher (15 %)\n- Letztes Fest: 800 − 40 = 760 zurück, also 800 − 760 = 40 fehlende Becher (5 %)\n- Probe: 680 + 120 = 800 und 760 + 40 = 800\n\nLaut Abrechnung der Festleiterin (A) fehlten beim letzten Fest mit 4 Euro Pfand nur 40 statt 120 Becher, also 80 weniger.\n\n**b)** *Schluss 1: „Das höhere Pfand allein hat die Rückgabe verbessert“ (D).* Das ist nicht bewiesen. Laut B gab es beim letzten Fest zusätzlich eine Rückgabestelle am Ausgang, an der viele Becher abgegeben wurden. Die bessere Rückgabe kann also auch daran liegen oder an beidem zusammen. Weil sich zwei Dinge gleichzeitig geändert haben, kann man ihre Wirkung nicht trennen.\n\n*Schluss 2: „Damit ist bewiesen, dass wir es behalten sollten“ (D).* Auch das folgt nicht. Selbst wenn das Pfand gewirkt hätte, sagt die Rückgabezahl nichts über Nachteile. Laut C konnten mehrere Gäste nichts kaufen. Ob man das Pfand behalten *sollte*, hängt davon ab, was einem wichtiger ist.\n\n*Offene Frage zum Besuch:* Wie viele Menschen haben wegen des hohen Betrags nichts gekauft oder sind gar nicht erst gekommen? Dass in beiden Jahren 800 Becher ausgegeben wurden (A), zeigt das nicht, denn Becher sind keine Personen, und manche können mehrmals gekauft haben.\n\n**c)** Liebe Stadt Lindenau,\n\nich würde das Pfand von 4 Euro so nicht beibehalten. Für ein Getränk musste man am Stand zusammen 6 Euro dabeihaben (2 Euro Getränk laut C, 4 Euro Pfand laut A), vorher wären es bei gleichem Getränkepreis 3 Euro gewesen. Mehrere Gäste berichteten, dass sie deshalb nichts kaufen konnten (C). Das schränkt die Teilhabe am Fest ein, auch wenn man das Pfand später zurückbekommt.\n\nDafür spricht, dass nur noch 40 statt 120 Becher fehlten (A), also mehr Becher wiederverwendet werden können. Umstritten ist, ob dieser Vorteil den Nachteil aufwiegt und ob er überhaupt vom Pfand kommt, denn es gab auch die neue Rückgabestelle (B).\n\nFür mich wiegt die Teilhabe schwerer, weil bei einem Stadtfest alle mitmachen können sollen, auch mit wenig Geld. Außerdem lässt sich die Rückgabe vielleicht schon mit der Rückgabestelle und weniger Pfand verbessern.\n\nAnders würde ich entscheiden, wenn sich bei einem Test mit Rückgabestelle und niedrigem Pfand wieder viele Becher verlieren und es eine Lösung für Gäste mit wenig Geld gibt, zum Beispiel eine Pfandmarke zum Ausleihen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast das Lernziel **„Ein politisches Urteil mit Quellen begründen“** erreicht, und es ist gespeichert.\n\n**Das ist dir gelungen:**\n- **Rechnung:** Es fehlten 120 Becher (15 %) und dann 40 (5 %), also 80 weniger, richtig belegt mit A.\n- **Ursache und Entscheidung getrennt:** Du hast erkannt, dass sich mit dem Pfand und der Rückgabestelle (B) zwei Dinge gleichzeitig geändert haben. Du hast auch gesehen, dass selbst eine nachgewiesene Wirkung noch nicht sagt, ob man das Pfand behalten *sollte*.\n- **Offene Frage:** Dein Hinweis, dass Becher keine Personen sind, ist besonders genau.\n- **Urteil:** Du hast mit Teilhabe als Maßstab klar abgewogen, den Gegengrund mitgenommen und eine Bedingung für ein anderes Urteil genannt.\n\n**Ein Tipp für nächstes Mal:** Deine Idee mit der Rückgabestelle und weniger Pfand ist ein Vorschlag, den noch niemand getestet hat. Mit „vielleicht“ hast du das richtig gekennzeichnet, behalte das so bei.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Samstags ohne Autos durch die Marktgasse?“** (12 Punkte). Du bearbeitest sie allein und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Samstags ohne Autos durch die Marktgasse?**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile **A bis D zusammen in einer Abgabe** ab.\n\n---\n\nDie Schülerzeitung der erfundenen Stadt Falkenried sammelt Material zum Thema „Autofreie Innenstadt“. Alle Zahlen sind Modelldaten. Die sechs Quellen stammen aus der Woche nach einem Versuch im Juni.\n\n**P. Mitteilung der Stadt an alle Haushalte**\n„An den vier Samstagen im Juni war die Marktgasse von 10:00 bis 16:00 Uhr für private Autos gesperrt. Auch zum Abholen von Waren durfte niemand hineinfahren. Wir schlagen vor, diese Regel an allen Samstagen im August zu wiederholen. Die übrige Innenstadt bleibt wie bisher erreichbar.“\n\n**K. Brief einer Gruppe von Eltern an die Stadt**\n„Wir möchten die Sperrung behalten. Unsere Kinder konnten auf der Fahrbahn Kreidebilder malen. Während des Versuchs kamen sie zum Spielplatz gegenüber, ohne sich wie früher zwischen parkenden Autos hindurchzwängen zu müssen.“\n\n**G. Schreiben des Musikhauses an die Stadt**\n„Wir lehnen die Sperrung ab. Wer ein schweres Instrument zum Auto bringen wollte, musste es 350 Meter bis zum nächsten erlaubten Halteplatz tragen. An den vier Samstagen im Mai vermieteten wir insgesamt 48 Instrumente, an den vier Samstagen im Juni 24.“\n\n**N. Überschrift im Stadtblog**\n„Wegen der Autosperre hat sich die Zahl der vermieteten Instrumente in jedem einzelnen Musikgeschäft der Innenstadt halbiert!“ Als einzigen Beleg verlinkt der Beitrag G.\n\n**B. Meldung im Nachrichtenchat**\n„Auch wir melden, dass sich die Zahl der vermieteten Instrumente in jedem einzelnen Musikgeschäft der Innenstadt halbiert hat.“ Der Chat nennt ausschließlich N als Quelle.\n\n**U. Umfrage der Stadt**\nDie Stadt loste unter allen Einwohnerinnen und Einwohnern 125 Personen aus. Auf die Frage „Soll die Stadt den Versuch im August wiederholen?“ antworteten 80 Personen. Davon sagten 52 Ja und die übrigen Nein.\n\n---\n\n**A.** Die Schülerzeitung möchte zunächst untersuchen, wie sich der Versuch auf Menschen in der Innenstadt ausgewirkt hat. Formuliere dafür eine konkrete Sachfrage, zu der das Material Auskunft gibt. Grenze sie nach Ort, Zeitraum und betroffenen Menschen ein. Wähle drei Quellen aus, mit denen die Redaktion die Regel und zwei unterschiedliche Sichtweisen untersuchen kann. Erkläre den Beitrag jeder Quelle. Nenne außerdem ein Kürzel, mit dem du eine Quelle für die genaue Uhrzeit der Sperrung kennzeichnen würdest.\n\n**B.** Ein Leser schreibt „Der Stadtblog und der Nachrichtenchat melden beide die Halbierung. Dann muss die Überschrift stimmen.“ Verfolge die Angaben von B bis zu ihrem Ursprung zurück. Prüfe mit Rechnung, für welches Geschäft die Halbierung der Zahl der vermieteten Instrumente belegt ist. Beurteile, ob die Meldungen einander unabhängig bestätigen und ob die angegebene Ursache feststeht. Nenne außerdem eine zusätzliche Information, mit der du die Behauptung über jedes einzelne Musikgeschäft prüfen könntest.\n\n**C.** Ein Schüler meint „Schon 10 weitere Ja-Stimmen würden für eine Mehrheit unter den Ausgelosten reichen.“ Prüfe seine Behauptung mit einer Rechnung. Wie viele der fehlenden Antworten müssten mindestens Ja lauten? Erkläre, ob eine Mehrheit unter den Ausgelosten noch möglich ist. Beurteile damit die Aussage der Stadt „Die Mehrheit der Menschen in Falkenried ist für die Wiederholung.“ Berechne außerdem den Anteil der Ja-Stimmen unter den Antwortenden in Prozent.\n\n**D.** Schreibe für die Schülerzeitung eine Empfehlung zum Vorschlag der Stadt aus P. Nutze mindestens drei der sechs Quellen und setze hinter jede Angabe das passende Kürzel. Erkläre je eine günstige und eine ungünstige Folge der Regel. Sage, was an der Entscheidung umstritten ist und welche Sachfrage offen bleibt. Wäge beide Folgen nach dem Maßstab der Teilhabe ab. Wer kann die Gasse und ihre Angebote wie gut nutzen? Begründe, welcher Grund schwerer wiegt und wie die Stadt entscheiden sollte. Nenne eine Bedingung, unter der du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sachfrage und Quellen**\n\nSachfrage: *Wie hat sich die Sperrung der Marktgasse für private Autos an den vier Samstagen im Juni (10:00 bis 16:00 Uhr) auf Familien mit Kindern und auf die Kundschaft des Musikhauses ausgewirkt?*\n\n- **P** beschreibt die Regel: wann, wo und für wen gesperrt war, und dass auch das Abholen von Waren verboten war.\n- **K** zeigt die Sicht der Eltern: Die Kinder konnten auf der Fahrbahn malen und leichter zum Spielplatz kommen.\n- **G** zeigt die Sicht des Musikhauses: lange Tragewege und weniger vermietete Instrumente.\n\nFür die genaue Uhrzeit würde ich **P** angeben.\n\n**B. Die Halbierung**\n\nWeg der Angabe: B nennt nur N, und N verlinkt nur G. Also B → N → G.\n\nRechnung: 24 : 48 = 0,5 = 50 %. Probe: 48 · 0,5 = 24.\n\nBelegt ist die Halbierung nur für das **Musikhaus**, das G geschrieben hat, im Vergleich der vier Samstage im Mai und im Juni. Über andere Geschäfte sagt G nichts.\n\nN und B bestätigen sich **nicht unabhängig**, weil beide auf dieselbe Quelle zurückgehen. Auch die Ursache steht nicht fest. Die Zahlen zeigen nur ein Vorher und Nachher. Der Rückgang könnte auch andere Gründe haben, zum Beispiel die Jahreszeit, Prüfungszeit oder Ferien. Die langen Wege machen die Sperre als Grund möglich, beweisen ihn aber nicht.\n\nZusätzlich bräuchte man für **jedes** Musikgeschäft der Innenstadt die Zahl der Vermietungen an den Samstagen im Mai und im Juni.\n\n**C. Umfrage**\n\n- Ausgelost: 125, geantwortet: 80, also fehlen 45 Antworten.\n- Ja: 52, Nein: 80 − 52 = 28.\n- Mehrheit der 125: mehr als 62,5, also mindestens 63.\n- Mit 10 weiteren Ja: 52 + 10 = 62, das sind 62 : 125 = 49,6 %. Das reicht **nicht**.\n- Nötig sind 63 − 52 = **11** Ja unter den 45 fehlenden. Eine Mehrheit ist also noch möglich, aber nicht sicher.\n- Anteil unter den Antwortenden: 52 : 80 = **65 %**.\n\nDie Aussage der Stadt ist nicht belegt (U). Sicher sind nur 52 von 125 = 41,6 % Ja unter den Ausgelosten. Wie die 45 anderen denken, weiß man nicht. Selbst eine Mehrheit unter den Ausgelosten wäre nur ein Hinweis auf alle Menschen in Falkenried und kein sicherer Beweis.\n\n**D. Empfehlung für die Schülerzeitung**\n\n*Die Marktgasse im August: autofrei, aber mit Abholmöglichkeit*\n\nDie Stadt schlägt vor, die Marktgasse an allen August-Samstagen von 10 bis 16 Uhr für private Autos zu sperren, auch für das Abholen von Waren (P).\n\nGünstig ist: Eltern berichten, dass ihre Kinder auf der Fahrbahn malen konnten und zum Spielplatz kamen, ohne sich zwischen parkenden Autos durchzuzwängen (K). Ungünstig ist: Wer ein schweres Instrument zum Auto bringen wollte, musste es 350 Meter tragen (G).\n\nUmstritten ist, was mehr zählt: Platz und sichere Wege für Kinder oder die Erreichbarkeit des Geschäfts. Bei der Umfrage sagten 52 von 80 Antwortenden Ja (U), eine Mehrheit der Stadt ist damit nicht belegt. Offen bleibt die Sachfrage, wie viele Menschen wegen der Sperre ein Angebot nicht nutzen konnten und ob die Vermietungen deshalb zurückgingen.\n\nAbwägung nach Teilhabe: Kinder und Familien können die Gasse durch die Sperre besser nutzen (K). Wer nicht schwer tragen kann, etwa ein Kind, ein älterer Mensch oder jemand mit einer Gehbehinderung, kann das Angebot des Musikhauses dagegen schlechter oder gar nicht nutzen (G). Für mich wiegt dieser Grund bei der Regel **ohne Ausnahme** schwerer, weil er Menschen ganz ausschließen kann, während man den Vorteil für die Kinder auch mit einer kleinen Ausnahme großenteils erhalten kann.\n\nEmpfehlung: Die Stadt sollte den Vorschlag **nicht unverändert** übernehmen. Sie sollte die Sperre im August wiederholen, aber kurzes Abholen schwerer Waren erlauben, zum Beispiel in Schritttempo mit Anmeldung im Geschäft. Ob das gut funktioniert, ist noch nicht getestet.\n\nAnders würde ich urteilen, wenn es einen kostenlosen Bringdienst vom Geschäft zum Halteplatz gäbe, den alle nutzen können. Dann würde ich der Regel aus P ohne Fahr-Ausnahme zustimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung ist **„Samstags ohne Autos durch die Marktgasse?“** damit geschafft, und es ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Recherche eingrenzen | 3/3 | Deine Sachfrage nennt Ort, Zeitraum und Betroffene. P, K und G sind passend erklärt, und die Uhrzeit ist mit P belegt. |\n| **B** Meldung prüfen | 3/3 | Du hast den Weg B → N → G verfolgt, die Halbierung nur für das Musikhaus belegt, die Ursache offengelassen und die nötigen Zahlen je Geschäft genannt. |\n| **C** Umfrage | 3/3 | 62 reichen nicht, es braucht 11 der 45 fehlenden Antworten, die Mehrheit bleibt ungewiss und der Ja-Anteil ist 65 %. |\n| **D** Empfehlung | 3/3 | Du hast die Quellen gekennzeichnet, Streit und offene Sachfrage getrennt, nach Teilhabe abgewogen und eine Bedingung genannt. |\n\n**Vergleich mit der Musterlösung**\n- Sie zeigt ein Urteil für und eines gegen die unveränderte Wiederholung. Dein Mittelweg mit Abholausnahme zählt genauso, weil er begründet ist.\n- In B reicht schon **ein einziges** Geschäft mit gleich vielen Vermietungen in Mai und Juni, um „in jedem Geschäft halbiert“ zu widerlegen.\n- In C kann man ergänzen, dass vielleicht vor allem Befürworter geantwortet haben.\n\n**Zwei Feinheiten zu D** (ohne Punktabzug):\n- Dass Menschen mit Gehbehinderung das Angebot nicht nutzen können, ist deine Schlussfolgerung. G nennt nur den Trageweg von 350 Metern.\n- Dass eine Ausnahme den Vorteil für die Kinder „großenteils erhalten kann“, ist eine Vermutung. Dass die Lösung noch nicht getestet ist, hast du gut dazugeschrieben.\n\nIn deinem aktuellen Lernbereich sind jetzt alle 46 Lernziele erledigt. Der Lernkarten-Check dazu öffnet morgen, weil du die Karten heute erst gelernt oder geprüft hast.\n\nMöchtest du jetzt einen neuen Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+      "expectedStateVersion": 66,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c82b3693-1962-5cbe-bbb9-861547d5b811",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die zwei Feinheiten! Ich merke mir, dass ich deutlicher kennzeichnen muss, was eine Quelle wirklich sagt und was nur meine Schlussfolgerung ist.\n\nIch würde gern weiterlernen und einen neuen Lernbereich auswählen. Welchen empfiehlst du mir? Wenn du keinen besonders empfiehlst, nehme ich den ersten, den du nennst.",
+   "coach": [
+    "Ich empfehle dir **Klasse 8**, und das war auch der erste Vorschlag. Ich habe den Bereich für dich eingestellt. Dort sind 46 von 86 Lernzielen geschafft, du machst also mit dem weiter, was in deiner Klassenstufe noch offen ist.\n\n**Dein aktives Lernziel: Bedürfnisse, Güter und Knappheit unterscheiden**\n\nDabei geht es darum, warum man sich oft nicht alles erfüllen kann und dann auswählen muss.\n\nEmil (14) ist auf dem Stadtfest und hat **12 Euro** dabei:\n- Er ist hungrig und möchte **Nudeln für 5 Euro**.\n- Seine Freunde gehen an die Kletterwand. Eine Runde mit Trainerin kostet **6 Euro**.\n- Außerdem gefällt ihm eine **Mütze für 9 Euro**.\n\n**Was würdest du Emil raten, und warum?** Überleg dabei auch, was ihm jeweils eigentlich fehlt und was ihm dieses Fehlen erfüllen kann.\n\nSchreib einfach deine erste Idee. Wenn dir die Begriffe **Bedürfnis**, **Gut** und **Knappheit** neu sind, erkläre ich sie dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-politics-economics:structure:politics-economics-j8"
+      ],
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "caf3ceaa-b376-519e-bc36-c3f819082402"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.5
+   }
+  }
+ ]
+}

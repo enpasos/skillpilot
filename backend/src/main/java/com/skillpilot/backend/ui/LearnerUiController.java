@@ -10,6 +10,7 @@ import com.skillpilot.backend.api.ChatStartResponse;
 import com.skillpilot.backend.api.MasteryResponse;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
 import com.skillpilot.backend.api.FrontierResponse;
+import com.skillpilot.backend.api.KeptCurriculumResponse;
 import com.skillpilot.backend.api.PersonalizationPlan;
 import com.skillpilot.backend.api.PersonalizationRequest;
 import com.skillpilot.backend.api.PersonalizationRewindRequest;
@@ -154,6 +155,13 @@ public class LearnerUiController {
     public PersonalizationPlan getPersonalizationPlan(@PathVariable String skillpilotId) {
         learnerService.assertActiveLearnerRouteAccess(skillpilotId);
         return learnerService.getPersonalizationPlan(skillpilotId);
+    }
+
+    @GetMapping("/{skillpilotId}/kept-curricula")
+    @Operation(extensions = @Extension(properties = @ExtensionProperty(name = "x-openai-isConsequential", value = "false", parseValue = true)))
+    public java.util.List<KeptCurriculumResponse> getKeptCurricula(@PathVariable String skillpilotId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return learnerService.getKeptCurricula(skillpilotId);
     }
 
     @PostMapping("/{skillpilotId}/personalization-options")

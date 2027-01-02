@@ -1,0 +1,1289 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "f2fae044-5697-5f98-9da4-8cf977f30b9f",
+ "label": "poverty-in-a-wealthy-country",
+ "title": "Arm in einem reichen Land",
+ "taskId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+ "contentSha256": "sha256:edcdcd3c74551deadb036d75b3b0640e53bf55cdf7395a58e1b70f313559d902",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 63,
+   "firstGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 62
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+     "completed": true,
+     "turn": 65,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+     "completed": true,
+     "turn": 72,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+     "completed": true,
+     "turn": 75,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 11,
+   "stoppedAtGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c98cd249dae2077de551031ed6dd05a3b9ef6f8d4e866c183765b008970896a",
+    "rubricRevision": "sha256:d1ca63718c6c0ab1b0de813deeec262889166071e8c177245e24787a105bfc1e",
+    "fingerprint": "sha256:19bca3856e6eefd2941e0df860a36a8e8f25b0c1ab5e291e8298e191a4e2d558",
+    "passedAt": "2027-01-01T11:34:32.047942Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c98cd249dae2077de551031ed6dd05a3b9ef6f8d4e866c183765b008970896a",
+    "rubricRevision": "sha256:d1ca63718c6c0ab1b0de813deeec262889166071e8c177245e24787a105bfc1e",
+    "fingerprint": "sha256:19bca3856e6eefd2941e0df860a36a8e8f25b0c1ab5e291e8298e191a4e2d558",
+    "passedAt": "2027-01-01T11:34:32.047942Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+   "toTitle": "Maßstäbe der Gerechtigkeit erkennen und anwenden",
+   "to": {
+    "block": "what-makes-a-distribution-fair",
+    "unitId": "b28b6266-3792-5e2f-b1bd-4e88270bc3d5"
+   },
+   "turn": 78,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 62,
+   "goalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 73,
+   "goalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:31:06.343Z",
+   "endedAt": "2027-01-01T11:32:17.067Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:32:17.857Z",
+   "endedAt": "2027-01-01T11:34:50.851Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "59de72d7-f4b2-5fd9-8633-7b48b35ade24": "Soziale Ungleichheit an Merkmalen erkennen",
+  "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea": "Armutsgefährdung bestimmen",
+  "5000dc36-63a2-5545-b083-bba964dfddac": "Ursachen und Folgen von Armut erklären",
+  "99a2d8fc-cc40-5f93-8e74-546501f9732f": "Wer kann beim Jugendradio mitmachen?",
+  "a6e8ae90-28b1-56f6-bb77-11617a0bee0c": "Maßstäbe der Gerechtigkeit erkennen und anwenden",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "94efaa81-0265-5e71-9015-4b2be9e42b96": "Gründe und Folgen von Migration unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.9579,
+  "learnerUsd": 0.1403,
+  "totalUsd": 1.0982
+ },
+ "startedAt": "2027-01-01T11:31:06.343Z",
+ "finishedAt": "2027-01-01T11:34:50.851Z",
+ "transcript": [
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soziale Ungleichheit an Merkmalen erkennen\n\nVon **sozialer Ungleichheit** spricht man, wenn Menschen unterschiedlich gut über wichtige Güter und Chancen verfügen. Vier Merkmale zeigen verschiedene Seiten davon:\n\n- **Einkommen:** Geld, das in einem Zeitraum hereinkommt, zum Beispiel im Monat.\n- **Vermögen:** Besitz zu einem bestimmten Zeitpunkt. Zieht man die Schulden ab, erhält man das *Nettovermögen*.\n- **Bildung:** zum Beispiel der höchste Abschluss.\n- **Wohnen:** etwa die Wohnfläche, insgesamt oder pro Person.\n\nEin Haushalt kann bei einem Merkmal vorne liegen und bei einem anderen hinten. Deshalb schaut man sie einzeln an.\n\n---\n\n**Welche Überschrift passt zum Stadtteilbericht?**\n\nEin Jugendmagazin berichtet über zwei Stadtteile einer erfundenen deutschen Stadt. Für jeden Stadtteil hat die Redaktion einen Haushalt beschrieben. Alle Zahlen sind Modelldaten.\n\n| Merkmal | Haushalt im Hafenviertel | Haushalt im Gartenviertel |\n|---|---|---|\n| Personen | 3 | 2 |\n| Verfügbares Einkommen im Monat | 3 600 Euro | 3 100 Euro |\n| Wert des Besitzes | 21 000 Euro | 14 000 Euro |\n| Schulden | 16 000 Euro | 1 000 Euro |\n| Wohnfläche | 96 m² | 74 m² |\n| Höchster Abschluss der Erwachsenen | Bei beiden eine abgeschlossene Berufsausbildung | Eine Person Hochschulabschluss, die andere abgeschlossene Berufsausbildung |\n\n**a)** Vergleiche die monatlichen Einkommen. Berechne und vergleiche die Nettovermögen.\n\n**b)** Vergleiche die Wohnungen einmal nach ihrer gesamten Fläche und einmal nach der Fläche pro Person. Erkläre, warum die Vergleiche unterschiedlich ausfallen.\n\n**c)** Beschreibe einen Unterschied und eine Gemeinsamkeit bei den Bildungsabschlüssen. Kannst du daraus schließen, wer bei der Arbeit mehr verdient? Begründe.\n\n**d)** Die Redaktion schlägt die Überschrift „Im Hafenviertel sind die Menschen reicher und haben mehr Platz“ vor. Prüfe beide Aussagen und die Übertragung auf die Stadtteile. Schreibe eine bessere Überschrift."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Soziale Ungleichheit an Merkmalen erkennen\n\nStell dir vor, die Schülerzeitung will wissen, wie unterschiedlich Menschen in Deutschland leben. Sie vergleicht zwei erfundene Haushalte:\n\n| Modelldaten | Haushalt am Bach | Haushalt am Wald |\n|---|---|---|\n| Personen | 2 | 4 |\n| Einkommen im Monat (nach Abzügen) | 2.800 € | 4.200 € |\n| Wert des Besitzes | 32.000 € | 48.000 € |\n| Schulden | 2.000 € | 36.000 € |\n| Wohnfläche | 76 m² | 112 m² |\n| Höchster Abschluss der Erwachsenen | Berufsausbildung | Hochschulabschluss |\n\n**Was denkst du: Steht der Haushalt am Wald in jeder Hinsicht besser da?** Begründe kurz mit ein oder zwei Angaben aus der Tabelle. Es muss noch nicht perfekt sein.\n\nWenn dir Begriffe wie *Einkommen* und *Vermögen* noch nicht klar sind, erkläre ich sie dir zuerst. Und falls du zu diesem Thema schon etwas bearbeitet hast, schreib mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, nicht in jeder Hinsicht: Der Haushalt am Wald hat zwar mehr Einkommen, aber pro Kopf nur 4.200 € : 4 = 1.050 € statt 2.800 € : 2 = 1.400 € am Bach. Außerdem bleiben ihm nach Abzug der Schulden nur 48.000 € − 36.000 € = 12.000 € Vermögen, dem Haushalt am Bach dagegen 32.000 € − 2.000 € = 30.000 €.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast nicht nur die Gesamtbeträge verglichen, sondern auch das Einkommen pro Kopf und das Vermögen nach Abzug der Schulden (das **Nettovermögen**). Pro Kopf zu teilen ist eine sinnvolle erste Näherung. Die Statistik rechnet etwas feiner, weil sich Menschen in einem Haushalt manches teilen.\n\nJetzt fehlen noch **Wohnen** und **Bildung**. Probier beides an einem neuen Fall aus: Ein Jugendmagazin beschreibt je einen Haushalt aus zwei Stadtteilen einer erfundenen deutschen Stadt.\n\n| Modelldaten | Haushalt im Hafenviertel | Haushalt im Gartenviertel |\n|---|---|---|\n| Personen | 3 | 2 |\n| Verfügbares Einkommen im Monat | 3.600 € | 3.100 € |\n| Wert des Besitzes | 21.000 € | 14.000 € |\n| Schulden | 16.000 € | 1.000 € |\n| Wohnfläche | 96 m² | 74 m² |\n| Höchster Abschluss der Erwachsenen | beide eine abgeschlossene Berufsausbildung | eine Person Hochschulabschluss, die andere Berufsausbildung |\n\n**a)** Vergleiche die Wohnungen einmal nach der gesamten Fläche und einmal nach der Fläche pro Person. Erkläre, warum die Vergleiche unterschiedlich ausfallen.\n\n**b)** Beschreibe einen Unterschied und eine Gemeinsamkeit bei den Bildungsabschlüssen. Kannst du daraus schließen, wer bei der Arbeit mehr verdient? Begründe.\n\n**c)** Die Redaktion schlägt die Überschrift vor: „Im Hafenviertel sind die Menschen reicher und haben mehr Platz.“ Prüfe beide Aussagen und auch, ob man sie auf die ganzen Stadtteile übertragen darf. Schreib dann eine bessere Überschrift."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Gesamtfläche: Im Hafenviertel sind es 96 m², im Gartenviertel 74 m², also hat der Hafenhaushalt 22 m² mehr.\nPro Person: 96 m² : 3 = 32 m² und 74 m² : 2 = 37 m², also hat dort jede Person im Gartenviertel 5 m² mehr.\nDie Vergleiche fallen unterschiedlich aus, weil sich im Hafenviertel die größere Fläche auf mehr Personen verteilt.\n\n**b)** Unterschied: Im Gartenviertel hat eine Person einen Hochschulabschluss, im Hafenhaushalt ist keiner angegeben.\nGemeinsamkeit: In beiden Haushalten haben die Erwachsenen einen beruflichen Abschluss, und in beiden kommt eine Berufsausbildung vor.\nWer mehr verdient, kann man daraus nicht sicher schließen. Das Einkommen hängt auch vom Beruf, der Arbeitszeit, der Branche und der Berufserfahrung ab. Außerdem steht in der Tabelle nur das Einkommen des ganzen Haushalts und nicht, wer wie viel verdient.\n\n**c)** „Reicher“:\n- Einkommen insgesamt: 3.600 € > 3.100 €\n- Einkommen pro Kopf: 3.600 € : 3 = 1.200 € und 3.100 € : 2 = 1.550 €\n- Nettovermögen: 21.000 € − 16.000 € = 5.000 € und 14.000 € − 1.000 € = 13.000 €\n\nDie Aussage stimmt also nur beim gesamten Einkommen. Pro Kopf und beim Nettovermögen liegt der Gartenhaushalt vorne.\n\n„Mehr Platz“: Das stimmt für die ganze Wohnung, aber nicht pro Person.\n\nAuf die ganzen Stadtteile darf man das nicht übertragen, weil es nur je ein Haushalt ist und der nicht typisch sein muss. Dafür bräuchte man Daten von vielen Haushalten.\n\nBessere Überschrift: „Zwei Haushalte im Vergleich: Mehr Einkommen und Fläche insgesamt heißt nicht mehr pro Person“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **Das Lernziel „Soziale Ungleichheit an Merkmalen erkennen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Wohnen:** Du hast Gesamtfläche und Fläche pro Person richtig berechnet und den Unterschied mit der Personenzahl erklärt.\n- **Bildung:** Du hast Unterschied und Gemeinsamkeit sauber benannt und erkannt, dass die Abschlüsse nicht zeigen, wer wie viel verdient.\n- **Überschrift:** Du hast beide Aussagen einzeln geprüft und nicht von zwei Haushalten auf ganze Stadtteile geschlossen.\n\nEin kleiner Tipp: In deine Überschrift könnte noch das Nettovermögen, denn dort liegt der Gartenhaushalt deutlich vorne (13.000 € gegenüber 5.000 €).\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach käme als nächstes Thema „Armutsgefährdung bestimmen“.\n\n**Möchtest du jetzt mit der Karteikarte weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karteikarte ist gestartet. Bearbeite und bewerte sie direkt in der Lernkarten-Ansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit „Armutsgefährdung bestimmen“ weiter. Falls du keine Lernkarten-Ansicht siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "f2fae044-5697-5f98-9da4-8cf977f30b9f",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Armutsgefährdung bestimmen\n\n**Die Idee in drei Schritten**, am Beispiel von Mira (15), ihrem Bruder (9) und ihrem Vater mit zusammen 2.520 € im Monat (Modelldaten):\n\n1. **Gewichten statt Köpfe zählen.** Manches braucht man nur einmal, etwa den Kühlschrank. Deshalb zählt die erste erwachsene Person 1,0, jede weitere Person ab 14 Jahren 0,5 und jedes Kind unter 14 Jahren 0,3. Bei Mira ergibt das 1,0 + 0,5 + 0,3 = 1,8.\n2. **Vergleichswert bilden.** 2.520 € : 1,8 = 1.400 €. Das ist das *Nettoäquivalenzeinkommen*.\n3. **Mit der Schwelle vergleichen.** Sie liegt bei 60 % des Medians, also des mittleren Werts aller Vergleichseinkommen. Bei einem Median von 2.500 € sind das 1.500 €. Mira liegt darunter und gilt damit als armutsgefährdet.\n\nDas misst das Einkommen **im Verhältnis zur Mitte der Gesellschaft**. Ob es am Nötigsten fehlt, sagt die Rechnung allein nicht.\n\n**Jetzt du: Ein Geburtstag und eine Grenze**\n\nIn einem erfundenen Beispiel für Deutschland liegt der Median des monatlichen Nettoäquivalenzeinkommens bei **2.300 €**. Alle Zahlen zum Einkommen und zu den Ersparnissen sind Modelldaten.\n\nNoah lebt mit seiner Mutter. Ihr verfügbares Haushaltseinkommen beträgt monatlich 2.070 €. Noah ist zunächst 13 Jahre alt. Vergleiche zwei Zeitpunkte unmittelbar vor und nach seinem Geburtstag. Im Modell bleiben Einkommen, Preise und Median gleich.\n\nIn einem anderen Haushalt lebt eine Erwachsene allein. Sie hat monatlich 1.350 € zur Verfügung und noch 6.000 € Ersparnisse.\n\n**a)** Berechne die monatliche Schwelle für Armutsgefährdung.\n\n**b)** Berechne für Noahs Haushalt das Nettoäquivalenzeinkommen vor und nach seinem Geburtstag. Runde erst das Ergebnis auf ganze Euro. Bestimme für beide Zeitpunkte, ob der Haushalt als armutsgefährdet gilt.\n\n**c)** Prüfe die Lage der allein lebenden Frau. Ein Mitschüler meint, die Ersparnisse müsste man vollständig zum Monatseinkommen addieren. Erkläre den Denkfehler und wofür die Ersparnisse trotzdem wichtig sein können.\n\n**d)** Rechne rückwärts: Wie hoch müsste Noahs Haushaltseinkommen nach dem Geburtstag mindestens sein, um genau die Schwelle zu erreichen? Erkläre, warum sich der Vergleichswert am Geburtstag ändern kann, obwohl die Familie an diesem Tag nicht plötzlich mehr Geld ausgibt.\n\nDu kannst mir auch erst nur einen Teil schicken oder nachfragen, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6e8ae90-28b1-56f6-bb77-11617a0bee0c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Armutsgefährdung bestimmen\n\nWir starten mit einem Fall aus „Arm in einem reichen Land“. Die Zahlen sind Modelldaten.\n\nMira (15) lebt in Deutschland mit ihrem Vater und ihrem kleinen Bruder (9). Der Haushalt hat im Monat **2.520 €** zur Verfügung. Ihr Nachbar lebt allein und hat **1.750 €**.\n\n**Was meinst du: Wessen Haushalt ist eher armutsgefährdet, und wie würdest du die beiden Einkommen vergleichbar machen?**\n\nEine erste Vermutung reicht, sie muss nicht stimmen. Wenn dir das Thema neu ist, sag einfach „Erklär mir das“, dann gehen wir die Rechnung zusammen Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6e8ae90-28b1-56f6-bb77-11617a0bee0c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Miras Haushalt ist eher armutsgefährdet, weil sich drei Personen die 2.520 € teilen. Einfach durch 3 zu teilen (840 € pro Kopf) wäre aber wohl ungerecht, weil man sich Miete, Strom und Küche teilt, also müsste man die Personen irgendwie unterschiedlich gewichten.",
+   "coach": [
+    "Genau richtig gedacht. Weil man sich manches teilt, zählt nicht jede Person voll, sondern mit einem **Gewicht**. Das Statistische Bundesamt rechnete bei der Erhebung 2025 so:\n\n| Person im Haushalt | Gewicht |\n|---|---|\n| erste erwachsene Person | 1,0 |\n| jede weitere Person ab 14 Jahren | 0,5 |\n| jedes Kind unter 14 Jahren | 0,3 |\n\nTeilst du das Haushaltseinkommen durch die **Summe der Gewichte**, bekommst du das **Nettoäquivalenzeinkommen**. Das ist ein Vergleichswert, kein Betrag, der jemandem ausgezahlt wird.\n\nDann fehlt noch die Grenze:\n- Der **Median** ist der Wert genau in der Mitte, wenn man alle Menschen nach diesem Vergleichswert ordnet. In unserem Modell sind das **2.500 €** im Monat.\n- Als **armutsgefährdet** gilt, wer **unter 60 % des Medians** liegt.\n\n**Jetzt du:**\n1. Berechne die Vergleichswerte für Miras Haushalt (Mira 15, Bruder 9, Vater) und für den Nachbarn.\n2. Berechne die Schwelle. Wer gilt als armutsgefährdet?\n3. Was sagt dir das Ergebnis darüber, wie Mira lebt, und was sagt es nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleichswerte**\n- Miras Haushalt: Vater 1,0 + Mira (15, ab 14) 0,5 + Bruder (9) 0,3 = 1,8. 2.520 € : 1,8 = **1.400 €** (Probe: 1.400 · 1,8 = 2.520)\n- Nachbar: Gewicht 1,0, also 1.750 € : 1,0 = **1.750 €**\n\n**2. Schwelle**\n60 % von 2.500 € = 0,6 · 2.500 € = **1.500 €**\nMiras Haushalt liegt mit 1.400 € darunter (100 € weniger) und gilt als armutsgefährdet. Der Nachbar liegt mit 1.750 € darüber und gilt nicht als armutsgefährdet, obwohl sein Haushalt insgesamt weniger Geld hat.\n\n**3. Was das Ergebnis sagt und was nicht**\nEs sagt, dass Miras Haushalt im Vergleich zur Mitte der Gesellschaft wenig Einkommen hat, also relativ arm dran sein *könnte*. Es sagt aber nicht, ob Mira wirklich auf etwas verzichten muss, z. B. auf die Klassenfahrt, eine warme Wohnung oder Hobbys. Das hängt auch davon ab, wie hoch die Miete ist, ob es Erspartes oder Schulden gibt und ob Verwandte helfen.",
+   "coach": [
+    "Sehr gut, alles richtig gerechnet. Besonders wichtig: Der Nachbar hat insgesamt weniger Geld und steht trotzdem besser da. Auch deine Trennung zwischen Einkommen und tatsächlichem Leben stimmt.\n\n**Eine Feinheit:** Relativ einkommensarm bzw. armutsgefährdet *ist* Miras Haushalt nach dieser Definition, ohne „könnte“. Offen bleibt nur, ob ihm auch etwas fehlt.\n\nJetzt wendest du das auf einen neuen Fall an: **Ein Geburtstag und eine Grenze**\n\nIn einem erfundenen Beispiel für Deutschland liegt der Median des monatlichen Nettoäquivalenzeinkommens bei **2.300 €**. Alle Zahlen zu Einkommen und Ersparnissen sind Modelldaten.\n\nNoah lebt mit seiner Mutter. Ihr verfügbares Haushaltseinkommen beträgt monatlich **2.070 €**. Noah ist zunächst 13 Jahre alt. Vergleiche zwei Zeitpunkte unmittelbar vor und nach seinem Geburtstag. Im Modell bleiben Einkommen, Preise und Median gleich.\n\nIn einem anderen Haushalt lebt eine Erwachsene allein. Sie hat monatlich **1.350 €** zur Verfügung und noch **6.000 €** Ersparnisse.\n\n**a)** Berechne die monatliche Schwelle für Armutsgefährdung.\n\n**b)** Berechne für Noahs Haushalt das Nettoäquivalenzeinkommen vor und nach seinem Geburtstag. Runde erst das Ergebnis auf ganze Euro. Bestimme für beide Zeitpunkte, ob der Haushalt als armutsgefährdet gilt.\n\n**c)** Prüfe die Lage der allein lebenden Frau. Ein Mitschüler meint, die Ersparnisse müsste man vollständig zum Monatseinkommen addieren. Erkläre den Denkfehler und wofür die Ersparnisse trotzdem wichtig sein können.\n\n**d)** Rechne rückwärts: Wie hoch müsste Noahs Haushaltseinkommen nach dem Geburtstag mindestens sein, um genau die Schwelle zu erreichen? Erkläre, warum sich der Vergleichswert am Geburtstag ändern kann, obwohl die Familie an diesem Tag nicht plötzlich mehr Geld ausgibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Schwelle**\n0,6 · 2.300 € = **1.380 €** im Monat\n\n**b) Noahs Haushalt**\n- Vor dem Geburtstag (13 Jahre): Gewicht 1,0 + 0,3 = 1,3. 2.070 € : 1,3 = 1.592,31 €, also rund **1.592 €**. Das liegt über 1.380 €, der Haushalt ist **nicht armutsgefährdet**.\n- Nach dem Geburtstag (14 Jahre): Gewicht 1,0 + 0,5 = 1,5. 2.070 € : 1,5 = **1.380 €**. Das ist genau die Schwelle. Gefährdet ist nur, wer *unter* 60 % liegt, also ist der Haushalt auch jetzt **nicht armutsgefährdet**, aber ganz knapp.\n\n**c) Allein lebende Frau**\n1.350 € : 1,0 = 1.350 €. Das sind 30 € weniger als 1.380 €, sie ist also **armutsgefährdet**.\nDer Denkfehler: Einkommen ist das, was jeden Monat neu reinkommt. Die 6.000 € sind ein einmal vorhandener Bestand. Würde man sie auf einen Monat draufrechnen (7.350 €), täte man so, als bekäme sie das jeden Monat, obwohl das Geld nach einmaligem Ausgeben weg ist.\nWichtig sind die Ersparnisse trotzdem: Sie kann damit z. B. eine kaputte Waschmaschine oder eine Nachzahlung bezahlen und eine Zeit lang Lücken ausgleichen. Ihr Alltag kann also besser sein als bei jemandem mit gleichem Einkommen ohne Rücklagen.\n\n**d) Rückwärts**\nEinkommen : 1,5 = 1.380 €, also Einkommen = 1.380 € · 1,5 = **2.070 €**. Genau so viel hat die Familie schon.\nDer Vergleichswert ändert sich, weil Noah ab 14 mit 0,5 statt 0,3 gezählt wird. Man nimmt an, dass Jugendliche mehr brauchen als Kinder. Das ist eine Rechenregel mit einer festen Altersgrenze. In Wirklichkeit steigt der Bedarf allmählich und springt nicht an einem Tag, und die Regel misst auch nicht, was die Familie tatsächlich ausgibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark, a) bis d) sind alle richtig. Nach meiner Einschätzung hast du das Lernziel **„Armutsgefährdung bestimmen“** erreicht, und es ist gespeichert. 🎉\n\n- **Grenzfall:** Du hast erkannt, dass genau 1.380 € nicht „unter der Schwelle“ ist.\n- **Ersparnisse:** Du hast den einmaligen Bestand sauber vom monatlichen Einkommen getrennt und trotzdem erklärt, warum er im Alltag zählt.\n- **Altersgrenze:** Bei Noah ändert sich nur die Gewichtung, nicht das Geld. Deine Kritik am plötzlichen Sprung ist gut begründet.\n\nAls Nächstes wäre **„Ursachen und Folgen von Armut erklären“** dran. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Armutsgefährdung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28b131b5-cded-57cf-bfe6-7fc8a7ae10ea",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5000dc36-63a2-5545-b083-bba964dfddac"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ursachen und Folgen von Armut erklären\n\nEben ging es darum, *ob* ein Haushalt armutsgefährdet ist. Jetzt geht es darum, *warum* das Geld fehlt, was das für das Mitmachen bedeutet und welche Hilfe wirklich etwas ändert.\n\n**Der Fall (erfunden, Zahlen sind Modelldaten):**\nSeit einigen Wochen fehlt Elif (11) bei den Proben des Jugendchors. Ein Mitschüler meint: „Vielleicht singt sie einfach nicht mehr gern.“\n\nDas steckt dahinter:\n- Elif lebt mit ihrem Vater und würde gern weiter singen.\n- Ihre Nachmittagsbetreuung wurde wegen Personalmangels geschlossen, ein anderer Platz war nicht frei.\n- Ihr Vater muss deshalb früher zu Hause sein. Er wird nach Stunden bezahlt.\n- Das verfügbare Haushaltseinkommen sank von 2.210 € auf 1.690 € im Monat.\n- Nach Miete, Essen und anderen nötigen Ausgaben reicht es nicht mehr für den Chorbeitrag, und ohne Beitrag darf Elif nicht mitproben.\n\n**Was meinst du:**\n1. Wie hängt die geschlossene Betreuung Schritt für Schritt mit Elifs Fehlen zusammen?\n2. Der Chor könnte ihr den Beitrag erlassen. Wäre das Problem damit gelöst?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6e8ae90-28b1-56f6-bb77-11617a0bee0c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Weil die Betreuung wegfällt, muss der Vater früher zu Hause sein, arbeitet dadurch weniger bezahlte Stunden, das Einkommen sinkt um 520 € und der Chorbeitrag ist nicht mehr drin, sodass Elif nicht mitproben darf.\n2. Ein Erlass würde ihr erst mal das Mitsingen ermöglichen, aber nicht die Ursache lösen, denn die Betreuung fehlt weiterhin und das Geld bleibt auch für andere Dinge knapp.",
+   "coach": [
+    "Beides stimmt. Deine Kette ist lückenlos, und du trennst richtig: Der Erlass mildert eine **Folge**, die **Ursache** bleibt.\n\nNoch ein Begriff dazu: **Teilhabe** heißt, am gesellschaftlichen Leben mitwirken zu können. Elif fehlt also mehr als nur das Singen, nämlich die Möglichkeit, mit anderen etwas auf die Beine zu stellen.\n\nProbier das jetzt selbst an einem neuen Fall: **Der letzte Bus fährt zu früh**\n\nIn einer erfundenen Kleinstadt lebt Jonas mit seiner Mutter. Sie arbeitet in einer Großküche. Der Betrieb hat die Arbeitszeiten geändert. Die gut bezahlten Abenddienste enden jetzt nach der letzten Busfahrt. Die Mutter hat keine andere Möglichkeit, nach Hause zu kommen. Deshalb übernimmt sie nur noch die kürzeren Dienste am Vormittag. Der Betrieb würde ihr die Abenddienste wieder geben.\n\nSeitdem liegt das Nettoäquivalenzeinkommen der beiden unter der Schwelle für Armutsgefährdung. Jonas möchte weiterhin im Jugendrat mitarbeiten. Dort beraten Jugendliche über Vorschläge für ihre Stadt. Die Sitzungen finden in einem anderen Stadtteil statt. Die Familie kann sich die Fahrkarten dafür nicht mehr leisten. Jonas hat bereits zwei Sitzungen verpasst.\n\nDie Stadt prüft zwei Vorschläge. Sie könnte die Fahrkarten zu den Sitzungen bezahlen oder einen späteren Bus einrichten, der nach den Abenddiensten an der Großküche hält und zum Wohnort der Familie fährt.\n\n**a)** Erkläre in mehreren Schritten, wie die Änderung im Betrieb zu einem niedrigeren Einkommen führte.\n\n**b)** Erkläre, welche Möglichkeit zur Teilhabe Jonas verliert. Nenne außerdem eine mögliche weitere Folge und kennzeichne sie als Vermutung.\n\n**c)** Ordne die beiden Vorschläge der Ursache oder einer Folge des Geldmangels zu. Erkläre für jeden Vorschlag, wie er wirken würde.\n\n**d)** Gehe vom gewünschten Ergebnis aus: Die Mutter soll wieder mehr verdienen. Was müsste außer der passenden Busfahrt noch gesichert sein? Prüfe, welche Angabe im Fall dafür spricht. Erkläre auch, welcher Vorschlag Jonas am schnellsten helfen könnte, falls die neue Busverbindung erst in einigen Monaten startet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vom Betrieb zum niedrigeren Einkommen**\n1. Der Betrieb ändert die Arbeitszeiten, sodass die gut bezahlten Abenddienste jetzt nach dem letzten Bus enden.\n2. Die Mutter kommt danach nicht mehr nach Hause, weil sie keine andere Möglichkeit hat.\n3. Deshalb übernimmt sie nur noch die kürzeren Vormittagsdienste.\n4. Sie arbeitet weniger und verliert die besser bezahlten Dienste, also sinkt das Einkommen, und das Nettoäquivalenzeinkommen rutscht unter die Schwelle.\n\n**b) Teilhabe**\nJonas verliert die Möglichkeit, im Jugendrat mitzureden und Vorschläge für seine Stadt mitzuberaten, weil die Fahrkarten zu teuer geworden sind.\nVermutung: Er könnte auch den Kontakt zu den anderen Jugendlichen verlieren oder das Gefühl bekommen, dass seine Meinung nicht zählt.\n\n**c) Die zwei Vorschläge**\n- **Fahrkarten bezahlen:** setzt an einer **Folge** an. Jonas kann wieder zu den Sitzungen fahren, aber die Mutter verdient nicht mehr als vorher.\n- **Späterer Bus:** setzt an der **Ursache** an (bzw. an einem Auslöser, zusammen mit den neuen Arbeitszeiten). Die Mutter kann nach den Abenddiensten heimfahren, die Dienste wieder übernehmen und mehr verdienen. Dann wären auch die Fahrkarten eher wieder bezahlbar.\n\n**d) Was noch gesichert sein muss**\nAußer dem Bus muss der Betrieb ihr die Abenddienste auch wirklich wieder geben. Dafür spricht die Angabe „Der Betrieb würde ihr die Abenddienste wieder geben“. Außerdem muss der Bus zeitlich passen, also nach Dienstende an der Großküche halten und bis zum Wohnort fahren, und das an den Tagen, an denen sie arbeitet.\nWenn der Bus erst in einigen Monaten startet, hilft Jonas die Bezahlung der Fahrkarten am schnellsten, weil er dann schon bei der nächsten Sitzung dabei sein kann (vorausgesetzt, die Stadt beschließt das bald und zu den Sitzungszeiten fährt ein Bus). Am besten wäre beides: die Fahrkarten als Überbrückung und der Bus für länger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das sitzt: a) bis d) sind vollständig und richtig. Nach meiner Einschätzung hast du das Lernziel **„Ursachen und Folgen von Armut erklären“** erreicht, und es ist gespeichert. 🎉\n\n- **Ursachenkette:** Du hast jeden Schritt von den neuen Dienstzeiten bis zum geringeren Einkommen benannt.\n- **Teilhabe:** Du hast klar zwischen der belegten Folge (kein Mitberaten im Jugendrat) und deiner Vermutung getrennt.\n- **Hilfen:** Du hast erkannt, dass der Bus nur wirkt, wenn auch die Abenddienste wieder möglich sind, und schnelle Überbrückung von dauerhafter Lösung unterschieden.\n\nAls Nächstes steht die Abschlussaufgabe dieser Einheit an: **„Wer kann beim Jugendradio mitmachen?“** Sie läuft wie eine kleine Klassenarbeit: Du bearbeitest sie allein und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5000dc36-63a2-5545-b083-bba964dfddac",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "99a2d8fc-cc40-5f93-8e74-546501f9732f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer kann beim Jugendradio mitmachen?\n\nDas ist die Abschlussaufgabe, maximal **12 Punkte**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nIn einer erfundenen deutschen Stadt produzieren Jugendliche gemeinsam Radiosendungen. Ein Kurs kostet monatlich 24 Euro. Alle Zahlen sind Modelldaten. Der Median des monatlichen Nettoäquivalenzeinkommens beträgt im Modell für Deutschland 2.800 Euro.\n\n**Drei Haushalte aus der Stadt**\n\n| Merkmal | Haushalt P | Haushalt Q | Haushalt R |\n|---|---|---|---|\n| Erwachsene | eine Person | eine Person | zwei Personen |\n| Alter der Kinder in Jahren | 16 | 8 und 12 | 16 |\n| Verfügbares Einkommen im Monat | 2.400 Euro | 2.688 Euro | 3.200 Euro |\n| Wert des Besitzes | 1.900 Euro | 7.200 Euro | 4.300 Euro |\n| Schulden | 1.300 Euro | 6.900 Euro | 1.900 Euro |\n| Wohnfläche | 54 m² | 69 m² | 63 m² |\n| Höchster Abschluss der Erwachsenen | Berufsausbildung | Hochschulabschluss | Schulabschluss, keine abgeschlossene Berufsausbildung |\n\n**Aus den Gesprächen mit den Jugendlichen**\n\nPia aus P möchte beim Radio Interviews führen. Ihre Mutter verdient mit Näharbeiten Geld. Seit ihre einzige Nähmaschine kaputt ist, muss sie Aufträge ablehnen. Vorher standen dem Haushalt monatlich 2.850 Euro zur Verfügung. Nach den nötigen Ausgaben reicht es jetzt weder für die Reparatur noch für den Kurs.\n\nIm Haushalt Q bleibt wegen hoher Wohnkosten kein Geld für den Kurs. Das ältere Kind würde gern mitmachen, kann aber wegen des Beitrags nicht teilnehmen. Im Haushalt R bezahlt ein Onkel den Kurs direkt beim Jugendradio. Der Jugendliche nimmt teil.\n\n**Zwei Angebote für P**\n\nEine Stiftung kann entweder Pias Kurs für ein halbes Jahr bezahlen oder die Nähmaschine reparieren lassen. Der Kurs beginnt morgen. Ein späterer Einstieg ist erst im nächsten Halbjahr möglich. Die Reparatur dauert eine Woche. Für danach haben Kundinnen schon genügend Aufträge für das frühere Einkommen zugesagt. Das erste Geld würde nach einem Monat eingehen.\n\n---\n\n**A.** Vergleiche alle drei Haushalte nach ihrem monatlichen Einkommen, ihrem Nettovermögen, den Bildungsabschlüssen und der Wohnfläche pro Person. Zeige die Rechnungen für Vermögen und Wohnfläche. Die Redaktion behauptet, derselbe Haushalt liege beim Einkommen, beim Nettovermögen und beim Platz pro Person vorn. Prüfe die Behauptung anhand deiner Ergebnisse. Berechne außerdem den Unterschied zwischen dem höchsten und dem niedrigsten Nettovermögen.\n\n**B.** Die Schwelle für Alleinlebende liegt bei 60 % des Medians. Für die erste erwachsene Person gilt das Gewicht 1,0, für jede weitere Person ab 14 Jahren 0,5 und für jedes jüngere Kind 0,3. Berechne die monatliche Schwelle für Alleinlebende. Zeige für jeden Haushalt die Gewichtssumme und vergleiche Einkommen und Schwelle auf derselben Grundlage. Ein Rechenweg genügt. Bestimme jeweils mit Begründung, ob die Menschen im Haushalt als armutsgefährdet gelten. Könnte ein anderer Median allein dazu führen, dass genau einer der Haushalte P und R als armutsgefährdet gilt? Begründe.\n\n**C.** Ein Redakteur möchte aus der Teilnahme am Radiokurs auf das Einkommen schließen. Er sagt: „Wer mitmacht, liegt bestimmt über der Schwelle. Wer aus Geldmangel fehlt, liegt bestimmt darunter.“ Prüfe beide Sätze anhand von Q und R und deinen Ergebnissen aus B. Erkläre, was die Schwelle tatsächlich misst und warum sie allein keine sichere Aussage über die Teilnahme erlaubt. Formuliere außerdem eine Frage, mit der die Redaktion bei einer Erhebung zwischen fehlendem Interesse und Geldmangel unterscheiden könnte.\n\n**D.** Erkläre für P, wie sich der Defekt der Nähmaschine auf die Armutsgefährdung auswirkte und welche Möglichkeit zur Teilhabe Pia dadurch verliert. Vergleiche dazu das frühere und das heutige Einkommen jeweils mit der passenden Schwelle. Begründe, welches Angebot der Stiftung an der Ursache ansetzt und wie das andere Angebot hilft. Entscheide, welchem Angebot die Stiftung Vorrang geben sollte. Wäge dafür die schnelle Teilhabe und die Aussicht auf ein dauerhaft höheres Einkommen gegeneinander ab. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6e8ae90-28b1-56f6-bb77-11617a0bee0c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich der drei Haushalte**\n\n| | P | Q | R |\n|---|---|---|---|\n| Einkommen im Monat | 2.400 € | 2.688 € | 3.200 € |\n| Nettovermögen (Besitz − Schulden) | 1.900 − 1.300 = **600 €** | 7.200 − 6.900 = **300 €** | 4.300 − 1.900 = **2.400 €** |\n| Wohnfläche pro Person | 54 : 2 = **27 m²** | 69 : 3 = **23 m²** | 63 : 3 = **21 m²** |\n| Abschluss | Berufsausbildung | Hochschulabschluss | Schulabschluss ohne Berufsausbildung |\n\n- Einkommen: R vor Q vor P.\n- Nettovermögen: R vor P vor Q. Q hat zwar den größten Besitz, aber auch die höchsten Schulden.\n- Platz pro Person: P vor Q vor R.\n- Abschluss: Q hat den höchsten, dann P, dann R.\n\nDie Behauptung der Redaktion ist **falsch**: R liegt bei Einkommen und Nettovermögen vorn, hat aber den wenigsten Platz pro Person. Vorn beim Platz ist P.\n\nUnterschied beim Nettovermögen: 2.400 € − 300 € = **2.100 €**.\n\n**B. Armutsgefährdung**\n\nSchwelle: 0,6 · 2.800 € = **1.680 €**\n\n- P: 1,0 + 0,5 (16 Jahre) = 1,5. 2.400 : 1,5 = **1.600 €**. Das ist unter 1.680 €, also **armutsgefährdet**.\n- Q: 1,0 + 0,3 + 0,3 = 1,6. 2.688 : 1,6 = **1.680 €**. Das ist genau die Schwelle und nicht darunter, also **nicht armutsgefährdet**.\n- R: 1,0 + 0,5 + 0,5 = 2,0. 3.200 : 2,0 = **1.600 €**. Das ist unter 1.680 €, also **armutsgefährdet**, obwohl R insgesamt das meiste Geld hat.\n\nEin anderer Median allein kann **nicht** dazu führen, dass nur einer von P und R gefährdet ist. Beide haben denselben Vergleichswert von 1.600 € und liegen deshalb bei jeder Schwelle entweder beide darunter oder beide nicht.\n\n**C. Teilnahme und Einkommen**\n\n- „Wer mitmacht, liegt bestimmt über der Schwelle“: falsch. Der Jugendliche aus R macht mit, obwohl der Haushalt armutsgefährdet ist, weil der Onkel den Kurs bezahlt.\n- „Wer aus Geldmangel fehlt, liegt bestimmt darunter“: falsch. Das ältere Kind aus Q fehlt wegen des Beitrags, obwohl Q nicht unter der Schwelle liegt. Dort sind die Wohnkosten hoch.\n\nDie Schwelle misst nur, ob das nach Haushaltsgröße gewichtete Einkommen unter 60 % des Medians liegt. Sie berücksichtigt nicht die tatsächlichen Wohnkosten, Vermögen, Schulden oder Hilfe von außen. Deshalb sagt sie allein nicht sicher, wer teilnehmen kann.\n\nFrage für die Erhebung: „Würdest du gern beim Radiokurs mitmachen, und falls ja, was hält dich davon ab (z. B. Kosten, Zeit, Fahrtweg, etwas anderes)?“ Wer nicht will, hat kein Interesse. Wer will und die Kosten nennt, fehlt aus Geldmangel.\n\n**D. Haushalt P**\n\n- Früher: 2.850 : 1,5 = 1.900 €. Das sind 220 € über der Schwelle, also nicht armutsgefährdet.\n- Heute: 2.400 : 1,5 = 1.600 €. Das sind 80 € unter der Schwelle, also armutsgefährdet.\n\nDie Maschine ist kaputt, die Mutter muss Aufträge ablehnen, das Einkommen sinkt um 450 € und der Haushalt rutscht unter die Schwelle. Für Reparatur und Kurs reicht es nicht. Pia verliert die Möglichkeit, beim Jugendradio mitzumachen und Interviews zu führen.\n\n- Die **Reparatur** setzt an der Ursache an, weil die Mutter danach wieder alle Aufträge annehmen kann.\n- Der **bezahlte Kurs** hilft gegen eine Folge: Pia kann sofort teilnehmen, aber das Einkommen bleibt niedrig.\n\nIch würde der **Reparatur** Vorrang geben. Sie dauert nur eine Woche, das erste Geld kommt nach einem Monat, und die Aufträge für das frühere Einkommen sind zugesagt. Das hilft dem ganzen Haushalt dauerhaft, auch über das halbe Jahr hinaus. Der Nachteil ist, dass Pia den Start morgen verpasst und erst im nächsten Halbjahr einsteigen kann. Dann kann die Familie den Kurs voraussichtlich selbst bezahlen.\n\nAnders würde ich entscheiden, wenn die Aufträge nicht sicher wären, zum Beispiel weil die Kundinnen abgesprungen sind. Dann würde die Reparatur vielleicht nichts am Einkommen ändern, und ich würde den Kurs bezahlen, damit Pia wenigstens jetzt teilnehmen kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (ab 10 Punkten). Nach meiner Einschätzung hast du **„Wer kann beim Jugendradio mitmachen?“** gemeistert, und es ist gespeichert. 🎉\n\n| Teil | Punkte | Das war entscheidend |\n|---|---|---|\n| **A** Vergleich | 3/3 | Alle vier Merkmale verglichen, die Rechnungen gezeigt, die Behauptung mit dem Platz pro Person widerlegt und die Differenz von 2.100 € berechnet |\n| **B** Armutsgefährdung | 3/3 | Schwelle und Gewichte richtig, Q als Grenzfall erkannt und begründet, warum P und R immer gleich eingestuft werden |\n| **C** Teilnahme und Einkommen | 3/3 | Beide Sätze mit R und Q widerlegt, erklärt, was die Schwelle misst, und eine Frage formuliert, die Interesse und Geld trennt |\n| **D** Haushalt P | 3/3 | Vorher und nachher verglichen, Ursache und Folge getrennt, abgewogen entschieden und eine Bedingung genannt |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Du hättest auch mit Haushaltsschwellen rechnen können: P 2.520 €, Q 2.688 €, R 3.360 €. Beide Wege zählen gleich.\n- **C:** Die Musterlösung gibt bei der Frage Antworten zum Ankreuzen vor (Beitrag zu teuer, kein Interesse, anderer Grund). Das ließe sich in einer Erhebung leichter auswerten. Deine offene Frage erfüllt die Aufgabe aber voll.\n- **D:** Auch die Entscheidung für den Kurs wäre mit guter Begründung möglich gewesen, weil Pia sonst ein halbes Jahr verliert.\n\nAls Nächstes wird **„Maßstäbe der Gerechtigkeit erkennen und anwenden“** vorgeschlagen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99a2d8fc-cc40-5f93-8e74-546501f9732f",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a6e8ae90-28b1-56f6-bb77-11617a0bee0c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Maßstäbe der Gerechtigkeit erkennen und anwenden\n\nBisher ging es darum, wer wenig hat und warum. Jetzt geht es darum, wie man etwas **gerecht verteilt**.\n\n**Der Fall (erfunden, Modelldaten):**\nMira, Ben und Jule nehmen an einem Hörspielwettbewerb teil und müssen ihre Beiträge noch schneiden. Die Schule hat dafür nur einen freien Computer, insgesamt **12 Stunden**.\n\n- **Ben** hat beim Aufbau des Tonstudios doppelt so viele Stunden gearbeitet wie Mira und wie Jule.\n- **Jule** braucht für ihren Schnitt noch 6 Stunden, Mira und Ben jeweils 3.\n- **Ben und Jule** können zu Hause je 3 Stunden an einem geeigneten Computer arbeiten, **Mira** nicht.\n\n**Wie würdest du die 12 Stunden verteilen, und warum findest du das gerecht?**\n\nNenne deine Aufteilung und die Regel dahinter. Überlege auch, wer mit einer anderen Regel dagegenhalten könnte. Wenn du lieber erst die verschiedenen Gerechtigkeitsmaßstäbe erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94efaa81-0265-5e71-9015-4b2be9e42b96"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e8ae90-28b1-56f6-bb77-11617a0bee0c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

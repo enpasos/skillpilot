@@ -1,0 +1,967 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "3dacfa0f-bc24-5b14-a22a-df9301fd181d",
+ "label": "how-a-bill-becomes-law",
+ "title": "Wie ein Gesetz entsteht",
+ "taskId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+ "contentSha256": "sha256:b56fdceb2a4153afe9d24178991f75d19a4672f39c2ea38051082fdf1227c948",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 149,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/manual/walk-manual-transcript-149.json",
+   "finalSha256": "sha256:952fa9d52d72d4e72752f66a2bb01fa9a55a65cd4a4b7ce912f52ccc6a59ae8a",
+   "sha256": "sha256:7718c13a13c6e271e06f3cae5da9c0f6390118e2feb44f29eb6f1dec8ac9b5ca",
+   "bytes": 563219,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 114,
+   "firstGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 113
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+     "completed": true,
+     "turn": 120,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 116,
+   "conversation": 17,
+   "stoppedAtGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 117,
+   "newLearningSession": true,
+   "resumedAtGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3700c8afdcd4239c7237d0899b22b5b053a20004b7f0c134b95fd05aaf84f4ce",
+    "rubricRevision": "sha256:eefe6e547353c683f9991f71b58944d8be9190eabbd8b28f3dd77816d7cb1252",
+    "fingerprint": "sha256:c2b803626a03f8125ceb97267615b337dd7a191e4a4e33bb6bdf10d2e071abde",
+    "passedAt": "2027-01-01T11:46:50.901269Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 122,
+   "taskCoverage": 1,
+   "handedInTurn": 123,
+   "evaluatedInTurn": 123,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 123,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 123,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3700c8afdcd4239c7237d0899b22b5b053a20004b7f0c134b95fd05aaf84f4ce",
+    "rubricRevision": "sha256:eefe6e547353c683f9991f71b58944d8be9190eabbd8b28f3dd77816d7cb1252",
+    "fingerprint": "sha256:c2b803626a03f8125ceb97267615b337dd7a191e4a4e33bb6bdf10d2e071abde",
+    "passedAt": "2027-01-01T11:46:50.901269Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+   "toTitle": "Aufgaben und Organe eines Landes erklären",
+   "to": {
+    "block": "federal-state-and-municipal-government",
+    "unitId": "2f798955-7d66-5839-ba85-ccb4ceec106f"
+   },
+   "turn": 124,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 113,
+   "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 122,
+   "goalId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 124,
+   "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:44:32.372Z",
+   "endedAt": "2027-01-01T11:44:59.128Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:45:00.492Z",
+   "endedAt": "2027-01-01T11:47:14.703Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "74eafd84-48d0-51a4-9123-874d1c5b18c2": "Den Weg eines Gesetzes verfolgen",
+  "b5efb6b8-8f0c-5363-8377-e42ae1b72beb": "Neue Regeln für Getränkebecher beim Schulfest",
+  "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4": "Aufgaben und Organe eines Landes erklären",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "20d702df-1eca-5a33-af43-15742072c118": "Eine Entscheidung mit dem Politikzyklus untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.6416,
+  "learnerUsd": 0.1021,
+  "totalUsd": 0.7437
+ },
+ "startedAt": "2027-01-01T11:44:32.372Z",
+ "finishedAt": "2027-01-01T11:47:14.703Z",
+ "transcript": [
+  {
+   "index": 113,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg eines Gesetzes verfolgen\n\nWie lange leuchtet dein Fahrradlicht mit einer Akkuladung? Stell dir vor, die Bundesregierung will per Gesetz vorschreiben, dass das auf der Packung stehen muss.\n\nEin paar Stationen kennst du schon aus der letzten Prüfung. Jetzt geht es um den ganzen Weg und darum, wer unterwegs Einfluss nehmen kann.\n\n**Was denkst du:** Welche Stationen durchläuft der Vorschlag der Regierung, bis er als Gesetz gilt? Und an welcher Stelle könnte zum Beispiel ein Radfahrverband mitreden?\n\nNenne einfach, was dir einfällt, auch wenn Lücken bleiben. Wenn du willst, erkläre ich dir den Weg auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg eines Gesetzes verfolgen\n\nStell dir diesen erfundenen Fall vor: Wie lange leuchtet dein Fahrradlicht mit einer Akkuladung? Die Bundesregierung will, dass die Leuchtdauer künftig auf der Packung stehen muss. Dafür braucht es ein Bundesgesetz.\n\n**Was vermutest du: Welche Stationen durchläuft dieser Vorschlag, bis er als Gesetz gilt? Und wo könnte zum Beispiel ein Radfahrverband Einfluss nehmen, der genauere Angaben will?**\n\nSchreib einfach auf, was dir einfällt, auch in Stichworten und mit Lücken. Wenn das Thema neu für dich ist, sag Bescheid, dann erkläre ich dir den Weg zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Bundesregierung schreibt einen Entwurf, dann beraten und beschließen ihn die Abgeordneten im Bundestag, danach ist noch der Bundesrat dran, und am Ende unterschreibt der Bundespräsident. Der Radfahrverband könnte sich wahrscheinlich schon beim Entwurf im Ministerium oder später bei Abgeordneten und in einem Ausschuss melden und genauere Angaben fordern.",
+   "coach": [
+    "Dein Grundgerüst stimmt: Regierung, Bundestag, Bundesrat, Bundespräsident stehen in der richtigen Reihenfolge. Auch die Einflussstellen für den Verband hast du gut getroffen. Ein paar Stationen fehlen noch.\n\n**1. Anfang:** Den Entwurf der Bundesregierung bekommt **zuerst der Bundesrat**, also die Vertretung der Länder. Er nimmt Stellung, danach geht der Entwurf an den Bundestag. Der Bundesrat ist also zweimal beteiligt.\nAuch der Bundesrat selbst und Abgeordnete des Bundestages können Entwürfe einbringen. Ein Entwurf des Bundesrates läuft über die Bundesregierung, die ihn mit ihrer Meinung weiterleiten muss.\n\n**2. Bundestag mit drei Lesungen:**\n- 1. Lesung: Beratung über das Ziel, dann Überweisung an einen Ausschuss\n- Ausschuss: Arbeit an den Einzelheiten, oft mit Anhörung (hier kann der Radfahrverband sprechen), am Ende eine Empfehlung\n- 2. Lesung: einzelne Regeln und Änderungsanträge\n- 3. Lesung: Abstimmung über das ganze Gesetz\n\n**3. Bundesrat:** Ist er nicht einverstanden, kann ein **Vermittlungsausschuss** aus beiden Häusern einen Kompromiss suchen. Wird darin eine Änderung vorgeschlagen, muss der Bundestag neu beschließen. Wie stark der Bundesrat dann ist, hängt von der Art des Gesetzes ab:\n- **Zustimmungsgesetz:** Ohne sein Ja kommt es nicht zustande.\n- **Einspruchsgesetz:** Nach der Vermittlung kann er Einspruch einlegen, den der Bundestag mit der nötigen Mehrheit überstimmen kann.\n\n**4. Schluss:**\n- Kanzler und zuständige Regierungsmitglieder unterschreiben (**Gegenzeichnung**).\n- Der Bundespräsident prüft und unterschreibt (**Ausfertigung**).\n- Das Gesetz erscheint im Bundesgesetzblatt (**Verkündung**).\n- Es gilt ab dem **Inkrafttreten**, manchmal erst Monate später, damit etwa Firmen ihre Packungen ändern können.\n\nWichtig beim Verband: Dass er etwas fordert und der Bundestag es später beschließt, beweist noch nicht, dass der Verband der Grund dafür war.\n\nHast du dazu Fragen? Wenn nicht, bekommst du von mir einen neuen Fall rund um ein Konzertticket, an dem du den Weg selbst durchspielst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Den Weg eines Gesetzes verfolgen“ bleibt noch offen, ich habe es nicht als gemeistert gespeichert. Dein Grundgerüst mit den Einflussstellen für den Verband war aber schon ein guter Anfang.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Als Nächstes wäre der Fall mit dem Konzertticket dran.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg eines Gesetzes verfolgen\n\nAm Ende kannst du an einem Beispiel erklären, welche Stationen ein Bundesgesetz der Reihe nach durchläuft und wer dabei wo Einfluss nehmen kann.\n\n**Unser Beispiel (erfunden):** Wie lange leuchtet dein Fahrradlicht mit einer Akkuladung? Die Bundesregierung will, dass die Leuchtdauer künftig auf der Packung stehen muss. Dafür braucht es ein Bundesgesetz.\n\n**Was denkst du:** Welchen Weg nimmt dieser Vorschlag, bis die Regel wirklich gilt? Nenne die Stationen, die dir einfallen, möglichst in der richtigen Reihenfolge. Und wo könnte zum Beispiel ein Radfahrverband mitreden?\n\nVermutungen und Lücken sind völlig in Ordnung. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Falls du an diesem Thema schon gearbeitet hast, schreib mir auch kurz, was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Zuerst schreibt ein Ministerium einen Entwurf, die Bundesregierung beschließt ihn, dann berät der Bundestag darüber und stimmt ab, danach kommt der Bundesrat, und am Ende unterschreibt der Bundespräsident und das Gesetz wird veröffentlicht. Der Radfahrverband könnte wahrscheinlich am Anfang beim Ministerium eine Stellungnahme abgeben oder später mit Abgeordneten reden, aber da bin ich mir nicht so sicher.",
+   "coach": [
+    "Das Grundgerüst stimmt: Entwurf, Regierungsbeschluss, Bundestag, Bundesrat, Bundespräsident, Veröffentlichung. Auch beim Radfahrverband liegst du richtig, beides ist möglich. Vier Dinge fehlen noch:\n\n1. **Der Bundesrat kommt zweimal.** Einen Entwurf der Regierung bekommt er schon *vor* dem Bundestag und darf Stellung nehmen. Übrigens kann nicht nur die Regierung anfangen, sondern auch der Bundesrat selbst oder der Bundestag, etwa eine Fraktion.\n2. **Im Bundestag passiert mehr als eine Abstimmung.** In der 1. Lesung geht der Entwurf an einen Ausschuss. Dort werden die Einzelheiten geprüft, oft mit einer öffentlichen Anhörung, bei der auch der Radfahrverband gehört werden kann. In der 2. Lesung sind Änderungen möglich, nach der 3. wird über das Ganze abgestimmt.\n3. **Ein Nein des Bundesrates wirkt unterschiedlich.** Im Vermittlungsausschuss suchen Bundestag und Bundesrat einen Kompromiss. Bei einem *Zustimmungsgesetz* geht ohne das Ja des Bundesrates nichts. Gegen ein *Einspruchsgesetz* kann er nur Einspruch einlegen, und den kann der Bundestag mit der nötigen Mehrheit überstimmen.\n4. **Am Schluss:** Vor der Unterschrift des Bundespräsidenten unterschreiben Kanzler und zuständige Regierungsmitglieder (*Gegenzeichnung*). Gültig wird die Regel erst mit dem *Inkrafttreten*, das später als die Veröffentlichung liegen kann.\n\n**Jetzt du, mit einem neuen Fall:** Der *Bundesrat* will selbst ein Gesetz vorschlagen: Beim Verkauf von Konzertkarten soll auf Plätze mit verdeckter Sicht hingewiesen werden. Die Bundesregierung findet das zu aufwendig.\n\n- Welchen Weg nimmt der Entwurf bis zur 1. Lesung, und kann die Regierung ihn stoppen?\n- Ein Verbraucherverband schlägt in der Anhörung vor, auch auf *noch ungeklärte* Sicht hinzuweisen. Wie kann diese Idee ins Gesetz gelangen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg bis zur 1. Lesung:**\nZuerst muss der Bundesrat mit Mehrheit beschließen, den Entwurf einzubringen. Dann geht er nicht direkt an den Bundestag, sondern erst an die Bundesregierung. Die darf ihre Meinung dazuschreiben, zum Beispiel \"zu aufwendig\", und muss ihn dann an den Bundestag weiterleiten. Ich glaube, dafür hat sie normalerweise sechs Wochen Zeit. Danach kommt die 1. Lesung.\n\nStoppen kann die Regierung ihn also nicht, sie kann nur dagegen argumentieren. Das ist praktisch umgekehrt wie beim Regierungsentwurf, wo der Bundesrat zuerst Stellung nimmt. Ablehnen könnte ihn aber später die Mehrheit im Bundestag.\n\n**2. Idee des Verbraucherverbands:**\nDer Verband kann selbst nichts ändern, er kann nur vorschlagen. Abgeordnete im Ausschuss müssen die Idee aufgreifen und als Änderung beantragen. Wenn der Ausschuss mehrheitlich zustimmt, empfiehlt er dem Bundestag die geänderte Fassung. In der 2. Lesung wird darüber abgestimmt, in der 3. über das ganze Gesetz. Danach geht es noch zum Bundesrat, auch wenn der ursprünglich selbst der Vorschlagende war, weil sich der Text ja geändert haben kann.",
+   "coach": [
+    "Das ist stark. Der Weg über die Regierung stimmt, auch mit den sechs Wochen als Regelfrist, und sie kann den Entwurf nicht stoppen. Richtig ist auch, dass der Verband nur vorschlagen kann und erst Abgeordnete und Mehrheiten daraus Gesetzestext machen.\n\nEine Kleinigkeit: Der Beschluss des Bundestages geht **immer** zum Bundesrat, nicht nur, wenn sich der Text geändert hat.\n\n**Jetzt fehlt noch die zweite Hälfte des Weges.** Gleicher Fall: Der Bundestag hat das Gesetz mit dem Zusatz beschlossen. Dem Bundesrat passt der Zusatz aber gar nicht.\n\n1. Nimm an, es ist ein **Zustimmungsgesetz**. Eine Abgeordnete sagt: „Dann stimmen wir im Bundestag eben noch einmal mit großer Mehrheit dafür, und die Sache ist erledigt.“ Hat sie recht? Wie kann das Gesetz noch zustande kommen?\n2. Was wäre anders, wenn es ein **Einspruchsgesetz** wäre?\n3. Angenommen, das Gesetz ist schließlich zustande gekommen. Was muss noch geschehen, bis Konzertveranstalter sich daran halten müssen? Sag auch, wer jeweils handelt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Zustimmungsgesetz**\n\nNein, die Abgeordnete hat nicht recht. Bei einem Zustimmungsgesetz braucht es das Ja des Bundesrates, und auch eine noch so große Mehrheit im Bundestag kann das nicht ersetzen.\n\nDas Gesetz kann trotzdem noch zustande kommen: Der Vermittlungsausschuss wird angerufen (ich glaube, das dürfen Bundesrat, Bundestag oder Regierung). Dort sitzen Mitglieder beider Seiten und suchen einen Kompromiss, zum Beispiel den Zusatz streichen oder anders formulieren. Wird am Text etwas geändert, muss erst der Bundestag neu darüber abstimmen und dann der Bundesrat zustimmen. Bleibt der Bundesrat beim Nein, ist das Gesetz gescheitert.\n\n**2. Einspruchsgesetz**\n\nAuch hier kommt zuerst der Vermittlungsausschuss. Wenn dem Bundesrat das Ergebnis immer noch nicht passt, kann er nur Einspruch einlegen. Den kann der Bundestag überstimmen, und dann hätte die Abgeordnete sozusagen recht. Soweit ich weiß, braucht es dafür die Mehrheit aller Mitglieder des Bundestages. Wenn der Bundesrat den Einspruch mit Zweidrittelmehrheit beschlossen hat, braucht der Bundestag auch zwei Drittel.\n\n**3. Bis die Veranstalter sich daran halten müssen**\n\n1. Der Bundeskanzler und die zuständige Ministerin oder der zuständige Minister zeichnen gegen. Das müssen sie auch, obwohl die Regierung das Gesetz zu aufwendig fand.\n2. Der Bundespräsident prüft, ob es verfassungsgemäß zustande gekommen ist, und unterschreibt (Ausfertigung).\n3. Es wird im Bundesgesetzblatt veröffentlicht.\n4. Es tritt in Kraft, entweder an dem Datum, das im Gesetz steht, oder sonst nach 14 Tagen. Erst ab dann müssen die Veranstalter den Hinweis geben.",
+   "coach": [
+    "**Das hast du sicher drauf. Dein Lernziel „Den Weg eines Gesetzes verfolgen“ ist geschafft und gespeichert.**\n\n- **Zustimmungsgesetz:** Du hast richtig begründet, dass auch eine große Mehrheit im Bundestag das Ja des Bundesrates nicht ersetzt. Auch der Weg über den Vermittlungsausschuss stimmt.\n- **Einspruchsgesetz:** Den Unterschied hast du klar erklärt.\n- **Bis zum Inkrafttreten:** Reihenfolge und Beteiligte passen, einschließlich der 14-Tage-Regel.\n\nEine Feinheit zur Zweidrittelmehrheit: Hat der Bundesrat den Einspruch mit zwei Dritteln beschlossen, braucht der Bundestag zwei Drittel der **abgegebenen Stimmen**, und diese müssen zugleich mindestens die Mehrheit aller Mitglieder sein.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Abschlussaufgabe „Neue Regeln für Getränkebecher beim Schulfest“.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du erst noch Fragen zum Gesetzgebungsweg?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74eafd84-48d0-51a4-9123-874d1c5b18c2",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b5efb6b8-8f0c-5363-8377-e42ae1b72beb"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Decke sie in der Kartenansicht auf und bewerte dort selbst, wie gut du die Antwort wusstest.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann kommt die Abschlussaufgabe „Neue Regeln für Getränkebecher beim Schulfest“. Die löst du wie eine Klassenarbeit allein und gibst sie vollständig ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "3dacfa0f-bc24-5b14-a22a-df9301fd181d",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 78,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neue Regeln für Getränkebecher beim Schulfest\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\n**Ein erfundener Fall**\n\nBeim Schulfest am 18. Mai 2027 verkauft eine Schülerfirma Getränke in Einwegbechern. Ein neues Bundesgesetz verlangt auch von Schülerfirmen, daneben Mehrwegbecher anzubieten. Diese Becher kann man zurückgeben, spülen und wiederverwenden.\n\n**Neun Karten aus der Entstehung des Gesetzes**\n\n- **K:** Das Plenum stimmt für den gesamten Entwurf.\n- **F:** Die Fraktion Morgenbogen bringt ihren Entwurf direkt in den Bundestag ein.\n- **R:** Nach einer öffentlichen Anhörung empfiehlt der Ausschuss, eine gemeinsame Rückgabestelle für mehrere Stände zu erlauben.\n- **V:** Das Gesetz erscheint am 6. Mai 2027 im elektronischen Bundesgesetzblatt.\n- **H:** Das Plenum berät das Ziel, Abfall zu vermeiden, und überweist den Entwurf an einen Ausschuss.\n- **S:** Der Bundespräsident prüft und unterschreibt das Gesetz.\n- **P:** Das Plenum berät die einzelnen Regeln und nimmt den Vorschlag zur Rückgabe an.\n- **M:** Das Verfahren mit dem Bundesrat ist abgeschlossen. Das Gesetz ist zustande gekommen.\n- **T:** Die Bundeskanzlerin und die zuständigen Regierungsmitglieder unterschreiben das Gesetz.\n\n**Weitere Unterlagen**\n\nSchon vor der Anhörung hatten Schülerzeitungen öffentlich eine gemeinsame Rückgabestelle gefordert. Bei der Anhörung erklärte ein Verband von Festveranstaltern anhand eines Plans, wie eine solche Stelle funktionieren könnte. Die Schülerzeitungen waren nicht eingeladen.\n\nDer Bundesrat stimmte dem Gesetz nie zu. Nach der Vermittlung ohne Änderungsvorschlag legte er fristgerecht Einspruch ein. Er nahm ihn nie zurück. Im Bericht fehlt der nächste Schritt.\n\nDas Gesetz nennt den 1. Juli 2027 als Beginn seiner Geltung. Im Mai und Juni finden viele Schulfeste statt. Mehrwegbecher für das Fest am 18. Mai wären nur mit einer teuren Eillieferung zu bekommen. Dafür müsste die Schülerfirma die Getränkepreise erhöhen.\n\n---\n\n**A.** Ordne die neun Karten vom Einbringen des Entwurfs bis zur Verkündung. Gib die Buchstabenfolge an. Erkläre mit H und P die Aufgaben des Plenums in der ersten und zweiten Lesung und mit K seine Entscheidung nach der dritten Lesung. Erkläre außerdem, was zwischen dem Zustandekommen und der Verkündung geschieht. Nenne den ersten Empfänger des Entwurfs, wenn dieser stattdessen von der Bundesregierung gekommen wäre.\n\n**B.** Ein Schüler schreibt: „Der Verband hat die gemeinsame Rückgabestelle durchgesetzt. Die Schülerzeitungen konnten gar keinen Einfluss haben, weil sie nicht eingeladen waren.“ Prüfe beide Aussagen. Erkläre für jede Seite einen möglichen Weg, die Beratung zu beeinflussen. Unterscheide, was die Unterlagen belegen und was offenbleibt. Begründe, wer die Änderung beschließen durfte. Formuliere außerdem eine Frage, mit der der Ausschuss den Plan des Verbandes hätte prüfen können.\n\n**C.** Rekonstruiere den fehlenden Schritt im Bericht über den Einspruch. Was muss der Bundestag nach dem Einspruch beschlossen haben? Begründe deine Antwort mit dem Bericht und Karte M. Erkläre, woran du die Art des Gesetzes erkennst und warum dasselbe Vorgehen bei der anderen Gesetzesart nicht genügt hätte. Gib außerdem an, wer bei der Vermittlung gemeinsam nach einer Lösung gesucht hat.\n\n**D.** Die Leiterin der Schülerfirma sagt: „Das Gesetz steht schon im Bundesgesetzblatt. Also müssen wir beim Schulfest Mehrwegbecher anbieten.“ Prüfe ihre Aussage mit den Terminen. Beurteile dann, ob die neue Regel besser schon am 7. Mai 2027 hätte gelten sollen. Erkläre, wie sich der frühere Beginn auf die Abfallmenge auswirken könnte und warum die Getränke beim Schulfest teurer würden. Wäge beide Folgen anhand von mindestens einem benannten Wert ab und begründe deine Entscheidung. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b5efb6b8-8f0c-5363-8377-e42ae1b72beb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Reihenfolge**\n\n**F – H – R – P – K – M – T – S – V**\n\nKurz geprüft: Einbringen, 1. Lesung, Ausschuss, 2. Lesung, Abstimmung nach der 3. Lesung, Bundesrat abgeschlossen, Gegenzeichnung, Bundespräsident, Bundesgesetzblatt. Alle neun Karten kommen genau einmal vor.\n\n- **H (1. Lesung):** Das Plenum berät den Entwurf grundsätzlich, hier das Ziel der Abfallvermeidung, und überweist ihn an einen Ausschuss, der die Einzelheiten prüft.\n- **P (2. Lesung):** Das Plenum berät die einzelnen Regeln und kann Änderungen beschließen, hier den Vorschlag zur Rückgabe.\n- **K (nach der 3. Lesung):** Das Plenum stimmt über das ganze Gesetz ab. Mit der Mehrheit ist es im Bundestag beschlossen und geht an den Bundesrat.\n- **Zwischen Zustandekommen und Verkündung:** Kanzlerin und zuständige Regierungsmitglieder zeichnen gegen (T). Dann prüft der Bundespräsident das Gesetz und fertigt es mit seiner Unterschrift aus (S).\n- **Bei einem Regierungsentwurf** wäre der erste Empfänger der **Bundesrat**, der Stellung nehmen darf.\n\n**B. Wer hat Einfluss genommen?**\n\n*„Der Verband hat die Rückgabestelle durchgesetzt.“* So stimmt das nicht. Belegt ist, dass er in der Anhörung mit einem Plan erklärt hat, wie die Stelle funktionieren könnte, dass der Ausschuss sie danach empfohlen und das Plenum sie angenommen hat. Offen bleibt, ob der Verband der Grund dafür war. Die Abgeordneten könnten die Idee schon vorher gehabt oder von anderen übernommen haben. Dass etwas zeitlich danach passiert, beweist noch keine Wirkung. Außerdem kann ein Verband nichts selbst durchsetzen.\n\n*„Die Schülerzeitungen konnten keinen Einfluss haben.“* Das stimmt auch nicht. Sie haben die Stelle schon vor der Anhörung öffentlich gefordert. Abgeordnete könnten das gelesen oder über die öffentliche Debatte davon erfahren haben. Ob das wirklich so war, belegen die Unterlagen nicht.\n\n*Wege:* Der Verband nimmt über die Anhörung im Ausschuss Einfluss, die Schülerzeitungen über die Öffentlichkeit (sie könnten auch Abgeordnete direkt anschreiben).\n\n*Wer durfte ändern:* Nur der Bundestag, weil er als gewähltes Parlament die Gesetze beschließt. Der Ausschuss hat die Änderung nur empfohlen (R), das Plenum hat sie beschlossen (P, dann K).\n\n*Prüffrage:* „Wie viel Platz und Personal braucht die gemeinsame Rückgabestelle, wer trägt die Kosten und wie wird das Pfand zwischen den Ständen abgerechnet, sodass auch eine kleine Schülerfirma mitmachen kann?“\n\n**C. Der fehlende Schritt**\n\nDer Bundestag muss den **Einspruch zurückgewiesen**, also den Bundesrat überstimmt haben. Dafür braucht er die Mehrheit seiner Mitglieder. Hatte der Bundesrat den Einspruch mit Zweidrittelmehrheit beschlossen, braucht er zwei Drittel der abgegebenen Stimmen, mindestens aber die Mehrheit der Mitglieder. Welcher Fall hier vorlag, steht nicht im Bericht.\n\n*Begründung:* Der Einspruch wurde nie zurückgenommen, trotzdem sagt Karte M, dass das Gesetz zustande gekommen ist. Das geht dann nur durch die Zurückweisung.\n\n*Art:* Es ist ein **Einspruchsgesetz**, weil der Bundesrat Einspruch eingelegt hat und das Gesetz ohne seine Zustimmung zustande gekommen ist. Bei einem Zustimmungsgesetz hätte ein Überstimmen nicht genügt, weil das Ja des Bundesrates nicht ersetzt werden kann. Ohne dieses Ja wäre es gescheitert.\n\n*Vermittlung:* Im Vermittlungsausschuss haben Mitglieder des Bundestages und des Bundesrates gemeinsam nach einer Lösung gesucht.\n\n**D. Ab wann gilt es?**\n\n*Aussage der Leiterin:* Sie ist falsch. Das Gesetz wurde am 6. Mai verkündet, gilt aber erst ab dem 1. Juli 2027. Das Fest am 18. Mai liegt davor, also besteht noch keine Pflicht. Freiwillig darf die Firma Mehrwegbecher anbieten.\n\n*Früherer Beginn am 7. Mai:*\n- **Abfall:** Bei den vielen Festen im Mai und Juni könnten weniger Einwegbecher im Müll landen. Wie viel weniger, hängt davon ab, ob die Leute Mehrweg wählen und die Becher zurückbringen, denn Einweg darf weiter verkauft werden.\n- **Preise:** Für den 18. Mai wären die Becher nur mit teurer Eillieferung zu bekommen. Diese Kosten müsste die Schülerfirma über höhere Getränkepreise wieder einnehmen.\n\n*Abwägung:* Für den früheren Beginn spricht der **Umweltschutz**. Dagegen sprechen **Planbarkeit** (Betroffene brauchen Zeit, sich umzustellen; elf Tage sind sehr knapp) und **Bezahlbarkeit**, damit sich alle beim Schulfest ein Getränk leisten können.\n\n*Urteil:* Der 7. Mai wäre nicht besser gewesen, der 1. Juli ist sinnvoller. Mir ist die Planbarkeit hier wichtiger, weil eine Pflicht, die man kaum rechtzeitig erfüllen kann, vor allem kleine Anbieter trifft. Der Nachteil ist, dass im Mai und Juni vermeidbarer Abfall entsteht.\n\n*Anders würde ich entscheiden,* wenn Mehrwegbecher bis zum 7. Mai ohne Aufpreis ausgeliehen werden könnten, zum Beispiel über einen Verleih der Stadt mit Spülservice. Dann fiele das Preisargument weg, und der Umweltschutz würde überwiegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nNach meiner Bewertung hast du die Aufgabe „Neue Regeln für Getränkebecher beim Schulfest“ geschafft, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Weg des Gesetzes** | 3/3 | Richtige Folge F–H–R–P–K–M–T–S–V, Lesungen und Unterschriften sauber erklärt, Bundesrat als erster Empfänger eines Regierungsentwurfs |\n| **B. Einfluss** | 3/3 | Beide Behauptungen widerlegt, Belegtes und Offenes getrennt, richtig begründet, wer beschließen durfte, brauchbare Prüffrage |\n| **C. Einspruch** | 3/3 | Zurückweisung aus dem nie zurückgenommenen Einspruch und Karte M erschlossen, beide Gesetzesarten unterschieden |\n| **D. Geltungsbeginn** | 3/3 | Verkündung und Inkrafttreten auseinandergehalten, beide Folgen erklärt, mit Werten abgewogen, Bedingung genannt |\n\n**Besonders gut:** In B hast du geschrieben, dass eine zeitliche Abfolge noch keine Wirkung beweist. In D hast du auch den Nachteil deiner eigenen Entscheidung benannt.\n\n**Vergleich mit der Musterlösung:**\n- In D begründet sie den späteren Beginn mit **Teilhabe**: Alle sollen sich Getränke leisten können. Das entspricht deiner Bezahlbarkeit. Auch das Gegenurteil für den Umweltschutz wäre bei guter Begründung voll gezählt worden.\n- Als Prüffrage schlägt sie vor, wie man lange Schlangen verhindert, wenn alle gleichzeitig ihre Becher zurückgeben. Deine Frage zu Platz, Personal und Kosten prüft den Plan genauso gut.\n\nAls Nächstes käme „Aufgaben und Organe eines Landes erklären“. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+      "expectedStateVersion": 80,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b5efb6b8-8f0c-5363-8377-e42ae1b72beb",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben und Organe eines Landes erklären\n\nVom Bund geht es jetzt in die Länder. Jedes Bundesland hat eine eigene Verfassung mit den Grundregeln für das Land.\n\n**Der Fall:** Jasmin wohnt in Bayern und baut gern kleine Maschinen. Abgeordnete wollen Werkstatttage an Schulen einführen, damit Jugendliche wie sie ausprobieren können, ob eine technische Ausbildung zu ihnen passt. Schulbildung ist vor allem Sache der Länder.\n\n**Auszüge aus der Bayerischen Verfassung**\n\n- **Art. 118 Abs. 1:** „Vor dem Gesetz sind alle gleich.“\n- **Art. 128 Abs. 1:** „Jeder Bewohner Bayerns hat Anspruch darauf, eine seinen erkennbaren Fähigkeiten und seiner inneren Berufung entsprechende Ausbildung zu erhalten.“\n- **Zu den Organen (sinngemäß zusammengefasst):** Der gewählte Landtag beschließt Gesetze. Der Ministerpräsident bildet mit den Ministerinnen und Ministern die Staatsregierung, die die Gesetze ausführt.\n\n**Probier es erst einmal selbst:**\n\n1. Was sichern die beiden Artikel Jasmin zu? Kann sie allein aus Art. 128 Werkstatttage verlangen?\n2. Wie müssten Landtag und Staatsregierung zusammenwirken, damit aus der Idee wirklich Werkstatttage werden?\n3. Angenommen, das Gesetz gilt: Alle aus Jasmins Klasse dürfen teilnehmen. Die Schule lehnt Jasmin wegen ihres Nachnamens ab. Welches Recht hilft ihr, und warum?\n\nDu kannst vieles vom Gesetzgebungsweg des Bundes übertragen, aber nicht alles. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20d702df-1eca-5a33-af43-15742072c118"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39a741ea-78ff-5c5e-9968-dfcb6cbae8c4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,1282 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "3bdad71f-952a-5f2a-a7c9-bfb73b189e97",
+ "label": "political-parties-today",
+ "title": "Parteien heute",
+ "taskId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+ "contentSha256": "sha256:277286660f30d972aadeafd1d2d6a561b56510edf1c5bd152f87a550ef203282",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:83a5e6eb0d66aecff74902803204fe9a228a47ab9e9f2197a52ba0c5e4aba506"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 22,
+  "sequence": [
+   "what-the-basic-law-protects",
+   "freedom-and-security",
+   "the-federal-constitutional-court",
+   "parliament-and-government",
+   "who-shapes-a-law",
+   "the-federation-and-the-federal-states",
+   "a-democracy-that-defends-itself",
+   "political-parties-today",
+   "from-votes-to-government",
+   "deciding-by-referendum",
+   "having-a-say-between-elections",
+   "who-speaks-for-the-people",
+   "the-role-of-a-free-press",
+   "politics-on-stage",
+   "political-debate-online",
+   "interest-groups-and-lobbying",
+   "the-common-good",
+   "a-controversial-law",
+   "how-the-eu-makes-rules",
+   "who-has-the-final-say",
+   "how-democratic-is-the-eu",
+   "a-wider-or-a-more-closely-integrated-eu"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 306,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-gk/manual/walk-manual-transcript-306.json",
+   "finalSha256": "sha256:b9655c5ef4c6f8382c975de70a5454533d220992f2c669182a574f902f5485e6",
+   "sha256": "sha256:22c676fd99c42e70e0675b703c604831fb7af5a7f8e44a4272d67a7b5307b1dd",
+   "bytes": 1294898,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 58,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 92,
+   "firstGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 91
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "747e9aed-170d-577e-a951-d76ced472718",
+     "completed": true,
+     "turn": 95,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+     "completed": true,
+     "turn": 100,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+     "completed": true,
+     "turn": 104,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 97,
+   "conversation": 15,
+   "stoppedAtGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 98,
+   "newLearningSession": true,
+   "resumedAtGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f26238901ec54d388bb56020b2e1e18e2417dd6a7144dd786933e2bb6deb0abd",
+    "rubricRevision": "sha256:47f408a76f6e7809ee8fd869b6cb3a759c9206480bc9b813ee473cb1bf861829",
+    "fingerprint": "sha256:d6c31a2d754a72e5a0ad9cc10661ab647bc219069a7721df2558e831f5ae116a",
+    "passedAt": "2027-01-01T11:45:03.521361Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 105,
+   "taskCoverage": 1,
+   "handedInTurn": 106,
+   "evaluatedInTurn": 106,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 106,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 106,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f26238901ec54d388bb56020b2e1e18e2417dd6a7144dd786933e2bb6deb0abd",
+    "rubricRevision": "sha256:47f408a76f6e7809ee8fd869b6cb3a759c9206480bc9b813ee473cb1bf861829",
+    "fingerprint": "sha256:d6c31a2d754a72e5a0ad9cc10661ab647bc219069a7721df2558e831f5ae116a",
+    "passedAt": "2027-01-01T11:45:03.521361Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5d336c20-70ac-5f22-b676-58d3493a4609",
+   "toTitle": "Wahlsysteme vergleichen",
+   "to": {
+    "block": "from-votes-to-government",
+    "unitId": "1c0be8a7-57d3-5954-acbd-2bd969d066be"
+   },
+   "turn": 107,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 91,
+   "goalId": "747e9aed-170d-577e-a951-d76ced472718",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 96,
+   "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 102,
+   "goalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 105,
+   "goalId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 107,
+   "goalId": "5d336c20-70ac-5f22-b676-58d3493a4609",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:41:07.607Z",
+   "endedAt": "2027-01-01T11:42:27.366Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:42:28.372Z",
+   "endedAt": "2027-01-01T11:45:31.028Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "747e9aed-170d-577e-a951-d76ced472718": "Aufgaben von Parteien untersuchen",
+  "20685a1a-f6a4-5147-b818-ba6deaf255b0": "Die Mitbestimmung in einer Partei beurteilen",
+  "0f3d97e7-6146-58f61-6a58-80d39276c1e8": "Parteiprogramme auf ihre Werte untersuchen",
+  "ab511a11-a74c-55df-bc19-30be5c5e9a47": "Familienpolitik in einem Parlament mit sechs Parteien",
+  "5d336c20-70ac-5f22-b676-58d3493a4609": "Wahlsysteme vergleichen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "2ab21624-7f19-5398-bbe7-e838330a0fad": "Die Bildung von Bundesregierung und EU-Kommission vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.9847,
+  "learnerUsd": 0.1698,
+  "totalUsd": 1.1545
+ },
+ "startedAt": "2027-01-01T11:41:07.607Z",
+ "finishedAt": "2027-01-01T11:45:31.028Z",
+ "transcript": [
+  {
+   "index": 91,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben von Parteien untersuchen\n\nWozu brauchen wir eigentlich Parteien? Dazu ein Fall aus einem erfundenen Modellland:\n\n> In vielen Betrieben beginnt die Arbeit, bevor der erste Zug ankommt. **Auszubildende** sammeln Unterschriften für einen früheren Zug. Auch ein **Krankenhaus** meldet, dass seine Beschäftigten den Frühdienst mit der Bahn kaum erreichen. Ein früherer Zug würde allerdings zusätzlich Geld kosten.\n>\n> Die Partei **„Liste Werft“** möchte etwas daraus machen.\n\n**Was kann eine Partei hier leisten, was die Unterschriftensammlung allein nicht leistet?** Überlege, wie es vom Anliegen bis zum tatsächlich fahrenden Zug kommen könnte.\n\nEine erste Idee in ein paar Sätzen reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "747e9aed-170d-577e-a951-d76ced472718",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f3d97e7-6146-58f61-6a58-80d39276c1e8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "747e9aed-170d-577e-a951-d76ced472718",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben von Parteien untersuchen\n\n**Wie kommt ein früherer Zug in den Fahrplan?**\n\nIm erfundenen Modellland beginnt in vielen Betrieben die Arbeit, bevor der erste Zug ankommt. Auszubildende sammeln deshalb Unterschriften. Auch ein Krankenhaus meldet, dass seine Beschäftigten den Frühdienst mit der Bahn kaum erreichen. Ein früherer Zug würde allerdings zusätzliches Geld kosten.\n\nUnterschriften allein ändern noch keinen Fahrplan. Hier kommen Parteien ins Spiel. An diesem Fall kannst du klären:\n\n- wie sie Anliegen bündeln und den Wählenden eine Alternative anbieten,\n- wie sie Personen für Ämter auswählen,\n- wie sie an der Regierungsbildung mitwirken,\n- und welche dieser Aufgaben schwieriger werden kann, wenn sich das Parteiensystem verändert.\n\n**Was glaubst du: Was müsste eine Partei alles tun, damit aus diesem Wunsch tatsächlich ein früherer Zug wird?**\n\nEine erste Vermutung in Stichworten reicht. Du kannst auch um eine Erklärung bitten. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir stattdessen kurz, was du bereits gelöst hast. Dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f3d97e7-6146-58f61-6a58-80d39276c1e8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "747e9aed-170d-577e-a951-d76ced472718",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Die Partei müsste das Anliegen aufgreifen, es ins Programm schreiben, Wählerstimmen dafür gewinnen und Leute in Ämter bringen, am besten in die Regierung oder eine Koalition. Dort muss sie dann eine Mehrheit und das Geld für den früheren Zug organisieren, weil ja auch andere Dinge bezahlt werden wollen.",
+   "coach": [
+    "Das ist ein guter Bogen vom Anliegen bis zur Umsetzung. Besonders wichtig ist dein letzter Punkt: Das Geld ist knapp, also muss die Partei ihr Vorhaben **gegen andere Ausgaben durchsetzen**. Drei Dinge lassen sich noch schärfen:\n\n- **Bündeln** heißt mehr als aufgreifen. Die Partei verbindet die Anliegen verschiedener Gruppen, etwa der Auszubildenden und der Krankenhausbeschäftigten, zu *einer* Forderung. Damit bietet sie eine **Alternative** zu anderen Parteien an, die zum Beispiel nur stark genutzte Strecken fördern wollen.\n- **Personen auswählen:** Die Mitglieder bestimmen, wer kandidiert. Ob diese Person ins Parlament kommt, entscheiden erst die Wählenden.\n- **Regieren:** In einer Koalition braucht die Partei einen Partner, der mitmachen *will*. Oft muss sie dafür Abstriche machen.\n\nJetzt probier es selbst an einem neuen Fall.\n\n### Eine Bücherei auf Rädern\n\nIm erfundenen Modellland haben mehrere Dörfer ihre Bücherei verloren. Eltern wünschen sich Bücher für Kinder. Ältere Menschen möchten Bücher in großer Schrift ausleihen. Die Partei **Forum Eichenweg** organisiert eine öffentliche Aussprache. Danach nimmt sie einen Bücherbus mit beiden Angeboten in ihr Programm auf. Die Mitglieder wählen einen Bibliothekar als Kandidaten für das Parlament.\n\nSitze im Parlament laut Wahlleitung (Modelldaten):\n\n| Wahljahr | Forum Eichenweg | Liste Quellenhof | Bündnis Feldrain | Liste Mühlenbach |\n|---|---|---|---|---|\n| 2011 | 31 | 23 | 18 | 0 |\n| 2021 | 35 | 19 | 10 | 8 |\n\nEine Regierung braucht mehr als die Hälfte der 72 Sitze. Die Liste Quellenhof lehnt in beiden Jahren eine Regierung mit dem Forum ab. Das Bündnis Feldrain ist in beiden Jahren dazu bereit. Die Liste Mühlenbach bietet dem Forum 2021 ebenfalls eine Zusammenarbeit an.\n\n**a)** Erkläre an zwei Handlungen des Forums, wie es politische Ziele entwickelt und eine Person für ein politisches Amt auswählt.\n\n**b)** Berechne für beide Jahre, mit welchen einzelnen Partnern das Forum eine Mehrheit erreichen könnte. Unterscheide dabei zwischen der Sitzzahl und der Bereitschaft zur Zusammenarbeit.\n\n**c)** Ein Journalist schreibt: „Jetzt gibt es mehr Parteien im Parlament. Also hat das Forum weniger Möglichkeiten, eine Regierung zu bilden.“ Prüfe seine Behauptung anhand deiner Ergebnisse.\n\n**d)** Die Liste Quellenhof wirbt im Wahlkampf für feste Ausleihstellen in den Dörfern. Erkläre aus Sicht der Wählenden, welche Wahl sie damit gegenüber dem Vorschlag des Forums haben.\n\nStichpunkte und kurze Rechnungen reichen. Du kannst alles auf einmal oder Teil für Teil schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Ziele entwickeln:** Das Forum organisiert eine öffentliche Aussprache, hört dort die Wünsche der Eltern (Kinderbücher) und der älteren Menschen (Großdruck) und bündelt sie zu einer Forderung im Programm: ein Bücherbus mit beiden Angeboten.\n- **Person auswählen:** Die Mitglieder wählen den Bibliothekar als Kandidaten. Ins Parlament kommt er damit noch nicht, das entscheiden die Wählenden.\n\n**b)** Es gibt 72 Sitze, die Hälfte ist 36, für eine Mehrheit braucht man also mindestens 37.\n\n| Partner | 2011 | 2021 | bereit? |\n|---|---|---|---|\n| Quellenhof | 31 + 23 = 54, Mehrheit | 35 + 19 = 54, Mehrheit | in beiden Jahren nein |\n| Feldrain | 31 + 18 = 49, Mehrheit | 35 + 10 = 45, Mehrheit | in beiden Jahren ja |\n| Mühlenbach | 31 + 0 = 31, keine Mehrheit | 35 + 8 = 43, Mehrheit | 2021 ja |\n\nKontrolle: Die Sitze ergeben 2011 31 + 23 + 18 = 72 und 2021 35 + 19 + 10 + 8 = 72.\n\nMöglich (Mehrheit **und** bereit) ist 2011 nur Feldrain, 2021 Feldrain oder Mühlenbach.\n\n**c)** Die Behauptung stimmt hier nicht. Es sind zwar 2021 vier statt drei Parteien im Parlament, aber das Forum hat zwei mögliche Partner statt nur einem. Das liegt auch daran, dass es selbst von 31 auf 35 Sitze gewachsen ist und die neue Partei zur Zusammenarbeit bereit ist. Allgemein kann man daraus aber nicht schließen, dass mehr Parteien die Regierungsbildung immer leichter machen. Das hängt von der Sitzverteilung und der Bereitschaft der Parteien ab.\n\n**d)** Die Wählenden können zwischen zwei Wegen wählen, wie die Dörfer wieder Bücher bekommen: Der Bücherbus des Forums kommt vermutlich in mehrere Dörfer, aber nur zu bestimmten Zeiten. Feste Ausleihstellen wären an einem Ort und vielleicht öfter offen, aber eventuell teurer oder nicht in jedem Dorf möglich. Das sind meine Annahmen, im Text steht dazu nichts. Wer wählt, kann also danach entscheiden, was besser zum eigenen Bedarf passt.",
+   "coach": [
+    "Alles richtig gelöst. Deine Rechnungen stimmen, und du trennst sauber zwischen „reicht rechnerisch“ und „will auch mitmachen“. Stark ist außerdem, dass du in c) nicht aus einem Fall eine allgemeine Regel machst und in d) deine Annahmen als solche kennzeichnest.\n\nEines fehlt noch: In der Bücherei hat der Wandel dem Forum die Regierungsbildung nicht erschwert. Schau dir deshalb noch einen Fall an.\n\n### Streit um das Krankenhaus\n\nIm Modellland will die Partei **Liste Hafen** das kleine Krankenhaus auf dem Land erhalten. So steht es in ihrem Programm, und dafür haben ihre Mitglieder auch eine Kandidatin aufgestellt.\n\nEine Regierung braucht mindestens 41 der 80 Sitze (Modelldaten):\n\n| Wahljahr | Liste Hafen | Bündnis Acker | Forum Brücke | Liste Windmühle |\n|---|---|---|---|---|\n| 2013 | 44 | 24 | 12 | 0 |\n| 2023 | 29 | 22 | 11 | 18 |\n\n2023 lehnt das Bündnis Acker eine Zusammenarbeit mit der Liste Hafen ab. Das Forum Brücke ist dazu bereit. Die Liste Windmühle ist nur dann bereit, wenn das kleine Krankenhaus zugunsten einer großen Klinik in der Stadt geschlossen wird.\n\n**Welche Aufgabe der Liste Hafen erschwert der Wandel von 2013 zu 2023? Begründe das mit den Sitzzahlen und den Angaben aus dem Fall, und erkläre, in welche Lage die Partei dadurch gerät.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Erschwert wird die Regierungsbildung**, also auch die Umsetzung des Programms.\n\n**Rechnung:** Für eine Mehrheit braucht es 41 von 80 Sitzen.\n- 2013: Die Liste Hafen hat 44 Sitze. Sie kann allein regieren und braucht keinen Partner.\n- 2023: Sie hat nur noch 29 Sitze, ihr fehlen also 12.\n\n| Partner 2023 | Sitze | Mehrheit? | bereit? |\n|---|---|---|---|\n| Acker | 29 + 22 = 51 | ja | nein |\n| Brücke | 29 + 11 = 40 | nein, 1 Sitz fehlt | ja |\n| Windmühle | 29 + 18 = 47 | ja | nur bei Schließung des Krankenhauses |\n\nAuch alle drei Listen Hafen, Brücke und Windmühle zusammen (58 Sitze) gehen nur, wenn die Bedingung der Windmühle erfüllt wird. Kontrolle: 29 + 22 + 11 + 18 = 80.\n\n**Lage der Partei:** Sie steckt in einem Zielkonflikt. Entweder sie geht mit der Windmühle in die Regierung und gibt dafür genau das Ziel auf, für das ihr Programm und ihre Kandidatin stehen. Oder sie bleibt beim Krankenhaus und hat dann mit den genannten Angaben keine Mehrheit. Dann müsste sie in die Opposition, eine Minderheitsregierung versuchen oder weiter verhandeln. Die anderen drei hätten zusammen 51 Sitze, aber ob sie miteinander wollen, steht nicht im Fall.\n\nProgramm aufstellen und Kandidatin auswählen kann die Partei weiterhin, das wird durch den Wandel laut Fall nicht schwerer.",
+   "coach": [
+    "Richtig, und gut begründet: Aus einer eigenen Mehrheit (44 Sitze) ist eine Lage geworden, in der die Liste Hafen einen Partner braucht. Keiner macht mit, ohne dass es rechnerisch oder inhaltlich hakt. Den Zielkonflikt der Partei hast du genau getroffen.\n\nEine kleine Korrektur: Eine **Minderheitsregierung** scheidet in diesem Fall aus, weil laut Aufgabe eine Regierung mindestens 41 Sitze braucht. In manchen echten politischen Systemen gibt es sie aber.\n\n**Das Lernziel „Aufgaben von Parteien untersuchen“ ist damit aus meiner Sicht erreicht und gespeichert.** Du hast gezeigt, wie Parteien Anliegen bündeln, Alternativen anbieten, Personen auswählen und an der Regierung mitwirken, und welche dieser Aufgaben ein Wandel des Parteiensystems erschweren kann.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema „Die Mitbestimmung in einer Partei beurteilen“ dran: Wie viel haben Mitglieder bei Programm und Kandidaturen wirklich zu sagen?\n\n**Möchtest du zuerst die Lernkarte wiederholen, direkt mit dem nächsten Thema weitermachen oder noch Fragen zum letzten klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "747e9aed-170d-577e-a951-d76ced472718",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "747e9aed-170d-577e-a951-d76ced472718",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "20685a1a-f6a4-5147-b818-ba6deaf255b0"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Mitbestimmung in einer Partei beurteilen\n\nBisher ging es darum, was Parteien nach außen leisten. Jetzt schauen wir hinein: **Wer entscheidet dort eigentlich?**\n\n**Der Fall (erfunden, spielt in Deutschland):** Lea möchte, dass ihre Partei für längere Öffnungszeiten von Jugendzentren eintritt. Außerdem will sie für die Bundestagswahl einen anderen Kandidaten vorschlagen als die Parteiführung.\n\n**Die Grundidee:** Parteien treffen eine Vorauswahl, welche Ziele und Personen überhaupt zur Wahl stehen. Deshalb verlangt Artikel 21 Absatz 1 Grundgesetz, dass ihre innere Ordnung demokratischen Grundsätzen entspricht. Die Mitglieder sollen mitentscheiden und die Führung kontrollieren können.\n\n**Die zwei Wege:**\n\n- **Programm:** Darüber beschließt der Parteitag, an dem Mitglieder oder von ihnen gewählte Vertreter (**Delegierte**) teilnehmen (§ 9 Absatz 3 Parteiengesetz). In Leas Partei darf jedes Mitglied einen **Antrag** stellen, also einen Vorschlag zur Abstimmung.\n- **Kandidatur:** Hier stimmen die berechtigten Mitglieder im Wahlkreis oder ihre Delegierten ab. § 21 Absatz 3 Bundeswahlgesetz sagt: „Die Bewerber und die Vertreter für die Vertreterversammlungen werden in geheimer Abstimmung gewählt. Jeder stimmberechtigte Teilnehmer der Versammlung ist hierbei vorschlagsberechtigt.“ Die Vorgeschlagenen bekommen angemessen Zeit, sich vorzustellen.\n\n**Der Haken:** Die Versammlung zur Kandidatenwahl beginnt an einem Werktag am frühen Nachmittag, weil der einzige große Saal abends belegt ist. Lea ist stimmberechtigt, muss aber arbeiten.\n\n**Deine erste Einschätzung: Alle Stimmen zählen gleich. Haben damit auch alle gleich viel Einfluss? Begründe an Leas Fall.**\n\nEin oder zwei Sätze reichen, und du kannst auch erst nachfragen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f3d97e7-6146-58f61-6a58-80d39276c1e8"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Aufgaben von Parteien untersuchen“ ist gespeichert, und beim nächsten Mal geht es mit Leas Fall und der Mitbestimmung in einer Partei weiter.\n\nZum Weitermachen startest du am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zuerst ein Angebot: In dieser Einheit ist **1 Lernkarte** fällig. Wenn du sie zuerst machen möchtest, sag einfach „Karten“. Sonst steigen wir direkt ein.\n\nDein aktives Lernziel: Die Mitbestimmung in einer Partei beurteilen\n\nDie Aufgaben von Parteien hast du schon untersucht. Jetzt geht es darum, wie viel die Mitglieder **innerhalb** einer Partei zu sagen haben.\n\n**Ein erfundener Fall aus Deutschland:** Lea möchte, dass ihre Partei für längere Öffnungszeiten von Jugendzentren eintritt. Außerdem will sie für die Bundestagswahl einen anderen Kandidaten vorschlagen als die Parteiführung.\n\n**Deine erste Idee:** Kann Lea beides in ihrer Partei zur Entscheidung bringen? Und was müsste dabei gelten, damit du das Verfahren fair findest?\n\nDu musst noch nichts sicher wissen. Wenn dir das Thema neu ist, sag „erklär mir das“, dann gehe ich es mit dir an Leas Fall durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f3d97e7-6146-58f61-6a58-80d39276c1e8"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Lea kann beides einbringen, zum Beispiel als Antrag beim Parteitag und als eigenen Vorschlag bei der Versammlung, die den Kandidaten aufstellt, auch wenn die Parteiführung jemand anderen will. Fair fände ich das, wenn alle Mitglieder rechtzeitig eingeladen werden, Anträge stellen und reden dürfen, geheim abgestimmt wird und die Mehrheit entscheidet, nicht der Vorstand allein.",
+   "coach": [
+    "Deine Vermutung stimmt, und du nennst schon wichtige Maßstäbe: rechtzeitige Einladung, Antrags- und Rederecht, geheime Abstimmung und Mehrheit statt Vorstandsentscheidung.\n\n**Zwei Ergänzungen:**\n\n- **Programm:** Darüber beschließt der Parteitag. Dort sitzen die Mitglieder selbst oder von ihnen gewählte **Delegierte**. Ob jedes Mitglied Anträge stellen darf, regelt die Satzung, also das Regelwerk der Partei. Bei Lea darf es das. Auch eine Minderheit muss ihren Vorschlag zur Diskussion stellen können.\n- **Kandidatur:** Hier entscheiden die zur Bundestagswahl berechtigten Mitglieder im Wahlkreis oder ihre Delegierten. § 21 Absatz 3 Bundeswahlgesetz sagt: *„Die Bewerber und die Vertreter für die Vertreterversammlungen werden in geheimer Abstimmung gewählt. Jeder stimmberechtigte Teilnehmer der Versammlung ist hierbei vorschlagsberechtigt.“* Alle Vorgeschlagenen müssen außerdem angemessen Zeit bekommen, sich und ihr Programm vorzustellen.\n\nNoch ein Gedanke: Gleiche Stimmen bedeuten nicht automatisch gleichen Einfluss. Wenn die Versammlung während Leas Arbeitszeit liegt, hat sie das Recht zwar auf dem Papier, kann es aber nicht nutzen.\n\n**Jetzt ein neuer Fall für dich: Ein Antrag aus dem kleinen Ortsverband**\n\nDie erfundene Partei Bündnis Lindenbogen in Deutschland hat mehrere Ortsverbände. Das sind die Gruppen der Partei in den einzelnen Orten.\n\nFür den Parteitag wählen die Mitglieder Delegierte. Jedes Mitglied darf einen Antrag zum Programm stellen. Der Vorstand, also die gewählte Leitung der Partei, fasst ähnliche Anträge zusammen. So bleibt mehr Zeit für die Aussprache. Die ursprünglichen Texte erhalten alle Delegierten. Auf Wunsch der Antragstellenden wird ein Vorschlag getrennt beraten und abgestimmt. Jede Stimme zählt gleich.\n\nEine kleine Gruppe will eine kostenlose Beratung für Menschen einrichten, die eine Wohnung suchen. Der Vorstand verbindet den Antrag mit einem Vorschlag für eine kostenpflichtige Beratung. Die Gruppe verlangt eine getrennte Abstimmung. Nach der Aussprache lehnt die Mehrheit ihren Antrag ab.\n\nBei einer anderen Versammlung wählen die im Wahlkreis zur Bundestagswahl berechtigten Mitglieder vor Ort ihren Kandidaten. Der Leiter lässt nur Vorschläge zu, die der Vorstand vorher gebilligt hat. Deshalb kann ein Mitglied eine weitere Bewerberin nicht zur Wahl stellen. Der einzige zugelassene Bewerber stellt sich und seine Ziele ausführlich vor. Die Wahl ist geheim.\n\n**a)** Erkläre, wie die kleine Gruppe die Entscheidung über das Programm beeinflussen konnte. Nenne den Schritt, der verhindert hat, dass ihr eigener Vorschlag in dem des Vorstands unterging.\n\n**b)** Prüfe die Aussage des Versammlungsleiters: „Die Wahl war geheim. Damit haben wir alle demokratischen Regeln für die Auswahl eingehalten.“ Nutze § 21 Absatz 3 Bundeswahlgesetz von oben.\n\n**c)** Beurteile, wie fair die Möglichkeiten zur Mitbestimmung in beiden Verfahren verteilt sind. Wäge beim Programm den Vorteil des Zusammenfassens gegen eine mögliche Gefahr ab. Schlage für die Wahl der kandidierenden Person eine konkrete Änderung vor.\n\nAntworte ruhig in deinen eigenen Worten. Wenn du bei einem Teil hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die kleine Gruppe konnte mitentscheiden, weil jedes Mitglied einen Programmantrag stellen darf. Ihr Vorschlag kam in die Aussprache, alle Delegierten hatten den ursprünglichen Text, und sie konnte für die kostenlose Beratung werben. Dass ihr Vorschlag nicht in dem des Vorstands unterging, lag an der **getrennten Beratung und Abstimmung**, die sie verlangt hat. Dass sie verloren hat, macht das Verfahren nicht unfair. Mitbestimmen heißt nicht, dass man sich durchsetzt.\n\n**b)** Die Aussage stimmt nicht. Die geheime Wahl erfüllt nur **eine** Vorgabe. Nach § 21 Abs. 3 ist aber auch jeder stimmberechtigte Teilnehmer der Versammlung vorschlagsberechtigt. Wenn der Leiter nur vom Vorstand gebilligte Vorschläge zulässt, wird dieses Recht verletzt. Außerdem müssen alle Vorgeschlagenen Zeit bekommen, sich vorzustellen. Die Bewerberin konnte das gar nicht, weil sie nicht zugelassen wurde. Dass der einzige Bewerber viel Zeit hatte, gleicht das nicht aus.\n\n**c)** **Programm:** Ich finde das Verfahren im Großen und Ganzen fair. Jedes Mitglied darf Anträge stellen, jede Stimme zählt gleich, und auf Wunsch wird getrennt abgestimmt. Das Zusammenfassen hat den Vorteil, dass mehr Zeit für die Aussprache bleibt. Die Gefahr ist, dass der Vorstand beim Zusammenfassen den Sinn verändert, so wie hier, wo „kostenlos“ mit „kostenpflichtig“ verbunden wurde, obwohl das eigentlich ein Gegensatz ist. Eine kleine Gruppe, die nicht merkt, dass sie eine Trennung verlangen muss, könnte untergehen. Der Vorteil überwiegt für mich nur, weil es die Originaltexte und die getrennte Abstimmung gibt. Ein Nachteil könnte noch sein, dass nicht jedes Mitglied selbst abstimmt, sondern nur die Delegierten. Ob kleine Ortsverbände dabei genug vertreten sind, steht im Fall nicht.\n\n**Kandidatur:** Das ist unfair verteilt, weil der Vorstand vorab bestimmt, wer überhaupt zur Wahl steht. Die Mitglieder können nur noch über diese Auswahl abstimmen. Meine Änderung: Jedes stimmberechtigte Mitglied kann in der Versammlung selbst jemanden vorschlagen, ohne dass der Vorstand das billigen muss. Alle Vorgeschlagenen bekommen gleich viel Redezeit, danach wird geheim gewählt. Weil die jetzige Wahl gegen die Regel verstoßen hat, müsste sie meiner Meinung nach auch wiederholt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Arbeit. **Du beherrschst „Die Mitbestimmung in einer Partei beurteilen“, und das ist gespeichert.**\n\n- **a)** Du hast Antragsrecht, Aussprache und getrennte Abstimmung richtig verknüpft und Mitentscheiden von Sich-Durchsetzen unterschieden. Ergänzen kannst du: Die Mitglieder wirken auch dadurch mit, dass sie die Delegierten selbst wählen.\n- **b)** Du hast erkannt, dass die geheime Wahl nur eine Vorgabe erfüllt und das Vorschlagsrecht verletzt wurde. Auch dein Punkt stimmt, dass die lange Vorstellung des einen Bewerbers das nicht ausgleicht.\n- **c)** Dein Urteil wägt gut ab, vor allem mit der Gefahr, dass sich beim Zusammenfassen der Sinn verändert. Deine Änderung setzt genau am Problem an. Ob die Wahl wiederholt werden muss, lässt sich mit dem Auszug aus der Lektion allein nicht entscheiden. Als Forderung ist es aber nachvollziehbar.\n\nIn dieser Einheit ist **1 Lernkarte** fällig, die ich dir zuerst anbieten würde. Danach käme **„Parteiprogramme auf ihre Werte untersuchen“**.\n\nMöchtest du so weitermachen, oder hast du noch Fragen zur Mitbestimmung in Parteien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f3d97e7-6146-58f61-6a58-80d39276c1e8"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann zuerst die eine fällige Lernkarte. Ich habe die Übung gestartet, bearbeite und bewerte die Karte bitte direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit **„Parteiprogramme auf ihre Werte untersuchen“** los. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 75,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parteiprogramme auf ihre Werte untersuchen\n\nBisher ging es darum, wie Mitglieder über ein Programm mitentscheiden. Jetzt schaust du, was in solchen Programmen steht und welche Vorstellung von Gerechtigkeit dahintersteckt.\n\n**Der Fall:** Eine günstige Wohnung ist frei. Eine Frau betreut seit Jahren ehrenamtlich die Jugendfeuerwehr und kann vorerst in ihrer Wohnung bleiben. Die Wohnung eines Mannes wird bald abgerissen, und er hat noch keine andere Unterkunft. Beide können sich die üblichen Mieten kaum leisten.\n\nIm erfundenen Modellland steht in Wahlprogrammen:\n\n- **Liste Brunnenplatz, 2008:** „Wer sich lange für andere eingesetzt hat, soll bei günstigen Wohnungen der Stadt Vorrang haben. Damit erkennen wir diesen Einsatz an.“\n- **Forum Waldhang, 2024:** „Wer unmittelbar vor dem Verlust seiner Unterkunft steht und keinen Ersatz hat, soll zuerst eine Wohnung bekommen. Die größte Not muss zuerst gelindert werden.“\n\n**Deine erste Idee:**\n\n1. Wer bekäme die Wohnung nach welchem Programm, und welche Vorstellung von Gerechtigkeit erkennst du jeweils? Belege sie mit ein paar Wörtern aus dem Text.\n2. Was könnte jede Regel für die beiden und für das Zusammenleben in der Stadt bewirken?\n\nMaßstäbe der Gerechtigkeit hast du schon kennengelernt, probier es also ruhig. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f3d97e7-6146-58f61-6a58-80d39276c1e8"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5d336c20-70ac-5f22-b676-58d3493a4609"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Bei der Liste Brunnenplatz bekäme die Frau die Wohnung, weil Leistung für die Gemeinschaft belohnt wird („lange für andere eingesetzt“, „Einsatz anerkennen“), beim Forum Waldhang der Mann, weil es nach Bedarf geht („größte Not zuerst“).\n2. Die erste Regel könnte Ehrenamt fördern, aber Menschen in akuter Not wie den Mann ohne Unterkunft lassen; die zweite schützt ihn vor Wohnungslosigkeit, doch die Frau und andere Engagierte könnten sich übergangen fühlen, weil ihr Einsatz dabei nicht zählt.",
+   "coach": [
+    "Das passt. Du hast beide Forderungen mit dem richtigen Maßstab verbunden (**Leistungs-** und **Bedarfsgerechtigkeit**), am Text belegt und bei jeder Regel einen Vorteil und einen Nachteil gesehen.\n\n**Was noch dazugehört, ist der soziale Frieden.** Er bedeutet, dass Gruppen Konflikte trotz unterschiedlicher Interessen ohne Gewalt und nach gemeinsamen Regeln austragen. Dafür hilft es, wenn Menschen eine Regel auch dann für vertretbar halten, wenn sie selbst zurückstehen müssen. Programme zeigen außerdem nur Absichten. Ob ein Vorschlag umgesetzt wird und wie die Betroffenen reagieren, bleibt offen.\n\n**Wende das jetzt auf einen neuen Fall an: Wer bekommt eine günstigere Busfahrkarte?**\n\nIm erfundenen Modellland steigen die Kosten für Fahrten zur Ausbildung. Zwei Wahlprogramme enthalten folgende Vorschläge. Alle Beträge sind Modelldaten.\n\n**Bündnis Kiesweg, 2010**\n„Alle Auszubildenden sollen monatlich 24 Euro für ihre Busfahrkarte erhalten. Jeder Ausbildungsplatz verdient die gleiche öffentliche Unterstützung.“\n\n**Liste Höhenblick, 2022**\n„Wir bezahlen den Teil des monatlichen Fahrpreises, der über 28 Euro liegt. Auch wer weit entfernt wohnt, soll bei der Wahl eines Ausbildungsplatzes die gleichen Chancen haben.“\n\nNora zahlt für die Fahrt zu ihrem Ausbildungsplatz monatlich 32 Euro. Malik zahlt 76 Euro. Beide müssen den Bus benutzen. Für beide stehen nur die genannten Fahrkarten zur Wahl.\n\n**a)** Arbeite für beide Parteien die Forderung und den Gerechtigkeitsmaßstab heraus. Belege jeden Maßstab mit einer Formulierung aus dem Programm.\n\n**b)** Berechne für beide Personen bei jedem Vorschlag die öffentliche Hilfe und den Betrag, den sie selbst zahlen müssten.\n\n**c)** Ein Leser behauptet: „Wenn am Ende beide gleich viel zahlen, muss die Partei das Geld gleich verteilt haben.“ Prüfe rückwärts an den Ergebnissen, welche Verteilungsregel zu gleichen eigenen Kosten führt.\n\n**d)** Beurteile, welcher Vorschlag eher zum sozialen Frieden beitragen könnte. Erkläre für jeden Vorschlag, warum eine der beiden Personen ihn anerkennen oder ablehnen könnte. Wäge die Gründe ab und nenne eine Bedingung, unter der sich dein Urteil ändern könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Bündnis Kiesweg** fordert 24 Euro im Monat für alle Auszubildenden. Der Maßstab ist **Gleichheit**, weil alle dasselbe bekommen: „Jeder Ausbildungsplatz verdient die gleiche öffentliche Unterstützung.“\n- **Liste Höhenblick** fordert, den Teil des Fahrpreises über 28 Euro zu bezahlen. Der Maßstab ist **Chancengerechtigkeit**: „Auch wer weit entfernt wohnt, soll … die gleichen Chancen haben.“ Es steckt auch etwas Bedarf drin, weil mehr bekommt, wer höhere Fahrtkosten hat. Das Einkommen wird aber nicht geprüft.\n\n**b)**\n\n| | Kiesweg: Hilfe / selbst | Höhenblick: Hilfe / selbst |\n|---|---|---|\n| Nora (32 €) | 24 € / 32 − 24 = **8 €** | 32 − 28 = **4 €** / **28 €** |\n| Malik (76 €) | 24 € / 76 − 24 = **52 €** | 76 − 28 = **48 €** / **28 €** |\n\nProbe: Hilfe plus eigener Betrag ergibt jeweils den Fahrpreis. Die öffentliche Hilfe für beide zusammen ist 48 € bei Kiesweg und 52 € bei Höhenblick.\n\n**c)** Die Behauptung ist falsch. Sollen beide am Ende gleich viel zahlen, muss die Hilfe „Fahrpreis minus gleicher Eigenanteil“ sein. Bei 28 € Eigenanteil sind das 4 € für Nora und 48 € für Malik, also sehr ungleich verteiltes Geld. Umgekehrt führt gleiches Geld (je 24 €) zu ungleichen Kosten: 8 € und 52 €. Der Preisunterschied von 44 € bleibt dann ganz bestehen.\n\n**d)**\n- **Kiesweg:** Nora könnte den Vorschlag anerkennen, weil alle gleich behandelt werden und sie nur 8 € zahlt. Malik könnte ihn ablehnen, weil er 52 € zahlt, nur weil sein Ausbildungsplatz weiter weg ist.\n- **Höhenblick:** Malik könnte ihn anerkennen, weil er statt 76 € nur 28 € zahlt. Nora könnte ihn ablehnen, weil sie nur 4 € Hilfe bekommt und 20 € mehr zahlt als bei Kiesweg.\n\n**Urteil:** Ich halte Höhenblick für eher friedensfördernd. Beide zahlen höchstens 28 €, und die Entfernung entscheidet nicht so stark darüber, welche Ausbildung man sich leisten kann. Nora muss zwar zurückstehen, kann die Regel aber nachvollziehen, weil sie auch für sie gelten würde, wenn ihr Weg teurer wäre. Dagegen spricht, dass sie viel weniger Geld bekommt und dass die Kosten bei vielen weiten Wegen stark steigen könnten.\n\n**Bedingung:** Mein Urteil könnte sich ändern, wenn Nora viel weniger verdient als Malik und sich 28 € kaum leisten kann. Dann wäre die Regel für sie nicht mehr fair. Es ist auch nur eine Einschätzung, weil man nicht weiß, wie die Betroffenen wirklich reagieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst, alle Rechnungen stimmen. **Du beherrschst „Parteiprogramme auf ihre Werte untersuchen“, und das ist gespeichert.**\n\n- **a)** Forderungen und Maßstäbe sind passend und belegt. Stark ist dein Hinweis, dass Höhenblick zwar auf höhere Kosten reagiert, aber das Einkommen nicht prüft.\n- **b)** Alle Werte sind richtig, und deine Probe sichert sie ab.\n- **c)** Du hast den Kern getroffen: Gleiche Eigenkosten verlangen ungleiche Hilfen. Eine kleine Ergänzung: Das gilt so nur, wenn jeder Fahrpreis mindestens 28 Euro beträgt. Wer weniger zahlt, läge auch beim eigenen Anteil darunter.\n- **d)** Du wägst die Sichtweisen beider ab, nennst ein Gegenargument und eine klare Bedingung. Auch die Vorsicht bei der Vorhersage ist richtig.\n\nAls Nächstes ist die Prüfung **„Familienpolitik in einem Parlament mit sechs Parteien“** vorgeschlagen. Sie läuft wie eine Klausur: Du bearbeitest sie ohne Hilfen und gibst einmal alles zusammen ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f3d97e7-6146-58f61-6a58-80d39276c1e8",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ab511a11-a74c-55df-bc19-30be5c5e9a47"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Familienpolitik in einem Parlament mit sechs Parteien\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie einmal vollständig zusammen ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise.\n\n---\n\n## Material zum erfundenen Modellland\n\nAlle Zahlen sind Modelldaten.\n\n### Aus dem Archiv der Liste Hafenring\n\n- **Meldung zur Eröffnung.** Die Familienministerin der Liste Hafenring hat den Vorschlag aus dem Wahlaufruf umgesetzt. Mit den vom Parlament bewilligten Mitteln hat sie eine Beratungsstelle zur Kinderbetreuung eingerichtet, die auch abends erreichbar ist.\n- **Protokoll der Mitgliederversammlung.** „Wir wählen den Sprecher der Elterngruppe als Kandidaten für das Parlament.“\n- **Wahlaufruf der Liste.** „Wir wollen eine Beratung zur Kinderbetreuung, die auch abends erreichbar ist. Das Forum Bergwald will stattdessen tagsüber direkt in den Betrieben beraten.“\n- **Notizen zum ersten Gespräch der Liste.** Eltern wünschen Hilfe bei der Suche nach Betreuung. Betriebe berichten, dass Beschäftigte mit wechselnden Arbeitszeiten tagsüber oft keine Beratung nutzen können.\n\n### Sitze laut Wahlleitung\n\nEine Regierung braucht die Unterstützung von mehr als der Hälfte der 108 Abgeordneten.\n\n| Wahljahr | Liste Hafenring | Forum Bergwald | Bündnis Sandweg | Liste Parktor | Forum Bachgrund | Liste Wiesenau |\n|---|---|---|---|---|---|---|\n| 1996 | 43 | 33 | 21 | 11 | 0 | 0 |\n| 2006 | 38 | 31 | 22 | 17 | 0 | 0 |\n| 2016 | 32 | 26 | 20 | 17 | 13 | 0 |\n| 2026 | 29 | 24 | 19 | 16 | 12 | 8 |\n\nFür die Zeit nach der Wahl 2026 erklärt die Liste Wiesenau, sie wolle mit Hafenring und Bergwald nur verhandeln, wenn die Kosten der Beratung begrenzt werden.\n\n### Entscheidungen der Liste Hafenring vor der Wahl 2026\n\nJedes Mitglied darf Programmanträge einreichen. Gewählte Delegierte erhalten alle Anträge und entscheiden nach einer Aussprache auf dem Parteitag.\n\nIm Wahlkreis dürfen alle stimmberechtigten Mitglieder bei der Versammlung Personen vorschlagen. Beide Bewerberinnen erhalten dort gleich viel Zeit für ihre Vorstellung. Die Mitglieder wählen geheim. Zuvor hat der Vorstand über den einzigen gemeinsamen Nachrichtenverteiler der Partei ausschließlich für seine Bewerberin geworben. Der anderen verweigert er den Zugang. Bei beiden Entscheidungen zählt jede abgegebene Stimme gleich.\n\n### Aus zwei Wahlprogrammen\n\nKindergeld ist eine regelmäßige staatliche Zahlung für Kinder.\n\n- **Liste Hafenring, 1996:** „Jedem Kind steht dieselbe Anerkennung zu. Wir wollen monatlich 105 Euro je Kind zahlen.“\n- **Forum Bergwald, 2026:** „Wo das Geld für das Nötigste fehlt, ist die Hilfe dringender. Wir wollen monatlich 165 Euro je Kind in Haushalten mit niedrigem Einkommen zahlen, sonst 45 Euro.“\n\nFür den Vergleich gelten beide Vorschläge unter heutigen Bedingungen im Modellland. Gleich viele Kinder gehören zu jeder Einkommensgruppe.\n\n---\n\n## Aufgaben\n\n**A.** Gehe von der Eröffnung zurück zum Wahlkampf. Welche Anliegen verband die Liste Hafenring mit der Abendberatung, und welche Wahl boten die beiden Parteien den Wählenden an? Erkläre, was das Protokoll über den Sprecher der Elterngruppe belegt und was über seinen Beitrag zur Beratungsstelle offenbleibt. Nenne außerdem die Entscheidung, die dem Parlament vorbehalten war.\n\n**B.** Nach der Wahl 2026 heißt es: „Selbst wenn alle Parteien miteinander regieren wollten, könnte keine Regierung aus nur zwei Parteien eine eigene Mehrheit erreichen.“ Prüfe die Behauptung rechnerisch. Nenne ein Parteienpaar, das bei einer früheren Wahl eine eigene Mehrheit hatte, und belege das mit den Sitzzahlen. Berechne die gemeinsame Sitzzahl von Hafenring, Bergwald und Wiesenau für 2026. Erkläre an Wiesenaus Bedingung, warum die Bildung einer Regierung für Hafenring und Bergwald jetzt schwieriger sein kann.\n\n**C.** Der Vorstand erklärt: „Bei beiden Entscheidungen zählt jede Stimme gleich. Deshalb sind auch die Chancen, Einfluss zu nehmen, bei beiden Verfahren fair verteilt.“ Erkläre für Programm und Kandidatur jeweils, wie Mitglieder Vorschläge einbringen und mitentscheiden. Beurteile die Erklärung des Vorstands. Wäge einen Vorteil der Beteiligung gegen den Vorsprung durch den einseitigen Zugang zum Verteiler ab. Schlage eine konkrete Änderung vor, die einen Nachteil verringert.\n\n**D.** Vergleiche die beiden Wahlprogramme zum Kindergeld. Arbeite jeweils die Forderung und die dahinterstehende Vorstellung von Gerechtigkeit heraus. Erkläre für beide Vorschläge die Folgen für beide Einkommensgruppen und je eine mögliche Wirkung auf den sozialen Frieden. Entscheide mit einer Abwägung der beiden Gerechtigkeitsvorstellungen, welchen Vorschlag das Parlament beschließen sollte. Berechne außerdem für jeden Vorschlag die monatliche Gesamtsumme für ein Paar aus je einem Kind beider Gruppen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 79
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5d336c20-70ac-5f22-b676-58d3493a4609"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Von der Eröffnung zurück zum Wahlkampf**\n\n- **Anliegen:** Eltern wünschen Hilfe bei der Suche nach Betreuung, und Beschäftigte mit wechselnden Arbeitszeiten können tagsüber oft keine Beratung nutzen. Darauf antwortet die Beratung, die auch abends erreichbar ist.\n- **Wahlangebot:** Die Liste Hafenring wollte eine auch abends erreichbare Beratung, das Forum Bergwald stattdessen eine Beratung tagsüber direkt in den Betrieben.\n- **Protokoll:** Es belegt, dass die Mitglieder den Sprecher der Elterngruppe als Kandidaten für das Parlament ausgewählt haben. Die Partei hat also Personen für ein Amt aufgestellt. Offen bleibt, ob er gewählt wurde und ob oder was er zur Beratungsstelle beigetragen hat.\n- **Parlament:** Ihm war die Bewilligung der Mittel vorbehalten. Die Ministerin hat mit diesem Geld die Stelle eingerichtet.\n\n**B. Mehrheiten**\n\nProbe: 29 + 24 + 19 + 16 + 12 + 8 = 108. Für eine Mehrheit braucht man mehr als 54, also **mindestens 55 Sitze**.\n\n- Das größte Paar 2026 ist Hafenring und Bergwald: 29 + 24 = **53**. Das reicht nicht, also erst recht kein kleineres Paar. **Die Behauptung stimmt.**\n- Früheres Paar mit Mehrheit: 2016 hatten Hafenring und Bergwald 32 + 26 = **58** Sitze.\n- 2026 mit Wiesenau: 29 + 24 + 8 = **61** Sitze.\n- Hafenring und Bergwald fehlen jetzt 2 Sitze, sie brauchen also mindestens einen dritten Partner. Wiesenau verhandelt nur, wenn die Kosten der Beratung begrenzt werden. Darüber müssen sich dann alle drei einigen, und Hafenring müsste vielleicht beim eigenen Vorhaben nachgeben, etwa bei den Abendzeiten. Unmöglich ist eine Regierung deshalb nicht: Auch mit Parktor (69) oder Bachgrund (65) gäbe es rechnerisch eine Mehrheit. Ob diese Parteien mitmachen, ist aber unbekannt.\n\n**C. Programm und Kandidatur**\n\n- **Programm:** Jedes Mitglied darf Anträge einreichen. Gewählte Delegierte bekommen alle Anträge und entscheiden nach einer Aussprache auf dem Parteitag. Die Mitglieder wirken also über ihre Anträge und die Wahl der Delegierten mit.\n- **Kandidatur:** Alle stimmberechtigten Mitglieder dürfen in der Versammlung Personen vorschlagen und wählen geheim. Beide Bewerberinnen haben dort gleich viel Vorstellungszeit.\n- **Urteil zur Erklärung des Vorstands:** Sie reicht nicht. Gleiches Stimmgewicht heißt nicht gleiche Chance, Einfluss zu nehmen. Beim Programm sehe ich im Material keine Benachteiligung. Bei der Kandidatur durfte aber nur eine Bewerberin über den einzigen gemeinsamen Verteiler werben, und zwar durch den Vorstand.\n- **Abwägung:** Ein großer Vorteil ist, dass alle vorschlagen dürfen und die andere Bewerberin sich in der Versammlung gleich lang vorstellen kann, bevor geheim gewählt wird. Der Vorsprung durch den Verteiler wiegt trotzdem schwer: Die Werbung kommt vorher, kann Meinungen schon festlegen und erreicht auch Mitglieder, die sich daraufhin erst entscheiden zu kommen. Die gleiche Redezeit gleicht das nur teilweise aus. Deshalb finde ich die Chancen bei der Kandidatur nicht fair verteilt. Ob es das Ergebnis verändert hat, weiß man nicht.\n- **Änderung:** Beide Bewerberinnen dürfen über den Verteiler gleich oft, gleich lang und zum gleichen Zeitpunkt eine Vorstellung verschicken. Der Vorstand wirbt dort nicht einseitig.\n\n**D. Kindergeld**\n\n- **Hafenring:** 105 € je Kind für alle. Dahinter steht **Gleichheit**: „Jedem Kind steht dieselbe Anerkennung zu.“\n- **Bergwald:** 165 € je Kind bei niedrigem Einkommen, sonst 45 €. Dahinter steht **Bedarfsgerechtigkeit**: „Wo das Geld für das Nötigste fehlt, ist die Hilfe dringender.“\n\nGesamtsumme für ein Paar aus je einem Kind beider Gruppen:\n\n| | niedriges Einkommen | sonstiges Einkommen | Summe |\n|---|---|---|---|\n| Hafenring | 105 € | 105 € | 105 + 105 = **210 €** |\n| Bergwald | 165 € | 45 € | 165 + 45 = **210 €** |\n\nBeide kosten bei gleich großen Gruppen also gleich viel, sie verteilen nur anders. Bei Bergwald bekommen Haushalte mit niedrigem Einkommen 60 € mehr und die anderen 60 € weniger als bei Hafenring.\n\n- **Hafenring, Folgen:** Beide Gruppen bekommen 105 € je Kind. Haushalten mit wenig Geld fehlen im Vergleich 60 €, die anderen erhalten 60 € mehr. Für den sozialen Frieden kann helfen, dass alle gleich anerkannt werden und niemand eine Einkommensprüfung braucht. Ärmere Familien könnten es aber ungerecht finden, dass Familien, die das Geld weniger brauchen, genauso viel bekommen.\n- **Bergwald, Folgen:** Ärmere Familien können das Nötigste eher bezahlen, die anderen bekommen deutlich weniger. Das kann Spannungen durch Armut verringern. Familien knapp über der Einkommensgrenze könnten sich aber benachteiligt fühlen, weil sie 120 € weniger je Kind bekommen als Familien knapp darunter.\n\n**Entscheidung:** Das Parlament sollte **Bergwald** beschließen. Gleiche Anerkennung für jedes Kind ist ein gutes Argument, aber gleiches Geld hilft nicht gleich viel, wenn die Ausgangslage verschieden ist. Bei gleicher Gesamtsumme finde ich es wichtiger, dass es dort ankommt, wo das Nötigste fehlt. Auch die anderen Kinder gehen mit 45 € nicht leer aus. Mein Urteil könnte sich ändern, wenn viele Familien knapp über der Grenze selbst kaum zurechtkommen oder wenn viele Anspruchsberechtigte wegen der Einkommensprüfung die 165 € nicht beantragen. Dann bräuchte es mindestens einen gleitenden Übergang.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung ist damit gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n**A: 3 / 3 (Von der Eröffnung zum Wahlkampf)**\nDu hast die Wünsche der Eltern und die Arbeitszeiten mit dem Wahlangebot verbunden und beide Alternativen genannt. Du hast sauber getrennt, was das Protokoll belegt (die Auswahl als Kandidat) und was offenbleibt (sein Beitrag). Auch die Bewilligung der Mittel durch das Parlament stimmt.\n\n**B: 3 / 3 (Mehrheiten)**\nDie Rechnungen stimmen: 55 Sitze sind nötig, das stärkste Paar hat 53, mit Wiesenau sind es 61. Die Musterlösung nutzt als früheres Beispiel 1996 mit 76 Sitzen. Dein Beispiel 2016 mit 58 ist genauso richtig. Gut ist, dass du aus genügend Sitzen nicht auf eine sichere Einigung schließt.\n\n**C: 3 / 3 (Programm und Kandidatur)**\nDu hast beide Verfahren erklärt, den Vorteil der Beteiligung gegen den Vorsprung abgewogen und eine konkrete Änderung vorgeschlagen. Auch die Musterlösung hält die Kandidatur für unfair. Ein milderes Urteil wäre mit guter Begründung ebenfalls möglich gewesen. Dass einige sich wegen der Werbung erst zum Kommen entscheiden, ist eine Vermutung, die das Material nicht belegt. Für die Bewertung ändert das nichts.\n\n**D: 3 / 3 (Kindergeld)**\nGleichheit und Bedarf sind richtig zugeordnet, die Summen von je 210 Euro stimmen, und du hast die Folgen für beide Gruppen und den sozialen Frieden erklärt. Die Musterlösung entscheidet sich wie du für das Forum, lässt aber das Gegenteil gelten. Deine Bedingungen zur Einkommensgrenze und zu nicht gestellten Anträgen gehen sogar darüber hinaus.\n\nAls Nächstes ist **„Wahlsysteme vergleichen“** vorgeschlagen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+      "expectedStateVersion": 79,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ab511a11-a74c-55df-bc19-30be5c5e9a47",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5d336c20-70ac-5f22-b676-58d3493a4609"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wahlsysteme vergleichen\n\nIm Fall Lindenbogen und bei Hafenring ging es darum, wie Parteien entscheiden und welche Mehrheiten es im Parlament gibt. Jetzt geht es darum, wie aus **denselben Stimmen** ganz unterschiedliche Sitze werden können.\n\n**Ein Rätsel:** Im Modellland gibt es 6 Wahlkreise und 6 Sitze. Jede Person hat eine Stimme, die zugleich für eine Person und deren Partei zählt. Alle Zahlen sind Modelldaten.\n\n| Wahlkreise | Liste Talgrund | Liste Hangweg | Liste Hochfeld |\n|---|---|---|---|\n| Jeder der ersten 4 | 36 | 30 | 24 |\n| Jeder der letzten 2 | 18 | 30 | 42 |\n\nDie Liste Hangweg bekommt insgesamt ein Drittel aller Stimmen. **Kann es sein, dass sie trotzdem keinen einzigen Sitz erhält?**\n\nDie zwei Regeln:\n\n- **Relative Mehrheitswahl:** In jedem Wahlkreis bekommt allein die Person mit den meisten Stimmen den Sitz.\n- **Verhältniswahl:** Alle 6 Sitze werden nach den landesweiten Stimmenanteilen verteilt, hier ohne Mindestgrenze.\n\n**Dein Versuch:** Wie viele Sitze bekommt jede Liste nach der einen und nach der anderen Regel? Und welche Regel findest du auf den ersten Blick gerechter?\n\nWenn du lieber zuerst ein vorgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5d336c20-70ac-5f22-b676-58d3493a4609",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5d336c20-70ac-5f22-b676-58d3493a4609",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ab21624-7f19-5398-bbe7-e838330a0fad"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5d336c20-70ac-5f22-b676-58d3493a4609",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d336c20-70ac-5f22-b676-58d3493a4609",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 7.2
+   }
+  }
+ ]
+}

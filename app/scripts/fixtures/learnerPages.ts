@@ -5,6 +5,7 @@ import type { CourseWish } from '../../src/utils/courseWish'
 import { wishOf } from '../../src/utils/courseWish'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../../src/utils/curriculumDisplay'
 import { CURRENT_TERMS_VERSION } from '../../src/utils/legalTermsVersion'
+import { schoolSubjectTitle } from '../../src/utils/publicLearningMap'
 import { startViteTestServer } from '../viteTestServer'
 import { CourseBackend, follow, MATHS, PHYSICS } from './courseBackend'
 
@@ -46,6 +47,7 @@ export const alternativeLandscape = {
   title: 'Realschule Mathematik (DE)',
   schoolType: 'Realschule',
 }
+export const secondAlternative = { ...alternativeLandscape, curriculumId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', filename: 'franzoesisch.json', subject: 'Französisch', title: 'Realschule Französisch (DE)' }
 /** What the existing learner has set up: several subjects with a level each. */
 const existingCourse: CourseWish = {
   curriculumId: CANONICAL_GYMNASIUM_ROOT_ID,
@@ -53,32 +55,51 @@ const existingCourse: CourseWish = {
   stage: 'SekII', jurisdiction: 'DE-HE', durationModel: 'G9',
 }
 const otherCourse: CourseWish = { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, subjects: [{ id: MATHS, profile: 'GK' }], stage: 'SekII', jurisdiction: 'DE-NW', durationModel: 'G9' }
-const courseNames = (course: CourseWish) => [course.jurisdiction, course.durationModel, course.stage, ...(course.subjects ?? []).map(({ id, profile }) => `${id === MATHS ? 'Mathematik' : id === PHYSICS ? 'Physik' : id} ${profile}`)].join(' ')
+const courseNames = (course: CourseWish) => [course.jurisdiction, course.durationModel, course.stage, ...(course.subjects ?? []).flatMap(({ id, profile }) => [schoolSubjectTitle(id, 'de') ?? id, profile ?? []].flat())].join(' ')
 
-interface StoredLearner { curriculumId: string; backend: CourseBackend }
+/** A learner with the setup of the selected curriculum and those of the others, the last one that was left at the end. */
+interface StoredLearner { curriculumId: string; backend: CourseBackend; kept: Map<string, CourseBackend> }
+const newLearner = (curriculumId: string, backend = new CourseBackend()): StoredLearner => ({ curriculumId, backend, kept: new Map() })
+/** A setup of the Gymnasium, as far as `course` says it. */
+export const schoolOf = (course: Omit<CourseWish, 'curriculumId'>, asksMore = false) => {
+  const backend = new CourseBackend(asksMore)
+  follow(backend, { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, ...course })
+  return backend
+}
+const TITLES: Record<string, string> = { [CANONICAL_GYMNASIUM_ROOT_ID]: landscape.title, [alternativeLandscape.curriculumId]: alternativeLandscape.title, [secondAlternative.curriculumId]: secondAlternative.title, [LINEAR_ALGEBRA]: 'Lineare Algebra' }
+
+type Failure = 'fail' | 'lost'
 
 export const installApi = async (page: Page) => {
-  const existing: StoredLearner = { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, backend: new CourseBackend() }
-  follow(existing.backend, existingCourse)
-  const other: StoredLearner = { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, backend: new CourseBackend() }
-  follow(other.backend, otherCourse)
   const learners = new Map<string, StoredLearner>([
-    [existingLearnerId, existing],
-    [otherLearnerId, other],
-    [incompleteLearnerId, { curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, backend: new CourseBackend() }],
+    [existingLearnerId, newLearner(CANONICAL_GYMNASIUM_ROOT_ID, schoolOf(existingCourse))],
+    [otherLearnerId, newLearner(CANONICAL_GYMNASIUM_ROOT_ID, schoolOf(otherCourse))],
+    [incompleteLearnerId, newLearner(CANONICAL_GYMNASIUM_ROOT_ID)],
   ])
   const metrics = {
     learners,
-    /** Holds a call back, or lets it fail. A call is named like „POST learners“, „GET learner“ or „PUT curriculum“. */
-    before: undefined as ((call: string) => Promise<'fail' | void> | 'fail' | void) | undefined,
+    /**
+     * Holds a call back, or lets it fail: it never arrives, or the server takes it and only the answer is lost. A call is named like
+     * „POST learners“, „GET learner“ or „PUT curriculum“.
+     */
+    before: undefined as ((call: string) => Promise<Failure | void> | Failure | void) | undefined,
     /** The server takes another curriculum and still names the old one. */
     keepsCurriculum: false,
     /** New learners are asked one more question that only the general editor knows. */
     asksMore: false,
+    /** Curricula that have left the catalogue since they were set up. */
+    gone: [] as string[],
     /** The stored course of a learner in words. */
     course: (id: string) => {
       const learner = learners.get(id)
       return learner?.curriculumId === CANONICAL_GYMNASIUM_ROOT_ID ? courseNames(wishOf(learner.backend.plan(), learner.curriculumId)) : learner?.curriculumId ?? ''
+    },
+    /** Another device: the learner selects a curriculum there, or sets one up anew. */
+    elsewhere: (id: string, curriculumId: string, setup?: CourseBackend) => {
+      const { curriculumId: selected, backend, kept } = learners.get(id)!
+      if (selected !== curriculumId && selected) kept.set(selected, backend)
+      learners.set(id, { curriculumId, backend: setup ?? kept.get(curriculumId) ?? new CourseBackend(), kept })
+      kept.delete(curriculumId)
     },
     landscapeRequests: 0,
     createRequests: 0,
@@ -96,10 +117,11 @@ export const installApi = async (page: Page) => {
     const request = route.request()
     const method = request.method()
     const path = new URL(request.url()).pathname
+    let failure: Failure | void = undefined
     const respond = (body: unknown) => route.fulfill({
-      status: 200,
+      status: failure ? 503 : 200,
       contentType: 'application/json',
-      body: JSON.stringify(body),
+      body: JSON.stringify(failure ? {} : body),
     })
     const absent = () => route.fulfill({
       status: 404,
@@ -108,20 +130,21 @@ export const installApi = async (page: Page) => {
     })
 
     const [, learnerId = '', call = ''] = /^\/api\/ui\/learners\/([^/]+)(?:\/(.+))?$/u.exec(path) ?? []
-    if (await metrics.before?.(`${method} ${learnerId ? call || 'learner' : path.replace('/api/ui/', '')}`) === 'fail') {
-      await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
+    failure = await metrics.before?.(`${method} ${learnerId ? call || 'learner' : path.replace('/api/ui/', '')}`)
+    if (failure === 'fail') {
+      await respond({})
       return
     }
     if (path === '/api/ui/landscapes' && method === 'GET') {
       metrics.landscapeRequests += 1
-      await respond({ summaries: [landscape, alternativeLandscape] })
+      await respond({ summaries: [landscape, alternativeLandscape, secondAlternative] })
       return
     }
     if (path === '/api/ui/learners' && method === 'POST') {
       const id = generatedLearnerIds[metrics.createRequests]
       assert(id, 'the page creates no more IDs than the learner asks for')
       metrics.createRequests += 1
-      learners.set(id, { curriculumId: '', backend: new CourseBackend(metrics.asksMore) })
+      learners.set(id, newLearner('', new CourseBackend(metrics.asksMore)))
       // Keep ID creation observably asynchronous so the browser contract must
       // wait for the backend-created value instead of relying on local timing.
       await new Promise(resolve => setTimeout(resolve, 75))
@@ -134,11 +157,16 @@ export const installApi = async (page: Page) => {
       return
     }
     const school = learner.curriculumId === CANONICAL_GYMNASIUM_ROOT_ID
-    const plan = () => school ? learner.backend.plan() : {
-      ...new CourseBackend().plan(), stage: 'COMPLETE', stageId: null, groupId: null, options: [], displayOptions: [], navigationOptions: [], currentRewindId: null,
+    const planOf = (curriculumId: string, backend: CourseBackend) => curriculumId === CANONICAL_GYMNASIUM_ROOT_ID ? backend.plan() : {
+      ...new CourseBackend().plan(), stageId: null, groupId: null, options: [], displayOptions: [], navigationOptions: [], currentRewindId: null,
+      ...(metrics.gone.includes(curriculumId) ? { stage: 'INVALID', problemCode: 'personalization-root-unknown' } : { stage: 'COMPLETE' }),
     }
+    const plan = () => planOf(learner.curriculumId, learner.backend)
     if (!call && method === 'GET') {
       await respond({ selectedCurriculum: learner.curriculumId || null })
+    } else if (call === 'kept-curricula' && method === 'GET') {
+      await respond([...learner.kept].reverse().flatMap(([curriculumId, backend]) => metrics.gone.includes(curriculumId) ? []
+        : { curriculumId, title: TITLES[curriculumId], titleEn: null, plan: planOf(curriculumId, backend) }))
     } else if (call === 'personalization-plan' && method === 'GET') {
       await respond(plan())
     } else if (call === 'personalization-options' && method === 'POST') {
@@ -153,11 +181,16 @@ export const installApi = async (page: Page) => {
       const body = request.postDataJSON() as { curriculumId?: string }
       assert(body.curriculumId, 'the curriculum update carries a curriculumId')
       metrics.curriculumSaveRequests += 1
-      // The server keeps one setup. Another curriculum takes it away.
-      if (body.curriculumId !== learner.curriculumId && !metrics.keepsCurriculum) learners.set(learnerId, { curriculumId: body.curriculumId, backend: new CourseBackend(metrics.asksMore) })
+      // The server keeps what has been set up and brings back the setup of the new curriculum.
+      const { curriculumId, backend, kept } = learner
+      if (body.curriculumId !== curriculumId && !metrics.keepsCurriculum) {
+        if (curriculumId && (!school || backend.given.length)) kept.set(curriculumId, backend)
+        learners.set(learnerId, { curriculumId: body.curriculumId, backend: kept.get(body.curriculumId) ?? new CourseBackend(metrics.asksMore), kept })
+        kept.delete(body.curriculumId)
+      }
       await respond({ status: 'updated' })
     } else if (call === 'state' && method === 'GET') {
-      await respond({ curriculum: { title: learner.curriculumId === alternativeLandscape.curriculumId ? alternativeLandscape.title : landscape.title }, activeGoal: { title: 'Lineare Funktionen erkennen' } })
+      await respond({ curriculum: { title: TITLES[learner.curriculumId] }, activeGoal: { title: 'Lineare Funktionen erkennen' } })
     } else if (call === 'resume' && method === 'POST') {
       metrics.resumeRequests += 1
       await respond({ lastActivityAt: '2026-08-13T08:00:00Z', scheduledDeletionAt: '2027-08-13T08:00:00Z' })

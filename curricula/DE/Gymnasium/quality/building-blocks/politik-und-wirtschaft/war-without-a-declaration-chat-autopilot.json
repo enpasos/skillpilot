@@ -1,0 +1,784 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "9a7f1fd9-9f99-504a-b674-6ece1243c2f6",
+ "label": "war-without-a-declaration",
+ "title": "Krieg ohne Kriegserklärung",
+ "taskId": "447b7379-796b-558e-9987-4b896e505322",
+ "contentSha256": "sha256:2520c605e59a59da05200f0945dca4fcf2745d42cc9ef91e3ed4f55415cedc82",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 99,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-99.json",
+   "finalSha256": "sha256:dc824a2266ea33155862629b5d7ef4941610ed5f35ecd061c78c08211b92a26d",
+   "sha256": "sha256:541049dd4b4eaa7aaf6a9f1375e07ca187f62691fcee9bcec55dfc35a565d7b5",
+   "bytes": 442771,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+   "chosenBy": "backend",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "447b7379-796b-558e-9987-4b896e505322",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f64038dec160f673c59ea9079b724c48e948cdaf2bb3fce0044f1c5cf38cf7a6",
+    "rubricRevision": "sha256:a8749cb111eff54bc279a9b4780c5c4d0d7cdacc55143014be017f214bdfb696",
+    "fingerprint": "sha256:4dd67bdd6579ff7c6d477d686a023ea55cd92618ff6029b0a4f4a8fc4820ba15",
+    "passedAt": "2027-01-01T12:03:21.241406Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f64038dec160f673c59ea9079b724c48e948cdaf2bb3fce0044f1c5cf38cf7a6",
+    "rubricRevision": "sha256:a8749cb111eff54bc279a9b4780c5c4d0d7cdacc55143014be017f214bdfb696",
+    "fingerprint": "sha256:4dd67bdd6579ff7c6d477d686a023ea55cd92618ff6029b0a4f4a8fc4820ba15",
+    "passedAt": "2027-01-01T12:03:21.241406Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+   "toTitle": "Verfassungstext und Wirklichkeit vergleichen",
+   "to": {
+    "block": "human-rights-and-cultural-diversity",
+    "unitId": "1c7c4186-3e35-5551-9c3d-0d7aa9617490"
+   },
+   "turn": 29,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "447b7379-796b-558e-9987-4b896e505322",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:00:46.622Z",
+   "endedAt": "2027-01-01T12:01:42.982Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:01:44.059Z",
+   "endedAt": "2027-01-01T12:03:29.014Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "782721f7-e074-594dc-20be-7d5191a12923": "Hybride Maßnahmen einordnen",
+  "72597e90-ee5c-5f89f-1c56-032ff8c00a62": "Widerstandskraft und vernetzte Sicherheit beurteilen",
+  "447b7379-796b-558e-9987-4b896e505322": "Ein Tag am Inselhafen",
+  "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf": "Verfassungstext und Wirklichkeit vergleichen",
+  "2cc5325e-e2bf-5d0a-8e44-192531e3a329": "Die Räumungszüge von Maren"
+ },
+ "cost": {
+  "coachUsd": 0.6001,
+  "learnerUsd": 0.1437,
+  "totalUsd": 0.7438
+ },
+ "startedAt": "2027-01-01T12:00:46.622Z",
+ "finishedAt": "2027-01-01T12:03:29.014Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gefahr und Schutzverantwortung**\n\n- **Zuordnung:** Der Plan ist vor allem eine **ethnische Säuberung**, weil alle Angehörigen einer ethnischen Minderheit wegen ihrer Zugehörigkeit ihre Wohngebiete verlassen sollen. Weil das planmäßig, mit Zwang und völkerrechtswidrig geschieht, droht außerdem ein Verbrechen gegen die Menschlichkeit.\n- **Maren nach der Warnung:** Maren trägt zuerst die Verantwortung für seine Bevölkerung. Die Regierung hätte den Plan aufgeben, die Sonderzüge stoppen und vorbeugend gegen Verantwortliche vorgehen müssen. Stattdessen bestätigt sie den Plan.\n- **Staatengemeinschaft nach der Warnung:** Sie sollte vorbeugen, unterstützen und über die UN friedliche Mittel einsetzen, zum Beispiel Verhandlungen, diplomatischen Druck, Beobachter oder Sanktionen.\n- **Bedingung 1, friedliche Mittel reichen nicht:** erfüllt, denn Verhandlungen und Hilfslieferungen stoppen die Transporte nicht, und der Sicherheitsrat hält nichtmilitärische Maßnahmen für unzureichend.\n- **Bedingung 2, offenkundiges Versagen beim Schutz:** erfüllt, denn die Regierung schützt nicht nur nicht, sondern organisiert die Vertreibung selbst.\n- **Rechtscharakter:** Das Gipfeldokument ist eine Resolution der Generalversammlung, also eine politische Selbstverpflichtung und **nicht rechtlich bindend**. Es erlaubt allein keine Gewalt. Dafür braucht es den Sicherheitsrat nach der Charta.\n\n**B. Busse und Einsatz**\n\n- **Behauptung:** Sie ist falsch. Der Rat hat nach Art. 39 eine Friedensbedrohung festgestellt und kann nach Art. 42 militärische Maßnahmen erlauben. Erlaubt hat er aber **ausschließlich**, die Transporte **an den Bahnhöfen** zu verhindern. Das Ziel, Vertreibung zu verhindern, erweitert den Auftrag nicht. Für Gewalt gegen Busse in den Wohngebieten bräuchte es einen neuen Beschluss.\n- **Entscheidung:** Das Bündnis sollte den Einsatz übernehmen, aber streng im Rahmen des Mandats.\n- **Zeitgewinn:** Werden die wenigen Bahnhöfe vor der nächsten Abfahrt gesichert, fallen die Züge aus. Die Betroffenen gewinnen Zeit, etwa für neue Verhandlungen oder einen weiteren Beschluss. Wie viel, hängt davon ab, wie schnell die Behörden genug Busse, Fahrer und Personal organisieren und einsetzen können. Geht das sofort, ist der Gewinn sehr klein.\n- **Missbrauchsgefahr:** Der führende Bündnisstaat fordert öffentlich den Sturz der Regierung. Er könnte den Schutzauftrag als Vorwand nutzen, um über die Bahnhöfe hinaus einen Regimewechsel zu betreiben.\n- **Abwägung:** Der Schutz ist begrenzt und wegen der Busse unsicher. Er verhindert aber eine unmittelbar bevorstehende, schwere Vertreibung. Die Missbrauchsgefahr ist ernst, lässt sich jedoch begrenzen. Deshalb bin ich für den Einsatz.\n- **Maßnahme:** Der Sicherheitsrat verlangt regelmäßige Berichte mit unabhängigen Beobachtern und befristet das Mandat, sodass es nur durch neuen Beschluss verlängert wird.\n\n**C. Der Inspektor**\n\nMerkmale nach Art. 7:\n- **Handlung:** Er zwingt selbst Menschen in die Züge, also zwangsweise Überführung. Dass die Lager in Maren liegen, schadet nicht, weil kein Grenzübertritt verlangt ist.\n- **Zwang:** Androhung von Haft.\n- **Rechtmäßiger Aufenthalt, keine völkerrechtliche Erlaubnis:** beides steht im Fall.\n- **Ausgedehnter oder systematischer Angriff auf Zivilbevölkerung:** zahlreiche Städte, viele Taten, staatlicher Plan gegen eine ganze Minderheit.\n- **Kenntnis:** Er kennt den Plan.\n\nErgebnis: Die Merkmale eines Verbrechens gegen die Menschlichkeit sind erfüllt.\n\nZuständigkeit:\n- Nötig ist eine **Verweisung durch den Sicherheitsrat** nach Kapitel VII.\n- Eine Verweisung durch einen Vertragsstaat oder eigene Ermittlungen der Anklagebehörde genügen nicht, weil dafür Tatortstaat oder Staatsangehörigkeit passen müssten. Beides ist Maren, das weder Vertragsstaat ist noch anerkannt hat. Auch eine richterliche Genehmigung ersetzt diese Verbindung nicht.\n- Der beschriebene Ratsbeschluss **genügt nicht**. Er erlaubt ausschließlich den Militäreinsatz an den Bahnhöfen und verweist die Lage nicht an den IStGH. Es braucht einen zusätzlichen Beschluss, den jedes ständige Mitglied durch ein Veto verhindern kann.\n\n**D. Art. 17 und Durchsetzung**\n\n- **Ermittlungen in Maren:** Sie sind zwar ernsthaft und richten sich gegen dieselbe Person, aber nicht wegen desselben Verhaltens. Private Nutzung von Bahngeldern ist etwas anderes als Vertreibung. Sie sperren den Fall also nicht. Er ist ausreichend schwer und wegen der Vertreibung ermittelt niemand, deshalb ist er **zulässig**.\n- **Art. 89:** Falen ist Vertragsstaat, das Ersuchen ist ordnungsgemäß und es gibt keine rechtlichen Hindernisse. Falen **muss** festnehmen und überstellen. Die Rücksicht auf Maren ist ein politischer Grund und kein Rechtfertigungsgrund. Die Weigerung verletzt die Pflicht.\n- **Chance:** Der Haftbefehl bleibt bestehen und jeder Vertragsstaat muss einem Ersuchen folgen. Der Inspektor kann deshalb schlechter reisen und muss dauerhaft mit einer Festnahme rechnen.\n- **Grenze:** Der IStGH hat keine eigene Polizei. Verweigert Falen die Festnahme, kann das Gericht ihn nicht selbst holen und in seiner Abwesenheit auch nicht den Prozess führen. Es kann die Pflichtverletzung feststellen und sie an die Versammlung der Vertragsstaaten bzw. bei einer Ratsverweisung an den Sicherheitsrat weitergeben. Ob daraus Druck entsteht, ist eine politische Frage.\n- **Gesamturteil:** Die internationale Strafjustiz reicht rechtlich weit, praktisch aber nur so weit, wie Staaten mitmachen. In diesem Fall bleibt der Inspektor vorerst unbestraft. Wirkungslos ist das Verfahren trotzdem nicht, weil der Vorwurf offiziell bestehen bleibt und er später noch festgenommen werden kann.\n- **Umstand, der die Überstellung wahrscheinlicher macht:** Ein Regierungswechsel in Falen oder in Maren, durch den die Rücksicht wegfällt. Auch deutlicher Druck anderer Vertragsstaaten auf Falen würde helfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Die Prüfung ist aus meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Schutzverantwortung | 3/3 | Du ordnest ethnische Säuberung begründet zu und trennst Marens Pflicht von der Rolle der Staatengemeinschaft. Beide Bedingungen sind am Fall belegt, und der nicht bindende Charakter des Gipfeldokuments ist genannt. |\n| **B** Mandat und Einsatz | 3/3 | Du hältst die räumliche Grenze des Mandats ein, erkennst, dass der Zeitgewinn vom Wechsel zu Bussen abhängt, und wägst ihn gegen die Gefahr eines Regimewechsels ab. Deine Maßnahme ist konkret. |\n| **C** Inspektor und Zuständigkeit | 3/3 | Alle Merkmale von Artikel 7 sind belegt. Du erschließt die Ratsverweisung, begründest, warum die anderen Wege ausscheiden, und trennst sie vom Militärbeschluss. |\n| **D** Vorrang und Durchsetzung | 3/3 | Du unterscheidest „dieselbe Person“ von „demselben Verhalten“, stellst den Verstoß gegen Artikel 89 fest und wägst Chance und Grenze ab. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Auch das Nein zum Einsatz wäre vertretbar gewesen. Wenn die Behörden sofort alles auf Busse verlagern können, gibt es keinen Aufschub, und die Missbrauchsgefahr wiegt schwerer. Als Schutzmaßnahme nennt die Musterlösung eine unabhängige Leitung, die Einsätze außerhalb der Bahnhöfe untersagt.\n- **D:** Als Chance hebt sie auch hervor, dass der IStGH die Vertreibung verfolgen kann, **obwohl Marens Justiz es nicht tut**. Das ist ein gutes zusätzliches Argument für dein Gesamturteil.\n\nAls Nächstes käme **„Hybride Maßnahmen einordnen“**: Wie erkennt man, ob hinter Druck, Täuschung und Angriffen derselbe Akteur steckt, und wann ist das ein bewaffneter Konflikt?\n\n**Ist es okay, dorthin weiterzugehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2cc5325e-e2bf-5d0a-8e44-192531e3a329",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hybride Maßnahmen einordnen\n\nDazu ein Fall: In einem Modellland soll eine Brücke über den Grenzfluss gebaut werden. Kurz vor der Abstimmung im Parlament passieren zwei Dinge:\n\n- Ein Baustoffhändler kündigt an, keinen Zement mehr zu liefern, falls das Parlament zustimmt.\n- Ein gefälschtes Gutachten macht die Runde. Angeblich würde die Brücke beim ersten Hochwasser einstürzen.\n\nSteckt dahinter ein gemeinsamer Plan oder nur Zufall? **Was würdest du herausfinden wollen, um das zu entscheiden, und warum wäre gerade das ein starker Beleg?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Fall. Und falls du schon einmal daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72597e90-ee5c-5f89f-1c56-032ff8c00a62"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Ich würde herausfinden wollen, ob der Baustoffhändler und die Urheber des gefälschten Gutachtens miteinander verbunden sind, also etwa dieselben Auftraggeber oder Geldgeber haben oder sich abgesprochen haben. Das wäre ein starker Beleg, weil der gleiche Zeitpunkt allein auch Zufall sein kann, eine nachweisbare Absprache oder Steuerung aber auf einen gemeinsamen Plan mit demselben Ziel (die Brücke verhindern) hindeutet.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du trennst richtig zwischen dem **gleichen Zeitpunkt**, der Zufall sein kann, und einer **nachweisbaren Verbindung**.\n\nEine Feinheit zur Gewichtung: Ein gemeinsamer Geldgeber zeigt zunächst nur, dass beide Beziehungen zu ihm haben, nicht, dass er *diese beiden Aktionen* gesteuert hat. Viel schwerer wiegt etwa ein nachweislich echter Auftrag an beide, der Lieferstopp und Gutachten vorab beschreibt.\n\nJetzt kannst du das an einem neuen Fall selbst anwenden:\n\n**Wer will den Rundfunk zum Schweigen bringen?**\n\nIn einem erfundenen Modellland verlangt eine bewaffnete Gruppe, dass die Regierung ihr die Leitung des öffentlichen Rundfunks überlässt. Seit mehreren Monaten kämpfen ihre Einheiten fast täglich mit der Armee um die Sendestationen. Mehrere Stationen sind schwer beschädigt. Die Gruppenführung teilt den Einheiten Einsatzorte zu und kann sie zurückrufen.\n\nNun fallen die Rechner der Redaktion durch einen absichtlichen Eingriff aus. Gleichzeitig erhalten viele Menschen eine gefälschte Nachricht im Namen der Redaktion. Darin steht, die Redaktion habe ihre Arbeit auf Dauer eingestellt. Viele schalten das Radio nicht mehr ein.\n\nDie Gruppenführung begrüßt beide Vorfälle öffentlich. Eine unabhängige Untersuchung bestätigt, dass die Fälschung auf ihre Weisung verschickt wurde. Zum Eingriff in die Rechner findet sich nur eine Spur zu einem gemieteten Rechner im Ausland. Wer ihn gemietet hat, ist unbekannt.\n\n**a)** Unterscheide bei den beiden neuen Vorfällen jeweils die Maßnahme und ihre Wirkung. Erkläre, wie beide zusammen dem Ziel der Gruppe dienen könnten.\n\n**b)** Eine Reporterin sagt: „Die Gruppe hat beides begrüßt. Damit steht fest, dass sie beides angeordnet hat.“ Prüfe ihre Aussage. Gewichte dabei die Ergebnisse der Untersuchung.\n\nDanach geht es darum, ob hier auch ein bewaffneter Konflikt vorliegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Maßnahmen und Wirkungen**\n\n1. **Eingriff in die Rechner**\n   - Maßnahme: Die Rechner der Redaktion werden absichtlich lahmgelegt (digitaler Angriff oder Sabotage).\n   - Wirkung: Die Redaktion kann nicht oder nur eingeschränkt arbeiten und senden.\n\n2. **Gefälschte Nachricht**\n   - Maßnahme: Im Namen der Redaktion wird eine Falschmeldung verschickt, sie habe ihre Arbeit dauerhaft eingestellt (Desinformation).\n   - Wirkung: Viele glauben das und schalten das Radio nicht mehr ein.\n\nZusammen können sie dem Ziel der Gruppe dienen, weil der Rundfunk von zwei Seiten geschwächt wird: Der Eingriff stört das Senden, die Fälschung nimmt ihm das Publikum. Außerdem kann der Ausfall die Fälschung glaubwürdiger machen, und die Redaktion kann sie schwerer richtigstellen. Das erhöht den Druck auf die Regierung, der Gruppe die Leitung zu überlassen. Auch die Kämpfe um die Sendestationen zielen in diese Richtung.\n\n**b) Aussage der Reporterin**\n\nSo stimmt sie nicht. Dass die Gruppe beides begrüßt, zeigt nur, dass ihr die Vorfälle gelegen kommen. Man kann auch etwas gutheißen, das andere getan haben, oder sich damit nachträglich stark darstellen wollen.\n\n- **Fälschung:** Die Weisung der Gruppenführung ist durch die unabhängige Untersuchung bestätigt. Das ist ein starker Beleg, er trägt die Zurechnung auch ohne das Begrüßen.\n- **Rechnereingriff:** Es gibt nur eine Spur zu einem gemieteten Rechner im Ausland, und der Mieter ist unbekannt. Damit ist offen, wer dahintersteckt. Das gemeinsame Ziel und der gleiche Zeitpunkt sind Indizien, aber kein Nachweis. Die Weisung zur Fälschung lässt sich auch nicht einfach auf den Eingriff übertragen.\n\nUm das zu klären, bräuchte man zum Beispiel einen Zahlungsbeleg oder Zugangsdaten, die den gemieteten Rechner mit der Gruppe verbinden, oder einen Befehl, der den Eingriff beschreibt.",
+   "coach": [
+    "Beides ist stark und vollständig begründet. In a) trennst du Maßnahme und Wirkung sauber und erklärst das Zusammenspiel, auch dass der Ausfall die Richtigstellung erschwert. In b) gewichtest du richtig: Das Begrüßen ist schwach, die bestätigte Weisung stark, und sie lässt sich **nicht** auf den Rechnereingriff übertragen.\n\nJetzt zur zweiten Frage, im selben Fall:\n\n**c)** Begründe mit den Angaben zu den Kämpfen, ob ein **nichtinternationaler bewaffneter Konflikt** vorliegt. Erkläre, welche Bedeutung die Spur ins Ausland für diese Einordnung hat.\n\n**d)** Ändere **nur die Angaben zu den Kämpfen** so, dass die Organisation der Gruppe weiterhin belegt ist, die Angaben zur Gewalt aber für diese Einordnung nicht mehr reichen.\n\nVersuch es zuerst mit den Kriterien, die du für richtig hältst. Wenn sie dir noch nicht geläufig sind, erkläre ich sie dir kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c) Liegt ein nichtinternationaler bewaffneter Konflikt vor?**\n\nIch prüfe zwei Kriterien: Die Gruppe muss ausreichend organisiert sein, und die Gewalt muss eine gewisse Intensität erreichen, also über vereinzelte Unruhen oder Anschläge hinausgehen.\n\n- **Organisation:** Die Gruppenführung teilt den Einheiten Einsatzorte zu und kann sie zurückrufen. Das spricht für eine Führungs- und Befehlsstruktur.\n- **Intensität:** Die Kämpfe dauern seit mehreren Monaten an, finden fast täglich statt, die Armee ist eingesetzt und mehrere Stationen sind schwer beschädigt. Die Gewalt ist also anhaltend und erheblich.\n\n**Ergebnis:** Ja, es liegt ein nichtinternationaler bewaffneter Konflikt zwischen der Regierung und der bewaffneten Gruppe vor.\n\n**Spur ins Ausland:** Sie ändert daran nichts. Ein gemieteter Rechner im Ausland heißt nicht, dass ein anderer Staat beteiligt ist, zumal der Mieter unbekannt ist. International würde der Konflikt erst, wenn ein anderer Staat selbst Waffengewalt gegen das Land einsetzt oder die Gruppe so stark steuert, dass ihm ihr Handeln zugerechnet werden kann. Dafür gibt es hier keinen Beleg.\n\n**d) Geänderte Angaben zu den Kämpfen**\n\n„Einmal kam es an einer Sendestation zu einem kurzen Schusswechsel zwischen einer Einheit der Gruppe und der Armee. Danach gab es keine weiteren Kämpfe, und an der Station entstand nur geringer Schaden.“\n\nDie Führung teilt weiterhin Einsatzorte zu und kann Einheiten zurückrufen, die Organisation bleibt also belegt. Ein einzelner kurzer Vorfall ohne größere Folgen reicht aber für die Intensität nicht aus. Dann läge kein bewaffneter Konflikt vor, und der Vorfall wäre vor allem nach dem innerstaatlichen Recht und den Menschenrechten zu beurteilen.",
+   "coach": [
+    "Sehr gut gelöst. In c) hast du Organisation und Intensität getrennt mit den Angaben belegt und richtig erkannt, dass ein gemieteter Rechner im Ausland noch keine Beteiligung eines fremden Staates zeigt. In d) hast du gezielt nur die Gewalt verändert, sodass die Organisation belegt bleibt.\n\n**„Hybride Maßnahmen einordnen“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes käme **„Widerstandskraft und vernetzte Sicherheit beurteilen“**: Wie gut erkennen Staat und Gesellschaft eine Gefahr, und wie gut können sie ihre Folgen auffangen? Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "782721f7-e074-594dc-20be-7d5191a12923",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Widerstandskraft und vernetzte Sicherheit beurteilen\n\nEs geht darum, ob eine Gefahr rechtzeitig erkannt wird und wie gut Staat und Gesellschaft ihre Folgen auffangen können. Steig mit diesem erfundenen Fall ein:\n\n> In einer Stadt fällt im Winter das Heizwerk aus. Die Reparatur dauert voraussichtlich bis zum Morgen. Die Stadt hat bisher nur mit dem Heizwerk gesprochen und eine beheizte Sporthalle geöffnet. Am Abend sind dort noch viele Plätze frei.\n\n**Reicht die Hilfe damit aus? Wen oder was müsste die Stadt noch einbeziehen, und warum?**\n\nEine erste Vermutung genügt. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon an diesem Lernziel gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, freie Plätze in der Halle heißen noch nicht, dass alle versorgt sind, denn manche Menschen (z. B. Pflegebedürftige oder Alleinlebende ohne Auto) erfahren vielleicht nichts davon oder kommen gar nicht hin. Die Stadt sollte deshalb auch Pflegedienste, Hilfsorganisationen, Feuerwehr, Energie- und Verkehrsbetriebe und die Nachbarschaft einbeziehen, um diese Menschen zu finden, zu informieren und zu transportieren.",
+   "coach": [
+    "Gute Vermutung. Du trennst richtig zwischen **Hilfe anbieten** und **Hilfe erreicht die Menschen**, und du nennst zwei Hürden: fehlende Information und fehlender Transport.\n\nEin Schritt fehlt noch. Viele Stellen einzuladen reicht nicht, sie müssen ihr Wissen auch zusammenführen. Bei einer **gemeinsamen Lagebewertung** klären sie, wem welcher Schaden droht, wie wahrscheinlich er ist und wie schnell Hilfe nötig wird. Der Pflegedienst weiß etwa, wer keine Treppen steigen kann, der Fahrdienst, welche Fahrzeuge dafür taugen. **Resilienz** (Widerstandskraft) fragt dann, ob wichtige Aufgaben während der Störung weiter erfüllt werden können, ob man sich danach erholt und wo die Grenzen liegen.\n\nProbier das jetzt selbst an einem neuen Fall aus.\n\n### Zwei Ausgabestellen für Trinkwasser\n\nIn einer erfundenen Gemeinde ist das Leitungswasser vorübergehend ungenießbar. Alle Zahlen sind Modelldaten.\n\nDas Wasserwerk erwartet, dass die Störung zwei Tage dauert. Die Gemeinde braucht für die betroffenen Menschen täglich 1 800 Liter Trinkwasser. Ihr Lager enthält 2 400 Liter. Die Feuerwehr kann täglich 1 200 Liter an einer Schule ausgeben. Ein Sportverein kann täglich 900 Liter am Sportplatz verteilen. Beide holen das Wasser aus demselben Lager. Alle Betroffenen können beide Ausgabestellen erreichen.\n\nDie Bürgermeisterin kennt den Tagesbedarf und die Angaben der Feuerwehr und des Vereins. Sie meldet: „Wir können jeden Tag mehr Wasser ausgeben, als wir brauchen.“ Das Wasserwerk hat seine Schätzung zur Dauer bisher nur der Lagerleiterin mitgeteilt.\n\nEin Betrieb kann am Morgen des zweiten Tages einmalig 1 200 Liter liefern. Die Gemeinde muss die Lieferung am ersten Tag bestellen. Der Verein bietet außerdem an, in den Wohnstraßen über die Ausgabestellen zu informieren.\n\n**a)** Berechne, wie viel Wasser beide Stellen zusammen täglich ausgeben könnten. Prüfe die Meldung der Bürgermeisterin für die gesamte Dauer der Störung.\n\n**b)** Gehe vom drohenden Engpass aus rückwärts. Welche Angaben hätten welche Stellen vor der Meldung zusammenführen müssen? Erkläre, welche Entscheidung dadurch rechtzeitig möglich wird.\n\n**c)** Beurteile, wie weit die Gemeinde und der Verein gemeinsam die Versorgung sichern können, wenn der Betrieb wie vereinbart liefert. Erkläre den eigenen Beitrag des Vereins und nenne eine Grenze, falls die Störung länger dauert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Rechnung**\n\n- Ausgabe pro Tag: 1 200 l + 900 l = 2 100 l, der Bedarf ist 1 800 l.\n- Bedarf für zwei Tage: 2 · 1 800 l = 3 600 l, im Lager sind aber nur 2 400 l.\n- Tag 1: 2 400 − 1 800 = 600 l Rest.\n- Tag 2: 600 − 1 800 = −1 200 l, also fehlen 1 200 l.\n\nDie Meldung stimmt nicht für die gesamte Dauer. Die Stellen *könnten* zwar täglich 300 l mehr ausgeben als nötig, aber beide schöpfen aus demselben Lager. Ohne Nachschub reicht es nur für Tag 1.\n\n**b) Rückwärts vom Engpass**\n\nAm zweiten Tag fehlen 1 200 l. Um das vorher zu sehen, hätte man zusammenführen müssen:\n\n- Wasserwerk: Die Störung dauert voraussichtlich zwei Tage.\n- Lagerleiterin: Es sind 2 400 l da, und beide Stellen greifen auf diesen Vorrat zu.\n- Gemeinde bzw. Bürgermeisterin: Der Bedarf ist 1 800 l pro Tag.\n- Feuerwehr und Verein: wie viel sie ausgeben können.\n- Lieferbetrieb: 1 200 l sind möglich, müssen aber am ersten Tag bestellt werden.\n\nDie Lagerleiterin kennt schon die Dauer, die Bürgermeisterin aber offenbar nicht. Mit allen Angaben zusammen kann die Gemeinde noch am ersten Tag die Lieferung bestellen. Am zweiten Tag wäre es dafür zu spät.\n\n**c) Urteil**\n\nMit der Lieferung sind am zweiten Tag 600 + 1 200 = 1 800 l da, also genau der Bedarf. Die zwei Tage sind damit gesichert, aber ohne jede Reserve.\n\nDer Verein wird auch wirklich gebraucht: Die Feuerwehr schafft allein nur 1 200 l, es müssen also mindestens 600 l über den Sportplatz laufen. Außerdem informiert der Verein in den Wohnstraßen, damit die Leute wissen, wo es Wasser gibt. So kommt das Angebot auch bei ihnen an, und sie können sich besser auf beide Stellen verteilen.\n\nGrenze: Dauert die Störung einen dritten Tag, ist das Lager leer und es fehlen 1 800 l. Die Lieferung war nur einmalig zugesagt, und die freie Ausgabekapazität hilft ohne Wasser nichts. Deshalb sollte die Gemeinde schon früh beim Wasserwerk nachfragen, ob die Schätzung noch gilt, und weiteren Nachschub klären.\n\nMeine Einschätzung setzt voraus, dass die Lieferung pünktlich kommt und niemand mehr verbraucht als eingeplant. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst: **Das Lernziel „Widerstandskraft und vernetzte Sicherheit beurteilen“ ist geschafft und gespeichert.**\n\n- **Rechnung:** Du hast Ausgabekapazität und Vorrat klar getrennt. Daran scheitert die Meldung der Bürgermeisterin: 2 100 Liter Kapazität pro Tag helfen nichts, wenn für zwei Tage 1 200 Liter Wasser fehlen.\n- **Lagebewertung:** Du hast gezeigt, wer was weiß und welche Entscheidung davon abhängt, nämlich die Bestellung noch am ersten Tag.\n- **Urteil:** Du hast den Beitrag des Vereins begründet und die Grenzen benannt: keine Reserve, ein ungedeckter dritter Tag und die Annahmen zu Lieferung und Verbrauch.\n\nAls Nächstes steht **„Ein Tag am Inselhafen“** an. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und einmal vollständig abgibst.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72597e90-ee5c-5f89f-1c56-032ff8c00a62",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "447b7379-796b-558e-9987-4b896e505322",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "447b7379-796b-558e-9987-4b896e505322",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Tag am Inselhafen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Abgabe ab.\n\n---\n\n### Material zum erfundenen Küstenstaat\n\nAlle Zahlen sind Modelldaten.\n\nMorgen entscheidet das Parlament, ob die Marine den Inselhafen mitnutzen darf. Heute stellt ein Eingriff ins Rechnernetz der Bahn die Signale auf Halt. Kein Zug fährt zum Festland. Eine gefälschte Meldung im Namen des Fährbetriebs verkündet, alle Fähren fielen aus. Viele Reisende meiden den Anleger. Gleichzeitig durchtrennt ein Frachter mit seinem Anker ein Datenkabel. Auf der Insel fällt der Mobilfunk aus.\n\nZwei private Teams bestätigen, einen nachweislich echten Auftrag desselben Büros ausgeführt zu haben. Er nennt den Signalstopp, den genauen Wortlaut der Fälschung und das Ziel, die Zustimmung im Parlament zu verhindern. Beide Teams nutzten Rechner, die im Nachbarstaat standen. Der Kapitän meldet einen technischen Defekt am Anker. Die Untersuchung läuft.\n\nUnbekannte ohne Abzeichen beschießen kurz einen Armeeposten des Küstenstaats an der Grenze. Weitere Kämpfe gibt es nicht.\n\n### Protokoll des städtischen Krisenstabs\n\nDer Krisenstab und der Fährbetrieb kennen den Zugausfall. Am Anleger zählen sie 36 Wartende für 120 freie Plätze der nächsten Fähre. Sie erwarten freie Plätze bei der Abfahrt.\n\nDie Bahn zählt gleichzeitig am Bahnhof weitere 156 Reisende, die diese Fähre nehmen wollen, sie aber für gestrichen halten. Zu Fuß könnten sie die Fähre noch erreichen. Der Krisenstab hat die Bahn bisher nicht befragt.\n\n### Zwei Pläne für den Bahnhof\n\nDie Reisenden warten auf dem Bahnhofsvorplatz und in der Wartehalle. Sie müssen spätestens in einer halben Stunde aufbrechen, um die Fähre zu erreichen. Die Stadt kann sofort einen der beiden Pläne umsetzen.\n\n- **Lautsprecher:** Ein städtisches Fahrzeug gibt die Berichtigung binnen Minuten auf dem ganzen Vorplatz durch. In der Wartehalle ist die Durchsage kaum zu hören.\n- **Persönliche Ansprache:** Die Stadt gibt die geprüfte Berichtigung an einen Inselverein. Seine Mitglieder können innerhalb einer Stunde alle Wartenden auf dem Vorplatz und in der Halle persönlich ansprechen und Fragen beantworten.\n\n---\n\n### Aufgaben\n\n**A.** Beurteile, wie weit die drei Störungen am Hafen als gemeinsame hybride Aktion des Nachbarstaats gelten können. Unterscheide beim Signalstopp und bei der Fälschung jeweils Maßnahme und unmittelbare Wirkung. Erkläre, wie beide dem politischen Ziel dienen könnten. Gewichte die Belege für eine gemeinsame Steuerung der drei Störungen und für einen staatlichen Auftrag. Nenne zum Kabel eine andere Erklärung, die noch geprüft werden muss.\n\n**B.** Ein Abgeordneter sagt zum Beschuss: „Ohne Kriegserklärung und nach einem so kurzen Vorfall kann hier in keinem Fall ein bewaffneter Konflikt vorliegen.“ Prüfe seine Aussage anhand der Auffassung des Internationalen Komitees vom Roten Kreuz (IKRK) und der Kriterien für einen nichtinternationalen bewaffneten Konflikt. Begründe, was sich bisher feststellen lässt. Welcher einzelne Befund über die Schützen würde nach Auffassung des IKRK einen internationalen bewaffneten Konflikt belegen? Nenne auch den fachlichen Einwand gegen diese Auffassung bei einem kurzen Grenzzwischenfall.\n\n**C.** Gehe von der Erwartung freier Plätze rückwärts. Erkläre, was der Krisenstab und der Fährbetrieb zutreffend erfasst haben und welche Annahme über die Nachfrage ihre Einschätzung unsicher macht. Beurteile, wie gut beide die Gefahr für die Reisenden erkennen. Zeige, welche Informationen sie vor der Abfahrt zusammenführen sollten und wie sich ihre Einschätzung dadurch ändern müsste. Berechne, wie viele Plätze fehlen würden, wenn alle genannten Reisenden rechtzeitig zum Anleger kämen.\n\n**D.** Welchen Plan soll die Stadt am Bahnhof umsetzen? Beurteile im Sachurteil, wie weit jeder Plan verhindern kann, dass Reisende aus den in C ermittelten Gründen zurückbleiben. Nutze dazu je eine Stärke und eine Grenze aus dem Material. Wäge im Werturteil zwei Gründe für verschiedene Pläne gegeneinander ab. Benenne den jeweiligen Wert und begründe deine Entscheidung. Nenne zum Schluss eine konkrete Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "447b7379-796b-558e-9987-4b896e505322",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Hybride Aktion?**\n\n*Maßnahme und unmittelbare Wirkung:*\n- Signalstopp: Die Maßnahme ist der Eingriff ins Rechnernetz der Bahn. Die Wirkung ist, dass die Signale auf Halt stehen und kein Zug zum Festland fährt.\n- Fälschung: Die Maßnahme ist die falsche Meldung im Namen des Fährbetriebs. Die Wirkung ist, dass viele Reisende den Anleger meiden, obwohl die Fähre fährt.\n\n*Nutzen für das politische Ziel:* Beides stört den Verkehr und verunsichert die Menschen. Im Parlament könnte der Eindruck entstehen, dass die Mitnutzung durch die Marine Angriffe und Ärger bringt, sodass Abgeordnete aus Angst oder unter öffentlichem Druck dagegen stimmen. Das Ziel ist im Auftrag ausdrücklich genannt.\n\n*Belege:*\n- Für eine gemeinsame Steuerung von Signalstopp und Fälschung spricht viel: Zwei Teams bestätigen einen nachweislich echten Auftrag desselben Büros, der beides samt Wortlaut und Ziel nennt.\n- Für das Kabel gibt es dagegen keinen solchen Beleg. Die Gleichzeitigkeit allein reicht nicht.\n- Für einen staatlichen Auftrag sind die Belege schwach. Dass die Rechner im Nachbarstaat standen, zeigt nur den Standort. Wem das Büro gehört oder für wen es arbeitet, ist offen.\n\n*Andere Erklärung zum Kabel:* ein Unfall durch einen technischen Defekt am Anker, wie der Kapitän meldet. Das muss noch untersucht werden.\n\n*Urteil:* Signalstopp und Fälschung sind gemeinsam gesteuert. Eine gemeinsame Aktion aller drei Störungen durch den Nachbarstaat ist bisher nicht belegt.\n\n**B. Bewaffneter Konflikt?**\n\nDie Aussage ist so (\"in keinem Fall\") falsch.\n- Eine Kriegserklärung ist nicht nötig, es zählen die Tatsachen.\n- International (Staat gegen Staat): Nach Auffassung des IKRK reicht jeder Einsatz von Waffengewalt zwischen Staaten, auch ein kurzer. Eine Mindestintensität gibt es nicht.\n- Nichtinternational (Staat gegen bewaffnete Gruppe oder Gruppen untereinander): Nötig sind eine gewisse Intensität der Gewalt und eine ausreichend organisierte Gruppe. Ein kurzer Beschuss ohne weitere Kämpfe erreicht das nicht, und über eine Organisation ist nichts bekannt.\n\nBisher lässt sich also kein bewaffneter Konflikt feststellen. Ein nichtinternationaler liegt nach diesen Angaben nicht vor, ein internationaler ist offen, weil man die Schützen nicht kennt.\n\nEntscheidender Befund: Die Schützen sind Soldaten der Streitkräfte des Nachbarstaats und haben in dieser Eigenschaft gehandelt (nicht z. B. aus Versehen oder privat).\n\nEinwand: Ein Teil der Fachleute verlangt auch zwischen Staaten eine Mindestintensität. Sonst würde jeder kleine Grenzzwischenfall schon zum bewaffneten Konflikt.\n\n**C. Fähre**\n\nRichtig erfasst haben Krisenstab und Fährbetrieb den Zugausfall, die 36 Wartenden und die 120 freien Plätze. Unsicher ist die Annahme, dass die Wartenden am Anleger die ganze Nachfrage zeigen. Wegen der Fälschung bleiben Leute weg, die eigentlich mitfahren wollen.\n\nSie erkennen die Gefahr deshalb nur unzureichend. Sie rechnen mit 120 − 36 = 84 freien Plätzen.\n\nVor der Abfahrt sollten sie mit der Bahn zusammenführen: die Zahl der Reisenden am Bahnhof (156), dass diese die Fähre für gestrichen halten, dass sie sie zu Fuß noch erreichen können und bis wann sie aufbrechen müssen, außerdem die Zahl der Plätze.\n\nRechnung: 36 + 156 = 192 Personen, 192 − 120 = **72 Plätze fehlen**. Probe: 120 + 72 = 192. Aus \"es bleiben Plätze frei\" muss also \"es droht ein Engpass\" werden.\n\n**D. Plan für den Bahnhof**\n\nEs gibt zwei Gründe, aus denen Reisende zurückbleiben können: Sie glauben der Fälschung, oder es gibt nicht genug Plätze.\n\n*Sachurteil:*\n- Lautsprecher: Die Stärke ist, dass die Berichtigung binnen Minuten auf dem ganzen Vorplatz zu hören ist, also rechtzeitig. Die Grenze ist, dass man sie in der Halle kaum hört.\n- Persönliche Ansprache: Die Stärke ist, dass alle erreicht werden können, auch in der Halle, und Fragen beantwortet werden. Die Grenze ist, dass es bis zu einer Stunde dauert, aufgebrochen werden muss aber in einer halben. Einige würden es zu spät erfahren.\n- Keiner der Pläne schafft zusätzliche Plätze. Selbst bei voller Information fehlen 72, wenn alle kommen. Die Stadt muss also zusätzlich mit dem Fährbetrieb eine Zusatzfahrt oder größere Fähre klären und ehrlich sagen, dass die Plätze nicht für alle reichen.\n\n*Werturteil:* Für den Lautsprecher spricht die Wirksamkeit durch Schnelligkeit: Möglichst viele bekommen die richtige Information, solange sie noch etwas nützt. Für die persönliche Ansprache spricht die gleiche Teilhabe: Auch die Menschen in der Halle und die mit Rückfragen sollen eine faire Chance haben.\n\nIch entscheide mich für den **Lautsprecher**. Gleiche Teilhabe ist wichtig, aber eine Information, die nach der Aufbruchszeit ankommt, hilft den Betroffenen nicht mehr. Der Nachteil für die Halle bleibt allerdings bestehen.\n\nAnders würde ich entscheiden, wenn die Reisenden erst in mindestens einer Stunde aufbrechen müssten, z. B. weil die Fähre später fährt. Dann würde ich die persönliche Ansprache wählen, weil sie alle rechtzeitig erreicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Ein Tag am Inselhafen“ ist nach meiner Bewertung geschafft und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Hybride Aktion** | 3/3 | Du trennst Maßnahme und Wirkung und gewichtest die Belege sauber: Der Auftrag verbindet Signalstopp und Fälschung, die Gleichzeitigkeit bindet das Kabel nicht ein, und der Rechnerstandort beweist keinen Staatsauftrag. Der Ankerdefekt ist als andere Erklärung genannt. |\n| **B. Bewaffneter Konflikt** | 3/3 | Du unterscheidest die beiden Konfliktformen, begründest, was offen bleibt, und nennst den entscheidenden Befund und den Einwand zur Intensität. |\n| **C. Fähre** | 3/3 | Du erkennst die falsche Annahme über die Nachfrage, führst die nötigen Informationen zusammen und berechnest 72 fehlende Plätze. |\n| **D. Plan** | 3/3 | Du nennst Stärken und Grenzen beider Pläne, wägst Schnelligkeit gegen gleiche Teilhabe ab und gibst eine klare Bedingung für die andere Wahl an. Richtig ist auch: Information schafft keine Plätze. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Zu C:** Du kannst die Annahme noch schärfer fassen. Die Erwartung freier Plätze stimmt nur, wenn höchstens 84 weitere Reisende kommen.\n- **Zu D:** Bei der persönlichen Ansprache ist offen, wie viele der Verein in der ersten halben Stunde erreicht. „Einige *könnten* es zu spät erfahren“ wäre deshalb genauer. Auch die Entscheidung für den Verein wäre mit guter Begründung möglich gewesen.\n\nAls Nächstes folgt **„Verfassungstext und Wirklichkeit vergleichen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "447b7379-796b-558e-9987-4b896e505322",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "447b7379-796b-558e-9987-4b896e505322",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "447b7379-796b-558e-9987-4b896e505322",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6905fc3-6a5c-5c016-49f8-ef360f0bcebf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.1,
+    "learner": 19.4
+   }
+  }
+ ]
+}

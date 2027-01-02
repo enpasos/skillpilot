@@ -1691,7 +1691,6 @@ class ProjectionRoleLearnerServiceTest {
 
         fixture.service().setCurriculum(LEARNER_ID, LANDSCAPE_ID);
 
-        verify(fixture.plannedGoalRepository()).deleteByLearner_SkillpilotId(LEARNER_ID);
         verify(fixture.plannedGoalRepository()).save(
                 org.mockito.ArgumentMatchers.argThat(goal ->
                         ROOT_CLUSTER_ID.equals(goal.getGoalId())));

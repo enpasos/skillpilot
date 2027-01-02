@@ -1,6 +1,7 @@
 package com.skillpilot.backend.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -41,6 +42,11 @@ public class Learner {
 
     @Column(name = "personal_curriculum", columnDefinition = "TEXT")
     private String personalCurriculum;
+
+    /** The setups of the other root curricula. A backup names them only if there are some, so older signatures stay valid. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @Column(name = "kept_curricula", columnDefinition = "TEXT")
+    private String keptCurricula;
 
     @Column(name = "client_state", columnDefinition = "TEXT")
     private String clientState;
@@ -150,6 +156,14 @@ public class Learner {
 
     public void setPersonalCurriculum(String personalCurriculum) {
         this.personalCurriculum = personalCurriculum;
+    }
+
+    public String getKeptCurricula() {
+        return keptCurricula;
+    }
+
+    public void setKeptCurricula(String keptCurricula) {
+        this.keptCurricula = keptCurricula;
     }
 
     public String getClientState() {

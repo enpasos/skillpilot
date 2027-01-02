@@ -1,0 +1,1063 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "991163bb-8e4e-5686-a522-36405d481c5e",
+ "label": "democracy-across-borders",
+ "title": "Demokratie über Grenzen hinweg",
+ "taskId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+ "contentSha256": "sha256:a3516737d5ee81062c9c39c790747ad684d98b0162b0138f9316b415b829f5a7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 140,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/manual/walk-manual-transcript-140.json",
+   "finalSha256": "sha256:0151064dc15c3656e8b75bf6cc9ed0b94a6d1b7612b14cc119a466f99a2338c9",
+   "sha256": "sha256:65ec4e753ec1414cc1669c4409556680eff6d7c97928d16348295cd483099974",
+   "bytes": 559132,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 128,
+   "firstGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 127
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+     "completed": true,
+     "turn": 130,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+     "completed": true,
+     "turn": 135,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 132,
+   "conversation": 21,
+   "stoppedAtGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 133,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bc32fb73ff730945b1cb175cb59f2394ce9964d50f099f886f8c7cbf75b87ee",
+    "rubricRevision": "sha256:28e511ff3ab3d18a6ac5d48f88d950f85a61fbbe34ab33d208e3091ca0a8082c",
+    "fingerprint": "sha256:17f32dc76871e3129b80bd69f6691e17b423ba6c8ce130287f08f54d0a5eb384",
+    "passedAt": "2027-01-01T11:55:30.064601Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 136,
+   "taskCoverage": 1,
+   "handedInTurn": 137,
+   "evaluatedInTurn": 137,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 137,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 137,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bc32fb73ff730945b1cb175cb59f2394ce9964d50f099f886f8c7cbf75b87ee",
+    "rubricRevision": "sha256:28e511ff3ab3d18a6ac5d48f88d950f85a61fbbe34ab33d208e3091ca0a8082c",
+    "fingerprint": "sha256:17f32dc76871e3129b80bd69f6691e17b423ba6c8ce130287f08f54d0a5eb384",
+    "passedAt": "2027-01-01T11:55:30.064601Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fcf756f1-7252-54cb-9257-de8259090021",
+   "toTitle": "Lieferketten widerstandsfähiger machen",
+   "to": {
+    "outside": true
+   },
+   "turn": 139,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 127,
+   "goalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 131,
+   "goalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 136,
+   "goalId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 139,
+   "goalId": "fcf756f1-7252-54cb-9257-de8259090021",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:52:47.921Z",
+   "endedAt": "2027-01-01T11:53:54.246Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T11:53:56.404Z",
+   "endedAt": "2027-01-01T11:56:03.829Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c3977c8c-4076-5629-9799-4dfd31ff20e6": "Folgen der Entgrenzung für die Demokratie erklären",
+  "1f70fcdd-73b1-5603-b3df-ba5f70c6044a": "Demokratie jenseits des Staates beurteilen",
+  "795f25cc-9014-5a5a-9678-0542ad1ae83c": "Ein Prüfzeichen für drei Länder",
+  "fcf756f1-7252-54cb-9257-de8259090021": "Lieferketten widerstandsfähiger machen",
+  "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d": "Globalisierung mit Daten beschreiben und Ursachen zuordnen"
+ },
+ "cost": {
+  "coachUsd": 0.7836,
+  "learnerUsd": 0.1399,
+  "totalUsd": 0.9235
+ },
+ "startedAt": "2027-01-01T11:52:47.921Z",
+ "finishedAt": "2027-01-01T11:56:03.829Z",
+ "transcript": [
+  {
+   "index": 127,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Entgrenzung für die Demokratie erklären\n\n**Ein erfundener Fall:** Mara hat ihr gestohlenes Fahrrad zurückbekommen. Die heimische Polizei hat den Eintrag in ihrer Liste gestohlener Räder gelöscht. Bei einer Kontrolle im Nachbarland steht das Rad aber noch auf der dortigen Liste, weil die Nachricht vom Fund nie angekommen ist.\n\nMaras Parlament kann den eigenen Behörden etwas vorschreiben, der Polizei im Nachbarland aber nicht. Wenn Grenzen zwar die Macht eines Staates beschränken, für das Problem selbst aber an Bedeutung verlieren, spricht man von **Entgrenzung**.\n\nDie beiden Regierungen könnten nun einen **Vertrag** aushandeln, dem die Parlamente zustimmen müssen.\n\n**Was meinst du:**\n1. Was **gewinnen** Regierung und Parlament durch so einen Vertrag?\n2. Was **verlieren** sie an Spielraum oder Kontrolle?\n3. Welche Rolle können **Gerichte** dabei spielen?\n\nEine erste, unfertige Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Entgrenzung für die Demokratie erklären\n\nDie Frage dahinter: **Was kann ein Parlament noch bestimmen und kontrollieren, wenn ein Problem über die Staatsgrenze reicht?**\n\nEin Beispiel mit zwei erfundenen Staaten: Mara hat ihr gestohlenes Fahrrad zurückbekommen. Die Polizei in ihrem Land hat den Eintrag aus der Liste gestohlener Räder gelöscht. Im Nachbarland steht das Rad aber noch auf der Liste, weil die Nachricht vom Fund dort fehlt.\n\n**Was meinst du: Warum kann Maras Parlament das nicht allein per Gesetz lösen, und was könnte ihre Regierung tun?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Maras Parlament kann Gesetze nur für das eigene Land machen, also nicht vorschreiben, was die Polizei im Nachbarland in ihre Liste einträgt. Ihre Regierung könnte mit dem Nachbarstaat ein Abkommen schließen, dass solche Fundmeldungen ausgetauscht und Einträge dann auch dort gelöscht werden.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Das Gesetz von Maras Parlament bindet die Polizei im Nachbarland nicht. Ein Abkommen kann das Problem lösen. Dass solche grenzüberschreitenden Probleme die Reichweite staatlicher Entscheidungen übersteigen, nennt man **Entgrenzung**.\n\nDas Abkommen verändert aber auch, wer was bestimmen und kontrollieren kann:\n\n- **Regierung:** Sie kann nun auch im Nachbarland etwas erreichen und Nachweise verlangen. Dafür bindet sich ihr Staat selbst an die Regeln.\n- **Parlament:** Muss es dem Vertrag zustimmen, kann es ihn in der Regel nur als Ganzes annehmen oder ablehnen. Will es Einfluss auf den Wortlaut, muss es vor oder während der Verhandlungen Druck machen.\n- **Gerichte:** Ein heimisches Gericht kann die Polizei im Nachbarland nicht zur Löschung verpflichten. Mara müsste dort klagen, sofern sie dort ein Klagerecht hat.\n\nJetzt du, an einem neuen Fall:\n\n### Wer bestimmt die Fangmenge?\n\nEin Fischbestand wandert zwischen den Küstengewässern zweier Modellstaaten hin und her. Zum Bestand gehören alle Fische dieser Art, die hier zusammen leben und sich fortpflanzen. Bisher legt jeder Staat allein fest, wie viel seine Boote fangen dürfen. Die Meeresforscherin eines Staates warnt, dass sich der Bestand bei der bisherigen Gesamtmenge nicht erholen kann.\n\nBeide Parlamente haben einem Vertrag zugestimmt. Für den erfundenen Fall gelten folgende Regeln:\n\n- Die beiden Fischereiminister legen jedes Jahr gemeinsam eine Höchstmenge für jedes Land fest. Beide müssen zustimmen. Ohne Einigung gelten die Mengen des Vorjahres weiter.\n- Beide Regierungen erhalten monatlich die Fangberichte des anderen Staates.\n- Im Küstenstaat Süd muss der Minister vor dem Treffen die Zustimmung eines Parlamentsausschusses zu seinem Verhandlungsspielraum einholen. Ein Ausschuss ist eine kleinere Gruppe von Abgeordneten, die sich mit einem bestimmten Thema befasst.\n- Die Behörde in Süd verteilt die Fangmenge des Landes auf die Boote. Wer sich benachteiligt sieht, kann vor einem Gericht in Süd die Verteilung nach dem heimischen Gesetz prüfen lassen. Das Gericht darf die vereinbarte Landesmenge nicht ändern.\n\n**a)** Erkläre, warum eine geringere Fangmenge in Süd allein den Bestand womöglich nicht rettet. Zeige, was die Regierung durch den Vertrag erreichen und was sie nun kontrollieren kann.\n\n**b)** Der Ausschuss erlaubt dem Minister nur, einer Senkung für Süd zuzustimmen. Der andere Minister lehnt jede Senkung für sein eigenes Land ab. Kann der Ausschuss eine Senkung in beiden Ländern erzwingen? Erkläre, was bei ausbleibender Einigung gilt.\n\n**c)** Ein Gericht in Süd gibt einer Bootsbesitzerin recht. Trotzdem darf Süd insgesamt keinen Fisch mehr fangen als zuvor. Erschließe aus den Regeln, was die Frau mit Erfolg angegriffen haben könnte. Gib ein Beispiel, wie die Behörde das Urteil umsetzen könnte.\n\n**d)** Ein Abgeordneter sagt: „Seit dem Vertrag entscheiden nur noch die Minister. Unser Parlament hat jede Kontrolle verloren.“ Prüfe seine Aussage. Nenne auch eine Grenze der parlamentarischen Kontrolle.\n\nStichpunkte reichen, solange deine Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Der Bestand wandert zwischen beiden Küstengewässern. Fängt Süd weniger, schwimmen die verschonten Fische auch nach Nord und können dort gefangen werden. Bleibt die Gesamtmenge zu hoch, erholt sich der Bestand nicht.\n- Durch den Vertrag kann die Regierung von Süd über die Menge des anderen Landes mitentscheiden, weil beide Minister zustimmen müssen.\n- Sie bekommt monatlich die Fangberichte und kann so prüfen, ob der andere Staat seine Höchstmenge einhält.\n- Dafür kann Süd seine Höchstmenge im Vertrag nicht mehr allein festlegen.\n\n**b)**\n- Nein. Der Ausschuss bindet nur den Minister von Süd, nicht den anderen Minister oder dessen Staat.\n- Gibt es keine Einigung, gelten in **beiden** Ländern die Vorjahresmengen weiter. Dann kommt über den Vertrag nicht einmal die Senkung für Süd zustande.\n- Möglich wäre eine Einigung, bei der nur Süd gesenkt wird und Nord gleich bleibt, wenn der Minister von Süd das so versteht, dass sein Spielraum es erlaubt. Eine Senkung in beiden Ländern ist das aber nicht.\n\n**c)**\n- Die Landesmenge darf das Gericht nicht ändern. Sie kann also nur mit Erfolg die **Verteilung auf die Boote** angegriffen haben, z. B. weil die Behörde ihren Anteil nach dem heimischen Gesetz falsch berechnet hat.\n- Beispiel mit erfundenen Zahlen: Süd darf 1000 t fangen. Die Frau hat 50 t bekommen, ihr stehen aber 70 t zu. Die Behörde gibt ihr 20 t mehr und kürzt die anderen Boote zusammen von 950 t auf 930 t.\n- Probe: 70 t + 930 t = 1000 t, die Landesmenge bleibt also gleich.\n\n**d)**\nDie Aussage ist so nicht richtig.\n- Das Parlament hat dem Vertrag selbst zugestimmt.\n- In Süd braucht der Minister vor jedem Treffen die Zustimmung des Ausschusses zu seinem Verhandlungsspielraum. Das Parlament kann also vorher Grenzen setzen.\n- Richtig ist aber, dass sich die Kontrolle verändert hat. Grenzen: Das Parlament von Süd kann den Minister des anderen Staates nicht kontrollieren und keine Einigung erzwingen. Lehnt es etwas ab, laufen einfach die alten Mengen weiter, auch wenn sie laut der Forscherin zu hoch sind.\n- Außerdem steht in den Regeln nur, dass die Regierungen die Fangberichte bekommen, vom Parlament steht da nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Folgen der Entgrenzung für die Demokratie erklären“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Du hast erklärt, warum Süd den Bestand womöglich nicht allein retten kann, und Mitentscheidung und Kontrolle durch die Regierung klar benannt, ebenso den Preis dafür.\n- **b)** Du trennst sauber zwischen Verhindern und Erzwingen. Auch die Folge stimmt: Ohne Einigung gelten in beiden Ländern die alten Mengen.\n- **c)** Richtig erschlossen: Angreifbar war die Verteilung auf die Boote, nicht die Landesmenge. Dein Rechenbeispiel geht auf.\n- **d)** Du hast die Aussage differenziert geprüft. Stark ist auch der Hinweis, dass die Regeln dem Parlament keinen Zugang zu den Fangberichten zusichern. Daraus folgt aber noch nicht, dass es sie nicht bekommen kann.\n\nAls Nächstes käme **„Demokratie jenseits des Staates beurteilen“**. Dabei geht es darum, Vorschläge für Mitbestimmung über den Nationalstaat hinaus zu bewerten.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3977c8c-4076-5629-9799-4dfd31ff20e6",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1f70fcdd-73b1-5603-b3df-ba5f70c6044a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Demokratie jenseits des Staates beurteilen\n\nIm letzten Thema ging es darum, was Grenzen mit parlamentarischer Macht machen. Jetzt fragst du: **Wie können Menschen über Grenzen hinweg mitbestimmen, und wie gut ist ein Vorschlag dafür?**\n\nZum Einstieg ein erfundener Fall: In einem Handelsverbund mehrerer Staaten wollen Beschäftigte öffentlich vor gefährlichen Maschinen warnen. Zwei Wege stehen zur Diskussion:\n\n- **Weltweite Kampagne von Vereinen:** Sie veröffentlichen Berichte und üben so Druck auf die Regierungen aus.\n- **Gemeinsames Beschwerderecht:** Jede betroffene Person darf eine öffentliche Prüfung verlangen. Die Regierungen müssen antworten, und ein unabhängiges Gericht kann die Antwort erzwingen. Dafür müssen alle Staaten zustimmen und das Gericht finanzieren.\n\n**Welchen Weg findest du demokratischer, und warum? Siehst du bei ihm auch einen Haken?**\n\nEine erste Einschätzung reicht. Wenn du lieber erst eine Erklärung möchtest, wie man so etwas prüft, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Demokratie jenseits des Staates beurteilen\n\nEs geht darum, wie Menschen auch **über Staatsgrenzen hinweg** mitbestimmen können und was ein Vorschlag dafür taugt.\n\nZum Einstieg ein Fall: **Eine Zeitung darf eine Druckmaschine aus dem Ausland kaufen. Darf sie deshalb auch zum Rücktritt der Regierung aufrufen?**\n\nWas meinst du: Folgt das eine aus dem anderen, und warum (nicht)? Eine erste Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag das einfach. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, das folgt nicht automatisch. Beim Maschinenkauf geht es um freien Handel, also wirtschaftliche Freiheit, beim Rücktrittsaufruf um Meinungs- und Pressefreiheit, also politische Rechte, und ein Staat kann das eine erlauben und das andere trotzdem verbieten.",
+   "coach": [
+    "Genau, deine Unterscheidung trägt. Ein Beispiel dafür ist Chile unter der Militärdiktatur: Das Land öffnete seine Wirtschaft für Handel und Investitionen, zugleich wurde die Presse zensiert. Wirtschaftliche Öffnung allein sichert also weder öffentliche Kritik noch freie Wahlen.\n\nJetzt wendest du das auf Mitbestimmung jenseits des Nationalstaats an.\n\n## Ein Recht auf Ersatzteile?\n\nEine Gruppe von EU-Bürgern möchte erreichen, dass Hersteller von Haushaltsgeräten auch unabhängige Werkstätten mit Ersatzteilen beliefern müssen. Für diesen erfundenen Fall nehmen wir an, dass die Europäische Kommission eine entsprechende EU-Regel vorschlagen darf.\n\n**Das geltende Verfahren der Europäischen Bürgerinitiative, vereinfacht, Stand Dezember 2026**\n\nEine Europäische Bürgerinitiative ermöglicht es EU-Bürgern, die Kommission gemeinsam zu einem Vorschlag aufzufordern. Für die Organisation braucht es mindestens $7$ EU-Bürger im Europawahlalter mit Wohnsitz in $7$ verschiedenen Mitgliedstaaten.\n\nDie Gruppe wählt den Tag, an dem sie nach der Registrierung mit dem Sammeln beginnt. Ab diesem Tag braucht die Initiative binnen $12$ Monaten mindestens $1\\,000\\,000$ gültige Unterstützungen. Außerdem muss sie in mindestens $\\frac{1}{4}$ der Mitgliedstaaten die dort geltende Mindestzahl erreichen. Im Dezember 2026 sind das $7$ Staaten.\n\nNach Einreichung einer erfolgreichen Initiative empfängt die Kommission die Organisierenden. Sie können ihr Anliegen in einer öffentlichen Anhörung des Europäischen Parlaments vorstellen. Die Kommission muss ihre Schlussfolgerungen und ihr weiteres Vorgehen öffentlich begründen. Sie muss keinen Gesetzesvorschlag vorlegen.\n\n**Erfundener Verlauf und Reformvorschlag**\n\nDie Gruppe erfüllt die Voraussetzungen für die Organisation. Ihre registrierte Initiative erreicht in der Frist $1\\,240\\,000$ gültige Unterstützungen. Die jeweilige Mindestzahl erreicht sie in $8$ Staaten. Sie reicht die Initiative ein.\n\nEine Abgeordnete schlägt vor, die Kommission künftig nach jeder erfolgreichen Initiative zu einem Gesetzesvorschlag zum Anliegen zu verpflichten. Die Entscheidung über das Gesetz bliebe beim Europäischen Parlament und beim Rat der EU. Für die Übung gilt, dass die Reform eine Vertragsänderung erfordert, der alle Mitgliedstaaten zustimmen müssen. Einige Regierungen haben Bedenken, weil aus ihrer Sicht Zeit für andere dringende Vorschläge verloren ginge.\n\n**Deine Aufgaben**\n\na) Prüfe, ob die Initiative erfolgreich ist. Nenne zwei Möglichkeiten, die sich daraus für die Gruppe ergeben.\n\nb) Die Initiative ist eingereicht. Die Kommission legt keinen Gesetzesvorschlag zu Ersatzteilen vor. Die Gruppe behauptet, die Kommission habe damit ihre Pflicht verletzt. Prüfe diesen Schluss und nenne eine weitere Information, die du zur Prüfung der Pflichten brauchst.\n\nc) Erkläre, welche wirtschaftliche Freiheit die gewünschte Ersatzteilregel für Werkstätten erweitern und welche sie für Hersteller einschränken könnte. Welches politische Recht übt die Gruppe schon vor einer Entscheidung über das Gesetz aus?\n\nd) Vergleiche das geltende Verfahren mit dem Reformvorschlag nach Beteiligung, demokratischer Kontrolle und Umsetzbarkeit. Begründe eine Entscheidung zwischen beiden. Nenne eine Bedingung, unter der das andere Verfahren für dich überzeugender wäre."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ist die Initiative erfolgreich?**\n- Organisation: Laut Fall erfüllt (mindestens 7 EU-Bürger aus 7 Staaten).\n- Unterstützungen in der Frist: 1.240.000 ≥ 1.000.000, also erfüllt (240.000 mehr als nötig).\n- Länderzahl: 1/4 von 27 = 6,75, also mindestens 7 Staaten. 8 ≥ 7, erfüllt.\n\nDie Initiative ist also erfolgreich. Die Gruppe wird nach der Einreichung von der Kommission empfangen und kann ihr Anliegen in einer öffentlichen Anhörung im Europäischen Parlament vorstellen.\n\n**b) Hat die Kommission ihre Pflicht verletzt?**\nNein, allein daraus folgt das nicht. Sie muss keinen Gesetzesvorschlag vorlegen, sondern nur ihre Schlussfolgerungen und ihr weiteres Vorgehen öffentlich begründen. Zur Prüfung muss ich wissen, ob sie diese Begründung veröffentlicht hat (und auch, ob sie die Gruppe empfangen hat).\n\n**c) Freiheiten und Rechte**\nDie Regel würde die Freiheit der unabhängigen Werkstätten erweitern, ihr Gewerbe auszuüben und Reparaturen anzubieten, weil sie dann an Ersatzteile kommen. Bei den Herstellern würde sie die Vertragsfreiheit bzw. unternehmerische Freiheit einschränken, weil sie nicht mehr selbst entscheiden können, wen sie beliefern.\nSchon vor der Entscheidung übt die Gruppe ein politisches Beteiligungsrecht aus: Sie startet eine Europäische Bürgerinitiative und kann so die Kommission zum Handeln auffordern. Auch die Unterstützenden nehmen damit teil. Das ist aber kein Recht, das Gesetz selbst zu beschließen.\n\n**d) Vergleich**\n- Beteiligung: In beiden Verfahren können Bürger gleich unterschreiben. Bei der Reform hätte die Unterschrift mehr Wirkung, weil sicher ein Vorschlag folgt. Das könnte mehr Leute zum Mitmachen motivieren.\n- Demokratische Kontrolle: Jetzt muss die Kommission sich nur öffentlich rechtfertigen. Mit der Reform könnten die Bürger erzwingen, dass Parlament (direkt gewählt) und Rat (Regierungen der Staaten) über einen Vorschlag beraten. Allerdings hätten 1 Million von rund 450 Millionen Einwohnern, also nur etwa 0,2 %, dann großen Einfluss darauf, worüber beraten wird. Beschließen würden sie aber nichts.\n- Umsetzbarkeit: Das geltende Verfahren gibt es schon. Die Reform braucht die Zustimmung aller Staaten, und einige haben Bedenken. Außerdem könnte Zeit für dringendere Vorschläge fehlen.\n\n**Meine Entscheidung:** Ich bin für die Reform, weil eine erfolgreiche Initiative sonst folgenlos bleiben kann und die gewählten Organe trotzdem das letzte Wort behalten. Sie ist aber schwerer durchzusetzen.\nDas geltende Verfahren wäre für mich überzeugender, wenn sich zeigt, dass die Pflicht zu Vorschlägen so viele Kapazitäten bindet, dass dringende Gesetze deutlich später kommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Starke Abgabe.** Das Lernziel „Demokratie jenseits des Staates beurteilen“ ist nach meiner Einschätzung erreicht und als gemeistert gespeichert.\n\n- **a)** Du hast beide Hürden richtig geprüft und die Folgen genannt: Empfang bei der Kommission und Anhörung im Parlament.\n- **b)** Du trennst sauber zwischen „kein Vorschlag“ und „Pflicht verletzt“. Entscheidend ist, ob die Kommission ihr Vorgehen öffentlich begründet hat.\n- **c)** Die wirtschaftlichen Folgen für Werkstätten und Hersteller hast du klar vom politischen Beteiligungsrecht unterschieden.\n- **d)** Du wägst nach allen drei Kriterien ab, beziehst Stellung und nennst eine Bedingung, die dein Urteil kippen würde.\n\n**Ein Tipp zur Genauigkeit:** Bei der Reform ist sicher erzwungen, dass ein Vorschlag *vorgelegt* wird. Dass Parlament und Rat ihn auch zu Ende beraten, sagt der Fall nicht. Im Urteil solltest du diese beiden Schritte getrennt halten.\n\nAls Nächstes käme die Prüfungsaufgabe **„Ein Prüfzeichen für drei Länder“**. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f70fcdd-73b1-5603-b3df-ba5f70c6044a",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "795f25cc-9014-5a5a-9678-0542ad1ae83c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Prüfzeichen für drei Länder\n\nDies ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab.\n\n## Material zum erfundenen Fall\n\nFrüher bestimmte jeder der $3$ Modellstaaten West, Ost und Mitte allein, wie Fahrradhelme geprüft wurden. Wer überall verkaufen wollte, brauchte für dasselbe Modell $3$ Prüfungen.\n\nDie Regierungen handelten einen Handelsvertrag aus. Jedes Parlament konnte nur dem gesamten Text zustimmen oder ihn ablehnen. Alle stimmten zu. Der Vertrag gründete den Prüfverbund als dauerhafte internationale Organisation. Jedes Mitglied muss die Prüfzeichen der anderen anerkennen.\n\nIm Rat des Verbunds hat jede Regierung $1$ Stimme. $2$ Jastimmen machen ein Prüfverfahren für alle verbindlich. Nach den eigenen Regeln der drei Staaten dürfen die Parlamente ihren Regierungen bisher nicht verbindlich vorgeben, wie sie abstimmen. Nach der Abstimmung müssen die Regierungen ihren Parlamenten Auskunft geben. Die Parlamente können den Ratsbeschluss nicht aufheben.\n\nEin unabhängiger Verein ohne Gewinnabsicht setzt sich für sichere Helme ein. Er veröffentlicht Versuche, bei denen sich nasse Kinnriemen lösen. Daraufhin beschließt der Rat gegen die Stimme von West eine zusätzliche Prüfung bei Nässe.\n\nIn West verlangt ein älteres Gesetz weiterhin eine zweite Prüfung im Inland. Allein deshalb verbietet eine Behörde den Verkauf eines Helms mit gültigem Prüfzeichen aus Ost. Ein Gericht bestätigt das Verbot. Die Gerichte in West wenden hier ausschließlich das heimische Gesetz an.\n\nNur Mitgliedstaaten können die Schiedsstelle des Verbunds anrufen. Sie prüft ausschließlich die Pflicht zur Anerkennung der Prüfzeichen. Sie darf nur eine Zahlung an den klagenden Staat anordnen.\n\n**Zwei Reformvorschläge**\n\n- **Parlament:** Der Vertrag erlaubt West, seine eigene Regel sofort zu ändern. Dann berät das Parlament vor jeder Ratssitzung öffentlich und gibt der Regierung verbindlich vor, wie sie abstimmen soll.\n- **Kammer:** Die Wahlberechtigten aller $3$ Staaten wählen eine gemeinsame Versammlung. Jeder Ratsbeschluss braucht zusätzlich ihre Zustimmung nach öffentlicher Beratung. Dazu müssen alle Staaten den Vertrag ändern. Eine Regierung lehnt die zusätzlichen Kosten bisher ab.\n\nIn allen $3$ Staaten sind freie nationale Wahlen und öffentliche Kritik geschützt.\n\n## Aufgaben\n\n**A.** Vergleiche Prüfverbund und Verein. Welches Ziel verfolgen sie jeweils, und mit welchem Mittel beeinflussen sie das Prüfverfahren? Erkläre an ihrem Zusammenwirken, warum hier von Global Governance gesprochen werden kann. Was kann die Regierung von West über ihren Sitz im Rat nun auch für die beiden Partnerländer mitentscheiden? Nenne das konkrete Versuchsergebnis und die Änderung, die es ausgelöst hat.\n\n**B.** Erkläre am früheren und am heutigen Verfahren, was der Staat West bei den Prüfregeln im eigenen Land nicht mehr allein entscheiden kann. Zeige, wie das Parlament den Vertragsschluss und wie es das spätere Handeln der Regierung kontrollieren kann. Erkläre jeweils eine Grenze dieser Kontrolle. Wie viele andere Regierungen müsste West mindestens auf seine Seite ziehen, um einen Ratsbeschluss sicher zu verhindern?\n\n**C.** In einer späteren Meldung heißt es: „Die Schiedsstelle hat West wegen des Verkaufsverbots zu einer Zahlung an Ost verpflichtet. Das Verbot gilt weiterhin.“ Eine Reporterin meint: „Dann muss eines der beiden Urteile falsch sein.“ Erschließe aus der Meldung, wie es zur Zahlung gekommen sein muss. Begründe anhand der Zahlungsregel, wer das Verfahren eingeleitet hat. Beurteile die Aussage der Reporterin anhand der Prüfaufträge und der Befugnisse beider Stellen.\n\n**D.** Ein Händler sagt: „Mit einem einzigen Prüfzeichen können wir in allen Ländern verkaufen. Damit haben wir schon genug politische Mitsprache.“ Prüfe seinen Schluss. Vergleiche beide Reformen nach Beteiligung, demokratischer Kontrolle und Umsetzbarkeit. Erkläre für jede Reform, was sich am Wahlrecht oder an der Möglichkeit öffentlicher Kritik und was sich an der wirtschaftlichen Freiheit zu verkaufen ändern würde. Empfiehl eine Reform. Wäge dafür zwei gegensätzliche, am Material belegte Gründe ab und benenne den Wert, der für deine Entscheidung ausschlaggebend ist. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Prüfverbund und Verein**\n- **Prüfverbund:** Er ist eine internationale Organisation der 3 Staaten. Sein Ziel ist, dass Helme mit einem Prüfzeichen in allen Mitgliedstaaten verkauft werden können, ohne dreimal geprüft zu werden. Sein Mittel sind verbindliche Beschlüsse im Rat und die Pflicht zur Anerkennung.\n- **Verein:** Er ist nichtstaatlich und ohne Gewinnabsicht. Sein Ziel sind sichere Helme. Er kann nichts verbindlich beschließen und wirkt über veröffentlichte Versuche, also über Wissen und öffentlichen Druck.\n- **Global Governance:** Staatliche und nichtstaatliche Akteure wirken über Grenzen hinweg an Regeln mit, ohne dass es eine Weltregierung gibt. Hier zeigte der Verein, dass sich **nasse Kinnriemen lösen**. Daraufhin beschloss der Rat eine **zusätzliche Prüfung bei Nässe**.\n- **Sitz von West:** West entscheidet mit seiner Stimme mit, welche Prüfverfahren auch in Ost und Mitte verbindlich sind. Allein kann West das aber nicht, es braucht 2 Ja-Stimmen. Bei der Nässeprüfung wurde West überstimmt.\n\n**B. Was West nicht mehr allein entscheidet, und Kontrolle**\n- **Früher:** West bestimmte allein, wie Helme für den eigenen Markt geprüft werden.\n- **Heute:** West muss die Prüfzeichen der anderen anerkennen und ist an Ratsbeschlüsse gebunden, auch wenn es dagegen gestimmt hat. Dass in West noch eine zweite Prüfung verlangt wird, ändert an dieser Vertragspflicht nichts.\n- **Kontrolle beim Vertragsschluss:** Das Parlament konnte zustimmen oder ablehnen. Grenze: Es ging nur der ganze Text, einzelne Teile konnte es nicht ändern.\n- **Kontrolle danach:** Die Regierung muss nach der Abstimmung Auskunft geben, das Parlament kann nachfragen und öffentlich kritisieren. Grenze: Es darf vorher nichts verbindlich vorgeben und den Ratsbeschluss nicht aufheben.\n- **Verhindern:** West braucht mindestens **1** weitere Regierung. Rechnung: 3 Stimmen, West + 1 stimmen nicht mit Ja, dann bleibt höchstens 1 Ja, und das ist weniger als 2.\n\n**C. Die Meldung**\n- **Ablauf:** Eine Behörde in West verbot den Helm mit Prüfzeichen aus Ost. Ost hat dann die Schiedsstelle angerufen. Diese stellte eine Verletzung der Anerkennungspflicht fest und ordnete die Zahlung an.\n- **Wer hat geklagt:** Ost. Nur Mitgliedstaaten können die Stelle anrufen, und sie darf nur eine Zahlung an den **klagenden** Staat anordnen. Der Händler oder Hersteller konnte nicht selbst klagen.\n- **Reporterin:** Ihr Schluss stimmt nicht. Das Gericht in West wendet nur das heimische Gesetz an, und danach ist die zweite Prüfung nötig. Die Schiedsstelle prüft nur die Vertragspflicht zur Anerkennung. Beide Urteile können also nach ihrem jeweiligen Maßstab richtig sein. Das Verbot gilt weiter, weil die Schiedsstelle es nicht aufheben darf.\n\n**D. Händler und Reformen**\n\n**Der Händler:** Verkaufen zu dürfen ist wirtschaftliche Freiheit und keine politische Mitsprache. Wer verkauft, darf deshalb noch nicht über Prüfregeln mitentscheiden. Außerdem stimmt nicht einmal der erste Satz ganz, denn in West wurde der Verkauf trotz Prüfzeichen verboten.\n\n| | Parlament | Kammer |\n|---|---|---|\n| Beteiligung | nur in West, indirekt über das Parlament | Wahlberechtigte aller 3 Staaten |\n| Kontrolle | bindet die Stimme von West vorher, West kann aber überstimmt werden | jeder Beschluss braucht zusätzlich die Zustimmung der Versammlung |\n| Umsetzbarkeit | sofort möglich | alle Staaten müssen zustimmen, eine Regierung lehnt die Kosten ab |\n| Wahlrecht und Kritik | Wahlrecht bleibt gleich, öffentliche Beratung vor der Sitzung erleichtert Kritik in West | neues Wahlrecht, öffentliche Beratung erleichtert Kritik in allen 3 Staaten |\n| Verkaufsfreiheit | nicht direkt verändert | nicht direkt verändert |\n\nZur Verkaufsfreiheit: Die Anerkennungspflicht bleibt bei beiden Reformen gleich, und auch das Verbot in West wird durch keine aufgehoben. Indirekt könnte sich etwas ändern, weil andere Prüfverfahren beschlossen oder verhindert werden.\n\n**Empfehlung: Parlament.**\n- **Dafür:** Die Reform ist sofort umsetzbar und gibt einem gewählten Parlament vor der Entscheidung Einfluss.\n- **Dagegen:** Sie hilft nur West, und West kann trotzdem 1 zu 2 überstimmt werden. Die Kammer könnte dagegen jeden Beschluss kontrollieren.\n- **Ausschlaggebend** ist für mich, dass demokratische Kontrolle tatsächlich bald stattfindet. Eine bessere Kontrolle, die vielleicht nie kommt, nützt weniger.\n- **Bedingung:** Wenn alle drei Regierungen der Vertragsänderung und der Finanzierung zustimmen, würde ich die Kammer wählen, weil dann alle Betroffenen direkt mitwählen können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nNach meiner Bewertung ist die Prüfung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Ziele und Mittel von Verbund und Verein sauber verglichen, Global Governance am Zusammenwirken erklärt, Wests Mitentscheidung für Ost und Mitte und die nassen Kinnriemen genannt |\n| **B** | 3/3 | Früher und heute gegenübergestellt, beide Kontrollen mit je einer Grenze erklärt, richtig auf 1 weitere Regierung gerechnet |\n| **C** | 3/3 | Klage durch Ost aus der Zahlungsregel erschlossen und die verschiedenen Prüfaufträge klar getrennt |\n| **D** | 3/3 | Marktzugang von politischer Mitsprache unterschieden, beide Reformen nach allen Kriterien verglichen, begründet entschieden und eine Bedingung genannt |\n\n**Zum Vergleich mit der Musterlösung:** Sie spricht sich beispielhaft für die Kammer aus, hält deine Wahl aber ausdrücklich für ebenso möglich. Ein starkes Argument daraus kannst du dir merken: Bei den nassen Kinnriemen hätte auch eine bindende Vorgabe aus West nichts verhindert, weil die beiden anderen Staaten die Mehrheit hatten. Mit diesem Beleg aus dem Material lässt sich die Grenze der Parlamentslösung noch anschaulicher zeigen.\n\nDamit sind im aktuellen Schwerpunkt alle 38 Lernziele geschafft. Die Lernkartenprüfung zu dieser Einheit ist erst morgen möglich, weil die Karten heute schon gelernt oder geprüft wurden.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen? Wenn du erst noch Fragen zur Prüfung hast, klären wir die vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+      "expectedStateVersion": 86,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "795f25cc-9014-5a5a-9678-0542ad1ae83c",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das Argument mit den nassen Kinnriemen merke ich mir. Ich möchte gern weiterlernen: Nimm bitte den Lernbereich, den du als nächsten Schritt empfiehlst, oder, falls du keinen empfiehlst, den ersten auf der Liste. Welcher ist das?",
+   "coach": [
+    "Ich habe **„Halbjahr Q3“** genommen. Für die Lernbereiche war keine Empfehlung angegeben, deshalb ist es der erste auf der Liste. Er ist jetzt als Lernschwerpunkt eingestellt, und dort sind 43 von 106 Lernzielen geschafft.\n\nWie möchtest du weitermachen?\n\n1. **Lernkarten:** 1 Karte dieser Einheit ist fällig.\n2. **Nächstes Lernziel:** Empfohlen ist **„Lieferketten widerstandsfähiger machen“**. Dabei vergleichst du, wie gut Vorräte, ein zweiter Lieferant und regionale Fertigung vor Ausfällen schützen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-gk:structure:politics-economics-q3"
+      ],
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Gern, ich nehme das empfohlene nächste Lernziel: **„Lieferketten widerstandsfähiger machen“**. Die fällige Lernkarte kann ich danach noch machen.",
+   "coach": [
+    "Dein aktives Lernziel: Lieferketten widerstandsfähiger machen\n\nDie Lernkarte kannst du gern danach machen.\n\nHier geht es darum, wo eine Lieferkette reißen kann und welcher Schutz dann wirklich hilft. Zum Einstieg ein erfundener Fall:\n\n**Der Betrieb Wiegenfeld baut jeden Tag 100 Kinderwagen. Die Radsätze dafür kommen von einem einzigen Werk in Land F, im Lager liegen Radsätze für 10 Tage. Dann sperrt ein Sturm den Hafen in Land F, und 60 Tage lang kommt von dort nichts an.**\n\nWie viele Radsätze fehlen Wiegenfeld in dieser Zeit, und was hätte der Betrieb vorher tun können, um sich zu schützen?\n\nProbier es gern mit einer ersten Idee. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fcf756f1-7252-54cb-9257-de8259090021",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcf756f1-7252-54cb-9257-de8259090021",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcf756f1-7252-54cb-9257-de8259090021",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "fcf756f1-7252-54cb-9257-de8259090021",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2
+   }
+  }
+ ]
+}

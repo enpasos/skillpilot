@@ -1,0 +1,1052 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "853bfd39-b2e7-5748-8a2d-8a538244f237",
+ "label": "having-a-say-at-school",
+ "title": "Mitbestimmen in der Schule",
+ "taskId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+ "contentSha256": "sha256:673590b755e3eadbff4630c87718e66cc2c5bfa82f8a4b5ea0c2a417c8acbfe2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 188,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/manual/walk-manual-transcript-188.json",
+   "finalSha256": "sha256:147f23b3eafd39c06af20c9a2ab1c4c97930b60bf4825dba0ee7457c03554d75",
+   "sha256": "sha256:7323209e1d1a5462cb339efa06ae6139188ede09a90516a47693befb4d855006",
+   "bytes": 730666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 73,
+   "firstGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 72
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+     "completed": true,
+     "turn": 75,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+     "completed": true,
+     "turn": 80,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 78,
+   "conversation": 13,
+   "stoppedAtGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 79,
+   "newLearningSession": true,
+   "resumedAtGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1e83355ad85e5170c680f2a2a86bf2698b7ff3c80d0433137ce8302d6a8fbd50",
+    "rubricRevision": "sha256:fa126b94c2d14ed1eb01915d9571ede5c224b52042fad4a51cd4a31881d202b8",
+    "fingerprint": "sha256:8f2524b46c80b884f0c2ffd26d1cf4934ed6b3743c507cd2947c2a8fb0574440",
+    "passedAt": "2027-01-01T11:34:19.614163Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 81,
+   "taskCoverage": 1,
+   "handedInTurn": 82,
+   "evaluatedInTurn": 82,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 82,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 82,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1e83355ad85e5170c680f2a2a86bf2698b7ff3c80d0433137ce8302d6a8fbd50",
+    "rubricRevision": "sha256:fa126b94c2d14ed1eb01915d9571ede5c224b52042fad4a51cd4a31881d202b8",
+    "fingerprint": "sha256:8f2524b46c80b884f0c2ffd26d1cf4934ed6b3743c507cd2947c2a8fb0574440",
+    "passedAt": "2027-01-01T11:34:19.614163Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+   "toTitle": "Aufgaben und Organe einer Gemeinde zuordnen",
+   "to": {
+    "block": "what-a-municipality-decides",
+    "unitId": "04effbfa-b774-5509-ad08-ac6b224f1dfc"
+   },
+   "turn": 83,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 72,
+   "goalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 77,
+   "goalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 83,
+   "goalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:31:52.641Z",
+   "endedAt": "2027-01-01T11:33:02.648Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:33:03.290Z",
+   "endedAt": "2027-01-01T11:34:42.383Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f750d9a2-b238-5a66-814d-42bd1f045255": "Rechte der Mitbestimmung unterscheiden",
+  "898b52c3-44c2-53d9-9c3b-9deb34696f5c": "Einen Antrag durch die Schule bringen",
+  "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc": "Ein ruhiger Ort für die Mittagspause",
+  "ae6dc130-23d3-5024-90b4-1ad5d250fc94": "Aufgaben und Organe einer Gemeinde zuordnen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien",
+  "21575a88-37f1-5b45-bca9-9c7bac3057be": "Die Auswahl von Nachrichten erklären"
+ },
+ "cost": {
+  "coachUsd": 0.7367,
+  "learnerUsd": 0.0941,
+  "totalUsd": 0.8308
+ },
+ "startedAt": "2027-01-01T11:31:52.641Z",
+ "finishedAt": "2027-01-01T11:34:42.383Z",
+ "transcript": [
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rechte der Mitbestimmung unterscheiden\n\nEs geht darum, ob Schülerinnen und Schüler bei einer Frage **informiert** werden, **angehört** werden oder **mitentscheiden**.\n\nEin erfundenes Beispiel: Ben ist gewähltes Mitglied der Schulkonferenz, also des Gremiums, in dem Lehrkräfte, Eltern und Schülerschaft gemeinsam über bestimmte Schulfragen beschließen. In seiner Klasse liegen mehrere Klassenarbeiten dicht hintereinander. Die Schulkonferenz will deshalb neue allgemeine Regeln dafür festlegen, wie Klassenarbeiten an der Schule verteilt werden.\n\n**Was meinst du: Worin unterscheidet es sich, ob Ben über diese Regeln nur informiert wird, dazu angehört wird oder darüber mitentscheidet?** Erklär es mit deinen eigenen Worten. Ein erster Versuch reicht.\n\nWenn du lieber erst eine Erklärung hättest oder dich schon mit dem Thema beschäftigt hast, sag mir das. Im zweiten Fall schreib kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae6dc130-23d3-5024-90b4-1ad5d250fc94"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechte der Mitbestimmung unterscheiden\n\nWenn es in der Schule heißt „Ihr werdet beteiligt“, kann das sehr Verschiedenes bedeuten. Es gibt drei Stufen:\n\n| Recht | Was du darfst | Beispiel: neue Pausenregel |\n|---|---|---|\n| **Information** | etwas **erfahren** | Die Schulleitung erklärt euch die neue Regel. |\n| **Anhörung** | deine Sicht **vortragen**, bevor entschieden wird (in dringenden Fällen auch erst danach) | Die Schülervertretung sagt, was sie vom Vorschlag hält. |\n| **Mitentscheidung** | mit deiner **Stimme** mitbestimmen | Gewählte Schülerinnen und Schüler stimmen in der Schulkonferenz mit ab. |\n\nIm Gesetz helfen dir Signalwörter wie „unterrichten“, „Gelegenheit zur Äußerung geben“ oder „entscheidet“. Schau aber immer auch, **wer** das darf und bei **welcher Frage**.\n\n**Probier es aus:** Eure Klassensprecherin sagt:\n\n> „Die Schule hat uns vorher nach unserer Meinung zur Pausenregel gefragt und dann trotzdem anders entschieden. Also wurden wir gar nicht angehört.“\n\nHat sie recht? Begründe kurz in deinen eigenen Worten.\n\nFalls du zu diesem Thema schon Aufgaben gelöst hast, sag mir auch, welche. Dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae6dc130-23d3-5024-90b4-1ad5d250fc94"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, sie hat nicht recht. Anhörung heißt nur, dass man seine Sicht vor der Entscheidung sagen darf, und das durften wir ja. Die Schule muss sich danach aber nicht daran halten, das wäre erst bei der Mitentscheidung anders, wo unsere Stimme mitzählt (und selbst da kann man überstimmt werden).",
+   "coach": [
+    "Richtig, sie hat nicht recht. Du hast Anhörung und Mitentscheidung sauber getrennt: Angehört zu werden heißt nicht, sich durchzusetzen. Und du hast gut gesehen, dass man auch mit Stimme überstimmt werden kann.\n\nJetzt kommt die **Information** dazu, und du arbeitest selbst mit dem Gesetzestext.\n\n### Welches Lesebuch bekommt die Schule?\n\nDas erfundene Gymnasium am Birkenweg in NRW will ein neues Lesebuch einführen. Zwei Bücher kommen infrage.\n\n**Aus dem Schulgesetz NRW**\n- § 74 Absatz 4 über die Versammlung aller Schülerinnen und Schüler: „Die Versammlung lässt sich über wichtige Angelegenheiten der Schule unterrichten und berät darüber.“\n- § 65 Absatz 2 nennt unter den Entscheidungen der Schulkonferenz die „Einführung von Lernmitteln […]“. Zu den Lernmitteln gehören hier die Schulbücher.\n- § 66, vereinfacht: Die gewählten Vertretungen der Schülerschaft stimmen in der Schulkonferenz mit ab.\n\n**Was geschieht?**\n- **P:** Bei der Versammlung erklärt der Schulleiter, welche Texte die beiden Bücher enthalten und wie lange die Schule sie nutzen möchte.\n- **Q:** Vor der Entscheidung bittet die Schulkonferenz eine Lesegruppe um ihre Meinung. Die Gruppe empfiehlt Buch Grün und begründet das. Als Gruppe hat sie keine Stimme in der Schulkonferenz.\n- **R:** Die gewählten Mitglieder der Schulkonferenz stimmen ab. Die Mehrheit entscheidet sich für Buch Blau.\n\nMira gehört zur Lesegruppe und ist außerdem gewähltes Mitglied der Schulkonferenz. Sie stimmt für Buch Grün.\n\n**Deine Aufgaben**\n1. Ordne P, Q und R jeweils Information, Anhörung oder Mitentscheidung zu. Begründe jede Zuordnung mit dem Vorgang und der passenden Angabe aus dem Material.\n2. Erkläre, warum Mira bei Q und R verschiedene Rechte hat, obwohl es um dieselben Bücher geht.\n3. Angenommen, du kennst nur das Ergebnis „Buch Blau wird eingeführt“. Kannst du daraus schließen, wie Mira abgestimmt hat? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.**\n- **P ist Information.** Der Schulleiter erklärt nur, welche Texte in den Büchern stehen und wie lange sie genutzt werden sollen. Man erfährt etwas, stimmt aber nicht ab. Das passt zu § 74 Abs. 4: Die Versammlung „lässt sich … unterrichten“. Dort steht zwar auch „berät darüber“, aber beraten heißt nicht entscheiden.\n- **Q ist Anhörung.** Die Lesegruppe wird vor der Entscheidung um ihre Meinung gebeten, sagt, dass sie Buch Grün empfiehlt, und begründet das. Sie hat als Gruppe keine Stimme in der Schulkonferenz, also kann sie nicht mitentscheiden.\n- **R ist Mitentscheidung.** Die gewählten Mitglieder stimmen ab. Nach § 65 Abs. 2 entscheidet die Schulkonferenz über die Einführung von Lernmitteln, also auch über Schulbücher, und nach § 66 stimmen die Schülervertreter dort mit ab.\n\n**2.** Mira hat bei Q und R verschiedene Rollen. Bei Q ist sie Teil der Lesegruppe und darf nur mit den anderen eine Empfehlung abgeben. Bei R ist sie gewähltes Mitglied der Schulkonferenz und hat deshalb eine eigene Stimme. Es kommt also nicht nur auf das Thema an, sondern darauf, in welcher Funktion jemand gerade handelt.\n\n**3.** Nein. Das Ergebnis zeigt nur, dass die Mehrheit für Blau war, und nicht, wie jede einzelne Person gestimmt hat. Mira kann für Grün gestimmt haben und überstimmt worden sein, so wie es hier auch war. Wenn man nur das Ergebnis kennt, könnte sie aber genauso gut für Blau gestimmt haben. Nur bei einem einstimmigen Ergebnis wüsste man es, und davon steht da nichts.",
+   "coach": [
+    "Das ist alles richtig. **Das Lernziel „Rechte der Mitbestimmung unterscheiden“ hast du geschafft, und das ist gespeichert.**\n\n- **Zuordnung:** Du hast P, Q und R jeweils mit dem Vorgang und dem Gesetzestext begründet. Stark war, dass du bei P das „berät darüber“ selbst aufgegriffen hast: Beraten ist noch kein Entscheiden.\n- **Miras Rollen:** Es kommt darauf an, in welcher Funktion sie handelt, nicht nur auf das Thema.\n- **Abstimmungsergebnis:** Eine Mehrheit für Blau verrät nicht, wie Mira gestimmt hat. Auch deine Ausnahme bei Einstimmigkeit stimmt.\n\nZu diesem Abschnitt ist **1 Lernkarte fällig**. Die würde ich zuerst machen. Danach geht es mit **„Einen Antrag durch die Schule bringen“** weiter: Du findest heraus, wie ein Anliegen zu einem Beschluss wird, und schreibst selbst einen kurzen Antrag.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f750d9a2-b238-5a66-814d-42bd1f045255",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "898b52c3-44c2-53d9-9c3b-9deb34696f5c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Bearbeite sie direkt im Lernkartenfenster: erst selbst antworten, dann aufdecken und bewerten.\n\nWenn du fertig bist, schreib mir **„weiter“**. Dann geht es mit **„Einen Antrag durch die Schule bringen“** los. Falls kein Lernkartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "853bfd39-b2e7-5748-8a2d-8a538244f237",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 50,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Antrag durch die Schule bringen\n\nDu weißt schon, wer mitentscheiden darf. Jetzt geht es darum, **wie ein Wunsch überhaupt zur Abstimmung kommt**.\n\n**Beispiel (NRW):** Deine Klasse möchte, dass der bewegliche Ferientag auf den Montag nach dem Schulfest gelegt wird.\n\n1. **Klassenrat:** Die Klasse bespricht den Wunsch und gibt ihn ihrer Klassensprecherin mit. Selbst einen Antrag an die Schulkonferenz stellen kann der Klassenrat nicht.\n2. **Schülerrat** (Teil der Schülervertretung): Hier kommen die Sprecherinnen und Sprecher zusammen. Er darf Anträge an die Schulkonferenz richten (§ 74 Abs. 3 Schulgesetz NRW).\n3. **Schulkonferenz:** Sie entscheidet über die beweglichen Ferientage (§ 65 Abs. 2).\n\nAuch ein einzelnes gewähltes Mitglied der Schulkonferenz kann beim Vorsitz, also der Schulleitung, einen Antrag stellen. Nach der hier geltenden Geschäftsordnung kommt er sicher auf die Tagesordnung, wenn er **spätestens beim Versand der Einladung** eingeht.\n\n**Ein guter Antrag** nennt den Empfänger, die genaue Änderung und den Grund, bei einer neuen Regel auch gern den Beginn. Man muss darüber mit Ja oder Nein abstimmen können.\n\n**Deine erste Idee:** Ein Mitschüler sagt: „Wir sind 28 in der Klasse und alle dafür. Also schreiben wir der Schulleitung, dass wir den Montag frei nehmen.“\n\nWas läuft daran schief, und welchen Weg würdest du stattdessen vorschlagen? Begründe, warum er gute Chancen auf einen Beschluss hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "898b52c3-44c2-53d9-9c3b-9deb34696f5c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae6dc130-23d3-5024-90b4-1ad5d250fc94"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel „Rechte der Mitbestimmung unterscheiden“ hast du heute geschafft, und es ist gespeichert. Gute Arbeit!\n\nBeim nächsten Mal geht es mit **„Einen Antrag durch die Schule bringen“** weiter. Starte dafür am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Antrag durch die Schule bringen\n\nEs geht darum, wie aus einem Wunsch deiner Klasse ein Beschluss für die ganze Schule wird. Hier die Stationen am Beispiel NRW:\n\n- **Klassenrat:** Die Klasse bespricht ihr Anliegen und einigt sich. Er selbst darf aber keinen Antrag an die Schulkonferenz stellen.\n- **Schülerrat:** Hier treffen sich die Sprecherinnen und Sprecher der Klassen und Jahrgangsstufen. Er gehört zur Schülervertretung (SV) und darf Anträge an die Schulkonferenz richten.\n- **Schulkonferenz:** Sie entscheidet, aber nur über Fragen, für die sie zuständig ist.\n\nEin **Antrag** nennt den Empfänger, die genaue Änderung und den Grund, sodass man mit Ja oder Nein darüber abstimmen kann.\n\n**Jetzt du: Eine Bühne für die Schulbands**\n\nAm erfundenen Gymnasium Sonnenhang in NRW findet jedes Jahr ein Schulfest außerhalb des Unterrichts statt. Bisher treten auf der Bühne nur Gruppen auf, die von Lehrkräften geleitet werden. Eine Klasse möchte künftig auch selbst gegründeten Schulbands einen Auftritt ermöglichen.\n\n§ 65 Absatz 2 Schulgesetz NRW nennt unter den Entscheidungen der Schulkonferenz die „Rahmenplanung von Schulveranstaltungen außerhalb des Unterrichts“. Die Rahmenplanung legt hier fest, welche Gruppen grundsätzlich auftreten dürfen. Die einzelnen Auftrittszeiten plant später das Festteam.\n\nNach § 74 Absatz 3 Schulgesetz NRW darf der Schülerrat Anträge an die Schulkonferenz richten. Auch jedes gewählte Mitglied der Schulkonferenz darf beim Vorsitz einen Antrag stellen.\n\nAn der Schule gilt die empfohlene Geschäftsordnung, vereinfacht:\n\n- Ein Antrag eines Mitglieds muss auf die Tagesordnung, wenn er spätestens beim Versand der Einladung eingeht.\n- In der Sitzung kann die Mehrheit die Tagesordnung ergänzen. Lehnt sie das ab, wird der Punkt in der nächsten Sitzung behandelt.\n\nDie Einladung ist bereits verschickt. Der Schülerrat unterstützt den Wunsch der Klasse. Das gewählte Schülermitglied Oskar bringt ihn erst in der Sitzung ein. Die Schulkonferenz lehnt es ab, die Tagesordnung zu ergänzen.\n\n**a)** Erkläre, was der Klassenrat, der Schülerrat und die Schulkonferenz jeweils für den Wunsch der Bands tun können. Wer legt später die genaue Auftrittszeit fest?\n\n**b)** Im Klassenchat steht: „Die Schulkonferenz hat gegen selbst gegründete Bands gestimmt.“ Prüfe die Nachricht anhand des Ablaufs. Was geschieht mit dem Vorschlag als Nächstes?\n\n**c)** Überlege rückwärts, was Oskar hätte tun können, damit der Punkt von Anfang an auf der Tagesordnung steht.\n\n**d)** Schreibe für den Schülerrat einen kurzen Antrag. Er soll eine allgemeine Regel für künftige Schulfeste und einen Grund dafür enthalten. Er soll dem Festteam seine Aufgabe lassen.\n\nAntworte in deinen eigenen Worten, Stichpunkte reichen bei a) bis c). Wenn dir etwas unklar ist, frag einfach. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae6dc130-23d3-5024-90b4-1ad5d250fc94"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Klassenrat:** Er kann den Wunsch besprechen, sich einigen und ihn an den Schülerrat weitergeben, z. B. über die Klassensprecher. Selbst einen Antrag an die Schulkonferenz stellen darf er nicht.\n- **Schülerrat:** Er kann den Wunsch unterstützen und als Antrag an die Schulkonferenz richten (§ 74 Abs. 3).\n- **Schulkonferenz:** Sie kann darüber abstimmen und entscheiden, ob selbst gegründete Bands grundsätzlich auftreten dürfen, weil das zur Rahmenplanung gehört (§ 65 Abs. 2).\n- **Die genaue Auftrittszeit** legt später das Festteam fest.\n\n**b)** Die Nachricht stimmt so nicht. Die Schulkonferenz hat nur abgelehnt, den Punkt in dieser Sitzung noch auf die Tagesordnung zu setzen. Über die Bands selbst wurde gar nicht abgestimmt. Der Vorschlag wird laut Geschäftsordnung in der nächsten Sitzung behandelt. Ob er dann angenommen wird, ist offen.\n\n**c)** Rückwärts gedacht: Damit der Punkt von Anfang an draufsteht, muss der Antrag spätestens beim Versand der Einladung eingegangen sein. Also hätte Oskar vorher erfragen müssen, wann die Einladung rausgeht. Davor hätten Klassenrat und Schülerrat sich einigen müssen, und Oskar hätte als gewähltes Mitglied den Antrag rechtzeitig beim Vorsitz einreichen müssen.\n\n**d)**\nAn die Schulkonferenz des Gymnasiums Sonnenhang\n**Antrag des Schülerrats:** Die Schulkonferenz möge beschließen, dass bei künftigen Schulfesten neben den von Lehrkräften geleiteten Gruppen grundsätzlich auch von Schülerinnen und Schülern selbst gegründete Schulbands auftreten dürfen. Die Auftrittszeiten plant weiterhin das Festteam.\n**Begründung:** So können auch Schülerinnen und Schüler, die selbstständig Musik machen, ihr Können zeigen und das Schulfest mitgestalten.",
+   "coach": [
+    "Richtig gelöst, und zwar alle vier Teile. **Das Lernziel „Einen Antrag durch die Schule bringen“ hast du aus meiner Sicht erreicht, es ist gespeichert.**\n\n- **a)** Du hast die Aufgaben sauber getrennt: Die Klasse bespricht, der Schülerrat beantragt, die Schulkonferenz entscheidet, das Festteam plant die Zeiten.\n- **b)** Du hast den wichtigsten Unterschied erkannt: Abgelehnt wurde nur die Ergänzung der Tagesordnung, nicht die Bands.\n- **c)** Dein Rückwärtsdenken passt: Der Antrag muss spätestens beim Versand der Einladung beim Vorsitz eingehen. Eine kleine Ergänzung: Als gewähltes Mitglied darf Oskar den Antrag auch selbst stellen. Ein Beschluss des Schülerrats ist dafür nicht zwingend nötig, stärkt aber den Rückhalt.\n- **d)** Dein Antrag hat Empfänger, eine klare allgemeine Regel und einen Grund, und die Zeitplanung bleibt beim Festteam.\n\nAls Nächstes wird die Prüfungsaufgabe **„Ein ruhiger Ort für die Mittagspause“** vorgeschlagen, der Abschluss zu diesem Abschnitt. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "898b52c3-44c2-53d9-9c3b-9deb34696f5c",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein ruhiger Ort für die Mittagspause\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie zusammen in einer Nachricht ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAm erfundenen Gymnasium Eichenhof in NRW gibt es zwei beaufsichtigte Pausenräume, Raum A und Raum B. Die Schulordnung erlaubt in beiden Räumen Gespräche in Zimmerlautstärke. Eine Klasse möchte mittags in einem Raum in Ruhe lesen können. Andere spielen mittags gern gemeinsam Karten und unterhalten sich dabei. Beide Räume bleiben geöffnet. Es geht nur um die Gesprächsregel in der Schulordnung.\n\n**Aus dem Schulgesetz NRW, vereinfacht**\n- § 62: Der Schülerrat hat Anspruch auf die Informationen, die er für seine Aufgaben braucht.\n- § 65: Die Schulkonferenz entscheidet über die Schulordnung.\n- § 66: Die gewählten Vertretungen der Lehrkräfte, Eltern und Schülerschaft stimmen mit ab. Die Schulleiterin leitet die Sitzung. Nur bei Stimmengleichheit gibt ihre Stimme den Ausschlag.\n- § 74: Der Schülerrat vertritt die gesamte Schülerschaft und darf Anträge an die Schulkonferenz richten.\n\n**Was die Klasse über die Beratung weiß**\n\nDer Schülerrat braucht für seine Beratung eine Übersicht über die Nutzung beider Räume. Die Schulleiterin hat sie ihm geschickt.\n\nDie Schulkonferenz schreibt der Kartenspielgruppe: „Wir laden euch als Gäste ein. Vor der Abstimmung könnt ihr uns erklären, was euch bei der neuen Regel wichtig ist. Als Gäste habt ihr kein Stimmrecht.“\n\nIm Entwurf für das Protokoll des Klassenrats steht: „Mit der Einladung bekommt die Kartenspielgruppe eine Stimme. Der Schülerrat hat ein Recht auf die Übersicht. Über die Schulordnung stimmt der Schülerrat als Ganzes mit ab.“\n\n**Eine frühere Abstimmung über eine andere Pausenregel**\n\nModelldaten aus dem Protokoll: Alle 12 gewählten Mitglieder stimmten mit Ja oder Nein. Alle 4 Schülermitglieder stimmten mit Ja. Lehrkräfte und Eltern hatten ebenfalls je 4 Sitze. Die Stimme der Schulleiterin gab den Ausschlag gegen den Antrag.\n\n**Vor der nächsten Sitzung**\n\nAm Montag berät der Klassenrat. Am Mittwoch verschickt die Schulleiterin die Einladung zur nächsten Schulkonferenz. Der Schülerrat tagt erst am Donnerstag. Die Schulkonferenz selbst tagt in der folgenden Woche.\n\nDie gewählte Schülerin Nele sitzt in der Schulkonferenz und würde am Dienstag einen Antrag beim Vorsitz einreichen.\n\nHier gilt die empfohlene Geschäftsordnung, vereinfacht. Ein Mitgliederantrag, der spätestens beim Versand der Einladung eingeht, muss auf die Tagesordnung. In der Sitzung braucht eine Ergänzung der Tagesordnung eine Mehrheit. Sonst wird der Punkt in der nächsten Sitzung behandelt.\n\n---\n\n**A.** Prüfe die drei Aussagen im Protokollentwurf des Klassenrats. Berichtige, was falsch ist. Begründe jede Antwort mit der Einladung oder dem Gesetzesauszug. Dabei können dir die Begriffe Information, Anhörung und Mitentscheidung helfen. Nenne bei der Aussage über die Übersicht auch den passenden Paragrafen.\n\n**B.** Im Klassenchat steht über die frühere Abstimmung: „Alle Schülermitglieder waren dafür. Die Schulleiterin hätte den Antrag sogar bei einer Mehrheit für Ja ablehnen dürfen.“ Prüfe diese Behauptung. Erschließe aus dem Protokoll, wie viele Ja-Stimmen und Nein-Stimmen es vor der Stimme der Schulleiterin gab. Berechne, wie viele Ja-Stimmen zusammen von Lehrkräften und Eltern kamen. Nenne eine mögliche Verteilung dieser Ja-Stimmen auf die beiden Gruppen.\n\n**C.** Die Klasse möchte möglichst schon in der kommenden Sitzung einen Beschluss über die Gesprächsregel erreichen. Vergleiche zwei Wege. Beim ersten wartet die Klasse auf einen Antrag des Schülerrats. Beim zweiten bittet sie Nele, den Antrag am Dienstag einzureichen. Erkläre dabei die Aufgaben von Klassenrat, Schülerrat als Teil der SV und Schulkonferenz. Bei welchem Weg steht der Antrag sicher auf der Tagesordnung der kommenden Sitzung? Begründe mit dem Zeitplan und der Geschäftsordnung. Erkläre, was das für die Abstimmung über die Regel bedeutet. Nenne auch einen Vorteil des anderen Weges.\n\n**D.** Schreibe einen kurzen Antrag an die Schulkonferenz, den Nele einreichen kann. Formuliere eine genaue Änderung der Schulordnung für die Mittagspause. Sie soll ruhiges Lesen ermöglichen und zugleich den Wunsch nach gemeinsamen Kartenspielen mit Gesprächen berücksichtigen. Begründe die Regel mit den Interessen beider Gruppen. Gib am Ende an, ab wann die neue Regel gelten soll."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae6dc130-23d3-5024-90b4-1ad5d250fc94"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Protokollentwurf**\n\n1. **„Mit der Einladung bekommt die Kartenspielgruppe eine Stimme.“** Das ist falsch. In der Einladung steht ausdrücklich, dass die Gruppe als Gäste kein Stimmrecht hat. Sie wird nur angehört (Anhörung): Sie darf vor der Abstimmung erklären, was ihr wichtig ist, aber nicht mitentscheiden.\n   *Berichtigt:* Die Kartenspielgruppe darf vor der Abstimmung ihre Sicht erklären, stimmt aber nicht mit ab.\n2. **„Der Schülerrat hat ein Recht auf die Übersicht.“** Das ist richtig. Nach § 62 hat er Anspruch auf die Informationen, die er für seine Aufgaben braucht. Für seine Beratung braucht er die Übersicht über die Raumnutzung. Das ist ein Recht auf Information, noch keine Mitentscheidung.\n3. **„Über die Schulordnung stimmt der Schülerrat als Ganzes mit ab.“** Das ist falsch. Nach § 66 stimmen in der Schulkonferenz die gewählten Vertretungen ab, also nur die gewählten Schülermitglieder. Der Schülerrat als Ganzes darf nach § 74 Anträge stellen.\n   *Berichtigt:* Über die Schulordnung entscheidet die Schulkonferenz (§ 65), in der die gewählten Schülervertreter mitstimmen.\n\n**B. Frühere Abstimmung**\n\n- „Alle Schülermitglieder waren dafür“ stimmt, denn alle 4 stimmten mit Ja.\n- Die Schulleiterin entscheidet nur bei Stimmengleichheit. Also stand es vorher **6 Ja zu 6 Nein** (12 : 2 = 6).\n- Ja-Stimmen von Lehrkräften und Eltern zusammen: 6 − 4 = **2**.\n- Eine mögliche Verteilung ist 1 Ja von den Lehrkräften und 1 Ja von den Eltern (auch 2 und 0 wäre möglich).\n- Probe: 4 + 1 + 1 = 6 Ja und 3 + 3 = 6 Nein.\n- Der zweite Satz der Behauptung ist falsch. Bei einer Mehrheit für Ja, z. B. 7 zu 5, gibt es keine Stimmengleichheit. Ihre Stimme gibt dann nicht den Ausschlag, und sie hätte den Antrag damit nicht ablehnen können.\n\n**C. Zwei Wege**\n\nAufgaben:\n- Der **Klassenrat** berät am Montag, einigt sich auf den Wunsch und kann ihn an den Schülerrat geben oder Nele bitten. Er stellt selbst keinen Antrag an die Schulkonferenz.\n- Der **Schülerrat** als Teil der SV vertritt alle Schülerinnen und Schüler und darf Anträge stellen.\n- Die **Schulkonferenz** entscheidet über die Schulordnung.\n\n**Weg 1 (Schülerrat):** Er tagt erst am Donnerstag, die Einladung geht aber schon am Mittwoch raus. Der Antrag kommt also zu spät, um sicher auf der Tagesordnung zu stehen. In der Sitzung müsste erst eine Mehrheit die Ergänzung beschließen, sonst wird der Punkt erst in der nächsten Sitzung behandelt.\n\n**Weg 2 (Nele):** Sie reicht am Dienstag ein, also vor dem Versand am Mittwoch. Als Mitgliederantrag **muss** er auf die Tagesordnung der kommenden Sitzung.\n\nFür die Abstimmung heißt das: Bei Weg 2 steht der Punkt sicher an und es kann in der kommenden Sitzung abgestimmt werden. Ob die Regel angenommen wird, ist aber offen.\n\nVorteil von Weg 1: Der Schülerrat kann vorher mit der Übersicht beraten, auch die Kartenspielgruppe berücksichtigen und den Antrag mit dem Rückhalt der Schülervertretung stellen. Man kann auch beides verbinden: Nele reicht am Dienstag ein, und der Schülerrat berät am Donnerstag und unterstützt den Antrag.\n\n**D. Antrag**\n\nAn die Schulkonferenz des Gymnasiums Eichenhof (über den Vorsitz)\nAntragstellerin: Nele, gewähltes Mitglied der Schulkonferenz\n\n**Antrag:** Die Schulkonferenz möge beschließen, die Gesprächsregel der Schulordnung für die Mittagspause so zu ändern: „In der Mittagspause ist Raum A ein Ruheraum zum Lesen, in dem nicht gesprochen wird. In Raum B sind weiterhin Gespräche in Zimmerlautstärke erlaubt, zum Beispiel beim gemeinsamen Kartenspielen. Beide Räume bleiben geöffnet und beaufsichtigt.“\n\n**Begründung:** Wer lesen möchte, braucht Ruhe, um sich zu konzentrieren und zu erholen. Wer gern gemeinsam Karten spielt, muss sich dabei unterhalten können. Mit zwei unterschiedlichen Räumen haben beide Gruppen ihren Platz.\n\n**Gültig ab:** dem ersten Montag nach dem Beschluss der Schulkonferenz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht hast du die Prüfung „Ein ruhiger Ort für die Mittagspause“ geschafft, das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Protokollentwurf | 3 / 3 | Du hast Anhörung, Information (§ 62) und Mitentscheidung klar getrennt und beide falschen Aussagen berichtigt. |\n| **B** Frühere Abstimmung | 3 / 3 | Du hast aus dem Stichentscheid auf 6 : 6 geschlossen, daraus 2 Ja von Lehrkräften und Eltern berechnet und die falsche Behauptung widerlegt. |\n| **C** Zwei Wege | 3 / 3 | Du hast die Aufgaben erklärt, den Zeitplan richtig genutzt, den sicheren Tagesordnungsplatz vom offenen Ergebnis unterschieden und einen Vorteil genannt. |\n| **D** Antrag | 3 / 3 | Deine Regel ist genau, abstimmbar, mit beiden Interessen begründet und hat einen klaren Startzeitpunkt. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich kommt sie zu denselben Ergebnissen. Beim Antrag schlägt sie als Start den ersten Schultag nach den nächsten Ferien vor, dein „erster Montag nach dem Beschluss“ ist genauso eindeutig. Deine Idee in C, beide Wege zu verbinden, geht über die Musterlösung hinaus: Nele sichert die Frist, und der Schülerrat kann den Antrag danach noch unterstützen.\n\nAls Nächstes schlage ich **„Aufgaben und Organe einer Gemeinde zuordnen“** vor. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+      "expectedStateVersion": 54,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4224f6c2-f9a1-51a4-b9b7-5ab5a09c38bc",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ae6dc130-23d3-5024-90b4-1ad5d250fc94"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben und Organe einer Gemeinde zuordnen\n\nEine Gemeinde (eine Stadt oder mehrere Dörfer) regelt örtliche Angelegenheiten im Rahmen der Gesetze selbst (Art. 28 Grundgesetz). Am Beispiel NRW:\n\n**Zwei Arten von Aufgaben**\n- **Pflichtaufgabe:** Ein Gesetz schreibt sie vor. Ist etwa die Heizung in der Grundschule kaputt, *muss* die Gemeinde handeln. *Wie* sie das tut, kann offen sein, z. B. reparieren oder ersetzen.\n- **Freiwillige Aufgabe:** Kein Gesetz verlangt sie, z. B. ein Skatepark. Die Gemeinde entscheidet, *ob* sie ihn baut, und muss dabei die geltenden Regeln einhalten.\n\n**Wer macht was?**\n\n| Schritt | Wer? |\n|---|---|\n| vorbereiten | Bürgermeister/in und Verwaltung |\n| beschließen | Gemeinderat |\n| ausführen | Bürgermeister/in und Verwaltung |\n| kontrollieren | Gemeinderat |\n\nManche Entscheidungen, etwa gewöhnliche Reparaturen, kann der Rat auch dem Bürgermeister übertragen.\n\n---\n\n**Jetzt du: Kaputte Toiletten und offene Samstage**\n\nDie erfundene Gemeinde Moorhausen liegt in Nordrhein-Westfalen. Sie ist Schulträger der Grundschule. Dort sind fast alle Toiletten defekt. Außerdem wünscht sich Emma (14 Jahre), dass die Gemeindebücherei auch samstags öffnet. Kein Gesetz schreibt das vor.\n\n§ 79 Schulgesetz NRW: „Die Schulträger sind verpflichtet, die für einen ordnungsgemäßen Unterricht erforderlichen Schulanlagen, Gebäude, Einrichtungen und Lehrmittel bereitzustellen und zu unterhalten […].“\n\nZu den Toiletten liegen im Rathaus fünf Zettel durcheinander:\n\n- **P:** Der Gemeinderat stimmt für neue Leitungen.\n- **Q:** Für den Vorschlag des Bürgermeisters holt die Verwaltung Preisangebote ein.\n- **R:** Das Rathaus beauftragt eine Firma.\n- **S:** Der Bürgermeister legt dem Rat einen Vorschlag mit den Kosten vor.\n- **T:** Der Rat lässt sich berichten, ob die Arbeiten fertig sind.\n\n**a)** Bestimme für die Toiletten und für die Samstagsöffnung, ob es eine Pflichtaufgabe oder eine freiwillige Aufgabe ist. Begründe beides.\n\n**b)** Bring die Zettel in die richtige Reihenfolge. Schreib zu jedem Zettel, ob hier vorbereitet, beschlossen, ausgeführt oder kontrolliert wird.\n\n**c)** Ein Ratsmitglied sagt: „Die Toiletten sind Pflicht. Also haben wir hier gar nichts zu entscheiden.“ Finde den Denkfehler. Nenne eine Entscheidung, die der Rat noch treffen darf, und eine, die er nicht treffen darf.\n\n**d)** Wechsle den Blickwinkel: Emma will die Samstagsöffnung erreichen. Mit wem sollte sie vor dem Beschluss sprechen? Der Rat sagt später Ja, aber wochenlang geschieht nichts. An wen sollte sie sich jetzt wenden? Begründe beides mit den Aufgaben der Organe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21575a88-37f1-5b45-bca9-9c7bac3057be"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae6dc130-23d3-5024-90b4-1ad5d250fc94",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

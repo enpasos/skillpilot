@@ -28,10 +28,16 @@ test("locks the upload video to the supported browser launch and six main workfl
   assert.equal(scenario.browser.storageState, undefined);
   assert.deepEqual(scenario.platformClips, []);
   const accountSelector = "[data-testid='accounts-profile-button']";
-  assert.ok(scenario.privacy.maskSelectors.includes(accountSelector));
-  assert.deepEqual(scenario.privacy.requiredMaskSelectors, [accountSelector]);
-  assert.ok(!scenario.privacy.maskSelectors.includes("[contenteditable='true']"));
-  assert.ok(!scenario.privacy.forbiddenPatterns.some((pattern) => pattern.includes("sps_")));
+  const editor = "main #prompt-textarea[contenteditable='true']";
+  assert.equal(scenario.variables.chatgptComposerSelector, editor);
+  assert.deepEqual(scenario.privacy.requiredMaskSelectors, [
+    accountSelector, "[data-testid='chatgpt-desktop-fallback'] textarea", editor,
+  ]);
+  for (const selector of [
+    ...scenario.privacy.requiredMaskSelectors, "[data-testid*='sidebar']",
+    "[data-testid='learner-id-summary']", "#skillpilotIdInput",
+  ]) assert.ok(scenario.privacy.maskSelectors.includes(selector));
+  assert.ok(scenario.privacy.forbiddenPatterns.some((pattern) => pattern.includes("sps_")));
   assert.match(scenario.narration.instructions, /ChatGPT browser experience/u);
   assert.match(
     scenario.narration.instructions,
@@ -54,6 +60,16 @@ test("locks the upload video to the supported browser launch and six main workfl
     ["p5-focus-widening", "SKILLPILOT_REVIEW_P5_SKILLPILOT_ID"],
     ["d1-daily-plan", "SKILLPILOT_REVIEW_D1_SKILLPILOT_ID"],
   ]);
+  // The course card has separate nodes for place, subject and level. The
+  // school card's data-level distinguishes the two upper-secondary profiles.
+  const savedCourses: Record<string, [string, string][]> = {
+    p1: [["university", "Mathematics Linear Algebra University"]],
+    p2: [["lk", "Hessen · G9 Mathematik Leistungskurs"]],
+    p3: [["lk", "Hessen · G9 Physik Leistungskurs"]],
+    p4: [["gk", "Hessen · G9 Mathematik Grundkurs"]],
+    p5: [["lk", "Hessen · G9 Mathematik Leistungskurs"]],
+    d1: [["lk", "Hessen · G9 Mathematik Leistungskurs"], ["lk", "Hessen · G9 Physik Leistungskurs"]],
+  };
   for (const [chapterId, environmentName] of firstPartyCases) {
     const chapter = scenario.chapters.find((candidate) => candidate.id === chapterId);
     assert.ok(chapter, `missing review chapter ${chapterId}`);
@@ -63,7 +79,10 @@ test("locks the upload video to the supported browser launch and six main workfl
     assert.equal(first?.action === "goto" ? first.urlFromEnv : undefined, undefined);
     const prefix = chapterId.slice(0, 2);
     const disposableId = chapter.steps.find((step) => step.id === `${prefix}-enter-disposable-id`);
-    const expandCurriculum = chapter.steps.find((step) => step.id === `${prefix}-expand-personal-curriculum`);
+    const open = chapter.steps.find((step) => step.id === `${prefix}-open-setup`);
+    const change = chapter.steps.find((step) => step.id === `${prefix}-change-id`);
+    const load = chapter.steps.find((step) => step.id === `${prefix}-load-learner`);
+    const choose = chapter.steps.find((step) => step.id === `${prefix}-choose-provider`);
     const launch = chapter.steps.find((step) => step.id === `${prefix}-open-chatgpt`);
     const injectedPromptGate = chapter.steps.find((step) => step.id === `${prefix}-prompt-injected`);
     assert.equal(disposableId?.action, "fill");
@@ -79,14 +98,31 @@ test("locks the upload video to the supported browser launch and six main workfl
     assert.deepEqual(disposableId?.action === "fill" ? disposableId.target : undefined, {
       css: "#skillpilotIdInput",
     });
-    // The English chapter goes straight to the start and leaves the summary folded.
-    if (chapterId !== "p1-english-start") {
-      assert.equal(expandCurriculum?.action, "click");
-      assert.deepEqual(expandCurriculum?.action === "click" ? expandCurriculum.target : undefined, {
-        role: "button",
-        name: "Ändern: Persönliches Curriculum festlegen",
-        exact: true,
-      });
+    assert.ok(open?.action === "click" && load?.action === "click" && choose?.action === "check");
+    assert.deepEqual(open.target, { testId: "public-landing-action-learning" });
+    // The next chapter returns to the previous learner in this tab.
+    if (prefix === "p1") {
+      assert.equal(change, undefined);
+    } else {
+      assert.ok(change?.action === "click");
+      assert.deepEqual(change.target, { role: "button", name: "Ändern", exact: true });
+      assert.ok(chapter.steps.indexOf(open) < chapter.steps.indexOf(change));
+    }
+    assert.deepEqual(load.target, { role: "button", name: prefix === "p1" ? "Continue learning" : "Weiter", exact: true });
+    assert.ok(disposableId && chapter.steps.indexOf(change ?? open) < chapter.steps.indexOf(disposableId)
+      && chapter.steps.indexOf(disposableId) < chapter.steps.indexOf(load));
+    const courses = chapter.steps.filter((step) => step.id.startsWith(`${prefix}-course`));
+    const expected = savedCourses[prefix]!;
+    assert.equal(courses.length, expected.length);
+    for (const [index, course] of courses.entries()) {
+      const [level, text] = expected[index]!;
+      assert.ok(course.action === "assert" && course.textPattern);
+      assert.ok(chapter.steps.indexOf(load) < chapter.steps.indexOf(course)
+        && chapter.steps.indexOf(course) < chapter.steps.indexOf(choose));
+      assert.deepEqual(course.target, { css: `[data-testid='learner-courses'] [data-level='${level}'] .lum-course-copy` });
+      const match = new RegExp(course.textPattern, "iu");
+      assert.match(text, match);
+      assert.doesNotMatch(text.replace("Hessen", "Bayern").replace("Mathematics", "Physics"), match);
     }
     assert.equal(launch?.action, "click");
     assert.equal(launch?.action === "click" ? launch.samePage : undefined, true);
@@ -94,31 +130,27 @@ test("locks the upload video to the supported browser launch and six main workfl
       testId: "chatgpt-desktop-start-button",
     });
     assert.equal(injectedPromptGate?.action, "assertPreparedPrompt");
-    assert.deepEqual(
-      injectedPromptGate?.action === "assertPreparedPrompt" ? injectedPromptGate.target : undefined,
-      { css: "[contenteditable='true']" },
-    );
+    assert.deepEqual(injectedPromptGate.target, { css: editor });
+    assert.equal(injectedPromptGate.capture, true);
+    assert.equal(chapter.steps.find((step) => step.action === "readPreparedPrompt")?.capture, true);
+    const selection = chapter.steps.find((step) => step.id === `${prefix}-select-coach`);
+    const send = chapter.steps.find((step) => step.id === `${prefix}-send-start`);
+    assert.ok(selection?.action === "selectSkillPilotCoach" && send?.action === "press");
+    assert.deepEqual(selection.target, { css: editor });
+    assert.deepEqual(send.target, { css: editor });
     const stepIds = chapter.steps.map((step) => step.id);
     assert.ok(
       stepIds.indexOf(`${prefix}-open-chatgpt`)
         < stepIds.indexOf(`${prefix}-read-start-message`)
       && stepIds.indexOf(`${prefix}-read-start-message`)
+        < stepIds.indexOf(`${prefix}-select-coach`)
+      && stepIds.indexOf(`${prefix}-select-coach`)
         < stepIds.indexOf(`${prefix}-paste-start-message`)
       && stepIds.indexOf(`${prefix}-paste-start-message`)
         < stepIds.indexOf(`${prefix}-prompt-injected`)
       && stepIds.indexOf(`${prefix}-prompt-injected`)
         < stepIds.indexOf(`${prefix}-send-start`),
       `${chapterId} must prove the exact start message before sending`,
-    );
-    assert.equal(
-      chapter.steps.some((step) => (
-        step.id === `${prefix}-open-app-menu`
-        || step.id === `${prefix}-search-app`
-        || step.id === `${prefix}-attach-app`
-        || step.id === `${prefix}-app-selected`
-      )),
-      false,
-      `${chapterId} must let the prepared text invoke SkillPilot without a redundant lookup`,
     );
     assert.equal(
       chapter.steps.some((step) => (
@@ -145,12 +177,10 @@ test("locks the upload video to the supported browser launch and six main workfl
 
   const english = scenario.chapters.find((chapter) => chapter.id === "p1-english-start");
   assert.ok(english);
-  const termsCheck = english.steps.find((step) => step.id === "p1-terms-check");
-  assert.equal(termsCheck?.action, "check");
-  assert.deepEqual(
-    termsCheck?.action === "check" ? termsCheck.target : undefined,
-    { role: "checkbox", name: "I accept the Terms of Use", exact: false },
-  );
+  assert.equal(scenario.browser.dialogPolicy, "manual");
+  assert.equal(english.steps.find((step) => step.id === "p1-wait-for-setup")?.action, "waitFor");
+  assert.ok(!english.steps.some((step) =>
+    (step.action === "click" || step.action === "check") && /terms|accept/iu.test(JSON.stringify(step.target))));
   const disposableId = orientation.steps.find((step) => step.id === "p2-enter-disposable-id");
   assert.equal(disposableId?.action, "fill");
   assert.equal(
@@ -166,30 +196,10 @@ test("locks the upload video to the supported browser launch and six main workfl
   assert.equal(existingIdLabel?.action, "assert");
   assert.deepEqual(
     existingIdLabel?.action === "assert" ? existingIdLabel.target : undefined,
-    { text: "Vorhandene ID", exact: true },
+    { css: "label[for='skillpilotIdInput']" },
   );
+  assert.equal(existingIdLabel?.action === "assert" ? existingIdLabel.textPattern : undefined, "^Deine SkillPilot-ID$");
   assert.equal(existingIdLabel?.capture, true);
-  const expandSummary = orientation.steps.find((step) => step.id === "p2-expand-personal-curriculum");
-  assert.equal(expandSummary?.action, "click");
-  assert.deepEqual(
-    expandSummary?.action === "click" ? expandSummary.target : undefined,
-    { role: "button", name: "Ändern: Persönliches Curriculum festlegen", exact: true },
-  );
-
-  for (const expectedText of [
-    "Hessen",
-    "G9",
-    "Gymnasiale Oberstufe (Sekundarstufe II)",
-    "Mathematik",
-    "Mathematik – Leistungskurs",
-  ]) {
-    assert.ok(orientation.steps.some((step) => (
-      step.action === "assert"
-      && "text" in step.target
-      && step.target.text === expectedText
-      && step.target.exact === true
-    )), `launch chapter must visibly verify Level-2 value: ${expectedText}`);
-  }
   assert.ok(orientation.steps.some((step) => (
     step.action === "assert"
     && "text" in step.target
@@ -219,8 +229,8 @@ test("locks the upload video to the supported browser launch and six main workfl
   const memoryStepIds = memory.steps.map((step) => step.id);
   const learningSteps = ["p3-interest", "p3-skip", "p3-orientation-closure", "p3-switch",
     "p3-concept-evidence", "p3-practice", "p3-show-card", "p3-reveal-card",
-    "p3-rate-card", "p3-practice-result", "p3-recall", "p3-recall-question", "p3-answers",
-    "p3-recall-feedback", "p3-recall-closure", "p3-result"];
+    "p3-rate-card", "p3-practice-result", "p3-recall", "p3-send-recall",
+    "p3-recall-response-hidden", "p3-result"];
   const stepIndexes = learningSteps.map((id) => memoryStepIds.indexOf(id));
   for (const [index, stepIndex] of stepIndexes.entries()) {
     assert.ok(stepIndex > (stepIndexes[index - 1] ?? -1), learningSteps[index]);
@@ -228,11 +238,35 @@ test("locks the upload video to the supported browser launch and six main workfl
   const rate = memory.steps.find((step) => step.id === "p3-rate-card");
   assert.equal(rate?.action, "click");
   assert.equal(rate?.frame, scenario.variables.memoryWidgetFrameSelector);
+  const deferred = memory.steps.at(-1);
+  assert.ok(deferred?.id === "p3-result" && deferred.action === "assert" && deferred.textPattern);
+  assert.deepEqual(deferred.target, { css: scenario.variables.chatgptAssistantSelector, match: "last" });
+  const checkDate = new RegExp(deferred.textPattern, "iu");
+  assert.match("Die Kartenprüfung ist frühestens morgen möglich.", checkDate);
+  assert.match("Ab morgen kannst du dich prüfen lassen.", checkDate);
+  assert.doesNotMatch("Die Kartenprüfung ist gespeichert.", checkDate);
+  assert.doesNotMatch("Morgen geht es weiter.", checkDate);
   // Each learner message is the one of the portal case, in its order. The first
   // message comes from SkillPilot, and the rating happens in the component.
   const { cases } = JSON.parse(await readFile(
     resolve("../../ai/openai plugin/skillpilot-coach/submission/review-cases.json"), "utf8",
-  )) as { cases: { id: string; turns: { id: string; kind: string; text: string }[] }[] };
+  )) as { cases: { id: string; portalSummary: string; turns: { id: string; kind: string; text: string }[] }[] };
+  const expectedSuccessor = "Read and write vector components";
+  assert.ok(cases.find((entry) => entry.id === "P1")!.portalSummary.includes(expectedSuccessor),
+    "P1 portal and demo must name the same active successor");
+  const beforeClosure = english.steps.find((step) => step.id === "p1-confirmation-question");
+  assert.ok(beforeClosure?.action === "assert" && beforeClosure.textPattern && beforeClosure.capture);
+  assert.equal(english.steps[english.steps.indexOf(beforeClosure) + 1]?.id, "p1-closure");
+  const question = new RegExp(beforeClosure.textPattern, "iu");
+  assert.match("Shall I mark the introduction as complete and continue to the first learning goal?", question);
+  assert.match("Do you have any other questions?", question);
+  assert.doesNotMatch("Saved. Ready for the next goal?", question);
+  assert.doesNotMatch(`Your active learning goal: ${expectedSuccessor}. Any questions?`, question);
+  assert.doesNotMatch("Great, we'll continue.", question);
+  const englishResult = english.steps.at(-1);
+  assert.ok(englishResult?.action === "assert" && englishResult.textPattern);
+  assert.match(`The opening was saved. ${expectedSuccessor}`, new RegExp(englishResult.textPattern, "iu"));
+  assert.ok(english.narrationHint?.includes(expectedSuccessor));
   for (const [chapterId, caseId] of [["p1-english-start", "P1"], ["p2-orientation", "P2"],
     ["p3-memory-and-recall", "P3"], ["p4-exam-evaluation", "P4"], ["p5-focus-widening", "P5"]]) {
     const typed = scenario.chapters.find((chapter) => chapter.id === chapterId)!.steps
@@ -332,7 +366,7 @@ test("daily-plan chapter verifies counts, genuine continuation and an explicit s
   // responses are inserted into the genuine host conversation or its DOM.
   for (const step of daily.steps) {
     if (step.action === "fill" && step.value !== undefined) {
-      assert.deepEqual(step.target, { css: "[contenteditable='true']" });
+      assert.deepEqual(step.target, { css: scenario.variables.chatgptComposerSelector });
       assert.doesNotMatch(step.value, /0\/2|0\/0|beherrscht|Rückstand|antworte mit|sage genau/iu);
     }
   }
@@ -355,6 +389,6 @@ test("documents exact local paths and separates the upload video from portal tes
   assert.match(operatorBlock, /five positive and three negative cases remain separate portal Testing entries/u);
   assert.match(
     operatorBlock,
-    /Native device capture is\s+outside this browser-only V1 release scope; it is not a current release gate/u,
+    /Native device capture\s+and Voice each require separate evidence/u,
   );
 });

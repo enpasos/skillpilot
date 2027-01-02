@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "9c691a0a-3692-565d-86c4-ab805dba9ea2",
+ "label": "youth-cultures",
+ "title": "Jugendkulturen",
+ "taskId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+ "contentSha256": "sha256:320e53a6106be93fdfceed89bb5a13753372ae63e9c715bfaec0fd7f1ea5492b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+     "completed": true,
+     "turn": 70,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 67,
+   "conversation": 13,
+   "stoppedAtGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 68,
+   "newLearningSession": true,
+   "resumedAtGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:531d3ae745655c8ee5bb831d4474a66d1b008760af8d7cab00cd792c368b7c89",
+    "rubricRevision": "sha256:88621ea8af24bfef7667b9b81f2731d41cc4f03a7fca262db8fba46859bee375",
+    "fingerprint": "sha256:7bb7bd198c7f59fda55a1ce9b1cc91672ba15c459bb90fad5d7aa315c42e1002",
+    "passedAt": "2027-01-01T12:32:05.962781Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 71,
+   "taskCoverage": 1,
+   "handedInTurn": 72,
+   "evaluatedInTurn": 72,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 72,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 72,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:531d3ae745655c8ee5bb831d4474a66d1b008760af8d7cab00cd792c368b7c89",
+    "rubricRevision": "sha256:88621ea8af24bfef7667b9b81f2731d41cc4f03a7fca262db8fba46859bee375",
+    "fingerprint": "sha256:7bb7bd198c7f59fda55a1ce9b1cc91672ba15c459bb90fad5d7aa315c42e1002",
+    "passedAt": "2027-01-01T12:32:05.962781Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+   "toTitle": "Zusammenarbeit über Grenzen hinweg untersuchen",
+   "to": {
+    "block": "neighbours-across-a-border",
+    "unitId": "65d8b124-1041-52bd-904e-d6e7de8ae50b"
+   },
+   "turn": 73,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 73,
+   "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:29:50.318Z",
+   "endedAt": "2027-01-01T12:30:20.856Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:30:21.741Z",
+   "endedAt": "2027-01-01T12:32:32.832Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d": "Jugendkulturen vergleichen",
+  "69cb88f4-0d7c-536d-ad01-09d42f854fa3": "Wer läuft mit? Zwei Jugendkulturen im Modellland",
+  "cd6b26ff-20f2-52fe-98b8-b76743e232e8": "Zusammenarbeit über Grenzen hinweg untersuchen",
+  "0ad1f657-1b64-5159-b374-0210defc9cf3": "Vorstellungen von Heimat vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.7017,
+  "learnerUsd": 0.1035,
+  "totalUsd": 0.8052
+ },
+ "startedAt": "2027-01-01T12:29:50.318Z",
+ "finishedAt": "2027-01-01T12:32:32.832Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Jugendkulturen vergleichen\n\nNach der Frage, wem Jugendliche folgen, geht es jetzt darum, was sie gemeinsam selbst entwickeln.\n\n- **Düsseldorf, ab 1977:** Punks spielen einfache Musik und schreiben eigene, kopierte Hefte. Auch wer gerade erst anfängt, soll Musik machen können.\n- **Bremen, untersucht 2020:** K-Pop-Fans lernen Tänze zu koreanischer Popmusik und drehen gemeinsam Tanzvideos. Einige männliche Fans tanzen Schritte, die als weiblich gelten.\n\nDrei Begriffe helfen beim Vergleich:\n- **Ausdrucksform:** wie man sich zeigt, etwa durch Musik, Kleidung oder Sprache\n- **Haltung:** was man damit zum Ausdruck bringt\n- **Abgrenzung:** der Unterschied, den man zu anderen oder zu einer verbreiteten Erwartung deutlich macht\n\n**Was meinst du: Wovon grenzen sich die Punks und wovon die tanzenden Jungen jeweils ab, und worin ähneln sich die beiden?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, gebe ich sie dir. Falls du an diesem Ziel schon gearbeitet hast, schreib kurz dazu, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd6b26ff-20f2-52fe-98b8-b76743e232e8"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Jugendkulturen vergleichen**\n\nEine **Jugendkultur** entsteht, wenn Jugendliche eigene Formen entwickeln, sich auszudrücken und miteinander zu leben. Vergleichen kannst du solche Kulturen mit drei Fragen:\n\n- **Ausdrucksform:** Was tun oder zeigen die Jugendlichen, etwa in Musik, Kleidung oder Sprache?\n- **Haltung:** Was wollen sie damit ausdrücken?\n- **Abgrenzung:** Von wem oder von welcher Erwartung unterscheiden sie sich bewusst?\n\n| | Punk in Düsseldorf ab 1977 | K-Pop-Fans in Bremen, untersucht 2020 |\n|---|---|---|\n| **Ausdrucksform** | einfache Musik, eigene Hefte | gemeinsam Tänze lernen und Tanzvideos drehen |\n| **Haltung** | Auch Anfänger sollen Musik machen können. | Einem Befragten war es wichtiger, Freunde zu treffen, als zu gewinnen. |\n| **Abgrenzung** | gegen Rockstar-Verehrung und den Anspruch, perfekt spielen zu müssen | Einige männliche Fans tanzen Schritte, die als weiblich gelten, und stellen so Regeln für Jungen infrage. |\n\nDabei stehen drei Befragte in Bremen natürlich nicht für alle Fans.\n\nDazu kommen zwei weiterführende Fragen:\n\n1. **Was verrät ein Zeichen über seine Zeit?** Die kopierten Hefte machten die Punks unabhängig von fremden Redaktionen. Frag also: Gegen welches Hindernis richtet sich das Zeichen?\n2. **Was passiert, wenn Läden das Zeichen verkaufen?** Schon 1977 gab es in Großbritannien Punkkleidung im Versandhandel.\n\n**Deine erste Idee:** Ein Modeheft zeigt eine Sicherheitsnadel mit Schmucksteinen, und jemand sagt: „Super, der Punk hat sich durchgesetzt!“ Siehst du das auch so? Was passiert mit der Abgrenzung, wenn man die Nadel einfach kaufen kann?\n\nAntworte ruhig spontan. Du kannst auch zuerst nachfragen. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd6b26ff-20f2-52fe-98b8-b76743e232e8"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, so richtig durchgesetzt hat sich der Punk damit nicht, finde ich: Verkauft wird nur das Zeichen, die Haltung muss man nicht mitkaufen. Wenn jeder die Nadel mit Schmucksteinen tragen kann, grenzt sie kaum noch ab, und die Punks müssten sich vielleicht etwas Neues suchen.",
+   "coach": [
+    "Ja, das trifft den Kern: **Das Zeichen lässt sich verkaufen, ohne dass die Haltung mitgeht.** Du hast auch begründet, warum die Abgrenzung dann schwächer wird: Wenn alle die Nadel tragen können, zeigt sie kaum noch, wer dazugehört.\n\nEine Feinheit: „Kaum noch“ ist gut vorsichtig formuliert. Wer die Nadel wo trägt und was die Person sonst tut, kann weiterhin einen Unterschied machen.\n\nJetzt wendest du das selbst auf einen neuen Fall an.\n\n### Bunte Flicken und ungeschönte Fotos\n\nBeide Szenen sind erfunden. Die Zahlen sind Modelldaten.\n\n**Früher im Modellland**\n\nIn den 1980er Jahren erschien vor jedem Schulball eine Sonderausgabe der Schülerzeitung mit Bildern der neuesten Festkleidung. Wer etwas vom Vorjahr trug, musste mit spöttischen Bemerkungen rechnen. Die Jugendlichen aus der Szene „Noch mal schön“ nähten auffällige bunte Flicken auf abgetragene Stellen. Beim Nähen tauschten sie Stoffreste und Geschichten über ihre Kleider aus. Ihr Spruch lautete „Das Beste daran ist die Geschichte.“\n\n**Heute im Modellland**\n\nEine beliebte Foto-App glättet beim Aufnehmen automatisch die Haut im Gesicht. Wer das nicht möchte, muss die Funktion ausschalten. Jugendliche aus der Szene „Echtlicht“ zeigen bei Fotoabenden ihre unbearbeiteten Aufnahmen. Auf den Rand schreiben sie „So gesehen“. Sie finden, dass niemand sein Gesicht für ein Foto verändern müssen sollte.\n\nDie Firma hinter der App verkauft jetzt eine Funktion, die auf geglättete Gesichter Sommersprossen setzt und den Schriftzug „So gesehen“ ergänzt.\n\n**a)** Vergleiche die Szenen nach Ausdrucksform, Haltung und Abgrenzung. Nenne eine Gemeinsamkeit und einen Unterschied in der Art, wie sie auf die Erwartungen ihrer Zeit reagieren.\n\n**b)** Jemand findet ein Foto mit dem Schriftzug „So gesehen“. Erkläre zwei mögliche Wege, auf denen dieses Bild entstanden sein kann. Formuliere eine Frage zur Entstehung des Bildes, mit der du die beiden Wege unterscheiden kannst.\n\n**c)** Bei einer Ausstellung tragen $45$ Fotos den Schriftzug. Davon sind $18$ unbearbeitet. Berechne, bei wie viel Prozent der Fotos mit Schriftzug du richtigliegst, wenn du sie für unbearbeitet hältst. Teile dazu die Zahl der Treffer durch die Zahl aller Fotos mit Schriftzug und multipliziere mit $100$. Erkläre, was das Ergebnis über die Haltung der Personen auf den Fotos offenlässt.\n\n**d)** Die Firma erklärt: „Unsere neue Funktion ist ein Erfolg für Echtlicht. Jetzt sehen viel mehr Menschen den Spruch.“ Beurteile das Argument mithilfe eines Vergleichs. Woran erkennt man bei den selbst genähten Flicken, was mit dem Kleidungsstück geschehen ist? Was ließ der Schriftzug bei den Fotoabenden über die Aufnahme erkennen, und was verrät er seit dem Verkauf der Funktion noch?\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Jugendkulturen vergleichen“ ist noch nicht als gemeistert gespeichert, du kannst später daran weiterarbeiten. Starte dafür auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls du einen neuen Chat beginnst oder mehr als 24 Stunden vergangen sind.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Jugendkulturen vergleichen**\n\nWarum war es Düsseldorfer Punks ab 1977 wichtig, dass auch Anfänger eine Band gründen konnten? Und warum nahmen Bremer K-Pop-Fans gemeinsam Tanzvideos auf?\n\nAm Ende kannst du eine frühere und eine heutige Jugendkultur vergleichen. Du kannst auch erklären, was ein Zeichen über seine Zeit verrät und was sich ändert, wenn man es kaufen kann.\n\nFür den Vergleich helfen dir drei Fragen:\n\n| Begriff | Frage dazu | Beispiel Punk |\n|---|---|---|\n| **Ausdrucksform** | *Was* machen oder tragen die Jugendlichen? | einfache Musik, selbst geschriebene und kopierte Hefte |\n| **Haltung** | *Was* wollen sie damit sagen? | Auch wer gerade erst anfängt, darf Musik machen. |\n| **Abgrenzung** | *Wogegen* setzen sie sich ab? | gegen die Verehrung von Rockstars und den Anspruch, perfekt zu spielen |\n\n**Jetzt du:** In Bremen lernen Fans Tänze zu koreanischer Popmusik und drehen zusammen Videos. Einem Befragten war es wichtiger, dort Freunde zu treffen, als zu gewinnen. Einige männliche Fans tanzen auch Schritte, die als weiblich gelten.\n\nWas ist hier die Ausdrucksform, was die Haltung und was die Abgrenzung? Und was hat diese Szene mit den Punks gemeinsam, was ist anders?\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd6b26ff-20f2-52fe-98b8-b76743e232e8"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ausdrucksform bei der K-Pop-Szene sind die nachgetanzten Choreografien und die gemeinsamen Videos. Als Haltung sehe ich, dass Gemeinschaft wichtiger ist als Gewinnen. Abgegrenzt wird sich vor allem gegen starre Vorstellungen davon, wie Jungen sich bewegen \"dürfen\", vielleicht auch gegen Konkurrenzdruck.\n\nMit den Punks gemeinsam ist, dass man selbst etwas macht statt nur zuzuhören und dass auch Nicht-Profis mitmachen. Anders ist, dass die Punks laut und bewusst gegen Rockstars und Perfektion waren, während K-Pop-Fans ihre Stars bewundern und deren Schritte möglichst genau nachtanzen. Ihre Abgrenzung wirkt für mich deshalb leiser. Ich vermute aber nur, dass sie sich überhaupt absichtlich gegen etwas richten, das geht aus den Angaben nicht sicher hervor.",
+   "coach": [
+    "Das ist ein starker Vergleich. Du ordnest alle drei Begriffe passend zu und nennst eine Gemeinsamkeit und einen klaren Unterschied: selbst mitmachen statt nur zuhören, aber gegen Stars rebellieren oder Stars nacheifern.\n\nGut ist auch deine Vorsicht bei der Absicht. Wer Schritte tanzt, die als weiblich gelten, stellt eine Regel infrage, muss das aber nicht als Protest meinen. Dazu kommt, dass die Untersuchung in Bremen nur auf wenigen Befragten beruht und nicht für alle Fans spricht.\n\nJetzt fehlt noch, was ein **Zeichen** über seine Zeit verrät und was sein **Verkauf** verändert.\n\n**Ein neuer Fall:** 1977 stecken sich manche Punks eine gewöhnliche Sicherheitsnadel sichtbar an die Jacke. Viele Erwachsene finden, so etwas gehöre höchstens versteckt an einen kaputten Saum und man solle ordentlich aussehen. Stell dir nun vor (diesen Teil habe ich erfunden), ein Kaufhaus verkauft kurz darauf fertige Jacken, an denen schon glänzende Schmucknadeln sitzen.\n\n1. Was verrät die schlichte Nadel der Punks über ihre Zeit? Nutze dafür auch deinen Vergleich: Was ist bei den Punks anders als bei den K-Pop-Fans?\n2. Wie verändert der Verkauf im Kaufhaus die Abgrenzung? Kann man an der Nadel noch erkennen, wofür jemand steht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die schlichte Nadel ist ein Alltagsding zum Reparieren, das die Punks absichtlich sichtbar tragen. Sie zeigt, dass \"ordentlich aussehen\" damals für viele Erwachsene eine wichtige Regel war und man sie schon mit so etwas Kleinem provozieren konnte. Sie passt auch zum Selbermachen: Man braucht weder Geld noch Können, um mitzumachen. Anders als bei den K-Pop-Fans, die ihren Stars möglichst genau folgen, richtet sich das Zeichen offen gegen etwas, nämlich gegen die Erwartung, angepasst und perfekt zu sein.\n\n2. Im Kaufhaus wird aus der Provokation eher eine Mode. Die Nadel ist glänzend, schon fertig angebracht und dient nur noch als Schmuck, das Selbermachen fällt also weg. Wenn auch Leute die Jacke tragen, die mit Punk nichts zu tun haben, grenzt sie kaum noch ab. An der Nadel allein kann man dann nicht mehr sicher erkennen, wofür jemand steht. Man müsste auch darauf achten, was die Person sonst macht, zum Beispiel ob sie in der Szene aktiv ist.\n\nIch würde aber nicht sagen, dass die Haltung dadurch ganz verschwindet. Wer schon vorher Punk war, kann dasselbe meinen wie vorher, nur ist es von außen schwerer zu erkennen. Vielleicht grenzen sich diese Leute dann auch mit neuen Zeichen ab.",
+   "coach": [
+    "**„Jugendkulturen vergleichen“ hast du gemeistert, und das ist gespeichert.**\n\n- **Zeichen und Zeit:** Du liest an der schlichten Nadel ab, welche Erwartung damals galt: Man sollte ordentlich aussehen. Und du verbindest sie mit dem Selbermachen.\n- **Verkauf:** Du erklärst, warum die gekaufte Schmucknadel kaum noch abgrenzt.\n- **Besonders stark:** Du trennst zwischen dem, was jemand meint, und dem, was andere von außen erkennen können. Die Haltung kann bleiben, auch wenn das Zeichen sie nicht mehr eindeutig zeigt.\n\nAls Nächstes bietet sich die Prüfungsaufgabe **„Wer läuft mit? Zwei Jugendkulturen im Modellland“** an. Darin vergleichst du zwei Szenen, prüfst Urteile anhand von Befragungsdaten und entwickelst eine begründete Regel. Du bearbeitest sie allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72e5d09e-9a5c-5ad8-94ee-22a0d87e610d",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "69cb88f4-0d7c-536d-ad01-09d42f854fa3"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wer läuft mit? Zwei Jugendkulturen im Modellland**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise und prüfe auch keine einzelnen Teile.\n\n---\n\n## Material aus dem Modellland\n\nBeide Szenen und alle Personen sind erfunden. Alle Zahlen sind Modelldaten.\n\n### „Schlusslicht“ in den 1980er Jahren\n\nDie Stadtzeitung veröffentlichte nach Jugendläufen nur die Namen der Schnellsten. Andere örtliche Berichte gab es nicht. Am Start lagen gedruckte Streckenpläne aus. Nach dem Lauf verlangte niemand einen Nachweis über den zurückgelegten Weg.\n\nJugendliche gründeten „Schlusslicht“. Bei ihren Läufen trug die jeweils letzte Person eine Glocke. Kurz vor dem Ziel warteten alle auf sie. Sobald die Glocke erklang, liefen alle gemeinsam über die Linie. In einem selbst gedruckten Laufheft stellten sie jedes Mal die Person mit der Glocke vor.\n\n### „Lauflücke“ heute\n\nViele Jugendliche veröffentlichen nach dem Laufen Karten ihrer Strecken. Eine App zeichnet jeden Weg auf. Wer keine vollständige Karte zeigt, hört oft „Bist du überhaupt mitgelaufen?“\n\nBei „Lauflücke“ wählen alle ihre Startzeit selbst und laufen zum selben Ziel. Auf den veröffentlichten Karten stehen keine Laufzeiten. Für ein Stück des Weges schalten alle die Aufzeichnung aus. Ihr Spruch lautet „Ein Stück gehört uns.“ Beim ersten Treffen näht sich jede Person kostenlos ein Armband mit einer unterbrochenen Linie.\n\n### Zwei aufeinanderfolgende Stadtfeste\n\nZwischen den Festen begann ein Laden, solche Armbänder zu verkaufen. Die Veranstalterin befragte bei beiden Festen alle Gäste. Als regelmäßig zählt, wer mindestens einmal im Monat bei „Lauflücke“ mitläuft. Am Stand der Gruppe konnte jeder Gast eine Karte mit einer Erklärung der Linie mitnehmen.\n\n| Gäste | Vor Verkaufsbeginn | Nach Verkaufsbeginn |\n|---|---|---|\n| Regelmäßig dabei | 36 | 36 |\n| Davon mit Armband | 27 | 27 |\n| Insgesamt mit Armband | 36 | 108 |\n| Erklärungskarte mitgenommen | 6 | 24 |\n\nBeim zweiten Fest hatten alle Gäste mit Armband, die nicht regelmäßig mitliefen, ihr Band im Laden gekauft. Wer die Karten gelesen hat, wurde nicht erhoben.\n\n### Das Angebot\n\nDer Laden will künftig auch Bänder mit dem Spruch und einer kurzen Erklärung der Aufzeichnungspause verkaufen. Dafür bittet er die Gruppe um Zustimmung. Er schlägt vor, dass alle, die mitlaufen, ein bedrucktes Band kaufen und beim Lauf tragen. Über die Bedingungen lässt er mit sich reden. Die bisherigen Bänder verkauft er in jedem Fall weiter.\n\n### Die Gründerin im Rundbrief an die Gruppe\n\n„Beim zweiten Fest sah man dreimal so viele Bänder wie beim ersten. Dabei trugen aus unseren regelmäßigen Laufrunden genauso viele ein Band wie vorher. Bald ist die Lücke ein Muster wie Punkte oder Streifen. Geben wir dem Laden auch noch unseren Spruch, wird es ihm genauso ergehen. Ich bin gegen das Angebot.“\n\n### Der Ladeninhaber in einem Brief an die Gruppe\n\n„Dreimal so viele Bänder beim Fest und sogar viermal so viele Gäste, die eure Erklärung mitgenommen haben! Was man bisher am Stand erfahren konnte, könnte man künftig das ganze Jahr über am Handgelenk lesen. Mit jedem Menschen, der das bedruckte Band trägt, gewinnt ihr eine weitere Stimme für eure Sache. Nehmt das Angebot an.“\n\n---\n\n## Aufgaben\n\n**A.** Vergleiche beide Szenen anhand der drei Fragen aus der Lektion. Belege für jede Szene, wie ihre Ausdrucksformen mit ihrer Haltung und ihrer Abgrenzung zusammenhängen. Arbeite eine Gemeinsamkeit der Haltungen und einen Unterschied zwischen den Erwartungen heraus. Deute auch das Wort „Stück“ im Spruch.\n\n**B.** Versetze die Zeichen in die jeweils andere Zeit. Auf dem gedruckten Streckenplan von „Schlusslicht“ fehlt absichtlich ein Stück der Linie. Bei „Lauflücke“ bekommt heute die Person eine Glocke, die als letzte das Ziel erreicht.\nPrüfe für beide Zeichen, wie weit sich ihre ursprüngliche Botschaft unter den veränderten Umständen noch erschließen ließe. Erkläre anhand dieses Vergleichs, was die unterbrochene Linie am Armband über ihre eigene Zeit verrät. Nenne für eines der versetzten Zeichen eine andere plausible Deutung.\n\n**C.** Wie gelangen die Gründerin und der Ladeninhaber zu ihren gegensätzlichen Urteilen? Erschließe aus jeder Begründung den Maßstab für Erfolg und eine unausgesprochene Annahme. Prüfe beide Schlüsse anhand der Festdaten und des Begriffs der Abgrenzung.\nBerechne dazu für jedes Fest den Anteil der regelmäßig Mitlaufenden unter den Gästen mit Band. Erkläre rückwärts aus den Zahlen, wie der Unterschied zustande kommt. Was lässt sich über die Wirkung des Verkaufs belegen? Gib auch an, wie viele Gäste beim zweiten Fest ein Band trugen, ohne regelmäßig mitzulaufen.\n\n**D.** Welche Regel soll „Lauflücke“ dem Laden und den Mitlaufenden vorschlagen? Du kannst das Angebot annehmen, ablehnen oder eigene Bedingungen entwerfen.\nWähle und begründe selbst, woran du deine Regel misst. Wäge mindestens drei Angaben aus dem Material ab, die für unterschiedliche Entscheidungen sprechen. Nutze dabei den Vergleich mit „Schlusslicht“, um zu erklären, wie der weitere Verkauf und deine Regel zusammen die Abgrenzung der Szene auf Dauer verändern könnten. Beantworte den stärksten Einwand gegen deine Lösung.\nErkläre Außenstehenden in einem Satz, warum die Gruppe einen Teil ihres Weges unveröffentlicht lässt und wie die Linie das zeigt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd6b26ff-20f2-52fe-98b8-b76743e232e8"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich**\n\n| | „Schlusslicht“ | „Lauflücke“ |\n|---|---|---|\n| Ausdrucksform | Glocke, Warten, gemeinsamer Zieleinlauf, selbst gedrucktes Laufheft | eigene Startzeit, Karten ohne Zeiten, Aufzeichnungspause, Spruch, genähtes Armband |\n| Haltung | Auch die Letzten zählen. | Nicht alles muss gezeigt und nachgewiesen werden. |\n| Abgrenzung | gegen die Aufmerksamkeit nur für die Schnellsten | gegen den Druck, jeden Weg vollständig zu belegen |\n\nBei „Schlusslicht“ macht die Glocke die letzte Person hörbar, das Warten verhindert eine Rangfolge, und das Heft stellt genau die Person vor, die in der Stadtzeitung nicht vorkäme.\n\nBei „Lauflücke“ entzieht die Pause der App ein Stück Weg, das Armband zeigt diese Lücke, und der Spruch erklärt sie. Eigene Startzeiten und fehlende Laufzeiten nehmen außerdem den Vergleich heraus.\n\nGemeinsam ist beiden: Man soll mitlaufen dürfen, ohne sich durch Leistung beweisen zu müssen. Der Unterschied liegt in der Erwartung, gegen die sie sich richten: damals „Sei schnell, sonst wirst du nicht erwähnt“, heute „Zeig alles, sonst glaubt man dir nicht“.\n\n„Stück“ meint wörtlich den nicht aufgezeichneten Abschnitt. Im übertragenen Sinn ist es ein Teil des Erlebnisses oder Lebens, der nur den Laufenden gehört.\n\n**B. Versetzte Zeichen**\n\n*Lücke auf dem Streckenplan (1980er):* Ihre Botschaft wäre kaum erkennbar. Niemand zeichnete Wege auf oder verlangte Nachweise, es gab also nichts, dem man sich entziehen musste. Man hielte die Lücke wohl für einen Druckfehler. Eine andere plausible Deutung: Dieses Stück ist gesperrt oder man darf den Weg selbst wählen.\n\n*Glocke für die zuletzt Ankommende (heute):* Sie ließe sich nur teilweise verstehen. Man könnte noch erkennen, dass jemand am Ende Aufmerksamkeit bekommt. Weil alle zu verschiedenen Zeiten starten, ist die letzte Person aber nicht unbedingt die langsamste. Außerdem fehlt das Warten und gemeinsame Einlaufen, also der Teil, der „alle gehören zusammen“ ausdrückt. Ohne ihn könnte die Glocke sogar bloßstellend wirken.\n\n*Was die Linie verrät:* Eine Unterbrechung ist erst dann eine Aussage, wenn eine durchgehende Linie erwartet wird. Das Armband zeigt also, dass heute vollständiges Aufzeichnen und Vorzeigen als normal gilt.\n\n**C. Die zwei Urteile**\n\n*Gründerin:* Erfolg heißt für sie, dass das Zeichen die Szene noch erkennbar macht und unterscheidet. Unausgesprochen nimmt sie an, dass ein Zeichen seine Bedeutung verliert, sobald viele Außenstehende es tragen, und dass das beim Spruch genauso läuft.\n\n*Ladeninhaber:* Erfolg heißt für ihn Reichweite. Er nimmt an, dass wer das Band trägt, die Sache versteht und unterstützt, und dass eine mitgenommene Karte auch gelesen wird.\n\n*Rechnung:*\n- Vorher: 27 von 36 Bandträgern sind regelmäßig dabei, 27/36 = 75 %.\n- Nachher: 27/108 = 25 %.\n- Nicht regelmäßig mit Band: 36 − 27 = 9 vorher, 108 − 27 = 81 nachher.\n- Probe: 27 + 81 = 108.\n\nDer Anteil sinkt, weil die Zahl der regelmäßigen Bandträger gleich bleibt (27), die Gesamtzahl aber um 72 steigt. Genau so viele kommen bei den nicht regelmäßigen dazu (81 − 9 = 72). Beim zweiten Fest trugen also **81 Gäste** ein Band, ohne regelmäßig mitzulaufen, und alle hatten es im Laden gekauft.\n\n*Was belegt ist:* Durch den Verkauf sind Bänder bei Leuten gelandet, die nicht regelmäßig mitlaufen. Das Band allein zeigt die Zugehörigkeit deshalb viel schlechter an, denn nur noch jeder vierte Träger ist regelmäßig dabei. Das stützt die Gründerin. Nicht belegt ist, dass die Haltung der Regelmäßigen sich geändert hätte oder dass die neuen Träger sie ablehnen.\n\nDie Karten stiegen von 6 auf 24, also auf das Vierfache. Daraus folgt aber nicht, dass viermal so viele die Sache verstehen oder unterstützen. Es wurde nicht erhoben, wer gelesen hat, und auch nicht, ob die Mitnehmenden ein Band trugen. Dass der Verkauf den Anstieg verursacht hat, ist ebenfalls nicht sicher. „Jeder Träger ist eine weitere Stimme“ ist also nicht belegt.\n\n**D. Meine Regel**\n\nDie Gruppe stimmt dem bedruckten Band nur unter diesen Bedingungen zu:\n1. Niemand muss es kaufen oder tragen. Mitlaufen geht auch ohne jedes Band.\n2. Das kostenlose Selbernähen beim ersten Treffen bleibt.\n3. Auf der Verpackung steht, dass der Kauf keine Mitgliedschaft bedeutet, und die Erklärung stammt von der Gruppe.\n4. Nach einem Jahr entscheidet die Gruppe neu.\n\n*Maßstab:* Kann man weiter mitlaufen, ohne etwas nachweisen oder bezahlen zu müssen, und bleibt der Sinn der Lücke verständlich?\n\n*Abwägung:*\n- Die 24 mitgenommenen Karten zeigen mögliches Interesse an der Erklärung. Das spricht für ein Band mit Erklärung.\n- Die 81 nicht regelmäßigen Träger zeigen, dass ein Band schnell zur bloßen Mode werden kann. Das spricht dagegen.\n- 9 der 36 Regelmäßigen tragen bei beiden Festen kein Band. Eine Tragepflicht würde an ihnen vorbeigehen. Das spricht gegen den Vorschlag des Ladens.\n- Die alten Bänder werden ohnehin weiter verkauft. Ein Nein stoppt die Verbreitung also nicht, ein Ja mit Bedingungen gibt wenigstens Einfluss auf die Erklärung.\n\n*Auf Dauer:* Durch den weiteren Verkauf wird das Band allein vermutlich immer weniger abgrenzen. Bei „Schlusslicht“ lag die Abgrenzung vor allem im Tun, nämlich im Warten. So kann auch „Lauflücke“ sich weiter durch die Aufzeichnungspause unterscheiden, die man nicht einfach kaufen kann. Würde das bedruckte Band Pflicht, entstünde dagegen ein neuer Nachweisdruck: „Ohne Band bist du nicht richtig dabei.“ Das wäre genau das, wogegen sich die Gruppe wendet. Meine erste Bedingung verhindert das als offizielle Regel, auch wenn sie Gruppendruck nicht sicher ausschließt.\n\n*Stärkster Einwand:* Auch freiwillig macht das Band den Spruch zur Ware. „Uns“ steht dann auf Handgelenken von Leuten, die nie mitlaufen. Das Risiko stimmt. Ich nehme es in Kauf, weil die Haltung am Lauf selbst hängt und die Erklärung Außenstehenden helfen kann. Zeigt sich nach einem Jahr, dass der Spruch nur noch als Deko verstanden wird oder Druck zum Kaufen entsteht, zieht die Gruppe ihre Zustimmung zurück. Bereits verkaufte Bänder kann sie allerdings nicht zurückholen.\n\n*Satz für Außenstehende:* Wir zeichnen ein Stück unseres Weges nicht auf, weil man nicht alles beweisen und vorzeigen muss, um dazuzugehören, und die Unterbrechung in der Linie steht genau für dieses Stück.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**„Wer läuft mit? Zwei Jugendkulturen im Modellland“ ist nach meiner Bewertung gemeistert und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Das hat überzeugt |\n|---|---|---|\n| **A. Vergleich** | 3 / 3 | Du belegst Haltung und Abgrenzung an konkreten Handlungen, trennst „Sei schnell“ von „Zeig alles“ und deutest das „Stück“. |\n| **B. Versetzte Zeichen** | 3 / 3 | Du prüfst beide Zeichen an den Umständen: fehlender Nachweisdruck, verschiedene Startzeiten. Auch die andere Deutung passt. |\n| **C. Zwei Urteile** | 3 / 3 | Maßstäbe, Annahmen und Rechnung (75 % auf 25 %, 81 Gäste) stimmen. Du trennst sauber zwischen Belegtem und Offenem. |\n| **D. Eigene Regel** | 3 / 3 | Deine Regel ist umsetzbar und abgewogen. Du nutzt den Vergleich mit „Schlusslicht“, beantwortest den Einwand und formulierst den Satz für Außenstehende. |\n\n**Besonders stark:** Du erkennst, dass eine Tragepflicht genau den Nachweisdruck neu erzeugen würde, gegen den sich die Gruppe wendet.\n\n## Wo du noch genauer sein kannst\nDas hat keine Punkte gekostet.\n\n- **Die 9 ohne Band (D):** Bei jedem Fest trugen 9 Regelmäßige kein Band. Ob es beide Male dieselben Personen waren, geht aus den Zahlen nicht hervor.\n- **Wirkung des Verkaufs (C):** Belegt ist, dass die 81 ihr Band gekauft hatten. Wie viele von ihnen auch ohne den Laden eines getragen hätten, bleibt offen.\n- **Maßstab (D):** Sag ausdrücklich in einem Satz, *warum* gerade dieser Maßstab zur Gruppe passt. Bei dir steckt die Begründung eher in der Abwägung.\n\n## Vergleich mit der Musterlösung\nSie kommt in A bis C im Kern zu denselben Ergebnissen. Für D zeigt sie zwei mögliche Wege:\n\n- **Aufdruck erlauben, Kauf freiwillig:** Das liegt nah an deiner Lösung. Die Erklärung soll außerdem neben den Karten stehen, wo man die Pause sieht.\n- **Aufdruck ablehnen:** Die Gruppe behält die Erklärung selbst in der Hand und verteilt eigene Karten.\n\nBeides ist vertretbar, wenn es gut begründet ist. Deine Bedingung, nach einem Jahr neu zu entscheiden, ist eine gute Ergänzung. Du siehst auch richtig, dass sich verkaufte Bänder dann nicht zurückholen lassen.\n\nAls Nächstes wäre **„Zusammenarbeit über Grenzen hinweg untersuchen“** dran. Ist das für dich in Ordnung, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69cb88f4-0d7c-536d-ad01-09d42f854fa3",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd6b26ff-20f2-52fe-98b8-b76743e232e8"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.8,
+    "learner": 27.5
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zusammenarbeit über Grenzen hinweg untersuchen**\n\nBei **grenzüberschreitender Zusammenarbeit** stimmen Beteiligte aus verschiedenen Staaten ihre Entscheidungen ab und tragen gemeinsam zu einem Vorhaben bei. Drei Fragen helfen beim Untersuchen:\n\n1. **Wer** arbeitet zusammen, und was würde ohne den jeweiligen Beitrag fehlen?\n2. **Welchen Nutzen** hat das, verglichen mit der Lage ohne das Vorhaben?\n3. **Was steht noch im Weg?** Nicht alles können die Beteiligten selbst entscheiden.\n\nProbier es direkt an einem Fall aus.\n\n### Ein Fahrrad für den Weg zum Bahnhof\n\nIn zwei erfundenen Nachbarländern wollen Betriebe gemeinsam ein Fahrrad entwickeln, das sich klein zusammenklappen lässt. Viele Menschen fahren mit dem Rad zum Bahnhof und nehmen es im Zug über die Grenze mit.\n\n- Ein Betrieb in **Lindauertal** kann besonders leichte Rahmen bauen. Ihm fehlt eine Verbindung, mit der sich der Rahmen sicher zusammenklappen lässt.\n- Ein Betrieb in **Steinbachhöhe** hat eine solche Verbindung entwickelt. Seine eigenen Rahmen sind so schwer, dass viele Fahrgäste das Rad kaum die Treppe zum Bahnsteig hinauftragen können.\n- Beide Betriebe bauen gemeinsam ein leichtes Klapprad. Es besteht den vorgeschriebenen Sicherheitstest im Land von Lindauertal.\n- Im Land von Steinbachhöhe darf ein neues Rad erst verkauft werden, wenn eine dort anerkannte Prüfstelle seine Sicherheit bestätigt hat. Die bisherige Prüfstelle ist dort nicht anerkannt. Die erforderliche Bestätigung kann frühestens im Herbst ausgestellt werden.\n\n**a)** Erkläre für jeden Betrieb, welchen Beitrag der andere leistet und welchen Vorteil das bringt.\n\n**b)** Beschreibe einen Nutzen für Fahrgäste. Unterscheide dabei eine Eigenschaft des fertigen Rads von einer Vermutung darüber, wie sich Fahrgäste künftig verhalten.\n\n**c)** Die Verkaufsleiterin sagt: „Wir haben doch bewiesen, dass das Rad sicher ist. Im Sommer können wir es in beiden Ländern verkaufen.“ Prüfe ihren Schluss. Erkläre auch, was aus dem fehlenden Nachweis im zweiten Land über die Sicherheit des Rads folgt.\n\n**d)** Im Herbst darf der Verkauf in beiden Ländern beginnen. An den Regeln und am Rad hat sich nichts geändert. Erschließe, was inzwischen geschehen sein muss.\n\nWenn du vorher lieber ein erklärtes Beispiel möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0ad1f657-1b64-5159-b374-0210defc9cf3"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd6b26ff-20f2-52fe-98b8-b76743e232e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.8
+   }
+  }
+ ]
+}

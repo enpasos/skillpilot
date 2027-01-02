@@ -1,0 +1,865 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "05399b3d-d9ef-55c1-bc0d-a5d61f0269ce",
+ "label": "how-a-dispute-turns-into-war",
+ "title": "Wie aus einem Streit ein Krieg wird",
+ "taskId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+ "contentSha256": "sha256:34b549a7d88795999757e0a9389c8fbec8e1bb33ddaa1419194010fd02706c04",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 152,
+   "firstGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+   "chosenBy": "backend",
+   "startedInTurn": 151
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+     "completed": true,
+     "turn": 157,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 154,
+   "conversation": 31,
+   "stoppedAtGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 155,
+   "newLearningSession": true,
+   "resumedAtGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6d892a4ac7dd769f22d0e60dff61139fde57cbbb4149f2ccbad8c44485e1139a",
+    "rubricRevision": "sha256:8543725f2f835fc430f75c427316f878657f072d82f4febc1d96b5f8bb911528",
+    "fingerprint": "sha256:f17cec5d82d04242ad2a1c3483149d5018088e4985da43caa1509e56f509f64e",
+    "passedAt": "2027-01-01T12:01:50.714437Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 159,
+   "taskCoverage": 1,
+   "handedInTurn": 160,
+   "evaluatedInTurn": 160,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 160,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 160,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6d892a4ac7dd769f22d0e60dff61139fde57cbbb4149f2ccbad8c44485e1139a",
+    "rubricRevision": "sha256:8543725f2f835fc430f75c427316f878657f072d82f4febc1d96b5f8bb911528",
+    "fingerprint": "sha256:f17cec5d82d04242ad2a1c3483149d5018088e4985da43caa1509e56f509f64e",
+    "passedAt": "2027-01-01T12:01:50.714437Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+   "toTitle": "Möglichkeiten und Grenzen der Vereinten Nationen erklären",
+   "to": {
+    "block": "what-the-united-nations-can-do",
+    "unitId": "1385c9fc-6b45-5d84-8dec-bce0832bb5ee"
+   },
+   "turn": 160,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 151,
+   "goalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 159,
+   "goalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 160,
+   "goalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:59:52.956Z",
+   "endedAt": "2027-01-01T12:00:20.144Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:00:20.901Z",
+   "endedAt": "2027-01-01T12:01:56.630Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "344cce5d-7972-5ec1-accf-2f80ef9d96cd": "Einen bewaffneten Konflikt untersuchen",
+  "f4c1b9d0-45f4-55f2-b359-cb0f174822b7": "Schüsse an der Brücke über die Sela",
+  "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd": "Möglichkeiten und Grenzen der Vereinten Nationen erklären",
+  "1ddca694-238d-5479-82fe-f8cf9dc66a09": "Die letzte Fähre und der Zug nach Hainland",
+  "mem_de_gym_powi_global_security": "Lernkarten - Internationale Politik, Frieden und Sicherheit"
+ },
+ "cost": {
+  "coachUsd": 0.5975,
+  "learnerUsd": 0.0893,
+  "totalUsd": 0.6868
+ },
+ "startedAt": "2027-01-01T11:59:52.956Z",
+ "finishedAt": "2027-01-01T12:01:56.630Z",
+ "transcript": [
+  {
+   "index": 151,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Arbeitsteilung und Hainlands Interesse**\n\nFelsland ist für die Kontrolle an seiner Außengrenze zuständig. Frontex unterstützt dabei mit zusätzlichem Personal, übernimmt die Grenze aber nicht. Die Anweisungen an das gemeinsame Team gibt Felsland als Einsatzstaat. Dabei muss es sich an EU-Recht halten, vor allem an die gemeinsamen Schengen-Regeln für Grenzkontrollen und an die Grundrechte.\n\nZwischen Felsland und Hainland wird normalerweise nicht kontrolliert. Wer in Felsland einreist, kann also ohne weitere Kontrolle nach Hainland weiterfahren, deshalb hängt Hainlands Sicherheit davon ab, wie gut Felsland kontrolliert. Außerdem müssen Beschäftigte rechtzeitig zur Nachtschicht nach Hainland kommen. Das passt zum Ziel der europäischen Einigung, einen gemeinsamen Raum mit Freizügigkeit und Sicherheit zu schaffen.\n\n**B. Zeitfenster für die Abfahrt**\n\nAnkunft am Zug = Kontrollende + 8 Minuten:\n- Gemeinsam: 42 + 8 = 50\n- Hafengruppe: 58 + 8 = 66\n- Eigene Lösung: 83 + 8 = 91\n\nDas Zeitfenster ist **66 ≤ Abfahrt < 91** Minuten nach Ankunft der Fähre.\n- 66 gehört dazu, weil man den Zug genau zur Abfahrtszeit noch erreicht. Bei jeder früheren Abfahrt würde es nur bei „Gemeinsam“ klappen.\n- 91 gehört nicht dazu, weil es dann bei allen drei Plänen klappen würde und nicht bei genau zwei.\n\nMitfahren und trotzdem den Abendbus finanzieren geht bei der **Hafengruppe**, weil Hainland dort nichts zahlt.\n\n**C. Vergleich beim bisherigen Fahrplan (65 Minuten)**\n\n| Plan | Kosten teilen mit Felsland | Wer entscheidet mit | Abendbus | Zug | Lohn |\n|---|---|---|---|---|---|\n| Gemeinsam | alle EU-Länder, auch Hainland | alle EU-Länder, je eine Stimme, Mehrheit | nein | 50 ≤ 65, erreicht (15 min Puffer) | bleibt erhalten |\n| Hafengruppe | die teilnehmenden Hafenländer | diese Länder, ohne Hainland | ja | 66 > 65, um 1 min verpasst | geht verloren |\n| Eigene Lösung | niemand | Felsland allein für seine Häfen | ja | 91 > 65, um 26 min verpasst | geht verloren |\n\nWer den Zug verpasst, kommt außerdem erst am nächsten Morgen weiter.\n\n**D. Urteil für Hainland**\n\nDie Behauptung stimmt nicht. Auch ohne Fährhafen hat Hainland etwas davon: Reisende zur Nachtschicht in Hainland kommen im Modell rechtzeitig an, und die Kontrolle an der Außengrenze betrifft wegen Schengen auch Hainland.\n\nMein Maßstab ist, dass Menschen verlässlich zur Arbeit kommen und die gemeinsame Außengrenze gemeinsam getragen wird. Ich würde „Gemeinsam“ unterstützen.\n- **Dafür:** Nur bei diesem Plan erreicht auch die letzte Person den bisherigen Zug und behält ihren Lohn.\n- **Dagegen:** Hainland muss auf den Abendbus verzichten, das trifft mehrere abgelegene Dörfer. Außerdem hat Hainland nur eine Stimme unter allen EU-Ländern. Es kann überstimmt werden und nicht allein dafür sorgen, dass die Kräfte nach Felsland gehen. Die 42 Minuten gelten auch nur bei der angenommenen Verteilung.\n\nDer Grund dafür wiegt für mich schwerer, weil ein verpasster Zug direkt Lohn kostet und Hainland bei diesem Plan wenigstens mitentscheidet. Das Problem mit dem Bus ist aber echt.\n\nAnders würde ich urteilen, wenn der Zug frühestens 66 und vor 91 Minuten nach Ankunft abfahren würde und man damit weiterhin pünktlich zur Schicht käme. Dann wäre ich für die Hafengruppe, weil die Person mitkommt und Hainland den Bus bezahlen kann, auch wenn es dort nicht mitentscheidet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 11,5 von 12 Punkten, starke Leistung!** 🎉 Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Das war entscheidend |\n|---|---|---|\n| **A** Arbeitsteilung und Hainlands Interesse | 2,5 / 3 | Aufgaben, Anweisungsrecht und Folgen für Hainland stimmen. Beim Maßstab für die Anweisungen fehlt der Einsatzplan. |\n| **B** Zeitfenster | 3 / 3 | Beide Grenzen sind richtig bestimmt und begründet, auch der passende Plan. |\n| **C** Vergleich der Pläne | 3 / 3 | Kosten, Mitsprache, Bus, Zeiten und Lohn sind vollständig. |\n| **D** Urteil | 3 / 3 | Maßstab, Abwägung, Hainlands begrenzter Einfluss und eine Bedingung sind alle da. |\n\n**Zum halben Punkt in A:** Dass Felsland an EU-Recht, Schengen-Regeln und Grundrechte gebunden ist, ist nicht falsch. Gefragt war hier aber der **vereinbarte Einsatzplan**, an den sich Felsland bei seinen Anweisungen halten muss.\n\n**Eine kleine Präzisierung zu B:** Bei einer Abfahrt vor 66 Minuten klappt es nicht immer bei „Gemeinsam“. Unter 50 Minuten erreicht man den Zug bei keinem Plan. Das hat dich keinen Punkt gekostet.\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie verbindet die Kontrolle mit dem Ziel *Wohlstand*: Beschäftigte behalten ihren Lohn und Betriebe haben ihre Arbeitskräfte. Dein Weg über Freizügigkeit und Sicherheit zählt genauso.\n- **D:** Auch das Gegenurteil wäre möglich. Wer den Abendbus für die Dörfer höher gewichtet, kann die gemeinsame Reserve gut begründet ablehnen.\n\nIst es okay, mit dem nächsten Thema weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1ddca694-238d-5479-82fe-f8cf9dc66a09",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1ddca694-238d-5479-82fe-f8cf9dc66a09",
+      "expectedStateVersion": 65,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1ddca694-238d-5479-82fe-f8cf9dc66a09",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen bewaffneten Konflikt untersuchen\n\n**Warum kommen die Fischerboote heute schon am Morgen zurück?** Vor einer Insel schießen die Wachboote zweier erfundener Nachbarstaaten, Lurien und Saren, aufeinander. So kam es dazu:\n\n- Seit Jahren ist ungeklärt, wo vor der Insel die Grenze im Meer verläuft. Beide Regierungen verkaufen oder vergeben Fangerlaubnisse für dasselbe Gebiet und wollen dort allein über den Fischfang bestimmen.\n- Luriens Regierung will, dass die Küstenorte genug Fisch haben. Sarens Regierung braucht das Geld aus dem Verkauf der Fangerlaubnisse.\n- Inzwischen gibt es dort immer weniger Fisch.\n- Lurien schickt ein Wachboot, um Boote aus Saren zu vertreiben. Saren schickt zum Schutz ein bewaffnetes Wachboot.\n- Luriens Wachboot setzt ein Fischerboot aus Saren fest. Sarens Regierung befiehlt, es mit Waffengewalt zu befreien.\n- Sarens Wachboot schießt, Luriens Boot schießt zurück.\n\n**Dein erster Versuch:** Ein Mitschüler sagt: „Geschossen wird, weil Lurien das Fischerboot festgesetzt hat. Damit ist alles erklärt.“ Was würdest du ihm antworten? Wie konnte es so weit kommen?\n\nEine erste Vermutung reicht. Wenn du lieber erst die Begriffe erklärt haben möchtest, sag einfach „Erklär mir das“. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde ihm sagen, dass das Festsetzen nur der Auslöser war und nicht alles erklärt. Dahinter stecken die ungeklärte Seegrenze, die gegensätzlichen Interessen (Lurien will Fisch für die Küstenorte, Saren das Geld aus den Fangerlaubnissen) und der knapper werdende Fisch, und mit den bewaffneten Wachbooten hat sich das dann Schritt für Schritt hochgeschaukelt.",
+   "coach": [
+    "Genau, das trifft den Kern. Du trennst den Auslöser von dem, was schon länger schwelt, und nennst für beide Seiten, worum es ihnen geht.\n\nBeim Hochschaukeln kannst du noch genauer werden, indem du sagst, warum ein Schritt den nächsten nach sich zieht: Lurien vertreibt Boote aus Saren. Saren fürchtet dann, keine Fangerlaubnisse mehr verkaufen zu können, und schickt ein bewaffnetes Wachboot. So stehen sich Bewaffnete direkt gegenüber.\n\nProbier das jetzt selbst an einem neuen Fall.\n\n**Der Streit um die Leitung der Bezirke**\n\nIm erfundenen Modellland Meranien bestimmt die Regierung in der Hauptstadt, wer die einzelnen Bezirke leitet. Die Bezirke sind Teile des Landes. Ihre Leitungen entscheiden unter anderem, wo neue Schulen entstehen.\n\nDas Bündnis der Bezirke verlangt, dass die Menschen in jedem Bezirk ihre Leitung selbst wählen. So sollen sie mehr Einfluss darauf haben, wo Schulen gebaut werden. Die Regierung will die Leitungen weiterhin bestimmen. Sie möchte sicherstellen, dass auch dünn besiedelte Gebiete Schulen bekommen.\n\nVor Jahren versprach die Regierung Gespräche über Wahlen. Sie sagte die Treffen immer wieder ab. Inzwischen hat das Bündnis eine bewaffnete Gruppe aufgestellt.\n\n- **Montag:** Das Bündnis kündigt an, im einzigen landesweiten Radiosender seine Forderungen vorzutragen. Die Regierung lässt Soldaten vor dem Gebäude aufstellen. Sie befürchtet, das Bündnis werde den Sender besetzen.\n- **Dienstagvormittag:** Die Sprecherin des Bündnisses wird auf dem Weg zum Sender festgenommen. Als der Anführer der bewaffneten Gruppe davon erfährt, befiehlt er seinen Leuten, den Sender mit Gewalt einzunehmen. Über das Radio will er die Freilassung der Sprecherin verlangen.\n- **Dienstagmittag:** Die Gruppe schießt auf die Soldaten. Diese schießen zurück.\n- **Dienstagabend:** Die Regierung sagt ein weiteres Gespräch über Wahlen ab.\n\n**a)** Nenne die beiden Konfliktparteien. Stelle für jede Seite die Forderung und das dahinterstehende Interesse gegenüber.\n\n**b)** Erkläre, wie die Verteilung der Macht und die früheren Absagen zum Konflikt beigetragen haben können. Unterscheide dabei zwischen dem, was im Fall steht, und deiner Vermutung über die Wirkung der Absagen.\n\n**c)** Ein Schüler meint, die Absage vom Dienstagabend habe den Angriff auf den Sender ausgelöst. Prüfe das anhand der Reihenfolge. Erschließe aus dem Angriffsbefehl, welches Ereignis ihn tatsächlich ausgelöst hat. Erkläre dann, wie aus dem Streit ein bewaffneter Konflikt wurde.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast beim Fall um die Insel schon gut zwischen dem Auslöser und dem unterschieden, was dahintersteckt.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert. Beim nächsten Mal kannst du mit dem Fall aus Meranien weitermachen. Falls deine Lernsitzung dann abgelaufen ist, starte sie auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen bewaffneten Konflikt untersuchen\n\n**Warum kommen die Fischerboote heute schon am Morgen zurück?** Vor einer Insel schießen die Wachboote der erfundenen Nachbarstaaten Lurien und Saren aufeinander.\n\nSo kam es dazu:\n\n- Beide Regierungen wollen allein bestimmen, wer vor der Insel fischen darf.\n- Die Grenze im Meer ist seit Jahren ungeklärt, und es gibt dort immer weniger Fisch.\n- Erst schickt Lurien ein Wachboot, um Boote aus Saren zu vertreiben. Dann schickt Saren ein bewaffnetes Wachboot zum Schutz.\n- Luriens Wachboot setzt ein Fischerboot aus Saren fest. Sarens Regierung befiehlt, es mit Waffengewalt zu befreien.\n- Saren schießt, Lurien schießt zurück.\n\nUm so einen Fall zu untersuchen, helfen dir vier Fragen:\n\n1. **Wer will was, und warum?** Die *Konfliktparteien* stellen Forderungen, dahinter stehen *Interessen*. Luriens Regierung will die Küstenorte mit Fisch versorgen, Sarens Regierung braucht das Geld aus Fangerlaubnissen.\n2. **Warum gibt es den Streit?** *Ursachen* wirken länger, hier die ungeklärte Grenze und der schwindende Fisch.\n3. **Warum gerade jetzt?** Der *Auslöser* führt unmittelbar zu einem Schritt, hier die Festsetzung zum Schießbefehl.\n4. **Wie wurde es schlimmer?** Die schrittweise Verschärfung heißt *Eskalation*.\n\n**Deine erste Idee:** Jemand sagt: „Ohne die Festsetzung des Bootes gäbe es gar keinen Konflikt.“ Was hältst du davon, und warum?\n\nDu kannst auch erst nachfragen. Falls du zu diesem Ziel schon Aufgaben gelöst hast, schreib mir kurz dazu, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich halte das für falsch. Die Festsetzung ist nur der Auslöser, aber die Ursachen, also die ungeklärte Grenze, der schwindende Fisch und die gegensätzlichen Interessen beider Regierungen, gab es schon vorher, sodass der Streit wahrscheinlich auch bei einem anderen Anlass eskaliert wäre.",
+   "coach": [
+    "Richtig, du trennst den Auslöser sauber von den Ursachen. Gut ist auch dein „wahrscheinlich“, denn ein Schusswechsel war nicht unvermeidlich. Saren hätte die Freigabe des Bootes auch ohne Schießbefehl verlangen können.\n\nJetzt untersuchst du selbst einen neuen Fall.\n\n### Der Streit um die Leitung der Bezirke\n\nIm erfundenen Modellland Meranien bestimmt die Regierung in der Hauptstadt, wer die einzelnen Bezirke leitet. Die Bezirke sind Teile des Landes. Ihre Leitungen entscheiden unter anderem, wo neue Schulen entstehen.\n\nDas Bündnis der Bezirke verlangt, dass die Menschen in jedem Bezirk ihre Leitung selbst wählen. So sollen sie mehr Einfluss darauf haben, wo Schulen gebaut werden. Die Regierung will die Leitungen weiterhin bestimmen. Sie möchte sicherstellen, dass auch dünn besiedelte Gebiete Schulen bekommen.\n\nVor Jahren versprach die Regierung Gespräche über Wahlen. Sie sagte die Treffen immer wieder ab. Inzwischen hat das Bündnis eine bewaffnete Gruppe aufgestellt.\n\n- **Montag:** Das Bündnis kündigt an, im einzigen landesweiten Radiosender seine Forderungen vorzutragen. Die Regierung lässt Soldaten vor dem Gebäude aufstellen. Sie befürchtet, das Bündnis werde den Sender besetzen.\n- **Dienstagvormittag:** Die Sprecherin des Bündnisses wird auf dem Weg zum Sender festgenommen. Als der Anführer der bewaffneten Gruppe davon erfährt, befiehlt er seinen Leuten, den Sender mit Gewalt einzunehmen. Über das Radio will er die Freilassung der Sprecherin verlangen.\n- **Dienstagmittag:** Die Gruppe schießt auf die Soldaten. Diese schießen zurück.\n- **Dienstagabend:** Die Regierung sagt ein weiteres Gespräch über Wahlen ab.\n\n**a)** Nenne die beiden Konfliktparteien. Stelle für jede Seite die Forderung und das dahinterstehende Interesse gegenüber.\n\n**b)** Erkläre, wie die Verteilung der Macht und die früheren Absagen zum Konflikt beigetragen haben können. Unterscheide dabei zwischen dem, was im Fall steht, und deiner Vermutung über die Wirkung der Absagen.\n\n**c)** Ein Schüler meint, die Absage vom Dienstagabend habe den Angriff auf den Sender ausgelöst. Prüfe das anhand der Reihenfolge. Erschließe aus dem Angriffsbefehl, welches Ereignis ihn tatsächlich ausgelöst hat. Erkläre dann, wie aus dem Streit ein bewaffneter Konflikt wurde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Konfliktparteien sind die Regierung und das Bündnis der Bezirke (mit seiner bewaffneten Gruppe).\n\n| | Bündnis der Bezirke | Regierung |\n|---|---|---|\n| Forderung | Die Menschen in jedem Bezirk wählen ihre Leitung selbst. | Die Regierung bestimmt die Leitungen weiterhin. |\n| Interesse | mehr Einfluss darauf, wo Schulen gebaut werden | sicherstellen, dass auch dünn besiedelte Gebiete Schulen bekommen |\n\nBeiden geht es also um die Schulen, sie streiten aber darüber, wer entscheiden soll.\n\n**b)** Im Fall steht, dass die Regierung allein bestimmt, wer die Bezirke leitet, und die Leitungen über neue Schulen entscheiden. Die Menschen in den Bezirken können darüber also nicht selbst mitentscheiden, und das Bündnis will das ändern. Außerdem steht dort, dass die Regierung vor Jahren Gespräche versprochen und die Treffen immer wieder abgesagt hat.\n\nMeine Vermutung ist, dass das Bündnis durch die Absagen das Vertrauen verloren hat und glaubte, mit Reden nichts mehr zu erreichen. Deshalb hat es vielleicht die bewaffnete Gruppe aufgestellt. Das steht aber so nicht im Fall.\n\n**c)** Die Absage vom Dienstagabend kann den Angriff nicht ausgelöst haben, weil die Schüsse schon am Dienstagmittag fielen. Etwas Späteres kann nichts Früheres auslösen.\n\nDer Auslöser war die Festnahme der Sprecherin am Dienstagvormittag: Der Anführer befiehlt den Angriff, als er davon erfährt, und will über das Radio ihre Freilassung verlangen.\n\nSo wurde daraus ein bewaffneter Konflikt: Zuerst gab es nur den politischen Streit mit den abgesagten Gesprächen. Dann stellte das Bündnis eine bewaffnete Gruppe auf. Am Montag kündigte es seine Forderungen im Radio an, und die Regierung stellte Soldaten vor den Sender. Am Dienstag wurde die Sprecherin festgenommen, der Anführer befahl den Angriff, die Gruppe schoss und die Soldaten schossen zurück. Erst mit diesem gegenseitigen Einsatz von Waffen ist aus dem Streit ein bewaffneter Konflikt geworden. Die Absage am Abend könnte ihn höchstens weiter verschärfen.",
+   "coach": [
+    "Das war stark, und nach meiner Einschätzung beherrschst du das Lernziel **„Einen bewaffneten Konflikt untersuchen“**. Es ist als gemeistert gespeichert.\n\n- **Parteien:** Du hast Forderung und Interesse auf beiden Seiten klar getrennt und erkannt, dass beide an Schulen denken, aber darüber streiten, wer entscheidet.\n- **Ursachen:** Du hast sauber markiert, was im Fall steht und was deine Vermutung über die Absagen ist.\n- **Auslöser:** Dein Argument mit der Reihenfolge sitzt, und den Auslöser hast du richtig aus dem Angriffsbefehl erschlossen.\n- **Eskalation:** Du hast die Schritte bis zum gegenseitigen Beschuss nachvollziehbar erklärt und die Absage am Abend richtig als mögliche weitere Verschärfung eingeordnet.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach kannst du dir aussuchen, wie es weitergeht, zum Beispiel mit den Vereinten Nationen.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zum Konflikt bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "344cce5d-7972-5ec1-accf-2f80ef9d96cd",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f4c1b9d0-45f4-55f2-b359-cb0f174822b7"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Karteikarte** dieser Einheit ist fällig. Übe sie im Kartenfenster und bewerte dich dort selbst. Wenn du fertig bist, schreib mir „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_global_security",
+      "practiceScopeId": "05399b3d-d9ef-55c1-bc0d-a5d61f0269ce",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 67,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, es ist eine Prüfung.\n\nDein aktives Lernziel: Schüsse an der Brücke über die Sela\n\nDu kannst **maximal 12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Hinweise und Rückmeldungen gibt es erst danach.\n\n---\n\nDer Fluss Sela fließt vom erfundenen Staat Bergau nach Talmark. Kurz vor der Grenze hält ein Staudamm in Bergau Wasser zurück. Beim Ablassen treibt das Wasser Maschinen an, die Strom erzeugen. Danach fließt es nach Talmark.\n\n**Erklärungen der Regierungen im Frühjahr**\n\n- Bergaus Regierungschefin erklärt: „Talmark soll zustimmen, dass wir jetzt mehr Wasser speichern. Im Sommer brauchen wir es, um Strom für unsere Krankenhäuser zu erzeugen.“\n- Talmarks Regierungschef erklärt: „Bergau soll sofort mehr Wasser ablassen. Unsere Bauern müssen jetzt ihre frisch bestellten Felder bewässern, sonst ist die Ernte in Gefahr.“\n\nSeit mehreren trockenen Frühjahren reicht das Wasser nicht mehr für beide Zeitpläne. Eine gemeinsame Regel für die Wasserabgabe fehlt.\n\n**Bericht von der Grenzbrücke**\n\n- **Montag:** Talmark schickt Soldaten an die Brücke, um seiner Forderung Nachdruck zu verleihen.\n- **Dienstagnachmittag:** Bergaus Regierung befürchtet, dass Talmarks Soldaten über die Brücke zum Staudamm vorrücken könnten. Sie lässt die Brücke von Soldaten mit einer Straßensperre blockieren.\n- **Mittwochmorgen:** Talmarks Grenzposten meldet seiner Regierung: „Unsere Anzeige zeigt keinen Wasserfluss mehr an.“ Der Regierungschef glaubt, Bergau halte nun alles Wasser zurück. Daraufhin befiehlt er seinen Soldaten, die Sperre mit Waffengewalt zu durchbrechen, um den Weg zum Damm zu öffnen. Sie schießen auf Bergaus Soldaten. Diese schießen zurück.\n\n**Ergebnis der technischen Prüfung vom Mittwochabend**\n\nIn der Nacht zum Mittwoch war ein Kabel zur Anzeige in Talmark gerissen. Unabhängige Messungen direkt unterhalb des Damms belegen, dass seit Montag durchgehend gleich viel Wasser pro Stunde abfloss.\n\n---\n\n**A.** Benenne die beiden Konfliktparteien. Unterscheide für jede Partei die Forderung bezüglich des Wassers vom dahinterstehenden Interesse. Erkläre, warum die beiden Forderungen im Frühjahr schwer miteinander zu vereinbaren sind. Nenne außerdem eine betroffene Gruppe, die selbst keinen militärischen Befehl erteilt.\n\n**B.** Gehe vom Befehl zum Durchbrechen der Sperre rückwärts. Welche Meldung löste ihn unmittelbar aus? Erkläre, welchen Schluss Talmarks Regierungschef daraus zog und was die technische Prüfung über diesen Schluss zeigt. Nenne außerdem den Zeitpunkt des Kabelrisses im Verhältnis zur Errichtung der Straßensperre.\n\n**C.** Erkläre an den Ereignissen vom Montag und Dienstag zwei Schritte der Eskalation vor dem ersten Schuss. Zeige bei jedem Schritt, was die handelnde Seite erreichen oder verhindern wollte und wie ihr Vorgehen die Gefahr eines bewaffneten Zusammenstoßes erhöhte. Gib außerdem an, wie Bergaus Soldaten auf den ersten Beschuss reagierten.\n\n**D.** Eine Vermittlerin schlägt vor, zuerst über den Abzug der Soldaten beider Seiten von der Brücke zu verhandeln. Ein Reporter meint: „Sobald die Soldaten weg sind, ist der Streit um das Wasser gelöst.“\nPrüfe die Aussage des Reporters anhand zweier länger wirkender Ursachen und erkläre, wie diese zusammenwirken. Beurteile dann den Vorschlag der Vermittlerin. Wäge einen Grund für den Vorrang des Truppenabzugs gegen einen Grund für den Vorrang einer Einigung über die Wasserverteilung ab. Stütze beide Gründe auf den Fall und verbinde mindestens einen mit einem Wert wie Sicherheit oder Gerechtigkeit. Entscheide begründet, womit die Gespräche beginnen sollten. Nenne eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f4c1b9d0-45f4-55f2-b359-cb0f174822b7"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f4c1b9d0-45f4-55f2-b359-cb0f174822b7"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Parteien, Forderungen, Interessen**\n\nDie Konfliktparteien sind die Regierungen von Bergau und Talmark.\n\n| | Bergau | Talmark |\n|---|---|---|\n| Forderung | Talmark soll zustimmen, dass Bergau jetzt mehr Wasser speichert. | Bergau soll sofort mehr Wasser ablassen. |\n| Interesse | im Sommer Strom für die Krankenhäuser haben | die Felder bewässern und die Ernte sichern |\n\nDie Forderungen sind schwer zu vereinbaren, weil dasselbe Wasser nicht gleichzeitig im Stausee bleiben und jetzt nach Talmark fließen kann. Nach mehreren trockenen Frühjahren reicht es nicht für beide Zeitpläne.\n\nBetroffen sind zum Beispiel die Bauern in Talmark. Sie erteilen keinen militärischen Befehl, aber ihre Ernte hängt vom Wasser ab.\n\n**B. Vom Befehl rückwärts**\n\nUnmittelbar ausgelöst wurde der Befehl durch die Meldung des Grenzpostens am Mittwochmorgen: „Unsere Anzeige zeigt keinen Wasserfluss mehr an.“\n\nDer Regierungschef schloss daraus, dass Bergau nun alles Wasser zurückhält. Die technische Prüfung zeigt, dass dieser Schluss falsch war: Seit Montag floss durchgehend gleich viel Wasser pro Stunde ab. Nur das Kabel zur Anzeige war gerissen.\n\nDas Kabel riss in der Nacht zum Mittwoch, also **nach** der Errichtung der Straßensperre am Dienstagnachmittag. Der Riss kann deshalb nicht der Grund für die Sperre gewesen sein.\n\n**C. Zwei Schritte der Eskalation**\n\n1. **Montag:** Talmark schickt Soldaten an die Brücke. Es wollte seiner Forderung nach mehr Wasser Nachdruck verleihen. Damit kam zum politischen Streit eine militärische Drohung dazu, und Bergau konnte befürchten, angegriffen zu werden.\n2. **Dienstagnachmittag:** Bergau blockiert die Brücke mit Soldaten und einer Sperre. Es wollte verhindern, dass Talmarks Soldaten zum Staudamm vorrücken. Nun standen sich bewaffnete Soldaten beider Seiten an der Brücke gegenüber, und es gab ein Hindernis, das Talmark mit Gewalt durchbrechen konnte.\n\nAuf den ersten Beschuss reagierten Bergaus Soldaten, indem sie zurückschossen. Damit wurde daraus ein gegenseitiger Waffeneinsatz.\n\n**D. Reporter und Vermittlerin**\n\n**Aussage des Reporters:** Sie ist falsch. Eine länger wirkende Ursache ist die Wasserknappheit durch mehrere trockene Frühjahre, eine zweite ist das Fehlen einer gemeinsamen Regel für die Wasserabgabe. Beide wirken zusammen: Weil das Wasser knapp ist, stoßen die Zeitpläne aufeinander, und weil eine Regel fehlt, ist nicht geklärt, wer wann wie viel bekommt. Ein Truppenabzug ändert daran nichts. Er verringert nur die Gefahr weiterer Schüsse.\n\n**Grund für den Vorrang des Truppenabzugs (Sicherheit):** Es wurde bereits geschossen. Solange sich die Soldaten an der Brücke gegenüberstehen, kann schon eine falsche Meldung wie die zur Anzeige wieder zu Gewalt führen und Menschen das Leben kosten.\n\n**Grund für den Vorrang der Wasserverteilung (Gerechtigkeit):** Die Bauern müssen jetzt bewässern. Dauern die Gespräche über die Truppen lange, kann die Ernte verloren gehen. Es wäre ungerecht, wenn sie die Folgen tragen, während über Bergaus Strom und ihr Wasser noch gar nicht gesprochen wird.\n\n**Entscheidung:** Ich würde mit dem Truppenabzug beginnen. Schäden durch Schüsse, vor allem Tote, lassen sich nicht rückgängig machen, und unter der Bedrohung durch Waffen ist eine faire Einigung schwer. Der Abzug sollte aber gleichzeitig und überprüfbar sein, damit Bergau den Damm nicht ungeschützt sieht. Außerdem sollte gleich ein Termin für die Wassergespräche feststehen.\n\n**Bedingung für eine andere Entscheidung:** Wenn bereits eine sichere Waffenruhe mit Beobachtern an der Brücke gilt und die Ernte ohne Wasser in wenigen Tagen verloren wäre, würde ich zuerst über eine vorläufige Wasserverteilung verhandeln.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist **„Schüsse an der Brücke über die Sela“** gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Parteien und Interessen | 3/3 | Forderung und Interesse sind auf beiden Seiten klar getrennt, der Zeitkonflikt ist erklärt und die Bauern sind als betroffene Gruppe genannt. |\n| **B** Auslöser | 3/3 | Du hast die Meldung als Auslöser erkannt, den Fehlschluss mit den Messungen widerlegt und den Kabelriss zeitlich richtig eingeordnet. |\n| **C** Eskalation | 3/3 | Beide Schritte sind mit Absicht und wachsender Gefahr erklärt, das Zurückschießen ist genannt. |\n| **D** Urteil | 3/3 | Du hast zwei Ursachen und ihr Zusammenwirken erklärt, Sicherheit gegen Gerechtigkeit abgewogen, begründet entschieden und eine Bedingung genannt. |\n\n**Im Vergleich mit der Musterlösung**\n\n- **Ein kleiner Feinschliff bei C:** Für Montag hast du geschrieben, Bergau habe einen Angriff befürchten können. Noch genauer wäre die Sorge, dass die Soldaten **zum Staudamm vorrücken**. Das hast du beim Dienstag erwähnt.\n- **Bei D** lässt die Musterlösung auch die umgekehrte Reihenfolge gelten, also zuerst das Wasser, weil die Ernte drängt. Es zählt die Begründung. Dein Vorschlag, den Abzug überprüfbar zu machen und gleich einen Termin für die Wassergespräche festzulegen, ist eine gute Ergänzung.\n\nAls Nächstes käme **„Möglichkeiten und Grenzen der Vereinten Nationen erklären“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+      "expectedStateVersion": 69,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f4c1b9d0-45f4-55f2-b359-cb0f174822b7",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2c65099-b4cb-5f1a8-cd80-53263fd71bbd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 11.6
+   }
+  }
+ ]
+}

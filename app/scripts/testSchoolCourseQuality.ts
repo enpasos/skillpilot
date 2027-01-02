@@ -205,6 +205,9 @@ const papers: [string, WholeCourseKey, (data: Data) => void, string][] = [
   ['more to work on than there is', 'seki', data => { paperOf(data, 'seki').parts[0].choose = 3 }, 'papers:unevenPaper'],
   ['a pass mark near the maximum', 'seki', data => { paperOf(data, 'seki').passShare = 0.9 }, 'papers:unevenPaper'],
 ]
+// A catalog group with `release.kind: offer` changes no text of the paper, but the backend opens its tasks only on an explicit choice.
+assert.deepEqual(learning('gk', data => { data.goals.push(goal('older', [], { type: 'cluster', contains: ['inner'], release: { kind: 'offer' } }), goal('inner', [], { type: 'cluster', contains: ['paper-3'] })) }),
+  ['papers:onlyOnChoice'])
 for (const [name, key, change, expected] of papers) {
   // A changed paper has to be read again, and its walk goes with it.
   assert.deepEqual([...new Set(learning(key, change))], [expected, 'papers:contentChanged', 'walk:notWalked'], name)

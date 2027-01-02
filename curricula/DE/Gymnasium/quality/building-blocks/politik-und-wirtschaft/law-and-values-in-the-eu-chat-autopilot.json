@@ -1,0 +1,749 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "9358fe2f-c938-5fd8-a92c-4fb16f851013",
+ "label": "law-and-values-in-the-eu",
+ "title": "Recht und Werte in der EU",
+ "taskId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+ "contentSha256": "sha256:6da840d67868788cd573418ff49892e89e8c20441f9ae9e9f6d72fc4eac9cf47",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:933390aaab9d42875221fe0ae50943f4e568d4261f3eb9fb53e53c0b014e727b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "theories-of-war-and-peace",
+   "international-law-in-the-face-of-war-and-atrocity",
+   "war-without-a-declaration",
+   "human-rights-and-cultural-diversity",
+   "a-new-world-order",
+   "building-peace-from-below",
+   "why-climate-summits-are-so-difficult",
+   "law-and-values-in-the-eu",
+   "europe-and-the-major-powers",
+   "the-future-of-european-integration"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 99,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-99.json",
+   "finalSha256": "sha256:dc824a2266ea33155862629b5d7ef4941610ed5f35ecd061c78c08211b92a26d",
+   "sha256": "sha256:541049dd4b4eaa7aaf6a9f1375e07ca187f62691fcee9bcec55dfc35a565d7b5",
+   "bytes": 442771,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 144,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 71,
+   "firstGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+   "chosenBy": "backend",
+   "startedInTurn": 70
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+     "completed": true,
+     "turn": 72,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+     "completed": true,
+     "turn": 76,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 73,
+   "conversation": 15,
+   "stoppedAtGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 74,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b5cda59c1de415e61398e789e2b454d9cf51dcff9a345f70b4d0b1c3626a11c",
+    "rubricRevision": "sha256:32ed77ee89968cdedb201302d6a62434cd8efaa83dd15dd0e7b8649e55091bec",
+    "fingerprint": "sha256:cd9b1be1e24d6d5d28e6296bbf3dfdf220012dd40d735d1661a887390c712a5e",
+    "passedAt": "2027-01-01T12:17:03.780335Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 77,
+   "taskCoverage": 1,
+   "handedInTurn": 78,
+   "evaluatedInTurn": 78,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 78,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 78,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b5cda59c1de415e61398e789e2b454d9cf51dcff9a345f70b4d0b1c3626a11c",
+    "rubricRevision": "sha256:32ed77ee89968cdedb201302d6a62434cd8efaa83dd15dd0e7b8649e55091bec",
+    "fingerprint": "sha256:cd9b1be1e24d6d5d28e6296bbf3dfdf220012dd40d735d1661a887390c712a5e",
+    "passedAt": "2027-01-01T12:17:03.780335Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+   "toTitle": "Beziehungen der EU zu anderen Mächten untersuchen",
+   "to": {
+    "block": "europe-and-the-major-powers",
+    "unitId": "122ad348-c0e0-536f-8588-c16f3ab92f76"
+   },
+   "turn": 78,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 70,
+   "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 72,
+   "goalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 76,
+   "goalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 78,
+   "goalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:14:46.132Z",
+   "endedAt": "2027-01-01T12:15:20.570Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:15:21.420Z",
+   "endedAt": "2027-01-01T12:17:11.915Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ecbaa12-8500-5a38-88ba-3099afb9e4e2": "Grundrechtecharta und Grundgesetz unterscheiden",
+  "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e": "Mittel zum Schutz des Rechtsstaats in der EU beurteilen",
+  "d8515d84-4343-5171-8698-a195de9c4bf6": "Wer kontrolliert die Gelder für den Hochwasserschutz?",
+  "2ef9ae8a-47e2-52d1-be3a-1087e90fc381": "Beziehungen der EU zu anderen Mächten untersuchen",
+  "71024aff-f0af-5c60-817f-d9cef2a9e686": "Strom nach dem Sturm"
+ },
+ "cost": {
+  "coachUsd": 0.5665,
+  "learnerUsd": 0.1392,
+  "totalUsd": 0.7057
+ },
+ "startedAt": "2027-01-01T12:14:46.132Z",
+ "finishedAt": "2027-01-01T12:17:11.915Z",
+ "transcript": [
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spielraum, Kontrolle und Konsens**\n\n- **Spielraum:** Jedes Land legt sein Ausbauziel selbst fest und kann offenbar auch entscheiden, welche Leitungen in welcher Reihenfolge gesichert werden. Vorgegeben ist nur das Minimum von einer Leitung pro Jahr und die Ausfallmeldung.\n- **Ausbaupflicht:** Das Prüfbüro sieht in der Jahresliste, ob mindestens eine Leitung gesichert wurde.\n- **Ausbauziel:** Es vergleicht den gemeldeten Ausbau mit dem selbst gesetzten Ziel.\n- **Meldepflicht:** Es kann feststellen, ob eine Meldung eingegangen ist, und veröffentlicht sie.\n- **Häufigkeit:** Ausfälle müssen **jährlich** gemeldet werden.\n- **Grenzen:** Die Jahreslisten sind Angaben der Länder selbst. Von einer Prüfung vor Ort oder der Qualität der Sicherung steht nichts da. Die Ausfallmeldungen werden veröffentlicht, aber laut Regeln nicht auf Vollständigkeit geprüft. Strafen gibt es auch nicht.\n- **Doran:** Konsens heißt, dass angenommen ist, wenn niemand förmlich widerspricht. Doran muss also beim ersten Aufruf förmlich Einspruch erhoben und beim zweiten keinen mehr erhoben haben (geschwiegen oder nur Vorbehalte erklärt), obwohl es weiter Kritik hatte.\n- **Vorteil:** Niemand wird überstimmt, und man kann trotz Kritik einen Beschluss mittragen bzw. passieren lassen.\n- **Hindernis:** Schon ein einzelnes Land kann den Beschluss blockieren, wie beim ersten Aufruf.\n\n**B. Der Kommentar**\n\n- **„Ohne Strafen bewirkt der Pakt nichts“:** Das ist so nicht belegt. Durch die veröffentlichten Meldungen konnte Lichtspur überhaupt vergleichen, und die Statistik wurde danach ergänzt, ganz ohne Strafen. Das beweist aber auch nicht, dass der Pakt den Ausbau insgesamt voranbringt.\n- **Bauamt:** Der Plan wurde schon im **März** geändert, der Bericht kam erst im **April**. Der Bericht kann diese Änderung also nicht ausgelöst haben. Warum das Bauamt geändert hat, geht aus den Akten nicht hervor. Dass die Masten im Oktober stehen, passt zum Plan vom März.\n- **Prüfbüro:** Hier ist der Einfluss belegt, denn das Büro sagt selbst, es habe die Ausfälle „auf den Hinweis von Lichtspur hin“ aufgenommen.\n- **Zusammenarbeit:** Sie ist teilweise gelungen. Veröffentlichung und NGO ergänzen sich, und eine Lücke wurde geschlossen. Die Kontrolle des Pakts allein hat die Lücke aber nicht gefunden, sie hängt also von Akteuren wie Lichtspur ab.\n- **Messgröße:** Anteil der Bergdorf-Haushalte mit Strom am Abend nach vergleichbar starken Stürmen, vorher und nachher, verglichen mit ähnlichen Dörfern ohne neue Masten.\n\n**C. Frühere Programme**\n\n- Sela: (51 − 32) − (41 − 34) = 19 − 7 = **12 Prozentpunkte**\n- Tavin: (82 − 54) − (61 − 53) = 28 − 8 = **20 Prozentpunkte**\n- Erwartet in Selas Programmgebiet ohne Programm: 32 + 7 = **39 %** (Probe: 51 − 39 = 12)\n\n**Sela:** Die Schätzung ist einigermaßen belastbar, weil sich beide Gebiete vorher ähnlich entwickelt haben. Sicher ist sie nicht, denn es wurde nicht gelost, und gleichzeitig könnte sich im Programmgebiet noch etwas anderes verändert haben. Eine Richtung dafür kann ich aus dem Material nicht ablesen.\n\n**Tavin:** Die 20 Punkte enthalten auch die Wirkung der Batteriespeicher. Für den Netzausbau allein ist der Wert deshalb wahrscheinlich **zu hoch**. Wie viel auf die Batterien entfällt, weiß ich nicht.\n\n**Finanzierungsform:** Dass der Kredit wirksamer ist, steht **nicht** fest. Neben der Finanzierung unterscheiden sich die Batterien, das Land und der Ausgangswert (32 % gegenüber 54 %).\n\n**D. Empfehlung: Bergplan**\n\n**Einkommensanteile an Doran:**\n- Tavin 2016: 8 000 : 32 000 = 25 %\n- Tavin 2024: 16 800 : 48 000 = 35 %\n\nTavin hat also relativ aufgeholt (+10 Prozentpunkte), der absolute Abstand ist aber von 24 000 € auf 31 200 € gewachsen. Sela blieb bei 10 % (3 200 : 32 000 und 4 800 : 48 000).\n\n**Geld und Lasten:**\n- Bergplan: Sela erhält 27 Mio. €, und Doran trägt die Baukosten.\n- Küstenplan: Tavin erhält 27 Mio. €, zahlt sie aber zurück. Die Baukosten tragen letztlich Tavins Stromkunden. Doran streckt das Geld vor und verzichtet auf Zinsen.\n- Rate: 27 : 9 = **3 Mio. € pro Jahr**. Vom Überschuss bleiben 3,6 − 3 = **0,6 Mio. €**.\n\n**Abwägung:** Mein Maßstab ist Leistungsfähigkeit und Bedürftigkeit, und er spricht für Sela. Sela ist viel ärmer, hat nicht aufgeholt und kann aus seinen Erlösen nur den Betrieb zahlen, also keinen Kredit bedienen. Dazu passt auch das Verursacherprinzip: Doran hat am meisten ausgestoßen und trägt beim Bergplan die Kosten. Bei der Wirksamkeit sieht der Küstenplan auf den ersten Blick besser aus (20 gegenüber 12 Punkten). Neue Batterien sind dort aber nicht vorgesehen, deshalb darf man die 20 Punkte nicht erwarten.\n\n**Einwand:** Beim Küstenplan kommen 27 Mio. € zurück und können weitere Klimaprojekte finanzieren, also würde insgesamt mehr Menschen geholfen.\n**Prüfung:** Das ist ein starkes Argument. Das Geld kommt aber nur nach und nach über neun Jahre zurück, und nur, wenn die Überschüsse eintreffen. Der Puffer beträgt bloß 0,6 Mio. € pro Jahr. Außerdem zahlen dafür Tavins Stromkunden, obwohl Tavin weniger verursacht hat als Doran. Deshalb bleibe ich beim Bergplan. Anders würde ich urteilen, wenn gute Belege zeigen, dass der Netzausbau in Tavins Gebiet auch ohne Batterien deutlich mehr bewirkt als in Selas.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**„Strom nach dem Sturm“ hast du damit gemeistert, und das ist gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Küstenpakt und Konsens | 3 / 3 | Du hast Ausbaupflicht, eigenes Ziel und Meldepflicht getrennt geprüft und die Grenzen benannt: Selbstangaben belegen keine Bauarbeiten, und Meldungen müssen nicht vollständig sein. Dorans Verhalten in beiden Runden ist richtig erschlossen. |\n| **B** Kommentar | 3 / 3 | März liegt vor April, deshalb kann der Bericht die Bauplanänderung nicht ausgelöst haben. Den Einfluss auf das Prüfbüro hast du mit dessen Erklärung belegt. Dazu kommen ein abgewogenes Urteil und eine passende Messgröße. |\n| **C** Frühere Programme | 3 / 3 | 12 und 20 Prozentpunkte sowie 39 % stimmen. Du hast erkannt, dass die Batteriespeicher den Wert für Tavin wahrscheinlich nach oben verzerren und dass damit keine Finanzierungsform als besser erwiesen ist. |\n| **D** Empfehlung | 3 / 3 | Aufholen, Rate und Restbetrag sind richtig. Deine Empfehlung stützt sich auf benannte Maßstäbe, du prüfst einen ernsthaften Einwand und sagst, wann du anders urteilen würdest. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Messgröße:** Dort ist es die Dauer der Stromausfälle in den Bergdörfern. Dein Anteil der Haushalte mit Strom am Abend ist genauso gut.\n- **Empfehlung:** Auch der Küstenplan wäre begründbar gewesen. Tavin hat aufgeholt, kann die Raten voraussichtlich tragen, und die Rückzahlungen könnten später ärmeren Ländern helfen. Das setzt voraus, dass man diese Aussicht höher gewichtet als den sichereren Nutzen in Sela.\n\nAls Nächstes käme **„Grundrechtecharta und Grundgesetz unterscheiden“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71024aff-f0af-5c60-817f-d9cef2a9e686",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 24.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundrechtecharta und Grundgesetz unterscheiden\n\n**Ein Fall zum Einstieg (erfunden)**\nEine Journalistin bewirbt sich um einen Zuschuss für eine Reportage. Sie wird nur deshalb abgelehnt, weil sie die Leitung der vergebenden Stelle öffentlich kritisiert hat. Nimm an: Sowohl die europäischen als auch die deutschen Grundrechte schützen sie vor einer solchen Benachteiligung. Die Frage ist, **welcher Schutz wen bindet**.\n\n**Zwei Regeln als Werkzeug**\n\nArt. 51 Abs. 1 der EU-Grundrechtecharta:\n> „Diese Charta gilt für die Organe, Einrichtungen und sonstigen Stellen der Union […] und für die Mitgliedstaaten ausschließlich bei der Durchführung des Rechts der Union.“\n\nArt. 1 Abs. 3 Grundgesetz:\n> „Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht.“\n\n**Jetzt du:** Welche Grundrechte binden die Stelle in diesen beiden Fällen?\n\n1. Ein deutsches Amt wählt die geförderten Beiträge aus. Eine EU-Richtlinie verlangt diese Förderung, überlässt Deutschland aber die Auswahl. Das Amt entscheidet nach den deutschen Umsetzungsregeln.\n2. Eine Stadt bezahlt aus eigenen Mitteln Berichte über ihre Geschichte. Dafür gibt es keine Vorgaben aus dem EU-Recht.\n\nBegründe kurz, warum, und sag auch, was die Journalistin in Fall 1 wegen der Ablehnung verlangen kann. Eine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, was „Durchführung des Rechts der Union“ bedeutet, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1:** Ich würde sagen, hier binden **beide**. Das Amt ist deutsche vollziehende Gewalt, also gilt nach Art. 1 Abs. 3 GG das Grundgesetz. Gleichzeitig setzt es eine EU-Richtlinie um. Das ist \"Durchführung des Rechts der Union\", also gilt nach Art. 51 Abs. 1 auch die Charta. Dass Deutschland bei der Auswahl Spielraum hat, ändert daran meiner Vermutung nach nichts. Ich bin aber nicht sicher, welchen der beiden Maßstäbe ein Gericht dann zuerst prüft.\n\n**Fall 2:** Hier bindet nur das **Grundgesetz**. Die Stadt gehört zur vollziehenden Gewalt, auch wenn es um freiwilliges Geld geht. Die Charta gilt nicht, weil kein EU-Recht durchgeführt wird. Dass die Stadt in einem EU-Staat liegt, reicht nicht.\n\n**Was die Journalistin in Fall 1 verlangen kann:** Sie kann verlangen, dass die Ablehnung aufgehoben wird und über ihren Antrag neu entschieden wird, ohne dass ihre Kritik eine Rolle spielt. Das Geld selbst bekommt sie nicht automatisch, weil ihr Beitrag auch aus sachlichen Gründen hinter anderen liegen könnte. Dafür müsste sie Widerspruch einlegen bzw. vor einem deutschen Gericht klagen.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Du hast beide Fälle korrekt getrennt. In Fall 1 bindet das Grundgesetz das Amt als vollziehende Gewalt, und wegen der Umsetzung der Richtlinie gilt zusätzlich die Charta, trotz des Spielraums. In Fall 2 reicht die bloße Lage in einem EU-Staat nicht. Auch beim Rechtsschutz stimmt der Kern: Neuentscheidung ohne Berücksichtigung der Kritik, aber kein automatischer Anspruch auf das Geld.\n\nIch werte das Lernziel damit als **erreicht, und es ist gespeichert**.\n\n**Zu deiner Unsicherheit, welcher Maßstab zuerst geprüft wird:** Das Bundesverfassungsgericht unterscheidet seit den Beschlüssen „Recht auf Vergessen“ (2019) so:\n\n- **Das EU-Recht lässt Spielraum** (wie in Fall 1): Es prüft in erster Linie am Grundgesetz. Die Charta gilt trotzdem. Das Gericht vermutet, dass der deutsche Grundrechtsschutz ihr Schutzniveau mit gewährleistet, solange nichts Konkretes dagegen spricht.\n- **Das EU-Recht regelt alles verbindlich:** Maßstab sind dann grundsätzlich die EU-Grundrechte.\n\nAls Nächstes wäre **„Mittel zum Schutz des Rechtsstaats in der EU beurteilen“** dran. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu Charta und Grundgesetz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ecbaa12-8500-5a38-88ba-3099afb9e4e2",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Grundrechtecharta und Grundgesetz unterscheiden“ ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mittel zum Schutz des Rechtsstaats in der EU beurteilen\n\n**Der Fall:** Im erfundenen EU-Staat Selva entscheidet ein Gericht über Entschädigungen, die Bahnreisenden nach einer EU-Verordnung zustehen. Der Justizminister ordnet an, dass die staatliche Bahn jeden Prozess gewinnen muss. Was kann die EU tun?\n\nSie hat vor allem drei Wege, und für jeden gelten eigene Regeln:\n\n| Weg | Wann möglich? | Mögliche Folge |\n|---|---|---|\n| **Vertragsverletzungsklage** (Art. 258 AEUV) | Verstoß gegen EU-Recht, hier gegen den wirksamen Rechtsschutz (Art. 19 Abs. 1 EUV) | Der Europäische Gerichtshof stellt den Verstoß fest, Selva muss ihn abstellen. |\n| **Kürzung von EU-Mitteln** (Verordnung 2020/2092) | Der Rechtsstaatsverstoß beeinträchtigt oder gefährdet EU-Geld hinreichend unmittelbar. | Der Rat der EU kürzt oder sperrt Zahlungen. |\n| **Aussetzung des Stimmrechts** (Art. 7 EUV) | Schwerwiegende und anhaltende Verletzung der EU-Werte, vom Europäischen Rat einstimmig (ohne Selva) festgestellt | Selva verliert Stimmrechte im Rat, behält aber seine Pflichten. |\n\n**Dein erster Gedanke:** Welchen dieser Wege würdest du im Fall Selva zuerst gehen, und warum? Reicht die Weisung des Ministers auch aus, um EU-Geld zu kürzen?\n\nEine Vermutung genügt. Du kannst auch zuerst eine genauere Erklärung zu einem der Wege bekommen. Falls du zu diesem Ziel schon Aufgaben gelöst hast, sag mir kurz welche, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ef9ae8a-47e2-52d1-be3a-1087e90fc381"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zuerst die Vertragsverletzungsklage nehmen, weil die Weisung klar gegen den wirksamen Rechtsschutz verstößt und dafür weder Einstimmigkeit noch ein Bezug zu EU-Geld nötig ist. Für eine Mittelkürzung reicht sie allein vermutlich nicht, denn es geht um Ansprüche von Reisenden gegen die Bahn und ich sehe nicht, wie dadurch EU-Geld direkt gefährdet wäre.",
+   "coach": [
+    "**Das trägt.** Du verbindest die Weisung richtig mit dem wirksamen Rechtsschutz. Du trennst auch sauber: Ein Rechtsstaatsverstoß allein reicht für eine Mittelkürzung nicht, es braucht die Gefahr für EU-Geld. Zu beachten ist nur, dass die Kommission nicht sofort klagen kann. Vorher läuft ein Vorverfahren, in dem Selva sich äußern und den Verstoß abstellen kann.\n\nJetzt spitzt sich der Fall zu:\n\n> Der Europäische Gerichtshof hat den Verstoß festgestellt, aber Selva ändert nichts. Die Weisung gilt seit Jahren. Außerdem verhindert der Minister nun, dass falsche Rechnungen für ein EU-gefördertes Bahnprojekt geprüft werden.\n>\n> Im Europäischen Rat kündigt der Staat Tarn an, gegen die Feststellung einer schwerwiegenden und anhaltenden Verletzung zu stimmen. Alle anderen übrigen Staaten wären dafür.\n\n1. **Stimmrecht:** Kann Selva sein Stimmrecht jetzt verlieren? Was wäre anders, wenn Tarn sich nur enthielte, und welche Schritte müssten dann noch folgen?\n2. **EU-Geld:** Was ändert die blockierte Prüfung? Was kann die EU nun tun, und wer entscheidet darüber?\n3. **Dein Urteil:** Wird die EU hier ihrem Anspruch als Rechts- und Wertegemeinschaft gerecht? Wäge ab, was die Wege den Reisenden und dem Rechtsstaat tatsächlich bringen und wo ihre Grenzen liegen.\n\nAntworte in deinen Worten, Stichpunkte mit Begründung reichen. Versuch es zunächst ohne die Tabelle oben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stimmrecht**\n- Stimmt Tarn dagegen, gibt es keine Einstimmigkeit. Die Verletzung wird nicht festgestellt und Selva behält sein Stimmrecht. Selva selbst zählt dabei nicht mit.\n- Enthält sich Tarn nur, verhindert das die Einstimmigkeit nicht, die Feststellung kann also zustande kommen.\n- Vorher braucht es einen Vorschlag (ein Drittel der Staaten oder die Kommission), die Zustimmung des Europäischen Parlaments und eine Stellungnahme von Selva.\n- Danach ist das Stimmrecht noch nicht automatisch weg. Der Rat muss die Aussetzung erst mit qualifizierter Mehrheit beschließen, und er kann das, muss aber nicht.\n\n**2. EU-Geld**\n- Die blockierte Prüfung ändert viel: Falsche Rechnungen bei einem EU-geförderten Projekt werden nicht kontrolliert, damit ist EU-Geld ziemlich direkt gefährdet.\n- Die Kommission kann Selva das mitteilen, Selva darf sich äußern. Wenn das Problem bleibt, schlägt sie Maßnahmen vor, etwa Zahlungen zu sperren oder zu kürzen.\n- Entscheiden tut der Rat mit qualifizierter Mehrheit. Tarn allein kann das also nicht verhindern.\n- Die Maßnahme muss verhältnismäßig zur Gefahr sein.\n\n**3. Urteil:** Nur teilweise.\n- Weil Selva das Urteil ignoriert, kann die Kommission nochmal klagen (Art. 260 AEUV), und der Gerichtshof kann Pauschalbetrag oder Zwangsgeld verhängen. Das erhöht den Druck, hebt die Weisung aber nicht selbst auf.\n- Die Mittelkürzung trifft Selva finanziell, zielt aber auf den Schutz des EU-Haushalts. Sie hilft den Reisenden höchstens indirekt, wenn Selva deshalb nachgibt. Außerdem könnte bei gesperrtem Geld das Bahnprojekt leiden, also auch die Bevölkerung.\n- Art. 7 wäre politisch am stärksten, scheitert aber schon an einem verbündeten Staat.\n- Die Reisenden bekommen durch keinen der Wege unmittelbar ihre Entschädigung, und das jahrelange Warten schadet ihnen.\n\nDie EU hat also Mittel und ist nicht machtlos, aber ihr Anspruch als Rechtsgemeinschaft hängt davon ab, dass der Staat auf Druck reagiert oder die anderen Staaten zusammenhalten. Gemessen an den Reisenden finde ich das zu schwach. Die Einstimmigkeit schützt zwar davor, einem Staat leichtfertig Rechte zu entziehen, macht Art. 7 aber in so einem Fall fast wirkungslos.",
+   "coach": [
+    "**Dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\nDas ist dir gut gelungen:\n- **Stimmrecht:** Du hast Nein und Enthaltung richtig unterschieden und die Feststellung der Verletzung klar vom späteren Beschluss über die Aussetzung getrennt.\n- **EU-Geld:** Du hast erkannt, dass erst die blockierte Prüfung die Gefahr für EU-Geld schafft, und Verfahren, Entscheidung und Verhältnismäßigkeit richtig benannt.\n- **Urteil:** Besonders stark ist, dass du zwischen Druck auf den Staat, Schutz des EU-Haushalts und tatsächlicher Hilfe für die Reisenden unterscheidest. Auch Art. 260 AEUV hast du selbst passend ins Spiel gebracht.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wer kontrolliert die Gelder für den Hochwasserschutz?“** (12 Punkte). Du bearbeitest sie wie eine Klausur: allein, ohne Hinweise von mir, und gibst alles auf einmal ab.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a89f0db-5ebf-5b93-84ba-2fa3c72b404e",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer kontrolliert die Gelder für den Hochwasserschutz?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab.\n\n---\n\n### Material zum erfundenen Fall\n\nIm EU-Mitgliedstaat Orin entscheidet ein einziges Gericht nach einer EU-Verordnung über Streitigkeiten um EU-Zuschüsse für den Hochwasserschutz. Seit mehreren Jahren entlässt die Justizministerin Mitglieder dieses Gerichts, wenn sie Zahlungen der Regierung stoppen. Die Entlassungsschreiben nennen ausdrücklich diesen Grund.\n\nEine Baufirma klagt dort gegen ihren Ausschluss von der Förderung. In einem weiteren Verfahren liegen dem Gericht Belege vor, dass die Regierung dieselben Bauarbeiten zweimal aus EU-Mitteln bezahlen will. Nur dieses Gericht kann der Regierung die unmittelbar bevorstehende zweite Zahlung in Orin noch untersagen. Die Ministerin hat die Entlassung des zuständigen Richters angekündigt. Seine Stelle soll sofort neu besetzt werden. Für andere Förderprogramme gibt es keine Hinweise auf gefährdete Zahlungen.\n\nIn Deutschland verlangt ein Justizminister von einer Richterin, eine Klage auf Zugang zu einem Stadtarchiv abzuweisen. Sie entscheidet allein nach deutschem Recht. Der Fall hat keinen Bezug zum EU-Recht.\n\nFür beide Grundrechtsordnungen gilt als Fallannahme, dass sie den Prozessparteien ein unabhängiges Gericht sichern, soweit sie anwendbar sind.\n\n**Stand der Verfahren gegen Orin**\n- Die Kommission hat Orin Gelegenheit zur Äußerung gegeben. Ihre begründete Stellungnahme verlangt ein Ende der Entlassungen. Die gesetzte Frist ist ohne Abhilfe verstrichen.\n- Ein Verfahren zum Schutz des EU-Haushalts hat noch nicht begonnen.\n- Der Rat der EU hat nach Artikel 7 Absatz 1 EUV eine Gefahr festgestellt. Für Absatz 2 liegen der Vorschlag der Kommission und die Zustimmung des Europäischen Parlaments vor. Orin wurde zur Stellungnahme aufgefordert. Eine andere Regierung kündigt im Europäischen Rat ein Nein an. Alle übrigen stimmberechtigten Regierungen wollen zustimmen.\n\n### Rechtsauszüge\n\n**Grundgesetz, Artikel 1 Absatz 3:**\n„Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht.“\n\n**EU-Grundrechtecharta, Artikel 51 Absatz 1:**\n„Diese Charta gilt für die Organe, Einrichtungen und sonstigen Stellen der Union […] und für die Mitgliedstaaten ausschließlich bei der Durchführung des Rechts der Union.“\n\n**Vertrag über die Europäische Union (EUV), Artikel 2:**\n„Die Werte, auf die sich die Union gründet, sind die Achtung der Menschenwürde, Freiheit, Demokratie, Gleichheit, Rechtsstaatlichkeit und die Wahrung der Menschenrechte einschließlich der Rechte der Personen, die Minderheiten angehören.“\n\n**Artikel 19 Absatz 1 EUV:**\n„Die Mitgliedstaaten schaffen die erforderlichen Rechtsbehelfe, damit ein wirksamer Rechtsschutz in den vom Unionsrecht erfassten Bereichen gewährleistet ist.“\n\n**Vertrag über die Arbeitsweise der Europäischen Union (AEUV), Artikel 258:**\n„Kommt der Staat dieser Stellungnahme innerhalb der von der Kommission gesetzten Frist nicht nach, so kann die Kommission den Gerichtshof der Europäischen Union anrufen.“\n\n**Verordnung (EU, Euratom) 2020/2092, Artikel 4 Absatz 1:**\n„Geeignete Maßnahmen sind zu ergreifen, wenn gemäß Artikel 6 festgestellt wird, dass Verstöße gegen die Grundsätze der Rechtsstaatlichkeit in einem Mitgliedstaat die wirtschaftliche Führung des Haushalts der Union oder den Schutz ihrer finanziellen Interessen hinreichend unmittelbar beeinträchtigen oder ernsthaft zu beeinträchtigen drohen.“\n\n**Artikel 4 Absatz 2 Buchstabe d** nennt dabei die „wirksame gerichtliche Kontrolle behördlicher Handlungen oder Unterlassungen […] durch unabhängige Gerichte“.\n\n**Artikel 7 Absatz 2 EUV:**\n„Auf Vorschlag eines Drittels der Mitgliedstaaten oder der Europäischen Kommission und nach Zustimmung des Europäischen Parlaments kann der Europäische Rat einstimmig feststellen, dass eine schwerwiegende und anhaltende Verletzung der in Artikel 2 genannten Werte durch einen Mitgliedstaat vorliegt, nachdem er den betroffenen Mitgliedstaat zu einer Stellungnahme aufgefordert hat.“\n\n**Artikel 7 Absatz 3 EUV:**\n„Wurde die Feststellung nach Absatz 2 getroffen, so kann der Rat mit qualifizierter Mehrheit beschließen, bestimmte Rechte auszusetzen, […] einschließlich der Stimmrechte des Vertreters der Regierung dieses Mitgliedstaats im Rat.“\n\n**Artikel 354 AEUV** bestimmt für diese Entscheidungen, dass der Vertreter des betroffenen Mitgliedstaats „nicht stimmberechtigt“ ist. Außerdem gilt:\n„Die Stimmenthaltung von anwesenden oder vertretenen Mitgliedern steht dem Erlass von Beschlüssen nach Absatz 2 des genannten Artikels nicht entgegen.“\n\n---\n\n### Aufgaben\n\n**A.** Bestimme für das Verfahren der Baufirma in Orin und für den Streit um das deutsche Stadtarchiv, welche der beiden Grundrechtsordnungen aus dem Material jeweils gilt. Begründe mit den Rechtsauszügen, wen sie im jeweiligen Fall bindet. Erkläre dann anhand der Fallannahme, wie der politische Druck die Unabhängigkeit des Gerichts jeweils gefährdet und was die klagende Seite verlangen kann. Nenne außerdem die Grundrechtsordnung, die die Europäische Kommission bei ihrer eigenen Entscheidung über das Vorgehen gegen Orin bindet.\n\n**B.** Prüfe anhand der Rechtsauszüge, ob die Kommission jetzt vor dem EuGH klagen kann und ob sie ein Verfahren zum Schutz des EU-Haushalts sachlich begründen kann. Erkläre, wie gerichtlicher Schutz dem bedrohten Richter helfen könnte. Begründe, welche EU-Auszahlungen eine Sperre erfassen dürfte. Erkläre, welche zeitliche und welche finanzielle Bedingung erfüllt sein müssten, damit Orin die zweite Überweisung wegen der Sperre nicht finanzieren kann. Nenne für die Sperre auch das beschließende Organ und die Art der Mehrheit.\n\n**C.** Eine Redaktion bereitet für die Zeit nach der angekündigten Abstimmung die Schlagzeile vor: „Orin darf im Rat der EU nicht mehr abstimmen.“ Schließe vom behaupteten Ergebnis auf die beiden Beschlüsse, die dafür nach dem bisherigen Stand noch nötig wären. Erkläre jeweils, wer mit welcher Art von Mehrheit worüber entscheiden müsste und welche Rolle Orins eigene Stimme spielt. Prüfe die Schlagzeile für das angekündigte Abstimmungsverhalten. Was änderte sich, wenn die ablehnende Regierung sich stattdessen enthielte?\n\n**D.** Eine Abgeordnete des Europäischen Parlaments sagt: „Solange Orin im Rat mitstimmen darf, hat die EU als Rechts- und Wertegemeinschaft versagt.“ Beurteile diese Aussage. Vergleiche für dein Sachurteil die drei Mittel danach, wie schnell und wie gezielt sie den jeweiligen Gefahren im Fall begegnen könnten. Begründe für dein Werturteil, welchem Vorgehen die EU Vorrang geben sollte. Wäge dazu zwei gegensätzliche Gründe aus dem Fall ab und beziehe mindestens einen Wert aus Artikel 2 EUV ein. Nenne zum Schluss eine Änderung der Lage, bei der du deine Empfehlung ändern würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welche Grundrechtsordnung gilt?**\n\n*Baufirma in Orin:* Es gilt die EU-Grundrechtecharta. Das Gericht entscheidet nach einer EU-Verordnung über EU-Zuschüsse, Orin führt also Unionsrecht durch (Art. 51 Abs. 1). Die Charta bindet damit den Staat Orin, auch die Ministerin und das Gericht.\n- Der Druck: Wer Zahlungen stoppt, wird entlassen. Die Richter müssen also um ihr Amt fürchten, wenn sie gegen die Regierung entscheiden. Im Streit um den Förderausschluss ist das Gericht damit nicht mehr unabhängig.\n- Die Baufirma kann verlangen, dass ein unabhängiges Gericht ohne diese Drohung entscheidet. Sie kann nicht verlangen, dass sie gewinnt.\n\n*Stadtarchiv:* Es gilt das Grundgesetz. Art. 1 Abs. 3 bindet Gesetzgebung, vollziehende Gewalt und Rechtsprechung, also den Justizminister und die Richterin. Die Charta gilt nicht, weil kein Unionsrecht durchgeführt wird.\n- Der Druck: Der Minister gibt das Ergebnis vor, die Richterin soll nicht mehr frei nach dem Recht entscheiden.\n- Die klagende Person kann ein unabhängiges Gericht verlangen, also eine Entscheidung ohne Befolgung der Vorgabe, aber nicht automatisch den Zugang zum Archiv.\n\n*Kommission:* Sie ist ein Organ der Union und bei ihrer Entscheidung an die Charta gebunden (Art. 51 Abs. 1).\n\n**B. Klage und Haushaltsschutz**\n\n- **Klage:** Ja. Orin konnte sich äußern, die begründete Stellungnahme liegt vor und die Frist ist ohne Abhilfe abgelaufen (Art. 258). Inhaltlich geht es um den wirksamen Rechtsschutz (Art. 19 Abs. 1 EUV).\n- **Haushaltsschutz:** Sachlich begründbar. Die Entlassungen verletzen die wirksame Kontrolle durch unabhängige Gerichte (Art. 4 Abs. 2 d). Die Gefahr für EU-Geld ist hinreichend unmittelbar, weil eine Doppelzahlung belegt ist und bevorsteht, nur dieses Gericht sie stoppen kann und der Richter entlassen werden soll.\n- **Schutz des Richters:** Im Klageverfahren kann die Kommission beim EuGH eine einstweilige Anordnung beantragen (Art. 279 AEUV, steht nicht im Material). Der EuGH könnte Orin vorläufig verbieten, den Richter zu entlassen und die Stelle neu zu besetzen. Das Urteil allein käme vermutlich zu spät. Ob Orin die Anordnung befolgt, ist aber offen.\n- **Umfang der Sperre:** Nur Auszahlungen, die mit der Gefahr zusammenhängen, also für den Hochwasserschutz, über den dieses Gericht die Kontrolle hat, besonders für die doppelt abgerechneten Arbeiten. Andere Programme nicht, weil es dort keine Hinweise gibt (Verhältnismäßigkeit).\n- **Bedingungen:** Zeitlich muss die Sperre wirksam sein, *bevor* Orin überweist und bevor das EU-Geld dafür bei Orin angekommen ist. Finanziell muss Orin auf dieses Geld angewiesen sein, also die Zahlung nicht aus eigenen oder schon vorhandenen Mitteln vorstrecken können. Sonst verhindert die Sperre die Überweisung nicht, sondern nur, dass die EU sie bezahlt.\n- **Wer entscheidet:** Der Rat der EU mit qualifizierter Mehrheit, auf Vorschlag der Kommission.\n\n**C. Schlagzeile**\n\nDamit Orin nicht mehr abstimmen darf, fehlen zwei Beschlüsse:\n1. **Feststellung (Art. 7 Abs. 2):** Der Europäische Rat stellt einstimmig eine schwerwiegende und anhaltende Verletzung der Werte fest. Vorschlag, Zustimmung des Parlaments und Aufforderung zur Stellungnahme liegen schon vor. Orin stimmt nicht mit (Art. 354).\n2. **Aussetzung (Art. 7 Abs. 3):** Der Rat der EU beschließt mit qualifizierter Mehrheit, das Stimmrecht auszusetzen. Er kann das, muss aber nicht. Orin stimmt auch hier nicht mit.\n\nDie frühere Feststellung einer *Gefahr* nach Abs. 1 ersetzt keinen der beiden Schritte.\n\nBei dem angekündigten Nein ist die Schlagzeile **falsch**: Es gibt keine Einstimmigkeit, also auch keine Aussetzung. Bei einer Enthaltung könnte die Feststellung zustande kommen. Die Schlagzeile wäre aber auch dann erst richtig, wenn der Rat zusätzlich die Aussetzung des Stimmrechts beschlossen hat.\n\n**D. Beurteilung**\n\n*Sachurteil:*\n| Mittel | Tempo | Zielgenauigkeit |\n|---|---|---|\n| Klage mit Eilantrag | Eilanordnung relativ schnell, Urteil langsam | trifft die Entlassungen direkt, stoppt die Zahlung aber nicht selbst |\n| Haushaltsverfahren | braucht Anhörung, Vorschlag und Ratsbeschluss, eher Monate | trifft genau das EU-Geld, schützt den Richter höchstens über Druck |\n| Art. 7 | scheitert derzeit am Nein | sehr allgemein, stoppt weder Entlassung noch Zahlung |\n\nDie Aussage der Abgeordneten überzeugt mich so nicht. Das Stimmrecht zu entziehen, würde weder den Richter schützen noch die Doppelzahlung verhindern. Außerdem ist die Einstimmigkeit eine Regel des Vertrags, an die sich eine Rechtsgemeinschaft selbst halten muss. Versagt hätte die EU eher, wenn sie die schnelleren Mittel nicht nutzt. Recht hat die Abgeordnete insofern, als seit Jahren entlassen wird und die EU das bisher nicht gestoppt hat.\n\n*Werturteil:* Vorrang sollte die Klage mit Eilantrag haben, und gleichzeitig sollte das Haushaltsverfahren beginnen. Art. 7 kann nebenher weiterlaufen.\n- Dafür spricht die Dringlichkeit: Entlassung und Zahlung stehen unmittelbar bevor, und ohne unabhängiges Gericht ist die Rechtsstaatlichkeit (Art. 2 EUV) im Kern verletzt.\n- Dagegen spricht, dass eine Sperre auch den Hochwasserschutz verzögern und damit die Bevölkerung treffen kann, die für die Entlassungen nichts kann.\n- Ich gewichte die Dringlichkeit höher, weil die Sperre auf die betroffenen Zahlungen begrenzt werden kann und ohne unabhängige Kontrolle gar nicht sicher ist, dass das Geld beim Hochwasserschutz ankommt.\n\n*Änderung der Lage:* Wenn Orin die Entlassungen stoppt und das Gericht die zweite Zahlung unbehelligt prüfen kann, würde ich das Haushaltsverfahren nicht weiter vorantreiben, solange keine andere Gefahr für das EU-Geld besteht. Die Entwicklung würde ich trotzdem weiter beobachten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung damit erreicht und gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n| Teil | Punkte | Was dir gelungen ist |\n|---|---|---|\n| **A. Grundrechtsschutz** | 3 / 3 | Charta und Grundgesetz sauber nach dem Bezug zum EU-Recht getrennt, die Bindung begründet und die Kommission richtig zugeordnet. Du hast auch klargestellt, dass ein unabhängiges Gericht noch keinen Prozesserfolg bedeutet. |\n| **B. Klage und Haushaltsschutz** | 3 / 3 | Vorverfahren geprüft, die Gefahr für EU-Geld hergeleitet und die Sperre begrenzt. Sehr genau war, dass eine Sperre der EU-Auszahlung nicht automatisch Orins Überweisung verhindert. |\n| **C. Schlagzeile** | 3 / 3 | Beide Beschlüsse in der richtigen Reihenfolge, mit Mehrheiten, Orins fehlendem Stimmrecht und der Wirkung einer Enthaltung. |\n| **D. Beurteilung** | 3 / 3 | Alle drei Mittel nach Tempo und Zielgenauigkeit verglichen, zwei Gründe gegeneinander gewogen und eine Bedingung für eine andere Empfehlung genannt. |\n\n**Vergleich mit der Musterlösung:** Dein Urteil entspricht dem ersten dort vorgeschlagenen Weg: Klage mit Eilantrag vorrangig, Haushaltsschutz gleichzeitig.\n\nZum Vertiefen, ohne Punktabzug:\n- **Gegenposition in D:** Man kann der Abgeordneten auch zustimmen, wenn man die fortdauernde Mitbestimmung einer solchen Regierung für besonders schädlich hält. Dann müsste die EU vor allem die ablehnende Regierung umstimmen. Dagegen spricht, dass dies dem Richter vermutlich zu spät hilft.\n- **Tempo der Sperre:** Du hättest noch ausdrücklicher sagen können, dass sie für die unmittelbar bevorstehende Zahlung wahrscheinlich zu spät kommt.\n\nAls Nächstes käme das Thema **„Beziehungen der EU zu anderen Mächten untersuchen“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8515d84-4343-5171-8698-a195de9c4bf6",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ef9ae8a-47e2-52d1-be3a-1087e90fc381",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 23.7
+   }
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { ArrowRight, Check, ChevronDown, GraduationCap, Layers, School, type LucideIcon } from 'lucide-react'
 import type { CourseWish } from '../../utils/courseWish'
+import { CANONICAL_GYMNASIUM_ROOT_ID } from '../../utils/curriculumDisplay'
 import { getCurriculumQualityCopy } from '../../utils/curriculumQualityPresentation'
 import { matchesCurriculumQualityFilter, type CurriculumQualityFilter as Filter } from '../../utils/curriculumQualityTrafficLight'
 import { formatRootFilterLabel, listNames, type LabelLanguage } from '../../utils/filterLabels'
@@ -29,10 +30,10 @@ const toggled = (ids: readonly string[], id: string) => ids.includes(id) ? ids.f
 export interface NamedSubject { id: string; name: string }
 
 /**
- * The first question. A learner has one curriculum: the Gymnasium with one or several subjects, or a course outside the
- * school. So both stand in groups of their own, and a choice in one of them ends the choice in the other.
+ * The first question. A learner has one curriculum at a time: the Gymnasium with one or several subjects, or a course
+ * outside the school. So both stand in groups of their own, and a choice in one of them ends the choice in the other.
  */
-export function CoursesQuestion({ copy, text, note, next, language, given, otherSubjects, onSubjects, onMoreSubjects, onCourse, children }: {
+export function CoursesQuestion({ copy, text, note, next, language, given, school, otherSubjects, schoolIsFilled, onSubjects, onMoreSubjects, onCourse, children }: {
   copy: LearningStartCopy['courses']
   text: string
   note?: React.ReactNode
@@ -40,7 +41,11 @@ export function CoursesQuestion({ copy, text, note, next, language, given, other
   language: LabelLanguage
   /** What the learner has chosen before. */
   given?: CourseWish
+  /** The subjects that the learner has at the Gymnasium. Whoever comes back to it from another curriculum finds them chosen. */
+  school: readonly string[]
   otherSubjects: readonly NamedSubject[]
+  /** The answers for the Gymnasium are just being stored. Another course waits for them, or they would stop in the middle. */
+  schoolIsFilled: boolean
   onSubjects: (ids: readonly string[]) => void
   /** Every other subject depends on the Land and the stage. The chosen ones come along. */
   onMoreSubjects: (ids: readonly string[]) => void
@@ -50,8 +55,15 @@ export function CoursesQuestion({ copy, text, note, next, language, given, other
 }) {
   const headingId = useId()
   const boxes = startPageCourses(language)
-  const [subjects, setSubjects] = useState<readonly string[]>(() => given?.subjects?.map(({ id }) => id) ?? [])
-  const [course, setCourse] = useState(() => boxes.find(({ landscapeId }) => landscapeId === given?.curriculumId)?.landscapeId ?? '')
+  /** Either subjects of the Gymnasium or a course. */
+  const [{ subjects, course }, setChoice] = useState<{ subjects?: readonly string[]; course?: string }>(() => !given || given.curriculumId === CANONICAL_GYMNASIUM_ROOT_ID
+    ? { subjects: given?.subjects?.map(({ id }) => id) ?? school } : { course: boxes.find(({ landscapeId }) => landscapeId === given.curriculumId)?.landscapeId })
+  // When the own school becomes known only now, its subjects join what has been chosen meanwhile. What stood here before has been seen.
+  const [joined, setJoined] = useState(() => [...school, ...given?.subjects?.map(({ id }) => id) ?? []]), late = school.filter(id => !joined.includes(id))
+  if (late.length) {
+    setJoined([...joined, ...late])
+    if (subjects) setChoice({ subjects: [...new Set([...late, ...subjects])] })
+  }
   // The edition without repository curricula has no boxes, so its choice stands open.
   const [others, setOthers] = useState(!boxes.length)
   // The outlines of the Länder belong to one of the next questions.
@@ -65,16 +77,15 @@ export function CoursesQuestion({ copy, text, note, next, language, given, other
       </button>
     </li>
   }
-  const chooseSubject = (id: string) => { setSubjects(toggled(subjects, id)); setCourse('') }
-  const chooseCourse = (id: string) => { setCourse(id === course ? '' : id); setSubjects([]) }
+  const subjectBox = (id: string, name: string) => box(id, name, !!subjects?.includes(id), () => setChoice({ subjects: subjects ? toggled(subjects, id) : [...new Set([...school, id])] }))
   const groups = {
     school: { title: copy.school, text: copy.schoolText, sign: School, boxes: <>
-      {boxes.filter(({ level }) => level === 'school').map(({ landscapeId: id, name }) => box(id, name, subjects.includes(id), () => chooseSubject(id)))}
-      {otherSubjects.map(({ id, name }) => box(id, name, subjects.includes(id), () => chooseSubject(id)))}
-      <li><button type="button" className="landing-courses-all" onClick={() => onMoreSubjects(subjects)}><span>{copy.otherSubjects}</span><ArrowRight size={17} aria-hidden="true" /></button></li>
+      {boxes.filter(({ level }) => level === 'school').map(({ landscapeId: id, name }) => subjectBox(id, name))}
+      {otherSubjects.map(({ id, name }) => subjectBox(id, name))}
+      <li><button type="button" className="landing-courses-all" onClick={() => onMoreSubjects(subjects ?? school)}><span>{copy.otherSubjects}</span><ArrowRight size={17} aria-hidden="true" /></button></li>
     </> },
     university: { title: copy.university, text: copy.universityText, sign: GraduationCap, boxes:
-      boxes.filter(({ level }) => level === 'university').map(({ landscapeId: id, name, place }) => box(id, name, course === id, () => chooseCourse(id), place)) },
+      boxes.filter(({ level }) => level === 'university').map(({ landscapeId: id, name, place }) => box(id, name, course === id, () => setChoice({ course: id === course ? undefined : id }), place)) },
   }
   return <Question title={copy.title} text={text}>
     {note}
@@ -89,7 +100,7 @@ export function CoursesQuestion({ copy, text, note, next, language, given, other
           </section>
         })}
       </div>
-      <Onward label={next} disabled={!subjects.length && !course} onClick={() => course ? onCourse(course) : onSubjects(subjects)} />
+      <Onward label={next} disabled={course ? schoolIsFilled : !subjects?.length} onClick={() => course ? onCourse(course) : onSubjects(subjects ?? [])} />
     </>}
     <details className="ls-more" open={others} onToggle={event => setOthers(event.currentTarget.open)}>
       <summary>{copy.otherCurricula}<ChevronDown size={16} aria-hidden="true" /></summary>

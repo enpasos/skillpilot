@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { reviewSamples, type ReviewCase } from '../src/utils/reviewSample'
+import { withVerifiedSampleDeletion } from './lib/reviewSampleCleanup'
 
 const usage = 'usage: checkOpenAiReviewSamplesOnOrigin.ts https://host [P1 P2 …]'
 const [origin = '', ...wanted] = process.argv.slice(2)
@@ -27,10 +28,10 @@ if (unknown.length > 0) {
 }
 
 let requests = 0
-const fetcher: typeof fetch = (input, init) => {
+const fetcher = withVerifiedSampleDeletion((input, init) => {
   requests++
   return fetch(origin + String(input), { ...init, redirect: 'error', signal: AbortSignal.timeout(60_000) })
-}
+})
 const values = new Map<string, string>()
 const storage = {
   getItem: (key: string) => values.get(key) ?? null,
@@ -71,6 +72,7 @@ for (const id of Object.keys(recipes).filter(caseId => wanted.length === 0 || wa
     failed = true
     if (item && samples.stored(id)) await samples.run('delete', item).catch(() => {})
     console.log(`${id} FAILED  ${error instanceof Error ? error.message : String(error)}  cleanup ${samples.stored(id) ? 'INCOMPLETE' : 'done'}`)
+    if (samples.stored(id)) break
   }
 }
 console.log(`requests ${requests}; ${failed ? 'FAILED' : 'ALL CASES PASSED'}`)

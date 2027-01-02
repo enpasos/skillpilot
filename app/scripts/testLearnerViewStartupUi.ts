@@ -104,7 +104,7 @@ const plans = (): Reply => ({ body: {
 
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
 const server = await startViteTestServer(appRoot, 'scripts/fixtures/learnerViewStartupUi.html', {
-  plugins: [tailwindcss()],
+  plugins: tailwindcss(),
 })
 const screenshotDir = fileURLToPath(new URL('../../tmp/learner-cockpit-startup/', import.meta.url))
 await mkdir(screenshotDir, { recursive: true })
@@ -128,6 +128,7 @@ try {
   const open = async (
     initial?: Partial<Record<Endpoint, Reply | Promise<Reply>>>,
     root: 'canonical' | 'legacy' = 'canonical',
+    coach?: 'chatgpt-mobile-test',
   ) => {
     const context = await browser!.newContext({ viewport: { width: 1280, height: 900 }, locale: 'de-DE' })
     contexts.push(context)
@@ -196,7 +197,10 @@ try {
       unexpected.push(`${request.method()} ${path}`)
       return json({ status: 404, body: { error: 'Unexpected local fixture request' } })
     })
-    await page.goto(`${server.baseUrl}/scripts/fixtures/learnerViewStartupUi.html?root=${root}`)
+    const url = new URL('/scripts/fixtures/learnerViewStartupUi.html', server.baseUrl)
+    url.searchParams.set('root', root)
+    if (coach) url.searchParams.set('coach', coach)
+    await page.goto(url.href)
     return { context, page, replies, errors, unexpected, requests, contentRequests }
   }
   const assertNoFalseSetup = async (page: Page) => {
@@ -296,6 +300,7 @@ try {
     await h.page.route(`**/api/ui/learners/${learnerA}/personalization-plan`, (route) => route.fulfill({
       status: 200, contentType: 'application/json', body: JSON.stringify(personalization),
     }))
+    await h.page.route(`**/api/ui/learners/${learnerA}/kept-curricula`, (route) => route.fulfill({ json: [] }))
   }
 
   // A single Cockpit click resumes the authoritative profile and reaches the
@@ -340,6 +345,21 @@ try {
       'changing the ID immediately invalidates the previously verified coach start')
     assert.equal(h.requests.filter((request) => request.learnerId === learnerB).length, 0,
       'an edited ID requires the ordinary explicit confirmation instead of automatic resume')
+    assert.deepEqual(h.errors, [])
+    await h.context.close()
+  }
+
+  // Going through the Cockpit preserves an explicit phone test without starting a session.
+  {
+    const h = await open({}, 'canonical', 'chatgpt-mobile-test')
+    await waitReady(h.page, mathTitle)
+    await prepareCoachEntry(h)
+    const link = h.page.getByTestId('learner-coach-start-link')
+    assert.equal(await link.getAttribute('href'), '/?start=coach&coach=chatgpt-mobile-test')
+    await link.click()
+    await h.page.getByTestId('chatgpt-mobile-test').waitFor()
+    assert.equal(await h.page.getByTestId('chatgpt-desktop-start').count(), 0)
+    assert.deepEqual(h.unexpected, [])
     assert.deepEqual(h.errors, [])
     await h.context.close()
   }

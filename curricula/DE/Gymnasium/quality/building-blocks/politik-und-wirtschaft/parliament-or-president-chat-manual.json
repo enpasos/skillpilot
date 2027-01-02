@@ -1,0 +1,1111 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "b60ede70-1775-55f7-b18a-d0de90d5363c",
+ "label": "parliament-or-president",
+ "title": "Parlament oder Präsident",
+ "taskId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+ "contentSha256": "sha256:7ee2767a9c8cbe925feff4483892ba4b5216a5590843e10c9b34a87afd688739",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 184,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/manual/walk-manual-transcript-184.json",
+   "finalSha256": "sha256:b6c3b7e7c1f1de3f3466adcfda6992aa82c815ed2ffdd3b915a6211c37c35b0d",
+   "sha256": "sha256:e2cceaea791eaa7321bb6dfbb9ab95b7f57a072bfbf71f7a676bdd15f839d581",
+   "bytes": 818288,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 71,
+   "firstGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 70
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+     "completed": true,
+     "turn": 74,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+     "completed": true,
+     "turn": 80,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 77,
+   "conversation": 13,
+   "stoppedAtGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 78,
+   "newLearningSession": true,
+   "resumedAtGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2b7713bcb66d74cbd56e99ac2deccb72c3708fd909614e793f8b105bfafabacf",
+    "rubricRevision": "sha256:fd338ec2ccf82065991b98d9d24b1e8e87477c7087a5bb191c6348e512f19799",
+    "fingerprint": "sha256:34bf998d3c7041ec9b1ea9d827be4eec588bf70364123b5ac45b4c46fa80cd91",
+    "passedAt": "2027-01-01T12:18:21.497499Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 81,
+   "taskCoverage": 1,
+   "handedInTurn": 82,
+   "evaluatedInTurn": 82,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 82,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 82,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2b7713bcb66d74cbd56e99ac2deccb72c3708fd909614e793f8b105bfafabacf",
+    "rubricRevision": "sha256:fd338ec2ccf82065991b98d9d24b1e8e87477c7087a5bb191c6348e512f19799",
+    "fingerprint": "sha256:34bf998d3c7041ec9b1ea9d827be4eec588bf70364123b5ac45b4c46fa80cd91",
+    "passedAt": "2027-01-01T12:18:21.497499Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+   "toTitle": "Politische Systeme nach Merkmalen der Herrschaft einordnen",
+   "to": {
+    "block": "between-democracy-and-dictatorship",
+    "unitId": "32da8526-67ad-56b3-be1e-bdbbe1d01e2d"
+   },
+   "turn": 83,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 70,
+   "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 83,
+   "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:15:23.410Z",
+   "endedAt": "2027-01-01T12:16:42.523Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:16:43.406Z",
+   "endedAt": "2027-01-01T12:18:42.035Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3deee591-ec78-53fdb-db04-5477e7afc259": "Regierungssysteme vergleichen",
+  "42d26f5b-475f-54ba8-67ac-2496ae5318ff": "Ein Regierungssystem für einen Neuanfang begründen",
+  "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608": "Eine Verfassung für das Flusstal",
+  "7198ab33-5d2d-5916e-530b-350e4e1b1f2b": "Politische Systeme nach Merkmalen der Herrschaft einordnen",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "4c6c89c9-4933-536d-8824-8c1e19f2cea6": "Parteitypen und den Wandel eines Parteiensystems erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8073,
+  "learnerUsd": 0.127,
+  "totalUsd": 0.9343
+ },
+ "startedAt": "2027-01-01T12:15:23.410Z",
+ "finishedAt": "2027-01-01T12:18:42.035Z",
+ "transcript": [
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regierungssysteme vergleichen\n\nZum Einstieg ein Fall: **Eine Regierungschefin will mehr Geld für die Bahn ausgeben. Das Parlament lehnt ihr Gesetz ab, und eine Mehrheit will jetzt sogar jemand anderen an der Spitze der Regierung.**\n\n**Muss sie gehen?** Das hängt vom Regierungssystem ab. Dabei helfen drei Vergleichsfragen:\n\n1. Wie kommen Staatsoberhaupt, Regierung und Parlament **ins Amt**?\n2. Wie können sie es **verlieren**?\n3. Wie **kontrollieren** sie einander?\n\nDas **Staatsoberhaupt** vertritt den Staat, die **Regierungsspitze** leitet die politische Arbeit. Beides kann in einer Hand liegen.\n\n**Deine erste Einschätzung:** Was passiert mit der Regierungsspitze\n\n- in Deutschland (parlamentarisches System),\n- in den USA (präsidentielles System),\n- in einem semipräsidentiellen System wie dem französischen?\n\nSchreib, was du schon weißt oder vermutest, Lücken sind in Ordnung. Wenn du lieber zuerst eine Erklärung der drei Systeme möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7198ab33-5d2d-5916e-530b-350e4e1b1f2b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Regierungssysteme vergleichen**\n\nStell dir vor: Eine Regierungschefin will mehr Geld für die Bahn ausgeben, aber das Parlament lehnt ihr Gesetz ab. Eine Mehrheit möchte jetzt sogar jemand anderen an der Regierungsspitze sehen.\n\n**Muss sie gehen?** Das hängt vom Regierungssystem ab. Wir vergleichen das parlamentarische, das präsidentielle und das semipräsidentielle System: Wie kommen Staatsoberhaupt, Regierung und Parlament ins Amt, wie verlieren sie es, und wie kontrollieren sie einander?\n\nWas ist deine erste Vermutung: **Wie wäre es in Deutschland, und wie in den USA?** Ein paar Sätze reichen, und Raten ist erlaubt.\n\nWenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7198ab33-5d2d-5916e-530b-350e4e1b1f2b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: In Deutschland müsste die Kanzlerin nicht sofort gehen, nur weil ein Gesetz scheitert. Der Bundestag kann sie aber loswerden, wenn er mit Mehrheit jemand anderen wählt (konstruktives Misstrauensvotum). In den USA bliebe der Präsident im Amt, weil er getrennt vom Kongress gewählt wird und nur per Amtsenthebung bei schweren Vergehen abgesetzt werden kann.",
+   "coach": [
+    "Gut begründet, beide Vermutungen stimmen. Du trennst richtig zwischen einem gescheiterten Gesetz und dem Verlust des Amts, und in beiden Ländern nennst du den passenden Weg zur Ablösung.\n\nEine Präzisierung: Für das konstruktive Misstrauensvotum reicht nicht die Mehrheit der Abstimmenden. Nötig ist die **Mehrheit aller Bundestagsmitglieder**.\n\nJetzt ein neuer Fall. Im erfundenen Land Velmar gelten diese Regeln:\n\n- Das Volk wählt eine Präsidentin als Staatsoberhaupt für 5 Jahre.\n- Das Volk wählt außerdem das Parlament.\n- Die Präsidentin ernennt den Premierminister, der die Regierung führt.\n- Das Parlament kann die Regierung jederzeit durch ein Misstrauensvotum zum Rücktritt zwingen.\n- Die Präsidentin darf das Parlament auflösen und Neuwahlen ansetzen.\n\nDas Parlament lehnt das Bahngesetz ab und spricht danach der Regierung mehrheitlich das Misstrauen aus.\n\n1. Was passiert mit dem Premierminister, was mit der Präsidentin? Und wie kann die Präsidentin auf das Parlament reagieren?\n2. Welches Regierungssystem ist das? Begründe es, indem du Velmar mit Deutschland **und** den USA vergleichst: Wer kommt wie ins Amt, und wer hängt von wem ab?\n3. Zurück zu den USA: Wie kann der Präsident ein Gesetz des Kongresses bremsen, wie kann der Kongress darauf antworten, und darf der Präsident den Kongress auflösen?\n\nDu kannst die Fragen auch einzeln beantworten. Wenn dir etwas davon neu ist, sag es, dann erkläre ich es dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Premierminister muss mit seiner Regierung zurücktreten, weil das Parlament ihm das Misstrauen ausgesprochen hat. Die Präsidentin bleibt im Amt, da sie direkt vom Volk gewählt ist. Sie kann einen neuen Premierminister ernennen, der aber von der Parlamentsmehrheit zumindest geduldet werden muss, sonst stürzt er wieder. Oder sie löst das Parlament auf und setzt Neuwahlen an.\n\n2. Velmar hat ein **semipräsidentielles System**, ähnlich wie Frankreich. Die Regierung hängt hier doppelt ab: Die Präsidentin ernennt den Premierminister, und das Parlament kann ihn stürzen.\n   - **Vergleich mit Deutschland:** Dort wählt der Bundestag den Kanzler, und nur der Bundestag kann ihn durch die Wahl eines Nachfolgers ablösen. Der Bundespräsident wird nicht vom Volk, sondern von der Bundesversammlung gewählt und hat vor allem repräsentative Aufgaben. In Velmar wird die Präsidentin direkt gewählt und hat echte Macht. Außerdem braucht das Misstrauensvotum dort laut den Regeln keinen gleichzeitig gewählten Nachfolger.\n   - **Vergleich mit den USA:** Dort ist der Präsident Staatsoberhaupt und Regierungschef zugleich. Er wird vom Volk über Wahlleute gewählt, und der Kongress kann ihn nicht aus politischen Gründen stürzen. In Velmar gibt es dagegen zwei Personen an der Spitze, und die Regierung hängt vom Vertrauen des Parlaments ab.\n\n3. Der US-Präsident kann gegen ein Gesetz sein **Veto** einlegen. Der Kongress kann das Veto überstimmen, wenn **Repräsentantenhaus und Senat jeweils mit Zweidrittelmehrheit** dafür stimmen. Den Kongress auflösen darf der Präsident nicht.",
+   "coach": [
+    "Das ist sehr stark. Du hast Velmar richtig eingeordnet und mit beiden Ländern über die Wahl ins Amt und die Abhängigkeit vom Parlament verglichen. Auch Veto, Überstimmen und fehlendes Auflösungsrecht in den USA stimmen. Gut gesehen ist außerdem, dass Velmars Regeln beim Misstrauensvotum keinen Nachfolger verlangen.\n\nEine Lücke bleibt noch, nämlich **das Parlament im parlamentarischen System**:\n\nIn Deutschland ist das Bahngesetz gescheitert, und die Kanzlerin möchte nun **Neuwahlen**.\n\n1. Wie kommt der Bundestag normalerweise ins Amt?\n2. Kann die Kanzlerin ihn selbst auflösen? Wenn nicht: Welcher Weg führt zu vorzeitigen Neuwahlen, und wer muss dabei was tun?\n3. Wie kann der Bundestag die Auflösung noch verhindern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Wahl des Bundestags:** Das Volk wählt ihn direkt, normalerweise für **4 Jahre**. Gewählt wird nach der personalisierten Verhältniswahl mit Erst- und Zweitstimme, wobei vor allem die Zweitstimme über die Sitzanteile der Parteien entscheidet.\n\n2. **Selbst auflösen kann die Kanzlerin ihn nicht.** Der Weg führt über die **Vertrauensfrage** (Art. 68 GG):\n   - Die Kanzlerin beantragt im Bundestag, ihr das Vertrauen auszusprechen.\n   - Der Antrag bekommt **keine Mehrheit aller Mitglieder**.\n   - Die Kanzlerin schlägt dem Bundespräsidenten die Auflösung vor.\n   - Der Bundespräsident **kann** den Bundestag dann innerhalb von 21 Tagen auflösen, er muss aber nicht.\n   - Nach einer Auflösung gibt es innerhalb von 60 Tagen Neuwahlen.\n\n   Das gescheiterte Bahngesetz allein löst also noch nichts aus.\n\n3. **Verhindern** kann der Bundestag die Auflösung, indem er **mit der Mehrheit seiner Mitglieder einen anderen Kanzler wählt**, bevor der Bundespräsident aufgelöst hat. Dann erlischt das Auflösungsrecht.",
+   "coach": [
+    "**Alles richtig, und du beherrschst dieses Lernziel jetzt. Das ist gespeichert.** 🎉\n\nDu hast alle drei Systeme danach verglichen, wer wie ins Amt kommt, wer wen stürzen kann und wie sich die Seiten gegenseitig bremsen. Bei der Vertrauensfrage waren besonders zwei Punkte genau: Der Bundespräsident **kann** auflösen, muss aber nicht, und die Wahl eines neuen Kanzlers mit Mitgliedermehrheit nimmt ihm diese Möglichkeit.\n\nAus dieser Einheit ist noch **1 Karteikarte fällig**. Damit können wir weitermachen. Danach wäre **„Ein Regierungssystem für einen Neuanfang begründen“** dran: Welches System passt zu einem Land auf dem Weg zur Demokratie, und welche Gefahr bleibt?\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3deee591-ec78-53fdb-db04-5477e7afc259",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "42d26f5b-475f-54ba8-67ac-2496ae5318ff"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karte zu **„Parlament oder Präsident“** ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib mir danach „fertig“, dann geht es mit dem nächsten Lernziel weiter. Falls keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "b60ede70-1775-55f7-b18a-d0de90d5363c",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 47,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Regierungssystem für einen Neuanfang begründen**\n\nBisher hast du verglichen, wie die Systeme funktionieren. Jetzt entscheidest du, welches zu einem bestimmten Land passt.\n\nIm erfundenen **Bergland** durfte lange nur eine Partei regieren. Jetzt soll es freie Wahlen geben:\n\n- Die Städte wollen neue Hochschulen, die Dörfer bessere Straßen.\n- Es gibt viele kleine Parteien, die jeweils nur einen Teil des Landes vertreten. Keine kann allein eine Mehrheit erreichen.\n- Bei der Schulplanung haben mehrere Parteien schon zusammengearbeitet.\n\nFreie Wahlen, gleiche Rechte und unabhängige Gerichte sind in jedem Fall vorgesehen.\n\n**Soll das Parlament die Regierung wählen, oder soll ein direkt gewählter Präsident an ihrer Spitze stehen?**\n\nWas wäre deine erste Empfehlung? Nenne einen Grund aus Berglands Lage und eine Gefahr, die trotzdem bleibt. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42d26f5b-475f-54ba8-67ac-2496ae5318ff"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7198ab33-5d2d-5916e-530b-350e4e1b1f2b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, wir machen hier Pause. Das Lernziel „Regierungssysteme vergleichen“ ist gespeichert, die Frage zu Bergland ist noch offen.\n\nWenn du weitermachen möchtest und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Regierungssystem für einen Neuanfang begründen\n\nDie Regierungssysteme hast du schon verglichen. Jetzt geht es darum, welches zu einem bestimmten Land passt und welche Gefahr trotzdem bleibt.\n\n**Der Fall Bergland** (erfunden):\n- Lange durfte nur eine Partei regieren, jetzt soll es freie Wahlen geben.\n- Die Städte wollen neue Hochschulen, die Dörfer bessere Straßen.\n- Es gibt viele kleine Parteien, die jeweils nur einen Teil des Landes vertreten. Keine erreicht allein eine Mehrheit.\n- Bei der Schulplanung haben mehrere Parteien schon zusammengearbeitet.\n- Freie Wahlen, gleiche Rechte und unabhängige Gerichte sind in jedem Verfassungsentwurf gesichert.\n\n**Deine erste Einschätzung:** Soll Bergland eine Regierung vom Parlament wählen lassen oder einen Präsidenten an die Spitze der Regierung stellen? Begründe das mit den Parteien und Konflikten im Land und nenne eine Gefahr, die bei deiner Wahl bleibt.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7198ab33-5d2d-5916e-530b-350e4e1b1f2b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Regierung vom Parlament wählen lassen, weil keine der regionalen Parteien allein eine Mehrheit hat und sie so eine Koalition bilden müssen, in der man Hochschulen für die Städte und Straßen für die Dörfer aushandeln kann, wie es bei der Schulplanung schon geklappt hat. Die Gefahr bleibt aber, dass die Koalition am Streit zerbricht oder kleine Parteien sie mit Forderungen für ihre Region erpressen und Bergland dann instabil regiert wird.",
+   "coach": [
+    "Das ist gut begründet. Du verbindest die fehlende Mehrheit mit dem Zwang zur Koalition, zeigst einen möglichen Tausch (Hochschulen gegen Straßen) und stützt ihn auf die Erfahrung mit der Schulplanung. Auch die Gefahr passt zum Land.\n\nZwei Dinge machen dein Urteil noch schärfer:\n- **Folge eines Bruchs:** Verlässt eine Partei die Koalition, kann die Regierung die Mehrheit für neue Gesetze verlieren.\n- **Gegenseite:** Ein Urteil überzeugt mehr, wenn du auch sagst, was für die andere Lösung spräche und warum du das geringer gewichtest.\n\nPrüfe das jetzt an einem anders gelagerten Fall.\n\n### Wer spricht für die Inseln?\n\nIm erfundenen Inselstaat Sund endet die Herrschaft eines Militärrats. Bisher entschied eine Gruppe hoher Offiziere über die Politik. Nun sollen freie Wahlen, gleiche Rechte und unabhängige Gerichte gesichert werden.\n\nZwei große Parteien haben auf fast allen Inseln Mitglieder. Bei den bisherigen freien Wahlen zu den Inselräten wechselten sich die Parteien häufig an der Spitze ab. Über gemeinsame Fährverbindungen konnten sie sich meist einigen. Eine gemeinsame Regierung schließen beide aus.\n\nIm neuen Staat soll eine Küstenwache die Schifffahrt schützen. Nach den Erfahrungen mit dem Militärrat fürchten viele Menschen, dass eine einzelne Person über alle Einsätze entscheidet. Andere befürchten, dass die Küstenwache bei einem Streit zu spät handelt.\n\nZwei Entwürfe liegen vor:\n- **Entwurf Hafen:** Ein direkt gewählter Präsident führt die Regierung und entscheidet über die einzelnen Einsätze. Das getrennt gewählte Parlament beschließt die Regeln und das Geld dafür. Es kann den Präsidenten wegen politischer Meinungsverschiedenheiten nicht absetzen.\n- **Entwurf Bucht:** Eine vom Volk auf feste Zeit gewählte Präsidentin ernennt einen Premierminister. Seine Regierung entscheidet über die einzelnen Einsätze. Das Parlament beschließt die Regeln und das Geld. Es kann die Regierung durch ein Misstrauensvotum zum Rücktritt zwingen. Die Präsidentin darf vor einer Entscheidung über einen Einsatz eine Beratung mit dem Premierminister verlangen.\n\n**a)** Bestimme die beiden Regierungssysteme. Erkläre für jeden Entwurf, wer über einzelne Einsätze entscheidet und welche politische Kontrolle es gibt.\n\n**b)** Ein Mitglied der Verfassungsversammlung sagt, bei Entwurf Bucht müsse die Küstenwache nach jeder Parlamentswahl mit zwei gegensätzlichen Einsatzbefehlen rechnen. Prüfe die Aussage anhand der Zuständigkeiten. Erkläre, wann eine Parlamentswahl zur Cohabitation führen kann und welches Problem dann auftreten könnte.\n\n**c)** Empfiehl einen Entwurf. Wäge die schnelle Entscheidung gegen den Schutz vor zu viel persönlicher Macht ab. Nutze dabei eine Erfahrung mit den Parteien und eine mit der früheren Herrschaft. Nenne eine Gefahr deiner Wahl.\n\n**d)** Wie könntest du eine einzige Regel von Entwurf Bucht so ändern, dass Verzögerungen weniger wahrscheinlich werden und die Regierung weiterhin über die einzelnen Einsätze entscheidet?\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Wenn dir ein Begriff unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Systeme**\n- **Entwurf Hafen: präsidentielles System.** Über einzelne Einsätze entscheidet der direkt gewählte Präsident. Das Parlament kontrolliert ihn über die Regeln und das Geld, kann ihn aber nicht aus politischen Gründen absetzen.\n- **Entwurf Bucht: semipräsidentielles System.** Über einzelne Einsätze entscheidet die Regierung des Premierministers. Das Parlament beschließt Regeln und Geld und kann die Regierung per Misstrauensvotum stürzen. Die vom Volk gewählte Präsidentin kann eine Beratung verlangen, aber nicht selbst über den Einsatz entscheiden.\n\n**b) Zwei gegensätzliche Einsatzbefehle?**\n- Die Aussage stimmt so nicht. Für Einsätze ist nur die Regierung zuständig. Die Präsidentin hat kein eigenes Befehlsrecht, also kann es rechtlich keinen zweiten Befehl geben.\n- Zur Cohabitation kann es kommen, wenn nach einer Parlamentswahl die andere Partei die Mehrheit hat als die, aus der die Präsidentin kommt. Dann muss sie praktisch einen Premierminister aus dem gegnerischen Lager ernennen, weil er sonst gestürzt werden könnte. Das passiert also nicht nach jeder Wahl.\n- Mögliches Problem: Die beiden streiten politisch, und die Präsidentin nutzt die Beratung, um einen Einsatz zu verzögern.\n\n**c) Empfehlung: Entwurf Bucht**\n- Für Hafen spricht, dass eine Person schnell entscheiden kann, was bei Gefahr auf See wichtig ist.\n- Ich gewichte den Schutz vor persönlicher Macht aber höher: Nach der Herrschaft des Militärrats fürchten viele, dass wieder ganz wenige oder sogar einer allein bestimmt. Bei Bucht muss sich die Regierung vor dem Parlament halten und kann abgesetzt werden.\n- Erfahrung mit den Parteien: Sie wechseln sich oft ab und schließen eine gemeinsame Regierung aus. Bei Hafen hätte der Verlierer bis zur nächsten Wahl keine Möglichkeit, den Präsidenten abzusetzen. Dass sie sich bei den Fähren meist einigen konnten, spricht dafür, dass sie auch bei Regeln und Geld für die Küstenwache Kompromisse finden können.\n- Gefahr meiner Wahl: Wegen der häufigen Wechsel ist Cohabitation gut möglich. Dann kann Streit die Entscheidung bremsen. Auch ein Regierungssturz könnte eine Zeit der Unsicherheit bringen.\n\n**d) Eine Regeländerung**\nDie Beratung, die die Präsidentin verlangen darf, bekommt eine feste Frist, zum Beispiel zwei Stunden. Ist sie abgelaufen, darf die Regierung entscheiden, auch wenn die Beratung nicht stattgefunden hat oder man sich nicht einig ist. So kann die Präsidentin nicht hinauszögern, und die Regierung bleibt zuständig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. In meiner Einschätzung beherrschst du **„Ein Regierungssystem für einen Neuanfang begründen“**, und das ist gespeichert.\n\n- **a) Systeme:** Beide sind richtig bestimmt. Du trennst sauber zwischen Zuständigkeit für den Einsatz und politischer Kontrolle.\n- **b) Cohabitation:** Du widerlegst die Aussage mit dem fehlenden Befehlsrecht der Präsidentin und erklärst, dass Cohabitation nur bei gegnerischen Mehrheiten entsteht.\n- **c) Urteil:** Du nennst, was für Hafen spricht, gewichtest offen und nutzt beide Erfahrungen. Damit hast du die Gegenseite gleich mit eingebaut.\n- **d) Regeländerung:** Die Frist setzt genau an der möglichen Verzögerung an und lässt die Zuständigkeit bei der Regierung.\n\nEin Feinschliff zu c): Bei Bucht kann das Parlament nur die **Regierung** stürzen, und dafür braucht es eine Mehrheit. Die Präsidentin bleibt im Amt. Dein Schutzargument trägt vor allem deshalb, weil sie nicht selbst über Einsätze entscheidet.\n\nAls Nächstes passt **„Eine Verfassung für das Flusstal“**. Das ist eine Prüfungsaufgabe zu diesem Thema, die du ohne Hilfen bearbeitest und einmal vollständig abgibst. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42d26f5b-475f-54ba8-67ac-2496ae5318ff",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Verfassung für das Flusstal\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Vorher gebe ich weder Hinweise noch Rückmeldung.\n\n---\n\n### Material: Ein Friedensabkommen\n\nIm erfundenen Flusstal endet ein Bürgerkrieg um die Verteilung des Wassers in trockenen Jahren. Von den drei Parteien im Parlament ist eine am Oberlauf besonders stark, eine andere am Unterlauf. Keine hat allein eine Mehrheit. Die beiden großen Parteien lehnen eine gemeinsame Regierung ab. Die kleinere Partei ist in beiden Regionen vertreten. Sie könnte mit jeder der großen Parteien eine Mehrheit bilden. Sie hat bereits ein befristetes Wasserabkommen vermittelt.\n\nEine Vermittlerin, die in beiden Regionen Ansehen genießt, will bei einer direkten Wahl des Staatsoberhaupts kandidieren.\n\n### Material: Drei Verfassungsentwürfe\n\nAlle Entwürfe sichern freie Wahlen, gleiche Rechte und unabhängige Gerichte. Das Volk wählt das Parlament für 4 Jahre. Das Staatsoberhaupt bleibt 5 Jahre im Amt. Politische Streitigkeiten verkürzen seine Amtszeit nicht. Nur die genannten Möglichkeiten einer vorzeitigen Parlamentswahl und einer politischen Ablösung der Regierungsleitung sind vorgesehen.\n\n- **Kanal:** Das Parlament wählt das Staatsoberhaupt. In einer gesonderten Abstimmung wählt das Parlament die Regierungschefin mit der Mehrheit aller Mitglieder. Das Parlament kann sie nur durch Wahl einer Nachfolge ablösen.\n- **Delta:** Das Volk wählt eine Präsidentin, die selbst die Regierung führt. Gesetze brauchen die Zustimmung der Mehrheit aller Parlamentsmitglieder. Gibt die Präsidentin ein beschlossenes Gesetz mit Einwänden zurück, braucht derselbe Text bei der erneuten Abstimmung die Zustimmung von 2/3 aller Mitglieder.\n- **Quelle:** Das Volk wählt eine Präsidentin. Sie ernennt den Premierminister, der die Regierung führt. Spricht die Mehrheit aller Abgeordneten der Regierung das Misstrauen aus, muss diese zurücktreten. Die Präsidentin darf das Parlament einmal während ihrer Amtszeit auflösen.\n\n### Material: Eine Lücke im Protokoll\n\nBei einem Test von Delta hat das Parlament 141 Mitglieder. Das Protokoll zum Wassergesetz ist unvollständig. Der letzte Eintrag lautet: „92 Ja, 49 Nein. Der unveränderte Text ist gescheitert.“ Die Abstimmung war gültig. Alle Zahlen sind Modelldaten.\n\n---\n\n### Aufgaben\n\n**A.** Ordne Kanal, Delta und Quelle den drei Regierungssystemen zu. Vergleiche für Staatsoberhaupt, Regierungsleitung und Parlament, wie sie ins Amt kommen und ob ein politischer Streit ihre Amtszeit verkürzen kann. Erkläre, auf welchem Weg das jeweils möglich ist. Gib bei der Auflösung des Parlaments auch an, wie oft sie zulässig ist. Nenne die regulären Amtszeiten von Parlament und Staatsoberhaupt.\n\n**B.** Rekonstruiere aus dem letzten Protokolleintrag, welche beiden Entscheidungen über das Wassergesetz vorher gefallen sein müssen. Begründe deinen Schluss durch einen Vergleich der 92 Ja-Stimmen mit den beiden erforderlichen Mehrheiten. Gib beide als Stimmenzahlen an. Ein Rechenweg ist nicht nötig. Erkläre, was der Fall über die Grenzen der Macht beider Seiten bei der Gesetzgebung zeigt. Wie viele Mitglieder hätten bei der letzten Abstimmung mindestens von Nein zu Ja wechseln müssen?\n\n**C.** Bei Quelle hat die Präsidentin das Parlament aufgelöst. Nach der Neuwahl hält das gegnerische Lager eine stabile Mehrheit. Es wird jeder Regierung aus dem Lager der Präsidentin das Misstrauen aussprechen. Ein Berater sagt: „Die Präsidentin ernennt den Premierminister. Also kann sie weiterhin mit einer Regierung aus ihrem eigenen Lager regieren, solange sie will.“\n\nBeurteile die Behauptung. Erkläre, was die Präsidentin und die neue Mehrheit jeweils durchsetzen können und welche Grenze der Präsidentin nach dieser Neuwahl gesetzt ist. Vergleiche damit die Lage der Regierungsleitung bei Delta nach einem entsprechenden Mehrheitswechsel. Nenne den Fachbegriff für die Lage, wenn bei Quelle ein Premierminister aus dem gegnerischen Lager mit Unterstützung der neuen Mehrheit regiert.\n\n**D.** Empfiehl dem Flusstal einen der drei Entwürfe. Begründe anhand der Parteien und des Wasserstreits, welche Wirkung eine konkrete Regel deines Entwurfs erwarten lässt. Stelle dem einen starken Grund für einen anderen Entwurf gegenüber. Wäge die beiden Gründe nach einem ausdrücklich genannten demokratischen Ziel ab. Erkläre eine Gefahr, die bei deiner Wahl bleibt. Nenne zum Schluss eine Änderung im Verhalten einer Partei, die deine Empfehlung schwächen würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7198ab33-5d2d-5916e-530b-350e4e1b1f2b"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung und Vergleich**\n\n- **Kanal:** parlamentarisches System\n- **Delta:** präsidentielles System\n- **Quelle:** semipräsidentielles System\n\nReguläre Amtszeiten in allen Entwürfen: Parlament 4 Jahre, Staatsoberhaupt 5 Jahre.\n\n| | Kanal | Delta | Quelle |\n|---|---|---|---|\n| **Staatsoberhaupt: ins Amt** | Wahl durch das Parlament | Direktwahl (Präsidentin) | Direktwahl (Präsidentin) |\n| **Verkürzung durch politischen Streit** | nein | nein | nein |\n| **Regierungsleitung: ins Amt** | Wahl durch das Parlament mit Mehrheit aller Mitglieder | Präsidentin selbst, durch die Volkswahl | Ernennung durch die Präsidentin |\n| **Verkürzung durch politischen Streit** | ja, aber nur, wenn das Parlament eine Nachfolge wählt | nein | ja, durch Misstrauen der Mehrheit aller Abgeordneten |\n| **Parlament: ins Amt** | Volkswahl | Volkswahl | Volkswahl |\n| **Verkürzung durch politischen Streit** | nein, keine Auflösung vorgesehen | nein, keine Auflösung vorgesehen | ja, Auflösung durch die Präsidentin, einmal in ihrer Amtszeit |\n\n**B. Lücke im Protokoll**\n\nVorher muss erstens das Parlament das Wassergesetz mit der Mehrheit aller Mitglieder beschlossen haben, und zweitens muss die Präsidentin es mit Einwänden zurückgegeben haben.\n\nDie einfache Mehrheit aller Mitglieder sind 71 Stimmen, die 2/3-Mehrheit sind 94 Stimmen (2/3 von 141). 92 Ja liegen über 71, trotzdem ist der Text gescheitert. Also brauchte er 94, und das gilt nur bei der erneuten Abstimmung nach einer Rückgabe.\n\nGrenzen der Macht: Die Präsidentin kann das Gesetz nicht endgültig allein verhindern, weil das Parlament sie mit 2/3 überstimmen kann. Das Parlament kann mit einer knapperen Mehrheit (hier 92) ihren Einwand aber nicht überwinden. Beide brauchen also einander oder eine sehr breite Mehrheit.\n\nMindestens **2** Abgeordnete hätten von Nein zu Ja wechseln müssen (94 − 92).\n\n**C. Behauptung des Beraters**\n\nDie Behauptung ist falsch. Die Präsidentin darf zwar ernennen, aber die Regierung muss zurücktreten, wenn die Mehrheit aller Abgeordneten ihr das Misstrauen ausspricht. Die neue Mehrheit wird das bei jeder Regierung aus dem Präsidentinnenlager tun.\n\n- **Die Präsidentin** bleibt im Amt und spricht formal die Ernennung aus.\n- **Die neue Mehrheit** kann jede gegnerische Regierung stürzen und so praktisch einen Premierminister aus ihrem Lager durchsetzen. Ernennen kann sie ihn aber nicht selbst.\n- **Grenze:** Die Präsidentin hat ihre eine Auflösung verbraucht. Sie kann in ihrer Amtszeit nicht noch einmal neu wählen lassen, um die Mehrheit zu ändern.\n\nBei **Delta** würde die Präsidentin nach einem Mehrheitswechsel weiter selbst regieren, weil das Parlament sie nicht aus politischen Gründen ablösen kann. Die neue Mehrheit kann aber Gesetze beschließen oder verweigern. Gegen einen Einspruch braucht sie 2/3.\n\nFachbegriff für die Lage bei Quelle: **Cohabitation**.\n\n**D. Empfehlung: Kanal**\n\n- **Ziel:** Beide Regionen sollen an der Macht beteiligt sein, sodass keine Seite allein über das Wasser bestimmt.\n- **Regel und erwartete Wirkung:** Die Regierungschefin braucht die Mehrheit aller Mitglieder. Keine Partei hat diese allein, und die großen lehnen einander ab. Deshalb braucht jede Regierung voraussichtlich die kleinere Partei. Sie ist in beiden Regionen vertreten und hat schon ein Wasserabkommen vermittelt. Das lässt erwarten, dass auch die Interessen der nicht regierenden Region mitbedacht werden. Weil eine Ablösung nur durch Wahl einer Nachfolge geht, entsteht mitten in einem trockenen Jahr außerdem keine Lücke ohne Regierung.\n- **Starker Grund für Quelle:** Die Vermittlerin, die in beiden Regionen Ansehen hat, könnte direkt gewählt werden und hätte ein eigenes Mandat vom ganzen Volk. Bei Kanal gibt es diese Direktwahl nicht.\n- **Abwägung:** Für mein Ziel wiegt Kanal schwerer. Bei Quelle führt die Präsidentin nicht selbst die Regierung, und ihr Ansehen sichert noch keine Mehrheit. Ob sie gewählt wird und unparteiisch bleibt, ist offen. Die Beteiligung über die Koalition wirkt dagegen bei jeder Regierungsbildung.\n- **Bleibende Gefahr:** Die kleine Partei bekommt sehr viel Macht und kann überzogene Forderungen stellen. Die große Partei in der Opposition und ihre Region können sich ausgeschlossen fühlen, was nach einem Bürgerkrieg gefährlich ist. Wechselt die kleine Partei die Seite, ohne dass eine Nachfolge zustande kommt, kann auch eine Regierung ohne Mehrheit für Gesetze im Amt bleiben.\n- **Was meine Empfehlung schwächen würde:** Wenn sich die kleinere Partei fest an die Partei des Oberlaufs bindet und nur noch deren Interessen vertritt. Dann würde der Unterlauf dauerhaft überstimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** In meiner Einschätzung beherrschst du **„Eine Verfassung für das Flusstal“**, und das ist gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Systeme und Amtszeiten** | 3/3 | Alle drei Systeme richtig zugeordnet, Wege ins Amt und Ablösung vollständig verglichen, Auflösung nur bei Quelle und nur einmal, 4 und 5 Jahre genannt. |\n| **B. Protokoll** | 3/3 | Beschluss und Rückgabe erschlossen, mit 71 ≤ 92 < 94 begründet, beide Grenzen der Macht erklärt, 2 nötige Wechsel genannt. |\n| **C. Mehrheitswechsel** | 3/3 | Behauptung widerlegt, Ernennung und Sturz klar getrennt, verbrauchte Auflösung und Vergleich mit Delta, Cohabitation benannt. |\n| **D. Empfehlung** | 3/3 | Ziel benannt, Wirkung aus Regel, Parteien und Wasserstreit abgeleitet, Gegengrund abgewogen, Gefahr und mögliche Verhaltensänderung genannt. |\n\n### Vergleich mit der Musterlösung\n- **C:** Die Musterlösung ergänzt, dass die Präsidentin für eine dauerhaft handlungsfähige Regierung jemanden finden muss, den die Mehrheit zumindest im Amt duldet. Das muss also nicht unbedingt jemand aus dem gegnerischen Lager selbst sein.\n- **D:** Auch sie empfiehlt beispielhaft Kanal, Delta und Quelle wären gut begründet ebenso möglich. Als Gegengrund nennt sie Delta: Dort könnte die Vermittlerin die Regierung selbst führen. Das wäre sogar etwas stärker als dein Argument für Quelle, wo sie nur den Premierminister ernennt. Dein Gegengrund zählt aber voll.\n\nAls Nächstes passt **„Politische Systeme nach Merkmalen der Herrschaft einordnen“**: Wann ist ein System demokratisch, autoritär oder totalitär? Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9e78a1b-1abd-58b1-a6f1-6cd546d3f608",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7198ab33-5d2d-5916e-530b-350e4e1b1f2b"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 19.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Politische Systeme nach Merkmalen der Herrschaft einordnen\n\nDemokratie und Diktatur kannst du schon unterscheiden. Jetzt begründest du genauer, ob eine Herrschaft demokratisch, autoritär oder totalitär ist. Drei Fragen helfen dabei:\n- **Zugang zur Macht:** Wer kann an die Macht kommen?\n- **Machtkontrolle:** Wer kann die Regierung aufhalten?\n- **Reichweite:** Welche Teile des Lebens will die Führung bestimmen?\n\n**Der Fall Lurien** (erfunden):\n- Die Menschen wählen ein Parlament, das die Regierung bestimmt. Nur die Regierungspartei darf aber Personen zur Wahl stellen.\n- Eine Theaterleiterin will ein Stück über die Regierung aufführen. Ein Beamter verbietet es.\n- Sie klagt dagegen. Der Minister darf den Richter entlassen, wenn ihm das Urteil missfällt. Auch im Parlament darf niemand das Verbot untersuchen.\n- Politische Kritik wird unterdrückt. Glauben, Sport und Kindererziehung bleiben den Menschen weitgehend selbst überlassen.\n\n**Deine erste Einschätzung:** Wie würdest du Lurien einordnen? Begründe das mit den drei Fragen und sag, was sich ändern müsste, damit du zu einer anderen Einordnung kämst.\n\nWenn du lieber zuerst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c6c89c9-4933-536d-8824-8c1e19f2cea6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7198ab33-5d2d-5916e-530b-350e4e1b1f2b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

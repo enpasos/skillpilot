@@ -1,0 +1,837 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "810d71d7-8fde-5a12-8978-da694b96b12d",
+ "label": "the-right-to-govern",
+ "title": "Woher der Staat sein Recht nimmt",
+ "taskId": "eb329af6-d750-530e-800e-efd56cbe1995",
+ "contentSha256": "sha256:d286b48ee3fd14f769f91cdb7c6d406df9a0a4360f7fa0d2bbdaf58a2845bfe0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "eb329af6-d750-530e-800e-efd56cbe1995",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b62b800b7801de5d76143031cfc783c474d2438ca9f76471d979375abf2cf93d",
+    "rubricRevision": "sha256:c0b7db91bd2d760fcb0ca2eb4c1a751d06731422e9d1600b586538442de7b926",
+    "fingerprint": "sha256:d911594649e422510711a4383ee2e25678f9990209dcef4f28646d9e8f09000b",
+    "passedAt": "2027-01-01T11:57:52.152367Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b62b800b7801de5d76143031cfc783c474d2438ca9f76471d979375abf2cf93d",
+    "rubricRevision": "sha256:c0b7db91bd2d760fcb0ca2eb4c1a751d06731422e9d1600b586538442de7b926",
+    "fingerprint": "sha256:d911594649e422510711a4383ee2e25678f9990209dcef4f28646d9e8f09000b",
+    "passedAt": "2027-01-01T11:57:52.152367Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+   "toTitle": "Politische Grundströmungen vergleichen",
+   "to": {
+    "block": "the-ideas-behind-party-programmes",
+    "unitId": "10b54118-b682-51eb-88ef-6629af026a02"
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:55:05.635Z",
+   "endedAt": "2027-01-01T11:56:04.680Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:56:05.621Z",
+   "endedAt": "2027-01-01T11:57:59.386Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0f7fe055-ce23-521ec-8b93-37ece4fc0f81": "Staatstheorien am Text vergleichen",
+  "141591fa-6541-5bdf6-6cc3-6a3fd44a4866": "Ideen der Aufklärung in heutigen Verfassungen erkennen",
+  "eb329af6-d750-530e-800e-efd56cbe1995": "Wer erhält Geld für den Wiederaufbau der Insel?",
+  "88adacf9-e40b-5009-b906-b832b0b00c98": "Politische Grundströmungen vergleichen",
+  "2ae868cf-3b3c-5210-8bf4-747699909777": "Demokratie als öffentliche Verständigung beurteilen",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.5909,
+  "learnerUsd": 0.0962,
+  "totalUsd": 0.6871
+ },
+ "startedAt": "2027-01-01T11:55:05.635Z",
+ "finishedAt": "2027-01-01T11:57:59.386Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Staatstheorien am Text vergleichen\n\nEs geht darum, aus kurzen Textstellen von Klassikern zwei Dinge herauszulesen: **Welches Bild vom Menschen steckt darin, und warum soll es deshalb einen Staat geben?** Danach vergleichst du zwei Theorien, hier Thomas Hobbes und John Locke.\n\n**Ein Fall zum Einstieg (erfunden):**\nIn einem Tal nehmen die Bewohner zweier Dörfer einander immer wieder Wagen weg, um sich frühere Verluste ersetzen zu lassen. Nun versprechen beide Seiten, die Wagen in Ruhe zu lassen. Eine gemeinsame Macht, die das Versprechen durchsetzt, gibt es nicht. Eine Händlerin fragt sich, ob sie morgen schon wieder allein ins andere Dorf fahren kann.\n\n**Was meinst du: Kann sie sich auf das Versprechen verlassen? Und was müssten die Menschen im Tal einrichten, damit sie es kann?**\n\nEine erste Vermutung reicht, du musst Hobbes oder Locke noch nicht kennen. Falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz dazu, was du bereits gelöst hast. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ae868cf-3b3c-5210-8bf4-747699909777"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, sie kann sich nicht sicher darauf verlassen: Wenn niemand einen Bruch bestraft, kann jede Seite aus Misstrauen oder wegen alter Verluste wieder zugreifen. Die Menschen im Tal müssten also eine gemeinsame Instanz einrichten, etwa einen Richter mit Wachen, der Streit entscheidet und Wortbruch bestraft.",
+   "coach": [
+    "Das ist eine gute Vermutung. Du nennst zwei verschiedene Gründe für einen Wortbruch, **alte Verluste** und **Misstrauen**. Der zweite ist besonders wichtig: Dafür muss niemand böse sein. Es reicht, dass man nicht weiß, ob die anderen sich an ihr Wort halten. Deine Idee einer gemeinsamen Instanz, die Wortbruch bestraft, führt direkt zu Hobbes.\n\nLocke stellt zusätzlich eine Frage: **Und wenn die Wachen selbst zugreifen?** Das kannst du jetzt an den Texten untersuchen.\n\n**Neuer Fall (erfunden):** In einer Hafenstadt haben sich freie Menschen darauf geeinigt, einen Rat einzusetzen. Er erlässt Regeln für den Hafen, und seine Wache verhindert zuverlässig Überfälle. Nun beschließt der Rat, dass er künftig jedes Lagerhaus ohne Angabe eines Grundes für seine Mitglieder einziehen darf. Die Wache setzt den Beschluss durch.\n\n**Thomas Hobbes, *Leviathan*, 1651, Kapitel XVII (übersetzt):**\n> Verträge ohne das Schwert sind bloße Worte […]\n\n**John Locke, *Zweite Abhandlung über die Regierung*, 1690, § 123 (übersetzt):**\n> […] zur gegenseitigen Erhaltung ihres Lebens, ihrer Freiheiten und ihres Besitzes […]\n\nLocke beschreibt hier, wozu sich Menschen zu einer politischen Gemeinschaft zusammenschließen.\n\n**Deine Aufgabe:**\n\n**a)** Erkläre an der Wache, was Hobbes mit dem „Schwert“ meint. Welches Bild vom Menschen steckt dahinter?\n\n**b)** Erkläre mit Lockes Auszug, warum die Menschen dem Rat zunächst zustimmen konnten und was sich durch seinen neuen Beschluss ändert. Was setzt Locke dabei über die Menschen voraus?\n\nEin paar Sätze je Teil genügen. Danach vergleichen wir die beiden Theorien."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Mit dem „Schwert“ meint Hobbes eine Macht, die Regeln notfalls mit Gewalt durchsetzen und Bruch bestrafen kann. In der Hafenstadt ist das die Wache: Weil jeder weiß, dass ein Überfall Folgen hat, muss man dem anderen nicht einfach vertrauen. Ohne sie wäre die Abmachung nur ein Versprechen. Dahinter steckt ein Menschenbild, nach dem Menschen vor allem auf ihre Selbsterhaltung und ihren Vorteil achten und einander misstrauen. Sie halten Verträge also nicht verlässlich von selbst ein, auch wenn nicht jeder böse ist.\n\n**b)** Die Menschen konnten dem Rat zustimmen, weil er ihr Leben, ihre Freiheit und ihren Besitz schützen sollte, und genau das leistet die Wache gegen Überfälle. Mit dem neuen Beschluss greift der Rat selbst ohne Grund nach dem Besitz, also nach dem, was er schützen sollte. Er handelt damit gegen den Zweck, für den er eingesetzt wurde, und verliert nach Locke seine Berechtigung. Ich denke, die Menschen dürften sich dann wehren oder einen neuen Rat einsetzen. Locke setzt voraus, dass Menschen vernünftig und frei sind und schon vor dem Staat Rechte haben. Sie können sich einigen und auch beurteilen, ob die Regierung diese Rechte verletzt. Trotzdem brauchen sie den Staat, weil diese Rechte ohne ihn nicht sicher sind.",
+   "coach": [
+    "Beides ist gut gelöst. In **a)** erklärst du, warum die Durchsetzung das Vertrauen ersetzen kann, und trennst Misstrauen sauber von „alle sind böse“. In **b)** zeigst du, dass derselbe Schutzzweck, der den Rat rechtfertigt, auch seine Grenze ist. Auch dein „neuen Rat einsetzen“ passt zu Locke.\n\nJetzt fehlt noch der **direkte Vergleich**. Dafür eine Information zu Hobbes, die in deinem Auszug nicht steht: Bei ihm ermächtigen die Menschen die Staatsgewalt, für alle zu entscheiden, und räumen ihr sehr viel Freiheit ein. Niemand muss aber auf Befehl sich selbst töten oder verletzen, und die Gehorsamspflicht endet, wenn die Staatsgewalt ihre Untertanen nicht mehr schützen kann.\n\n**c)** Ein Mitglied der Wache sagt: *„Wir schützen die Stadt weiterhin vor Überfällen. Damit haben wir den Auftrag nach beiden Theorien vollständig erfüllt.“*\n\nPrüfe diese Aussage einmal mit Hobbes und einmal mit Locke. Erkläre dann, **warum** beide bei der Einziehung der Lagerhäuser zum gleichen oder zu einem verschiedenen Ergebnis kommen. Beziehe dich dabei darauf, welche Gefahr jeder der beiden vor allem sieht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** **Mit Hobbes:** Die Aussage der Wache hält weitgehend. Der Rat wurde ermächtigt, für alle zu entscheiden, und er schützt die Menschen weiterhin vor Überfällen. Die Einziehung der Lagerhäuser kann hart oder unklug sein, aber sie verlangt von niemandem, sich selbst zu töten oder zu verletzen. Die Menschen müssten also weiter gehorchen. Anders wäre es erst, wenn der Rat sie nicht mehr schützen könnte.\n\n**Mit Locke:** Die Aussage stimmt nicht. Der Auftrag ist, Leben, Freiheiten *und* Besitz zu erhalten. Dieser Schutz gilt nicht nur gegen Räuber, sondern auch gegenüber der Regierung selbst. Wenn der Rat ohne Grund Lagerhäuser einziehen darf, verletzt er den Auftrag, auch wenn die Wache Überfälle noch verhindert. Dann dürfen die Menschen sich widersetzen.\n\n**Warum das Ergebnis verschieden ist:** Hobbes sieht die größte Gefahr im Zustand ohne durchsetzende Macht, also in gegenseitigem Misstrauen und Gewalt bis hin zum Bürgerkrieg. Dagegen ist selbst eine harte Staatsgewalt für ihn das kleinere Übel. Wenn jeder selbst prüfen dürfte, ob sie richtig handelt, ginge der Streit wieder los. Locke sieht zusätzlich die Gefahr einer willkürlichen Regierung. Eine Macht, die alles darf, kann für den Besitz und die Freiheit gefährlicher sein als einzelne Räuber. Deshalb braucht sie bei ihm Grenzen.",
+   "coach": [
+    "**Dein Vergleich sitzt.** Du kommst mit beiden Theorien zu einem Ergebnis und begründest den Unterschied mit der Gefahr, die jeweils im Vordergrund steht: Bei Hobbes ist es der Zustand ohne durchsetzende Macht, bei Locke zusätzlich die willkürliche Regierung. Richtig ist auch, dass für Hobbes eine harte oder unkluge Entscheidung allein die Gehorsamspflicht noch nicht aufhebt.\n\nNach meiner Einschätzung hast du das Ziel **„Staatstheorien am Text vergleichen“** erreicht, und es ist als gemeistert gespeichert.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Abschnitt fällig. Danach folgt das Thema „Ideen der Aufklärung in heutigen Verfassungen erkennen“.\n\n**Wollen wir so weitermachen, oder möchtest du noch bei Hobbes und Locke bleiben und Fragen stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f7fe055-ce23-521ec-8b93-37ece4fc0f81",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Staatstheorien am Text vergleichen“ ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zu dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "88adacf9-e40b-5009-b906-b832b0b00c98"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "810d71d7-8fde-5a12-8978-da694b96b12d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ideen der Aufklärung in heutigen Verfassungen erkennen\n\n**Ein erfundener Fall:** Vor einem Spiel haben einzelne Personen Angriffe angekündigt. Die Parlamentsmehrheit will der Polizei erlauben, alle mit demselben Vereinsabzeichen wie diese Personen bis zum Spielende festzuhalten, also mehrere Stunden lang. **Darf die Mehrheit für die Sicherheit der Zuschauer so weit gehen?**\n\nDrei Ideen der Aufklärung helfen dir beim Prüfen. Sie wirken bis heute im Grundgesetz (GG) fort:\n\n**1. Volkssouveränität:** Die Macht geht vom Volk aus (bei Rousseau: Gemeinwille).\n> „Alle Staatsgewalt geht vom Volke aus. Sie wird vom Volke in Wahlen und Abstimmungen und durch besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung ausgeübt.“ (Art. 20 Abs. 2)\n\n**2. Gewaltenteilung:** Verschiedene Stellen haben verschiedene Aufgaben, damit sie sich begrenzen (Montesquieu).\n> „Über die Zulässigkeit und Fortdauer einer Freiheitsentziehung hat nur der Richter zu entscheiden. […]“ (Art. 104 Abs. 2)\n\n**3. Menschenrechte:** Jeder Mensch hat Rechte, die auch der Staatsmacht Grenzen setzen (Locke).\n> „Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht.“ (Art. 1 Abs. 3)\n\n> „[…] Die Freiheit der Person ist unverletzlich. In diese Rechte darf nur auf Grund eines Gesetzes eingegriffen werden.“ (Art. 2 Abs. 2)\n\n**Dein erster Gedanke:** Ein Abgeordneter sagt: „Wir sind vom Volk gewählt, also dürfen wir das beschließen.“ Was ist daran richtig, und wo stößt diese Begründung an Grenzen?\n\nAntworte ruhig in eigenen Worten, auch unfertig. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir zuerst genauer an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "88adacf9-e40b-5009-b906-b832b0b00c98"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Richtig ist, dass das Parlament vom Volk gewählt ist und Gesetze beschließen darf, auch solche, die in die Freiheit eingreifen (Art. 20 Abs. 2, Art. 2 Abs. 2). Die Wahl allein reicht aber nicht, weil auch die Mehrheit an die Grundrechte gebunden ist (Art. 1 Abs. 3) und über das Festhalten ein Richter entscheiden muss (Art. 104 Abs. 2). Außerdem finde ich es problematisch, Leute nur wegen des Vereinsabzeichens festzuhalten, obwohl sie selbst nichts angekündigt haben.",
+   "coach": [
+    "Das ist eine gute Unterscheidung. Du trennst, **woher** das Parlament seine Macht hat, davon, **wie weit** sie reicht, und du bringst Richter und Grundrechte als Grenzen ins Spiel. Dein Einwand zum Abzeichen trifft den Kern: Es sagt wenig darüber, ob jemand wirklich gefährlich ist. Für ein Urteil gehört auch die Gegenseite auf die Waage, nämlich der Schutz der Zuschauer vor Verletzungen. Bei verlässlichen Hinweisen auf bestimmte Personen und eine unmittelbar drohende Tat kann er schwerer wiegen.\n\nJetzt wendest du das selbst auf einen neuen Fall an.\n\n### Die letzte Vorstellung im Stadttheater\n\nIn einem erfundenen Modellland beschließt die Bevölkerung in einer Abstimmung, dass das einzige öffentliche Theater künftig seine Bühne auch örtlichen Gruppen überlassen muss. Besonders viele Stimmen erhält der Vorschlag aus den Reihen der beiden größten Gruppen. Sie hoffen, sämtliche freien Termine unter sich aufzuteilen.\n\nDie gewählte Versammlung erlässt daraufhin eine Regel: Die Kulturverwaltung soll die Termine nach der Zahl der Mitglieder vergeben. Kleine Gruppen hätten damit auf Jahre keine Aussicht auf einen Termin. Die Leiterin der Verwaltung soll auch über alle Beschwerden gegen ihre eigene Vergabe endgültig entscheiden.\n\n**Verfassung des Modelllandes** (erfunden, vereinfacht):\n- Die Staatsgewalt geht vom Volk aus. Es entscheidet durch Wahlen und Abstimmungen.\n- Jeder Mensch hat das gleiche Recht, sich um die Nutzung öffentlicher Bühnen zu bewerben. Alle staatlichen Stellen müssen dieses Recht achten.\n- Die gewählte Versammlung erlässt die Regeln. Die Verwaltung führt sie aus. Über Streitigkeiten entscheidet ein unabhängiges Gericht.\n\n**Rousseau**, *Vom Gesellschaftsvertrag* (1762), Buch II, Kapitel III (übersetzt):\nDer Gemeinwille richtet sich auf „das gemeinsame Interesse“. Der Wille aller ist „eine Summe von Einzelwillen“.\n\n**Montesquieu**, *Vom Geist der Gesetze* (1748), Buch XI, Kapitel VI (übersetzt):\n> „Es gibt auch keine Freiheit, wenn die richterliche Gewalt nicht von der gesetzgebenden und der vollziehenden Gewalt getrennt ist.“\n\n**Aufgaben**\n\n**a)** Erkläre mit Rousseau, wie Menschen aus verschiedenen Gründen für dieselbe Öffnung des Theaters stimmen können. Formuliere je einen Grund aus dem Blickwinkel des Gemeinwillens und eines privaten Interesses. Stelle einer der großen Gruppen eine offene Frage, mit der du diese Gründe unterscheiden könntest. (Offen heißt: Die Gruppe erklärt ihre Gründe in eigenen Worten, ohne dass du ihr eine Antwort vorgibst.)\n\n**b)** Erkläre mit Montesquieu, welche Gefahr die Regel über Beschwerden schafft. Wer muss nach der Verfassung über den Streit entscheiden?\n\n**c)** Ein Sprecher der großen Gruppen sagt: „Das Volk hat entschieden. Damit ist auch die Vergabe nach Größe gerechtfertigt.“ Prüfe, worüber das Volk tatsächlich entschieden hat. Beurteile dann die Vergabe nach Größe: Wäge einen Grund für diese Regel gegen einen Grund aus dem gleichen Bewerbungsrecht ab und nenne eine Änderung, die beiden Anliegen entgegenkommt.\n\n**d)** Erkläre kurz, welche Idee der Aufklärung im gleichen Bewerbungsrecht fortwirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Rousseau unterscheidet den Gemeinwillen, der auf das gemeinsame Interesse zielt, vom Willen aller, der nur eine Summe von Einzelwillen ist. Beide können beim selben Ja herauskommen.\n- Gemeinwohlgrund: „Das Theater ist öffentlich und wird von allen getragen, deshalb sollen auch verschiedene örtliche Gruppen dort auftreten können.“\n- Privates Interesse: „Ich stimme dafür, weil meine Gruppe dann möglichst viele Termine bekommt.“\n- Offene Frage an eine große Gruppe: „Warum haben Sie für die Öffnung der Bühne gestimmt, und wie stellen Sie sich die Nutzung vor?“\n\nEine Antwort beweist aber noch nicht das wahre Motiv.\n\n**b)** Die Leiterin führt die Regel aus und soll dann auch endgültig über Beschwerden gegen ihre eigene Vergabe entscheiden. Vollziehende und richterliche Gewalt sind also nicht getrennt. Sie wäre Richterin in eigener Sache, und niemand Unabhängiges könnte Fehler oder Bevorzugung korrigieren. Nach der Verfassung muss ein unabhängiges Gericht über den Streit entscheiden.\n\n**c)** Das Volk hat nur darüber abgestimmt, dass das Theater seine Bühne örtlichen Gruppen überlassen muss. Über die Vergabe nach Mitgliederzahl hat es nicht abgestimmt, die kommt von der Versammlung. Die Hoffnung der großen Gruppen gehört nicht zum Beschluss.\n\nFür die Regel spricht, dass bei großen Gruppen mehr Menschen von einem Termin profitieren und die Vergabe leicht nachprüfbar ist. Dagegen spricht, dass jeder Mensch das gleiche Recht hat, sich zu bewerben. Wenn kleine Gruppen auf Jahre keine Aussicht haben, ist dieses Recht für sie praktisch wertlos. Das wiegt für mich schwerer, deshalb ist die Regel in dieser Form nicht gerechtfertigt.\n\nÄnderung: Ein Teil der Termine, z. B. zwei Drittel, wird nach Mitgliederzahl vergeben, und ein Drittel wird unter den übrigen Bewerbern ausgelost. So werden große Gruppen berücksichtigt und kleine haben eine echte Chance.\n\n**d)** Im gleichen Bewerbungsrecht wirkt die Idee der Menschenrechte fort (Locke): Jeder Mensch hat gleiche Rechte, die auch die Staatsmacht und damit die Mehrheit binden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr gelungen:\n- **a)** Du zeigst, dass dasselbe Ja verschiedene Gründe haben kann, und sagst richtig, dass eine Antwort das wahre Motiv noch nicht beweist.\n- **b)** Du benennst die fehlende Trennung und die zuständige Stelle klar.\n- **c)** Du trennst Abstimmung und spätere Regel sauber, wägst ab und findest einen brauchbaren Ausgleich.\n- **d)** Die Menschenrechte als Grenze auch für die Mehrheit sind gut erfasst.\n\nEine Sache möchte ich noch von dir selbst hören, nämlich zur **Volkssouveränität**:\n\nAngenommen, im Modellland sagt die Leiterin der Kulturverwaltung: „Ich leite das Amt, also muss ich niemandem erklären, woher meine Befugnis kommt.“ Widersprich ihr in zwei bis drei Sätzen. Nutze die erste Regel der Modellverfassung und erkläre, welche Idee der Aufklärung darin fortwirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Leiterin irrt, denn laut der ersten Regel der Modellverfassung geht die Staatsgewalt vom Volk aus, und auch ihr Amt übt nur Macht aus, die vom Volk stammt. Sie muss also erklären können, woher ihre Befugnis kommt, nämlich über die vom Volk gewählte Versammlung, deren Regeln sie ausführt und an die sie gebunden ist. Darin wirkt die Idee der Volkssouveränität (Rousseau) fort: Herrschaft muss sich auf das Volk zurückführen lassen, ein Amt allein genügt nicht.",
+   "coach": [
+    "Richtig: Du widersprichst der Leiterin damit, dass auch ihre Befugnis vom Volk ausgeht, und führst sie über die gewählte Versammlung und deren Regeln auf das Volk zurück. Ein Amt allein rechtfertigt keine Macht.\n\n**„Ideen der Aufklärung in heutigen Verfassungen erkennen“ ist damit aus meiner Sicht gemeistert und gespeichert.** Du hast Volkssouveränität, Gewaltenteilung und Menschenrechte an Verfassungsregeln erklärt und am Theaterfall begründet abgewogen.\n\nAls Nächstes steht die Prüfungsaufgabe **„Wer erhält Geld für den Wiederaufbau der Insel?“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, die Rückmeldung kommt danach.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "141591fa-6541-5bdf6-6cc3-6a3fd44a4866",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer erhält Geld für den Wiederaufbau der Insel?\n\nDas ist eine Prüfungsaufgabe mit **höchstens 12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\n## Material zur Insel\n\nNach einem Sturm zahlt die Verwaltung eines erfundenen Inselstaates Hilfen für den Wiederaufbau von Häusern aus. Das Volk hat verbindlich beschlossen, die Namen der Empfänger und die bewilligten Beträge zu veröffentlichen. Der Zeitpunkt blieb offen.\n\nDie heutige Verfassung der Insel schützt die persönlichen Daten jedes Menschen. Ein unabhängiges Gericht prüft bei Beschwerden, ob der Nutzen der Veröffentlichung den Eingriff in dieses Recht rechtfertigt.\n\nDie Verwaltung kann Zahlungen nach konkreten Hinweisen noch stoppen. Nach der Auszahlung lässt sich das Geld kaum zurückholen. Ortskundige könnten auf der Liste etwa Personen erkennen, deren Häuser unbeschädigt sind. Veröffentlichte Angaben lassen sich kopieren und kaum wieder aus der Öffentlichkeit entfernen.\n\nZwei Vorschläge liegen vor.\n- **Sofort:** Die Liste erscheint vor der Auszahlung. Das Gericht kann strittige Einträge erst nach der Veröffentlichung prüfen und gegebenenfalls löschen lassen.\n- **Aufschub:** Wer vorab beim Gericht Beschwerde einlegt, erscheint erst nach dessen Prüfung auf der Liste, sofern das Gericht die Veröffentlichung erlaubt. Die Auszahlung erfolgt vor der Prüfung. Alle anderen Einträge erscheinen vor der Auszahlung.\n\n## Material zu zwei Staatstheorien\n\nDie Auszüge sind übersetzt.\n\n**Thomas Hobbes, *Leviathan*, 1651, Kapitel XVII:**\n> Der einzige Weg, eine solche gemeinsame Macht zu errichten, die sie […] vor gegenseitigen Übergriffen schützen kann, […] besteht darin, all ihre Macht und Stärke einem Menschen oder einer Versammlung von Menschen zu übertragen […]\n\n**John Locke, *Zweite Abhandlung über die Regierung*, 1690, § 123**, über das Recht des Menschen, über sich und seinen Besitz zu bestimmen:\n> […] obwohl er im Naturzustand ein solches Recht hat, ist es doch sehr unsicher, ob er es ausüben kann. Seine Ausübung ist ständig durch Übergriffe anderer gefährdet. […] Er sucht die Gemeinschaft mit anderen und ist bereit, sich mit ihnen zusammenzuschließen […]\n\n**§ 222**, über Gesetzgeber, die unbeschränkt über Leben, Freiheit und Besitz des Volkes bestimmen wollen:\n> […] durch diesen Vertrauensbruch verlieren sie die Macht, die das Volk in ihre Hände gelegt hatte […]\n\n## Material zum Vergleich mit einer heutigen Verfassung\n\n**Grundgesetz für die Bundesrepublik Deutschland, Artikel 1:**\n> (2) Das Deutsche Volk bekennt sich darum zu unverletzlichen und unveräußerlichen Menschenrechten als Grundlage jeder menschlichen Gemeinschaft, des Friedens und der Gerechtigkeit in der Welt.\n>\n> (3) Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung als unmittelbar geltendes Recht.\n\n**Grundgesetz, Artikel 20 Absatz 2:**\n> Alle Staatsgewalt geht vom Volke aus. Sie wird vom Volke in Wahlen und Abstimmungen und durch besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung ausgeübt.\n\n---\n\n## Aufgaben\n\n**A.** Vergleiche Hobbes und Locke anhand der Auszüge. Erkläre mit je einer Textstelle aus Kapitel XVII und § 123, was die Menschen voneinander befürchten müssen und weshalb sie sich auf eine gemeinsame Staatsgewalt einlassen. Arbeite eine Gemeinsamkeit im Zweck der Staatsgewalt und einen Unterschied darin heraus, wie weit die Menschen den Herrschenden Macht anvertrauen. Belege den Unterschied zusätzlich mit einem kurzen Zitat aus § 222.\n\n**B.** Eine Gruppe warb vor der Abstimmung für die Veröffentlichung aller Namen. Als feststeht, dass auch eigene Mitglieder Hilfen erhalten, fordert sie eine Ausnahme nur für diese Mitglieder. Für andere Menschen in derselben Lage lehnt sie eine Ausnahme ab.\nSchließe von der späteren Forderung auf ein mögliches Motiv für die frühere Unterstützung. Erkläre mit Rousseaus Unterscheidung zwischen Gemeinwillen und Willen aller, welche Deutung die Forderung stützt und warum. Beurteile, was sich daraus über die Gründe der übrigen Abstimmenden und den Gemeinwillen ableiten lässt. Formuliere zusätzlich eine offene Frage an die Gruppe, mit der du deine Deutung prüfen könntest.\n\n**C.** Eine gewählte Versammlung behauptet: „Das Volk hat uns gewählt. Deshalb genügt es, wenn allein wir die Grundrechte sichern. Verwaltung und Gerichte brauchen dafür keine eigene Verantwortung zu tragen.“\nPrüfe die Behauptung anhand der Auszüge aus dem Grundgesetz. Verbinde dazu Volkssouveränität, Gewaltenteilung und Menschenrechte jeweils mit einem passenden Gedanken von Rousseau, Montesquieu oder Locke und einer konkreten Aussage des Grundgesetzes. Erkläre für jede Idee, was daraus für den Anspruch der Versammlung folgt. Zitiere zusätzlich die Wörter aus Artikel 1 Absatz 3, die zeigen, dass die Grundrechte schon unmittelbar gelten.\n\n**D.** Eine Abgeordnete der Insel sagt: „Wer die Veröffentlichung auch nur eines Namens gerichtlich aufhält, setzt sich über das Volk hinweg. Also müssen wir die ganze Liste sofort veröffentlichen.“ Prüfe ihren Schluss anhand des Beschlusses und der Verfassung der Insel. Beurteile dann die beiden Vorschläge. Erkläre für jeden eine mögliche Folge anhand des Materials. Wäge den Wert wirksamer öffentlicher Kontrolle gegen den Schutz persönlicher Daten ab und begründe deine Entscheidung. Nenne zum Schluss eine Änderung der Umstände, die deine Entscheidung kippen könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Hobbes und Locke**\n\n*Was die Menschen befürchten:* Nach Hobbes (Kap. XVII) müssen sie „vor gegenseitigen Übergriffen“ geschützt werden. Nach Locke (§ 123) ist die Ausübung des Rechts über sich und den Besitz „ständig durch Übergriffe anderer gefährdet“. In beiden Fällen geht die Gefahr also von anderen Menschen aus, und deshalb lassen sie sich auf eine gemeinsame Gewalt ein: bei Hobbes, indem sie eine „gemeinsame Macht“ errichten, bei Locke, indem sie sich mit anderen „zusammenschließen“.\n\n*Gemeinsamkeit:* Die Staatsgewalt soll Sicherheit vor Übergriffen schaffen.\n\n*Unterschied:* Bei Hobbes übertragen die Menschen „all ihre Macht und Stärke“ einem Menschen oder einer Versammlung. Bei Locke ist die Macht nur anvertraut und an Bedingungen gebunden. Wollen die Gesetzgeber unbeschränkt über Leben, Freiheit und Besitz bestimmen, „verlieren sie die Macht, die das Volk in ihre Hände gelegt hatte“ (§ 222).\n\n**B. Die Gruppe**\n\n*Mögliches Motiv:* Die Gruppe hat die Veröffentlichung vielleicht nur unterstützt, weil sie dachte, sie treffe andere und nicht die eigenen Mitglieder.\n\n*Rousseau:* Der Gemeinwille zielt auf das gemeinsame Interesse, der Wille aller ist nur eine Summe von Einzelwillen. Eine Ausnahme nur für die eigenen Leute, aber nicht für andere in derselben Lage, stützt die Deutung, dass ein privates Gruppeninteresse dahintersteht. Eine allgemeine Regel müsste für alle Gleichen gleich gelten. Sicher ist das aber nicht, denn das Motiv kann sich auch erst später geändert haben.\n\n*Übrige Abstimmende:* Über ihre Gründe lässt sich daraus nichts ableiten. Sie könnten aus Sorge um Kontrolle des Geldes zugestimmt haben. Auch folgt daraus nicht, dass der Beschluss dem Gemeinwillen widerspricht, denn das Verhalten einer Gruppe sagt nichts über alle.\n\n*Offene Frage:* „Aus welchen Gründen sollen Ihre Mitglieder anders behandelt werden als andere Empfänger, und was war Ihnen bei der Abstimmung wichtig?“\n\n**C. Der Anspruch der Versammlung**\n\n*Volkssouveränität (Rousseau):* Die Macht beruht auf dem Volk, und Gesetze sollen auf das gemeinsame Interesse zielen. Art. 20 Abs. 2: „Alle Staatsgewalt geht vom Volke aus.“ Sie wird aber nicht nur durch die Gesetzgebung ausgeübt, sondern auch durch Organe der vollziehenden Gewalt und der Rechtsprechung. Die Wahl macht die Versammlung also nicht zur einzigen Trägerin der Staatsgewalt.\n\n*Gewaltenteilung (Montesquieu):* Die Gewalten müssen getrennt sein, damit sie sich begrenzen und Freiheit möglich ist. Art. 20 Abs. 2 spricht von „besonderen Organen“ der drei Gewalten. Verwaltung und Gerichte haben also eigene Aufgaben, und die Versammlung kann sie nicht allein übernehmen.\n\n*Menschenrechte (Locke):* Rechte des Einzelnen begrenzen auch die Gesetzgeber (§ 222). Art. 1 Abs. 2 bekennt sich zu „unverletzlichen und unveräußerlichen Menschenrechten“, und nach Abs. 3 binden die Grundrechte Gesetzgebung, vollziehende Gewalt und Rechtsprechung. Also tragen Verwaltung und Gerichte eigene Verantwortung, und auch die Versammlung selbst ist gebunden.\n\nWörter zur unmittelbaren Geltung: „als unmittelbar geltendes Recht“.\n\nErgebnis: Die Behauptung ist falsch.\n\n**D. Die Liste**\n\n*Schluss der Abgeordneten:* Er trägt nicht. Das Volk hat beschlossen, Namen und Beträge zu veröffentlichen, aber nicht, wann. „Sofort“ folgt also nicht aus dem Beschluss. Außerdem schützt die Verfassung die persönlichen Daten und sieht vor, dass ein unabhängiges Gericht bei Beschwerden prüft. Wenn das Gericht einen Namen aufhält, handelt es im Rahmen der Verfassung.\n\n*Sofort:* Ortskundige können vor der Auszahlung Hinweise geben, z. B. auf unbeschädigte Häuser, und die Verwaltung kann die Zahlung noch stoppen. Aber auch ein Eintrag, den das Gericht später für unzulässig hält, ist dann schon öffentlich, kann kopiert worden sein und lässt sich durch Löschen kaum zurückholen.\n\n*Aufschub:* Wer Beschwerde einlegt, ist bis zur Prüfung geschützt. Dafür wird bei diesen Fällen vor der Prüfung ausgezahlt. Falsche Zahlungen an sie fallen womöglich erst auf, wenn das Geld kaum zurückzuholen ist. Auch Leute, die etwas zu verbergen haben, könnten deshalb Beschwerde einlegen.\n\n*Abwägung und Entscheidung:* Öffentliche Kontrolle ist wichtig, weil sie Missbrauch von Hilfsgeld verhindern kann und das Volk die Veröffentlichung gewollt hat. Ich entscheide mich trotzdem für den Aufschub. Der Eingriff bei „Sofort“ lässt sich kaum rückgängig machen, und der Rechtsschutz käme zu spät. Beim Aufschub wird die große Mehrheit ohne Beschwerde weiterhin vor der Auszahlung kontrolliert. Der Nachteil bei den Beschwerdefällen bleibt, ich halte ihn aber für begrenzter.\n\n*Was meine Entscheidung kippen könnte:* Wenn sehr viele oder gerade die Empfänger der höchsten Beträge Beschwerde einlegen und es konkrete Anzeichen für Missbrauch gibt, würde die Kontrolle vor der Auszahlung weitgehend ausfallen. Dann wäre ich eher für „Sofort“.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Prüfung bestanden: 12 von 12 Punkten\n\n**„Wer erhält Geld für den Wiederaufbau der Insel?“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Hobbes und Locke | 3 / 3 | Beide Textstellen passen. Gemeinsamen Zweck und unterschiedliche Reichweite der Macht hast du klar getrennt und mit § 222 belegt. |\n| **B** Die Gruppe | 3 / 3 | Du begründest das private Motiv mit der ungleichen Behandlung, ziehst daraus keine zu weiten Schlüsse und stellst eine offene Frage. |\n| **C** Die Versammlung | 3 / 3 | Alle drei Ideen sind mit Denker, Grundgesetz und Folge für den Anspruch verbunden, und das Zitat stimmt. |\n| **D** Die Liste | 3 / 3 | Du trennst das „Ob“ vom „Wann“, erklärst für beide Vorschläge Folgen, entscheidest begründet und nennst, was die Entscheidung kippen könnte. |\n\n**Zum Vergleich mit der Musterlösung, ohne Einfluss auf die Punkte:**\n- **A:** Man kann noch ergänzen, dass die Menschen bei Locke schon vor dem Staat Rechte haben. Das erklärt, warum die Macht an deren Schutz gebunden bleibt.\n- **B:** Deine Frage ließe sich schärfer auf das Motiv richten: „Welche Rolle spielte bei Ihrer damaligen Unterstützung, dass auch eigene Mitglieder Hilfen erhalten könnten?“\n- **D:** Die Musterlösung entscheidet sich wie du für den Aufschub, hält aber auch „Sofort“ für begründbar. Ein weiterer Umstand wäre wichtig: Könnte die Verwaltung falsche Zahlungen zuverlässig zurückholen, verlöre das Argument für „Sofort“ viel Gewicht.\n\nAls Nächstes käme **„Politische Grundströmungen vergleichen“**: Liberalismus, Konservatismus, demokratischer Sozialismus und die ökologische Perspektive. Ist es in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb329af6-d750-530e-800e-efd56cbe1995",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88adacf9-e40b-5009-b906-b832b0b00c98",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 14.6
+   }
+  }
+ ]
+}

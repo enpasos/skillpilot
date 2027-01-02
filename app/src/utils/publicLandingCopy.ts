@@ -1,3 +1,4 @@
+import { chatGptDirectoryUrl } from '../coachVariants/openAiMcp/directory'
 import type { LabelLanguage } from './filterLabels'
 
 export interface PublicLandingCopy {
@@ -73,7 +74,9 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       quickstartAction: '5-Minuten-Quickstart',
       faqAction: 'FAQ',
       access: {
-        text: 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
+        text: chatGptDirectoryUrl
+          ? 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT mit dem Plugin SkillPilot Coach.'
+          : 'SkillPilot ist kostenlos und in der Beta. Zum Lernen brauchst du Claude Pro (Abo, ab 18 Jahren) oder ChatGPT Desktop (Windows).',
         compareAction: 'Zugänge vergleichen',
       },
     },
@@ -126,7 +129,9 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       quickstartAction: '5-minute quickstart',
       faqAction: 'FAQ',
       access: {
-        text: 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
+        text: chatGptDirectoryUrl
+          ? 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT with the SkillPilot Coach plugin.'
+          : 'SkillPilot is free and in beta. To learn, you need Claude Pro (subscription, 18 and over) or ChatGPT Desktop (Windows).',
         compareAction: 'Compare access options',
       },
     },

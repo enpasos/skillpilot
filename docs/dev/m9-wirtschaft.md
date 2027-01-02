@@ -1,6 +1,6 @@
 # Wirtschaftswissenschaften bis M9
 
-*Arbeitsplan von Claude, 28. Dezember 2026, ergänzt am 29. Dezember. Das Ziel M9 ist in allen drei Kursen erreicht. Die Arbeit geht mit [Politik und Wirtschaft](m9-politik-und-wirtschaft.md) weiter.*
+*Arbeitsplan von Claude, 28. Dezember 2026, zuletzt ergänzt am 1. Januar 2027. Das Ziel M9 ist in allen drei Kursen erreicht, auch in [Politik und Wirtschaft](m9-politik-und-wirtschaft.md).*
 
 Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleibt, steht im [Plan für Mathematik und Physik](m9-mathematik-physik.md) und gilt hier ebenso. Aufbau und Kursgrenzen folgen dem [kanonischen Kurs](kanonischer-kurs-konzept.md), die Bedingungen für M9 dem [QS-Konzept](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9). Den Weg haben [Chemie](m9-chemie.md) und [Biologie](m9-biologie.md) vorgemacht. Dieser Plan nennt nur, was für Wirtschaft eigen ist.
 
@@ -287,7 +287,7 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 2. **Das Fundament.** Fertig: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land, dazu die zwei unabhängigen Lesungen jedes Bausteins.
 3. **Der Durchlauf im Chat.** Fertig: jeder Baustein mit und ohne AutoPilot, dazu die Übergänge zwischen den Halbjahren und die drei Arbeiten.
 4. **Die drei Kurse als Ganzes.** Fertig seit dem 29. Dezember 2026. Was nach einer Änderung zu erneuern ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
-5. **Politik und Wirtschaft** nach demselben Muster. Der Kurs übernimmt 137 dieser Bausteine und ergänzt Politik und Gesellschaft. Sein [Arbeitsplan](m9-politik-und-wirtschaft.md) führt die Arbeit weiter.
+5. **Politik und Wirtschaft** nach demselben Muster. Fertig seit dem 1. Januar 2027. Der Kurs übernimmt 145 dieser Bausteine und ergänzt Politik und Gesellschaft, siehe seinen [Arbeitsplan](m9-politik-und-wirtschaft.md). 31 der gemeinsamen Bausteine sind dabei berichtigt, neu gelesen und neu durchlaufen.
 6. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
 
 Die älteren Aufgaben stehen nicht im Kurs ohne Land. Im Katalog, in den Ländern und als gespeicherte Ergebnisse bleiben sie.

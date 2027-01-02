@@ -1,0 +1,997 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "ad55e134-6b94-571b-b85a-48f6fa1c73d6",
+ "label": "childhood-and-adolescence-then-and-now",
+ "title": "Kindheit und Jugend früher und heute",
+ "taskId": "ece409dd-d043-56f7-8722-502f7b842612",
+ "contentSha256": "sha256:64f3acf8e72f2d3db4e95f403251469479a4a5011c7151fff1b6b52e985e8382",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 3,
+   "stoppedAtGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ece409dd-d043-56f7-8722-502f7b842612",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cf23efcedc570d972e7d8e18d1b6deb2a49d2bcadf1962a2e0da792263b91aec",
+    "rubricRevision": "sha256:faa351887c5e5b3a14c4a84951ae2f44643d78dcb0320736bc622882a887f06c",
+    "fingerprint": "sha256:ae532772143bdef68b03be40fe67fa4ae31338e5c72212371ad084cd84c32474",
+    "passedAt": "2027-01-01T12:16:04.735512Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cf23efcedc570d972e7d8e18d1b6deb2a49d2bcadf1962a2e0da792263b91aec",
+    "rubricRevision": "sha256:faa351887c5e5b3a14c4a84951ae2f44643d78dcb0320736bc622882a887f06c",
+    "fingerprint": "sha256:ae532772143bdef68b03be40fe67fa4ae31338e5c72212371ad084cd84c32474",
+    "passedAt": "2027-01-01T12:16:04.735512Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+   "toTitle": "Mittel des politischen Protests beurteilen",
+   "to": {
+    "block": "forms-of-protest",
+    "unitId": "71563901-7d1c-5ce1-9350-55627d28a911"
+   },
+   "turn": 21,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "ece409dd-d043-56f7-8722-502f7b842612",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:12:58.499Z",
+   "endedAt": "2027-01-01T12:13:59.681Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:14:00.589Z",
+   "endedAt": "2027-01-01T12:16:27.009Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "78869bf5-facc-5bfd-8d44-fee85b9bed37": "Kindheit als gesellschaftlich geprägt erklären",
+  "9b995268-c4f7-525a-958b-86ae168b43db": "Erwartungen Jugendlicher auswerten",
+  "ece409dd-d043-56f7-8722-502f7b842612": "Mit vierzehn in der Hafenstadt",
+  "da3fb01b-d93d-5226-8806-a5393efe07c5": "Mittel des politischen Protests beurteilen",
+  "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1": "Kriegsberichterstattung beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.8345,
+  "learnerUsd": 0.1464,
+  "totalUsd": 0.9809
+ },
+ "startedAt": "2027-01-01T12:12:58.499Z",
+ "finishedAt": "2027-01-01T12:16:27.009Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kindheit als gesellschaftlich geprägt erklären\n\nDass jemand 13 Jahre alt ist, sagt noch nicht, wie sein Tag aussieht. Darüber entscheidet auch die Gesellschaft: Was verlangt sie von Kindern, was verbietet sie und was ermöglicht sie ihnen?\n\n**Eine Quelle zum Einstieg:** Im Jahr 1874 gab es in Bielefeld die Ravensberger Fabrikschule. Für die jüngeren Mädchen sah ihr Tagesplan so aus:\n\n- 6 bis 12 Uhr: Arbeit in der Spinnerei\n- 14 bis 17 Uhr: Unterricht\n\nDie staatliche Aufsicht meldete allerdings am 4. September 1874, dass die Mädchen mittwochs, samstags und in den Ferien den ganzen Tag in der Fabrik arbeiteten.\n\n**Was verrät dir das darüber, was damals als Kindheit galt?** Und welche Rolle könnten dabei **Arbeit, Schule und Recht** gespielt haben, verglichen mit heute?\n\nSchreib einfach deine erste Vermutung. Wenn du lieber zuerst die damaligen und heutigen Regeln kennenlernen möchtest, erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kindheit als gesellschaftlich geprägt erklären\n\nEs geht darum, an Quellen aus verschiedenen Zeiten zu erklären, wie **Arbeit, Schule und Recht** bestimmen, was als Kindheit gilt.\n\n**Ein Fall aus Bielefeld, 1874**\n\nFür die jüngeren Mädchen an der Fabrikschule einer Spinnerei sah der Plan so aus:\n\n- 06:00 bis 12:00 Uhr: Arbeit in der Fabrik\n- 14:00 bis 17:00 Uhr: Unterricht\n\nDas damalige Gesetz (Gewerbeordnung von 1869, vereinfacht) sagte:\n\n- Unter 12 Jahren war regelmäßige Fabrikarbeit verboten.\n- 12- und 13-Jährige durften höchstens 6 Stunden am Tag arbeiten und mussten mindestens 3 Stunden Unterricht erhalten.\n\nDie staatliche Aufsicht meldete allerdings am 4. September 1874: Mittwochs, samstags und in den Ferien arbeiteten die Mädchen den ganzen Tag in der Fabrik.\n\n**Deine erste Einschätzung:** Was verraten der Stundenplan, das Gesetz und der Bericht darüber, was man damals von einem 13-jährigen Mädchen erwartete? Und worin unterscheidet sich das von dem, was heute von einer 13-Jährigen erwartet wird?\n\nSchreib einfach, was dir einfällt; es muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon früher an diesem Ziel gearbeitet hast: Was davon hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Man hat von einer 13-Jährigen damals wohl erwartet, dass sie wie eine Arbeitskraft Geld verdient und die Schule nur nebenbei läuft, und laut Bericht wurde mittwochs, samstags und in den Ferien sogar ganztags gearbeitet, obwohl das Gesetz höchstens 6 Stunden erlaubte. Heute ist mit 13 die Schule die Hauptaufgabe und Fabrikarbeit verboten, Kindheit gilt also eher als Zeit zum Lernen und als besonders geschützt.",
+   "coach": [
+    "Das ist eine gute Erklärung. Du verbindest Arbeit, Schule und Gesetz und erkennst den Widerspruch: Der Bericht zeigt, dass die Wirklichkeit für die Mädchen anders aussehen konnte, als die Vorschrift es verlangte.\n\nBeim Heute eine Ergänzung: Nicht jede Arbeit ist mit 13 verboten. In Hessen darf man zum Beispiel mit Zustimmung der Sorgeberechtigten höchstens 2 Stunden am Tag Zeitungen austragen, zwischen 8 und 18 Uhr und weder vor noch während des Unterrichts. Die Arbeit muss sich also nach der Schule richten.\n\nJetzt bist du mit neuen Quellen dran. Versuch es ohne Hilfe.\n\n### Wenn die Ernte beginnt\n\n**Zwei historische Quellen**\n\nDas nassauische Schuledikt von 1817 schrieb vereinfacht vor, dass Kinder von 6 bis 14 Jahren die Schule besuchen mussten. Ein Schuledikt ist eine staatliche Anordnung für die Schulen.\n\nDie Ortsgeschichte von Görgeshausen im Westerwald berichtet über das Schuljahr 1869/70. Die Kinder hatten vormittags und nachmittags Unterricht. Zur Erntezeit gab es Ferien, damit sie auf den Feldern helfen konnten.\n\n**Ein erfundener Fall von heute**\n\nIm Modellland müssen Kinder die Schule besuchen, bis sie 16 Jahre alt werden. Das Schuljahr hat feste Ferienzeiten. Ein Betrieb darf Kinder nicht zu Arbeiten heranziehen, die ihren Schulbesuch behindern. Diese Regeln sind vereinfacht.\n\nMira ist 13 Jahre alt und hilft bei der Obsternte im Betrieb ihrer Eltern. Die Ernte beginnt in diesem Jahr vor den Ferien. Im Klassenbuch steht, dass Mira an mehreren Vormittagen fehlt. Ihr Vater schreibt der Schule, dass er für diese Zeit keine bezahlte Hilfe finanzieren könne und Mira deshalb auf dem Feld brauche.\n\n**a)** Erkläre, was du aus dem Schuledikt und was du aus der Ortsgeschichte über die Kindheit auf dem Land erfährst. Beurteile die Behauptung „Die Ernteferien beweisen, dass die Kinder gegen die Schulpflicht verstießen.“\n\n**b)** Vergleiche, wie die Schule und die Arbeit in Görgeshausen und in Miras Fall zeitlich zusammenpassen. Erkläre, welche Rolle das Geld in Miras Fall spielt. Welche Regel für den Betrieb wäre verletzt, wenn er Mira zur Ernte eingesetzt hat und sie deshalb Unterricht versäumt hat?\n\n**c)** Stell dir vor, du hättest von Mira nur das Klassenbuch. Nenne eine andere mögliche Erklärung für ihr Fehlen. Erkläre, was der Brief des Vaters zusätzlich belegt und welche Frage zum tatsächlichen Tagesablauf offenbleibt.\n\nStichpunkte oder kurze Sätze reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Aus dem Schuledikt erfahre ich, was Kinder in Nassau tun *sollten*: Von 6 bis 14 Jahren sollten sie zur Schule gehen. Kindheit war also vom Staat her auch Schulzeit. Ob wirklich alle hingingen, steht da nicht.\n\nAus der Ortsgeschichte erfahre ich, dass in Görgeshausen 1869/70 vormittags und nachmittags Unterricht war und dass die Kinder in der Ernte auf den Feldern helfen sollten. Kinder waren also Schüler und zugleich Arbeitskräfte für die Landwirtschaft.\n\nDie Behauptung stimmt so nicht. In den Ferien ist kein Unterricht, also verstößt man nicht gegen die Schulpflicht, wenn man dann arbeitet. Die Ferien zeigen eher, dass die Schule auf die Ernte Rücksicht genommen hat. Ob Kinder außerhalb der Ferien gefehlt haben, sagt die Quelle nicht.\n\n**b)** In Görgeshausen lag die Erntearbeit in den Ferien, Schule und Arbeit waren also zeitlich nacheinander abgestimmt. Bei Mira beginnt die Ernte vor den Ferien, und sie fehlt an Vormittagen. Falls sie da auf dem Feld ist, verdrängt die Arbeit den Unterricht.\n\nDas Geld ist laut Vater der Grund: Er kann für diese Zeit keine bezahlte Hilfe finanzieren, und Mira soll sie ersetzen. Das erklärt sein Handeln, hebt aber die Schulpflicht bis 16 nicht auf.\n\nVerletzt wäre die Regel, dass ein Betrieb Kinder nicht zu Arbeiten heranziehen darf, die ihren Schulbesuch behindern. Dass es der Betrieb der Eltern ist, ändert daran nach dem Text nichts, weil keine Ausnahme genannt wird.\n\n**c)** Nur mit dem Klassenbuch könnte Mira auch krank gewesen sein oder einen Arzttermin gehabt haben. Das Buch zeigt nur, dass sie gefehlt hat, nicht warum.\n\nDer Brief belegt zusätzlich, dass der Vater sie für diese Zeit auf dem Feld braucht, also dass er ihre Arbeit eingeplant hat und das der Schule so mitteilt. Offen bleibt, ob sie an den Fehltagen tatsächlich gearbeitet hat, von wann bis wann und wie lange, und ob sie danach noch zur Schule gegangen ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung beherrschst du **„Kindheit als gesellschaftlich geprägt erklären“**, und das ist jetzt gespeichert.\n\n- **a)** Du trennst sauber zwischen dem, was Kinder tun sollten, und dem, was wirklich geschah. Du hast auch richtig begründet, warum Ernteferien allein keinen Verstoß belegen.\n- **b)** Du vergleichst die zeitliche Abstimmung von Schule und Arbeit treffend. Wichtig ist dein Punkt, dass die Geldnot das Handeln des Vaters erklärt, die Schulpflicht aber nicht aufhebt. Auch dein „falls sie da auf dem Feld ist“ ist genau richtig.\n- **c)** Du unterscheidest klar, was das Klassenbuch zeigt, was der Brief zusätzlich belegt und was offenbleibt.\n\nEine kleine Schärfung zu c): Der Brief belegt zunächst, dass der Vater **sagt**, er brauche Mira auf dem Feld. Ob das finanziell wirklich so ist, wäre damit noch nicht geprüft.\n\nAls Nächstes käme **„Erwartungen Jugendlicher auswerten“**: Du vergleichst anhand von Umfragedaten, wie verschiedene Gruppen Jugendlicher in die Zukunft blicken, und begründest, was die Zahlen zeigen und was nicht.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78869bf5-facc-5bfd-8d44-fee85b9bed37",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erwartungen Jugendlicher auswerten\n\nHier lernst du, aus Umfragedaten zu vergleichen, wie Jugendliche etwas bewerten und womit sie für die Zukunft rechnen, und zu begründen, was die Zahlen zeigen und was nicht.\n\n**Hat der Bürgermeister recht?**\n\nIn einem erfundenen Modellland wurden im Frühjahr 2026 Jugendliche von 16 bis 18 Jahren befragt. Es antworteten alle, die an einem bestimmten Abend bei den Jugendtreffs waren.\n\n| | nahe der Stadt | abgelegen |\n|---|---|---|\n| Befragte | 32 | 64 |\n| „Ist es dir wichtig, später in dieser Gegend zu wohnen?“ Ja | 24 | 48 |\n| „Rechnest du damit, in 10 Jahren in dieser Gegend zu wohnen?“ Ja | 16 | 24 |\n\nDer Bürgermeister sagt: „In den abgelegenen Dörfern ist der Wunsch, in der Gegend zu bleiben, offenbar weiter verbreitet. Dort haben 48 Jugendliche Ja gesagt, nahe der Stadt nur 24.“\n\n**Deine erste Idee:**\n1. Stimmt seine Deutung? Begründe mit den Zahlen.\n2. Was fällt dir auf, wenn du die beiden Fragen miteinander vergleichst?\n\nProbier es einfach aus. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. **„Kindheit als gesellschaftlich geprägt erklären“** ist als beherrscht gespeichert. **„Erwartungen Jugendlicher auswerten“** haben wir gerade erst begonnen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Sitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erwartungen Jugendlicher auswerten\n\nEs geht darum, aus Umfragedaten Einstellungen und Zukunftserwartungen von Jugendlichen zu vergleichen und zu begründen, was die Daten zeigen und was nicht.\n\nEin Beispiel zum Einstieg (die Umfrage ist erfunden): In einem Modellland wurden 16- bis 18-Jährige befragt, die an einem bestimmten Abend beim Jugendtreff waren. Alle beantworteten beide Fragen mit Ja oder Nein.\n\n| | nahe der Stadt | abgelegen |\n|---|---|---|\n| Befragte | 32 | 64 |\n| „Ist es dir wichtig, später in dieser Gegend zu wohnen?“ Ja | 24 | 48 |\n| „Rechnest du damit, in 10 Jahren in dieser Gegend zu wohnen?“ Ja | 16 | 24 |\n\nEin Bürgermeister sagt dazu: *„In den abgelegenen Dörfern ist der Wunsch, in der Gegend zu bleiben, offenbar weiter verbreitet.“* Dort haben schließlich 48 Jugendliche Ja gesagt, nahe der Stadt nur 24.\n\n**Hat er recht?** Begründe kurz, gern mit einer Rechnung. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid.\n\nFalls du an diesem Ziel schon einmal gearbeitet hast: Frühere Gespräche kann ich nicht sehen. Was hast du dabei schon gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, er hat nicht recht. Er vergleicht absolute Zahlen, obwohl abgelegen doppelt so viele befragt wurden (64 statt 32).\n\n**Wunsch, dort zu wohnen:**\n- nahe der Stadt: 24/32 = 0,75 = 75 %\n- abgelegen: 48/64 = 0,75 = 75 %\n\nDer Wunsch ist also in beiden Gruppen gleich weit verbreitet.\n\n**Erwartung, in 10 Jahren dort zu wohnen:**\n- nahe der Stadt: 16/32 = 50 %\n- abgelegen: 24/64 = 37,5 %\n\nEin Unterschied zeigt sich erst bei der Erwartung: Abgelegen liegt sie 12,5 Prozentpunkte niedriger. Die Lücke zwischen Wunsch und Erwartung ist dort also größer (37,5 statt 25 Prozentpunkte). Warum das so ist, sagen die Daten nicht. Ich vermute, dass es an Ausbildungsplätzen oder der Verkehrsanbindung liegen könnte, aber danach wurde nicht gefragt.\n\nAußerdem wurden nur Jugendliche befragt, die an dem Abend im Jugendtreff waren. Deshalb kann man die Ergebnisse nicht einfach auf alle Jugendlichen der Gegend übertragen. Wer dort hingeht, ist vielleicht stärker mit dem Ort verbunden als andere.\n\nIch habe an dem Ziel vorher noch nichts gelöst.",
+   "coach": [
+    "**Stark gelöst.** Deine Rechnungen stimmen, und du hast Wunsch und Erwartung sauber getrennt. Richtig ist auch, dass die Umfrage keine Gründe liefert. Deine Ausbildungs- und Verkehrserklärung hast du passend als Vermutung gekennzeichnet. Bei der Auswahl im Jugendtreff hast du außerdem erkannt, warum man nicht auf alle Jugendlichen schließen darf.\n\nBevor das Ziel sitzt, prüfen wir noch ein paar andere Fälle an einer neuen (erfundenen) Umfrage. Ein Jugendmagazin im Modellland hat im Herbst 2026 seine Leserschaft zum Mitmachen eingeladen. Alle Teilnehmenden beantworteten drei Fragen mit Ja oder Nein:\n\n| | 14–15 Jahre | 17–18 Jahre |\n|---|---|---|\n| Befragte | 60 | 120 |\n| „Ist es dir wichtig, deine Arbeitszeit später selbst einteilen zu können?“ Ja | 48 | 84 |\n| „Erwartest du, dass du deine Arbeitszeit später selbst einteilen kannst?“ Ja | 27 | 66 |\n| „Erwartest du, dass die meisten Menschen deiner Generation ihre Arbeitszeit später selbst einteilen können?“ Ja | 21 | 42 |\n\n1. Die Redaktion schreibt: *„Je älter Jugendliche werden, desto weniger Wert legen sie darauf, ihre Zeit selbst einzuteilen.“* Welchen Teil stützt der Vergleich, und warum belegt er keine Veränderung beim Älterwerden? Wie müsste eine Untersuchung aussehen, die das erfassen kann?\n\n2. Ein Redakteur behauptet, alle 27 Jüngeren, die für sich selbst mit freier Einteilung rechnen, hielten das auch für wichtig. Zeige mit zwei möglichen Verteilungen, dass das stimmen kann, aber nicht muss. Wie viele der 27 könnten jeweils bei der ersten Frage Ja und wie viele Nein gesagt haben?\n\n3. Formuliere für das Magazin einen Satz, der bei den Älteren die Erwartung für sich selbst mit der für ihre Generation vergleicht. Nenne einen Grund, warum die Aussage nur für die Befragten gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Älter werden und Wichtigkeit**\n- 14–15 Jahre: 48/60 = 80 %\n- 17–18 Jahre: 84/120 = 70 %\n\nDer Vergleich stützt nur, dass unter den Befragten die Älteren die freie Einteilung seltener wichtig finden (10 Prozentpunkte weniger).\n\nEr belegt keine Veränderung beim Älterwerden, weil im Herbst 2026 zwei verschiedene Gruppen einmal befragt wurden. Die Älteren könnten mit 14 auch schon nur zu 70 % Ja gesagt haben.\n\nMan müsste dieselben Personen mehrmals befragen (Längsschnitt), zum Beispiel die 14- bis 15-Jährigen jetzt und drei Jahre später noch einmal mit derselben Frage. Dann sieht man, wer seine Antwort ändert. Dabei wäre eine Zufallsauswahl besser, und man müsste beachten, dass mit der Zeit manche nicht mehr mitmachen.\n\n**2. Die 27 Jüngeren**\nVon den 60 finden 48 die Einteilung wichtig und 12 nicht.\n\n- Verteilung A: Alle 27 sagen bei der ersten Frage Ja, 0 sagen Nein. Die übrigen 21 Wichtig-Ja kommen dann aus den 33, die es nicht erwarten. (27 + 21 = 48)\n- Verteilung B: 15 sagen Ja, 12 sagen Nein. Dann müssen alle 33 anderen Ja gesagt haben. (15 + 33 = 48)\n\nBeides passt zu den Zahlen. Die Behauptung kann also stimmen, muss aber nicht. Von den 27 haben mindestens 15 und höchstens 27 auch Ja bei „wichtig“ gesagt, denn die Tabelle zeigt nicht, wer welche Antworten zusammen gegeben hat.\n\n**3. Satz für das Magazin**\n- für sich selbst: 66/120 = 55 %\n- für die Generation: 42/120 = 35 %\n\n„Von den befragten 17- bis 18-Jährigen erwarten 55 %, dass sie selbst ihre Arbeitszeit einteilen können, aber nur 35 % erwarten das für die meisten Menschen ihrer Generation (20 Prozentpunkte weniger).“\n\nDas gilt nur für die Befragten, weil sie selbst entschieden haben mitzumachen und alle zur Leserschaft des Magazins gehören. Wahrscheinlich machen eher die mit, die das Thema interessiert. Andere Jugendliche könnten anders antworten.",
+   "coach": [
+    "**Das Lernziel „Erwartungen Jugendlicher auswerten“ hast du gemeistert, und es ist gespeichert.**\n\n- **Altersvergleich:** Du hast den Unterschied zwischen zwei Gruppen von einer Veränderung beim Älterwerden getrennt. Mit dem Längsschnitt hast du auch die passende Untersuchung vorgeschlagen.\n- **Die 27 Jüngeren:** Beide Verteilungen gehen auf. Mit „mindestens 15, höchstens 27“ hast du sogar die ganze mögliche Spanne bestimmt.\n- **Satz fürs Magazin:** Du hast die eigene Erwartung (55 %) sauber von der für die Generation (35 %) unterschieden und die Grenze der Befragung begründet.\n\nAls Nächstes ist **„Mit vierzehn in der Hafenstadt“** vorgeschlagen. Das ist eine Prüfungsaufgabe zum Wandel der Kindheit, zum Schulbesuch und zur Wirkung eines Berufskurses. Du bearbeitest sie allein, ohne Hilfen, und gibst einmal ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b995268-c4f7-525a-958b-86ae168b43db",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mit vierzehn in der Hafenstadt\n\nDas ist eine Prüfungsaufgabe mit **höchstens 12 Punkten**. Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher prüfe, bestätige oder bespreche ich nichts davon. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\n## Material aus einer Hafenstadt im Modellland\n\nAlle Quellen und Umfragedaten sind erfunden. Die rechtlichen Regeln sind vereinfacht. Für die beschriebenen Tätigkeiten gelten keine weiteren Altersbeschränkungen.\n\n### Aus dem Stadtarchiv, 1876\n\nBekanntmachung der Stadtverwaltung an die Familien:\n> „Die Schulpflicht endet, sobald Jugendliche 14 Jahre alt werden. Danach dürfen Jugendliche in Werkstätten auch ganztags arbeiten. Der weitere Schulbesuch ist kostenlos.“\n\nOskar ist 14 Jahre alt und schreibt seinem Bruder:\n> „Seit meinem Geburtstag nähe ich den ganzen Tag Segel. Mit meinem Lohn reicht unser Geld endlich für die Miete. Ich würde gern weiter zur Schule gehen. Aber der Unterricht fällt ganz in meine Arbeitszeit.“\n\n### Aus der Hafenstadt, 2026\n\nBekanntmachung der Stadtverwaltung an die Familien:\n> „Jugendliche müssen die Schule besuchen, bis sie 16 Jahre alt werden. Bis dahin dürfen Werkstätten Jugendliche ab 14 Jahren nur nach dem Unterricht für leichte Arbeiten beschäftigen, höchstens 2 Stunden täglich.“\n\nNele ist 14 Jahre alt und schreibt in ihr Tagebuch:\n> „Heute haben wir in der Schule technische Zeichnungen angefertigt. Danach habe ich 1 Stunde lang in der Segelmacherei Stoffmuster sortiert. Von dem Geld spare ich für ein Fahrrad.“\n\n### Zwei Beiträge für eine Ausstellung zur Kindheit, 2026\n\nEine Lehrerin schreibt:\n> „Mit vierzehn haben Kinder heute mehr Freiheit. Oskar wollte lernen und musste Segel nähen. Nele lernt sogar, wie man technische Zeichnungen anfertigt. Wer solche Fähigkeiten erwirbt, kann später auch einen anderen Beruf ergreifen als den, mit dem sich gerade Geld verdienen lässt. Die längere Schulpflicht öffnet Türen.“\n\nEin Werkstattleiter schreibt:\n> „Mit vierzehn ist die Freiheit kleiner geworden. Zu Oskars Zeit konnte man kostenlos weiterlernen oder gleich einen ganzen Arbeitslohn verdienen. Wer sein Handwerk lieber in der Werkstatt lernte, konnte den ganzen Tag dort verbringen. Nele müsste selbst dann zur Schule gehen, wenn ihr Entschluss, Segelmacherin zu werden, längst feststünde.“\n\n### Ein Versuch der Stadt im Herbst 1876\n\nOskar und die gleichaltrige Rika möchten die nächsten 10 Wochen zur Schule gehen. Die Stadt kann jede Woche einem der beiden einen vollen Wochenlohn als Zuschuss zahlen. Das Geld erhält zu Wochenbeginn, wer in der Vorwoche an allen Schultagen im Unterricht war. Bei Gleichstand entscheidet das Los. Erfüllt niemand die Bedingung, wird nichts ausgezahlt.\n\nBeide Familien brauchen ab Beginn des Versuchs jede Woche einen vollen Wochenlohn des Kindes. Es gibt keine Ersparnisse, Kredite oder weitere Hilfe. Die Werkstatt bietet nur ganze Arbeitswochen an. Wer den Zuschuss erhält, besucht die ganze Woche die Schule.\n\nIn der Woche vor Beginn arbeitete Oskar. Rika konnte dank einer einmaligen Unterstützung die ganze Woche zur Schule gehen.\n\nJede der 10 Schulwochen behandelt ein eigenes Thema. Wer alle 10 Wochen besucht, erhält zusätzlich ein Zeugnis, das die örtliche Zeichenschule für eine Bewerbung verlangt.\n\n### Umfrage der Hafenschule im Herbst 2026\n\nIn einem kostenlosen Nachmittagskurs stellen Betriebe ihre Ausbildungsberufe vor. Die Jugendlichen entscheiden selbst, ob sie teilnehmen. Nach Kursende beantworten alle Jugendlichen der Schule im Alter von 14 Jahren beide Fragen mit Ja oder Nein.\n\n| Modelldaten | am Kurs teilgenommen | nicht teilgenommen |\n|---|---|---|\n| Befragte | 75 | 125 |\n| „Ist es dir wichtig, nach der Schule zwischen mindestens zwei Ausbildungsplätzen wählen zu können?“ Ja | 54 | 105 |\n| „Rechnest du damit, bis zum Ende deiner Schulzeit mindestens zwei Angebote für einen Ausbildungsplatz zu bekommen?“ Ja | 51 | 55 |\n\n---\n\n## Aufgaben\n\n**A.** Erschließe aus beiden Ausstellungsbeiträgen, was die Verfasser jeweils unter Freiheit verstehen und wie sie zu ihrem Urteil kommen. Prüfe je eine unausgesprochene Annahme anhand der Bekanntmachungen und der persönlichen Berichte. Formuliere eine eigene These, wie Schule, Arbeit, Recht und Geld die Kindheit mit 14 Jahren in beiden Zeiten bestimmen. Nenne eine weitere Quelle, mit der du eine deiner offenen Fragen prüfen könntest.\n\n**B.** Im letzten Bericht über den Versuch von 1876 steht, dass immer dasselbe Kind den Zuschuss erhielt. Erkläre aus den Ausgangsbedingungen und der Vergaberegel, wie sich dieses Ergebnis Woche für Woche erneuerte.\n\nAngenommen, du berätst die Stadt vor Beginn des Versuchs. Entscheide, ob sie die Regel beibehalten oder durch welche Regel sie sie ersetzen soll. Das Geld reicht weiterhin für einen vollen Wochenlohn je Woche. Wähle und begründe deinen Maßstab. Wäge mindestens drei Angaben aus dem Fall gegeneinander ab und beantworte den stärksten Einwand gegen deinen Vorschlag. Gib für einen möglichen Verlauf nach deiner Regel die Zahl der Schulwochen je Kind an.\n\n**C.** Berechne die Ja-Anteile beider Gruppen für beide Fragen und vergleiche die Gruppen jeweils in Prozentpunkten. Die Schülerzeitung schreibt „Gerade diejenigen, denen eine Wahl wichtig ist, rechnen seltener mit mehreren Angeboten.“ Prüfe, welche Deutung der Gruppenvergleich trägt und ob er die Aussage über einzelne Jugendliche rechtfertigt. Belege dein Urteil mit einer möglichen Verteilung der Antworten, die zu allen Zahlen passt. Berechne außerdem den Anteil des gesamten befragten Jahrgangs, der mindestens zwei Angebote erwartet.\n\n**D.** Die Kursleiterin möchte mit dem Satz werben: „Unser Kurs macht Jugendliche zuversichtlicher und erhöht ihre Chance, bis zum Schulende mindestens zwei Ausbildungsangebote zu bekommen.“\n\nEntwickle für den Unterschied bei den Erwartungen zwei mögliche Erklärungen. Nur eine davon soll dem Kurs eine Wirkung zuschreiben. Beurteile beide Teile des Werbesatzes.\n\nEntwirf für den nächsten Jahrgang eine Untersuchung, die zwischen deinen Erklärungen möglichst gut unterscheiden und die Aussage über die Ausbildungsangebote prüfen kann. Lege fest, wen du wann vergleichst, was du erhebst und welcher Befund für welche Erklärung spräche. Erkläre eine Schwierigkeit bei der Umsetzung an einer Schule. Begründe, wie du damit umgehen würdest und welche Grenze für deine Schlussfolgerung dadurch bleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ece409dd-d043-56f7-8722-502f7b842612",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ece409dd-d043-56f7-8722-502f7b842612",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ece409dd-d043-56f7-8722-502f7b842612",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\n*Lehrerin:* Freiheit heißt für sie, später zwischen verschiedenen Wegen wählen zu können. Sie urteilt, dass die Freiheit größer ist, weil die längere Schulpflicht Fähigkeiten vermittelt, die Türen öffnen.\n\n*Werkstattleiter:* Freiheit heißt für ihn, mit 14 selbst zwischen Schule und ganztägiger Arbeit entscheiden zu können. Er urteilt, dass sie kleiner ist, weil Nele zur Schule muss und nur begrenzt arbeiten darf.\n\n*Annahme der Lehrerin:* Was Nele lernt, eröffnet ihr später wirklich andere Berufe. Die Bekanntmachung und das Tagebuch belegen den Schulbesuch und das technische Zeichnen. Ob es dadurch mehr Ausbildungsplätze oder Chancen für sie gibt, zeigen sie nicht.\n\n*Annahme des Werkstattleiters:* Oskar konnte wirklich zwischen Schule und Arbeit wählen. Das hält der Prüfung nicht stand. Der Schulbesuch war zwar erlaubt und kostenlos, aber die Familie brauchte den Lohn für die Miete, und der Unterricht lag in der Arbeitszeit.\n\n*These:* Das Recht setzt in beiden Zeiten den Rahmen, aber wie frei jemand mit 14 ist, hängt auch vom Geld ab. Bei Oskar machte die Geldnot aus dem erlaubten Schulbesuch eine kaum nutzbare Möglichkeit. Bei Nele sichert die Schulpflicht Lernzeit und begrenzt die Arbeit, nimmt ihr aber auch eine Wahl. Das sind Einzelfälle und nicht „die Kindheit“ insgesamt.\n\n*Weitere Quelle:* Schulregister und Lohnlisten der Werkstätten von 1876. Damit könnte ich prüfen, wie viele 14-Jährige noch zur Schule gingen oder ganztags arbeiteten, also ob Oskar ein typischer Fall war.\n\n**Aufgabe B**\n\n*Warum immer dasselbe Kind:* Rika war in der Vorwoche ganz in der Schule, Oskar nicht. Also bekommt Rika in Woche 1 den Zuschuss und kann zur Schule. Oskar muss arbeiten, weil seine Familie den Lohn braucht und es nur ganze Arbeitswochen gibt. Damit erfüllt in Woche 2 wieder nur Rika die Bedingung, und so weiter. Ergebnis: Rika 10 Wochen, Oskar 0. Die Regel belohnt Anwesenheit, die man sich ohne Zuschuss gar nicht leisten kann.\n\n*Neue Regel:* Der Zuschuss wechselt wöchentlich, Oskar beginnt, weil Rika in der Vorwoche schon zur Schule konnte. Verlauf: Oskar in den Wochen 1, 3, 5, 7, 9 und Rika in 2, 4, 6, 8, 10, also **je 5 Schulwochen**.\n\n*Maßstab:* Beide sollen tatsächlich gleich viel lernen können, unabhängig davon, wer zufällig vorher Unterstützung hatte.\n\n*Abwägung:*\n- Beide brauchen jede Woche Lohn und wollen zur Schule, aber nur ein Zuschuss ist da.\n- Jede Woche hat ein eigenes Thema. Beim Wechsel verpasst jedes Kind 5 Themen.\n- Das Zeugnis gibt es nur für alle 10 Wochen. Beim Wechsel bekommt es niemand.\n- Rikas Vorsprung stammt aus einer einmaligen Unterstützung und nicht aus eigener größerer Anstrengung.\n\n*Stärkster Einwand:* Bei meiner Regel kann sich keiner bei der Zeichenschule bewerben, obwohl ein Kind es könnte. Das ist ein echter Verlust. Ich nehme ihn in Kauf, weil sonst ein Kind gar nichts lernt. Eine Alternative wäre, einmal für alle 10 Wochen zu losen. Das wäre eine gleiche Chance und es gäbe ein Zeugnis, aber am Ende stünde es wieder 10 zu 0. Wer das Zeugnis für wichtiger hält, kann deshalb auch begründet anders entscheiden.\n\n**Aufgabe C**\n\n| | teilgenommen | nicht teilgenommen | Unterschied |\n|---|---|---|---|\n| Wahl wichtig | 54/75 = 72 % | 105/125 = 84 % | 12 Prozentpunkte weniger im Kurs |\n| rechnet mit 2 Angeboten | 51/75 = 68 % | 55/125 = 44 % | 24 Prozentpunkte mehr im Kurs |\n\nGanzer Jahrgang: (51 + 55)/200 = 106/200 = **53 %**.\n\nDer Gruppenvergleich trägt nur: In der Gruppe ohne Kurs ist die Wahl häufiger wichtig, und gleichzeitig wird seltener mit zwei Angeboten gerechnet. Über einzelne Jugendliche sagt das nichts.\n\n*Mögliche Verteilung, bei der die Zeitung falsch liegt:* Alle, die mit Angeboten rechnen, finden die Wahl auch wichtig.\n\n| | wichtig und rechnet damit | wichtig, rechnet nicht | nicht wichtig, rechnet damit | beides Nein | Summe |\n|---|---|---|---|---|---|\n| Kurs | 51 | 3 | 0 | 21 | 75 |\n| ohne Kurs | 55 | 50 | 0 | 20 | 125 |\n\nDann rechnen von den 159, denen die Wahl wichtig ist, 106 mit Angeboten (ca. 67 %), von den 41 anderen niemand (0 %). Das ist das Gegenteil der Behauptung. Auch andere Verteilungen passen zu den Zahlen, bei denen die Zeitung recht hätte. Die Aussage ist also nicht belegt.\n\n**Aufgabe D**\n\n*Erklärung 1 (Wirkung):* Im Kurs lernen die Jugendlichen Betriebe und Berufe kennen. Dadurch trauen sie sich eher zu, Angebote zu bekommen.\n\n*Erklärung 2 (Auswahl):* Wer schon vorher zuversichtlich war, gute Noten oder Kontakte zu Betrieben hatte, meldet sich eher freiwillig an. Der Unterschied bestand dann schon vor dem Kurs.\n\n*Werbesatz:* „Macht zuversichtlicher“ ist nicht belegt, weil nur nach dem Kurs gefragt wurde und die Teilnahme freiwillig war. „Erhöht die Chance auf zwei Angebote“ ist noch weniger belegt, weil nur Erwartungen erhoben wurden und keine tatsächlichen Angebote.\n\n*Untersuchung:*\n- **Wen:** alle Interessierten des nächsten Jahrgangs. Gibt es mehr Anmeldungen als Plätze, entscheidet das Los.\n- **Wann und was:** vor dem Kurs die beiden Fragen, Noten und Betriebskontakte. Direkt nach dem Kurs dieselben Fragen. Am Ende der Schulzeit die Zahl der Bewerbungen und der tatsächlichen Angebote.\n- **Für Wirkung spräche:** Die Gruppen starten ähnlich, und danach steigt die Erwartung in der Kursgruppe stärker. Für mehr Chancen müssten dort am Ende auch mehr mindestens zwei Angebote haben.\n- **Für Auswahl spräche:** Freiwillige sind schon vor dem Kurs zuversichtlicher als die, die sich nicht anmelden (diese befrage ich deshalb auch), und zwischen den ausgelosten Gruppen entsteht kein Unterschied.\n\n*Schwierigkeit:* Durch das Los werden Interessierte von einem kostenlosen Angebot ausgeschlossen, was Schule und Eltern unfair finden könnten. Ich würde nur losen, wenn die Plätze wirklich knapp sind, und den anderen schriftliches Infomaterial geben.\n\n*Grenze:* Verglichen wird dann Kurs gegen Infomaterial, und das Ergebnis gilt nur für Interessierte an dieser Schule. Außerdem können sich die Gruppen untereinander austauschen, und manche sind am Schulende nicht mehr erreichbar. Reichen die Plätze für alle, gibt es kein Los, und die Auswahl lässt sich nicht sicher ausschließen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung **„Mit vierzehn in der Hafenstadt“** ist aus meiner Sicht gemeistert, und das ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Freiheit und Kindheit | 3 / 3 | Du hast beide Freiheitsbegriffe herausgearbeitet und erlaubte von tatsächlich erreichbaren Wegen unterschieden. Deine These gilt für beide Zeiten, und die Quelle passt zu deiner offenen Frage. |\n| **B** Vergaberegel | 3 / 3 | Du hast erklärt, wie sich Rikas Vorsprung Woche für Woche erneuert. Deine Regel ist abgewogen, der Verlust des Zeugnisses offen benannt, und die Wochenzahl (je 5) stimmt. |\n| **C** Umfragedaten | 3 / 3 | Anteile, Unterschiede und die 53 % sind richtig. Deine Verteilung zeigt klar, dass die Gruppenzahlen nichts über einzelne Jugendliche beweisen. |\n| **D** Kurswirkung | 3 / 3 | Du hast Wirkung und Auswahl getrennt, ein Losverfahren mit Vorher- und Nachher-Befragung entworfen und die Grenzen benannt. |\n\n**Zum Feilen, ohne Punktabzug:**\n- **A:** Die Lehrerin setzt auch stillschweigend voraus, dass Oskar beim Segelnähen nichts lernt, was ihm Wege öffnet. Gerade diese Annahme würde der Werkstattleiter bestreiten.\n- **B:** „Ein Kind lernt gar nichts“ ist zu stark. Belegt ist nur, dass es keinen Unterricht bekäme.\n- **D:** Schreib beim Schlussvergleich ausdrücklich, dass du die **Anteile** mit mindestens zwei Angeboten vergleichst. „Mehr“ kann sonst auch als bloße Anzahl gelesen werden.\n\n**Vergleich mit der Musterlösung:** Bei B nennt sie auch deinen Wochenwechsel, und als gleichwertige Alternative ein einziges Los über alle 10 Wochen, das du selbst erwogen hast. Bei D zeigt sie einen Plan, bei dem alle weiter frei wählen und schon vor der Anmeldung befragt werden. So wird niemand ausgeschlossen, aber die Selbstauswahl bleibt. Dein Losverfahren kann Wirkung und Auswahl besser trennen, wenn die Plätze knapp sind.\n\nAls Nächstes ist **„Mittel des politischen Protests beurteilen“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ece409dd-d043-56f7-8722-502f7b842612",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ece409dd-d043-56f7-8722-502f7b842612",
+      "expectedStateVersion": 20,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ece409dd-d043-56f7-8722-502f7b842612",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.6,
+    "learner": 34.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittel des politischen Protests beurteilen\n\nDu beurteilst Protestmittel danach, ob sie rechtmäßig und gewaltfrei sind, was sie bewirken und wie sie die Rechte anderer treffen.\n\n**Ein erfundener Fall:** Die Stadt will den Eintritt ins Freibad verteuern. Deutsche Jugendliche wehren sich auf drei Arten:\n\n1. Sie ziehen mit Schildern für den bisherigen Preis zum Bad.\n2. Sie rufen dazu auf, am städtischen Kiosk nichts mehr zu kaufen.\n3. Schließlich setzen sie sich still auf die Zufahrt zum Parkplatz, sodass Autos nicht durchkommen.\n\n**Dein erster Eindruck:** Welches dieser Mittel lässt sich am ehesten rechtfertigen, und bei welchem siehst du Probleme? Begründe kurz. Du musst noch nicht alles juristisch sauber haben.\n\nWenn du lieber erst eine Erklärung zu den Begriffen oder zum Recht möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3fb01b-d93d-5226-8806-a5393efe07c5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,1178 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "e91cc04a-8a6c-5dee-bb37-7810b77dbef2",
+ "label": "who-decides-in-the-eu",
+ "title": "Wer in der EU entscheidet",
+ "taskId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+ "contentSha256": "sha256:245849c388638d4de4f46224ff10f3c64da320e62966c9b2c65290d47701836b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:8830646bba95fd828bd092af4b4881adc99e0de5da70edbe013180ffd84b247e",
+   "sha256": "sha256:cfd48e413e48c7f6a845accf8ba825cc744747f74dda39e060f02573d4ddd598",
+   "bytes": 909508,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 141,
+   "firstGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 140
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+     "completed": true,
+     "turn": 143,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+     "completed": true,
+     "turn": 150,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 146,
+   "conversation": 25,
+   "stoppedAtGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 147,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f7708d4460bcd445f5fdc29d72cddd59aefb6ce27ab4eae2e22a066136fe962",
+    "rubricRevision": "sha256:c5da9bf23d58cf812c09c02d68f6c3c177936c4324f34a106dfb410abcc048b0",
+    "fingerprint": "sha256:468ad12ae45f383b39cf00b667c69e1c630d1c90b16d69e0753210d337363be8",
+    "passedAt": "2027-01-01T11:58:25.659728Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 152,
+   "taskCoverage": 0.974,
+   "handedInTurn": 153,
+   "evaluatedInTurn": 153,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 153,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 153,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f7708d4460bcd445f5fdc29d72cddd59aefb6ce27ab4eae2e22a066136fe962",
+    "rubricRevision": "sha256:c5da9bf23d58cf812c09c02d68f6c3c177936c4324f34a106dfb410abcc048b0",
+    "fingerprint": "sha256:468ad12ae45f383b39cf00b667c69e1c630d1c90b16d69e0753210d337363be8",
+    "passedAt": "2027-01-01T11:58:25.659728Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+   "toTitle": "Wirkungen der EU im Alltag beurteilen",
+   "to": {
+    "block": "how-the-eu-changes-everyday-life",
+    "unitId": "d958ab8d-21a5-58e1-b39e-d2b3c777c89a"
+   },
+   "turn": 154,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 140,
+   "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 145,
+   "goalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 152,
+   "goalId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 154,
+   "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:55:29.586Z",
+   "endedAt": "2027-01-01T11:56:36.920Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:56:37.619Z",
+   "endedAt": "2027-01-01T11:58:43.869Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c": "Den Weg einer EU-Regel erklären",
+  "f54811cb-4b24-50ff-b906-e3476650a35f": "Einen Weg in die europäische Politik wählen",
+  "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1": "Ein Ladeanschluss für Europa und neue Forderungen aus der Schülerschaft",
+  "0f9d0252-0719-55f24-935a-284e55fe47d3": "Wirkungen der EU im Alltag beurteilen",
+  "mem_de_gym_powi_europe_integration": "Lernkarten - Europäische Union",
+  "344cce5d-7972-5ec1-accf-2f80ef9d96cd": "Einen bewaffneten Konflikt untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.8106,
+  "learnerUsd": 0.128,
+  "totalUsd": 0.9386
+ },
+ "startedAt": "2027-01-01T11:55:29.586Z",
+ "finishedAt": "2027-01-01T11:58:43.869Z",
+ "transcript": [
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg einer EU-Regel erklären\n\n**Ein Beispiel:** Seit dem 28. Dezember 2024 brauchen per Kabel aufladbare Handys, die neu auf den EU-Markt kommen, eine USB-C-Buchse. So kam es dazu:\n\n1. **Warum darf die EU das?** Die Mitgliedstaaten haben in den **EU-Verträgen** vereinbart, worüber die EU entscheiden darf. Dazu gehört der **Binnenmarkt**, also der gemeinsame Markt über Ländergrenzen hinweg. Die Zuständigkeit dafür teilen sich EU und Mitgliedstaaten.\n2. **Vorschlag:** Die **Europäische Kommission**, die die gemeinsamen Interessen der EU im Blick haben soll, schlug 2021 den einheitlichen Anschluss vor.\n3. **Entscheidung:** Das **Europäische Parlament** (von den Bürgerinnen und Bürgern gewählt) und der **Rat der EU** (Ministerinnen und Minister der Mitgliedstaaten) konnten Änderungen verlangen. Beide stimmten schließlich demselben Text zu. Weicht der Rat vom Text des Parlaments ab, geht seine Fassung dorthin zurück. Lehnt die Mehrheit aller Abgeordneten sie ab, ist der Vorschlag gescheitert.\n4. **Streit um die Auslegung:** Ein nationales Gericht kann den **Gerichtshof der EU** fragen, wie die Regel zu verstehen ist. Der Gerichtshof klärt das verbindlich, den konkreten Fall entscheidet das nationale Gericht.\n\nDieser Weg heißt **ordentliches Gesetzgebungsverfahren**.\n\n---\n\n### Jetzt du: Was passiert, wenn der Verschluss am Schulranzen bricht?\n\nIn einem erfundenen Fall gelten in den Mitgliedstaaten unterschiedliche Regeln dafür, ob die Verschlüsse an Schulranzen austauschbar sein müssen. Die Europäische Kommission schlägt für den Binnenmarkt eine gemeinsame Regel vor. Die Verschlüsse sollen sich einzeln austauschen lassen. Es gilt das ordentliche Gesetzgebungsverfahren.\n\nDas Europäische Parlament will zusätzlich, dass Hersteller passende Ersatzteile kostenlos liefern. Der Rat der EU verlangt dagegen, dass die Hersteller für Ersatzteile Geld nehmen dürfen. Er schickt seine Fassung an das Parlament zurück. Dort lehnt die Mehrheit aller Abgeordneten diese Fassung ab.\n\nDie Schülerzeitung schreibt daraufhin: „Brüssel hat kostenlose Ersatzteile beschlossen!“\n\nFür einen neuen Anlauf liegen drei Stellungnahmen vor:\n- Eine Herstellerin erklärt, dass die kostenlose Lieferung Geld kostet. Ihre Firma müsste dafür den Verkaufspreis der Ranzen erhöhen.\n- Ein Schüler erklärt, dass manche Familien einen kaputten Ranzen weiterbenutzen müssten, wenn ein Ersatzteil zu teuer wäre.\n- Eine Umweltgruppe erklärt, dass weniger Abfall entstehen könnte, wenn sich mehr Ranzen reparieren ließen.\n\n**a)** Erkläre, warum die EU für Schulranzen gemeinsame Regeln festlegen darf. Nenne die Grundlage dafür.\n\n**b)** Prüfe die Schlagzeile. Erkläre, wer den Vorschlag gemacht hat, wen die beiden entscheidenden Stellen vertreten und an welchem Schritt der Vorschlag gescheitert ist.\n\n**c)** Entwickle für einen neuen Vorschlag einen Ausgleich zwischen drei Zielen. Die Herstellung soll wirtschaftlich möglich bleiben, Familien sollen sich Reparaturen leisten können, und es soll weniger Abfall entstehen. Begründe, wie dein Vorschlag jedem Ziel dient. Nenne einen möglichen Nachteil.\n\n**d)** Angenommen, eine gemeinsame Regel für austauschbare Verschlüsse ist später beschlossen. Vor einem nationalen Gericht ist strittig, ob ein Verschluss als austauschbar gilt, wenn man dafür ein besonderes Werkzeug braucht. Ein Schüler meint, jetzt müsse der Rat den Streit entscheiden. Erkläre, welchen Weg das Gericht stattdessen gehen kann und wer am Ende über den einzelnen Ranzen entscheidet.\n\nDu kannst alles auf einmal beantworten oder Schritt für Schritt. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f9d0252-0719-55f24-935a-284e55fe47d3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Den Weg einer EU-Regel erklären**\n\nLina braucht ein neues Handy. Im Laden erfährt sie, dass neue Handys, die man per Kabel lädt, in der EU eine USB-C-Buchse haben müssen. Zu Hause liest sie die Schlagzeile: **„Brüssel hat das allein entschieden!“**\n\nAm Ende kannst du so eine Schlagzeile selbst prüfen: Wer schlägt eine EU-Regel vor, wer beschließt sie, und was macht der Gerichtshof der EU, wenn es später Streit gibt?\n\n**Was vermutest du:** Wer war an der Ladebuchsen-Regel beteiligt, und was hat wer getan?\n\nSchreib einfach, was dir einfällt, auch halbes Wissen hilft. Wenn das Thema neu für dich ist, sag „Erklär es mir“, dann gehen wir den Weg gemeinsam am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f9d0252-0719-55f24-935a-284e55fe47d3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die EU-Kommission hat die Regel vorgeschlagen, und das Europäische Parlament und die Mitgliedstaaten im Rat haben sie dann zusammen beschlossen, also nicht „Brüssel allein“. Der Gerichtshof entscheidet wahrscheinlich erst später, wenn es Streit darüber gibt, wie die Regel auszulegen ist oder ob sich jemand nicht daran hält.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Die Kommission schlägt vor, Parlament und Rat beschließen gemeinsam, und der Gerichtshof kommt erst bei Streit ins Spiel. Damit hast du auch schon begründet, warum „Brüssel allein“ nicht stimmt.\n\nNoch offen ist, **wie** sich Parlament und Rat einigen, **wen** sie vertreten und was bei einem Streit genau passiert. Probier das an einem neuen, erfundenen Fall aus.\n\n### Was passiert, wenn der Verschluss am Schulranzen bricht?\n\nIn den Mitgliedstaaten gelten unterschiedliche Regeln dafür, ob die Verschlüsse an Schulranzen austauschbar sein müssen. Die Europäische Kommission schlägt für den Binnenmarkt eine gemeinsame Regel vor: Die Verschlüsse sollen sich einzeln austauschen lassen. Es gilt das ordentliche Gesetzgebungsverfahren.\n\nDas Europäische Parlament will zusätzlich, dass Hersteller passende Ersatzteile kostenlos liefern. Der Rat der EU verlangt dagegen, dass die Hersteller für Ersatzteile Geld nehmen dürfen. Er schickt seine Fassung an das Parlament zurück. Dort lehnt die Mehrheit aller Abgeordneten diese Fassung ab.\n\nDie Schülerzeitung schreibt daraufhin: **„Brüssel hat kostenlose Ersatzteile beschlossen!“**\n\nFür einen neuen Anlauf liegen drei Stellungnahmen vor:\n\n- **Eine Herstellerin:** Die kostenlose Lieferung kostet Geld. Ihre Firma müsste dafür den Verkaufspreis der Ranzen erhöhen.\n- **Ein Schüler:** Manche Familien müssten einen kaputten Ranzen weiterbenutzen, wenn ein Ersatzteil zu teuer wäre.\n- **Eine Umweltgruppe:** Es könnte weniger Abfall entstehen, wenn sich mehr Ranzen reparieren ließen.\n\n**a)** Erkläre, warum die EU für Schulranzen gemeinsame Regeln festlegen darf. Nenne die Grundlage dafür.\n\n**b)** Prüfe die Schlagzeile. Erkläre, wer den Vorschlag gemacht hat, wen die beiden entscheidenden Stellen vertreten und an welchem Schritt der Vorschlag gescheitert ist.\n\n**c)** Entwickle für einen neuen Vorschlag einen Ausgleich zwischen drei Zielen: Die Herstellung soll wirtschaftlich möglich bleiben, Familien sollen sich Reparaturen leisten können, und es soll weniger Abfall entstehen. Begründe, wie dein Vorschlag jedem Ziel dient. Nenne einen möglichen Nachteil.\n\n**d)** Angenommen, eine gemeinsame Regel für austauschbare Verschlüsse ist später beschlossen. Vor einem nationalen Gericht ist strittig, ob ein Verschluss als austauschbar gilt, wenn man dafür ein besonderes Werkzeug braucht. Ein Schüler meint, jetzt müsse der Rat den Streit entscheiden. Erkläre, welchen Weg das Gericht stattdessen gehen kann und wer am Ende über den einzelnen Ranzen entscheidet.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Warum darf die EU das regeln?**\nDie EU darf nur das regeln, wofür ihr die Mitgliedstaaten in den Verträgen die Zuständigkeit gegeben haben. Hier geht es um den Binnenmarkt (ich glaube, Art. 114 AEUV). Wenn in jedem Land andere Regeln für die Verschlüsse gelten, müssen Hersteller verschiedene Ranzen bauen, und das erschwert den Handel. Eine gemeinsame Regel gleicht das an.\n\n**b) Schlagzeile prüfen**\nDie Schlagzeile ist falsch, denn es wurde gar nichts beschlossen.\n- Den Vorschlag hat die Europäische Kommission gemacht.\n- Das Europäische Parlament vertritt die Bürgerinnen und Bürger der EU, die es direkt wählen.\n- Der Rat der EU vertritt die Regierungen der Mitgliedstaaten, dort sitzen die zuständigen Minister.\n- Gescheitert ist es in der zweiten Lesung: Das Parlament hat die Fassung des Rates mit der Mehrheit aller Abgeordneten abgelehnt. Damit ist der Rechtsakt nicht erlassen.\n\nDie kostenlosen Ersatzteile waren also nur eine Forderung des Parlaments.\n\n**c) Neuer Vorschlag**\nDie Verschlüsse müssen einzeln austauschbar sein, und zwar ohne Spezialwerkzeug. Die Hersteller müssen Ersatzteile mindestens 5 Jahre lang anbieten und dürfen Geld dafür nehmen, aber höchstens die Kosten für Herstellung und Versand plus einen kleinen Aufschlag.\n- Wirtschaftlich: Die Firmen bekommen ihre Kosten ersetzt und müssen die Ranzen weniger verteuern.\n- Familien: Der Preisdeckel hält die Reparatur bezahlbar.\n- Abfall: Weil man leicht und lange reparieren kann, werden weniger Ranzen weggeworfen.\n\nEin Nachteil: Ob ein Preis wirklich nur die Kosten deckt, ist schwer zu kontrollieren. Außerdem kostet das Lagern der Teile die Firmen Geld, was die Ranzen doch etwas teurer machen kann.\n\n**d) Streit vor Gericht**\nDer Rat entscheidet den Streit nicht, er macht nur mit dem Parlament die Gesetze. Das nationale Gericht kann dem Gerichtshof der EU eine Frage vorlegen (Vorabentscheidungsverfahren): Ist ein Verschluss im Sinne der Regel noch austauschbar, wenn man Spezialwerkzeug braucht? Der Gerichtshof legt die Regel verbindlich aus. Über den einzelnen Ranzen entscheidet danach wieder das nationale Gericht und wendet diese Auslegung an.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **Nach meiner Einschätzung beherrschst du „Den Weg einer EU-Regel erklären“, und das ist gespeichert.**\n\n- **a)** Du hast die Zuständigkeit aus den Verträgen mit dem Handelshindernis im Binnenmarkt verbunden. Art. 114 AEUV stimmt.\n- **b)** Wer vorschlägt, wen Parlament und Rat vertreten und woran der Vorschlag gescheitert ist, hast du richtig erklärt. Wichtig ist auch deine Einordnung, dass kostenlose Ersatzteile nur eine Forderung des Parlaments waren.\n- **c)** Dein Ausgleich begründet jedes der drei Ziele und nennt ehrlich die Schwachstellen. Noch schärfer würde er, wenn du sagst, wer den Preisdeckel kontrolliert, zum Beispiel Behörden in den Mitgliedstaaten.\n- **d)** Du hast die Auslegung durch den Gerichtshof sauber von der Entscheidung des nationalen Gerichts über den einzelnen Ranzen getrennt.\n\nIn dieser Einheit ist noch **1 Karteikarte fällig**. Danach käme als nächstes Thema **„Einen Weg in die europäische Politik wählen“**.\n\nWollen wir mit der Karteikarte weitermachen, oder hast du noch Fragen zum EU-Verfahren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ac2bf96-82e3-5786c-33ae-46bdf50ba52c",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f54811cb-4b24-50ff-b906-e3476650a35f"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte zu „Wer in der EU entscheidet“ ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit **„Einen Weg in die europäische Politik wählen“** weiter. Falls du keine Kartenansicht siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_europe_integration",
+      "practiceScopeId": "e91cc04a-8a6c-5dee-bb37-7810b77dbef2",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 88,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Weg in die europäische Politik wählen**\n\nEben ging es darum, wer in der EU entscheidet. Jetzt geht es darum, wie du selbst dort etwas anstoßen kannst.\n\nEin erfundener Fall: Ben kauft in einem Computerspiel eine Jacke für seine Spielfigur. Der Preis steht nur in Spielmünzen da. Erst später merkt er, wie viel echtes Geld er ausgegeben hat. Er wohnt in der EU und möchte erreichen, dass beim Kauf auch der Geldbetrag angezeigt wird. Wir nehmen an, dass die EU das regeln darf.\n\nDrei Wege kommen infrage:\n- **Europawahl**\n- **Europäische Bürgerinitiative**\n- **Petition an das Europäische Parlament**\n\n**Was meinst du:** Welchen Weg würdest du Ben empfehlen, wenn er sich allein und möglichst bald beschweren will, und warum? Was weißt du schon über die beiden anderen Wege?\n\nWenn dir die Wege noch neu sind, sag „Erklär es mir“, dann gehen wir sie an Bens Fall durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f54811cb-4b24-50ff-b906-e3476650a35f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f9d0252-0719-55f24-935a-284e55fe47d3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Den Weg einer EU-Regel erklären“ ist als beherrscht gespeichert. Beim nächsten Mal geht es mit **„Einen Weg in die europäische Politik wählen“** weiter.\n\nStarte dafür am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu, weil die Lernsitzung nur 24 Stunden gilt. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Weg in die europäische Politik wählen\n\nEin erfundener Fall dazu: Ben kauft in einem Computerspiel eine Jacke für seine Spielfigur. Der Preis steht dort nur in Spielmünzen, und erst später merkt er, wie viel echtes Geld er ausgegeben hat. Er wohnt in der EU und möchte, dass beim Kauf auch der Geldbetrag angezeigt wird. Wir nehmen an, dass die EU das für ihren Binnenmarkt regeln darf.\n\nDafür schauen wir uns drei Wege an:\n\n- **Europawahl:** mitbestimmen, wer im Europäischen Parlament sitzt\n- **Petition an das Europäische Parlament:** ein Anliegen selbst dorthin schreiben\n- **Europäische Bürgerinitiative:** mit vielen Unterstützern die Kommission zu einem Gesetzesvorschlag auffordern\n\n**Welchen Weg würdest du Ben empfehlen, wenn er seinen Fall jetzt sofort und allein vorbringen will, und warum?**\n\nEine erste Vermutung reicht. Wenn dir die drei Wege noch neu sind, sag einfach „Erklär mir das“, dann gehen wir sie zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f9d0252-0719-55f24-935a-284e55fe47d3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Ben die Petition an das Europäische Parlament empfehlen, weil er sie sofort und allein einreichen kann. Für die Bürgerinitiative braucht er sehr viele Unterstützer, und bei der Europawahl muss er auf den Wahltermin warten und kann dort nicht direkt seinen eigenen Fall schildern.",
+   "coach": [
+    "Ja, die Petition passt: Ben kann sie allein und ohne Wartezeit einreichen. Auch deine Abgrenzung zur Bürgerinitiative und zur Europawahl stimmt. Ob ihm eine Petition offensteht, hängt allerdings noch an bestimmten Voraussetzungen, und die kannst du gleich am nächsten Fall prüfen.\n\n**Mit dem Fahrrad im Zug über die Grenze** (erfundener Fall)\n\nSara bucht eine Zugfahrt über eine Grenze innerhalb der EU. Sie wohnt in einem Mitgliedstaat. Erst nach dem Kauf erfährt sie, dass sie für ihr Fahrrad einen Platz hätte reservieren müssen. Alle Fahrradplätze sind schon vergeben. Für diesen Fall gilt, dass die EU Regeln darüber erlassen darf, welche Informationen Reisende vor dem Kauf erhalten müssen.\n\n**a)** Sara möchte ihren eigenen Fall sofort dem Europäischen Parlament schildern. Sie hat noch keine weiteren Unterstützer gefunden. Empfiehl ihr einen Weg. Begründe anhand der Voraussetzungen, warum er ihr offensteht. Formuliere eine Bitte, die das Parlament auf diesem Weg bearbeiten kann.\n\n**b)** Ihr Bruder ist in Deutschland bei der nächsten Europawahl wahlberechtigt. Er möchte über längere Zeit beeinflussen, welche Verkehrspolitik das Parlament verfolgt. Erkläre, was er vor der Wahl vergleichen kann, wofür er seine Stimme abgibt und was diese Stimme bewirkt.\n\nBeantworte beides in deinen eigenen Worten. Zur Bürgerinitiative kommen wir danach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich empfehle Sara eine **Petition an das Europäische Parlament**. Sie steht ihr offen, weil:\n\n- sie in einem Mitgliedstaat wohnt,\n- sie eine Petition auch allein einreichen darf, ohne weitere Unterstützer,\n- es um ein Thema geht, für das die EU zuständig ist (laut Fall darf sie die Informationen vor dem Kauf regeln),\n- sie selbst unmittelbar betroffen ist, weil sie ihr Fahrrad nicht mehr anmelden konnte.\n\nIhre Bitte könnte lauten: „Ich bitte das Europäische Parlament, mein Anliegen zu prüfen und sich dafür einzusetzen, dass Reisende bei grenzüberschreitenden Zugfahrten vor dem Kauf klar informiert werden, ob sie für ihr Fahrrad reservieren müssen und ob noch Plätze frei sind.“\n\nEinen Fahrradplatz oder ihr Geld bekommt sie dadurch aber nicht automatisch, und ein neues Gesetz ist damit auch nicht sicher.\n\n**b)** Ihr Bruder kann vor der Wahl die **Wahlprogramme** der Parteien zur Verkehrspolitik vergleichen, zum Beispiel was sie zum Ausbau grenzüberschreitender Züge, zur Fahrradmitnahme und zu Fahrgastrechten sagen. Er kann auch schauen, wie die Parteien bisher im Parlament abgestimmt haben.\n\nIn Deutschland hat er **eine Stimme**, die er der Liste einer Partei oder politischen Vereinigung gibt. Einzelne Personen kann er dabei nicht ankreuzen.\n\nDie Stimme **bewirkt**, dass sie mitentscheidet, wie viele Sitze die Liste bekommt und damit wer im Parlament sitzt. Die Abgeordneten werden für fünf Jahre gewählt und entscheiden meistens zusammen mit dem Rat der EU über Gesetze, auch im Verkehr. Vorschlagen muss die Gesetze aber in der Regel die Kommission. Seine Stimme garantiert also keine bestimmte Regel, sie beeinflusst nur die Mehrheiten.",
+   "coach": [
+    "Beides ist richtig und gut begründet. In a) hast du alle Voraussetzungen auf Saras Fall angewendet und eine passende Bitte formuliert. In b) wird klar, dass ihr Bruder über die Zusammensetzung des Parlaments mitentscheidet und nicht direkt über eine einzelne Regel.\n\nJetzt fehlt noch die Bürgerinitiative:\n\n**c)** Eine Gruppe hat eine Europäische Bürgerinitiative für bessere Informationen beim Fahrkartenkauf angemeldet. Nach Ende der Sammlung liegen laut Modelldaten $1\\,080\\,000$ gültige Unterstützungen vor. Die vorgeschriebene Mindestzahl wurde in $6$ Mitgliedstaaten erreicht, in allen übrigen Ländern wurde sie verfehlt. Stand Dezember 2026 sind mindestens $1\\,000\\,000$ gültige Unterstützungen und die jeweiligen Mindestzahlen in mindestens $7$ Mitgliedstaaten nötig.\n\nDie Gruppe behauptet, die Kommission müsse nun öffentlich auf die Initiative antworten. **Prüfe das. Welche Angabe im Ergebnis müsste sich mindestens ändern, damit die Sammlung beide Bedingungen erfüllt?**\n\n**d)** Nimm an, die Initiative hat alle Voraussetzungen erfüllt und wurde erfolgreich eingereicht. Die Kommission begründet öffentlich, warum sie keinen neuen Vorschlag vorlegen will. Ein Mitglied der Gruppe sagt, die Kommission habe damit die Regeln verletzt. **Beurteile diesen Vorwurf und erkläre, was bei einer Europawahl anders entschieden wird.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Ich prüfe beide Bedingungen einzeln:\n\n- Gesamtzahl: 1 080 000 ≥ 1 000 000, also **erfüllt** (80 000 mehr als nötig).\n- Länder: Die Mindestzahl wurde in 6 Staaten erreicht, 6 < 7, also **nicht erfüllt**.\n\nDie Behauptung der Gruppe stimmt nicht. Beide Bedingungen müssen gleichzeitig erfüllt sein, deshalb muss die Kommission nicht öffentlich auf die Initiative antworten. Mindestens ändern müsste sich die Zahl der Länder: von 6 auf **7**. In einem weiteren Mitgliedstaat müsste also die dortige Mindestzahl an gültigen Unterstützungen erreicht werden. Die Gesamtzahl muss nicht steigen, sie darf nur nicht unter 1 000 000 fallen.\n\n**d)** Der Vorwurf ist so **nicht berechtigt**. Eine erfolgreiche Bürgerinitiative fordert die Kommission nur zu einem Vorschlag auf, sie zwingt sie nicht dazu. Die Kommission muss sich damit befassen und öffentlich begründen, was sie tun will oder warum sie nichts tut. Das hat sie hier getan. Verletzt hätte sie die Regeln zum Beispiel, wenn sie gar nicht oder ohne Begründung reagiert hätte. Die Gruppe kann die Entscheidung trotzdem politisch kritisieren.\n\nBei der Europawahl wird dagegen entschieden, **wer im Europäischen Parlament sitzt** und wie dort die Mehrheiten aussehen. Das Ergebnis legt die Sitze verbindlich fest. Über den einzelnen Vorschlag zum Fahrkartenkauf wird damit aber nicht abgestimmt.\n\nDas ist meine vollständige Abgabe zu c) und d).",
+   "coach": [
+    "Auch c) und d) stimmen. Du hast Gesamtzahl und Länderverteilung getrennt geprüft und die Pflicht zu einer begründeten Antwort klar von der Pflicht zu einem Gesetzesvorschlag unterschieden. Das Ziel **„Einen Weg in die europäische Politik wählen“** ist damit aus meiner Sicht erreicht und gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als Nächstes die Prüfungsaufgabe **„Ein Ladeanschluss für Europa und neue Forderungen aus der Schülerschaft“** dran.\n\n**Möchtest du jetzt mit der Lernkarte weitermachen, oder hast du noch Fragen zum Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f54811cb-4b24-50ff-b906-e3476650a35f",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht. Schreib mir danach wieder „weiter“, dann geht es mit der nächsten Aufgabe weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_europe_integration",
+      "practiceScopeId": "e91cc04a-8a6c-5dee-bb37-7810b77dbef2",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 91,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Ladeanschluss für Europa und neue Forderungen aus der Schülerschaft\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie zusammen in einer vollständigen Abgabe ab. Vorher gibt es keine Hinweise oder Zwischenkontrollen.\n\n---\n\n**Wie die Ladepflicht entstand**\n\n| Datum | Ereignis |\n|---|---|\n| 23. September 2021 | Die Europäische Kommission legt ihren Vorschlag vor. |\n| 7. Juni 2022 | Die Verhandelnden des Europäischen Parlaments und des Rates der EU einigen sich vorläufig. |\n| 4. Oktober 2022 | Das Europäische Parlament billigt den Text. |\n| 24. Oktober 2022 | Der Rat der EU stimmt derselben Fassung zu. |\n\nSeit dem 28. Dezember 2024 brauchen per Kabel aufladbare Handys eine USB-C-Buchse, wenn das einzelne Gerät erstmals auf den EU-Markt kommt. Bereits zuvor auf den Markt gebrachte Geräte dürfen weiterverkauft werden.\n\nQuellen sind der [Bericht des Rates der EU vom 24. Oktober 2022](https://www.consilium.europa.eu/en/press/press-releases/2022/10/24/[opaque:4ce3ea79b84a16ed]/) und die [Richtlinie (EU) 2022/2380](https://eur-lex.europa.eu/eli/dir/2022/2380/oj?locale=de). Stand Dezember 2026.\n\n**Drei erfundene Fälle**\n\nEine Händlerin verkauft nach dem 28. Dezember 2024 ein per Kabel aufladbares Handy ohne USB-C-Buchse. Strittig ist, ob die Lieferung als Ausstellungsstück vor diesem Datum das Gerät bereits auf den EU-Markt gebracht hat. In einer Gerichtsakte steht: „Wir haben unser Verfahren ausgesetzt. Die verbindliche Antwort des EU-Gerichts liegt jetzt vor. Morgen entscheiden wir den Streit.“\n\nEin Jugendnetzwerk will eine zusätzliche EU-Regel. Auf der Verpackung soll stehen, wie oft sich das Ladekabel im Test einstecken ließ, bevor die Buchse versagte. Die EU darf diese Frage im Fall regeln. Das Netzwerk kann eine Gruppe aus $7$ EU-Staatsangehörigen im jeweiligen Europawahlalter bilden, die in $7$ verschiedenen Mitgliedstaaten wohnen. Niemand aus der Gruppe gehört dem Europäischen Parlament an. Das Netzwerk kann EU-weit Unterstützung sammeln und will eine öffentliche, begründete Antwort der Kommission auf seine Forderung erreichen.\n\nBei einer Beratung über Netzteile möchte eine Regierung, dass jedes Handy mit Netzteil verkauft wird. So könnten alle es sofort laden. Eine andere verlangt den Verkauf ausschließlich ohne Netzteil. Sie will unnötige Geräte und Abfall vermeiden.\n\n---\n\n**A.** Eine erfundene Zeitung titelte am 7. Juni 2022: „Brüssel macht USB-C zur Pflicht. Die Kommission hat endgültig entschieden.“ Ersetze die Schlagzeile durch eine kurze sachliche Meldung. Erkläre darin, welche Aufgabe die Kommission hatte, wen Parlament und Rat jeweils vertreten, was die Verhandelnden erreicht hatten und was noch offen war.\n\nStell dir vor, die letzte Zeile der Chronik fehlt. Für den 24. Oktober 2022 hast du nur diese Meldung: „Der Rat hat einer Fassung mit einer Ausnahme für bestimmte Handys zugestimmt.“ Die Redaktion meint, damit sei die Regel endgültig beschlossen. Welche Angabe zum Wortlaut fehlt dir, um das zu prüfen? Erkläre für beide möglichen Ergebnisse des Textvergleichs, was die Zustimmung des Rates bedeutet. Nenne das Datum, an dem das Parlament seinen Text gebilligt hatte.\n\n**B.** Erschließe aus dem Eintrag in der Gerichtsakte, welche Art von Gericht ihn geschrieben hat und an welche Stelle es sich zuvor wenden konnte. Erkläre, welche Entscheidung jede Seite trifft und weshalb dabei die Ladepflicht nicht erneut beschlossen wird. Formuliere eine konkrete Frage zur Bedeutung der EU-Regel, die das Gericht aus der Akte dem zuständigen EU-Gericht vorlegen konnte.\n\n**C.** Vergleiche Europawahl, Petition an das Europäische Parlament und Europäische Bürgerinitiative für das Anliegen des Jugendnetzwerks. Empfiehl den Weg, der sein erklärtes Ziel am besten erreicht. Begründe deine Wahl mit der Wirkung jedes der drei Wege und dem Aufwand, den das Netzwerk übernehmen kann. Erkläre, was selbst bei einem Erfolg offenbleibt. Richte anschließend die Forderung des Netzwerks in genau zwei Sätzen an die zuständige Stelle. Nenne darin die gewünschte Regel und einen Grund dafür.\n\n**D.** Ein Kommentar zum Streit über die Netzteile lautet: „Solange sich die Regierungen im Rat streiten, trägt die EU nichts zum Frieden bei.“ Prüfe diese Aussage. Entwickle eine gemeinsame Verkaufsregel, die beiden Regierungen entgegenkommt. Erkläre an diesem Beispiel in zwei Schritten, wie das Verfahren im Rat dazu beitragen kann, dass Staaten Konflikte friedlich austragen. Nenne eine Grenze dieses Beitrags zum Frieden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f9d0252-0719-55f24-935a-284e55fe47d3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n**Neue Meldung (7. Juni 2022):** „Einigung zu USB-C, aber noch kein Beschluss: Die Verhandelnden von Europäischem Parlament und Rat der EU haben sich vorläufig auf eine USB-C-Pflicht für Handys geeinigt. Die Europäische Kommission hatte dazu am 23. September 2021 den Vorschlag gemacht, sie entscheidet aber nicht allein und nicht endgültig. Das Parlament vertritt die Bürgerinnen und Bürger der EU, der Rat die Regierungen der Mitgliedstaaten. Parlament und Rat müssen dem Text noch förmlich zustimmen.“\n\n**Gedachter Fall ohne letzte Zeile:** Das Parlament hatte seinen Text am **4. Oktober 2022** gebilligt. Mir fehlt die Angabe, ob die Fassung des Rates **wortgleich** mit diesem Text ist, also ob die Ausnahme schon darin stand.\n\n- **Gleicher Wortlaut** (die Ausnahme stand auch im Parlamentstext): Beide haben derselben Fassung zugestimmt. Der Rechtsakt ist damit beschlossen und muss nur noch unterzeichnet und veröffentlicht werden.\n- **Abweichender Wortlaut** (die Ausnahme ist neu): Der Rat hat den Parlamentstext nicht angenommen. Dann ist noch nichts endgültig beschlossen. Die Fassung des Rates geht zurück an das Parlament, und das Verfahren läuft weiter.\n\n**B.**\n\nDen Eintrag hat ein **nationales Gericht** eines Mitgliedstaats geschrieben. Es konnte sich im Vorabentscheidungsverfahren an den **Gerichtshof der EU (EuGH)** wenden.\n\n- Der **EuGH** entscheidet verbindlich, wie die EU-Regel auszulegen ist.\n- Das **nationale Gericht** stellt die Tatsachen fest, wendet diese Auslegung an und entscheidet den Streit zwischen den Beteiligten.\n\nDie Ladepflicht wird dabei nicht neu beschlossen, weil sie schon von Parlament und Rat beschlossen wurde. Die Gerichte machen kein neues Gesetz, sondern klären, was das bestehende für diesen Fall bedeutet.\n\n**Vorlagefrage:** „Ist die Richtlinie (EU) 2022/2380 so auszulegen, dass ein Handy schon dann auf den EU-Markt gebracht ist, wenn genau dieses Gerät vor dem 28. Dezember 2024 als Ausstellungsstück an eine Händlerin geliefert wurde?“\n\n**C.**\n\n| Weg | Wirkung für das Anliegen | Aufwand |\n|---|---|---|\n| Europawahl | Bestimmt Sitze und Mehrheiten im Parlament. Über die Kabelangabe wird nicht abgestimmt, und die Kommission muss nicht auf die Forderung antworten. | Für die einzelne Person gering. Um etwas zu bewirken, müsste man aber viele Wählende überzeugen und auf den Wahltermin warten. |\n| Petition | Das Parlament prüft das Anliegen, antwortet und kann die Kommission einschalten. Eine öffentliche, begründete Antwort der Kommission auf die Forderung ist damit aber nicht gesichert. | Gering, auch allein möglich. |\n| Europäische Bürgerinitiative | Bei Erfolg muss die Kommission öffentlich und begründet antworten. | Hoch: Gruppe bilden, anmelden, mindestens 1 000 000 gültige Unterstützungen sammeln und die Mindestzahlen in mindestens 7 Staaten erreichen. |\n\n**Empfehlung: die Europäische Bürgerinitiative.** Nur sie führt bei Erfolg sicher zu dem erklärten Ziel. Das Netzwerk kann eine passende Gruppe aus 7 Personen in 7 Staaten bilden, niemand davon sitzt im Parlament, und es kann EU-weit sammeln. Ob es wirklich genug Unterstützungen bekommt, ist aber nicht sicher.\n\n**Offen bleibt** auch bei Erfolg, ob die Kommission überhaupt einen Vorschlag macht. Und selbst dann müssten Parlament und Rat noch zustimmen, vielleicht mit Änderungen.\n\n**Forderung an die Europäische Kommission:**\n„Wir fordern die Europäische Kommission auf, eine EU-Regel vorzuschlagen, nach der auf der Verpackung von Ladekabeln angegeben werden muss, wie oft sich das Kabel im Test einstecken ließ, bevor die Buchse versagte. So können Käuferinnen und Käufer die Haltbarkeit vor dem Kauf vergleichen und unnötigen Abfall vermeiden.“\n\n**D.**\n\nDie Aussage ist **zu pauschal**. Streit im Rat heißt nicht, dass die EU nichts zum Frieden beiträgt. Dort wird ein Konflikt ja gerade mit Argumenten und nach festen Regeln ausgetragen.\n\n**Gemeinsame Verkaufsregel:** Jedes Handymodell muss auch ohne Netzteil angeboten werden, dann entsprechend günstiger. Wer eines braucht, kann es beim Kauf dazuwählen. So können alle sofort laden, wenn sie wollen, und es werden weniger unnötige Netzteile verkauft. Beide Regierungen geben dabei etwas nach, denn es wird weder immer noch nie ein Netzteil mitverkauft.\n\n**Beitrag zum Frieden in zwei Schritten:**\n1. Beide Regierungen bringen ihre Gründe (sofort laden können, Abfall vermeiden) am selben Verhandlungstisch vor und suchen mit den anderen Staaten einen Kompromiss, statt allein zu handeln oder Druck auszuüben.\n2. Abgestimmt wird nach vorher vereinbarten Regeln, meist mit qualifizierter Mehrheit, und gemeinsam mit dem Parlament. Das Ergebnis gilt auch für überstimmte Staaten. Weil alle das Verfahren anerkannt haben und später wieder Mehrheiten finden können, lassen sich Niederlagen eher friedlich hinnehmen.\n\n**Grenze:** Das Verfahren wirkt nur bei Fragen, für die die EU zuständig ist, und bei Staaten, die sich an die Regeln halten. Einen Krieg zwischen Staaten außerhalb der EU kann eine Einigung über Netzteile zum Beispiel nicht verhindern.\n\nDas ist meine vollständige Abgabe zu A bis D.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Das Lernziel ist aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| A | 3/3 | Rollen von Kommission, Parlament und Rat stimmen, ebenso der Unterschied zwischen vorläufiger Einigung und Beschluss. Du hast den Textvergleich für beide Fälle durchgespielt und den 4. Oktober 2022 genannt. |\n| B | 3/3 | Du hast das nationale Gericht und den EuGH richtig zugeordnet, Auslegung und Entscheidung des Streits getrennt und eine passende Vorlagefrage gestellt. |\n| C | 3/3 | Die drei Wirkungen sind sauber unterschieden, die Wahl der Bürgerinitiative ist mit Antwortpflicht und Aufwand begründet. Was offenbleibt, hast du genannt, und die Forderung hat genau zwei Sätze. |\n| D | 3/3 | Du hast den Kommentar geprüft, einen Kompromiss entwickelt, beide Schritte erklärt und eine Grenze genannt. |\n\n**Vergleich mit der Musterlösung**\n\n- **C:** Die Musterlösung sagt bei der Petition ausdrücklich, dass sie unmittelbar Betroffenen offensteht. Bei dir fehlte das. Es kostet hier keinen Punkt, gehört aber in einen vollständigen Vergleich.\n- **D:** Deine Verkaufsregel entspricht im Kern der Musterlösung, nach der jedes Handy mit und ohne Netzteil erhältlich sein muss. Als Grenze nennt sie, dass das Verfahren weder eine Einigung in jeder Frage noch dauerhaften Frieden garantiert. Das ließe sich gut neben dein Beispiel stellen.\n\nAls Nächstes wäre **„Wirkungen der EU im Alltag beurteilen“** dran. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+      "expectedStateVersion": 93,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4fd7976-dd1f-5d9b-8682-b80c4d7d47e1",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f9d0252-0719-55f24-935a-284e55fe47d3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 20.8
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungen der EU im Alltag beurteilen\n\nNele fährt mit dem Schulorchester aus Deutschland zur Probe nach Frankreich. Der Bus rollt ohne Halt über die Grenze, und Nele ruft mit ihrem deutschen Handy zu Hause an. In Frankreich probt sie mit einem französischen Dirigenten. Beim Musizieren lernt sie dort einiges, und zu Hause hat sie Musik als Schulfach.\n\n**Was meinst du: Was davon ist durch EU-weite oder zwischenstaatliche gemeinsame Regeln geprägt, und was entscheidet ein Staat selbst? Warum könnte bei einem dieser Punkte eine gemeinsame Regel nötig sein?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag „Erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "344cce5d-7972-5ec1-accf-2f80ef9d96cd"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9d0252-0719-55f24-935a-284e55fe47d3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.7
+   }
+  }
+ ]
+}

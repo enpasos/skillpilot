@@ -1,0 +1,771 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "3c28a448-218c-5e68-9b2c-77b569131c8f",
+ "label": "why-people-leave-home",
+ "title": "Warum Menschen ihre Heimat verlassen",
+ "taskId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+ "contentSha256": "sha256:f159e7f9be5fc888c55fc84f2fc584b4360d7f9b596e4c885cbfb1f269a09868",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 76,
+   "firstGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+   "chosenBy": "backend",
+   "startedInTurn": 75
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+     "completed": true,
+     "turn": 78,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+     "completed": true,
+     "turn": 82,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 79,
+   "conversation": 15,
+   "stoppedAtGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 80,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:70db683b8af9eba1f7e7662278ef9bd8d179e24dee1bc82dc8990b581b36ce4e",
+    "rubricRevision": "sha256:06d5ec6fb1e903789d1f6052ad54bc24b6a7012d05fac2bd14426b7c48d54467",
+    "fingerprint": "sha256:28cb408b9b25baf1bef24719918c71c81b5a0910b036f8dea829f589fa3470ae",
+    "passedAt": "2027-01-01T11:37:31.070338Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 83,
+   "taskCoverage": 1,
+   "handedInTurn": 84,
+   "evaluatedInTurn": 84,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 84,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 84,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:70db683b8af9eba1f7e7662278ef9bd8d179e24dee1bc82dc8990b581b36ce4e",
+    "rubricRevision": "sha256:06d5ec6fb1e903789d1f6052ad54bc24b6a7012d05fac2bd14426b7c48d54467",
+    "fingerprint": "sha256:28cb408b9b25baf1bef24719918c71c81b5a0910b036f8dea829f589fa3470ae",
+    "passedAt": "2027-01-01T11:37:31.070338Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+   "toTitle": "Teilhabe in einer vielfältigen Gesellschaft beurteilen",
+   "to": {
+    "block": "living-together-in-a-diverse-society",
+    "unitId": "92d891c5-f480-55cd-bb12-525e1d7ed223"
+   },
+   "turn": 84,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 75,
+   "goalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 78,
+   "goalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 84,
+   "goalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:35:09.329Z",
+   "endedAt": "2027-01-01T11:35:49.826Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:35:51.249Z",
+   "endedAt": "2027-01-01T11:37:38.524Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "94efaa81-0265-5e71-9015-4b2be9e42b96": "Gründe und Folgen von Migration unterscheiden",
+  "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80": "Regeln für Zuwanderung und Asyl unterscheiden",
+  "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db": "Drei Wege nach Deutschland",
+  "2b41b5a4-e16c-526b-904c-635a47e19f2d": "Teilhabe in einer vielfältigen Gesellschaft beurteilen",
+  "595e7bd7-ddb4-5b6b-87a3-e84dce488df2": "Ein Zuschuss für drei Jugendgruppen im Sportverein",
+  "da95ca7b-49e0-59d8-a85f-d33b11746e8d": "Seiten der Globalisierung untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.5577,
+  "learnerUsd": 0.1086,
+  "totalUsd": 0.6663
+ },
+ "startedAt": "2027-01-01T11:35:09.329Z",
+ "finishedAt": "2027-01-01T11:37:38.524Z",
+ "transcript": [
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Maßstäbe**\n- **Nele: Gleichheit.** Sie will für jede Gruppe denselben Betrag, also 1200 : 3 = 400 Euro. Gleich behandelt werden dabei die **Gruppen**, nicht die einzelnen Mitglieder. Pro Kopf wären es bei Rot 400 : 10 = 40 Euro, bei Grün 400 : 20 = 20 Euro und bei Blau 400 : 50 = 8 Euro.\n- **David: Leistung.** Wer beim Vereinslauf mehr Schichten übernommen hat, soll entsprechend mehr bekommen.\n- **Aylin: Bedarf.** Jede Gruppe soll das bekommen, was ihr fehlt, um die Geräte wieder nutzen zu können.\n- **Paul: Chancengleichheit.** Alle sollen beim Turniertraining die gleichen Möglichkeiten haben, deshalb wird das unterschiedliche Startgeld berücksichtigt.\n\n**B. Der Zettel (600 / 400 / 200)**\nEr kann von **David** oder von **Aylin** stammen.\n- David: 6 + 4 + 2 = 12 Schichten, 1200 : 12 = 100 Euro pro Schicht. Rot 6 · 100 = 600, Grün 4 · 100 = 400, Blau 2 · 100 = 200.\n- Aylin: Die offenen Reparaturkosten sind genau 600, 400 und 200 Euro, zusammen 1200 Euro.\n\nDie Beträge allein zeigen den Maßstab nicht, weil hier die Schichten und die Kosten zufällig im gleichen Verhältnis stehen (3 : 2 : 1). Dasselbe Ergebnis kann also verschiedene Gründe haben.\n\n**Rückfrage:** „Wenn die Reparatur bei Blau 500 statt 200 Euro kosten würde, die Schichten aber gleich blieben: Sollte Blau dann mehr Geld bekommen?“ Wer nach Bedarf geht, sagt ja (dann müsste man auch schauen, wie das Geld reicht). Wer nach Leistung geht, sagt nein.\n\n**C. Die Behauptung**\n- Satz 1: 600 + 400 + 200 = 1200 Euro. Das **stimmt**, der Zuschuss reicht genau.\n- Mitglieder: 10 + 20 + 50 = 80, also 1200 : 80 = 15 Euro pro Mitglied.\n\n| Gruppe | Auszahlung | Kosten | Ergebnis |\n|---|---|---|---|\n| Rot | 10 · 15 = 150 | 600 | 450 fehlen |\n| Grün | 20 · 15 = 300 | 400 | 100 fehlen |\n| Blau | 50 · 15 = 750 | 200 | 550 übrig |\n\nProbe: 150 + 300 + 750 = 1200 ✓\n\nSatz 2 ist **falsch**. Die Kosten richten sich nicht nach der Mitgliederzahl. Blau bekommt mehr als nötig, Rot und Grün zu wenig, und sie dürfen nichts weitergeben. Den größten Fehlbetrag hat **Rot mit 450 Euro**. Das gesparte Hallengeld hilft nicht, weil es nur für Hallenstunden ausgegeben werden darf.\n\n**D. Mein Vorschlag**\nIch übernehme **Aylins Bedarfsmaßstab**: **Rot 600, Grün 400, Blau 200 Euro**, alles für die Reparaturen (zusammen 1200).\n\n**Begründung:** Die Geräte braucht man für das normale Training, und bis zur Reparatur kann man sie nicht nutzen. Das ist für mich wichtiger als zusätzliche Stunden für ein Turnier. Die Beträge sind zwar dieselben wie bei David, aber mein Grund ist nicht die Zahl der Schichten, sondern das, was fehlt. Nach Neles Vorschlag (je 400) würden Rot 200 Euro fehlen, während Blau 200 Euro übrig hätte.\n\n**Wirkung:** Alle drei Gruppen können ihre Geräte wieder nutzen. Für das Turnier können Rot und Grün mit ihrem Gesparten je 3 Stunden buchen (300 : 100), Blau aber keine. Das ist ein Nachteil, vor allem weil Blau die meisten Mitglieder hat. Außerdem werden Rots viele Schichten nicht extra belohnt.\n\n**Bedingung:** Wenn die Reparaturen anders bezahlt würden, z. B. durch eine Spende, würde ich Pauls Maßstab nehmen. Dann bekämen Rot 300, Grün 300 und Blau 600 Euro. Mit dem Gesparten hätte jede Gruppe 600 Euro, also 600 : 100 = 6 Hallenstunden. Probe: 300 + 300 + 600 = 1200 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Die Prüfung ist gespeichert.** 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Maßstäbe | 3/3 | Alle vier Stimmen richtig zugeordnet und begründet. Du hast klar gesagt, dass Nele die Gruppen gleich behandelt und nicht die Mitglieder, und es mit den Pro-Kopf-Beträgen belegt. |\n| **B** Zettel | 3/3 | Beide Wege zu 600 / 400 / 200 vorgerechnet und erklärt, warum die Beträge den Grund offenlassen. Deine Rückfrage trennt Leistung und Bedarf. |\n| **C** Behauptung | 3/3 | Beide Sätze mit Rechnung geprüft und den größten Fehlbetrag (Rot, 450 Euro) genannt. |\n| **D** Vorschlag | 3/3 | Verteilung, Verwendung, Begründung, Wirkungen und eine Bedingung sind alle da. Du hast auch offen gesagt, was Blau dabei verliert. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort ändert die Rückfrage die Zahl der Schichten, bei dir die Reparaturkosten. Beides funktioniert.\n- **D:** Die Musterlösung gibt alles für Hallenzeit aus (300 / 300 / 600), damit jede Gruppe 6 Stunden buchen kann. Das entspricht dem Vorschlag aus deiner Bedingung. Sie nennt dein Urteil für die Reparaturen ausdrücklich als ebenso möglich.\n\nAls nächstes Thema wäre **„Gründe und Folgen von Migration unterscheiden“** dran.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "595e7bd7-ddb4-5b6b-87a3-e84dce488df2",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gründe und Folgen von Migration unterscheiden\n\nWer seinen Lebensmittelpunkt für längere Zeit an einen anderen Ort verlegt, wandert. Das nennt man **Migration**. Ein erfundenes Beispiel:\n\n> Samis Fahrradwerkstatt schließt, und eine andere gibt es in seinem Ort nicht. In einem anderen Land lebt seine Schwester. Dort sucht ein Betrieb jemanden, der E-Bikes reparieren kann. Sami kann das, zieht hin und nimmt die Stelle an.\n\nTrenne dabei drei Fragen:\n\n1. **Warum geht er fort?** Am alten Ort kann er seinen Beruf nicht mehr ausüben.\n2. **Warum gerade dorthin?** Dort gibt es eine passende Stelle, und seine Schwester lebt dort. Das Aus der Werkstatt allein erklärt die Wahl dieses Landes nicht.\n3. **Was folgt daraus?** Im **Zielland** kann der Betrieb E-Bikes jetzt selbst reparieren, statt sie wegzuschicken. Im **Herkunftsland** muss sich vielleicht jemand anderes um Aufgaben kümmern, die Sami bisher übernommen hat.\n\nNicht immer ist der Fortgang so freiwillig: Manche Menschen fliehen, weil Krieg oder politische Verfolgung sie bedrohen.\n\n**Jetzt du:** Angenommen, Sami schickt nach dem Umzug jeden Monat Geld an seinen Großvater. Jemand sagt: „Er schickt Geld nach Hause, also ist er deswegen fortgegangen.“ Was hältst du von diesem Schluss, und warum?\n\nDu kannst auch erst nachfragen. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Schluss überzeugt mich nicht. Dass er Geld nach Hause schickt, passiert erst nach dem Umzug und ist eher eine Folge der Migration, weil er durch die neue Stelle Geld verdient. Fortgegangen ist er laut Beispiel, weil die Werkstatt geschlossen hat und er am alten Ort nicht mehr in seinem Beruf arbeiten konnte. Es könnte höchstens auch ein Grund gewesen sein, wenn er schon vorher vorhatte, seinen Großvater zu unterstützen, aber das weiß man nur durch das Geld allein nicht.",
+   "coach": [
+    "Genau, dein Urteil stimmt. Du trennst, was **nach** dem Umzug passiert, von dem, was ihn **ausgelöst** hat. Und du lässt richtig offen, dass die Unterstützung des Großvaters ein Motiv gewesen sein könnte, das Geld allein das aber nicht belegt. Solche Zahlungen an Angehörige im Herkunftsland heißen **Rücküberweisungen**.\n\nJetzt wendest du die Unterscheidung selbst auf eine neue Geschichte an, auch auf das Zielland und die Folgen.\n\n**Eine neue Schule für die Geigerin** (beide Länder sind erfunden)\n\nMina möchte später in einem Orchester Geige spielen. Die einzige Musikschule in ihrer Gegend schließt ihre Klasse für Fortgeschrittene. Mina könnte dort nur noch Unterricht für Anfänger bekommen. Eine Schule im Nachbarland nimmt sie in ihre Orchesterklasse auf. Dort lebt auch ihre Tante, bei der sie wohnen kann. Mina zieht zu ihr.\n\nBisher hat Mina an ihrer alten Schule mit jüngeren Kindern Geige geübt. Seit ihrem Wegzug fällt diese Übungsstunde aus. An der neuen Schule fehlte dem Orchester eine Geigerin. Mit Mina kann es nun ein Stück einstudieren, für das bisher eine Geigenstimme unbesetzt war.\n\n**a)** Nenne einen Grund für Minas Fortgehen und zwei Gründe für die Wahl des Nachbarlands. Erkläre, warum du sie so zuordnest.\n\n**b)** Erkläre je eine Folge des Umzugs für Menschen im Herkunftsland und im Zielland. Zeige jeweils, wie die Folge zustande kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gründe**\n\n- **Warum sie fortgeht:** Die Klasse für Fortgeschrittene an ihrer Musikschule schließt. In ihrer Gegend gibt es keine andere Musikschule, sie bekäme nur noch Anfängerunterricht und könnte so ihr Ziel, Orchestergeigerin zu werden, schlecht erreichen. Das erklärt, warum sie dort nicht bleiben will, aber noch nicht, wohin sie geht.\n- **Warum ins Nachbarland, Grund 1:** Die Schule dort nimmt sie in die Orchesterklasse auf, also kann sie genau das weiterlernen, was sie braucht.\n- **Grund 2:** Ihre Tante lebt dort und sie kann bei ihr wohnen. Dadurch hat sie eine Unterkunft und jemanden, den sie kennt.\n\nDiese beiden Punkte ordne ich dem Ziel zu, weil sie etwas sind, das es gerade dort gibt.\n\n**b) Folgen**\n\n- **Herkunftsland:** Mina hat bisher mit jüngeren Kindern geübt. Weil sie weg ist, fällt die Übungsstunde aus, und die Kinder bekommen dadurch weniger Hilfe beim Üben. Das ist eine Folge für sie, solange niemand anderes die Stunde übernimmt.\n- **Zielland:** Im Orchester der neuen Schule fehlte eine Geigerin. Weil Mina dazukommt, ist die Stimme besetzt, und die anderen im Orchester können jetzt das Stück einstudieren.\n\nDie Folgen sind keine Gründe für ihren Umzug, zumindest steht nirgends, dass Mina wegen des Orchesterstücks gegangen wäre oder damit die Übungsstunde ausfällt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist dir gut gelungen. **„Gründe und Folgen von Migration unterscheiden“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **Fortgehen und Ziel:** Du hast die geschlossene Fortgeschrittenenklasse als Grund für das Fortgehen benannt, die Orchesterklasse und die Tante als Gründe für das Ziel. Deine Begründung trägt: Das Problem am alten Ort erklärt noch nicht, wohin Mina geht.\n- **Folgen:** Für beide Länder hast du gezeigt, wen es betrifft und wie die Folge zustande kommt. Gut ist auch die Einschränkung „solange niemand anderes die Stunde übernimmt“: Folgen müssen nicht dauerhaft sein.\n- **Gründe und Folgen:** Du hast richtig festgehalten, dass das Orchesterstück und die ausgefallene Übungsstunde nicht als Gründe für den Umzug belegt sind.\n\nAls Nächstes käme **„Regeln für Zuwanderung und Asyl unterscheiden“**: Wer darf unter welchen Voraussetzungen nach Deutschland kommen oder hier Schutz bekommen? Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94efaa81-0265-5e71-9015-4b2be9e42b96",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Gründe und Folgen von Migration unterscheiden“ ist gespeichert. Wenn du wiederkommst, kannst du mit den Regeln für Zuwanderung und Asyl weitermachen. Falls die Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden), starte auf skillpilot.com einfach erneut „Lernen starten“.\n\nBis bald und einen schönen Neujahrstag!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regeln für Zuwanderung und Asyl unterscheiden\n\nDie Leitfrage: **Stimmt der Satz „Wer ein Stellenangebot hat, darf nach Deutschland ziehen“?** Das hängt davon ab, wer kommt und warum.\n\n### Die Regeln (vereinfacht)\n\n| Weg | Voraussetzungen |\n|---|---|\n| **EU-Freizügigkeit** | Wer Bürgerin oder Bürger eines EU-Landes ist, darf zum Arbeiten einreisen und hier leben, ohne Visum und ohne Arbeitserlaubnis. |\n| **Fachkräftevisum** (Menschen von außerhalb der EU) | Stellenangebot, anerkannter Abschluss, genug Geld zum Leben und Zustimmung der Bundesagentur für Arbeit. In der Pflege braucht man für das Visum außerdem die Berufserlaubnis oder deren feste Zusage. Arbeiten als Fachkraft darf man erst mit der Erlaubnis. |\n| **Asyl** (Art. 16a Grundgesetz) | Politische Verfolgung durch den Staat oder eine Macht, die wie ein Staat herrscht. Wer über ein anderes EU-Land einreist, kann sich in der Regel nicht darauf berufen. |\n| **Flüchtlingsschutz** | Man ist außerhalb des Herkunftslands, fürchtet dort aus gutem Grund schwere Verfolgung (z. B. wegen der politischen Überzeugung) und findet keinen wirksamen Schutz. Verfolger kann auch eine unabhängige Gruppe sein. |\n\n### Jetzt du: drei erfundene Fälle\n\n1. **Marek** ist Pole und hat eine Stelle als Elektriker in Kassel angeboten bekommen.\n2. **Amara** kommt aus einem Land außerhalb der EU. Eine Klinik bietet ihr eine Stelle als Pflegefachkraft an. Ihr Abschluss ist anerkannt, ihr Geld reicht und die Bundesagentur hat zugestimmt. Eine Berufserlaubnis oder Zusage dafür hat sie noch nicht.\n3. **Darian** kommt ebenfalls von außerhalb der EU. Wegen seiner kritischen Zeitungsberichte bedroht ihn eine bewaffnete Gruppe, die nicht wie ein Staat herrscht, mit dem Tod. Die Regierung kann ihn nirgends im Land schützen. Er ist direkt nach Deutschland geflogen.\n\n**Prüfe für jede Person: Welche Regel passt, welche Voraussetzungen sind erfüllt oder fehlen, und was folgt daraus?** Bei Darian prüfe Asyl und Flüchtlingsschutz.\n\nFang ruhig mit einem Fall an. Wenn dir etwas unklar ist, frag einfach. Falls du zu diesem Ziel früher schon etwas gelöst hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da95ca7b-49e0-59d8-a85f-d33b11746e8d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Marek:** Hier passt die EU-Freizügigkeit, weil er Pole und damit EU-Bürger ist. Er darf ohne Visum und ohne Arbeitserlaubnis einreisen, hier leben und die Stelle als Elektriker antreten. Das Stellenangebot passt dazu, weil er zum Arbeiten kommt.\n\n**2. Amara:** Hier passt das Fachkräftevisum, weil sie von außerhalb der EU kommt.\n- Erfüllt sind Stellenangebot, anerkannter Abschluss, genug Geld und die Zustimmung der Bundesagentur.\n- Es fehlt die Berufserlaubnis oder deren feste Zusage.\n\nFolge: Sie bekommt das Visum noch nicht, obwohl sie eine Stelle hat. Sie muss zuerst die Erlaubnis oder die Zusage beantragen. Als Pflegefachkraft arbeiten darf sie erst, wenn sie die Erlaubnis wirklich hat, eine Zusage reicht dafür nicht.\n\n**3. Darian:**\n- **Asyl (Art. 16a):** Das passt eher nicht. Er wird zwar wegen seiner kritischen Berichte verfolgt, also politisch, aber die Gruppe ist weder der Staat noch herrscht sie wie ein Staat. Dass er direkt geflogen ist, schadet ihm nicht, reicht aber allein nicht.\n- **Flüchtlingsschutz:** Das passt. Er ist außerhalb seines Landes, hat wegen der Todesdrohung einen guten Grund zur Furcht, der Grund ist seine politische Überzeugung, und die Regierung kann ihn nirgends schützen. Dass der Verfolger eine unabhängige Gruppe ist, geht hier.\n\nFolge: Er kann Flüchtlingsschutz bekommen, aber kein Asyl nach dem Grundgesetz. Ein Stellenangebot braucht er dafür nicht.\n\n**Zur Leitfrage:** Der Satz stimmt so nicht. Bei Amara reicht das Stellenangebot allein nicht, und Darian darf auch ohne Stelle Schutz bekommen. Marek braucht als EU-Bürger kein Visum.",
+   "coach": [
+    "Alle drei Fälle hast du richtig gelöst und sauber begründet. Besonders gut: Bei Amara trennst du zwischen dem Visum (Zusage reicht) und dem Arbeiten als Fachkraft (nur mit Erlaubnis). Bei Darian erkennst du, dass der Verfolger für das Asyl und den Flüchtlingsschutz unterschiedlich zählt.\n\nEine Sache fehlt noch, nämlich **rückwärts prüfen**: Du kennst das Ergebnis und schließt daraus, welche Voraussetzungen erfüllt gewesen sein müssen.\n\n**Neuer erfundener Fall:** Tarek kommt von außerhalb der EU. Er hat **zu Recht** ein Fachkräftevisum für eine Stelle als Pflegefachkraft bekommen. Bekannt ist außerdem, dass er an diesem Tag noch **keine Berufserlaubnis** hatte.\n\n**Was weißt du damit sicher über Tarek, und darf er schon als Pflegefachkraft arbeiten?** Erkläre kurz, wie du darauf schließt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Tarek hat sein Visum **zu Recht** bekommen, also müssen an dem Tag alle Voraussetzungen erfüllt gewesen sein.\n\n1. Er hatte ein Stellenangebot, einen anerkannten Abschluss, genug Geld zum Leben und die Zustimmung der Bundesagentur für Arbeit.\n2. In der Pflege braucht man außerdem die Berufserlaubnis **oder** deren feste Zusage. Die Erlaubnis hatte er nicht, also muss er die **feste Zusage** gehabt haben.\n\n**Arbeiten als Pflegefachkraft** darf er an diesem Tag noch nicht, weil dafür die Erlaubnis selbst nötig ist und die Zusage nicht reicht. Sobald er die Erlaubnis bekommt, darf er.\n\nKurz geprüft: Ohne Zusage hätte ihm beides gefehlt, dann hätte er das Visum nicht zu Recht bekommen können. Das passt also nicht zur Angabe.",
+   "coach": [
+    "**Richtig, das war sauber rückwärts geschlossen.** Vom rechtmäßig erteilten Visum kommst du auf die Voraussetzungen, und weil die Berufserlaubnis fehlte, bleibt nur die feste Zusage. Auch dass er noch nicht als Pflegefachkraft arbeiten darf, stimmt.\n\n**Das Lernziel „Regeln für Zuwanderung und Asyl unterscheiden“ hast du damit gemeistert, und es ist gespeichert.** Du hast die Regeln auf neue Fälle angewendet, Fehlendes erkannt und auch in Gegenrichtung geschlossen.\n\nAls Nächstes käme die Prüfung **„Drei Wege nach Deutschland“** (12 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ae0d099-e7a5-5df9-c77f-bd515ef8ed80",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Wege nach Deutschland\n\nDas ist eine **Prüfung mit höchstens 12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie **in einer vollständigen Abgabe** ab. Vorher prüfe oder bestätige ich nichts und gebe keine Hinweise.\n\n---\n\nEine Schülerzeitung bereitet einen Bericht über drei Menschen vor. Die Geschichten sind erfunden. Die Regeln sind vereinfacht und entsprechen dem Stand von Dezember 2026.\n\n**Nila** ist philippinische Staatsangehörige und Pflegefachkraft. Auf den Philippinen wechselten ihre Dienste so kurzfristig, dass sie keinen Abendkurs besuchen konnte. Deshalb wollte sie fort. Eine deutsche Klinik bot ihr eine Stelle als Pflegefachkraft mit festen Frühdiensten an. Außerdem lebt ihr Bruder in der Nähe der Klinik.\n\nVor ihrem Umzug leitete Nila jeden Samstag im Heimatort einen Erste-Hilfe-Kurs für Jugendliche. Seit ihrem Wegzug ist schon ein Kurstermin ausgefallen, weil niemand die Leitung übernommen hat. Die deutsche Klinik musste wegen Personalmangels mehrere Betten ungenutzt lassen. Sobald Nila als Pflegefachkraft anfängt, reicht das Personal für diese Betten. Nila ist mit einem ordnungsgemäß erteilten Fachkräftevisum eingereist. Ihre Berufserlaubnis ist noch nicht erteilt.\n\n**Luis** ist spanischer Staatsangehöriger. Er möchte für ein ganzes Jahr in Deutschland studieren. Eine staatlich anerkannte Hochschule hat ihm einen Studienplatz angeboten. Einschreiben kann er sich erst nächste Woche. Er ist in Deutschland umfassend krankenversichert. Er erklärt glaubhaft, dass ein Stipendium seinen gesamten Lebensunterhalt deckt. Ein Stipendium ist Geld zur Unterstützung des Studiums. Später möchte er nebenbei in einem Kino arbeiten.\n\n**Dara** ist Journalistin aus einem Modellland außerhalb der EU. Eine bewaffnete Gruppe hält Dara wegen ihrer Berichte für eine politische Gegnerin und droht ihr deshalb mit langer Gefangenschaft. Dara selbst gehört keiner politischen Bewegung an. Die Gruppe handelt unabhängig vom Staat. Die Regierung unterstützt sie nicht und kann Dara nirgends im Land wirksam schützen. Dara fliegt direkt nach Deutschland. Hier lebt ihre Schwester.\n\n### Regeln für die Prüfung\n\n- **Pflegeberuf.** Nach §§ 18 und 18a Aufenthaltsgesetz setzt das Fachkräftevisum in Nilas Fall ein konkretes Angebot für eine qualifizierte Pflegestelle, einen anerkannten Abschluss und eine erteilte oder zugesicherte Berufserlaubnis voraus. Alle übrigen Voraussetzungen sind erfüllt. Die Arbeit als Pflegefachkraft darf erst mit der erteilten Berufserlaubnis der zuständigen Landesbehörde beginnen.\n- **Studium.** Unionsbürger brauchen für die Einreise nach Deutschland kein Visum. Nach Artikel 7 der EU-Freizügigkeitsrichtlinie und §§ 2 und 4 Freizügigkeitsgesetz/EU brauchen sie für ein Studium von mehr als 3 Monaten die Einschreibung an einer staatlich anerkannten oder finanzierten Bildungseinrichtung und umfassenden Krankenversicherungsschutz. Sie müssen glaubhaft machen, dass sie ohne Sozialhilfe leben können. Dafür genügt eine eigene Erklärung oder ein gleichwertiger Weg ihrer Wahl. Einen gesonderten Aufenthaltstitel brauchen sie dafür nicht. Neben dem Studium dürfen sie ohne Arbeitserlaubnis zu denselben Bedingungen wie deutsche Studierende arbeiten.\n- **Asyl.** Artikel 16a Absatz 1 Grundgesetz lautet: „Politisch Verfolgte genießen Asylrecht.“ Für diese Prüfung muss die schwere politische Verfolgung dem Staat oder einer Macht zuzurechnen sein, die wie ein Staat herrscht. Daras Verfolger üben keine solche Herrschaft aus.\n- **Flüchtlingsschutz.** Das ist eine weitere Form des Schutzes. Nach der EU-Anerkennungsverordnung kann ihn erhalten, wer außerhalb des Herkunftslands begründet schwere Verfolgung etwa wegen einer politischen Überzeugung fürchtet und dort keinen wirksamen Schutz findet. Auch unabhängige Gruppen können verfolgen. Ein politischer Verfolgungsgrund liegt auch vor, wenn die Gruppe jemanden wegen einer Überzeugung verfolgt, die sie der Person nur zuschreibt. Weitere Ausschlussgründe liegen bei Dara nicht vor.\n\n### Aufgaben\n\n**A.** Untersuche Nilas Umzug. Unterscheide einen Grund für das Fortgehen von zwei Gründen für die Wahl ihres Ziels. Erkläre dann je eine Folge für Menschen auf den Philippinen und in Deutschland. Zeige bei beiden Folgen, wie sie zustande kommen. Gib zusätzlich an, welche der beiden Folgen schon eingetreten ist und welche noch von etwas abhängt.\n\n**B.** Arbeite vom erteilten Visum aus zurück. Was muss bei Nila über das Stellenangebot, die Anerkennung ihres Abschlusses und die Berufserlaubnis bereits festgestanden haben? Begründe bei der Berufserlaubnis, warum nur eine der beiden Möglichkeiten bleibt. Die Klinik möchte Nila morgen als Pflegefachkraft einsetzen, auch wenn die Berufserlaubnis bis dahin noch nicht erteilt ist. Prüfe den Plan mit den Regeln. Nenne außerdem die Stelle, die über die noch fehlende Erlaubnis entscheidet.\n\n**C.** Luis sagt: „Mit der Zusage der Hochschule und dem Stipendium habe ich schon alle Voraussetzungen für das Studienjahr erfüllt.“ Prüfe seine Aussage anhand jeder Voraussetzung. Erkläre, was sich mit der Einschreibung für seinen Studienaufenthalt ändert. Gib an, ob er schon vor der Einschreibung ohne Visum einreisen darf und ob er für das Studienjahr einen gesonderten Aufenthaltstitel braucht. Erläutere zusätzlich, unter welchen Bedingungen er den Nebenjob im Kino annehmen darf.\n\n**D.** Ein Mitglied der Redaktion meint: „Dara wird von einer unabhängigen Gruppe bedroht. Außerdem ist sie selbst gar keine politische Gegnerin. Damit scheidet jeder Schutz vor Verfolgung aus.“ Beurteile diese Behauptung. Prüfe Asyl und Flüchtlingsschutz getrennt mit den Angaben über die Verfolger, den Grund der Bedrohung und die Möglichkeit, im Herkunftsland Schutz zu finden. Erkläre zusätzlich, welche Bedeutung der Wohnort der Schwester für die Wahl des Ziellands und für die Prüfung des Flüchtlingsschutzes hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Drei Wege nach Deutschland“**\n\n## A. Nilas Umzug\n\n**Grund für das Fortgehen:** Ihre Dienste auf den Philippinen wechselten so kurzfristig, dass sie keinen Abendkurs besuchen konnte.\n\n**Gründe für die Wahl des Ziels:**\n1. Die deutsche Klinik bietet ihr eine Pflegestelle mit festen Frühdiensten an.\n2. Ihr Bruder lebt in der Nähe der Klinik.\n\n**Folge auf den Philippinen (schon eingetreten):** Nila hat jeden Samstag den Erste-Hilfe-Kurs geleitet. Durch ihren Wegzug fehlt die Leitung, und niemand hat sie übernommen. Deshalb ist ein Termin ausgefallen, und die Jugendlichen konnten an diesem Tag nichts lernen.\n\n**Folge in Deutschland (hängt noch von etwas ab):** Wegen Personalmangels stehen Betten leer. Fängt Nila als Pflegefachkraft an, reicht das Personal, und die Betten können für Patientinnen und Patienten genutzt werden. Dafür braucht sie erst die Berufserlaubnis und muss die Arbeit dann auch aufnehmen.\n\n## B. Rückwärts vom Visum\n\nDas Visum wurde ordnungsgemäß erteilt. Also muss schon festgestanden haben:\n- **Stellenangebot:** Es gab ein konkretes Angebot für eine qualifizierte Pflegestelle.\n- **Abschluss:** Er war anerkannt.\n- **Berufserlaubnis:** Sie war **zugesichert**. Verlangt ist „erteilt oder zugesichert“. Erteilt ist sie noch nicht, also bleibt nur die Zusicherung, sonst hätte Nila das Visum nicht ordnungsgemäß bekommen.\n\n**Plan der Klinik:** Er ist nicht zulässig. Ist die Erlaubnis morgen noch nicht erteilt, darf Nila nicht als Pflegefachkraft arbeiten. Visum und Zusicherung reichen für die Einreise, aber nicht für diese Arbeit.\n\n**Zuständig** für die Erlaubnis ist die zuständige Landesbehörde.\n\n## C. Luis\n\nSeine Aussage stimmt **nicht**. Für ein Studium von mehr als 3 Monaten gilt:\n\n| Voraussetzung | Erfüllt? |\n|---|---|\n| Einschreibung an einer staatlich anerkannten oder finanzierten Einrichtung | **Nein, noch nicht.** Die Hochschule ist anerkannt, aber ein Studienplatzangebot ist noch keine Einschreibung. |\n| Umfassende Krankenversicherung | Ja |\n| Glaubhaft, ohne Sozialhilfe leben zu können | Ja, seine glaubhafte Erklärung zum Stipendium genügt. |\n\n**Mit der Einschreibung** ist auch die letzte Voraussetzung erfüllt. Dann hat er für seinen Studienaufenthalt von einem Jahr das Aufenthaltsrecht als Student nach der EU-Freizügigkeit, solange die Bedingungen erfüllt bleiben.\n\n**Einreise:** Er darf schon vor der Einschreibung ohne Visum einreisen, weil er Unionsbürger ist.\n\n**Aufenthaltstitel:** Er braucht für das Studienjahr keinen gesonderten.\n\n**Nebenjob im Kino:** Neben dem Studium darf er ohne Arbeitserlaubnis arbeiten, zu denselben Bedingungen wie deutsche Studierende. Was für diese beim Arbeiten gilt, gilt also auch für ihn.\n\n## D. Dara\n\nDie Behauptung ist **falsch**. Richtig ist nur, dass das Asyl nach dem Grundgesetz scheitert.\n\n**Asyl (Art. 16a):**\n- **Verfolger:** Die bewaffnete Gruppe ist nicht der Staat, herrscht nicht wie ein Staat und wird von der Regierung nicht unterstützt. Die Verfolgung ist also keinem Staat zuzurechnen.\n- **Grund:** Die Gruppe verfolgt Dara aus politischen Gründen, das allein reicht aber nicht.\n- **Schutz im Land:** Die Regierung kann Dara nirgends schützen. Das ändert beim Asyl nichts an der fehlenden staatlichen Verfolgung.\n- **Ergebnis:** kein Asyl, obwohl Dara direkt eingeflogen ist.\n\n**Flüchtlingsschutz:**\n- Dara ist außerhalb des Herkunftslands.\n- **Furcht:** Die Drohung mit langer Gefangenschaft ist eine begründete Furcht vor schwerer Verfolgung.\n- **Verfolger:** Auch unabhängige Gruppen zählen.\n- **Grund:** Die Gruppe hält Dara wegen der Berichte für eine politische Gegnerin. Eine nur zugeschriebene Überzeugung genügt, Dara muss keiner Bewegung angehören.\n- **Schutz im Land:** Es gibt nirgends wirksamen Schutz.\n- **Ausschlussgründe:** Es liegen keine vor.\n- **Ergebnis:** Dara kann Flüchtlingsschutz erhalten.\n\n**Wohnort der Schwester:** Er kann erklären, warum Dara gerade **Deutschland** als Ziel gewählt hat (Nähe zur Familie, Unterstützung). Für die Prüfung des Flüchtlingsschutzes spielt er keine Rolle. Dort zählen die Verfolgung, der Grund dafür und der fehlende Schutz im Herkunftsland. Die Schwester begründet keinen Schutz und schließt ihn auch nicht aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Nilas Umzug** | 3 / 3 | Grund fürs Fortgehen und Gründe fürs Ziel klar getrennt. Beide Folgen mit ihrem Zustandekommen erklärt und richtig als eingetreten bzw. noch offen eingeordnet. |\n| **B. Rückwärts vom Visum** | 3 / 3 | Alle drei Voraussetzungen erschlossen, die Zusicherung per Ausschluss begründet, den Klinikplan abgelehnt und die Landesbehörde genannt. |\n| **C. Luis** | 3 / 3 | Jede Voraussetzung geprüft, Studienplatzangebot und Einschreibung unterschieden, Einreise, Aufenthaltstitel und Nebenjob richtig beantwortet. |\n| **D. Dara** | 3 / 3 | Asyl und Flüchtlingsschutz sauber getrennt, die zugeschriebene Überzeugung richtig bewertet und die Rolle der Schwester eingeordnet. |\n\n**Im Vergleich zur Musterlösung** stimmt dein Ergebnis überall überein. Zwei Feinheiten kannst du mitnehmen:\n- **Zu A:** Die festen Frühdienste sind auch deshalb ein Grund, weil Nila so ihre Abende planen kann. Das knüpft an den Grund für ihr Fortgehen an.\n- **Zu D:** Dass Dara keiner Bewegung angehört, heißt noch nicht, dass sie keine politische Überzeugung hat. Die Behauptung der Redaktion setzt beides gleich.\n\nAls Nächstes käme das Lernziel **„Teilhabe in einer vielfältigen Gesellschaft beurteilen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+      "expectedStateVersion": 40,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81bcd9cf-aee8-5cb4-b9f4-7e25e1b359db",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b41b5a4-e16c-526b-904c-635a47e19f2d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 16.3
+   }
+  }
+ ]
+}

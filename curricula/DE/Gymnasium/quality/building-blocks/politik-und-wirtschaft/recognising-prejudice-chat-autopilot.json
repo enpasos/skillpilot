@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "8a477f66-2587-588f-b7a5-88d9770c1aa4",
+ "label": "recognising-prejudice",
+ "title": "Vorurteile erkennen",
+ "taskId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+ "contentSha256": "sha256:5804189e941408865137f9883a6d8e41c5a2be0788ab7f62ab0908be9348fd96",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+   "chosenBy": "backend",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+     "completed": true,
+     "turn": 44,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "370219e2-fb56-53ed-8353-8fd565954419",
+     "completed": true,
+     "turn": 49,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 9,
+   "stoppedAtGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cecbf77d86fd002baa992034a6698090d39aa9f021ab16c5fdf3f14592a26b6c",
+    "rubricRevision": "sha256:218aed3a6576509e95e298fb5a9e4ed2944003181fa57c408d51316769cf930f",
+    "fingerprint": "sha256:72deb79358d6fff042a52ca3609ba4bc0c7a9c2c92d420ebc3d2665befad4b68",
+    "passedAt": "2027-01-01T11:26:56.900948Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 50,
+   "taskCoverage": 1,
+   "handedInTurn": 51,
+   "evaluatedInTurn": 51,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 51,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 51,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cecbf77d86fd002baa992034a6698090d39aa9f021ab16c5fdf3f14592a26b6c",
+    "rubricRevision": "sha256:218aed3a6576509e95e298fb5a9e4ed2944003181fa57c408d51316769cf930f",
+    "fingerprint": "sha256:72deb79358d6fff042a52ca3609ba4bc0c7a9c2c92d420ebc3d2665befad4b68",
+    "passedAt": "2027-01-01T11:26:56.900948Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+   "toTitle": "Einen Konflikt untersuchen und friedlich regeln",
+   "to": {
+    "block": "resolving-disputes-peacefully",
+    "unitId": "3c273a9b-de48-5dd9-9bf6-ca7cc26dad19"
+   },
+   "turn": 51,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "370219e2-fb56-53ed-8353-8fd565954419",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:24:55.244Z",
+   "endedAt": "2027-01-01T11:25:37.096Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:25:37.911Z",
+   "endedAt": "2027-01-01T11:27:03.378Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad": "Vorurteil und Diskriminierung unterscheiden",
+  "370219e2-fb56-53ed-8353-8fd565954419": "Toleranz und ihre Grenze begründen",
+  "7a05e6f6-b68b-5504-918d-8e92f647d946": "Der Aufnahmeabend im Jugendzentrum",
+  "54774c59-82ea-5f4f-a498-90b7502bd707": "Einen Konflikt untersuchen und friedlich regeln",
+  "302ef6f8-22e6-584c-88c5-e220bdca13a2": "Ein Abend in der Tischlerei am Mühlenweg",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.5526,
+  "learnerUsd": 0.103,
+  "totalUsd": 0.6556
+ },
+ "startedAt": "2027-01-01T11:24:55.244Z",
+ "finishedAt": "2027-01-01T11:27:03.378Z",
+ "transcript": [
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Neles drei Rollen**\n\n| Rolle | Wer erwartet was? | Grund |\n|---|---|---|\n| Auszubildende | Die Meisterin will, dass Nele alle, die am Schrank gearbeitet haben, einzeln mit Namen vorstellt. | Jede Person soll Anerkennung bekommen. |\n| Freundin | Ben will, dass sein Name nicht genannt wird. | Nach seinem letzten Auftritt wurde lange über einen Versprecher geredet. |\n| Sprecherin | Die Azubis wollen, dass sie genau erklärt, welche Teile sie selbst gebaut haben. | Gäste halten ihre Arbeit oft für die der Meisterin. |\n\n- **Widerspruch:** Die Erwartungen der Meisterin und von Ben widersprechen sich. Ben hat die Türen gebaut, also müsste Nele ihn nennen und gleichzeitig nicht nennen.\n- **Die dritte Erwartung:** Sie passt zur Meisterin, weil Nele Namen nennen und dazu die Teile erklären kann. Sie passt auch zu Ben, weil sie sagen kann, dass die Türen von den Azubis stammen, ohne seinen Namen zu nennen.\n- **Versprechen:** Nele hat nur Ben schon etwas zugesagt.\n\n**B. Rat und Plan**\n\nDer Rat ist zu einfach. Dass alle die Arbeit gewürdigt sehen wollen, heißt nicht, dass alle namentlich genannt werden wollen. Wenn Nele nur der Meisterin folgt, bricht sie ihr Versprechen und Ben wird bloßgestellt.\n\n**Gespräch vorher:**\n1. Nele sagt Ben, dass die Meisterin alle nennen möchte. Sie fragt, ob er bei seinem Wunsch bleibt und ob sie den Grund weitersagen darf.\n2. Dann spricht sie mit der Meisterin: Eine Person möchte nicht genannt werden. Den Grund erzählt sie nur, wenn Ben einverstanden ist. Sie schlägt vor, dass die Meisterin ihm persönlich dankt.\n3. Sie sagt der Gruppe, dass sie die Arbeit der Azubis genau erklärt, aber nicht jedes Teil mit einem Namen verbindet. So fällt Ben nicht als Einziger auf.\n\n**Vorstellung:** „Am Schrank haben gearbeitet: … (alle, die einverstanden sind). Die Türen und die anderen Teile, die von Auszubildenden stammen, zeige ich Ihnen jetzt. Diese Arbeit ist nicht von der Meisterin.“ Dabei zeigt sie auf jedes Teil.\n\n**Abwägung (Verlässlichkeit):** Für den Plan spricht, dass Ben sich auf Neles Zusage verlassen können muss. Dagegen spricht, dass es nicht ganz fair ist, wenn alle anderen Anerkennung mit Namen bekommen und er nicht, und dass die Meisterin etwas anderes wollte. Ich entscheide mich trotzdem für den Plan, weil Ben selbst auf die Nennung verzichtet. Seine Arbeit wird weiter gewürdigt, und die Bloßstellung wäre für ihn schlimmer.\n\n**Bedingung für eine Änderung:** Wenn Ben von sich aus sagt, dass er doch genannt werden möchte, zum Beispiel weil er nicht selbst reden muss, nenne ich ihn mit den Türen.\n\n**C. Die Anzeigen**\n\n- **1966:** Männer werden für den Möbelbau angesprochen („junge Männer für den Möbelbau“), Frauen für die Beratung („Junge Frauen suchen wir für die Beratung“).\n- **2026:** Beide Aufgaben stehen allen offen: „Ausbildung im Möbelbau oder in der Kundenberatung für Menschen aller Geschlechter.“\n- **Wer die Plätze bekam:** Das lässt sich daraus nicht ablesen. Eine Anzeige zeigt nur, wen der Betrieb ansprechen wollte, nicht, wer sich beworben hat oder genommen wurde.\n- **Fähigkeit in der Beratung 2026:** gutes Zuhören.\n\n**D. Die Empfehlung der Lehrkräfte**\n\n- **Aus der Anzeige:** Sie mussten entnehmen, dass „Menschen aller Geschlechter“ für beide Ausbildungen gilt, also für den Möbelbau *oder* die Beratung.\n- **Gesetz:** Die Anzeige darf niemanden wegen des Geschlechts benachteiligen. Deshalb könnte die Tischlerei sie offen formuliert haben. Die Lehrkräfte lesen, dass beides allen offensteht, und empfehlen es eher Mädchen wie Jungen.\n- **Werkstatttage:** Dort erleben sie regelmäßig Frauen im Möbelbau und Männer in der Beratung. Das kann alte Vorstellungen verändern, weil sie sehen, dass es funktioniert und normal ist.\n- **Behauptung:** Sie ist nicht bewiesen. Die Anzeige zeigt nur, was 2026 dort steht, aber nicht, warum die Lehrkräfte so denken. Dass man sich bewerben *darf*, ist auch noch nicht dasselbe wie eine Empfehlung. Die Werkstatttage oder andere Erfahrungen können ebenfalls gewirkt haben. Das Gesetz kann ein Grund sein, aber nicht nachweisbar der einzige.\n- **Frage an die Lehrkräfte:** „Was hat Sie dazu gebracht, beide Ausbildungen Mädchen und Jungen zu empfehlen, und haben Sie früher anders geraten?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Rollen und Erwartungen | 3/3 | Du hast alle drei Erwartungen mit Grund zugeordnet, den Widerspruch an den Türen erklärt, die Vereinbarkeit mit beiden gezeigt und das Versprechen an Ben genannt. |\n| **B** Rat und Plan | 3/3 | Du hast den Rat geprüft, einen umsetzbaren Plan entwickelt, Verlässlichkeit gegen Fairness abgewogen und eine klare Bedingung genannt. |\n| **C** Stellenanzeigen | 3/3 | Du hast den Wandel mit beiden Anzeigen belegt, Ansprache und tatsächliche Besetzung getrennt und das gute Zuhören genannt. |\n| **D** Empfehlung der Lehrkräfte | 3/3 | Du hast beide Wege erklärt, über das Gesetz und über die Werkstatttage, begründet, warum die Behauptung nicht bewiesen ist, und eine passende Frage gestellt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Dort wird die Meisterin ausdrücklich um eine Ausnahme gebeten, und der Plan gilt, wenn sie zustimmt. Dein Plan wäre noch stärker, wenn er auch sagt, was Nele tut, falls die Meisterin ablehnt. Als andere Möglichkeit nennt die Lösung, die ganze Gruppe gemeinsam zu würdigen. Dann fällt niemand durch einen fehlenden Namen auf.\n- **D:** Die Lösung ergänzt, dass die Lehrkräfte durch die Werkstatttage stärker darauf achten könnten, was jemand gut kann, statt auf das Geschlecht.\n\nAls Nächstes wäre **„Vorurteil und Diskriminierung unterscheiden“** dran. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 18.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vorurteil und Diskriminierung unterscheiden\n\nEs geht darum, was jemand über andere **denkt**, was er dann **tut**, was das für die betroffene Person bedeutet und was dagegen helfen kann. Dazu eine kurze Szene:\n\n> Mira möchte beim Schultheater mitspielen. Als sie sich zum Vorspielen anmeldet, sieht Tom ihre Jacke mit dem Zeichen der Laufgruppe. Er denkt: „Wer in der Laufgruppe ist, hat sowieso nie Zeit für unsere Proben.“ Dann streicht er ihren Namen von der Liste.\n>\n> Im letzten Jahr hatte ein Läufer oft bei den Proben gefehlt. Wann Mira trainiert, hat Tom nie gefragt. Tatsächlich trainiert sie dienstags, und geprobt wird donnerstags.\n\n**Deine erste Idee:** Was läuft hier in Toms Kopf schief, und ab wann wird daraus ein Problem mit echten Folgen für Mira?\n\nDu musst die Fachbegriffe noch nicht sicher kennen. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Und falls du an diesem Thema schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "370219e2-fb56-53ed-8353-8fd565954419"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "In Toms Kopf läuft schief, dass er Mira wegen der Jacke einfach in eine Gruppe steckt und von dem einen Läufer im letzten Jahr auf alle schließt, ohne sie zu fragen. Echte Folgen hat das ab dem Moment, wo er ihren Namen streicht, weil er dann nicht mehr nur etwas denkt, sondern sie deswegen benachteiligt und sie nicht mitspielen kann.",
+   "coach": [
+    "Genau, das trifft den Kern. Dein erster Teil beschreibt ein **Vorurteil**: ein ungeprüftes Urteil über eine ganze Gruppe, das Tom auf Mira überträgt. Der zweite beschreibt **Diskriminierung**: Sie wird deswegen ohne sachlichen Grund benachteiligt. Wichtig ist auch dein Hinweis, dass er sie nicht gefragt hat.\n\nJetzt ein neuer Fall, bei dem es auch um die Folgen und um Abhilfe geht.\n\n**Ein Rätsel für die Schülerzeitung**\n\n> Die Schülerzeitung einer erfundenen Schule bekommt Rätsel von verschiedenen Klassen. Vor dem Druck prüft eine Person jedes Rätsel und seine Lösung.\n>\n> Im letzten Heft enthielt ein Rätsel aus der Klasse Linde einen Fehler. Seitdem denkt Redakteurin Nele: „Die aus der Linde arbeiten alle schlampig.“ Sie verlangt, dass bei Rätseln aus dieser Klasse eine weitere Person die Lösung prüft.\n>\n> Ben aus der Linde reicht ein Rätsel ein. Die erste Prüfung ergibt, dass alles stimmt. Für die zusätzliche Prüfung findet sich vor dem Druck niemand. Bens Rätsel erscheint deshalb nicht. Er schreibt Nele: „Ich habe lange daran gearbeitet. Wenn ihr mir sowieso nicht vertraut, schicke ich euch kein Rätsel mehr.“\n\n**a)** Benenne Neles Vorurteil und die Handlung, durch die sie Ben diskriminiert. Erkläre den Unterschied.\n\n**b)** Erkläre anhand des Berichts, was Ben durch die zusätzliche Prüfung verliert. Erkläre mit seiner Nachricht, wie sich die Behandlung auf seine weitere Mitarbeit auswirken könnte.\n\n**c)** Nele sagt: „Ich wollte doch nur Fehler im Heft verhindern.“ Erkläre, warum ihr Ziel sinnvoll ist und ihre Regel Ben trotzdem benachteiligt. Welche faire Prüfregel hätte es ermöglicht, Bens Rätsel rechtzeitig zu drucken, und warum?\n\n**d)** Stell dir vor, du liest nur Bens Nachricht. Könntest du allein daraus sicher schließen, dass er wegen seiner Klasse benachteiligt wurde? Begründe und nenne eine Frage, mit der du das herausfinden könntest.\n\nSchreib in deinen eigenen Worten, Stichpunkte mit kurzer Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Neles Vorurteil ist der Gedanke „Die aus der Linde arbeiten alle schlampig“. Sie schließt von einem einzigen fehlerhaften Rätsel auf die ganze Klasse, also auch auf Ben. Diskriminierend ist ihre Handlung: Sie verlangt nur für Rätsel aus der Linde eine zweite Prüfung, sodass Bens Rätsel nicht erscheint. Der Unterschied ist, dass das Vorurteil nur in ihrem Kopf bzw. ihre Meinung ist, während die Diskriminierung eine Handlung ist, die jemanden ohne sachlichen Grund schlechter behandelt.\n\n**b)** Ben verliert die Veröffentlichung seines Rätsels, obwohl die erste Prüfung ergeben hat, dass alles stimmt. Damit war auch seine lange Arbeit für dieses Heft umsonst. Seine Nachricht zeigt, dass er sich nicht vertraut fühlt und nichts mehr schicken will. Es könnte also sein, dass er bei der Zeitung nicht mehr mitmacht, und vielleicht auch andere aus der Linde, wenn sie davon erfahren (das ist aber nur eine Vermutung).\n\n**c)** Das Ziel ist sinnvoll, weil Fehler die Leser ärgern und die Zeitung dann unzuverlässig wirkt. Die Regel benachteiligt Ben trotzdem, weil sie nicht an seinem Rätsel anknüpft, sondern nur an seiner Klasse. Er hat eine Hürde mehr als die anderen, und an der scheitert er. \nFaire Regel: Jedes Rätsel aus jeder Klasse wird gleich geprüft, nämlich von einer Person, so wie es sonst üblich ist. Bens Rätsel hatte diese Prüfung bestanden und wäre rechtzeitig gedruckt worden. Wenn man zwei Prüfungen will, müssten sie für alle gelten und man müsste vorher genug Prüfer und eine Frist einplanen. Sonst fallen wieder Rätsel raus.\n\n**d)** Nein, allein aus der Nachricht kann man das nicht sicher schließen. Er schreibt nur, dass man ihm nicht vertraut und dass er lange gearbeitet hat. Von seiner Klasse steht da nichts, und es könnte auch sein, dass sein Rätsel aus Platzmangel nicht gedruckt wurde oder einen Fehler hatte. Ich würde Nele oder die Redaktion fragen: „Warum wurde Bens Rätsel nicht gedruckt, und gilt die zusätzliche Prüfung auch für Rätsel aus anderen Klassen?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Vorurteil und Diskriminierung unterscheiden“ hast du damit erreicht, und es ist gespeichert.**\n\n- **Unterschied:** Du hast Neles Urteil über die ganze Klasse klar von ihrer Handlung gegenüber Ben getrennt.\n- **Folgen:** Besonders gut war, dass du zwischen dem Sicheren (sein Rätsel erscheint nicht) und dem nur Möglichen (er oder andere machen nicht mehr mit) unterschieden hast.\n- **Abhilfe:** Deine Regel „gleiche Prüfung für alle“ setzt genau an der Benachteiligung an. Richtig ist auch, dass zwei Prüfungen für alle genug Prüfer und Zeit bräuchten.\n- **Vorsichtig schließen:** Du hast erkannt, dass Bens Nachricht allein den Grund nicht belegt, und passend nachgefragt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit **„Toleranz und ihre Grenze begründen“** weiter.\n\nIst es okay, wenn wir so weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Ergebnis zu „Vorurteil und Diskriminierung“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54774c59-82ea-5f4f-a498-90b7502bd707"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "8a477f66-2587-588f-b7a5-88d9770c1aa4",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 23,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "370219e2-fb56-53ed-8353-8fd565954419",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Toleranz und ihre Grenze begründen\n\nMuss man alles hinnehmen, nur weil andere anderer Meinung sind? Dazu ein Fall:\n\nDeine Klasse überlegt, ob beim nächsten Ausflug die Handys in den Taschen bleiben sollen. **Luis** ist dafür, weil er unterwegs reden und spielen möchte. **Aylin** ist dagegen, weil sie Fotos machen und mit ihren Freundinnen eine eigene Route auf der Karte suchen will. In der Klassenrunde haben alle das gleiche Recht, ihre Meinung vorzutragen.\n\nAls Aylin spricht, klatschen einige so laut, dass niemand sie versteht. Sobald sie wieder anfängt, klatschen sie erneut. Luis sagt: „Die zeigen eben, dass sie dagegen sind. Das muss Aylin tolerieren.“\n\n**Was denkst du: Hat Luis recht? Was muss hier wer aushalten, und wo ist die Grenze?**\n\nEin erster Gedanke reicht, er muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54774c59-82ea-5f4f-a498-90b7502bd707"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "370219e2-fb56-53ed-8353-8fd565954419",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Luis hat nicht recht: Aylin und die anderen müssen aushalten, dass jemand eine andere Meinung hat und sie auch zeigt. Die Grenze ist aber da, wo das Klatschen Aylin am Reden hindert, denn dann wird ihr gleiches Recht, ihre Meinung vorzutragen, verletzt.",
+   "coach": [
+    "Ja, das trifft den Kern. Du unterscheidest zwischen dem **Widerspruch**, den man aushalten muss, und dem **Übertönen**, das Aylins gleiches Recht zu reden verletzt. Genau diese Grenze hast du selbst begründet.\n\nJetzt probier das an einem neuen Fall aus:\n\n**Welche Bilder dürfen in die Ausstellung?**\n\nEine Fotogruppe bereitet eine Ausstellung über den Schulalltag vor. Für die Ausstellung haben alle folgende Regeln vereinbart:\n\n- Jedes Mitglied darf selbst entscheiden, welchen Stil es für seine Bilder wählt.\n- Wer auf einem Foto erkennbar ist, hat das Recht, die Ausstellung dieses Fotos abzulehnen.\n\nFinn zeigt seine Fotos in Schwarzweiß. Paula findet sie düster und möchte lieber eine Ausstellung in leuchtenden Farben. Finn hält dagegen, dass man auf seinen Bildern die Gesichtsausdrücke besonders gut erkennt.\n\nAuf einem Foto ist Paula deutlich zu erkennen. Sie hat Finn vor der Ausstellung gesagt, dass sie dieses Bild nicht öffentlich zeigen möchte. Finn hängt es trotzdem auf. Er sagt: „Gerade dieses Gesicht zeigt, wie anstrengend eine Prüfung sein kann. Du solltest meine Kunst tolerieren.“\n\n**a)** Erkläre, was Paula an Finns Arbeit tolerieren sollte und wie sie trotzdem ihre eigene Ansicht vertreten kann.\n\n**b)** Prüfe Finns Begründung für das Aufhängen des Fotos. Erkläre, was er mit dem Bild erreichen möchte und welches Recht er dabei verletzt. Begründe, was die Fotogruppe tun sollte.\n\n**c)** Verändere eine Angabe des Falls so, dass die Gruppe dasselbe Foto hängen lassen könnte, obwohl Paula Schwarzweißbilder weiterhin düster findet. Begründe deine Änderung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Paula sollte aushalten, dass Finn für seine Bilder Schwarzweiß wählt, auch wenn sie das düster findet. Laut Regel darf jedes Mitglied seinen Stil selbst entscheiden. Sie muss es aber nicht schön finden. Sie kann offen sagen, dass ihr Farben besser gefallen und warum, mit Finn darüber diskutieren und ihre eigenen Bilder bunt gestalten. Sie darf nur nicht verhindern, dass er seine Schwarzweißbilder zeigt.\n\n**b)** Finn möchte mit dem Bild zeigen, wie anstrengend eine Prüfung sein kann. Das ist ein nachvollziehbares Ziel. Paula ist aber deutlich erkennbar und hat vorher gesagt, dass sie das Bild nicht öffentlich zeigen möchte. Damit verletzt Finn ihr Recht, die Ausstellung dieses Fotos abzulehnen. Toleranz für seinen Stil heißt nicht, dass Paula das hinnehmen muss, denn es geht hier nicht um Geschmack, sondern um ihr Recht. Die Gruppe sollte das Foto abhängen. Finn kann sein Ziel trotzdem erreichen, zum Beispiel mit einem Foto von jemandem, der zustimmt.\n\n**c)** Änderung: Paula stimmt vor der Ausstellung zu, dass genau dieses Foto gezeigt wird, findet Schwarzweiß aber weiterhin düster. Dann wird ihr Recht nicht verletzt, weil sie es nicht ablehnt. Dass ihr der Stil nicht gefällt, reicht zum Abhängen nicht, weil Finn den Stil selbst wählen darf.\n\nKurz geprüft: Bei a) und c) geht es beim Stil um etwas, das man aushalten muss, bei b) um eine Grenze, weil ein vereinbartes Recht betroffen ist. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Toleranz und ihre Grenze begründen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Du trennst klar zwischen Aushalten und Gutfinden: Finn darf seinen Stil wählen, Paula darf trotzdem widersprechen und Farben bevorzugen.\n- **b)** Du würdigst Finns Ziel und zeigst, warum es die Verletzung von Paulas Recht nicht rechtfertigt. Dass er sein Ziel auch mit einer zustimmenden Person erreichen kann, ist ein starkes Argument.\n- **c)** Du änderst genau die entscheidende Angabe, nämlich Paulas Zustimmung. Ihr Geschmacksurteil bleibt gleich, aber es wird kein Recht mehr verletzt.\n\nAls Nächstes käme **„Der Aufnahmeabend im Jugendzentrum“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfe bearbeitest und einmal vollständig abgibst. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "370219e2-fb56-53ed-8353-8fd565954419",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "370219e2-fb56-53ed-8353-8fd565954419",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Aufnahmeabend im Jugendzentrum\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nIm erfundenen Jugendzentrum Klanghaus können Jugendliche eigene Texte im Tonstudio aufnehmen. Wer angemeldet ist und sich an die Hausregeln hält, hat das gleiche Recht auf Teilnahme. Auf der Anmeldeliste stehen die Namen und die Jugendtreffs, aus denen die Gäste kommen.\n\n**Am Eingang**\n\nBeim letzten Aufnahmeabend versteckten einige Gäste vom Treff am Kanal die Mikrofonkabel. Malik war damals nicht dabei.\n\nHeute steht Malik vom Treff am Kanal auf der Liste. Er wartet ruhig und hält alle Hausregeln ein. Jana vom Eingangsteam liest den Namen seines Treffs und sagt: „Von denen kommt immer Ärger.“ Nur deshalb verweigert sie ihm den Eintritt. Die anderen angemeldeten Gäste dürfen hinein.\n\n**Nach dem Abend**\n\nMalik schreibt einem Freund: „Ich musste mit meinem fertigen Text wieder nach Hause. Vor allen anderen stand ich da, als hätte ich etwas angestellt.“\n\nAuf der Anmeldeliste für den nächsten Abend fehlt sein Name. Warum, weiß das Team nicht.\n\n**Der Protest**\n\nEinige Jugendliche tragen im Klanghaus Schilder mit der Aufschrift „Wir wollen ein anderes Eingangsteam“. Sie möchten verhindern, dass sich der Vorfall wiederholt. Bisher hat die Leitung ihnen kein Gespräch angeboten.\n\nSpäter stellen sie sich vor den einzigen Ausgang des Büros. Die Leiterin will gehen. Trotz ihrer Bitte machen sie den Weg erst frei, als sie ihnen ein Gespräch verspricht.\n\nDie Hausregeln schützen das Recht aller, die Arbeit des Teams zu kritisieren. Alle haben auch das Recht, einen Raum jederzeit zu verlassen.\n\n---\n\n**A.** Untersuche die Szene am Eingang. Benenne das Vorurteil und die Diskriminierung. Erkläre an Malik, worin der Unterschied besteht. Prüfe dabei, ob der Vorfall mit den Kabeln die Abweisung rechtfertigt. Nenne außerdem eine Angabe, mit der Jana vor ihrer Entscheidung hätte prüfen können, ob Malik selbst damals beteiligt war.\n\n**B.** Erkläre eine unmittelbare Folge der Abweisung für Malik und beschreibe mit seinen Worten, wie er die Behandlung erlebt hat. Gehe dann vom fehlenden Namen auf der nächsten Liste aus. Erkläre in zwei Schritten, wie die Abweisung dazu geführt haben könnte. Begründe, warum dieser Zusammenhang noch nicht sicher ist. Nenne eine andere mögliche Erklärung für den fehlenden Namen.\n\n**C.** Das Klanghaus will weitere solche Abweisungen verhindern. Es kann zunächst nur einen der beiden Vorschläge umsetzen.\n\n- **Vorschlag Rot** streicht die Namen der Jugendtreffs von der Liste. Das Eingangsteam kennt manche Gäste und ihre Treffs aber schon persönlich.\n- **Vorschlag Blau** lässt jede Abweisung sofort von einem zweiten Teammitglied prüfen. Dieses sieht dieselbe Liste und hört die Begründung der ersten Person.\n\nErkläre für jeden Vorschlag, wie er helfen kann und welche Schwäche er hat. Entscheide, welcher Vorschlag zuerst umgesetzt werden sollte. Begründe, welcher Vorteil oder welche Schwäche für deine Entscheidung schwerer wiegt. Leite aus einer Folge der Abweisung für Malik eine konkrete Hilfe ab und erkläre, wie sie ihm hilft.\n\n**D.** Ein Jugendlicher sagt: „Wer tolerant ist, muss beide Formen unseres Protests hinnehmen.“ Beurteile die Aussage. Erkläre für die Schilder und für das Versperren des Ausgangs jeweils, was die Jugendlichen erreichen können und welches Recht dabei wichtig ist. Wäge den stärksten Grund für das Versperren des Ausgangs gegen das Recht der Leiterin ab. Begründe, wo die Grenze der Toleranz liegt. Nenne eine Möglichkeit, wie die Jugendlichen weiter Druck machen können, ohne diese Grenze zu überschreiten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Szene am Eingang**\n\nDas **Vorurteil** ist Janas Satz „Von denen kommt immer Ärger“. Sie urteilt über alle vom Treff am Kanal, ohne den Einzelnen zu prüfen. Die **Diskriminierung** ist, dass sie Malik deshalb den Eintritt verweigert, während die anderen angemeldeten Gäste hineindürfen.\n\nMalik, der Unterschied ist: Ein Vorurteil ist eine vorschnelle Meinung im Kopf oder in Worten. Diskriminierung ist eine Handlung, durch die jemand wegen seiner Gruppe benachteiligt wird. Du hast dich angemeldet und alle Regeln eingehalten, also hattest du das gleiche Recht auf Teilnahme.\n\nDer Vorfall mit den Kabeln rechtfertigt die Abweisung nicht. Es waren einige Gäste vom Treff, nicht alle, und Malik war damals nicht dabei.\n\nPrüfen können hätte Jana das zum Beispiel mit der Teilnehmerliste vom letzten Aufnahmeabend: Steht Maliks Name darauf oder nicht?\n\n**B. Folgen für Malik**\n\nEine unmittelbare Folge ist, dass er seinen fertigen Text nicht aufnehmen konnte und wieder nach Hause musste. Aus seiner Sicht: „Ich stand vor allen da, als hätte ich etwas angestellt, obwohl ich nichts gemacht habe.“ Er hat sich also bloßgestellt und zu Unrecht verdächtigt gefühlt.\n\nMöglicher Weg zum fehlenden Namen:\n1. Malik wurde vor allen abgewiesen und hat sich bloßgestellt gefühlt.\n2. Deshalb befürchtet er, dass ihm das wieder passiert, und meldet sich nicht mehr an.\n\nSicher ist das nicht, weil das Team den Grund nicht kennt und Malik in seiner Nachricht nichts darüber schreibt, ob er wiederkommen will. Eine andere Erklärung wäre, dass er an dem Abend schon etwas anderes vorhat, zum Beispiel Training.\n\n**C. Die zwei Vorschläge**\n\n**Rot:** Wenn die Treffs nicht auf der Liste stehen, kann das Team Gäste nicht so leicht nach ihrem Treff einsortieren. Die Schwäche ist, dass das Team manche Gäste und ihre Treffs persönlich kennt. Das Vorurteil kann dann trotzdem wirken.\n\n**Blau:** Eine zweite Person kann sofort nachfragen, welche Regel der Gast denn verletzt hat, und die Abweisung stoppen, bevor er gehen muss. Die Schwäche ist, dass sie dieselbe Liste sieht und nur die Begründung der ersten Person hört. Wenn sie dasselbe Vorurteil hat oder einfach der Kollegin glaubt, bestätigt sie den Fehler.\n\n**Entscheidung: Zuerst Blau.** Rot hilft bei bekannten Gästen gar nicht, und gerade dann bleibt die Abweisung ungeprüft. Blau greift bei jeder Abweisung. Dieser Vorteil wiegt für mich schwerer als die Gefahr, dass die zweite Person einfach zustimmt. Bei Malik wäre die Begründung nur der Treff gewesen, und das kann man als Regelverstoß schlecht verteidigen.\n\n**Hilfe für Malik:** Weil er seinen Text nicht aufnehmen konnte, sollte die Leitung ihm einen eigenen, festen Studiotermin anbieten und ihn persönlich einladen. So kann er die Aufnahme nachholen und merkt, dass er willkommen ist.\n\n**D. Der Protest**\n\nDie Aussage stimmt nicht. Man muss nicht beide Formen hinnehmen.\n\n**Schilder:** Damit können die Jugendlichen zeigen, dass sie die Abweisung falsch finden, Aufmerksamkeit bekommen und vielleicht ein Gespräch erreichen. Wichtig ist das Recht aller, die Arbeit des Teams zu kritisieren. Das muss man tolerieren, auch wenn das Eingangsteam die Forderung unfair findet.\n\n**Ausgang versperren:** Damit können sie ein Gespräch erzwingen, und sie haben ja auch eines versprochen bekommen. Wichtig ist hier das Recht der Leiterin, den Raum jederzeit zu verlassen.\n\nDer stärkste Grund für das Versperren ist, dass die Leitung bisher kein Gespräch angeboten hat und sich so eine Diskriminierung wiederholen könnte. Das ist ein ernstes Anliegen. Trotzdem wiegt das Recht der Leiterin hier schwerer: Sie wird gegen ihren Willen festgehalten, obwohl sie darum bittet, gehen zu dürfen. Ein gutes Ziel erlaubt nicht, anderen ihr Recht zu nehmen, und es gibt noch andere Wege. Die Grenze der Toleranz liegt also dort, wo der Protest nicht mehr nur Meinung zeigt, sondern andere zu etwas zwingt und ihre Rechte verletzt.\n\n**Weiter Druck machen** können sie zum Beispiel mit einer Unterschriftenliste, in der sie ein Gespräch mit einem Terminvorschlag fordern, und sie der Leitung übergeben. Dabei bleiben alle frei zu gehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Der Aufnahmeabend im Jugendzentrum“ ist nach meiner Einschätzung gemeistert und gespeichert. Sehr starke Arbeit!\n\n**A. Die Szene am Eingang (3/3)**\nDu trennst Janas pauschales Urteil klar von der Handlung, Malik abzuweisen. Du zeigst auch, warum die Kabel das nicht rechtfertigen: Es waren nur einige Gäste, und Malik war nicht dabei. Die Liste vom letzten Abend ist ein passender Weg zur Prüfung. Die Musterlösung nennt außerdem die Nachfrage beim damaligen Team.\n\n**B. Folgen für Malik (3/3)**\nDu nennst die unmittelbare Folge, belegst sein Erleben und erklärst den Weg zum fehlenden Namen in zwei Schritten. Du lässt offen, ob es wirklich so war, und nennst eine andere Erklärung. In der Musterlösung kommt noch hinzu, dass die Behandlung Malik in seiner **Würde** treffen kann, also in seinem Anspruch, genauso viel wert zu sein wie alle anderen.\n\n**C. Die zwei Vorschläge (3/3)**\nBeide Vorschläge haben bei dir Nutzen und Schwäche, deine Wahl ist abgewogen, und der Ersatztermin passt genau zu Maliks Folge. Auch **Rot zuerst** wäre vertretbar gewesen: Bei unbekannten Gästen wird der Treff dann gar nicht erst sichtbar, während sich zwei Personen mit derselben Liste in ihrem Vorurteil bestärken könnten.\n\n**D. Der Protest (3/3)**\nDu unterscheidest sauber zwischen Kritik, die man aushalten muss, und Zwang, der die Rechte der Leiterin verletzt. Besonders gut: Du nimmst das Anliegen der Jugendlichen ernst, bevor du es abwägst. Dein Vorschlag mit der Unterschriftenliste lässt allen die Freiheit zu gehen.\n\nAls Nächstes käme **„Einen Konflikt untersuchen und friedlich regeln“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a05e6f6-b68b-5504-918d-8e92f647d946",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54774c59-82ea-5f4f-a498-90b7502bd707",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 12.9
+   }
+  }
+ ]
+}

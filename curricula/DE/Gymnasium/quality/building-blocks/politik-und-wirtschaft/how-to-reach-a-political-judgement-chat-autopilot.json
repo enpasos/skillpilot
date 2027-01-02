@@ -1,0 +1,859 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "6b132949-f260-5120-b699-3f1870aac6b3",
+ "label": "how-to-reach-a-political-judgement",
+ "title": "Wie man politisch urteilt",
+ "taskId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+ "contentSha256": "sha256:683dfde691163e7a7751accbb14ea13f23aa9813fd98b10354a514071c5fcffa",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:32dee33d61827dd32557626bf4bb45a74e08322f50c7231004c9959f8da97bbb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "representing-interests",
+   "getting-involved",
+   "the-media-as-watchdogs",
+   "when-democracy-comes-under-attack",
+   "how-to-reach-a-political-judgement",
+   "poverty-in-a-wealthy-country",
+   "what-makes-a-distribution-fair",
+   "why-people-leave-home",
+   "living-together-in-a-diverse-society",
+   "globalisation-in-everyday-life",
+   "taking-climate-action-together",
+   "why-european-countries-came-together",
+   "who-decides-in-the-eu",
+   "how-the-eu-changes-everyday-life",
+   "choices-for-the-eu-s-future",
+   "how-a-dispute-turns-into-war",
+   "what-the-united-nations-can-do",
+   "germany-and-its-partners",
+   "finding-a-way-to-peace"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 192,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-10/autopilot/walk-autopilot-transcript-192.json",
+   "finalSha256": "sha256:755abe89051acc39693b001f818713e5164d2cb1ce157c8e092417117954dec1",
+   "sha256": "sha256:6849d0714a7511d57d33550fba9ca3ac16abd52e6240e5a5db7fc1aeccd2a962",
+   "bytes": 770344,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 43,
+   "firstGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+   "chosenBy": "backend",
+   "startedInTurn": 42
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+     "completed": true,
+     "turn": 45,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+     "completed": true,
+     "turn": 50,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 46,
+   "conversation": 9,
+   "stoppedAtGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 47,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:27428d3a1d1c226ef86784a44b07db9b4df39da1a66e0c15060ce320fa3f0227",
+    "rubricRevision": "sha256:cada0ff4b1781b4d469e6b32e389f630fee37347323cd9548d67bdb6e60f5770",
+    "fingerprint": "sha256:4da02a9b5d1233a5578fd650df8ac1f6970c1bb2e8c1503bf3a08d7a7a090f39",
+    "passedAt": "2027-01-01T11:29:39.272498Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 51,
+   "taskCoverage": 1,
+   "handedInTurn": 52,
+   "evaluatedInTurn": 52,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 52,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 52,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:27428d3a1d1c226ef86784a44b07db9b4df39da1a66e0c15060ce320fa3f0227",
+    "rubricRevision": "sha256:cada0ff4b1781b4d469e6b32e389f630fee37347323cd9548d67bdb6e60f5770",
+    "fingerprint": "sha256:4da02a9b5d1233a5578fd650df8ac1f6970c1bb2e8c1503bf3a08d7a7a090f39",
+    "passedAt": "2027-01-01T11:29:39.272498Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+   "toTitle": "Soziale Ungleichheit an Merkmalen erkennen",
+   "to": {
+    "block": "poverty-in-a-wealthy-country",
+    "unitId": "f2fae044-5697-5f98-9da4-8cf977f30b9f"
+   },
+   "turn": 52,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 42,
+   "goalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:27:08.147Z",
+   "endedAt": "2027-01-01T11:28:02.679Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:28:03.356Z",
+   "endedAt": "2027-01-01T11:29:46.086Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "71298797-aec5-5477-99c8-52d659d50bcc": "Ein politisches Urteil begründen",
+  "6111bcf4-4417-5fbf8-162d-167a8eb6d729": "In einer Debatte auf Einwände antworten",
+  "12ac64d1-ee49-5579-b25d-91da586eb83f": "Wählen ab $16$ auch bei der Bundestagswahl?",
+  "59de72d7-f4b2-5fd9-8633-7b48b35ade24": "Soziale Ungleichheit an Merkmalen erkennen",
+  "0dc8216e-d76f-5261-aee1-319d27d95ae8": "Eine Bühne für alle vor der Wahl in Windhafen",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.6296,
+  "learnerUsd": 0.1245,
+  "totalUsd": 0.7541
+ },
+ "startedAt": "2027-01-01T11:27:08.147Z",
+ "finishedAt": "2027-01-01T11:29:46.086Z",
+ "transcript": [
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n**K:** Die Kritik ist scharf („Skandal“), aber sie richtet sich gegen eine Sachentscheidung, nämlich die Kosten der Konzerthalle. Kritik an der Politik ist in einer Demokratie erlaubt und wichtig. Das Ziel, ein Baustopp, wird mit Unterschriften verfolgt, also friedlich und offen. Andere können dagegenhalten, und niemand wird bedroht oder ausgeschlossen.\n\n**L:** Die Gruppe behauptet, als Einzige „alle anständigen Leute“ zu vertreten. Wer anderer Meinung ist, gilt damit als unanständig. Die Stadtspitze wird pauschal als korrupt dargestellt („unter einer Decke“ mit den Baufirmen), ohne Beleg. Das ist ein Gegensatz „wahres Volk gegen korrupte Elite“ und wirkt populistisch.\n\n**Behauptung des Lesers:** Sie stimmt so nicht. L ist problematisch, weil der Alleinvertretungsanspruch anderen die Berechtigung abspricht. Daraus folgt aber noch nicht, dass die Gruppe die Demokratie, Wahlen oder Grundrechte abschaffen will. Eine öffentliche Nachzählung zu verlangen ist ein erlaubtes Mittel, um eine Wahl zu kontrollieren. Für ein extremistisches Ziel fehlt also ein Beleg.\n\n**Reaktion auf das Ergebnis:** Die Gruppe hat die Niederlage nach der Prüfung anerkannt. Das zeigt, dass sie in diesem Fall das Wahlverfahren und die Mehrheitsentscheidung akzeptiert hat.\n\n**B.**\n**M:** Das ist Rassismus. Menschen werden nach der Hautfarbe eingeteilt und als weniger wert angesehen, so als stünden ihnen nicht dieselben Rechte zu. Die Forderung greift die Gleichheit aller Bürger an, besonders die allgemeine und gleiche Wahl, und auch die Menschenwürde.\n\n**N:** Das ist Antisemitismus in Form einer Verschwörungserzählung. Jüdinnen und Juden werden als einheitliche Gruppe dargestellt, die heimlich und böswillig Macht ausübt. Einzelne Menschen mit eigenen Meinungen kommen in diesem Bild nicht vor.\n\n**Vereinsmitglied:** Es will die Kandidatin ausschließen, weil sie Jüdin ist, also nicht wegen ihres Programms oder Verhaltens. Das ist antisemitisch. Durch die Blockade soll sie nicht auf die Bühne kommen. Dann kann sie ihre Positionen nicht vorstellen, nicht mit den anderen diskutieren und hat im Wahlkampf schlechtere Chancen. Das Publikum kann sie auch nicht hören.\n\n**Überprüfung von N:** Alle Fragen kommen in eine Trommel, und eine Schülerin zieht sie vor den Augen des Publikums.\n\n**C.**\n**Vermutung:** Die Kandidatin sorgt sich vermutlich um ihre Sicherheit und hat Angst, blockiert oder angefeindet zu werden. Dafür spricht, dass mehrere Personen angekündigt haben, sich an der Blockade zu beteiligen. Die Erklärung des Vorstands zeigt zwar, dass der Verein dagegen ist, hält diese Personen aber nicht unbedingt davon ab, trotzdem zu kommen.\n\n**Antwort auf N:** „Das stimmt nicht. Die Fragen werden vor aller Augen von einer Schülerin aus einer Trommel gezogen, jeder kann zuschauen. Jüdinnen und Juden steuern hier nichts heimlich. Sie pauschal so zu beschuldigen, ist antisemitisch. Sie haben dasselbe Recht mitzumachen wie alle anderen.“\n\n**Hilfe:** Menschen aus dem Publikum könnten ihr anbieten, sie am Eingang zu treffen und gemeinsam mit ihr hineinzugehen, in Absprache mit ihr und der Polizei und ohne selbst jemanden wegzudrängen. Dann ist sie nicht allein und sieht, dass viele ihre Teilnahme wollen. Vielleicht kommt sie dann doch, sicher ist das aber nicht.\n\n**D.**\n**Polizei sichert den Zugang:**\n- Wirkung: Sie wirkt direkt gegen die Blockade, noch am Veranstaltungstag. Die Kandidatin kann bis zur Bühne begleitet werden. Ihre Sorge kann dadurch kleiner werden.\n- Rechtsstaat: Das darf die Polizei laut Fall. Andere Gäste werden nicht ausgeschlossen. Eingeschränkt werden nur die, die blockieren wollen, und ein Recht, andere zu versperren, gibt es nicht.\n\n**Ganzen Verein verbieten:**\n- Wirkung: Der Verein würde aufgelöst. Die Personen könnten aber trotzdem blockieren. Außerdem fiele vermutlich die Veranstaltung weg, zu der alle Listen eingeladen sind.\n- Rechtsstaat: Nach Art. 9 Abs. 2 muss sich die *Vereinigung* gegen die verfassungsmäßige Ordnung richten. Belegt ist nur der Aufruf eines Mitglieds über sein privates Konto. Dass sich weitere beteiligen wollen, wird dem Verein nicht automatisch zugerechnet, denn es gibt keine Angabe, dass er das organisiert oder unterstützt. Der Vorstand hat sofort widersprochen, das Losverfahren erklärt und die Polizei um Hilfe gebeten. Weitere Hinweise gibt es nicht. Die Voraussetzungen sind also nicht erfüllt. Ein Verbot würde außerdem die Vereinigungsfreiheit aller anderen Mitglieder stark einschränken. Nach § 3 Vereinsgesetz dürfte man ihn auch erst nach einer förmlichen Anordnung als verboten behandeln.\n\n**Entscheidung:** Der Schutz der politischen Beteiligung ist sehr wichtig, er lässt sich hier aber mit der Polizei erreichen, ohne den Verein zu treffen. Vertretbar ist nach diesen Angaben nur die Sicherung durch die Polizei, das Verbot nicht. Gegen das Mitglied könnte man getrennt vorgehen.\n\n**Zuständig** für ein Vereinsverbot wäre hier die zuständige Landesbehörde, weil der Verein nur in einem Bundesland organisiert und tätig ist (meistens ist das wohl das Innenministerium des Landes).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was dich hier überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du trennst die scharfe Kritik von K, den Alleinvertretungsanspruch von L und die Frage nach Extremismus. Du erklärst, warum die Nachzählung ein erlaubtes Kontrollmittel ist, und nennst die Anerkennung des Ergebnisses. |\n| **B** | 3 / 3 | Du erkennst Rassismus und Antisemitismus, erklärst das Menschenbild und die Folgen der Blockade und nennst das öffentliche Ziehen der Fragen. |\n| **C** | 3 / 3 | Du kennzeichnest die Sorge als Vermutung und belegst sie. Deine Antwort auf N ist überprüfbar, und deine Hilfe ist konkret, ohne zu viel zu versprechen. |\n| **D** | 3 / 3 | Du prüfst bei beiden Maßnahmen Wirkung und Recht. Entscheidend: Der Aufruf eines Mitglieds ist nicht automatisch dem Verein zuzurechnen. |\n\n**Vergleich mit der Musterlösung:** Du kommst zum selben Ergebnis: Polizeischutz ja, Vereinsverbot nein. Zwei Punkte kannst du in künftigen Antworten noch deutlicher machen. Dafür gab es keinen Abzug:\n\n- **Zu M:** Die Musterlösung sagt ausdrücklich, dass die Forderung ein **extremistisches Ziel** verfolgt, weil sie Menschen das gleiche Wahlrecht nehmen will. Das ist der klare Gegensatz zu L.\n- **Zu D:** Für das Verbot müsste ein **kämpferisch-aggressives** Vorgehen den Verein selbst prägen. Diese Formulierung macht deine richtige Begründung noch schärfer.\n\nAls Nächstes käme das Lernziel **„Ein politisches Urteil begründen“**.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0dc8216e-d76f-5261-aee1-319d27d95ae8",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein politisches Urteil begründen\n\nEs geht darum, bei einer Streitfrage nicht nur „dafür“ oder „dagegen“ zu sagen, sondern so zu begründen, dass auch jemand mit anderer Meinung deinen Gedankengang prüfen kann.\n\n**Ein Beispiel:** An der erfundenen Kranichschule sollen die Handys in der großen Pause in der Tasche bleiben. In einer Probewoche sprachen zur Pausenmitte 47 von 80 beobachteten Jugendlichen miteinander, vorher waren es 31. Gleichzeitig wurden aber neue Sitzgruppen aufgestellt.\n\nEin gutes Urteil trennt zwei Fragen:\n\n- **Sachurteil: Was bewirkt die Regel?** Es waren 16 Jugendliche mehr im Gespräch. Ob das am Handyverbot oder an den neuen Bänken lag, lässt sich so nicht sagen.\n- **Werturteil: Was ist dir wichtiger?** Dein Maßstab könnte *Teilhabe* sein (alle sollen leichter dazugehören) oder *Freiheit* (jeder bestimmt selbst über seine Pause).\n\nDazu kommen ein **ernsthaftes Gegenargument** und das, was **noch offen** ist oder dein Urteil ändern könnte.\n\n**Jetzt du:** Würdest du dem Schülerrat die Regel empfehlen? Schreib in ein paar Sätzen, was dafür oder dagegen spricht und woran du das misst. Es muss noch nicht perfekt sein. Wenn du lieber erst etwas nachfragen möchtest, ist das auch gut."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6111bcf4-4417-5fbf8-162d-167a8eb6d729"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde dem Schülerrat empfehlen, die Regel erst mal nur befristet weiter zu testen. Mein Maßstab ist Teilhabe: Wenn weniger aufs Handy schauen, kommt man vielleicht leichter ins Gespräch, und in der Probewoche waren es 47 von 80 statt 31 (ca. 59 % statt 39 %, falls vorher auch 80 beobachtet wurden). Dagegen spricht, dass die Pause freie Zeit ist und jeder selbst entscheiden sollte, auch weil manche vielleicht übers Handy mit Freunden schreiben oder kurz Ruhe brauchen. Offen ist, ob es an der Regel oder an den neuen Sitzgruppen lag. Das könnte man prüfen, indem die Bänke stehen bleiben und eine Woche lang Handys wieder erlaubt sind. Wenn dann genauso viele miteinander reden, würde ich die Regel nicht mehr empfehlen.",
+   "coach": [
+    "Das ist ein gelungenes Urteil:\n\n- **Klare Empfehlung mit Maßstab:** befristet weiter testen, gemessen an der Teilhabe.\n- **Vorsicht bei den Zahlen:** Deine Einschränkung bei den Prozenten war berechtigt. Ich hatte nicht dazugesagt, dass es beide Male dieselben 80 Jugendlichen waren. Damit stimmen deine rund 59 % und 39 %.\n- **Guter Prüfvorschlag:** Mit Bänken, aber wieder mit Handys, erfährst du mehr darüber, was die Regel selbst bewirkt. Du sagst auch, welches Ergebnis dein Urteil ändern würde.\n\n**Das kann noch stärker werden:** Du nennst die Freiheit als Gegengrund, erklärst aber noch nicht, *warum* die Teilhabe trotzdem schwerer wiegt. Genau dieses Abwägen macht aus zwei Argumenten ein begründetes Urteil.\n\nProbier das jetzt an einem neuen Fall, ganz selbstständig:\n\n### Wem hilft der letzte Bus?\n\nIn der erfundenen Gemeinde Lindenort fährt der letzte Bus vom Bahnhof in die Dörfer um 20:10 Uhr. Der Gemeinderat kann diese Fahrt auf 21:10 Uhr verschieben. Für eine zusätzliche Fahrt fehlt das Geld.\n\nDie Gemeinde hat die spätere Abfahrt eine Woche lang erprobt. Das Busunternehmen hat in beiden Wochen von Montag bis Freitag alle Fahrgäste der jeweils letzten Fahrt gezählt. Wer an mehreren Tagen mitfuhr, wurde jedes Mal gezählt.\n\n| Modelldaten | Fahrten einzelner Fahrgäste in der Woche |\n|---|---|\n| Bisherige Abfahrt | 86 |\n| Spätere Abfahrt | 121 |\n\nIn der Versuchswoche fand abends ein Filmfest am Bahnhof statt. Es endete täglich um 21:00 Uhr.\n\nEine Auszubildende schreibt dem Rat: „Mein Zug kommt um 20:05 Uhr an. Mit dem späteren Bus warte ich über eine Stunde statt weniger Minuten.“ Ein Jugendtrainer schreibt: „Unser Training endet um 20:45 Uhr direkt am Bahnhof. Mit dem späteren Bus kommen Jugendliche aus den Dörfern auch ohne Abholung nach Hause.“\n\n**a)** Berechne den Unterschied zwischen den beiden Wochen. Erkläre, warum du daraus nicht ablesen kannst, wie viele verschiedene Menschen den Bus zusätzlich genutzt haben.\n\n**b)** Ein Ratsmitglied sagt: „Wir wissen jetzt, dass die spätere Abfahrt auch im übrigen Jahr mehr Fahrgäste bringt.“ Prüfe die Aussage. Beschreibe einen Vergleich, der darüber besser Auskunft gäbe.\n\n**c)** Soll der Rat die Fahrt verschieben? Formuliere ein Sachurteil zu den Folgen für beide Gruppen. Nenne dann deinen Maßstab, wäge einen Grund dafür und einen dagegen ab und entscheide. Gib an, welches neue Ergebnis dein Urteil ändern könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Unterschied**\n\n121 − 86 = 35 Fahrten mehr. 35 : 86 ≈ 0,41, also rund 41 % mehr. Pro Tag sind das bei 5 Tagen 24,2 statt 17,2, also 7 mehr. Probe: 7 · 5 = 35.\n\nWie viele verschiedene Menschen zusätzlich gefahren sind, sieht man nicht, weil Fahrten gezählt wurden. Wer jeden Tag mitfährt, zählt fünfmal. Die 35 könnten zum Beispiel 7 Personen an jedem Tag sein oder 35 Personen, die je einmal gefahren sind. Außerdem ist 35 nur der Saldo: Manche Bisherigen sind vielleicht weggeblieben und andere neu dazugekommen.\n\n**b) Aussage des Ratsmitglieds**\n\nDas kann man so nicht wissen. Es war nur eine Woche, und gleichzeitig fand das Filmfest statt, das um 21:00 Uhr endete, also passend zum Bus um 21:10 Uhr. Ein Teil der zusätzlichen Fahrten oder sogar alle könnten daher kommen.\n\nBesser wäre ein Vergleich über mehrere normale Wochen ohne Fest, zum Beispiel abwechselnd vier Wochen mit 20:10 Uhr und vier Wochen mit 21:10 Uhr. Ferien sollten dabei nicht nur auf eine der beiden Zeiten fallen, und das Training sollte in beiden gleich stattfinden. Gezählt würde wie bisher, zusätzlich könnte man fragen, wer wegen der Uhrzeit nicht mehr oder neu mitfährt. Auch dann weiß man noch nicht sicher, wie es in anderen Jahreszeiten ist.\n\n**c) Urteil**\n\n*Sachurteil:* Für Zugreisende wie die Auszubildende wird es schlechter: Bei Ankunft um 20:05 Uhr wartet sie 65 statt 5 Minuten. Für die Jugendlichen aus dem Training wird es besser: Um 20:10 Uhr läuft das Training noch, um 21:10 Uhr erreichen sie den Bus mit 25 Minuten Wartezeit. Wie viele Menschen jeweils betroffen sind, ist nicht bekannt, auch nicht, an wie vielen Tagen Training ist.\n\n*Maßstab:* Möglichst viele sollen abends überhaupt sicher nach Hause kommen können, besonders wenn sie keine andere Möglichkeit haben.\n\n*Dafür:* Die Jugendlichen kommen mit dem frühen Bus nach dem Training gar nicht heim und sind auf Abholung angewiesen, die nicht jede Familie leisten kann.\n\n*Dagegen:* Die Auszubildende verliert eine Stunde, vielleicht an jedem Arbeitstag, und hat dann weniger Zeit zum Erholen.\n\n*Abwägung und Entscheidung:* Für mich wiegt das „gar nicht nach Hause kommen“ schwerer als das „später nach Hause kommen“, weil die Auszubildende trotz Wartezeit noch ankommt. Deshalb würde ich die Fahrt verschieben, aber erst befristet, zum Beispiel für die Trainingssaison, und dabei wie in b) zählen. Am Bahnhof sollte es möglichst einen warmen Warteplatz geben, falls das ohne große Kosten geht.\n\n*Was mein Urteil ändern könnte:* Wenn sich zeigt, dass kaum Jugendliche den späten Bus nutzen (etwa weil das Training nur selten ist oder sie trotzdem abgeholt werden), aber viele Pendler regelmäßig warten oder deshalb nicht mehr mitfahren, wäre ich für 20:10 Uhr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das war stark. „Ein politisches Urteil begründen“ ist damit aus meiner Sicht gemeistert und gespeichert.** 🎉\n\n- **a)** Deine Rechnung stimmt. Du hast Fahrten sauber von Personen unterschieden, und dein Hinweis, dass 35 nur der Saldo ist, geht über die Aufgabe hinaus.\n- **b)** Du hast erkannt, warum das Filmfest das Ergebnis verzerren kann, und einen passenden Vergleich entworfen.\n- **c)** Du belegst die Folgen für beide Gruppen, nennst deinen Maßstab und erklärst, *warum* „gar nicht heimkommen“ schwerer wiegt als „später heimkommen“. Genau dieses Abwägen hatte vorhin noch gefehlt.\n\n**Ein Feinschliff:** „Möglichst viele“ fragt nach Anzahlen, die du nicht kennst. Deine Abwägung stützt sich vor allem darauf, wie dringend jemand den Bus braucht. So könntest du den Maßstab auch gleich formulieren: „Vorrang hat, wer sonst keinen Heimweg hat.“\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Thema „In einer Debatte auf Einwände antworten“.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Bus-Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71298797-aec5-5477-99c8-52d659d50bcc",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg beim politischen Urteil ist gespeichert.\n\nWenn du weitermachen willst und seit dem Start mehr als 24 Stunden vergangen sind, wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“. Bis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist gerade **1 Lernkarte** fällig. Übe sie in der Lernkarten-Ansicht und sag mir danach Bescheid, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59de72d7-f4b2-5fd9-8633-7b48b35ade24"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "6b132949-f260-5120-b699-3f1870aac6b3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 26,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt und bewertet. Wir können mit dem Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: In einer Debatte auf Einwände antworten\n\nEine gute Antwort auf einen Einwand hat drei Schritte. Als Beispiel: Die Schülerzeitung will die Sitzungen des Schülerrats live übertragen. Redakteur Ben sagt: „Dann können auch alle zuhören, die nach der Schule gleich zum Bus müssen.“\n\n1. **Fair wiedergeben:** Sag den Grund in eigenen Worten, und zwar so, dass Ben zustimmen würde: „Dir ist wichtig, dass auch die mitverfolgen können, die nicht dableiben können.“\n2. **Sachlich antworten:** Was spricht für das Argument, was dagegen? „Das wäre für die Buskinder ein Vorteil. Wenn die ganze Schule zuhört, trauen sich aber vielleicht manche weniger, unfertige Ideen zu äußern.“\n3. **Die Streitweise getrennt prüfen:** Wird nur scharf gestritten, oder wird jemandem das Recht genommen, mitzureden? „Deine Idee ist eine Katastrophe!“ ist hart, aber erlaubt. „Wer dagegen ist, darf nicht mehr reden!“ verletzt eine demokratische Streitregel.\n\nWie gut ein Argument ist und wie fair jemand streitet, sind also zwei verschiedene Fragen. Auch ein höflich formuliertes Redeverbot bleibt unfair.\n\n**Wie geht es dir damit?** Du kannst nachfragen, wenn etwas unklar ist. Oder du probierst es gleich selbst in einem kleinen Planspiel, in dem ein Jugendrat über eine offene Fahrradwerkstatt streitet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "59de72d7-f4b2-5fd9-8633-7b48b35ade24"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das mit den zwei Fragen leuchtet mir ein, also dass man das Argument und die Streitweise getrennt anschaut. Ich probiere gleich das Planspiel mit der Fahrradwerkstatt.",
+   "coach": [
+    "**Wer spricht im Jugendrat für die offene Werkstatt?**\n\nDu spielst eine Wahl und die anschließende Entscheidung im Jugendrat der erfundenen Stadt Steinbach durch. In diesem Planspiel übernimmst du nacheinander zwei Rollen. Alle Zahlen sind Modelldaten.\n\n**Die Wahl.** Für einen letzten Sitz im Jugendrat treten zwei Jugendliche an. Es gewinnt, wer mehr Stimmen bekommt. Beide haben bisher je $26$ Stimmen. Nur der Stimmzettel von Kim fehlt. Kim möchte die städtische Werkstatt zum Reparieren von Fahrrädern nutzen. Wegen wechselnder Trainingszeiten kann Kim erst am selben Tag entscheiden, ob es klappt. Kim wählt nach diesem Anliegen.\n\n- Jule möchte die Werkstatt ohne Anmeldung öffnen.\n- David möchte alle Plätze eine Woche vorher fest vergeben.\n\n**Die Entscheidung.** Der Jugendrat darf für die nächsten Monate eines der beiden Verfahren beschließen. Bisher stehen die Stimmen im Rat gleich. Das neu gewählte Mitglied gibt die letzte Stimme ab. Es darf sich durch die Debatte überzeugen lassen.\n\nDie Werkstatt hat $8$ Arbeitsplätze. Beim letzten offenen Nachmittag kamen gleichzeitig $13$ Jugendliche. Wer keinen Platz bekam, musste wieder gehen.\n\nEin Ratsmitglied sagt: „Wir sollten alle Plätze vorher vergeben. Wer aus einem Dorf extra herfährt, soll vor der Abfahrt wissen, ob sich der Weg lohnt.“\n\nDie Vorsitzende erklärt: „Für die letzte Runde hat jedes Mitglied eine Minute. Danach stimmen wir ab.“\n\n**Deine Aufgaben**\n\na) Gib in Kims Rolle den letzten Stimmzettel ab. Begründe die Wahl und gib das Wahlergebnis an.\n\nb) Übernimm die Rolle des neu gewählten Mitglieds. Gib den Einwand des Ratsmitglieds in eigenen Worten wieder. Antworte direkt darauf. Nutze die Erfahrung vom letzten offenen Nachmittag und berücksichtige auch Jugendliche in Kims Lage.\n\nc) Ein Mitglied protestiert: „Die Vorsitzende will uns zum Schweigen bringen!“ Prüfe den Vorwurf. Wie müsste die Vorsitzende ihre Ankündigung ändern, damit der Vorwurf für eine Seite zuträfe?\n\nd) Gib als neues Mitglied deine Stimme für eines der beiden Verfahren ab. Begründe, welcher Grund aus der Debatte für deine Entscheidung ausschlaggebend ist. Was beschließt der Jugendrat damit?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Als Kim stimme ich für **Jule**. Ich weiß wegen meiner Trainingszeiten erst am selben Tag, ob ich kommen kann. Wenn alle Plätze eine Woche vorher fest vergeben sind, komme ich praktisch nie dran.\nErgebnis: Jule 26 + 1 = **27**, David **26**. Jule ist gewählt (zusammen 53 Stimmen).\n\n**b)** Als neues Mitglied:\n„Dir ist wichtig, dass niemand umsonst aus einem Dorf anreist, sondern schon vor der Abfahrt weiß, ob er einen Platz hat. Das ist ein echtes Problem: Beim letzten offenen Nachmittag kamen 13 Leute auf 8 Plätze, also mussten 13 − 8 = 5 wieder gehen. Deine feste Vergabe würde das für alle mit Anmeldung verhindern. Wer aber wie Kim erst am selben Tag weiß, ob es klappt, kann sich nicht eine Woche vorher festlegen und wäre dann oft ausgeschlossen, wenn alle Plätze weg sind. Außerdem bleiben Plätze leer, wenn Angemeldete nicht kommen.“\n\n**c)** Der Vorwurf trifft nicht zu. Die Redezeit ist zwar begrenzt, aber jedes Mitglied hat gleich viel davon und darf vor der Abstimmung sprechen. Niemandem wird das Mitreden genommen.\nEr würde für eine Seite zutreffen, wenn die Vorsitzende z. B. sagt: „In der letzten Runde bekommen nur die Befürworter der offenen Werkstatt eine Minute. Wer für die Anmeldung ist, redet nicht mehr.“ Auch höflich gesagt wäre das unfair.\n\n**d)** Ich stimme für die **offene Werkstatt ohne Anmeldung**. Ausschlaggebend ist für mich, dass bei fester Vergabe eine Woche vorher Jugendliche wie Kim kaum eine Chance hätten. Der Einwand mit dem Anfahrtsweg bleibt aber berechtigt, denn bei der offenen Werkstatt kann man umsonst herfahren, und diesen Nachteil nehme ich in Kauf.\nWeil es vorher im Rat gleich stand, gibt meine Stimme den Ausschlag: Der Jugendrat beschließt für die nächsten Monate die offene Werkstatt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast alle Aufgaben des Planspiels überzeugend gelöst. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **Fair wiedergegeben:** Du hast den Grund für die Anmeldung so formuliert, dass das Ratsmitglied zustimmen könnte, und das Problem dahinter ernst genommen.\n- **Sachlich geantwortet:** Du hast die 5 Abgewiesenen und die Lage von Jugendlichen wie Kim genutzt, um Für und Wider abzuwägen.\n- **Streitweise getrennt geprüft:** Du hast gleiche Redezeit klar von einem Redeverbot für eine Seite unterschieden.\n- **Entschieden:** In d) hast du deinen ausschlaggebenden Grund genannt und offen gesagt, welchen Nachteil du in Kauf nimmst.\n\nAls Nächstes käme eine Prüfungsaufgabe: **„Wählen ab 16 auch bei der Bundestagswahl?“** Dort arbeitest du allein und gibst alles auf einmal ab.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum Planspiel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6111bcf4-4417-5fbf8-162d-167a8eb6d729",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wählen ab $16$ auch bei der Bundestagswahl?\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer vollständigen Abgabe ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\n**Das Wahlalter in Deutschland.** Stand 29. Dezember 2026 gilt für die Bundestagswahl nach Artikel 38 Absatz 2 Grundgesetz: „Wahlberechtigt ist, wer das achtzehnte Lebensjahr vollendet hat […]“. Für eine Absenkung auf $16$ Jahre müsste das Grundgesetz geändert werden. Bei der Europawahl am 9. Juni 2024 durften in Deutschland erstmals auch Jugendliche im Alter von $16$ und $17$ Jahren mitwählen.\n\n**Ein erfundenes Jugendforum.** Die Initiative „Früher mitreden“ fordert in einem offenen Brief an Bundestagsabgeordnete das Wahlrecht ab $16$. Eine Abgeordnete schreibt zurück: „Ihr Brief hat mich bewogen, das Wahlalter beim Jugendforum zur Diskussion zu stellen. Wie ich selbst abstimmen würde, lasse ich offen.“\n\n**Drei Beiträge beim Forum**\n\n- Ria meint: „Es ist völlig verfehlt, uns warten zu lassen! Wir tragen die Folgen heutiger Entscheidungen besonders lange. Deshalb sollten wir früher mitentscheiden.“\n- Paul meint: „Mit $18$ gilt man vor dem Gesetz als erwachsen. Für die Bundestagswahl möchte ich die Volljährigkeit als Maßstab für persönliche Reife beibehalten.“\n- Sina meint: „Sobald jemand gegen die Absenkung spricht, rufen wir so lange dazwischen, bis die Person aufgibt.“\n\n**Eine Untersuchung.** Die Studie „Voting at $16$: Turnout and the quality of vote choice“ erschien 2012 in der Zeitschrift *Electoral Studies*. Sie wertete eine Befragung vor der Europawahl 2009 in Österreich aus. Bei der einzigen Wissensfrage sollten die Befragten Parteien politisch von links bis rechts einordnen. Die Jugendlichen im Alter von $16$ und $17$ Jahren schnitten etwas schwächer ab als andere junge Befragte. Nur beim Vergleich mit der Altersgruppe von $22$ bis $25$ Jahren geben die Daten einen klaren Hinweis auf einen Unterschied bei dieser Frage. Die Partei, die die Jüngsten wählen wollten, passte aber ähnlich gut zu ihren politischen Ansichten wie bei Älteren.\n\n---\n\n**A.** Im Jugendforum steht das Wahlalter auf der Tagesordnung. Erschließe aus der Antwort der Abgeordneten, wie die Initiative das erreicht hat und wie weit ihr Einfluss nachweislich reicht. Unterscheide das eigene Interesse der Jugendlichen von einem möglichen Nutzen für das Gemeinwohl. Begründe diesen Nutzen mit einem ausdrücklich genannten Maßstab. Nenne einen weiteren Weg, auf dem die Initiative zwischen Wahlen öffentlich für ihr Anliegen werben könnte.\n\n**B.** Über der Studie steht in einem Entwurf für die Schülerzeitung: „Bewiesen! Jugendliche im Alter von $16$ und $17$ Jahren würden bei der Bundestagswahl genauso gut informiert abstimmen wie Ältere.“ Prüfe die Überschrift. Erkläre beide Ergebnisse und gib an, bei welchem Altersvergleich die Daten einen klaren Hinweis auf einen Unterschied bei der Wissensfrage geben. Warum belegt die Befragung kein tatsächliches Verhalten bei einer Bundestagswahl? Gib außerdem genau an, welche Aufgabe die Befragten bei der Wissensfrage lösen sollten.\n\n**C.** Wähle eine Rolle für das Jugendforum. Bist du in deiner Rolle für die Absenkung, antworte Paul. Bist du dagegen, antworte Ria. Gib zuerst die Forderung und den wichtigsten Grund der Gegenseite in eigenen Worten wieder. Erkläre dann in direkter Anrede, was für oder gegen diesen Grund spricht. Prüfe anschließend bei allen drei Beiträgen, ob sie eine demokratische Streitregel verletzen. Begründe deine Einschätzung jeweils am Wortlaut. Formuliere für Sina eine Möglichkeit, deutlich zu widersprechen und der anderen Seite trotzdem das Wort zu lassen.\n\n**D.** Soll das Wahlalter bei der Bundestagswahl auf $16$ Jahre sinken? Erkläre als Sachurteil, was sich für die betroffenen Jugendlichen ändern würde und welche weitere Folge für die politische Vertretung ihrer Interessen möglich ist. Formuliere dann ein Werturteil. Nenne deinen Maßstab. Wäge je einen gewichtigen Grund aus dem Material für und gegen die Absenkung ab und erkläre, welcher für deine Entscheidung schwerer wiegt. Nenne eine konkrete neue Auskunft, die dein Urteil ändern könnte, und erkläre, warum. Nenne Artikel und Absatz des Grundgesetzes, in dem das Wahlalter für die Bundestagswahl steht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einfluss der Initiative**\n\nDie Initiative hat einen offenen Brief an Bundestagsabgeordnete geschrieben. Die Abgeordnete sagt, der Brief habe sie „bewogen“, das Wahlalter beim Jugendforum zur Diskussion zu stellen. Nachweislich reicht der Einfluss also nur bis auf die Tagesordnung des Forums. Ob die Abgeordnete für die Absenkung ist, bleibt offen, und beschlossen oder geändert ist damit nichts.\n\n- **Eigenes Interesse:** Die Jugendlichen wollen selbst wählen dürfen und ihre Anliegen stärker berücksichtigt sehen.\n- **Möglicher Nutzen für das Gemeinwohl:** Mein Maßstab ist politische Teilhabe, also dass möglichst viele, die von Entscheidungen betroffen sind, mitwirken können. Wenn auch 16- und 17-Jährige wählen, könnten mehr Sichtweisen in die Politik einfließen, besonders zu langfristigen Folgen.\n- **Weiterer Weg:** Eine angemeldete Kundgebung oder ein Infostand in der Innenstadt.\n\n**B. Die Überschrift**\n\nDie Überschrift ist so nicht haltbar.\n\n- **Ergebnis 1:** Bei der Wissensfrage schnitten die 16- und 17-Jährigen etwas schwächer ab als andere junge Befragte. Einen klaren Hinweis auf einen Unterschied gibt es aber nur im Vergleich mit den 22- bis 25-Jährigen. „Genauso gut informiert“ ist damit nicht belegt. Das Gegenteil für alle Älteren ist aber auch nicht belegt.\n- **Ergebnis 2:** Die Partei, die die Jüngsten wählen wollten, passte ähnlich gut zu ihren Ansichten wie bei Älteren. Das sagt etwas über die Passung der Wahl, nicht über den Wissensstand.\n- **Die Aufgabe bei der Wissensfrage:** Die Befragten sollten Parteien politisch von links bis rechts einordnen. Es war nur diese eine Frage, und sie misst nicht, wie gut jemand insgesamt informiert ist.\n- **Kein Verhalten bei der Bundestagswahl:** Es war eine Befragung vor der Europawahl 2009 in Österreich. Erfragt wurde, was die Leute wählen wollten, nicht was sie dann taten. Außerdem ging es um ein anderes Land und eine andere Wahl.\n\n**C. Jugendforum (meine Rolle: für die Absenkung)**\n\nAn Paul: „Du möchtest, dass man bei der Bundestagswahl erst ab 18 wählt, weil man dann vor dem Gesetz erwachsen ist und das für dich der Maßstab für genügend Reife ist. Für deinen Grund spricht, Paul, dass die Grenze klar ist und für alle gleich gilt und dass Rechte und Verantwortung zusammenpassen. Dagegen spricht, dass die Reife, eine Wahlentscheidung zu treffen, nicht genau am 18. Geburtstag beginnen muss. Bei der Europawahl 2024 durften in Deutschland auch schon 16-Jährige wählen.“\n\nPrüfung der Streitregeln:\n- **Ria:** „völlig verfehlt“ ist scharf, richtet sich aber gegen die Regelung und nimmt niemandem das Wort. Keine Verletzung.\n- **Paul:** Er sagt „Für die Bundestagswahl möchte ich … beibehalten“ und begründet seine Meinung. Keine Verletzung.\n- **Sina:** „so lange dazwischen, bis die Person aufgibt“ soll die Gegenseite am Reden hindern. Das verletzt eine demokratische Streitregel.\n\nBesser für Sina: „Ich halte es für falsch, uns das Wahlrecht zu verweigern. Erklär deinen Grund zu Ende, danach widerspreche ich dir.“\n\n**D. Urteil**\n\n**Sachurteil:** Bei einer Absenkung dürften 16- und 17-Jährige auch bei der Bundestagswahl mitwählen. Dafür müsste das Grundgesetz geändert werden. Möglich ist, dass Parteien dann ihre Interessen stärker beachten, weil sie auch um ihre Stimmen werben. Sicher ist das nicht, denn es ist nur eine kleine Gruppe, und auch in ihr denken nicht alle gleich.\n\n**Werturteil:** Ich bin für die Absenkung. Mein Maßstab ist politische Teilhabe der Betroffenen.\n- **Dafür:** Jugendliche tragen die Folgen heutiger Entscheidungen besonders lange (Ria).\n- **Dagegen:** Die Volljährigkeit ist ein klarer Maßstab für Reife (Paul).\n\nFür mich wiegt der erste Grund schwerer, weil das Wahlrecht die wichtigste Möglichkeit ist, über diese Entscheidungen mitzubestimmen. Bei der Studie passte die Parteiwahl der Jüngsten ähnlich gut zu ihren Ansichten, das spricht aus meiner Sicht nicht dafür, sie auszuschließen.\n\n**Neue Auskunft, die mein Urteil ändern könnte:** Wenn gute Untersuchungen zu Bundestagswahlen in Deutschland zeigen würden, dass die Wahlentscheidung von 16- und 17-Jährigen viel schlechter zu ihren eigenen Ansichten passt als bei Älteren. Dann hätte ich Zweifel, ob das frühere Wählen ihre Interessen wirklich zur Geltung bringt, und Pauls Grund würde für mich mehr wiegen.\n\n**Fundstelle:** Artikel 38 Absatz 2 Grundgesetz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Einfluss | 3 / 3 | Du begrenzt den Einfluss richtig auf die Tagesordnung, trennst Eigeninteresse und Gemeinwohl, nennst deinen Maßstab und einen weiteren Weg. |\n| **B** Studie | 3 / 3 | Du nennst den richtigen Altersvergleich und die Wissensaufgabe und trennst Passung von Wissen sowie Wahlabsicht von tatsächlicher Stimmabgabe. |\n| **C** Forum | 3 / 3 | Du gibst Paul fair wieder, antwortest ihm direkt, begründest alle drei Urteile am Wortlaut und gibst Sina eine gute Alternative. |\n| **D** Urteil | 3 / 3 | Du trennst Sach- und Werturteil, wägst ab, nennst eine passende neue Auskunft und die richtige Fundstelle. |\n\n**Wo du noch schärfer werden kannst** (ohne Punktabzug):\n- **B:** Warum beweist eine passende Partei kein gleiches Wissen? Weil man eine passende Partei auch finden kann, wenn man die anderen schlechter kennt.\n- **C:** Die Europawahl zeigt, dass man das Wahlrecht von der Volljährigkeit trennen *kann*. Diesen Schluss kannst du Paul ausdrücklich entgegenhalten.\n- **D:** Du könntest noch direkter sagen, warum Pauls Grund für dich weniger wiegt, etwa weil ein klarer Stichtag allein noch nicht zeigt, dass er die richtige Reifegrenze ist.\n\n**Vergleich mit der Musterlösung:** Sie kommt auch zur Absenkung, nimmt in A und D aber eine faire Mitsprache zwischen den Generationen als Maßstab. Dein Maßstab Teilhabe ist genauso gut. Auch ein Urteil gegen die Absenkung wäre mit guter Begründung möglich gewesen.\n\nAls Nächstes käme das Thema **„Soziale Ungleichheit an Merkmalen erkennen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+      "expectedStateVersion": 28,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12ac64d1-ee49-5579-b25d-91da586eb83f",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59de72d7-f4b2-5fd9-8633-7b48b35ade24",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 16
+   }
+  }
+ ]
+}

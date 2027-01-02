@@ -1,0 +1,961 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "46b93ae8-0d0d-59c7-b134-096e9891db3d",
+ "label": "what-parties-do",
+ "title": "Wozu es Parteien gibt",
+ "taskId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+ "contentSha256": "sha256:875b135f205c3f00037f8d9285246524470591daf88be2db79663f39f3fab62a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:07b04866c5d646cc8c52d8a1c36cd6ae02c2195c81bac175f94d36b2aa040754",
+   "sha256": "sha256:d04802245b20574e0e72d468736332820ac83e38eb76d4694bd31377fe738a4a",
+   "bytes": 484908,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 72,
+   "firstGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+   "chosenBy": "backend",
+   "startedInTurn": 71
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+     "completed": true,
+     "turn": 74,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+     "completed": true,
+     "turn": 79,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 13,
+   "stoppedAtGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d2d226a9963f3736cc6d8b751bee80e57beedf90e687b5e4d7a919629f99614a",
+    "rubricRevision": "sha256:bd7661e0e620a41ff2715ffed8d959cf56224801a3919b6de1fffd9028721803",
+    "fingerprint": "sha256:f20f3bfe188d78ef6460dff216973d4d78bd49a6fc58d6feefb614a74a014b16",
+    "passedAt": "2027-01-01T11:34:43.304364Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 81,
+   "taskCoverage": 1,
+   "handedInTurn": 82,
+   "evaluatedInTurn": 82,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 82,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 82,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d2d226a9963f3736cc6d8b751bee80e57beedf90e687b5e4d7a919629f99614a",
+    "rubricRevision": "sha256:bd7661e0e620a41ff2715ffed8d959cf56224801a3919b6de1fffd9028721803",
+    "fingerprint": "sha256:f20f3bfe188d78ef6460dff216973d4d78bd49a6fc58d6feefb614a74a014b16",
+    "passedAt": "2027-01-01T11:34:43.304364Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+   "toTitle": "Aufgaben der Verfassungsorgane zuordnen",
+   "to": {
+    "block": "who-does-what-at-federal-level",
+    "unitId": "fa795d27-8efc-5ec1-939e-90599e97ce09"
+   },
+   "turn": 82,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 71,
+   "goalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 81,
+   "goalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 82,
+   "goalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:32:13.393Z",
+   "endedAt": "2027-01-01T11:32:54.956Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:32:55.722Z",
+   "endedAt": "2027-01-01T11:34:50.313Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9506d0f7-7626-5b96-a46e-56473d3a752c": "Aufgaben und Programme von Parteien untersuchen",
+  "ae79bc8c-f44b-5a57-a779-27eb5c6b6623": "Partei, Verband und Initiative unterscheiden",
+  "bb1da5d0-12d8-520f-9d01-631f686e2d6b": "Freie Fahrt und späte Busse im Modellland",
+  "d90f7a32-8a1e-547d-b931-e1a3c78a7fef": "Aufgaben der Verfassungsorgane zuordnen",
+  "ec212e90-41f6-557e-aa94-a00c1b01ede7": "Wahlabend im Studio der Schülerzeitung",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.6485,
+  "learnerUsd": 0.1097,
+  "totalUsd": 0.7582
+ },
+ "startedAt": "2027-01-01T11:32:13.393Z",
+ "finishedAt": "2027-01-01T11:34:50.313Z",
+ "transcript": [
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die drei Vorschläge**\n\n**I. Allgemeine Wahl:** verletzt. Alle dürfen zwar wählen, aber kandidieren darf nur, wer ein Grundstück besitzt. Eingeschränkt ist das **passive Wahlrecht**. Der Grundsatz schützt davor, dass ganze Gruppen, hier Menschen ohne Grundbesitz, vom Wählen oder Gewähltwerden ausgeschlossen werden.\n\n**II. Unmittelbare Wahl:** verletzt. Zwischen die Wählenden und das Parlament treten Wahlleute, die frei entscheiden dürfen. Der Grundsatz schützt davor, dass andere das Wählervotum verändern oder übergehen.\n**Gleiche Wahl:** nach der Beschreibung eingehalten, weil alle gleich viele Stimmen mit gleichem Gewicht haben.\n\n**III. Freie Wahl:** verletzt. Der Betriebsleiter droht mit einem Nachteil und übt so Druck auf die Entscheidung aus. Der Grundsatz schützt davor, durch Zwang oder Drohungen zu einer bestimmten Wahl gedrängt zu werden.\n**Geheime Wahl:** eingehalten, weil niemand erkennen kann, wie die Einzelnen wählen. Die Drohung wirkt trotzdem, weil sie alle gemeinsam trifft.\n\n**B. Hürde und Sitze**\n\nGültige Zweitstimmen: 3500 + 1750 + 1050 + 350 + 210 + 140 = 7000. Davon 5 %: **350**.\n\n- Es nehmen teil: Hafenbogen, Windtor, Kiesweg und Uferlicht (genau 350, also „mindestens 5 %“ erfüllt).\n- Es nehmen nicht teil: Deichblick (210 = 3 %) und Werftplatz (140 = 2 %).\n\nDeichblick und Werftplatz haben zusammen zwar 350 Stimmen, aber die Hürde gilt für jede Partei einzeln. Ihre Stimmen bleiben **gültig** und zählen bei den 7000 für die Berechnung der Hürde mit. Bei der Sitzverteilung werden sie nicht berücksichtigt.\n\nFür die Verteilung: 7000 − 350 = 6650 Stimmen, und 6650 : 38 = 175 Stimmen je Sitz.\n- Hafenbogen: 3500 : 175 = **20**\n- Windtor: 1750 : 175 = **10**\n- Kiesweg: 1050 : 175 = **6**\n- Uferlicht: 350 : 175 = **2**\n\nProbe: 20 + 10 + 6 + 2 = 38. Für mehr als die Hälfte braucht man mindestens **20 Sitze** (die Hälfte sind 19).\n\n**C. Die Meldung**\n\nMit der Erststimme wählt man eine Person im Wahlkreis. Wie viele Sitze die Partei bekommt, richtet sich aber nach den Zweitstimmen. Wahlkreissieger brauchen diese Deckung und werden nach ihrem Erststimmenanteil gereiht.\n\n- Jasmin: 168 : 480 = **35 %**\n- Oskar: 186 : 600 = **31 %**\n\nKiesweg muss in diesem Land durch Zweitstimmen **genau 1 Sitz** haben. Bei 0 Sitzen hätte auch Jasmin keinen bekommen, bei 2 oder mehr wäre auch Oskar eingezogen. Oskar hat zwar mehr Stimmen, aber den kleineren Anteil, deshalb steht er hinter Jasmin.\n\nBei drei Sitzen bekämen zuerst Jasmin und Oskar einen. Den **dritten** bekäme **Nele** als Erste auf der Landesliste.\n\n**D. Die Schlagzeile**\n\n**Erster Satz:** Er stimmt, denn Hafenbogen hat 20 von 38 Sitzen. Die Partei hat 3500 : 7000 = 50 % aller gültigen Zweitstimmen. Weil die 350 Stimmen von Deichblick und Werftplatz bei der Verteilung wegfallen, ist ihr Anteil dort 3500 : 6650 ≈ 52,6 %. Daraus werden 20 Sitze. Ohne die Hürde wären es bei 50 % nur 19 gewesen, also keine Mehrheit.\n\n**Zweiter Satz:** Er stimmt nicht. 3500 : 28 000 = **12,5 %** aller Wahlberechtigten haben Hafenbogen ihre Zweitstimme gegeben.\n\nWahlbeteiligung: 7000 : 28 000 = **25 %**. Nicht gewählt haben 28 000 − 7000 = **21 000** Menschen.\n\nOb eine Mehrheit aller Wahlberechtigten Hafenbogen bevorzugt, lässt sich daraus **nicht erkennen**. Dafür wären mehr als 14 000 Menschen nötig. Belegt sind nur 3500 Stimmen, und was die 21 000 Nichtwählenden wollen, wissen wir nicht. Es wäre also auch falsch zu behaupten, die Mehrheit sei gegen Hafenbogen. Die Sitzmehrheit ist nach den Regeln gültig zustande gekommen, sagt aber wenig über den Rückhalt bei allen Wahlberechtigten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Wahlgrundsätze | 3 / 3 | Alle fünf Grundsätze richtig geprüft, Schutzzwecke erklärt, passives Wahlrecht benannt |\n| **B** Hürde und Sitze | 3 / 3 | Hürde je Partei angewendet, ausgeschiedene Stimmen richtig behandelt, Sitze und Mehrheit korrekt |\n| **C** Wahlkreis | 3 / 3 | Anteile statt Stimmenzahlen verglichen, genau 1 gedeckten Sitz erschlossen, Nele genannt |\n| **D** Schlagzeile | 3 / 3 | Wirkung der Hürde erklärt, 12,5 %, 25 % und 21 000 berechnet, vorsichtig geurteilt |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösung stimmt damit im Ergebnis überein. Bei D zeigt die Musterlösung zusätzlich die beiden Extremfälle, mit denen man „weder belegt noch ausgeschlossen“ beweisen kann:\n- Würden alle 21 000 Nichtwählenden Hafenbogen bevorzugen, wäre das schon mehr als die Hälfte aller 28 000 Wahlberechtigten.\n- Würde niemand von ihnen die Partei bevorzugen, kämen höchstens die 7 000 Wählenden infrage.\n\nAls Nächstes steht **„Aufgaben und Programme von Parteien untersuchen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec212e90-41f6-557e-aa94-a00c1b01ede7",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 16.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben und Programme von Parteien untersuchen\n\nEin Beispiel zum Einstieg: Jona möchte in der Schulband Saxofon spielen. Seine Schule bietet kostenlosen Unterricht an, aber er hat kein Saxofon. Im erfundenen Modellland ist bald Wahl, und zwei Parteien werben um Stimmen:\n\n| Partei | Auszug aus dem Wahlprogramm |\n|---|---|\n| **Liste Birkenhöhe** | „Wir wollen Instrumente zum kostenlosen Ausleihen anschaffen. Auch Kinder, die sich kein Instrument leisten können, sollen mitspielen.“ |\n| **Bündnis Uferweg** | „Wir wollen Musiklehrkräfte an Schulen schicken, die bisher keinen Unterricht am Instrument anbieten. Der Wohnort soll keine Rolle spielen.“ |\n\n**Was meinst du: Worin sind sich die beiden Parteien einig, worin unterscheiden sie sich, und welches Angebot hilft Jona?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast. Das frühere Gespräch kann ich hier nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d90f7a32-8a1e-547d-b931-e1a3c78a7fef"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beide Parteien wollen, dass mehr Kinder ein Instrument lernen können, auch wenn es bisher schwierig für sie ist. Sie unterscheiden sich beim Weg: Die Liste Birkenhöhe will Instrumente verleihen (gegen Geldmangel), das Bündnis Uferweg will Lehrkräfte schicken (gegen fehlenden Unterricht am Wohnort). Jona hilft die Liste Birkenhöhe, weil er schon Unterricht hat und ihm nur das Saxofon fehlt.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast das gemeinsame Ziel vom Weg dorthin, dem **Mittel**, getrennt. Auch bei Jona passt deine Begründung: Ihm fehlt nicht der Unterricht, sondern das Instrument.\n\nJetzt geht es darum, was Parteien dabei eigentlich leisten. Hier ist ein neuer Fall aus dem Modellland: Das Parlament entscheidet über Geld für die Schulhöfe.\n\n- Bei einem Treffen der **Liste Sonnenfeld** berichten Schülerinnen von überhitzten Schulhöfen. Der Lehrer Ben schlägt schattige Sitzplätze vor, weil er seine Klasse auch draußen unterrichten möchte. Die Liste nimmt den Vorschlag in ihr Programm auf.\n\nVor der Wahl stehen diese Auszüge in den Wahlprogrammen:\n\n| Partei | Auszug aus dem Wahlprogramm |\n|---|---|\n| **Liste Sonnenfeld** | „Wir wollen auf Schulhöfen Bäume pflanzen und Sitzplätze im Schatten schaffen. Auch an heißen Tagen sollen alle draußen Pause machen können.“ |\n| **Bündnis Kieselbach** | „Wir wollen auf Schulhöfen Bäume pflanzen und kleine Teiche anlegen. Vögel und Insekten sollen auch in dicht bebauten Orten Nahrung und Schutz finden.“ |\n\n1. Man sagt, Parteien **bündeln Interessen**. Erkläre an der Liste Sonnenfeld, was das bedeutet.\n2. Beide Parteien wollen Bäume pflanzen. Haben die Wählenden trotzdem eine echte Wahl? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. „Interessen bündeln“ heißt, dass eine Partei verschiedene Wünsche von Menschen sammelt und daraus ein gemeinsames Angebot für die Wahl macht. Bei der Liste Sonnenfeld haben die Schülerinnen das Problem, dass die Schulhöfe zu heiß sind, und Ben möchte draußen unterrichten. Die Gründe sind verschieden, aber zu beiden passt die Forderung nach Bäumen und Sitzplätzen im Schatten, und die Liste nimmt sie in ihr Programm auf.\n\n2. Ja, die Wählenden haben trotzdem eine Wahl. Das Mittel \"Bäume pflanzen\" ist zwar gleich, aber die Ziele und die übrigen Maßnahmen sind verschieden. Die Liste Sonnenfeld will, dass Menschen auch an heißen Tagen draußen Pause machen können, und will deshalb Sitzplätze im Schatten. Das Bündnis Kieselbach will Vögeln und Insekten helfen und legt deshalb Teiche an. Wenn das Geld begrenzt ist, macht es also einen Unterschied, ob es eher für Sitzplätze oder für Teiche ausgegeben wird.",
+   "coach": [
+    "**Beides stimmt.** Nach meiner Einschätzung hast du das Lernziel **„Aufgaben und Programme von Parteien untersuchen“** erreicht, und es ist gespeichert.\n\n- **Programme vergleichen:** Du hast beide Male Ziel und Mittel auseinandergehalten.\n- **Interessen bündeln:** Du hast gezeigt, wie aus verschiedenen Gründen (heiße Schulhöfe, Unterricht im Freien) *eine* Forderung im Programm wird.\n- **Alternativen anbieten:** Gut erkannt, dass ein gleiches Mittel noch kein gleiches Angebot ist. Dein Hinweis auf das begrenzte Geld zeigt, warum die Wahl einen Unterschied macht.\n\nAls Nächstes käme **„Partei, Verband und Initiative unterscheiden“**. Wollen wir damit weitermachen, oder hast du noch eine Frage zu den Parteien?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9506d0f7-7626-5b96-a46e-56473d3a752c",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein erreichtes Lernziel zu den Parteiprogrammen ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Partei, Verband und Initiative unterscheiden\n\nStell dir vor: In der erfundenen Stadt Sandfurt soll eine neue Fußgängerbrücke über den Kanal führen. Im Bauplan hat sie an beiden Enden nur Treppen. Leni möchte, dass man auch mit Rollstuhl oder Kinderwagen hinüberkommt. Der Gemeinderat entscheidet nächsten Monat.\n\nDrei Gruppen setzen sich für Rampen ein:\n\n- die **Bürgerinitiative** „Rampen für die Kanalbrücke“,\n- der **Verband** „Wege für alle“,\n- die **Partei** „Liste Hafenhang“.\n\nAlle drei wollen hier dasselbe, sind aber nicht dasselbe.\n\n**Was meinst du: An wen sollte Leni sich zuerst wenden, und was kann diese Gruppe, was die anderen nicht so gut können?**\n\nEine erste Vermutung reicht. Wenn du die drei Begriffe lieber erst erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d90f7a32-8a1e-547d-b931-e1a3c78a7fef"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, Leni sollte zuerst zur Bürgerinitiative gehen, weil die sich nur um diese eine Brücke kümmert und vor Ort schnell Unterschriften sammeln und vor dem Gemeinderat Druck machen kann. Die Partei könnte dagegen selbst im Gemeinderat abstimmen, falls sie dort Sitze hat, und der Verband kennt sich vermutlich besser mit Barrierefreiheit aus.",
+   "coach": [
+    "Gute Begründung. Du hast die Initiative mit **diesem einen Anliegen** verbunden und mit einem passenden Mittel, den Unterschriften. Damit kann sie dem Rat zeigen, wie viele hinter der Rampe stehen. Richtig ist auch deine Einschränkung zur Partei: Mitabstimmen kann sie nur, wenn sie im Rat sitzt. Deshalb braucht Leni für den Beschluss am Ende Unterstützung dort, auch wenn sie bei der Initiative anfängt.\n\nOffen ist noch, welche Ziele Partei und Verband auf Dauer verfolgen und wem die Gruppen jeweils verantwortlich sind. Probier das an einem neuen Fall aus:\n\n**Wer spricht für den Wochenmarkt?**\n\nIn der erfundenen Stadt Rosenfurt soll der Wochenmarkt vom Marktplatz an den Stadtrand ziehen. Der Gemeinderat entscheidet im Herbst. Bei einer öffentlichen Sitzung sprechen drei Personen.\n\n**Frau Malik:** „Die Händlerinnen und Händler, die bei uns Mitglied sind, haben mich zu ihrer Sprecherin gewählt. Wir verhandeln seit Jahren in mehreren Städten über Standgebühren und Öffnungszeiten. Jetzt haben wir unsere Mitglieder gefragt, was der Umzug für ihre Stände bedeuten würde.“\n\n**Herr Lorenz:** „Wir haben uns zusammengefunden, als der Umzugsplan bekannt wurde. Wer den Markt in der Mitte behalten will, kann mitmachen. Wir sammeln Briefe von Menschen, die zu Fuß einkaufen. Sobald der Standort geklärt ist, endet unsere gemeinsame Arbeit.“\n\n**Frau Seidel:** „Wir treten regelmäßig zur Landtagswahl und zur Gemeinderatswahl an. Unsere Leute im Rat wollen den Markt in der Mitte halten. Sie werden auch erklären müssen, wo dann die geplanten Wohnungen entstehen sollen. Dafür war der Marktplatz vorgesehen.“\n\na) Ordne den drei Personen jeweils Partei, Verband oder Bürgerinitiative zu. Begründe jede Zuordnung mit dem Ziel und einem Mittel der Gruppe.\n\nb) Frau Malik wurde gewählt. Ein Zuhörer folgert daraus, dass sie über den Standort im Gemeinderat abstimmen darf. Prüfe seinen Schluss. Erkläre, wem Frau Malik und wem die gewählten Ratsmitglieder für ihre Arbeit Rede und Antwort stehen.\n\nc) Die Standbetreiber möchten auch in den kommenden Jahren bei Streit über Gebühren in mehreren Städten gemeinsam auftreten. Welche Gruppe passt am besten? Vergleiche sie mit einer anderen Gruppe.\n\nStichpunkte oder kurze Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Zuordnung:\n- **Frau Malik: Verband.** Ziel: die Interessen der Händlerinnen und Händler, also ihrer Mitglieder, dauerhaft vertreten. Mittel: Verhandlungen über Standgebühren und Öffnungszeiten, dazu die Befragung der Mitglieder.\n- **Herr Lorenz: Bürgerinitiative.** Ziel: nur dieses eine Anliegen, der Markt soll in der Mitte bleiben. Danach ist Schluss. Mittel: Briefe von Menschen sammeln, die zu Fuß einkaufen.\n- **Frau Seidel: Partei.** Ziel: auf Dauer Politik mitgestalten, und zwar in vielen Themen, deshalb muss sie auch die Wohnungen mitdenken. Mittel: bei Wahlen antreten und mit gewählten Leuten im Rat abstimmen.\n\nb) Der Schluss ist falsch. Frau Malik wurde nur von den Mitgliedern des Verbands zur Sprecherin gewählt, nicht von den Bürgerinnen und Bürgern in den Gemeinderat. Abstimmen dürfen nur die Ratsmitglieder. Frau Malik muss sich vor den Mitgliedern rechtfertigen, die sie auch wieder abwählen könnten. Die Ratsmitglieder sind den Wählerinnen und Wählern der Stadt verantwortlich, die bei der nächsten Wahl anders wählen können. Sie entscheiden aber frei nach ihrem Gewissen bzw. ihrer Überzeugung und bekommen keine Befehle.\n\nc) Am besten passt der Verband, weil er dauerhaft besteht, in mehreren Städten verhandelt und genau die Interessen der Standbetreiber vertritt. Die Bürgerinitiative passt schlechter: Sie löst sich auf, sobald der Standort geklärt ist, und kümmert sich nur um diesen einen Markt, nicht um Gebühren in anderen Städten.",
+   "coach": [
+    "Das ist stark. Alle drei Zuordnungen stimmen und sind mit Ziel und Mittel begründet. In b) hast du den Denkfehler genau getroffen: Eine Wahl im Verband verschafft kein Mandat im Gemeinderat. In c) überzeugt dein Vergleich, weil er an dem hängt, was die Standbetreiber brauchen: Dauer und mehrere Städte.\n\nBei der Verantwortung fehlt nur noch die dritte Gruppe. Dazu ein kleiner Zwischenfall in Rosenfurt:\n\n> Herr Lorenz hat dem Gemeinderat versichert, dass alle Unterstützer seiner Initiative den Markt genau am alten Platz behalten wollen. Später stellt sich heraus: Viele wären auch mit einem anderen Platz in der Innenstadt zufrieden. Eine Unterstützerin ist verärgert.\n\n**Wem muss Herr Lorenz dafür Rede und Antwort stehen, und was kann die Unterstützerin tun? Worin unterscheidet sich das von der Verantwortung der Ratsmitglieder aus Frau Seidels Partei?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Herr Lorenz muss vor allem den Leuten Rede und Antwort stehen, die bei seiner Initiative mitmachen, weil er in ihrem Namen gesprochen hat. Die Unterstützerin kann ihn darauf ansprechen und verlangen, dass er das vor dem Gemeinderat richtigstellt. Sie kann auch in der Gruppe darüber abstimmen lassen, wer künftig für sie spricht, oder einfach nicht mehr mitmachen.\n\nBei den Ratsmitgliedern aus Frau Seidels Partei ist das anders. Sie sind den Wählerinnen und Wählern verantwortlich, also auch Leuten, die gar nicht in der Partei sind, und diese können sie bei der nächsten Kommunalwahl abwählen. Bei der Initiative gibt es keine solche öffentliche Wahl, sondern nur das, was die Mitmachenden unter sich ausmachen.",
+   "coach": [
+    "Genau. Du hast klar getrennt: Herr Lorenz hat im Namen der Mitmachenden gesprochen und schuldet vor allem ihnen eine Erklärung. Die Ratsmitglieder müssen sich dagegen allen Wählerinnen und Wählern bei der nächsten Wahl stellen. Auch deine Möglichkeiten für die Unterstützerin passen: Richtigstellung verlangen, in der Gruppe neu entscheiden oder aussteigen.\n\n**„Partei, Verband und Initiative unterscheiden“ hast du aus meiner Sicht geschafft, und es ist gespeichert.** Du hast die drei nach Zielen, Mitteln und Verantwortung unterschieden und begründet, wer zu einem Anliegen am besten passt.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach wäre zum Beispiel die Prüfung „Freie Fahrt und späte Busse im Modellland“ möglich.\n\nIst es okay, mit der Karteikarte weiterzumachen, oder möchtest du noch bei Fragen zum Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae79bc8c-f44b-5a57-a779-27eb5c6b6623",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bb1da5d0-12d8-520f-9d01-631f686e2d6b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Karteikarte** fällig. Übe sie jetzt direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir kurz „weiter“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "46b93ae8-0d0d-59c7-b134-096e9891db3d",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung gestartet, hier ist sie vollständig.\n\nDein aktives Lernziel: Freie Fahrt und späte Busse im Modellland\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite A bis D allein und gib alles zusammen **einmal** ab. Bis dahin gibt es keine Hinweise oder Zwischenkontrollen.\n\n---\n\nIm erfundenen Modellland entscheidet das Parlament über Fahrpreise und Fahrpläne für öffentliche Busse und Bahnen im Land.\n\n**Vor der Wahl veröffentlichen drei Parteien ihre Programme.**\n\n| Partei | Auszug |\n|---|---|\n| Liste Dünenweg | „Alle sollen kostenlos Bus und Bahn fahren. So wollen wir erreichen, dass mehr Menschen ihr Auto stehen lassen.“ |\n| Bündnis Bergwiese | „Nur Menschen mit wenig Geld sollen kostenlos fahren. Niemand soll wegen des Fahrpreises auf eine Ausbildungsstelle verzichten müssen.“ |\n| Liste Quellenhof | „Alle zahlen weiter für ihre Fahrten. Mit den Einnahmen wollen wir Busse häufiger fahren lassen. So soll der Umstieg vom Auto attraktiver werden.“ |\n\n**Aus dem Archiv einer Schülerzeitung**\n\n- Nach der Wahl berichtet die Abgeordnete Ada von der Liste Quellenhof in der Schule: „Wir wollten jeden Abend einen zusätzlichen Bus fahren lassen. Eine Mehrheit bekamen wir erst, als wir uns mit anderen Abgeordneten auf Freitagabende einigten.“\n- Vor der Wahl beschließen die Mitglieder der Liste, zusätzliche Abendfahrten ins Programm aufzunehmen. Sie stellen Ada zur Wahl.\n- Noch früher erzählen Jugendliche bei einem offenen Treffen der Liste, dass sie nach dem Abendtraining nicht mehr mit dem Bus heimkommen.\n\n**Ein weiterer Streit**\n\nDrei Gruppen sammeln Unterschriften für mehr Fahrradplätze in den Bahnen.\n\n| Gruppe | Auskunft über ihre Arbeit |\n|---|---|\n| K | „Wir treten seit Jahren mit eigenen Kandidierenden zur Parlamentswahl an. Wir machen auch Vorschläge zur Schulpolitik.“ |\n| L | „Wir vertreten dauerhaft die Radvereine, die uns beigetreten sind. Wir verhandeln für sie mit den Bahnbetrieben.“ |\n| M | „Wir haben uns allein für die Fahrradplätze auf der Strecke durch das Apfeltal zusammengefunden. Alle, die dort mehr Plätze wollen, können mitmachen.“ |\n\n**A.** Vergleiche die drei Programme zur Frage, wer kostenlos fahren soll. Erkläre für jede Partei, welches Ziel sie damit oder mit den Fahrpreiseinnahmen verfolgt. Zeige, welche zwei Parteien ein gemeinsames Ziel mit unterschiedlichen Mitteln erreichen wollen. Nenne außerdem zu einem Programm eine Frage zur Umsetzung, die der Auszug offenlässt.\n\n**B.** Welche zwei Anliegen verbindet Quellenhof mit zusätzlichen Busfahrten? Erkläre das mit dem Programm und dem Archiv. Wann könnte jemand, der vom Auto umsteigen möchte, trotzdem Dünenweg vorziehen? Begründe deine Antwort. Belegt die Mehrheit für Freitagabende, dass es auch für den ursprünglichen Vorschlag eine Mehrheit gab? Begründe mit Adas Bericht.\n\n**C.** Ordne K, L und M anhand der Tabelle jeweils als Partei, Verband oder Bürgerinitiative ein. Begründe jede Zuordnung mit dem Ziel und der Arbeitsweise der Gruppe. Welche Verantwortung übernehmen die Kandidierenden von K, wenn sie ins Parlament gewählt werden? Wessen Interessen vertreten L und M?\n\nSpäter ändert M seine Arbeit. Die Gruppe verhandelt jetzt dauerhaft für die Radvereine, die ihr beigetreten sind, über Fahrradplätze auf mehreren Strecken. Erkläre, welche Bezeichnung nun besser zu M passt und warum die frühere Einordnung trotzdem richtig war. Nenne außer dem Sammeln von Unterschriften ein weiteres Mittel, das alle drei Gruppen vor einer Entscheidung nutzen könnten.\n\n**D.** Das Parlament entscheidet nächste Woche, ob die einzige Bushaltestelle am Sportplatz eines Dorfes wegfällt. Jugendliche wollen, dass die Abgeordneten vorher möglichst viele unterschiedliche Gründe für den Erhalt der Haltestelle erfahren.\n\n- Ein Fahrgastverband hat morgen einen Gesprächstermin mit Abgeordneten. Er kennt bisher nur die Wege seiner Mitglieder. Sie alle nutzen die Haltestelle morgens für den Weg zur Arbeit.\n- Eine Bürgerinitiative hat Berichte von Jugendlichen, Berufstätigen und älteren Menschen über ihre Wege gesammelt. Sie kann die Berichte an alle Abgeordneten schicken. Einen Gesprächstermin hat sie bisher nicht.\n\nKeine der beiden Gruppen hat eigene Abgeordnete. Eine Schülerin meint: „Dann kann uns keine von beiden helfen.“\n\nPrüfe diese Behauptung anhand der Möglichkeiten beider Gruppen. Empfiehl den Jugendlichen, an welche Gruppe sie sich zuerst wenden sollten. Wähle aus dem Material für jede Gruppe einen Vorteil und wäge beide gegeneinander ab. Begründe, welcher Vorteil für das Anliegen vor der Abstimmung schwerer wiegt. Nenne zum Schluss einen konkreten Schritt, mit dem die beiden Gruppen ihre Vorteile verbinden könnten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bb1da5d0-12d8-520f-9d01-631f686e2d6b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bb1da5d0-12d8-520f-9d01-631f686e2d6b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d90f7a32-8a1e-547d-b931-e1a3c78a7fef"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Programme**\n\nWer kostenlos fahren soll:\n- **Dünenweg:** alle. Ziel ist, dass mehr Menschen das Auto stehen lassen.\n- **Bergwiese:** nur Menschen mit wenig Geld. Ziel ist, dass niemand wegen des Fahrpreises auf eine Ausbildungsstelle verzichten muss.\n- **Quellenhof:** niemand, alle zahlen weiter. Mit den Einnahmen sollen Busse häufiger fahren, damit der Umstieg vom Auto attraktiver wird.\n\n**Dünenweg und Quellenhof** haben dasselbe Ziel (weniger Autofahrten, mehr Busnutzung), aber verschiedene Mittel: Die eine setzt auf den Preis null, die andere auf ein besseres Angebot.\n\nOffene Frage zu Bergwiese: Wer gilt als Mensch mit wenig Geld, und wie muss man das nachweisen?\n\n**B. Quellenhof**\n\nDie zusätzlichen Fahrten verbinden zwei Anliegen:\n1. Jugendliche sollen nach dem Abendtraining heimkommen. Das wurde beim offenen Treffen berichtet, danach haben die Mitglieder die Abendfahrten ins Programm genommen.\n2. Mehr Menschen sollen vom Auto umsteigen. Das steht im Programm (häufigere Busse).\n\nJemand könnte trotzdem Dünenweg vorziehen, wenn die Busse für seine Wege schon oft genug fahren und ihn nur der Preis abhält. Zum Beispiel pendelt er tagsüber auf einer gut bedienten Strecke, und die Fahrkarten sind ihm teurer als das Auto. Dann bringen ihm zusätzliche Abendbusse wenig, kostenloses Fahren aber viel.\n\nDie Mehrheit für Freitagabende belegt **nicht**, dass es auch für jeden Abend eine gab. Ada sagt, eine Mehrheit bekamen sie **erst**, als sie sich auf Freitage geeinigt hatten. Das ist ein Kompromiss.\n\n**C. K, L, M**\n\n- **K ist eine Partei:** Sie will auf Dauer in mehreren Politikfeldern mitbestimmen (auch Schulpolitik) und tritt mit eigenen Kandidierenden zur Parlamentswahl an.\n- **L ist ein Verband:** Sie vertritt dauerhaft die Interessen ihrer Mitgliedsvereine und verhandelt für sie mit den Bahnbetrieben.\n- **M ist eine Bürgerinitiative:** Sie hat sich nur für ein Anliegen auf einer Strecke zusammengefunden, und alle, die das wollen, können mitmachen.\n\nWerden Kandidierende von K gewählt, entscheiden sie im Parlament über Gesetze und Fragen für das ganze Land mit. Sie sind den Wählerinnen und Wählern verantwortlich, nicht nur der eigenen Partei, und müssen sich bei der nächsten Wahl wieder stellen. Sie entscheiden nach ihrem Gewissen.\n\nL vertritt die Interessen der beigetretenen Radvereine. M vertritt die Interessen derer, die mitmachen und mehr Fahrradplätze auf der Apfeltal-Strecke wollen.\n\n**Änderung bei M:** Jetzt passt **Verband** besser, weil M dauerhaft, für Mitgliedsvereine und auf mehreren Strecken verhandelt. Die frühere Einordnung war trotzdem richtig, weil man nach der damaligen Arbeit einordnet: ein einzelnes, örtlich begrenztes Anliegen, offen für alle.\n\nEin weiteres Mittel für alle drei: vor der Entscheidung das Gespräch mit Abgeordneten suchen.\n\n**D. Bushaltestelle**\n\nDie Behauptung stimmt nicht. Eigene Abgeordnete braucht man nicht, um Abgeordnete zu informieren. Der Verband hat morgen einen Gesprächstermin, und die Initiative kann ihre Berichte an alle Abgeordneten schicken. Beide können also helfen, auch wenn keine selbst abstimmen kann und der Erfolg nicht sicher ist.\n\n- **Vorteil Verband:** Er hat einen festen Termin und kann direkt reden und auf Rückfragen antworten. Er kennt aber nur die Arbeitswege seiner Mitglieder.\n- **Vorteil Initiative:** Sie hat Berichte von Jugendlichen, Berufstätigen und älteren Menschen und erreicht alle Abgeordneten. Ohne Termin kann es aber sein, dass die Berichte nicht gelesen werden.\n\n**Empfehlung:** zuerst zur **Initiative**. Die Jugendlichen wollen, dass möglichst viele unterschiedliche Gründe bekannt werden, und die hat nur die Initiative. Das wiegt hier schwerer als der Termin, weil sie die Berichte noch vor der Abstimmung nächste Woche an alle schicken kann. Beim Verband kämen bisher nur die morgendlichen Arbeitswege vor.\n\n**Gemeinsamer Schritt:** Die Initiative gibt dem Verband noch heute eine kurze Zusammenfassung ihrer Berichte (mit Einverständnis der Befragten), der Verband legt sie morgen beim Termin vor, und die Initiative schickt sie zusätzlich an alle Abgeordneten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nAus meiner Sicht hast du **„Freie Fahrt und späte Busse im Modellland“** gemeistert, und das ist gespeichert.\n\n**A. Programme: 3 / 3**\n- Du hast für alle drei Parteien gezeigt, wer kostenlos fährt und welches Ziel dahintersteht.\n- Du hast das gemeinsame Ziel von Dünenweg und Quellenhof richtig von den unterschiedlichen Mitteln getrennt.\n- Deine Frage zum Nachweis bei Bergwiese ist eine echte Lücke im Programm. Die Musterlösung fragt stattdessen, wie Dünenweg die fehlenden Einnahmen ersetzen will.\n\n**B. Quellenhof: 3 / 3**\n- Du hast Programm und Archiv verbunden: Heimweg nach dem Training und Umstieg vom Auto.\n- Dein Pendlerbeispiel zeigt gut, wann der Preis mehr zählt als das Angebot.\n- Richtig erkannt: Die Mehrheit für Freitage sagt nicht, dass es eine für jeden Abend gab. Adas „erst“ ist dafür der Beleg.\n\n**C. Gruppen: 3 / 3**\n- Alle Zuordnungen und der Wechsel bei M sind gut begründet. Du hast erkannt, dass sich Auftrag und Arbeitsweise geändert haben, auch wenn das Thema gleich bleibt.\n- Das Gespräch mit Abgeordneten passt als weiteres Mittel. Die Musterlösung nennt eine öffentliche Diskussion.\n\n**D. Bushaltestelle: 3 / 3**\n- Du hast die Behauptung widerlegt, beide Vorteile abgewogen und deine Wahl mit dem Anliegen und dem Zeitdruck begründet.\n- Laut Musterlösung wäre auch der Verband vertretbar, weil sein Termin sicher stattfindet.\n- Dein gemeinsamer Schritt ist sehr konkret, und du hast sogar an das Einverständnis der Befragten gedacht.\n\nAls Nächstes ist **„Aufgaben der Verfassungsorgane zuordnen“** dran.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+      "expectedStateVersion": 41,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb1da5d0-12d8-520f-9d01-631f686e2d6b",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d90f7a32-8a1e-547d-b931-e1a3c78a7fef",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 16.5
+   }
+  }
+ ]
+}

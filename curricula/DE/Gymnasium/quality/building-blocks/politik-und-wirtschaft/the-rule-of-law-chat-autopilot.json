@@ -1,0 +1,950 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "d3a06243-91f4-5800-aaf8-b081fe857ddf",
+ "label": "the-rule-of-law",
+ "title": "Was einen Rechtsstaat ausmacht",
+ "taskId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+ "contentSha256": "sha256:a85bd929978a1b17b89b63808f8cb3b7cf18d14bff3907b5896c685c6ab02b42",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:962c1609a27407027dbc414065fd019d504e6c60f7f282966577cce4f57b1298"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "rights-everyone-has",
+   "what-fundamental-rights-protect",
+   "the-rule-of-law",
+   "when-two-rights-conflict",
+   "what-makes-a-democracy",
+   "from-votes-to-seats",
+   "what-parties-do",
+   "who-does-what-at-federal-level",
+   "how-a-bill-becomes-law",
+   "federal-state-and-municipal-government",
+   "from-problem-to-decision"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-9/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:07b04866c5d646cc8c52d8a1c36cd6ae02c2195c81bac175f94d36b2aa040754",
+   "sha256": "sha256:d04802245b20574e0e72d468736332820ac83e38eb76d4694bd31377fe738a4a",
+   "bytes": 484908,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+   "chosenBy": "backend",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+     "completed": true,
+     "turn": 22,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 5,
+   "stoppedAtGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a738dc76ea580fa677c1319b65f46175b2aad07bd87b8f42d7637d9eaa5d9892",
+    "rubricRevision": "sha256:94ac8226662077fe0cb7ca6fbd86f38685a08ca5c538fb909a0431febd84e444",
+    "fingerprint": "sha256:7e55988225a6bd78e72dc944711c90ac2aa02bb61423c8c0ea52ba9a8944e8b2",
+    "passedAt": "2027-01-01T11:22:48.887634Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 29,
+   "taskCoverage": 1,
+   "handedInTurn": 30,
+   "evaluatedInTurn": 30,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 30,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 30,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a738dc76ea580fa677c1319b65f46175b2aad07bd87b8f42d7637d9eaa5d9892",
+    "rubricRevision": "sha256:94ac8226662077fe0cb7ca6fbd86f38685a08ca5c538fb909a0431febd84e444",
+    "fingerprint": "sha256:7e55988225a6bd78e72dc944711c90ac2aa02bb61423c8c0ea52ba9a8944e8b2",
+    "passedAt": "2027-01-01T11:22:48.887634Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+   "toTitle": "Einen Grundrechtskonflikt abwägen",
+   "to": {
+    "block": "when-two-rights-conflict",
+    "unitId": "d8239237-41d7-5b78-b509-fbbb70abe5c5"
+   },
+   "turn": 30,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 30,
+   "goalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:20:02.278Z",
+   "endedAt": "2027-01-01T11:20:45.334Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:20:46.286Z",
+   "endedAt": "2027-01-01T11:22:56.213Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "17890f31-69e8-597e-a76a-bfaeda5456f6": "Gleichheit vor dem Gesetz prüfen",
+  "f544a940-4316-5a1e-8bf3-0479a425e876": "Geteilte Macht und unabhängige Gerichte begründen",
+  "a6704edc-f0d1-572f-8181-b2d9b9dccf86": "Streit auf dem Herbstmarkt von Lindenhafen",
+  "20336e7f-a4f3-505e-9ff1-facd160f5acf": "Einen Grundrechtskonflikt abwägen",
+  "60a1e9ca-6d3d-508d-841f-d7540a11cba0": "Flugblatt, Brief und Wohnungstür: drei Fälle in Modellstadt",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung"
+ },
+ "cost": {
+  "coachUsd": 0.6442,
+  "learnerUsd": 0.1108,
+  "totalUsd": 0.755
+ },
+ "startedAt": "2027-01-01T11:20:02.278Z",
+ "finishedAt": "2027-01-01T11:22:56.213Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Grundrechte**\n\n| Fall | Grundrecht | Wörter aus dem GG | Angabe aus dem Fall | Wer greift ein? |\n|---|---|---|---|---|\n| Flugblatt | Meinungsfreiheit, Art. 5 Abs. 1 | „seine Meinung in Wort, Schrift und Bild frei zu äußern und zu verbreiten“ | Ruben verteilt Flugblätter mit seiner Meinung („Das ist ein schlechter Plan!“) | das Ordnungsamt |\n| Brief | Briefgeheimnis, Art. 10 Abs. 1 | „Das Briefgeheimnis […] [ist] unverletzlich“ | Verschlossene Briefe werden geöffnet | die Heimleiterin, die für die Stadt arbeitet |\n| Wohnung | Unverletzlichkeit der Wohnung, Art. 13 | „Die Wohnung ist unverletzlich“, „Durchsuchungen“ | Beide Wohnungen werden gegen den Willen der Bewohner durchsucht | die Polizei |\n\n**B. Sinn des Briefgeheimnisses**\n- Es schützt die Freiheit, vertraulich mit anderen zu kommunizieren, ohne dass der Staat mitliest.\n- Ab 1933 durften Behörden weit über die bisherigen gesetzlichen Grenzen hinaus in den Briefverkehr eingreifen, und das NS-Regime verfolgte damit politische Gegner. Wer fürchten muss, dass der Staat mitliest, schreibt nicht mehr offen. Kritik und Absprachen werden gefährlich.\n- Die Aussage der Heimleiterin ist falsch. Art. 8 beginnt mit „Alle Deutschen“. Art. 10 nennt keine solche Einschränkung, er sagt nur, dass das Briefgeheimnis unverletzlich ist. Er gilt also auch für Tereza als Tschechin.\n\n**C. Verbot und Postöffnung**\n- Der Schluss des Ordnungsamts ist falsch. Gesetz und guter Zweck reichen nicht, das Verbot muss auch geeignet, erforderlich und angemessen sein.\n- Gesetz: Das Modellgesetz ist ein allgemeines Gesetz, weil es für alle Flugblätter gilt, egal was darauf steht. Der Zweck, Rettungswege frei zu halten, ist zulässig, und das Verbot hilft auch dabei.\n- Es scheitert aber am milderen Mittel: Probleme gab es nur in der engen Marktgasse, an allen anderen Stellen nicht. Ein Verteilverbot nur in der Marktgasse hält den Weg genauso gut frei. Das Verbot im ganzen Stadtgebiet geht deshalb zu weit. Dazu kommt, dass es bis zur Abstimmung gilt, also genau in der Zeit, in der Ruben andere überzeugen will.\n- Das Öffnen der Post scheitert als Erstes an der gesetzlichen Grundlage. Art. 10 Abs. 2 erlaubt Beschränkungen nur auf Grund eines Gesetzes, und ein solches gibt es nicht. Der Zweck, verbotene Gegenstände zu finden, reicht allein nicht.\n\n**D. Wohnung**\n- Bei Frau Seidel muss Gefahr im Verzug vorgelegen haben: Hätte die Polizei auf die richterliche Entscheidung gewartet, wäre der Erfolg der Durchsuchung gefährdet gewesen, z. B. weil Beweise verschwinden. Bei Herrn Pohl fehlte das, er hätte also abgewartet werden können. Dass die Polizei Beweise gefunden hat, macht die Durchsuchung nicht nachträglich zulässig.\n- Erfundene Tatsache Seidel: Ein Nachbar hört, wie sie am Telefon sagt, dass ihr Bruder in zehn Minuten die gestohlenen Sachen abholt. Bis zu einer Gerichtsentscheidung wären sie weg gewesen.\n- Erfundene Tatsache Pohl: Die gestohlenen Sachen liegen in seiner Wohnung, er ist die ganze Woche verreist, und niemand sonst hat einen Schlüssel oder weiß von dem Verdacht. Außerdem ist an einem Werktagvormittag ein Richter erreichbar. Beim Warten wäre also nichts verloren gegangen.\n- Vorher soll ein Gericht entscheiden, weil es unabhängig ist und nicht selbst ermittelt. Die Polizei will den Fall aufklären und könnte den Eingriff deshalb zu schnell für nötig halten. Das Gericht kontrolliert sie, bevor die Wohnung betreten wird, denn eine Durchsuchung lässt sich hinterher nicht rückgängig machen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** 🎉 Damit ist die Prüfung nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Grundrechte zuordnen | 3/3 | Art. 5, 10 und 13 richtig, jeweils mit Wortlaut, Fallangabe und handelnder Stelle |\n| **B** Sinn des Briefgeheimnisses | 3/3 | Freiheit erklärt, mit 1933 verbunden und die Heimleiterin am Vergleich mit Art. 8 widerlegt |\n| **C** Verbot und Postöffnung | 3/3 | Milderes Mittel (nur Marktgasse) begründet und die fehlende gesetzliche Grundlage genannt |\n| **D** Wohnungsdurchsuchung | 3/3 | Gefahr im Verzug erschlossen, zwei passende Tatsachen erfunden und den Richtervorbehalt erklärt |\n\n**Besonders gut:**\n- In **C** hast du zusätzlich gesehen, dass das Verbot genau in die Wochen vor der Abstimmung fällt. Auch das allein wäre ein gutes Argument dafür, dass der Eingriff zu schwer wiegt.\n- In **D** hast du klargestellt, dass ein späterer Fund die Durchsuchung nicht nachträglich zulässig macht. Genau diese Falle liegt in dem Fall.\n\n**Vergleich mit der Musterlösung:** Sie sagt zusätzlich, warum es im Flugblatt-Fall nicht vor allem um Art. 8 geht: Verboten wird das Verteilen und keine Versammlung. Das war nicht verlangt. Bei Herrn Pohl wählt sie eine andere Tatsache (die Polizei bewacht den einzigen Zugang, bis eine Richterin entscheidet). Deine Lösung ist genauso gültig.\n\nAls Nächstes kommt **„Gleichheit vor dem Gesetz prüfen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "60a1e9ca-6d3d-508d-841f-d7540a11cba0",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gleichheit vor dem Gesetz prüfen\n\nEs gehört zum Abschnitt „Vor Willkür geschützt“. Du prüfst dabei, wann der Staat Menschen unterschiedlich behandeln darf und wann nicht. Dazu ein Fall:\n\n> In einem Jugendzentrum der Stadt gibt es nur noch **einen Laptop** zum Ausleihen. Mira und Ben brauchen ihn beide für eine Bewerbung um einen Ausbildungsplatz und haben sonst keinen Computer. Mira bekommt den Laptop, Ben muss bis nächste Woche warten.\n\nIm Grundgesetz steht in Artikel 3 Absatz 1: **„Alle Menschen sind vor dem Gesetz gleich.“** Daran muss sich auch die Stadt halten.\n\n**Was meinst du: Ist es gerecht, dass Ben warten muss? Wovon hängt das für dich ab?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir den Fall gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f544a940-4316-5a1e-8bf3-0479a425e876"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, es ist nicht automatisch ungerecht, weil es nur einen Laptop gibt und einer warten muss. Es hängt davon ab, warum Mira ihn bekommt: Ein sachlicher Grund wie eine frühere Bewerbungsfrist oder dass sie zuerst gefragt hat wäre okay, aber nicht, weil sie ein Mädchen ist oder die Leitung sie lieber mag.",
+   "coach": [
+    "Das ist ein guter Start. Du hast den Kern getroffen: Ungleich behandeln ist nicht automatisch ungerecht, es kommt auf den Grund an. Auch deine Gegenbeispiele passen. Dass die Leitung jemanden lieber mag, ist kein sachlicher Grund, und wegen des Geschlechts darf nach Artikel 3 Absatz 3 niemand benachteiligt werden.\n\nZwei Schritte helfen dir, das genauer zu prüfen:\n\n1. **Vergleichbarkeit:** Wozu gibt es das Angebot, und sind beide in Bezug auf diesen Zweck in einer ähnlichen Lage?\n2. **Rechtfertigung:** Passt der Grund zu diesem Zweck, und wiegt er schwer genug für den Nachteil?\n\n„Wer zuerst fragt“ kann ein sachlicher Grund sein. Ob er auch dann reicht, wenn der andere es viel dringender hat, müsste man noch abwägen.\n\nProbier das jetzt selbst an einem neuen Fall:\n\n### Wer bekommt einen Platz in der Fahrradwerkstatt?\n\nEine erfundene Stadt bietet in ihrer Fahrradwerkstatt einen kostenlosen Kurs an. Dort sollen Jugendliche lernen, einen Reifen zu flicken und eine abgesprungene Kette wieder aufzulegen. Die Plätze reichen nicht für alle. Die Stadt möchte zuerst denen helfen, die diese Arbeiten noch nicht selbst erledigen können.\n\n**Am Montag** melden sich Nele und Karim zur selben Zeit für den letzten Platz an. Nele beherrscht beide Arbeiten schon. Karim hat beides noch nie geschafft. Die Stadt nimmt Karim auf. Nele darf beim nächsten Kurs mitmachen, wenn Plätze übrig sind.\n\n**Am Freitag** wird ein weiterer Platz frei. Auf der Warteliste stehen Paul und Jara. Beide brauchen bei beiden Arbeiten noch Hilfe. Sie haben sich gleichzeitig angemeldet. Der Leiter nimmt Paul auf, weil ihm Pauls selbst bemalter Fahrradhelm so gut gefällt. Weitere Gründe gibt es nicht.\n\n**a)** Erkläre für Montag und Freitag jeweils, warum du die beiden Jugendlichen vergleichen kannst und worin die Stadt sie unterschiedlich behandelt.\n\n**b)** Prüfe für beide Tage, ob der Grund der Stadt zum Ziel des Kurses passt und ob er den jeweiligen Nachteil rechtfertigt. Ziehe für jeden Tag einen Schluss zur Gleichbehandlung.\n\n**c)** Stell dir vor, du kennst vom Freitag nur die Nachricht „Paul bekommt den Platz, Jara bleibt auf der Warteliste“. Erkläre, warum diese Nachricht allein für dein Urteil nicht ausreicht. Ergänze eine mögliche Information über die beiden, die Pauls Vorrang rechtfertigen könnte. Du darfst dazu die Angaben über ihr Können ändern.\n\n**d)** Die Stadt überlegt, Nele wegen ihrer Kenntnisse auch von allen künftigen Kursen auszuschließen. Dazu gehören Kurse über Bremsen, mit denen Nele sich noch gar nicht auskennt. Prüfe, wie weit der Grund vom Montag trägt.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** **Montag:** Nele und Karim kann man vergleichen, weil beide zur selben Zeit den letzten Platz im selben Kurs wollen. Unterschiedlich behandelt werden sie darin, dass Karim aufgenommen wird und Nele nicht.\n\n**Freitag:** Paul und Jara stehen beide auf der Warteliste, brauchen bei beidem Hilfe und haben sich gleichzeitig angemeldet. Sie sind also in Bezug auf den Zweck in der gleichen Lage. Trotzdem bekommt Paul den Platz und Jara nicht.\n\n**b)** **Montag:** Der Grund (Karim kann es noch nicht, Nele schon) passt genau zum Ziel des Kurses. Neles Nachteil ist auch nicht so groß, weil sie die Arbeiten schon beherrscht und vielleicht beim nächsten Kurs mitmachen kann. Die Ungleichbehandlung ist also gerechtfertigt.\n\n**Freitag:** Ein schön bemalter Helm hat nichts damit zu tun, ob jemand Reifen flicken oder die Kette auflegen kann. Der Grund ist nicht sachlich. Jara hat dadurch einen Nachteil, obwohl sie den Kurs genauso braucht. Das verstößt gegen die Gleichbehandlung. Fair wäre zum Beispiel ein Los.\n\n**c)** Die Nachricht sagt nur, *dass* die beiden verschieden behandelt werden, aber nicht *warum* und auch nicht, ob sie in der gleichen Lage sind. Ein Grund, der Pauls Vorrang rechtfertigen könnte: Paul kann noch keine der beiden Arbeiten, Jara kann schon einen Reifen flicken und braucht nur bei der Kette Hilfe. Dann braucht Paul den Kurs dringender.\n\n**d)** Der Grund vom Montag trägt nur so weit, wie Nele etwas schon kann, also beim Reifenflicken und bei der Kette. Bei einem Bremsenkurs kennt sie sich nicht aus und ist in der gleichen Lage wie andere Anfänger. Sie pauschal von allen künftigen Kursen auszuschließen, wäre deshalb nicht gerechtfertigt, zumal der Nachteil viel größer wäre als am Montag. Man müsste bei jedem Kurs neu prüfen, was sie schon kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Gleichheit vor dem Gesetz prüfen“ ist aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Vergleichen:** Du hast für beide Tage gezeigt, wer verglichen wird und wer den Nachteil hat.\n- **Rechtfertigen:** Du hast den Grund am Ziel des Kurses gemessen und auch die Schwere des Nachteils beachtet. So konntest du Karims Vorrang klar vom Fahrradhelm unterscheiden.\n- **Grenzen:** Besonders gut war d). Ein Grund, der am Montag trägt, reicht nicht automatisch für einen Ausschluss von allen Kursen.\n\nEin kleiner Feinschliff zu a): Dass beide denselben Platz wollen, ist ein Anfang. Entscheidend für die Vergleichbarkeit ist der **Zweck** des Angebots. Nele und Karim sind beide Jugendliche, die sich für den Kurs anmelden. Wie dringend sie ihn brauchen, prüfst du dann bei der Rechtfertigung. Für Freitag hast du den Zweck schon ausdrücklich genannt.\n\nAls Nächstes käme **„Geteilte Macht und unabhängige Gerichte begründen“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Gleichheit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17890f31-69e8-597e-a76a-bfaeda5456f6",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Ergebnis zu „Gleichheit vor dem Gesetz prüfen“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geteilte Macht und unabhängige Gerichte begründen\n\nDazu ein erfundener Fall:\n\n> Das Bauamt einer Stadt sperrt einen Aussichtsturm, weil laut einem Bericht Stufen locker sind. Eine Besucherin will trotzdem hinauf. Der Wirt vom Café nebenan überlegt, sie wegzuziehen. Die Besucherin wiederum glaubt, das Amt habe den falschen Turm gesperrt.\n\nEs geht darum, wer hier Zwang anwenden darf und wie Menschen davor geschützt werden, dass der Staat dabei willkürlich handelt.\n\n**Was meinst du: Darf der Wirt die Besucherin einfach wegziehen? Warum oder warum nicht?**\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „Erklär mal“, dann gehe ich den Fall zuerst mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20336e7f-a4f3-505e-9ff1-facd160f5acf"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Wirt darf sie nicht einfach wegziehen, weil Zwang normalerweise nur der Staat anwenden darf, also zum Beispiel die Polizei. Er könnte sie warnen oder das Amt bzw. die Polizei rufen, aber vielleicht darf er im Notfall doch eingreifen, wenn sie sich sonst direkt in Gefahr bringt. Da bin ich nicht ganz sicher.",
+   "coach": [
+    "Dein Grundgedanke stimmt: Das Recht mit körperlichem Zwang durchzusetzen, ist grundsätzlich Sache des Staates. Das nennt man **staatliches Gewaltmonopol**. Dass er warnt und das Amt oder die Polizei ruft, ist der richtige Weg.\n\nZu deiner Unsicherheit beim Notfall: Hier helfen zwei Fragen.\n\n- **Will er nur die Sperre durchsetzen?** Dann darf er sie nicht wegziehen.\n- **Droht unmittelbar ein schwerer Schaden**, etwa weil sie gerade auf eine brechende Stufe tritt? Dann kann kurzes Festhalten ausnahmsweise erlaubt sein, soweit es nötig ist, um die Gefahr abzuwenden. Ein allgemeines Recht, für das Amt Polizei zu spielen, folgt daraus nicht.\n\nJetzt zwei Schritte weiter:\n\n1. **Warum** ist es sinnvoll, dass nicht jeder sein Recht selbst mit Gewalt durchsetzt? Was könnte sonst passieren?\n2. Auch der Staat kann sich irren oder seine Macht missbrauchen. Angenommen, das Amt hat wirklich den **falschen Turm** gesperrt: **Was schützt die Besucherin davor, das einfach hinnehmen zu müssen?** Beschreib, an wen sie sich wenden kann und was dort passieren muss, damit es fair zugeht.\n\nAntworte in deinen eigenen Worten. Wenn du bei Frage 2 hängst, erkläre ich dir zuerst die Idee dahinter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Wenn jeder sein Recht selbst mit Gewalt durchsetzen dürfte, würde am Ende der Stärkere gewinnen und nicht der, der wirklich im Recht ist. Außerdem hält sich jeder leicht selbst für im Recht, so wie hier der Wirt und die Besucherin, und dann kann ein Streit schnell eskalieren. Wenn nur der Staat Zwang anwenden darf und dabei an Gesetze gebunden ist, ist das berechenbarer und Schwächere sind geschützt.\n\n2. Die Besucherin muss die Sperre nicht einfach hinnehmen, darf sie aber auch nicht selbst ignorieren. Sie kann sich zuerst beim Bauamt beschweren oder Widerspruch einlegen und, wenn das nichts bringt, vor ein Gericht gehen, ich glaube vor das Verwaltungsgericht. Damit es fair ist, muss das Gericht unabhängig sein, also nicht vom Amt oder der Stadtregierung Anweisungen bekommen. Beide Seiten müssen ihre Sicht sagen dürfen, das Gericht muss Beweise prüfen, zum Beispiel den Bericht und welcher Turm darin gemeint ist, und nach dem Gesetz entscheiden und das begründen. Wenn das Amt wirklich den falschen Turm gesperrt hat, muss die Sperre aufgehoben werden.\n\nDas geht auf die Gewaltenteilung zurück: Das Amt führt die Gesetze aus, und die Gerichte kontrollieren es, damit nicht dieselbe Stelle handelt und auch noch selbst entscheidet, ob das richtig war.",
+   "coach": [
+    "Das ist sehr gut begründet. Du hast erklärt, warum Selbstdurchsetzung den Stärkeren begünstigt und leicht eskaliert, und du hast die Kontrolle durch ein unabhängiges Gericht mit einem fairen Verfahren sauber am Fall gezeigt. Mit dem **Verwaltungsgericht** liegst du richtig. Das Recht, sich vor Gericht zu äußern, heißt **rechtliches Gehör**. Ob vor der Klage erst ein Widerspruch nötig oder möglich ist, hängt unter anderem vom Bundesland ab.\n\nDie **Bindung der Behörden an das Gesetz** hast du schon angesprochen. Die schauen wir uns noch an einem neuen Fall an:\n\n> Für eine erfundene Stadt gilt dieses Gesetz: „Das Ordnungsamt darf eine Sportanlage sperren, wenn dort eine Gefahr für die Benutzer besteht.“\n>\n> Jugendliche haben im Skatepark Plakate gegen die Bürgermeisterin aufgehängt. Sie verlangt, den Park zu sperren. Der Amtsleiter sagt: „Wir sind die zuständige Behörde, also dürfen wir das.“ Der Park ist in einwandfreiem Zustand.\n\n- **a)** Hat der Amtsleiter recht? Begründe, und erkläre, wovor die Bindung an das Gesetz die Jugendlichen hier schützt.\n- **b)** Angenommen, eine einzige Rampe ist tatsächlich kaputt und lässt sich getrennt absperren. Darf das Amt dann den ganzen Park sperren?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Nein, der Amtsleiter hat nicht recht. Dass sein Amt zuständig ist, heißt nur, dass es sich um solche Sachen kümmern darf. Sperren darf es aber nur, wenn auch die Voraussetzung im Gesetz erfüllt ist, nämlich eine Gefahr für die Benutzer. Der Park ist in einwandfreiem Zustand, also gibt es keine Gefahr, und Plakate gegen die Bürgermeisterin machen den Park nicht gefährlich. Die Bindung an das Gesetz schützt die Jugendlichen hier vor Willkür: Die Bürgermeisterin kann die Sperre nicht als Strafe für Kritik benutzen, nur weil sie sich ärgert. Und es geht ja auch um ihre Meinungsfreiheit. Wenn das Amt trotzdem sperrt, könnten sie vor dem Verwaltungsgericht dagegen vorgehen.\n\n**b)** Nein, ich denke nicht. Eine Gefahr besteht nur an der einen Rampe, und wenn man sie getrennt absperren kann, reicht das, um die Benutzer zu schützen. Den ganzen Park zu sperren ginge weiter als nötig und wäre unverhältnismäßig. Das „darf“ im Gesetz heißt ja, glaube ich, nicht, dass das Amt machen kann, was es will. Anders wäre es, wenn man die Rampe nicht sicher abtrennen könnte oder noch mehr kaputt wäre.",
+   "coach": [
+    "Beides ist richtig gelöst:\n\n- **a)** Du hast die **Zuständigkeit** von der gesetzlichen **Voraussetzung** getrennt: Ohne Gefahr keine Sperre, auch wenn sich die Bürgermeisterin ärgert. Genau so schützt die Gesetzesbindung vor Willkür, und die Meinungsfreiheit passt hier gut dazu.\n- **b)** Das getrennte Absperren ist das **mildere Mittel**. Auch deine Deutung von „darf“ stimmt: Das Amt hat einen Spielraum (**Ermessen**), muss ihn aber innerhalb der rechtlichen Grenzen nutzen.\n\nAus meiner Sicht hast du das Lernziel **„Geteilte Macht und unabhängige Gerichte begründen“** erreicht, und es ist als gemeistert gespeichert.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach könntest du zum Beispiel mit **„Sich vor Gericht gegen eine Anordnung wehren“** weitermachen, das gut an deine Antwort zum Verwaltungsgericht anschließt. Auch die Prüfung **„Streit auf dem Herbstmarkt von Lindenhafen“** steht zur Wahl.\n\n**Wollen wir mit der Karte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f544a940-4316-5a1e-8bf3-0479a425e876",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a6704edc-f0d1-572f-8181-b2d9b9dccf86"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Karteikarte** aus dieser Einheit ist fällig. Übe sie im Kartenfeld, und schreib mir danach einfach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "d3a06243-91f4-5800-aaf8-b081fe857ddf",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Prüfung ist geladen, hier kommt sie vollständig.\n\nDein aktives Lernziel: Streit auf dem Herbstmarkt von Lindenhafen\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile (A–D) selbstständig und gib sie zusammen in einem Mal ab.\n\n---\n\nDie Stadt Lindenhafen und ihr Herbstmarkt sind erfunden. Die Stadt will möglichst vielen verschiedenen Händlern ermöglichen, ihre Waren auf dem Markt anzubieten.\n\n**Die letzten Plätze**\n\n- Um den letzten Obststand bewerben sich nur Rike und Jan. Beide erfüllen alle Bedingungen und bieten die gleichen Apfelsorten an. Die Stadt erlaubt allen, dieselbe Bewerbung mehrmals einzureichen. Für jede eingereichte Bewerbung kommt ein Los in den Topf. Rike hat so 1 Los, Jan durch seine mehrfach eingereichte Bewerbung 3 Lose. Die Stadt zieht ein einziges Los. Jedes Los hat dabei dieselbe Chance. Jan gewinnt. Der Bürgermeister sagt: „Jede Bewerbung zählt gleich. Also behandeln wir beide gleich.“\n- Zwei weitere Plätze sind gleich groß und gleich gut besucht. Einer hat einen Stromanschluss. Dort steht Leas Kühltheke. Ohne Strom könnte sie ihre Milchprodukte nicht anbieten. Oskar verkauft Körbe und braucht keinen Strom. Er bekommt den anderen Platz. Den Grund für die Verteilung hat die Stadt nicht mitgeteilt.\n\n**Am Markttag**\n\nVor einem Notausgang stehen Kisten eines Händlers. Sie versperren den Weg. Neben seinem Stand wäre genug Platz, ohne dass die Kisten dort einen Weg versperren. Niemand wird angegriffen. Es besteht keine akute Gefahr. Eine Händlerin will den Händler gegen seinen Willen zur Seite schieben, um die Kisten selbst wegzuräumen.\n\nDas Parlament hat für diesen erfundenen Fall folgende Regel beschlossen, hier vereinfacht.\n\n> „Das Marktamt darf verlangen, dass ein versperrter Notausgang freigeräumt wird. Erst wenn die Aufforderung erfolglos bleibt, darf es die Hindernisse selbst entfernen lassen.“\n\nDer Händler weigert sich trotz Aufforderung des Marktamts, die Kisten wegzuräumen. Ein Mitarbeiter will sie entfernen lassen und zur Strafe bis zum Marktende einbehalten. Eine weitere gesetzliche Erlaubnis gibt es dafür nicht.\n\n**Vor Gericht**\n\nDie Stadt entzieht einer weiteren Händlerin, Daria, den Standplatz. Angeblich hat sie die Gebühr für den Stand nicht bezahlt. Daria bestreitet das und hat eine Quittung über die Zahlung. Sie wendet sich an ein Gericht. Eine Ministerin verlangt, dass der Richter der Stadt recht gibt. Er folgt ihrer Anweisung. Er stützt sein Urteil auf eine Zahlungsliste der Stadt, zu der Daria sich vorher nicht äußern durfte.\n\n**Aus dem Grundgesetz**\n\n- Artikel 3 Absatz 1: „Alle Menschen sind vor dem Gesetz gleich.“\n- Artikel 19 Absatz 4: „Wird jemand durch die öffentliche Gewalt in seinen Rechten verletzt, so steht ihm der Rechtsweg offen. […]“\n- Artikel 20 Absatz 3: „Die Gesetzgebung ist an die verfassungsmäßige Ordnung, die vollziehende Gewalt und die Rechtsprechung sind an Gesetz und Recht gebunden.“\n- Artikel 97 Absatz 1: „Die Richter sind unabhängig und nur dem Gesetze unterworfen.“\n- Artikel 103 Absatz 1: „Vor Gericht hat jedermann Anspruch auf rechtliches Gehör.“\n\nZur vollziehenden Gewalt gehören Regierung und Verwaltung. Mit Rechtsprechung ist die Arbeit der Gerichte gemeint.\n\n---\n\n**A.** Prüfe die Aussage des Bürgermeisters anhand des Grundgesetzes. Erkläre, worin Rike und Jan für die Vergabe vergleichbar sind. Vergleiche ihre Gewinnchancen vor der Ziehung anhand der Zahl ihrer Lose. Beurteile, ob die mehrfach eingereichte Bewerbung Jans zusätzliche Chancen angesichts des Ziels der Stadt rechtfertigt. Nenne den Artikel und Absatz, auf den du deine Prüfung stützt.\n\n**B.** Oskar sagt: „Lea hat einen Stromanschluss, ich nicht. Damit ist bewiesen, dass die Stadt gegen die Gleichheit verstößt.“ Gehe vom Ergebnis aus und erschließe einen möglichen Grund für diese Verteilung. Prüfe Oskars Behauptung. Vergleiche dazu die beiden Händler, das Ziel der Stadt und die Folgen der Verteilung für beide. Unterscheide, was über den Grund belegt ist und was du nur vermutest. Wie könnten beide Plätze gleichen Zugang zu Strom erhalten, sodass Lea weiter verkaufen kann?\n\n**C.** Prüfe getrennt, ob die Händlerin den Händler zur Seite schieben darf und ob der Mitarbeiter die Kisten entfernen und zur Strafe einbehalten lassen darf. Erkläre am Fall, warum grundsätzlich nur der Staat das Recht mit körperlichem Zwang durchsetzen darf. Zeige, wie die Verteilung der Aufgaben zwischen Parlament und Marktamt vor Willkür schützt. Nenne außerdem einen Ort aus dem Material, an dem die Kisten stehen könnten, ohne einen Weg zu versperren.\n\n**D.** Gehe von Darias Niederlage vor Gericht aus. Erkläre zuerst, warum sie die Entscheidung der Stadt überhaupt gerichtlich prüfen lassen kann. Finde dann zwei Fehler auf dem Weg zum Urteil. Erkläre für jeden Fehler, wie der Richter hätte vorgehen müssen und wovor die jeweilige Regel Daria schützt. Nenne den Beleg, den Daria dem Gericht vorlegen kann. Erkläre abschließend, ob ein faires Verfahren ihr den Sieg garantiert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6704edc-f0d1-572f-8181-b2d9b9dccf86"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6704edc-f0d1-572f-8181-b2d9b9dccf86"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20336e7f-a4f3-505e-9ff1-facd160f5acf"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussage des Bürgermeisters**\n\nIch prüfe das mit **Artikel 3 Absatz 1 GG** (Gleichheit vor dem Gesetz). Die Stadt gehört zur vollziehenden Gewalt und ist nach Artikel 20 Absatz 3 an das Recht gebunden.\n\n- **Vergleichbar:** Rike und Jan wollen denselben letzten Obststand, beide erfüllen alle Bedingungen und bieten die gleichen Apfelsorten an.\n- **Chancen:** Insgesamt sind 1 + 3 = 4 Lose im Topf. Rike hat 1/4 = 25 %, Jan 3/4 = 75 %. Probe: 25 % + 75 % = 100 %. Jan hat also eine dreimal so große Chance.\n- **Urteil:** Dass jede Bewerbung gleich zählt, reicht nicht, weil es um die Gleichbehandlung der Menschen geht, nicht der Zettel. Auch dass alle mehrfach einreichen durften, ändert nichts daran, dass die Kopien keinen sachlichen Unterschied zeigen. Das Ziel der Stadt sind möglichst verschiedene Händler. Jans Kopien machen sein Angebot nicht anders, also rechtfertigt das Ziel die zusätzlichen Chancen nicht. Fair wäre ein Los pro Person, dann hätten beide 50 %.\n\n**B. Stromplatz**\n\n- **Ergebnis und möglicher Grund:** Lea hat den Platz mit Strom, Oskar den ohne. Ich vermute, dass die Stadt nach dem Bedarf verteilt hat. **Belegt** ist nur, dass Lea ohne Strom nicht verkaufen könnte und Oskar keinen braucht. Dass das wirklich der Grund der Stadt war, ist **nicht belegt**, weil sie ihn nicht mitgeteilt hat.\n- **Vergleich:** Beide sind Händler, und die Plätze sind gleich groß und gleich gut besucht. Sie unterscheiden sich aber beim Strombedarf.\n- **Folgen:** Lea kann nur so ihre Milchprodukte anbieten. Oskar kann seine Körbe ohne Nachteil verkaufen, soweit man das aus dem Material sieht.\n- **Ziel:** Mit dieser Verteilung können beide Angebote auf dem Markt sein, das passt zur Vielfalt.\n- **Oskars Behauptung:** Ein Unterschied allein beweist noch keinen Verstoß. Hier gibt es einen sachlichen Grund, der die Verteilung rechtfertigen kann. Die Stadt sollte ihn aber mitteilen.\n- **Gleicher Zugang:** Die Stadt könnte auch an Oskars Platz einen Stromanschluss legen, zum Beispiel mit einem sicher verlegten Kabel oder einem zweiten Anschluss. Lea behält ihren Strom.\n\n**C. Am Markttag**\n\n- **Händlerin:** Sie darf den Händler nicht zur Seite schieben. Niemand wird angegriffen und es gibt keine akute Gefahr, also liegt kein Notfall vor. Sie kann das Marktamt holen.\n- **Entfernen:** Das darf das Marktamt hier. Der Notausgang ist versperrt, der Händler wurde aufgefordert und hat sich geweigert. Damit sind die Bedingungen der Regel erfüllt. Die Kisten sollten aber nur so weit bewegt werden wie nötig.\n- **Zur Strafe einbehalten:** Das darf der Mitarbeiter nicht. Die Regel erlaubt nur das Entfernen, keine Strafe, und eine andere gesetzliche Erlaubnis gibt es nicht.\n- **Gewaltmonopol:** Wenn jeder selbst Zwang anwenden dürfte, würde sich der Stärkere durchsetzen, und der Streit zwischen Händlerin und Händler könnte in eine Rangelei ausarten, vielleicht sogar direkt vor dem Notausgang. Der Staat ist dagegen an Regeln gebunden und kann kontrolliert werden.\n- **Aufgabenteilung:** Das Parlament legt vorher fest, wann und was das Marktamt darf. Das Marktamt führt die Regel nur aus und ist daran gebunden (Art. 20 Abs. 3). Es kann sich also nicht selbst eine Strafe ausdenken, nur weil ein Mitarbeiter sich ärgert.\n- **Ort für die Kisten:** neben dem Stand des Händlers, dort ist genug Platz, ohne einen Weg zu versperren.\n\n**D. Vor Gericht**\n\nDaria kann die Entscheidung prüfen lassen, weil nach **Artikel 19 Absatz 4** der Rechtsweg offensteht, wenn die öffentliche Gewalt jemanden in seinen Rechten verletzt. Der Entzug des Standplatzes kommt von der Stadt, und Daria macht geltend, dass er zu Unrecht erfolgt ist.\n\n1. **Fehler: Der Richter folgt der Ministerin.** Er hätte die Anweisung zurückweisen und allein nach dem Gesetz entscheiden müssen (Art. 97 Abs. 1). Das schützt Daria davor, dass die Regierung das Ergebnis vorgibt und die staatliche Seite praktisch in eigener Sache entscheidet.\n2. **Fehler: Daria durfte sich nicht zur Zahlungsliste äußern.** Er hätte ihr die Liste zeigen, ihr Gelegenheit zur Stellungnahme geben und ihre Antwort berücksichtigen müssen (Art. 103 Abs. 1, rechtliches Gehör). Das schützt sie davor, aufgrund von Angaben zu verlieren, die sie nicht kennt und deshalb nicht widerlegen kann, etwa wenn die Liste einen Fehler hat.\n\n**Beleg:** die Quittung über die Zahlung.\n\n**Sieg garantiert?** Nein. Ein faires Verfahren garantiert nur, dass unabhängig, nach dem Gesetz und nach Anhörung beider Seiten entschieden wird. Das Gericht muss zum Beispiel prüfen, ob die Quittung echt ist und wirklich diese Standgebühr betrifft. Wenn ja, spricht viel für Daria.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung „Streit auf dem Herbstmarkt von Lindenhafen“ ist als gemeistert gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Obststand | 3/3 | Vergleichbarkeit, 1 zu 3 Lose, Kopien erfüllen das Ziel der Vielfalt nicht, Artikel 3 Absatz 1 |\n| **B** Stromplatz | 3/3 | Strombedarf als möglicher Grund, klar als Vermutung markiert, Oskars Schluss zurückgewiesen, Lösung für beide |\n| **C** Markttag | 3/3 | Kein Selbsteingreifen, Gewaltmonopol, Entfernen erlaubt und Strafe nicht, Aufgaben von Parlament und Amt, Ort für die Kisten |\n| **D** Gericht | 3/3 | Rechtsweg, beide Fehler mit richtigem Vorgehen und Schutzzweck, Quittung, keine Siegesgarantie |\n\n**Zwei Feinschliffe aus der Musterlösung** (ohne Punktabzug):\n\n- **A:** Du kannst das Ergebnis noch direkter benennen: Die Stadt verletzt **Rikes Recht auf Gleichbehandlung**.\n- **D:** Rechtliches Gehör gilt für beide Seiten. Auch die Stadt muss sich zu Darias Quittung äußern können.\n\nBesonders stark war, dass du in B und D sauber zwischen dem getrennt hast, was feststeht, und dem, was noch geprüft werden muss.\n\nAls Nächstes kommt **„Einen Grundrechtskonflikt abwägen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6704edc-f0d1-572f-8181-b2d9b9dccf86",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20336e7f-a4f3-505e-9ff1-facd160f5acf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 17
+   }
+  }
+ ]
+}

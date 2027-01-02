@@ -1,60 +1,118 @@
-# Quickstart-Video aktualisieren
+# Film und Bilder des Quickstarts
 
-## Englische Fassung vom 1. Januar 2027
+## Stand seit dem 1. Januar 2027
 
-Die englische Seite führt seit dem 26. Dezember 2026 zur ersten Aufgabe der
-Linearen Algebra. Seit dem 1. Januar 2027 zeigen Text, Bilder und Video die
-Einrichtung mit einer Frage pro Seite. Das Video hat keinen Ton. Die Untertitel
-geben die Schritte und die Lernstunde als Text wieder.
+Die Anleitung unter `skillpilot.com/quickstart/de` und `/quickstart/en` steht im
+Design der Startseite. Text, Bilder und Film zeigen dieselben vier Schritte, und
+der Film nennt sie wie die Überschriften der Anleitung.
 
-Die Karten der Lernstunde sind wörtliche Auszüge aus einer echten Sitzung vom
-26. Dezember 2026. Der Coach stellte jeweils zwei Aufgaben auf einmal, gezeigt
-ist eine davon mit ihrer Antwort. In den Texten des Coachs stehen Auslassungen
-als „…“. Claude Opus 5.5 war der Coach, in Claude Code mit dem Plugin 1.2.2 und
-einem Testprofil an einem lokalen Backend. Auch die lernende Person hat Claude
-gespielt, ihre erste Antwort war mit Absicht falsch. Die Karten stehen in unserer
-eigenen Darstellung und zeigen nicht die Oberfläche von Claude. Das steht auch im
-Bild. Drei Standbilder aus Claude Web sind vom 13. September 2026 und tragen ihr
-Datum.
+- **Text.** [Deutsch](story.de.md) und [Englisch](story.en.md). Die App liest diese
+  beiden Dateien und baut daraus die Seite (`app/src/views/StoryView.tsx` und
+  `app/src/components/quickstart/`). Auf GitHub und in der Dokumentation stehen sie
+  als gewöhnliche Anleitung.
+- **Bilder.** Ausschnitte der heutigen Seiten mit einem Ring um den nächsten Klick.
+  Dazu kommen drei Standbilder aus Claude Web und ein Auszug aus einer Lernstunde.
+- **Film.** Eine Videodatei gibt es nicht mehr. Der Browser zeichnet den Film aus
+  Fotos der Seiten (`app/src/components/quickstartFilm/`) und spielt ihn mit dem
+  Abspieler der Lernszene von der Startseite (`app/src/components/coachFilm/`). Eine
+  künstliche Stimme spricht seine Sätze, und der Film sagt das. Die Sätze stehen auch
+  groß im Bild, deshalb läuft er ohne Ton genauso.
 
-So entstehen die englischen Bilder und das Video neu:
+Die englische Fassung führt zur ersten Aufgabe der Linearen Algebra, die deutsche
+zur ersten Aufgabe am Gymnasium. Beide nennen die Quelle ihrer Bilder:
+
+- Die Seiten von SkillPilot sind echt und stammen vom lokalen Aufnahmeserver. Das
+  Profil und die Sitzung darin sind künstlich. Der Film nennt den Tag der Aufnahme.
+- Die Standbilder aus Claude Web sind vom 13. September 2026. In der Anleitung
+  steht dieses Datum unter jedem Bild, die Sitzungskennung ist verdeckt.
+- Die Chats sind gekürzte Auszüge aus zwei Testsitzungen vom 26. Dezember 2026 mit
+  Claude als Coach an einem lokalen Backend. Auch die lernende Person war simuliert.
+  Sie stehen in unserer eigenen Darstellung und zeigen nicht die Oberfläche von
+  Claude. Die Fundstellen nennt `tools/demo-video/assets/quickstart/quickstart-sheets.html`.
+
+### Nach einer Änderung an den Seiten
+
+Ändert sich die Startseite oder die Einrichtung, veraltet der Film zusammen mit den
+Bildern. Eine neue Aufnahme bringt beides auf den aktuellen Stand:
 
 ```bash
 cd app
-npx tsx scripts/serveQuickstartCapture.ts              # läuft weiter, Port 4177
-npx tsx scripts/captureQuickstartImages.ts 4177 en     # in einem zweiten Terminal
-npx tsx scripts/renderLinearAlgebraSession.ts 2027-01-01
+npx tsx scripts/serveQuickstartCapture.ts          # läuft weiter, Port 4177
+npx tsx scripts/captureQuickstartImages.ts         # in einem zweiten Terminal, beide Sprachen
 python3 ../scripts/deploy_story.py
+npm run test:quickstart
 ```
 
-Das zweite Skript fotografiert die Schritte der Anleitung. Das dritte baut daraus
-und aus `tools/demo-video/assets/quickstart/linear-algebra-session.html` das
-Video mit Poster und Untertiteln, das Chatbild der Anleitung und die Aufnahme der
-README. Diese stellt SkillPilot mit einem beliebigen Coach vor. Ihre erste Zeile
-nennt deshalb „The coach“ statt „Claude“, und ihr Hinweis sagt, dass die lernende
-Person simuliert ist. Aus `repository-preview.html` daneben entstehen das Bild zum
-nächsten Lernschritt in der README und das Vorschaubild des Repositorys (alle drei
-in `docs/readme/`). Das Vorschaubild erscheint auch, wenn jemand einen Link zu
-skillpilot.com teilt, deshalb liegt eine Kopie in `app/public/images/`. Beide Skripte brauchen ffmpeg und die Schrift Lato
+Die Aufnahme geht den Weg einmal pro Sprache und fotografiert dabei die Anleitung und
+den Film. In `quickstartShots.ts` notiert sie, wo der Film in jedem Bild hinzeigt und
+von welchem Tag die Bilder sind. Sie braucht ffmpeg und die Schrift Lato
 (`fonts-lato`).
 
-Trage die ausgegebenen Adressen in `app/src/config/quickstartVideo.ts` ein. Eine
-veröffentlichte Datei behält ihre Adresse, nenne für eine neue Fassung also den
-neuen Tag.
+- Was der Film sagt und zeigt, steht in `quickstartScript.ts`. Jeder Satz bleibt so
+  lange stehen, wie er gesprochen wird und wie man zum Hinsehen braucht. Ändert sich
+  dadurch die Länge des Films, passt du „Film ansehen · 70 Sek.“ in der Anleitung an.
+  Der Test meldet es.
+- Die Tafeln mit Claude und mit den Chats entstehen aus
+  `tools/demo-video/assets/quickstart/quickstart-sheets.html`.
+- `deploy_story.py` kopiert den ganzen Ordner `docs/quickstart/` nach `app/public/`.
+  Führe es nach jeder Änderung in diesem Ordner aus und nimm die Kopien mit in den
+  Commit.
 
-Das letzte Skript kopiert den ganzen Ordner `docs/quickstart/` nach `app/public/`.
-Führe es nach jeder Änderung in diesem Ordner aus und nimm die Kopien mit in den
-Commit.
+### Nach einer Änderung an den Sätzen
+
+Ein geänderter Satz wird neu gesprochen. Alle anderen bleiben, wie sie sind:
+
+```bash
+cd app
+npx tsx scripts/recordQuickstartVoice.ts <Ordner> de/home en/home   # ohne Namen: alle Sätze
+npx tsx scripts/makeCoachFilmSound.ts quickstart <Ordner>           # mischt die Tonspuren
+npm run test:quickstart
+```
+
+- Die Stimme ist „Sulafat“ von Gemini, dieselbe wie die Erzählerin der Lernszene. Das
+  Skript liest den Gemini-Schlüssel `GEMINI_API_KEY` aus der Umgebung oder aus
+  `app/.env.local` und schickt nur die Sätze des Films an Google. Alle Sätze zusammen
+  kosten wenige Cent.
+- **Jemand muss die Aufnahme anhören**, bevor sie veröffentlicht wird. Dieselben Worte
+  klingen jedes Mal anders, manchmal wird eine Aussage zur Frage. Dann hilft eine
+  weitere Aufnahme, und wenn sich das wiederholt, ein anderer Satz. Ein Modell, das
+  hören kann, trifft eine gute Vorauswahl. Am 1. Januar 2027 war das Codex mit
+  `gpt-6.3-astra`.
+- Fehlt ein Satz im Ordner, schneidet das Mischskript ihn aus der fertigen Tonspur. Jede
+  solche Kopie klingt etwas schlechter. Hebe die Aufnahmen deshalb auf und lege sie beim
+  nächsten Mal mit in den Ordner.
+- `app/public/media/quickstart-film/provenance.json` nennt Modell, Stimme, den Tag der
+  letzten Aufnahme und die Stelle jedes Satzes in der Tonspur.
+
+### Aufnahme und Vorschaubilder der README
+
+`npx tsx scripts/renderLinearAlgebraSession.ts` in `app/` baut drei Bilder in
+`docs/readme/`. Aus `linear-algebra-session.html` im selben Ordner wie die Tafeln
+entsteht die Aufnahme der Lernstunde. Sie stellt SkillPilot mit einem beliebigen Coach
+vor, deshalb nennt ihre erste Zeile „The coach“ statt „Claude“. Ihr Hinweis sagt, dass
+die lernende Person simuliert ist. Ihre Karten sind wörtliche Auszüge aus der Sitzung
+vom 26. Dezember 2026, Auslassungen in den Texten des Coachs stehen als „…“. Der Coach
+war Claude Opus 5.5 in Claude Code mit dem Plugin 1.2.2 und einem Testprofil.
+
+Aus `repository-preview.html` daneben entstehen das Bild zum nächsten Lernschritt und
+das Vorschaubild des Repositorys. Das Vorschaubild erscheint auch, wenn jemand einen
+Link zu skillpilot.com teilt, deshalb liegt eine Kopie in `app/public/images/`.
+
+## Abgelöste Videos
+
+Alle folgenden Abschnitte beschreiben frühere Fassungen. Ihre Dateien unter
+`app/public/media/quickstart/` behalten ihre Adressen, damit Links darauf weiter
+funktionieren. Die Seite zeigt sie nicht mehr.
+
+Das englische Video vom 1. Januar 2027 (`learning/2027-01-01/en/`) führte ohne Ton zur
+ersten Aufgabe der Linearen Algebra. Es bestand aus Standbildern der Einrichtung und
+den Karten der Lernstunde, die heute noch in der README stehen.
 
 ## Deutsche Fassung vom 24. November 2026
 
-Dieses Video zeigt noch die Einrichtung in drei Schritten, wie sie bis Ende 2026
-aussah. Text und Bilder der Anleitung sind seit dem 1. Januar 2027 neuer, und die
-Seite sagt das beim Video. Vor einer Neuaufnahme müssen die Klicks und Sprechtexte
-in `skillpilot-learning-quickstart.de.yaml` der neuen Kurswahl folgen.
-
-Der englische Teil dieser Fassung ist seit dem 26. Dezember 2026 abgelöst, seine
-Dateien bleiben erhalten.
+Dieses Video zeigt die Einrichtung in drei Schritten, wie sie bis Ende 2026 aussah.
+Sein englischer Teil ist seit dem 26. Dezember 2026 abgelöst, der deutsche seit dem
+1. Januar 2027.
 
 Die deutschen und englischen Videos zeigen den Einstieg von der SkillPilot-ID
 über das persönliche Curriculum und die Wahl des Claude-Coachs bis zur ersten
@@ -70,10 +128,10 @@ stehen zur Übersicht zur Verfügung. Die Aufnahme prüft den Einrichtungsweg im
 WebGUI. Anbieteranmeldung, Plugininstallation im Host und Lernbetrieb im Host
 haben eigene Prüfungen.
 
-Starte für eine Neuaufnahme den lokalen Fixtureserver und führe Aufnahme und
-Export aus. Die Szenarien zeigen die SkillPilot-Oberfläche auf Port 4177 und
-beziehen für die Sprecherstimme ausschließlich den Skripttext über die vorhandene
-Gemini-Konfiguration.
+So entstanden Aufnahme und Export. Die Szenarien zeigten die SkillPilot-Oberfläche
+auf Port 4177 und bezogen für die Sprecherstimme ausschließlich den Skripttext über
+die vorhandene Gemini-Konfiguration. Ihre Klicks und Sprechtexte folgen der früheren
+Einrichtung und passen nicht mehr zu den heutigen Seiten.
 
 ```bash
 cd app
@@ -88,14 +146,13 @@ npx tsx src/quickstart-export.ts "PFAD_ZUM_DE_ARBEITSORDNER"
 npx tsx src/quickstart-export.ts "PFAD_ZUM_EN_ARBEITSORDNER"
 ```
 
-Verwende für jeden Export den Ordner der jeweiligen unter `OUTPUT` ausgegebenen
-MP4-Datei.
+Jeder Export verwendete den Ordner der unter `OUTPUT` ausgegebenen MP4-Datei.
 
-Die neuen Exporte liegen unter `app/public/media/quickstart/learning/2026-11-24/`.
+Die Exporte liegen unter `app/public/media/quickstart/learning/2026-11-24/`.
 Die sprachspezifischen Unterordner enthalten MP4, Poster, Untertitel und
-Provenienz mit SHA-256-Prüfsummen. Die öffentliche Zuordnung liegt in
-`app/src/config/quickstartVideo.ts`. Prüfe vor einer neuen Zuordnung alle Kapitel,
-Datenschutzmasken, Sprechertext, Untertitel und Wiedergabe auf beiden Seiten.
+Provenienz mit SHA-256-Prüfsummen. Bis zum 1. Januar 2027 las die Seite ihre
+Adressen aus `app/src/config/quickstartVideo.ts`. Diese Datei gibt es seitdem nicht
+mehr.
 
 ## Historische Fassung vom 13. September 2026
 
@@ -329,7 +386,7 @@ löschen; die Wiederherstellungsdetails stehen im Werkzeug-README.
 2. Die Dateien unter einer **neuen inhaltsadressierten Ablage** in
    `app/public/media/quickstart/` bereitstellen. MP4, Untertitel und
    Poster gemeinsam prüfen und ihre endgültigen URLs zentral in
-   [quickstartVideo.ts](https://github.com/enpasos/skillpilot/blob/main/app/src/config/quickstartVideo.ts) binden.
+   [quickstartVideo.ts](https://github.com/enpasos/skillpilot/blob/11a18d359079296fbc65075f359077029ca16cb2/app/src/config/quickstartVideo.ts) binden.
    Bereits veröffentlichte MP4-Dateien, insbesondere die historischen
    OpenAI-Review- und Quickstart-Artefakte, bleiben bytegenau unverändert.
 3. Eine öffentliche `provenance.json` mit überprüfter Herkunft, Aufnahmegrenze

@@ -1,85 +1,93 @@
-# From “Learn now” to your first problem
+# Your first problem in five minutes
 
-You start on the SkillPilot website and learn in your coach’s chat. This example takes you to your first linear algebra problem with Claude. You’ll need a Claude Pro account and must be at least 18.
+You start on the SkillPilot website and learn in your coach’s chat. This example takes you to your first linear algebra problem with Claude. You’ll need a Claude Pro account and must be at least 18. Prefer ChatGPT Desktop? [Here is what changes](#learn-with-chatgpt-desktop-beta).
 
-[Watch the walkthrough](https://skillpilot.com/quickstart/en#video)
+[![Four cards show the four steps to your first problem. A paper plane flies from one to the next.](quickstart-film.en.webp) ▶ Watch the film · 60 sec](https://skillpilot.com/quickstart/en#video)
 
 ## 1. Start on the home page
 
-Open [skillpilot.com](https://skillpilot.com/) and select **Learn now**. Read and accept the terms of use.
+Open [skillpilot.com](https://skillpilot.com/) and select **Learn now**. The first time, you accept the terms of use.
 
-![The Learn now button on the home page opens the learning setup.](quickstart-home.en.webp)
+![The home page of SkillPilot. A ring marks the button Learn now.](quickstart-home.en.webp)
 
-Already have a SkillPilot ID? Enter it at the top under **Already have a SkillPilot ID?** and select **Continue learning**. Your course is saved with it, so you can go straight to step 3.
+> **Already have a SkillPilot ID?** Enter it at the top of the next page and select **Continue learning**. If your course is already set up, you go straight to step 3.
 
-## 2. Choose your course and keep your SkillPilot ID
+## 2. Choose your course
 
-Choose **Linear Algebra** and select **Continue**. That’s all the course needs.
+Choose **Linear Algebra** and select **Continue**. That’s all you need to choose.
 
-![The choice of courses. Linear Algebra is selected.](quickstart-curriculum.en.webp)
+![The choice of courses. Linear Algebra is selected and marked with a ring.](quickstart-curriculum.en.webp)
 
-Now you get your **SkillPilot ID**. Only this ID brings you back to your learning record later. Copy it, or select **Save protected** to download a password-protected copy.
+> **Want to look around first?** You can [explore the learning map of the course](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) without signing in.
 
-![The new SkillPilot ID with the buttons Copy and Save protected and the choice between Secure and Convenient.](quickstart-start.en.webp)
+> **Are you at a German secondary school?** Choose your subjects under **Gymnasium** instead, then your level and your state. The [German quickstart](https://skillpilot.com/quickstart/de) shows this path.
 
-**Secure** remembers your ID only in the open tab. **Convenient** remembers it for your next visit. Use **Convenient** only on your own device, since anyone using that browser can open your learning record.
+Now you get your **SkillPilot ID**. It is your key: you’ll need it to get back to your learning record. So keep it safe now: select **Save protected** to download it as a password-protected file, or copy it and put it somewhere safe right away, such as your password manager.
 
-Select **Continue to the learning coach** and you are ready for the coach.
+Select **Continue to the learning coach** to go on.
 
-Want to look around first? You can [explore the learning map of the course](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) without signing in.
+![The new SkillPilot ID, hidden in the picture. A ring marks the button Save protected.](quickstart-start.en.webp)
 
-*Learning for a German secondary school? Choose your subjects under **Gymnasium** instead, then your level and your state. The [German quickstart](https://skillpilot.com/quickstart/de) shows this path.*
+> **Secure or convenient?** **Secure** remembers your ID only in the open tab, **Convenient** also for your next visit. Use **Convenient** only on your own device, since anyone using that browser can open your learning record.
 
-## 3. Install the coach in Claude once
+## 3. Set up your coach
 
-Under **Let’s go**, select **Claude learning coach**, then **Set up plugin**. The setup guide opens in a new tab. Keep the SkillPilot learning setup open. If your coach is already installed and connected, go straight to step 4.
+You do this only once. Select the **Claude learning coach**, then **Set up plugin**. The setup guide opens in a new tab. Keep the SkillPilot learning setup open.
 
-![The coach selector showing Claude, ChatGPT Desktop and Gemini.](quickstart-provider.en.webp)
+Is your coach already installed and connected? Then go straight to step 4.
 
-You install the **beta version** through the SkillPilot Marketplace. When the plugin changes, Claude gets the new version there automatically. The production version in Claude’s public directory is still in preparation.
+![The choice of coaches with Claude, ChatGPT Desktop and Gemini. A ring marks the button Set up plugin.](quickstart-provider.en.webp)
+
+There are four things to do in Claude:
 
 1. **Open the marketplace menu.** Sign in to Claude in your browser and open **Settings → Plugins**. The **Open plugins in Claude** button on the SkillPilot setup page takes you there directly. From the **Add** menu at the top right, choose **Add marketplace → Add from a repository**.
 2. **Enter the address.** Copy this address into the repository field, leave **Sync automatically** on and select **Sync**.
 
     `https://github.com/enpasos/skillpilot-claude-marketplace`
 
-    *Claude Web, September 13, 2026. The URL field also accepts the shorter repository name shown here.*
-
     ![The Claude Web dialog shows the repository field, automatic updates and the Sync button.](quickstart-claude-marketplace.en.webp)
 
-3. **Add the plugin.** Under **Discover**, find **SkillPilot Coach** from **skillpilot-claude-marketplace**. Compare the version with the one shown in the **SkillPilot plugins** tab, then select **Add**. You should now see the coach enabled under **Your plugins**.
+    *Claude Web, September 13, 2026. The URL field also accepts the shorter repository name shown here.*
+
+3. **Add the plugin.** Under **Discover**, find **SkillPilot Coach** from **skillpilot-claude-marketplace**. Compare the version with the one shown on the **SkillPilot plugins** page, then select **Add**. You should now see the coach enabled under **Your plugins**.
 4. **Connect it.** In the installed plugin, open **Connectors → skillpilot**. If needed, select **Connect**, sign in and approve access. Once you see **Connected**, you’re ready to start learning.
 
-![Under Connectors, Claude shows Connected next to skillpilot.](quickstart-claude-connector.en.webp)
+    ![Under Connectors, Claude shows Connected next to skillpilot.](quickstart-claude-connector.en.webp)
 
-*Claude Web, September 13, 2026.*
+    *Claude Web, September 13, 2026.*
 
-If the marketplace is missing or offers an older version, download the current `.plugin` file from the SkillPilot setup page. In Claude, select the file under **Plugins → Add → Upload plugin**, then connect it as described above. [SkillPilot setup page](https://skillpilot.com/plugins#claude-plugin)
+> **This is the beta version.** When the plugin changes, Claude gets the new version through the marketplace automatically. The production version in Claude’s public directory is still in preparation.
 
-## 4. Try your first problem in the chat
+> **Is the marketplace missing or out of date?** On the [SkillPilot setup page](https://skillpilot.com/plugins#claude-plugin), open the section **Alternative: Download and upload the plugin file** and download the current `.plugin` file. In Claude, select it under **Plugins → Add → Upload plugin**, then connect it as described above.
 
-Go back to the SkillPilot learning setup and select **Start learning with Claude**. A new Claude chat opens with your start message filled in. Claude may show a warning because the message came from another site. Review the text, then send it using the arrow at the bottom right. Keep the start message private.
+## 4. Solve your first problem
+
+Go back to the SkillPilot learning setup and select **Start learning with Claude**. A new Claude chat opens with your start message filled in.
+
+Claude may show a warning because the message came from another site. Review the text, then send it using the arrow at the bottom right. Keep the start message private.
 
 ![Claude opens with the SkillPilot start message in the composer. The send button is on the right.](quickstart-claude-start-message.en.webp)
 
 *Claude Web, September 13, 2026. The session ID is hidden in the image.*
 
-Your coach knows your course. It begins with a short tour and asks where you’d like to start. Answer **“Let’s start with the refresher.”** The coach then explains the first goal, **Read and write vector components**, and gives you a problem.
+Your coach knows your course. After a short introduction, it gives you the first problem. In the example, **an arrow starts at the origin and goes 4 units right and 1 unit down**. What are its components?
 
-![Excerpt from a real session. The coach explains how to read the components of a vector from its arrow and asks for the components of an arrow that goes 4 units right and 1 unit down.](quickstart-chat.en.webp)
+Type your answer into the chat. If you get stuck, try asking **“Which number comes first?”** A wrong answer is no problem: the coach explains the slip and gives you another try. Once you can do it, the coach saves the goal and moves on to the next one. Flashcards and assessments happen in the chat too.
 
-Now it’s your turn. **An arrow starts at the origin and goes 4 units right and 1 unit down. What are its components?** Type your answer into the chat. If you get stuck, try asking **“Which number comes first?”** A wrong answer is no problem: the coach explains the slip and gives you another try.
+![Excerpt from a test session. The coach asks for the components of an arrow that goes 4 units right and 1 unit down. After a slip and a few more problems, the goal is saved.](quickstart-chat.en.webp)
 
-Once you’ve shown that you can do it, the coach saves the goal and moves on to the next one. With Autopilot on, SkillPilot picks it for you. With Autopilot off, you choose from the goals you’re ready for. If your coach offers flashcards or an assessment, you can start those in the chat too.
+> **Who picks the next goal?** With Autopilot on, SkillPilot picks it for you. With Autopilot off, you choose in the chat from the goals you’re ready for.
 
-Take a break whenever you need one. If your session has expired when you return, start a new one with the same ID. Your saved progress carries over. To see your progress on the learning map, select **Open Cockpit**.
+> **Time for a break?** Any time. If your session has expired when you return, start a new one with the same ID. Your saved progress carries over. To see it on the map, select **Open Cockpit → Learning map**.
 
-## Join the ChatGPT desktop beta test
+## Learn with ChatGPT Desktop (beta)
 
-In the Windows app, open **Plugins → Add → Add marketplace**. You can also reach the plugin browser from **Work**. Paste the GitHub address from the installation guide into **Source** and leave **Git ref** and **Sparse paths** blank. When the marketplace offers **SkillPilot Coach** version **1.2.0** or later, install or update the coach and check the installed version. Follow the sign-in steps if ChatGPT asks to connect it. [Installation guide](https://skillpilot.com/plugins#chatgpt-desktop)
+Steps 1 and 2 stay the same. You set up the coach in the ChatGPT app for Windows. Your account must be able to add a Git marketplace there under **Plugins**.
 
-If the sign-in button is missing, [sign in through Windows PowerShell](../deploy/openai-personal-marketplace-release.md#windows-oauth-fallback).
+1. **Add the marketplace.** In the Windows app, open **Plugins → Add → Add marketplace**. You can also reach the plugin browser from **Work**. Paste the GitHub address from the [installation guide](https://skillpilot.com/plugins#chatgpt-desktop) into **Source** and leave **Git ref** and **Sparse paths** blank.
+2. **Install the coach.** When the marketplace offers **SkillPilot Coach** version **1.2.2** or later, install or update the coach, check the installed version and enable the coach. Follow the sign-in steps if ChatGPT asks to connect it. If the sign-in button is missing, [sign in through Windows PowerShell](../deploy/openai-personal-marketplace-release.md#windows-oauth-fallback).
+3. **Start learning.** Select **ChatGPT Desktop** and **Start learning with ChatGPT** in SkillPilot. A new chat opens in the desktop app with the **SkillPilot Coach** chip and your start message already filled in. The chat must be set to **Codex** when you send (**Switch mode → Codex**). Select a local project and **This Computer**, and send the message. Keep it private.
 
-Select **ChatGPT Desktop** and **Start learning with ChatGPT** in SkillPilot. SkillPilot opens a new chat in the desktop app with the **SkillPilot Coach** chip and your start message already filled in. The chat must be set to **Codex** when you send (**Switch mode → Codex**). Select a local project and **This Computer**, and send the message in the chat. Keep it private. If no chat opens, you find the start message in SkillPilot under **The chat does not open?**. You do not need a terminal to learn. Learning in Work is being tested separately.
+If no chat opens, you find the start message in SkillPilot under **The chat does not open?**. You do not need a terminal to learn. Learning in Work is being tested separately.
 
 Gemini is available for accounts set up for the controlled test. [Access requirements by provider](https://skillpilot.com/faq/coach-setup)

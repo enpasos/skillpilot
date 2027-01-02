@@ -1,0 +1,985 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "95f3fd19-2ac8-5056-9e05-0952988cddbb",
+ "label": "how-political-parties-change",
+ "title": "Parteien im Wandel",
+ "taskId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+ "contentSha256": "sha256:de6e7546b36422c48337f224e3ef8d563534c640ba96e1f070b89db0f69943b9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbd6598b2093b4b9ded7c181f0152965fee5dc007afeb0639ff516bfd7c23783"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0f433701",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "a-controversial-law",
+   "how-political-parties-change",
+   "who-young-people-follow"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 40,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-blocks-0f433701/manual/walk-manual-transcript-40.json",
+   "finalSha256": "sha256:a6c3cb44a8d958407ae55b1241e9aebc46c3597776d1a13721a5cf81055ebd59",
+   "sha256": "sha256:808ef08b9fcc231a5aa1b65ab11300b5b0da678da8e98ab71db9da49b191dda1",
+   "bytes": 176247,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 15,
+   "firstGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 14
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+     "completed": true,
+     "turn": 17,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 3,
+   "stoppedAtGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c9926db7a6453b3ba764894c01cd43a4df94f32efe3386c1500a0490e9e3f2a7",
+    "rubricRevision": "sha256:bbc173a6c2175ead603b473dfe02a1e4da9cdaaee86bc31a32a4b3db5bb93313",
+    "fingerprint": "sha256:ae8c989c5ffbb7d6075caf46220b967336add2bdd2f74157ae462f7baaadd50f",
+    "passedAt": "2027-01-01T12:52:32.398454Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c9926db7a6453b3ba764894c01cd43a4df94f32efe3386c1500a0490e9e3f2a7",
+    "rubricRevision": "sha256:bbc173a6c2175ead603b473dfe02a1e4da9cdaaee86bc31a32a4b3db5bb93313",
+    "fingerprint": "sha256:ae8c989c5ffbb7d6075caf46220b967336add2bdd2f74157ae462f7baaadd50f",
+    "passedAt": "2027-01-01T12:52:32.398454Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+   "toTitle": "Die Bedeutung von Vorbildern beurteilen",
+   "to": {
+    "block": "who-young-people-follow",
+    "unitId": "e2a09699-464f-5613-95ec-6b78d03a1fbf"
+   },
+   "turn": 25,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 14,
+   "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 18,
+   "goalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:49:45.213Z",
+   "endedAt": "2027-01-01T12:50:49.605Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:50:50.577Z",
+   "endedAt": "2027-01-01T12:52:54.101Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4c6c89c9-4933-536d-8824-8c1e19f2cea6": "Parteitypen und den Wandel eines Parteiensystems erklären",
+  "9f1081da-e332-5a2a-a0a3-a892ef06e71a": "Parteien zwischen Gemeinwohl und Klientel beurteilen",
+  "05ed3d49-4552-5721-b042-69e6b67f5873": "Eine neue Stimme im Westen und die Zukunft der Zeitungen",
+  "166b9b6b-a591-5242-93c3-c53dae10086e": "Die Bedeutung von Vorbildern beurteilen",
+  "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb": "Die Inszenierung von Nähe untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.7349,
+  "learnerUsd": 0.1223,
+  "totalUsd": 0.8572
+ },
+ "startedAt": "2027-01-01T12:49:45.213Z",
+ "finishedAt": "2027-01-01T12:52:54.101Z",
+ "transcript": [
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parteitypen und den Wandel eines Parteiensystems erklären\n\nDie Leitfrage: **Warum stehen gerade diese Parteien zur Wahl, und warum verändern sie sich?**\n\n**Drei Parteitypen**\n\nEin Parteityp ist ein Modell. Du prüfst ihn an drei Fragen:\n\n| Typ | Mitglieder | Zielgruppe | Organisation |\n|---|---|---|---|\n| **Honoratiorenpartei** | wenige angesehene Personen | wen diese persönlich erreichen | lockere Klubs, aktiv vor allem vor Wahlen |\n| **Massenpartei** | viele aus einem bestimmten Milieu | vor allem dieses Milieu | Beiträge, dauerhafte Ortsgruppen, feste Verwaltung |\n| **Volkspartei** | viele aus unterschiedlichen Gruppen | breite Teile der Bevölkerung | Führung bestimmt den Kurs stärker |\n\nParteien können auch Merkmale mehrerer Typen verbinden.\n\n**Konfliktlinie**\n\nSo heißt ein **dauerhafter** Gegensatz zwischen Gruppen, die sich ihrer Interessen bewusst sind und dafür Organisationen bilden. Nach Lipset und Rokkan kann er ein Parteiensystem über Generationen prägen.\n\n**Ein erfundenes Beispiel**\n\nIm Modellland streiten Bauernhöfe und städtische Fabriken seit Jahrzehnten darum, wer in trockenen Sommern zuerst Wasser bekommt. 1985 gibt es zwei Parteien:\n\n- **Bund Auenland:** viele Mitglieder aus der Landwirtschaft. Ihre Beiträge tragen Ortsgruppen und ein Büro. Er wirbt bei den Bauernfamilien. Das ist eine **Massenpartei**.\n- **Liste Stadttor:** wenige angesehene Städter in lockeren Klubs, die vor Wahlen über persönliche Kontakte vor allem Kaufleute gewinnen. Das ist eine **Honoratiorenpartei**.\n\nBis 2015 verwenden die Fabriken ihr Kühlwasser mehrfach. Der Streit verliert an Schärfe, und immer weniger Bauernfamilien fühlen sich dem Bund verbunden.\n\n**Deine Idee:** Was könnte der Bund jetzt tun? Nenne eine Möglichkeit und sag, wie sich dabei Mitglieder, Zielgruppe und Organisation ändern oder gleich bleiben würden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f1081da-e332-5a2a-a0a3-a892ef06e71a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Parteitypen und den Wandel eines Parteiensystems erklären**\n\nWir starten mit einem Streit im erfundenen Modellland: **Wer bekommt in trockenen Sommern zuerst Wasser?** Die Höfe brauchen es zum Bewässern, die Fabriken in den Städten zum Kühlen. Darum streiten beide Seiten seit Jahrzehnten.\n\nIm Jahr 1985 treten dort zwei Parteien an:\n\n- **Bund Auenland:** Er hat viele Mitglieder aus der Landwirtschaft. Ihre Beiträge finanzieren Ortsgruppen und ein Büro mit fest angestellten Beschäftigten. Die Gruppen besuchen regelmäßig Höfe und werben bei Bauernfamilien um Stimmen.\n- **Liste Stadttor:** Wenige angesehene Persönlichkeiten aus den Städten führen in ihrer Freizeit örtliche Klubs. Vor Wahlen nutzen sie persönliche Kontakte, vor allem um Kaufleute zu gewinnen.\n\n**Deine erste Einschätzung:** Worin unterscheiden sich die beiden Parteien? Und warum könnten Bauernfamilien dem Bund über lange Zeit treu bleiben?\n\nDu darfst frei vermuten, Fachbegriffe brauchst du noch nicht. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann erkläre ich dir zuerst die Parteitypen an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f1081da-e332-5a2a-a0a3-a892ef06e71a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Bund Auenland ist gut organisiert und dauerhaft mit vielen Mitgliedern vor Ort, während die Liste Stadttor ein lockerer Klub weniger angesehener Leute ist, der vor allem vor Wahlen aktiv wird. Die Bauernfamilien könnten treu bleiben, weil der Bund ihr Interesse am Wasser vertritt und durch Ortsgruppen und Besuche fest zu ihrem Alltag gehört.",
+   "coach": [
+    "Das trifft den Kern. Du hast die Organisation verglichen und die Treue gleich zweifach begründet: mit dem **Interesse am Wasser** und mit der **Verankerung im Alltag**. Nur eine Präzisierung: Die Liste besteht aus **wenigen angesehenen** Persönlichkeiten. „Weniger angesehene Leute“ hieße das Gegenteil.\n\n**Die Fachbegriffe dazu**\n\n| Typ | Mitglieder | Zielgruppe | Organisation |\n|---|---|---|---|\n| **Honoratiorenpartei** (Liste Stadttor) | wenige angesehene Personen | wer über persönliche Kontakte erreichbar ist | lockere Klubs, aktiv vor Wahlen |\n| **Massenpartei** (Bund Auenland) | viele aus einem bestimmten sozialen Umfeld | vor allem dieses Umfeld | Beiträge, dauerhafte Ortsgruppen, feste Verwaltung |\n| **Volkspartei** | aus unterschiedlichen Gruppen | breite Teile der Bevölkerung | Führung bestimmt den Kurs stärker |\n\nDer Wasserstreit ist eine **gesellschaftliche Konfliktlinie**: ein dauerhafter Gegensatz zwischen Gruppen, für den sie politische Organisationen bilden. Verliert er an Schärfe, etwa weil die Fabriken ihr Kühlwasser mehrfach nutzen, lockert sich die Bindung. Dann *kann* eine Massenpartei sich für neue Gruppen öffnen. Sie muss es aber nicht, denn Parteien entscheiden selbst mit, welchen Streit sie betonen.\n\n**Jetzt du, an einem neuen Fall**\n\nIm erfundenen Modellland streiten Kirchen und Staat lange darüber, wer die Lehrpläne der Schulen bestimmen soll.\n\n- **1978:** Der **Bund Schulgarten** hat viele Mitglieder aus kirchlichen Gemeinden. Ihre Beiträge tragen eine feste Verwaltung und örtliche Gruppen. Diese werben vor allem bei den Angehörigen ihrer Gemeinden für das Recht der Kirchen, Lehrpläne festzulegen. Im **Forum Kreide** arbeiten wenige angesehene Persönlichkeiten ehrenamtlich in losen Klubs. Vor Wahlen sprechen sie vor allem Bekannte aus den städtischen Bildungsvereinen an. Sie wollen die Entscheidung dem Staat übertragen.\n- **1998:** Beide Parteien einigen sich auf gemeinsame Lehrpläne, an denen Staat und Kirchen mitarbeiten. In späteren Befragungen nennen immer weniger Menschen die Schulfrage als Grund für ihre Parteiwahl.\n- **2018:** Der Bund hat weiterhin seine bisherigen Mitglieder und Zielgruppen. Die Beiträge tragen nach wie vor Ortsgruppen und Verwaltung. Er fordert mehr Einfluss der Kirchen auf die Lehrpläne. Das Forum hat inzwischen viele Mitglieder mit und ohne Kirchenbindung aus verschiedenen Berufen. Seine Führung legt die Schwerpunkte der Wahlkämpfe fest. Mit Vorschlägen zur Wohnungsversorgung wirbt es in allen Bevölkerungsgruppen. Im Parlament sitzen weiterhin nur diese beiden Parteien.\n\n**a)** Ordne beide Parteien für 1978 und 2018 einem Typ zu. Begründe jede Zuordnung mit Mitgliedern, Zielgruppe und Organisation.\n\n**b)** Erkläre, warum die Einigung von 1998 den Wandel des Forums begünstigt haben könnte. Zeige am Bund, wo diese Erklärung an ihre Grenze stößt.\n\n**c)** Ein Bericht behauptet: „Das Parteiensystem ist gleich geblieben. Schließlich sitzen noch dieselben Parteien im Parlament.“ Prüfe die Behauptung anhand der Menschen, um deren Stimmen beide Parteien werben.\n\n**d)** Denke rückwärts: Angenommen, die Schulfrage entscheidet später wieder häufig die Wahl. Beschreibe je eine Beobachtung, die dafür spräche, dass der Anstoß **aus den Gemeinden** oder **aus der Parteiführung des Bundes** kam.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten, Stichpunkte mit Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Bund Schulgarten 1978: Massenpartei.** Er hat viele Mitglieder aus einem bestimmten Umfeld (kirchliche Gemeinden), wirbt vor allem bei diesem Umfeld und hat Beiträge, Ortsgruppen und eine feste Verwaltung.\n- **Forum Kreide 1978: Honoratiorenpartei.** Es hat wenige angesehene Mitglieder, spricht vor allem Bekannte aus den Bildungsvereinen an und ist in losen, ehrenamtlichen Klubs organisiert, die vor Wahlen aktiv werden.\n- **Bund 2018: weiterhin Massenpartei.** Mitglieder, Zielgruppe und Organisation sind gleich geblieben.\n- **Forum 2018: Volkspartei.** Es hat viele Mitglieder mit und ohne Kirchenbindung aus verschiedenen Berufen, wirbt in allen Bevölkerungsgruppen, und die Führung legt den Kurs fest. Zu Beiträgen und Ortsgruppen beim Forum steht nichts im Text.\n\n**b)** Durch die Einigung wurde die Konfliktlinie zwischen Kirche und Staat schwächer, und weniger Menschen wählen wegen der Schulfrage. Für das Forum lohnte es sich deshalb, mit einem anderen Thema (Wohnen) neue Gruppen anzusprechen. Die Kirchenbindung war dabei auch weniger ein Hindernis.\nDie Grenze zeigt der Bund: Für ihn gab es dieselbe Einigung, trotzdem hat er sich nicht geöffnet und setzt weiter auf die Schulfrage. Ein schwächerer Konflikt führt also nicht automatisch zum Wandel, die Parteien entscheiden selbst mit.\n\n**c)** Die Behauptung überzeugt nicht. 1978 warb der Bund bei den Gemeinden und das Forum vor allem bei Bekannten aus den städtischen Bildungsvereinen. Beide hatten also eher getrennte Gruppen. 2018 wirbt das Forum in allen Gruppen, auch bei den Menschen aus den Gemeinden. Damit konkurrieren beide jetzt um diese Stimmen. Die Zahl und die Namen der Parteien sind gleich, aber ihr Verhältnis zueinander und die Art des Wettbewerbs haben sich geändert. Also hat sich das Parteiensystem gewandelt.\n\n**d)**\n- **Anstoß aus den Gemeinden:** Zuerst protestieren Gemeindemitglieder, etwa mit Unterschriftenaktionen oder Anträgen aus den Ortsgruppen gegen neue Lehrpläne. Erst danach greift die Führung des Bundes das Thema auf.\n- **Anstoß aus der Führung:** Zuerst startet die Führung eine Kampagne zur Schulfrage, obwohl es in den Gemeinden bis dahin kaum Beschwerden gab. Erst danach reden die Leute mehr darüber und wählen danach.\n\nEntscheidend ist jeweils die zeitliche Reihenfolge. Sie ist aber nur ein Hinweis und noch kein sicherer Beweis, weil auch beides zusammenwirken kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Parteitypen und den Wandel eines Parteiensystems erklären“ ist damit gemeistert und gespeichert.** ✅\n\n- **a)** Alle vier Zuordnungen stimmen und sind gut begründet. Gut auch, dass du offengelegt hast, dass der Text zu Beiträgen und Ortsgruppen des Forums 2018 nichts sagt.\n- **b)** Du hast die mögliche Wirkung der Einigung erklärt und am Bund die Grenze gezeigt: Dieselbe Ausgangslage führt nicht zwingend zum selben Wandel.\n- **c)** Du hast den entscheidenden Punkt erkannt: Dieselben Parteien im Parlament bedeuten noch kein unverändertes Parteiensystem, weil sie jetzt um dieselben Menschen konkurrieren.\n- **d)** Deine beiden Beobachtungen unterscheiden die Anstöße klar, und du sagst richtig, dass die Reihenfolge allein nichts beweist.\n\nAls Nächstes würde **„Parteien zwischen Gemeinwohl und Klientel beurteilen“** folgen: Wem nützt ein Parteivorschlag, und dient er auch der Allgemeinheit?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c6c89c9-4933-536d-8824-8c1e19f2cea6",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9f1081da-e332-5a2a-a0a3-a892ef06e71a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parteien zwischen Gemeinwohl und Klientel beurteilen**\n\nEben ging es darum, **um wen** Parteien werben. Jetzt fragen wir: **Darf eine Partei den Leuten helfen, die sie seit Jahren unterstützen?**\n\nIm erfundenen Modellland wirbt die **Liste Lindenplatz** besonders bei Menschen, die kleine Dorfläden betreiben. Sie gehören zu ihrer **Klientel**, also zu dem Kreis, dessen Interessen die Partei besonders vertritt.\n\n- **Der Vorschlag:** Jeder letzte Lebensmittelladen eines Dorfes bekommt jährlich 6.500 Euro, auch wenn die Betreiber Gegner der Liste sind.\n- **Die Vorgeschichte:** Der Verband der Dorfläden hat die Hilfe gefordert, ohne dafür Unterstützung zusagen zu müssen.\n- **Die Schätzung der Gemeinde:** 14 Läden erfüllen die Bedingung. Ohne Hilfe würden voraussichtlich 6 schließen, mit Hilfe keiner.\n- **Die Kosten:** 91.000 Euro im Jahr, die dann für andere Aufgaben fehlen.\n\n**Deine erste Einschätzung:**\n1. Wem nützt der Vorschlag?\n2. Findest du ihn gut für die Allgemeinheit? Und **woran** misst du das?\n\nEine Vermutung reicht. Du kannst auch „Erklär es mir“ sagen, dann gehe ich das Beispiel zuerst mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "166b9b6b-a591-5242-93c3-c53dae10086e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal! 👋\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parteien zwischen Gemeinwohl und Klientel beurteilen\n\n**Darf eine Partei den Geschäften helfen, die sie seit Jahren unterstützen?** Am Ende kannst du so etwas begründet beurteilen, statt nur zu sagen: „Das ist doch gekauft.“\n\n**Ein erfundener Fall:** Im Modellland wirbt die Liste Lindenplatz besonders bei Menschen, die kleine Dorfläden betreiben. Sie gehören zu ihrer **Klientel**, also zu dem Kreis, dessen Interessen die Partei besonders vertritt.\n\nDie Liste schlägt vor:\n\n- Jeder letzte Lebensmittelladen eines Dorfes bekommt jährlich 6 500 Euro, auch wenn die Inhaber politische Gegner der Liste sind.\n- 14 Läden erfüllen die Bedingung.\n- Ohne Hilfe würden voraussichtlich 6 davon schließen, mit Hilfe keiner.\n\n**Was meinst du:** Wer profitiert von dem Vorschlag, und ist das schon Klientelismus? Woran machst du das fest?\n\nEine erste Vermutung reicht völlig. Wenn dir die Begriffe noch neu sind, sag es, dann erkläre ich sie dir zuerst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "166b9b6b-a591-5242-93c3-c53dae10086e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Profitieren würden vor allem die Dorfladenbesitzer, also die Klientel der Liste, aber auch die Leute im Dorf, die dort weiter einkaufen können. Ich würde das noch nicht Klientelismus nennen, weil das Geld nach einer klaren Regel auch an politische Gegner geht und nicht als Gegenleistung für Unterstützung gezahlt wird.",
+   "coach": [
+    "Das ist richtig, und du begründest es an den entscheidenden Stellen. Du unterscheidest die Ladenbesitzer, die das Geld direkt bekommen, von den Leuten im Dorf, die indirekt profitieren. Außerdem fehlt hier der **Tausch**: Das Geld hängt nicht an politischer Unterstützung. Dass eine Partei ihrer Klientel hilft, reicht allein noch nicht für Klientelismus.\n\nOffen ist noch, ob ein Vorschlag auch dem **Gemeinwohl** dient und wie man einen Tausch nachweist. Probier das an einem neuen, erfundenen Fall.\n\n### Wer bekommt die freien Zeiten in der Sporthalle?\n\nIn einer Stadt unterstützen viele Mitglieder von Sportvereinen die Partei Forum Uferweg. Die Stadt hat dem Sportamt die Vergabe freier Hallenzeiten übertragen. Die Leiterin des Sportamts gehört dem Forum an.\n\n**Der Vorschlag:** Das Forum will die freien Abendstunden kostenlos an Vereine vergeben, die offene Sportkurse ohne Mitgliedsbeitrag anbieten. Jeder Verein mit einem solchen Kurs soll gleich viele Stunden erhalten. Bisher konnten auch Gruppen ohne Verein die freien Stunden buchen. Besonders Beschäftigte mit wechselnden Arbeitszeiten nutzen diese Möglichkeit, weil sie sich kurzfristig verabreden können. Die neuen Kurse haben feste Termine.\n\nDer Sportverband begrüßt den Vorschlag öffentlich, nachdem er ihn gelesen hat. Vorher gab es keine Absprache mit dem Forum.\n\n**Die Probe:** Bei einer Probe mit der neuen Regel erfüllen zwei Vereine alle Bedingungen. Aus einer Nachricht der Amtsleiterin an beide geht hervor: „Ich trage euch erst in den Hallenplan ein, wenn ihr an euren Eingängen Wahlwerbung für das Forum aufhängt.“ Ein Verein lehnt ab und bekommt keine Zeit. Der andere hängt die Werbung auf und bekommt alle freien Stunden.\n\n**a)** Unterscheide beim veröffentlichten Vorschlag direkte und indirekte Vorteile. Nenne auch eine Gruppe, die eine bisherige Möglichkeit verliert.\n\n**b)** Prüfe getrennt am öffentlichen Lob des Verbands und an der tatsächlichen Vergabe, ob Klientelismus belegt ist. Nenne jeweils den entscheidenden Beleg.\n\n**c)** Angenommen, du kennst nur den fertigen Hallenplan und weißt, welcher Verein Wahlwerbung aufgehängt hat. Erkläre, welche Information dir für den Nachweis von Klientelismus noch fehlt. Formuliere eine Frage, mit der du sie ermitteln könntest.\n\n**d)** Beurteile den veröffentlichten Vorschlag unter der Annahme, dass er genau wie angekündigt umgesetzt wird. Wäge zwei ausdrücklich genannte Maßstäbe gegeneinander ab. Nenne eine Änderung, die einen Nachteil verringern würde.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Bei Fragen zur Aufgabe melde dich einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vorteile und Nachteil beim veröffentlichten Vorschlag**\n\n- **Direkt:** Vereine mit offenen beitragsfreien Kursen bekommen kostenlose Abendstunden. Teilnehmende ohne Vereinsmitgliedschaft bekommen ein kostenloses Kursangebot.\n- **Indirekt:** Das Forum kann bei den vielen Vereinsmitgliedern, die es unterstützen, an Ansehen und vielleicht Stimmen gewinnen. Auch die Stadt insgesamt kann profitieren, wenn mehr Menschen Sport treiben.\n- **Verlierer:** Gruppen ohne Verein können die freien Stunden nicht mehr wie bisher buchen. Das trifft besonders Beschäftigte mit wechselnden Arbeitszeiten, weil die Kurse feste Termine haben.\n\n**b) Ist Klientelismus belegt?**\n\n- **Lob des Verbands:** Nein. Er lobt erst, nachdem er den Vorschlag gelesen hat, und es gab vorher keine Absprache. Zustimmung von Begünstigten ist noch kein Tausch.\n- **Tatsächliche Vergabe:** Ja. Die Nachricht der Amtsleiterin macht die Hallenzeit ausdrücklich davon abhängig, dass Wahlwerbung aufgehängt wird. Beide Vereine erfüllen die Bedingungen, aber nur der mit Werbung bekommt Zeit, sogar alle Stunden. Das ist Leistung gegen politische Unterstützung und widerspricht außerdem der angekündigten Regel, dass alle gleich viel bekommen. Dass die Leiterin im Forum ist, wäre allein noch kein Beleg.\n\n**c) Nur Hallenplan und Werbung bekannt**\n\nEs fehlt, ob die Werbung die **Bedingung** für die Stunden war. Der Verein könnte sie auch freiwillig aufgehängt haben, und der andere könnte aus anderen Gründen leer ausgegangen sein, z. B. weil er die Regeln nicht erfüllt.\n\nFrage an beide Vereine: „Hat euch jemand vom Sportamt oder vom Forum gesagt, dass ihr die Hallenzeit nur bekommt oder behaltet, wenn ihr Wahlwerbung aufhängt?“ Dazu würde ich nach der Nachricht selbst als Nachweis fragen.\n\n**d) Urteil (bei Umsetzung wie angekündigt)**\n\n- **Maßstab 1, Teilhabe am Sport:** Dafür spricht, dass Kurse ohne Mitgliedsbeitrag auch Leuten mit wenig Geld offenstehen.\n- **Maßstab 2, gleicher Zugang zu öffentlichen Räumen:** Dagegen spricht, dass nur Vereine die Stunden bekommen und Menschen mit wechselnden Arbeitszeiten praktisch schlechter gestellt werden.\n- **Urteil:** Ich finde das Ziel gemeinwohlorientiert, den Vorschlag so aber nur teilweise überzeugend. Dass alle freien Abendstunden an Vereine gehen, ist mir zu einseitig, weil eine Gruppe ihre Möglichkeit ganz verliert. Dass auch Vereinsanhänger des Forums profitieren, macht ihn noch nicht klientelistisch.\n- **Änderung:** Einen Teil der Abendstunden, z. B. ein Drittel, weiter kurzfristig für Gruppen ohne Verein buchbar lassen. Dann gibt es zwar weniger Kursstunden, aber die Flexibilität bleibt teilweise erhalten.",
+   "coach": [
+    "Sehr gut gelöst. **Nach meiner Einschätzung beherrschst du das Lernziel „Parteien zwischen Gemeinwohl und Klientel beurteilen“, und es ist so gespeichert.**\n\n- **Vorteile und Verlust:** Du hast klar getrennt, wer etwas bekommt und wer seine bisherige Buchungsmöglichkeit verliert.\n- **Klientelismus:** Deine Trennung zwischen bloßer Zustimmung und bedingtem Tausch sitzt. Richtig ist auch, dass die Parteimitgliedschaft der Amtsleiterin allein nichts beweist.\n- **Nachweis:** Deine Frage zielt genau auf die Bedingung. Auch die Nachricht als Beleg sichern zu wollen, ist sinnvoll.\n- **Urteil:** Du legst beide Maßstäbe offen, entscheidest dich begründet und benennst, was deine Änderung kostet.\n\nAls Nächstes steht die Prüfungsaufgabe **„Eine neue Stimme im Westen und die Zukunft der Zeitungen“** an. Darin vergleichst du Parteien über drei Jahrzehnte und beurteilst einen Steuervorschlag sowie ein Angebot an eine Zeitungsredaktion. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst alles auf einmal ab.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f1081da-e332-5a2a-a0a3-a892ef06e71a",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "05ed3d49-4552-5721-b042-69e6b67f5873"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine neue Stimme im Westen und die Zukunft der Zeitungen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie selbstständig und gib alle Teile **auf einmal** ab. Bis dahin gebe ich weder Hinweise noch Rückmeldungen zu einzelnen Teilen.\n\n---\n\n### Material zur Parteienlandschaft\n\nDas Modellland und alle Angaben sind erfunden. Die Zahlen sind Modelldaten. Die Tabelle erfasst alle im Parlament vertretenen Parteien. Die Angaben nennen jeweils Mitglieder, Zielgruppe und Organisation.\n\n| Partei | 1994 | 2024 |\n|---|---|---|\n| Bund Werkhof | viele Fabrikbeschäftigte, Werbung vor allem bei der Arbeiterschaft, Beiträge finanzieren ständige Ortsgruppen und Verwaltung | viele Mitglieder aus verschiedenen Berufen, Werbung in allen sozialen Gruppen, Führung bestimmt zunehmend das Programm |\n| Liste Brunnen | wenige angesehene Personen, Werbung vor allem bei örtlichen Bekannten, lose ehrenamtliche Wahlklubs | unverändert |\n| Forum Weite | viele Mitglieder unterschiedlicher Herkunft und Berufe, Werbung in allen Bevölkerungsgruppen, starke Führung bestimmt den Kurs | unverändert |\n| Bund Saatfeld | viele Mitglieder aus Bauernfamilien, Werbung vor allem in der Landwirtschaft, Beiträge tragen feste Ortsgruppen und Verwaltung | unverändert |\n| Stimme West | noch nicht gegründet | viele Mitglieder aus der westlichen Sprachgemeinschaft, Werbung vor allem in dieser Gruppe, Beiträge finanzieren dauerhafte Ortsgruppen und Verwaltung |\n\nFrüher stritten Fabrikbeschäftigte und Eigentümer besonders um Löhne. Seit landesweite Vereinbarungen die Löhne regeln, nennen immer weniger Beschäftigte diesen Streit als Wahlgrund. Auch ihre Bindung an Werkhof sinkt laut Befragungen.\n\nIm Westen fordern Sprachvereine seit Jahrzehnten Unterricht in der regionalen Sprache. Die Regierung des Modelllandes will überall allein die gemeinsame Landessprache als Unterrichtssprache. Keine der bisherigen Parteien übernimmt die Forderung der Vereine. Diese gründen schließlich Stimme West.\n\n### Material zum Vorschlag von Stimme West\n\nZeitungen mit einer wöchentlichen Seite für politische Berichte in der regionalen Sprache sollen jährlich 7 500 Euro weniger Steuern zahlen. Alle 27 Zeitungen mit einer solchen Seite zahlen bisher mehr als diesen Betrag. Auch scharfe Kritiker der Partei sollen die Ermäßigung erhalten.\n\nLaut einer Untersuchung würden ohne Hilfe 9 Zeitungen die Seite einstellen. Mit der Ermäßigung würden alle 27 Zeitungen ihre Seite behalten und keine weitere Zeitung würde eine solche Seite einführen. Für das gleiche Geld könnte der Staat stattdessen allen Haushalten monatlich eine kostenlose Zusammenfassung der Parlamentsdebatten in der regionalen Sprache schicken. Beides zusammen kann er nicht finanzieren.\n\nUnabhängig vom Steuervorschlag bietet der Vorstand von Stimme West einer Redaktion mietfreie Räume im Parteihaus an, falls die Zeitung öffentlich zur Wahl von Stimme West aufruft.\n\n### Aufgaben\n\n**A.** Ordne für jedes Jahr alle damals im Parlament vertretenen Parteien knapp einem der drei gelernten Parteitypen zu. Ein Journalist behauptet: „Werkhof und Saatfeld sind 2024 weiterhin Massenparteien. Beide haben schließlich viele Mitglieder.“ Prüfe die Behauptung. Vergleiche dazu bei beiden Parteien Mitglieder, Zielgruppen und Organisation im Jahr 1994 und im Jahr 2024.\n\n**B.** Gehe vom Parteiensystem des Jahres 2024 aus. Erkläre mit dem Modell der gesellschaftlichen Konfliktlinien, wie sich der Wandel von Werkhof und die Entstehung von Stimme West aus zwei unterschiedlichen Entwicklungen erklären lassen. Zeige jeweils, wie aus dem gesellschaftlichen Gegensatz ein Grund für das Handeln einer Partei oder ihrer Gründer wird. Erkläre außerdem, warum der Wandel von Werkhof nicht zwingend war. Nenne zum Schluss eine Partei, mit der Werkhof 2024 stärker als früher um dieselben Zielgruppen wirbt.\n\n**C.** Ein Abgeordneter sagt: „Die Steuerermäßigung ist Klientelismus, weil Stimme West damit ihrer eigenen Sprachgemeinschaft hilft. Das Angebot der Räume kann kein Klientelismus sein, weil die Räume der Partei gehören.“ Prüfe beide Aussagen getrennt anhand der Bedingungen für den jeweiligen Vorteil. Würde dein Urteil über das Angebot anders ausfallen, wenn die Partei derselben Redaktion die Räume auch ohne Wahlaufruf mietfrei anböte? Begründe. Berechne außerdem, wie viel dem Staat durch die Steuerermäßigung jährlich an Einnahmen entginge.\n\n**D.** Soll das Parlament die Steuerermäßigung oder die kostenlose Zusammenfassung wählen? Untersuche im Sachurteil, wer von der Ermäßigung direkt und indirekt profitiert und was sie gegenüber dem Zustand ohne Hilfe voraussichtlich verändert. Wäge im Werturteil zwei ausdrücklich genannte Maßstäbe für das Gemeinwohl ab. Begründe mit dem Material für jede Möglichkeit einen starken Grund und erkläre, welcher für deine Entscheidung schwerer wiegt. Nenne eine veränderte Annahme, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "166b9b6b-a591-5242-93c3-c53dae10086e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Parteitypen**\n\n| Partei | 1994 | 2024 |\n|---|---|---|\n| Werkhof | Massenpartei | Volkspartei |\n| Brunnen | Honoratiorenpartei | Honoratiorenpartei |\n| Forum Weite | Volkspartei | Volkspartei |\n| Saatfeld | Massenpartei | Massenpartei |\n| Stimme West | (noch nicht gegründet) | Massenpartei |\n\nDie Behauptung stimmt nur zur Hälfte:\n\n- **Werkhof:** 1994 viele Fabrikbeschäftigte als Mitglieder, Werbung vor allem bei der Arbeiterschaft, ständige Ortsgruppen und Verwaltung durch Beiträge. 2024 Mitglieder aus verschiedenen Berufen, Werbung in allen Gruppen, die Führung bestimmt zunehmend das Programm. Das ist der Wandel zur Volkspartei.\n- **Saatfeld:** 1994 und 2024 unverändert viele Mitglieder aus Bauernfamilien, Werbung vor allem in der Landwirtschaft, beitragsfinanzierte feste Organisation. Saatfeld ist weiterhin eine Massenpartei.\n- Viele Mitglieder allein reichen als Merkmal nicht, denn die haben auch Volksparteien wie das Forum Weite. Entscheidend sind auch Zielgruppe und Organisation.\n\n**B. Konfliktlinien**\n\n- **Werkhof (Arbeit gegen Kapital):** Früher gab es Streit um Löhne zwischen Beschäftigten und Eigentümern. Werkhof hatte damit einen Grund, vor allem die Arbeiterschaft zu vertreten. Seit landesweite Vereinbarungen die Löhne regeln, ist der Streit seltener Wahlgrund, und die Bindung der Beschäftigten sinkt. Um weiter genug Stimmen zu bekommen, hat die Partei einen Grund, auch andere Gruppen anzusprechen.\n- **Stimme West (Zentrum gegen Peripherie):** Die Regierung will überall nur die Landessprache im Unterricht, die westliche Sprachgemeinschaft will Unterricht in der regionalen Sprache. Weil keine bisherige Partei die Forderung übernimmt, gründen die Sprachvereine eine eigene Partei. Der Gegensatz bestand schon lange. Zur Partei wurde er erst, weil die Vertretung fehlte.\n- **Nicht zwingend:** Die schwächere Konfliktlinie setzt die Partei nur unter Druck. Die Führung hätte auch bei der Arbeiterschaft bleiben und dort mit neuen Anliegen werben können, dann vielleicht mit weniger Stimmen. Wie eine Partei reagiert, ist ihre Entscheidung.\n- **Konkurrenz:** Werkhof wirbt 2024 stärker als früher um dieselben Zielgruppen wie das Forum Weite.\n\n**C. Die Aussagen des Abgeordneten**\n\n- **Steuerermäßigung:** Die Aussage ist falsch. Bedingung ist nur die wöchentliche Seite in der regionalen Sprache, nicht die Unterstützung der Partei. Auch scharfe Kritiker bekommen die Ermäßigung. Dass die eigene Sprachgemeinschaft profitiert, ist noch kein Tausch.\n- **Räume:** Die Aussage ist auch falsch. Die Räume gibt es nur gegen einen Wahlaufruf, also Vorteil gegen politische Unterstützung. Das ist ein klientelistisches Tauschangebot, auch wenn die Räume der Partei gehören und kein Staatsgeld fließt. Ob die Redaktion annimmt, wissen wir nicht. Belegt ist also das Angebot, nicht ein vollzogener Tausch.\n- **Ohne Wahlaufruf:** Dann wäre mein Urteil anders. Ohne Gegenleistung ist es kein belegter Klientelismus. Bedenklich fände ich es trotzdem, weil die Redaktion abhängig werden oder zurückhaltender kritisieren könnte.\n- **Einnahmeausfall:** 27 × 7 500 € = **202 500 € pro Jahr**. Probe: 27 × 7 000 = 189 000, 27 × 500 = 13 500, Summe 202 500. Alle zahlen mehr als 7 500 € Steuern, deshalb wirkt die Ermäßigung jeweils voll.\n\n**D. Urteil**\n\n*Sachurteil:*\n- Direkt profitieren die 27 Zeitungen.\n- Indirekt profitieren die Leser der regionalen Sprache und damit die Sprachgemeinschaft, vielleicht auch Stimme West durch mehr Ansehen.\n- Ohne Hilfe blieben 18 Seiten, mit Ermäßigung 27. Es werden also 9 Seiten erhalten, neue kommen nicht dazu.\n- 18 Zeitungen bekommen Geld, obwohl sie die Seite auch so behalten hätten (18 × 7 500 = 135 000 €). Je gerettete Seite sind das 202 500 : 9 = 22 500 €.\n\n*Werturteil:* Ich vergleiche **Vielfalt unabhängiger Berichterstattung** mit **Reichweite der politischen Information**.\n\n- **Für die Ermäßigung:** 9 Seiten mit wöchentlichen politischen Berichten bleiben erhalten. Verschiedene Redaktionen können unterschiedlich berichten und kritisieren.\n- **Für die Zusammenfassung:** Sie erreicht alle Haushalte kostenlos, auch Menschen, die keine Zeitung kaufen. Bei der Ermäßigung fließt dagegen viel Geld an Zeitungen, die es für die Seite nicht brauchen.\n\n*Entscheidung:* Ich wähle die **Steuerermäßigung**. Die Vielfalt wiegt für mich schwerer, weil eine staatliche Zusammenfassung der Debatten nur monatlich kommt und eigene Recherche und Kritik nicht ersetzt. Dafür nehme ich in Kauf, dass nicht alle Haushalte erreicht werden und es Mitnahmen gibt.\n\n*Andere Annahme:* Wenn ohne Hilfe nur 1 statt 9 Zeitungen die Seite einstellen würde, würde ich die Zusammenfassung wählen. Dann gingen 202 500 € für nur eine gerettete Seite drauf, und die größere Reichweite wäre mir wichtiger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Bewertung beherrschst du „Eine neue Stimme im Westen und die Zukunft der Zeitungen“, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Parteitypen | 3/3 | Alle Zuordnungen stimmen. Du widerlegst den Journalisten richtig: Auf Saatfeld trifft die Behauptung zu, auf Werkhof nicht, und die Mitgliederzahl allein entscheidet nichts. |\n| **B** Konfliktlinien | 3/3 | Du erklärst beide Entwicklungen getrennt und zeigst, dass Werkhof eine Wahl hatte. Bei Stimme West nennst du auch die fehlende Vertretung. |\n| **C** Klientelismus | 3/3 | Beide Aussagen prüfst du an der Bedingung für den Vorteil. Angebot und vollzogenen Tausch hältst du sauber auseinander. Die 202 500 € stimmen. |\n| **D** Urteil | 3/3 | Du trennst Sach- und Werturteil, gewichtest zwei Maßstäbe und nennst eine Annahme, die deine Entscheidung umkehrt. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Als Konkurrent ist neben dem Forum Weite auch Saatfeld möglich, weil Werkhof nun ebenfalls in der Landwirtschaft wirbt. Eine Partei zu nennen genügt.\n- **D:** Die Musterlösung gibt wie du der Vielfalt Vorrang. Die Zusammenfassung wäre gut begründet genauso richtig gewesen. Als Wendepunkt nennt sie den Fall, dass alle Zeitungen ihre Seite auch ohne Hilfe behielten. Dein Fall mit nur einer geretteten Seite funktioniert ebenso.\n- **Eine kleine Schärfung ohne Punktabzug:** Den zusätzlichen Nutzen gegenüber „ohne Hilfe“ haben vor allem die Leser der **9** Zeitungen, deren Seite sonst wegfiele.\n\nAls Nächstes steht **„Die Bedeutung von Vorbildern beurteilen“** an.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+      "expectedStateVersion": 23,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05ed3d49-4552-5721-b042-69e6b67f5873",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "166b9b6b-a591-5242-93c3-c53dae10086e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 21.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung von Vorbildern beurteilen\n\n**Warum nimmt man sich gerade diesen Menschen zum Vorbild, und hilft einem das wirklich weiter?** Das sollst du am Ende für eine bestimmte Person in einer bestimmten Lage begründet beurteilen können.\n\n**Ein Fall:** Ida spielt Volleyball. Nach einem Aufschlag ins Netz ärgert sie sich oft so lange, dass sie den nächsten Ball verpasst. Sie möchte lernen, nach einem Fehler wieder aufzupassen. Zwei Menschen beeindrucken sie:\n\n- **Joris** aus ihrer Mannschaft hat nach Fehlern früher oft auf den Boden geschaut. Inzwischen ruft er den anderen zu, welchen Teil des Feldes er beim nächsten Ball übernimmt. Ida hat beobachtet, wie er das geübt hat.\n- **Elin**, eine erfolgreiche Spielerin, der Ida im Internet folgt, bleibt ruhig, auch wenn die ganze Halle nach einem Fehler stöhnt. In einem Interview erzählt sie, dass sie nach jedem Spiel alle eigenen Fehler auf Video durchgeht.\n\n**Was meinst du:** Warum könnte Ida sich an Joris orientieren, und warum an Elin? Und wessen Beispiel hilft ihr für das nächste Spiel eher?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}

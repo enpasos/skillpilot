@@ -1,0 +1,1214 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "e2a09699-464f-5613-95ec-6b78d03a1fbf",
+ "label": "who-young-people-follow",
+ "title": "Wem Jugendliche folgen",
+ "taskId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+ "contentSha256": "sha256:f344c9830e01a2c276110a35b92f91816baedc4df944a7d71d37eff9ba15d341",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbd6598b2093b4b9ded7c181f0152965fee5dc007afeb0639ff516bfd7c23783"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0f433701",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "a-controversial-law",
+   "how-political-parties-change",
+   "who-young-people-follow"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 40,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-blocks-0f433701/manual/walk-manual-transcript-40.json",
+   "finalSha256": "sha256:a6c3cb44a8d958407ae55b1241e9aebc46c3597776d1a13721a5cf81055ebd59",
+   "sha256": "sha256:808ef08b9fcc231a5aa1b65ab11300b5b0da678da8e98ab71db9da49b191dda1",
+   "bytes": 176247,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+     "completed": true,
+     "turn": 28,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+     "completed": true,
+     "turn": 33,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+     "completed": true,
+     "turn": 36,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 5,
+   "stoppedAtGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61e3a999ea4f6ff652c8f33d9734265c866a88784dbe34d9429a365db706bed0",
+    "rubricRevision": "sha256:4404fb435b9e7703743f13a0d293742cf48d67ae26f4514c8a507a9e57d7d62f",
+    "fingerprint": "sha256:0949e1ef719f677e70444a8e170cf9487ad829a3dfed7d21665521e866951306",
+    "passedAt": "2027-01-01T12:56:22.904557Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 37,
+   "taskCoverage": 1,
+   "handedInTurn": 38,
+   "evaluatedInTurn": 38,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 38,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 38,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61e3a999ea4f6ff652c8f33d9734265c866a88784dbe34d9429a365db706bed0",
+    "rubricRevision": "sha256:4404fb435b9e7703743f13a0d293742cf48d67ae26f4514c8a507a9e57d7d62f",
+    "fingerprint": "sha256:0949e1ef719f677e70444a8e170cf9487ad829a3dfed7d21665521e866951306",
+    "passedAt": "2027-01-01T12:56:22.904557Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+   "toTitle": "Die Aufgaben des Bundesverfassungsgerichts erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 39,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 29,
+   "goalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:52:55.052Z",
+   "endedAt": "2027-01-01T12:53:51.609Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:53:52.538Z",
+   "endedAt": "2027-01-01T12:56:56.593Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "166b9b6b-a591-5242-93c3-c53dae10086e": "Die Bedeutung von Vorbildern beurteilen",
+  "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb": "Die Inszenierung von Nähe untersuchen",
+  "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc": "Risiken einer Bindung an Vorbilder begrenzen",
+  "2fdfce49-5516-5356-9fb8-8de4d63aa1ef": "Jettes erste Rede im Jugendforum",
+  "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa": "Die Aufgaben des Bundesverfassungsgerichts erklären",
+  "76537032-d842-5de1-88df-ab2128ada39f": "Was muss auf der Lebensmittelpackung stehen?"
+ },
+ "cost": {
+  "coachUsd": 0.941,
+  "learnerUsd": 0.1902,
+  "totalUsd": 1.1312
+ },
+ "startedAt": "2027-01-01T12:52:55.052Z",
+ "finishedAt": "2027-01-01T12:56:56.593Z",
+ "transcript": [
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung von Vorbildern beurteilen\n\n**Warum nimmt man sich gerade diesen Menschen zum Vorbild, und hilft einem das wirklich weiter?** Das sollst du am Ende für eine bestimmte Person in einer bestimmten Lage begründet beurteilen können.\n\n**Ein Fall:** Ida spielt Volleyball. Nach einem Aufschlag ins Netz ärgert sie sich oft so lange, dass sie den nächsten Ball verpasst. Sie möchte lernen, nach einem Fehler wieder aufzupassen. Zwei Menschen beeindrucken sie:\n\n- **Joris** aus ihrer Mannschaft hat nach Fehlern früher oft auf den Boden geschaut. Inzwischen ruft er den anderen zu, welchen Teil des Feldes er beim nächsten Ball übernimmt. Ida hat beobachtet, wie er das geübt hat.\n- **Elin**, eine erfolgreiche Spielerin, der Ida im Internet folgt, bleibt ruhig, auch wenn die ganze Halle nach einem Fehler stöhnt. In einem Interview erzählt sie, dass sie nach jedem Spiel alle eigenen Fehler auf Video durchgeht.\n\n**Was meinst du:** Warum könnte Ida sich an Joris orientieren, und warum an Elin? Und wessen Beispiel hilft ihr für das nächste Spiel eher?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Bedeutung von Vorbildern beurteilen\n\nEs geht darum, **warum** Jugendliche sich gerade bestimmte Menschen als Vorbilder nehmen und **wie gut** diese Orientierung zu ihrer Lage passt.\n\n**Ein Fall zum Einstieg**\n\nIda spielt Volleyball. Nach einem Fehler ärgert sie sich oft so lange, dass sie den nächsten Ball verpasst. Sie möchte lernen, sich schneller wieder zu konzentrieren. Zwei Menschen beeindrucken sie:\n\n- **Joris** aus ihrer Mannschaft hat früher nach Fehlern oft auf den Boden geschaut. Heute ruft er den anderen zu, welchen Teil des Feldes er beim nächsten Ball übernimmt. Ida hat miterlebt, wie er das geübt hat.\n- **Elin**, eine erfolgreiche Volleyballerin, bleibt selbst dann ruhig, wenn die ganze Halle stöhnt. In einem Interview erzählt sie, dass sie nach jedem Spiel zu Hause ihre Fehler auf Video durchgeht. Ida hat keine Aufnahmen von ihren eigenen Spielen.\n\n**Zwei Begriffe helfen dir dabei**\n\n- Ein **Vorbild** ist jemand, an dem du dir ein Beispiel nimmst, für dein Handeln oder für die Person, die du werden möchtest. Das kann daran liegen, dass du dich in ihm **wiedererkennst**, oder daran, dass du an ihm etwas **bewunderst**, das du noch nicht kannst.\n- Ob die **Orientierung passt**, hängt vom Ziel und von der Lage ab. Berühmtheit allein sagt darüber nichts.\n\n**Deine erste Idee:** Warum könnte jeweils Joris und Elin für Ida zum Vorbild werden? Und wessen Vorgehen hilft ihr wohl eher für das nächste Spiel, und warum?\n\nSchreib einfach, was du denkst. Es muss noch nicht ausgefeilt sein. Wenn du lieber zuerst eine Erklärung möchtest oder Fragen hast, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Joris könnte ihr Vorbild werden, weil sie sich in ihm wiedererkennt (er hatte früher ein ähnliches Problem), und Elin, weil Ida ihre Ruhe bewundert. Fürs nächste Spiel hilft wahrscheinlich eher Joris' Vorgehen, weil Ida sofort beim nächsten Ball etwas Konkretes tun kann und gesehen hat, dass man das üben kann, während Elins Videoanalyse erst nach dem Spiel kommt und Ida gar keine Aufnahmen hat.",
+   "coach": [
+    "Das ist gut begründet. Du unterscheidest **Wiedererkennen** (Joris) von **Bewunderung** (Elin), und du beurteilst die Hilfe danach, was Ida in ihrer Lage wirklich tun kann: sofort beim nächsten Ball und ohne Aufnahmen.\n\nEine Ergänzung: Dass Joris mehr für das nächste Spiel bringt, macht Elin nicht nutzlos. Sie kann Ida trotzdem ein **Ziel** zeigen, nämlich unter Druck ruhig zu bleiben. Ob ein Vorbild beim Ziel oder beim Weg dorthin hilft, lohnt sich getrennt zu prüfen.\n\nJetzt probierst du es an einem neuen Fall selbst.\n\n**Eine Zeichnung für die Schülerzeitung**\n\nMalik zeichnet gern lustige Szenen aus dem Schulalltag. Er möchte seine erste Zeichnung in der Schülerzeitung veröffentlichen. Bislang hat er seine Entwürfe aus Sorge vor Kritik für sich behalten.\n\n- **Rosa** zeichnet seit einem Jahr für die Schülerzeitung. Anfangs traute auch sie sich kaum, ihre Bilder zu zeigen. Heute legt sie einer Mitschülerin einen Entwurf vor und fragt, an welcher Stelle der Witz deutlich wird. Malik hat erlebt, wie Rosa nach einer solchen Rückmeldung eine Zeichnung verständlicher machte.\n- **David** zeichnet für eine viel gelesene Wochenzeitung. Malik bewundert ihn dafür, dass er auch ungewöhnliche Ideen veröffentlicht. David sagt in einem Gespräch, er zeige vor der Veröffentlichung niemandem seine Entwürfe. Frühe Kritik habe ihm früher oft die Lust am Zeichnen genommen.\n\nMalik entscheidet selbst, welches Bild er einreicht. Vor der Abgabe hat er noch Zeit für Änderungen.\n\n**a)** Erkläre für Rosa und David jeweils, warum die Person für Malik zum Vorbild werden könnte. Beziehe dich auf Maliks Lage.\n\n**b)** Beurteile, wessen Umgang mit Entwürfen Malik vor seiner ersten Veröffentlichung eher weiterhilft. Nenne für beide Vorgehensweisen einen Vorteil. Begründe, welcher für Malik schwerer wiegt.\n\n**c)** Stell dir vor, Malik entscheidet sich für Davids Vorgehen. Formuliere zwei Sätze aus Maliks Sicht. Einer soll zeigen, dass er Davids Rat selbst geprüft hat, der andere, dass er David unkritisch verehrt.\n\n**d)** Ändere eine Angabe über Malik so, dass für die andere Entscheidung aus b) mehr spricht. Erkläre die Wirkung deiner Änderung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** **Rosa** kann für Malik zum Vorbild werden, weil er sich in ihr wiedererkennt: Sie hat sich anfangs auch kaum getraut, ihre Bilder zu zeigen, und zeichnet für dieselbe Schülerzeitung. Er hat selbst erlebt, dass eine Rückmeldung ihre Zeichnung verständlicher gemacht hat. **David** kann Vorbild werden, weil Malik etwas an ihm bewundert, das er sich selbst noch nicht traut, nämlich ungewöhnliche Ideen zu veröffentlichen.\n\n**b)** Vor der ersten Veröffentlichung hilft Malik eher **Rosas** Vorgehen.\n- Vorteil Rosa: Er erfährt vor der Abgabe, ob andere den Witz verstehen, und kann noch etwas ändern.\n- Vorteil David: Malik ist vor früher Kritik geschützt, die ihm die Lust nehmen könnte, und seine Idee bleibt ganz seine eigene.\n\nRosas Vorteil wiegt schwerer, weil Malik noch Zeit hat und einen lustigen Witz zeichnen will, der bei anderen ankommen muss. Außerdem entscheidet er selbst, was er einreicht, er muss also nicht jede Kritik übernehmen. Wenn er nur eine Person gezielt fragt, wo der Witz deutlich wird, ist das Risiko auch nicht so groß.\n\n**c)**\n- Selbst geprüft: „Ich zeige meinen Entwurf diesmal niemandem, weil mich Kritik gerade so verunsichern würde, dass ich vielleicht gar nichts abgebe. Nach der Veröffentlichung schaue ich, ob das für mich gepasst hat.“\n- Unkritisch verehrt: „David zeigt nie jemandem seine Entwürfe, und er ist ein richtig guter Zeichner, also ist das auf jeden Fall auch für mich richtig.“\n\n(Beim ersten habe ich einen zweiten Satz dazugenommen, damit die Prüfung deutlicher wird.)\n\n**d)** Neue Angabe: Malik hat schon zweimal einen Entwurf gezeigt, und nach der Kritik hat er beide Male aufgehört zu zeichnen und das Bild nicht fertig gemacht. Dann spricht mehr für Davids Vorgehen, weil das erste Ziel ist, überhaupt etwas zu veröffentlichen. Eine Rückmeldung könnte genau das verhindern, und dieser Nachteil wäre dann größer als der Nutzen, dass der Witz vielleicht verständlicher wird.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung beherrschst du das Lernziel **„Die Bedeutung von Vorbildern beurteilen“**, und das ist gespeichert.\n\n- **a)** Du begründest beide Vorbilder aus Maliks Lage: Bei Rosa erkennt er sich wieder, bei David bewundert er einen Mut, den er selbst noch nicht hat.\n- **b)** Du nennst für beide Wege einen Vorteil und wägst sie ab, mit Blick auf Zeit, Ziel und Risiko.\n- **c)** Der Unterschied ist klar: Im ersten Satz begründet Malik die Entscheidung mit seiner eigenen Lage und will sie später überprüfen. Im zweiten übernimmt er sie, nur weil David gut zeichnet. Der zusätzliche Satz hat geholfen.\n- **d)** Deine neue Angabe verschiebt das Urteil nachvollziehbar, weil sich damit auch das vorrangige Ziel ändert: erst einmal überhaupt veröffentlichen.\n\nAls Nächstes käme **„Die Inszenierung von Nähe untersuchen“**: wie öffentliche Personen nahbar und glaubwürdig wirken und wem das nützt.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zu den Vorbildern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "166b9b6b-a591-5242-93c3-c53dae10086e",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Inszenierung von Nähe untersuchen\n\nBei den Vorbildern ging es darum, warum Jugendliche jemandem folgen. Jetzt schaust du auf die andere Seite: Wie kann eine öffentliche Person den Eindruck erzeugen, nah und glaubwürdig zu sein, und wem nützt das?\n\n**Ein Fall zum Einstieg**\n\nDer Hobbybäcker Lasse begrüßt sein Publikum am Sonntagmorgen. Er schaut direkt in die Kamera und sagt: „Na, bist du auch schon wach? Ich hab’s wieder geschafft, das Brot zu verbrennen.“ Man sieht seine kleine Küche und die Tasse mit dem Sprung, wie jede Woche. Unter dem Video steht, dass er die Begrüßung am Freitag mehrmals aufgenommen hat.\n\nIn einem späteren Beitrag, gekennzeichnet als „Werbung“, holt er ein gelungenes Brot aus einer Backform, für deren Vorstellung ihn der Hersteller bezahlt. Er sagt: „Mit dieser Form gelingt es mir jedes Mal.“\n\n**Zwei Begriffe**\n\n- **Inszenierung** ist die bewusste Gestaltung dessen, was das Publikum sieht und hört, etwa Ort, Ansprache und Auswahl der Aufnahmen. Inszeniert heißt nicht automatisch erfunden: Das Brot kann wirklich verbrannt sein.\n- **Glaubwürdigkeit** heißt, dass jemand mit seinen Aussagen Vertrauen weckt. Das sagt noch nicht, ob die Aussagen belegt sind.\n\n**Deine erste Idee:** Mit welchen Mitteln entsteht hier der Eindruck, Lasse sei ein vertrauter Bekannter, dem man glauben kann? Und wem kann dieses Vertrauen beim Werbebeitrag nützen?\n\nNenne einfach, was dir auffällt. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf skillpilot.com wieder mit „Lernen starten“. Einen schönen Neujahrstag noch!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Inszenierung von Nähe untersuchen\n\nDas gehört zur Einheit „Wem Jugendliche folgen“. Es geht darum, warum man jemandem vertrauen kann, den man nie getroffen hat, und wem dieses Vertrauen nützt.\n\nStell dir den Hobbybäcker Lasse vor. Am Sonntagmorgen schaut er direkt in die Kamera und kratzt an einem schwarzen Brot: „Na, bist du auch schon wach? Ich hab’s wieder geschafft, das Brot zu verbrennen.“ Eine Zuschauerin, die seine Küche seit Wochen jeden Sonntag sieht, hat das Gefühl, mit einem guten Bekannten dort zu stehen.\n\nIm nächsten Beitrag steht „Werbung“. Ein Hersteller bezahlt Lasse, und Lasse hält ein gelungenes Brot in die Kamera: „Mit dieser Form gelingt es mir jedes Mal.“\n\n**Deine erste Idee:** Wodurch entsteht bei der Zuschauerin das Gefühl von Nähe, und warum könnte genau das dem Hersteller nützen?\n\nAntworte einfach in deinen eigenen Worten, auch wenn du noch unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Lasse schaut direkt in die Kamera, spricht sie mit „du“ an, gibt ein Missgeschick zu und taucht jeden Sonntag auf, dadurch wirkt er wie ein Bekannter, obwohl er sie gar nicht kennt. Dem Hersteller nützt das, weil sie seinem Lob für die Backform dann eher glaubt, fast wie einem Tipp von einem Freund, obwohl er dafür bezahlt wird.",
+   "coach": [
+    "Das trifft gut. Du hast vier konkrete Mittel genannt und erklärt, warum die Nähe einseitig ist: Sie kennt ihn scheinbar, er sie aber nicht. Auch der Nutzen für den Hersteller stimmt: Das Vertrauen kann auf die bezahlte Empfehlung übergehen. Ob sie die Form dann wirklich kauft, bleibt offen.\n\nNeben der **Nähe** geht es auch um **Glaubwürdigkeit**. Probier beides an einem neuen Fall aus.\n\n### Mit Alva vor Sonnenaufgang im Wald\n\nDie Naturfilmerin Alva veröffentlicht jeden Mittwoch einen kurzen Beitrag über Vogelstimmen.\n\n**Mittwochmorgen im Wald**\nAlva flüstert in die Kamera: „Komm ein Stück näher. Hörst du ihn jetzt?“ Sie hält inne. Ein Vogel ruft. Alva spielt die Aufnahme langsamer ab und zeigt, an welcher Folge von Tönen sie den Vogel erkennt. Am Ende liest sie die Frage eines Zuschauers aus der Vorwoche vor und beantwortet sie.\n\n**Am nächsten Mittwoch**\nÜber dem Beitrag steht „Werbung“. Eine Firma hat Alva für diesen Beitrag ein Mikrofon versprochen, das sie behalten darf. Alva spielt zwei Aufnahmen vor. Auf der Aufnahme mit ihrem alten Mikrofon ist der Vogel kaum zu hören, auf der mit dem neuen sehr deutlich. Sie sagt: „Damit hörst du selbst die leisesten Rufe.“ Im Begleittext steht, dass die Aufnahmen an verschiedenen Tagen und an verschiedenen Stellen im Wald entstanden sind.\n\n**a)** Untersuche am ersten Beitrag zwei Mittel, die Nähe herstellen können. Erkläre außerdem, wodurch Alva fachlich glaubwürdig wirken kann.\n\n**b)** Erkläre, was Alva und die Firma von der Zusammenarbeit haben. Zeige, wie der erste Beitrag der Firma beim zweiten nützen könnte.\n\n**c)** Ein Zuschauer sagt: „Alva kennt sich mit Vögeln aus. Damit ist bewiesen, dass das neue Mikrofon besser ist.“ Prüfe beide Teile seiner Aussage anhand der Beiträge.\n\n**d)** Stell dir vor, du liest später das Ergebnis: „Der Unterschied lag am Aufnahmeort.“ Beschreibe einen Vergleich, dessen Ergebnis diese Erklärung stützen würde. Gib an, was dabei gleich bleiben muss.\n\nStichpunkte reichen, solange deine Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Nähe und Glaubwürdigkeit im ersten Beitrag**\n- Erstes Mittel: Sie spricht die Zuschauer direkt mit „du“ an („Komm ein Stück näher. Hörst du ihn?“) und flüstert. Dadurch fühlt es sich an, als stünde man neben ihr im Wald.\n- Zweites Mittel: Sie liest die Frage eines Zuschauers vor und beantwortet sie. Das wirkt wie ein Gespräch, in dem man gehört wird, obwohl sie die meisten gar nicht kennt. Dass sie jeden Mittwoch kommt, verstärkt das.\n- Glaubwürdigkeit: Sie zeigt nachvollziehbar, an welcher Tonfolge sie den Vogel erkennt. Man sieht also ihr Können und muss es nicht nur glauben.\n\n**b) Nutzen der Zusammenarbeit**\n- Alva bekommt ein Mikrofon, das sie behalten darf, und kann damit vielleicht auch bessere Beiträge machen.\n- Die Firma bekommt Aufmerksamkeit bei Leuten, die sich für Vogelstimmen interessieren, also bei möglichen Käufern.\n- Der erste Beitrag nützt ihr, weil dort Vertrauen entsteht: Alva wirkt nah und kompetent. Deshalb glaubt man ihr vermutlich auch eher, wenn sie das Mikrofon lobt.\n\n**c) Aussage des Zuschauers**\n- „Alva kennt sich mit Vögeln aus“: Dafür spricht, dass sie die Tonfolge erklärt. Ganz sicher prüfen kann ich das aus den Beiträgen aber nicht, weil niemand ihre Bestimmung kontrolliert.\n- „Damit ist bewiesen, dass das Mikrofon besser ist“: Das stimmt nicht. Vogelwissen ist nicht dasselbe wie Technikwissen. Außerdem sind die Aufnahmen an verschiedenen Tagen und Stellen entstanden. Der Unterschied kann also auch am Wind, am Abstand zum Vogel oder daran liegen, dass er lauter gerufen hat. Dazu kommt, dass sie für den Beitrag etwas bekommt. Das heißt nicht, dass sie lügt, aber sie hat ein Interesse. Das Mikrofon *kann* besser sein, bewiesen ist es nicht.\n\n**d) Vergleich zum Aufnahmeort**\nMan nimmt mit **demselben** Mikrofon an beiden Stellen auf. Statt eines echten Vogels spielt ein Lautsprecher denselben Ruf ab. Gleich bleiben müssen Mikrofon und Einstellungen, Lautstärke des Rufs, Abstand und Richtung zum Lautsprecher und die Wiedergabelautstärke beim Anhören. Auch Tageszeit und Wetter sollten möglichst gleich sein, also beide Aufnahmen kurz nacheinander.\n\nWenn der Ruf dann an der einen Stelle kaum und an der anderen deutlich zu hören ist, stützt das die Erklärung mit dem Ort. Ob die Mikrofone trotzdem auch verschieden gut sind, müsste man extra testen, nämlich beide gleichzeitig an derselben Stelle.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Die Inszenierung von Nähe untersuchen“ sehe ich als erreicht an, und es ist gespeichert.**\n\n- **a)** Du hast die Mittel an konkreten Stellen belegt und Nähe sauber von Glaubwürdigkeit getrennt: Das eine ist das Gefühl, dabei zu sein, das andere das sichtbare Können.\n- **b)** Beide Vorteile sind klar, ebenso der Übergang des Vertrauens vom ersten zum zweiten Beitrag.\n- **c)** Das ist besonders stark: Du trennst Vogelwissen von der Qualität des Geräts und nennst andere mögliche Ursachen. Richtig ist auch, dass ein Interesse noch keine Lüge beweist.\n- **d)** Mit demselben Mikrofon und einem Lautsprecher prüfst du gezielt den Ort. Noch belastbarer wird das Ergebnis, wenn du die Aufnahmen mehrmals wiederholst und die Reihenfolge wechselst. So wird ein zufälliges Geräusch nicht für einen Ortseffekt gehalten.\n\nAls Nächstes käme **„Risiken einer Bindung an Vorbilder begrenzen“**: Wann schadet die Bindung an ein Vorbild, und was kann man dann tun?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f2ea9fb-d091-56f8-9e7c-717d58d39eeb",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Risiken einer Bindung an Vorbilder begrenzen\n\nVorhin ging es darum, wie Nähe entsteht. Jetzt fragen wir, wann eine solche Bindung schadet und was man dann tun kann.\n\nSamira hat durch die Tanzvideos von Kian mit Begeisterung angefangen, neue Schritte auszuprobieren. Inzwischen löscht sie fast jede Aufnahme von sich und geht kaum noch zu ihrer Tanzgruppe. Sie sagt: „Wenn ich nach einem Nachmittag immer noch stolpere, gehöre ich da wohl nicht hin.“ Unter einem Video schreibt Kian, dass er dafür aus mehreren Wochen Arbeit die besten Stellen ausgewählt hat.\n\n**Deine erste Idee:** Wie ist aus Samiras Freude am Tanzen ein Problem geworden, und was könnte sie selbst dagegen tun?\n\nAntworte in deinen eigenen Worten. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Am Anfang hat Kian ihr Lust gemacht, aber dann vergleicht sie ihren einen Nachmittag mit seinen ausgewählten besten Stellen aus Wochen und schließt daraus, dass sie nicht dazugehört, deshalb löscht sie alles und zieht sich zurück. Sie könnte sich klarmachen, dass das kein fairer Vergleich ist, sich lieber mit ihren eigenen früheren Aufnahmen vergleichen, wieder zur Tanzgruppe gehen und seine Videos eine Zeit lang weniger schauen, wenn sie ihr nicht guttun.",
+   "coach": [
+    "Deine Kette stimmt: unfairer Vergleich, Schluss „Ich gehöre nicht dazu“, Löschen und Rückzug. Auch deine Schritte setzen sinnvoll an, beim Vergleichsmaßstab und beim verlorenen Kontakt. Dass sie dafür nicht ganz auf Kian verzichten muss, ist ein wichtiger Punkt.\n\nJetzt ein neuer Fall, in dem die Bindung auf andere Weise schadet. Achte dabei genauer darauf, deine Schritte zu **begründen**.\n\n### Ein Streit über eine Radtour\n\nOskar verfolgt seit Monaten die Reiseberichte der Radfahrerin Liv. Durch sie hat er gelernt, einfache Reparaturen selbst zu machen. Liv erzählt auch von einsamen Abenden unterwegs. Oskar sagt: „Ich habe oft das Gefühl, ich würde mit ihr am Lagerfeuer sitzen.“ Die beiden hatten noch nie persönlichen Kontakt.\n\nOskars Freundin Fenja plant mit ihm eine Radtour. Liv hat die Strecke in einem Bericht als leicht beschrieben. Fenja zeigt Oskar, dass Liv für den steilen Abschnitt einen Zug genommen hat. Sie schlägt vor, für diesen Abschnitt mehr Zeit einzuplanen.\n\nOskar antwortet: „Wer Liv so angreift, hat bei unserer Tour nichts zu suchen.“ Er sagt die gemeinsame Planung ab. Später erklärt er seinem Bruder, er habe Liv verteidigen müssen, weil sie ihm auf ihren Reisen so viel anvertraue.\n\n**a)** Bestimme die Art der Bindung zwischen Oskar und Liv. Erkläre, was Oskar bisher an ihr gewonnen hat.\n\n**b)** Geh von der abgesagten Planung aus rückwärts vor. Erkläre mit Oskars Aussagen, wie seine Bindung zu dieser Entscheidung beigetragen haben könnte. Was lässt sich aus der Absage allein nicht schließen?\n\n**c)** Entwickle zwei verschiedene Schritte, mit denen Oskar die gemeinsame Planung wieder in Gang bringen und künftig mit Kritik an Liv umgehen könnte. Begründe für jeden Schritt, wo er in deiner Erklärung aus b) ansetzt.\n\n**d)** Oskars Bruder meint: „Es hilft nur, wenn du nie wieder einen Bericht von Liv ansiehst.“ Beurteile den Rat und nenne ein beobachtbares Zeichen dafür, dass Oskar auch mit einem anderen Weg Erfolg hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Art der Bindung**\n- Es ist eine einseitige (parasoziale) Beziehung: Oskar fühlt sich Liv nah, als säße er mit ihr am Lagerfeuer, aber sie hatten nie persönlichen Kontakt.\n- Gewonnen hat er etwas Echtes: Er kann einfache Reparaturen selbst machen und hat durch ihre Berichte wohl auch Lust aufs Radfahren und ein Gefühl von Gesellschaft. Die Bindung ist also nicht von vornherein schlecht.\n\n**b) Rückwärts von der Absage**\n- Absage der Planung\n- ← Er will Fenja ausschließen: „Wer Liv so angreift, hat bei unserer Tour nichts zu suchen.“\n- ← Er versteht den Hinweis als Angriff auf Liv, obwohl Fenja nur etwas zur Strecke zeigt und mehr Zeit vorschlägt.\n- ← Er fühlt sich verpflichtet, Liv zu verteidigen, „weil sie ihm so viel anvertraue“.\n- ← Er erlebt ihre öffentlichen Erzählungen von einsamen Abenden wie persönliche Geständnisse an ihn, wie bei einer Freundin.\n\nAus der Absage allein kann man das nicht schließen. Sie könnte auch andere Gründe haben, z. B. einen älteren Streit mit Fenja, keine Zeit oder Geld. Man kann daraus auch nicht ableiten, dass jede Bindung an Liv schadet oder dass Oskar immer so reagiert. Erst seine Aussagen machen meine Erklärung plausibel.\n\n**c) Zwei Schritte**\n1. Oskar sagt Fenja, dass er zu heftig war, und sie prüfen die Strecke getrennt von Liv: Steigung auf der Karte ansehen, eigene Kondition testen, Zeit oder Zug einplanen. Das setzt an der Stelle an, wo er Sachkritik als Angriff versteht. Dann geht es um die Frage „Schaffen wir das?“ und nicht darum, ob Liv gut oder schlecht ist.\n2. Bevor er bei Kritik an Liv reagiert, wartet er kurz und fragt sich: „Wem hat sie das erzählt? Kennt sie mich? Braucht sie meine Verteidigung?“ Er kann auch mit seinem Bruder darüber reden. Das setzt beim Gefühl an, sie habe ihm persönlich etwas anvertraut und er schulde ihr deshalb Treue.\n\n**d) Rat des Bruders**\n„Es hilft nur“ ist zu absolut. Das Problem ist nicht das Lesen an sich, sondern dass Oskar die Berichte wie eine Freundschaft behandelt, die er verteidigen muss. Durch die Berichte hat er auch Nützliches gelernt. Eine Pause kann sinnvoll sein, wenn er sich trotz der anderen Schritte immer wieder so reinsteigert, sie ist aber nicht der einzige Weg.\n\nBeobachtbares Zeichen: Wenn Fenja das nächste Mal etwas an Livs Angaben anzweifelt, schaut er mit ihr die Strecke an und plant weiter, statt abzusagen oder sie auszuschließen.",
+   "coach": [
+    "Sehr gut. **Das Lernziel „Risiken einer Bindung an Vorbilder begrenzen“ sehe ich als erreicht an, und es ist gespeichert.**\n\n- **a)** Du hast die Bindung als einseitig bestimmt und auch ihren echten Nutzen gesehen.\n- **b)** Die Rückwärtskette ist klar mit Oskars Aussagen belegt. Du trennst auch sauber, was die Absage allein nicht verrät.\n- **c)** Beide Schritte setzen an verschiedenen Stellen an: beim Verständnis der Sachkritik und beim Gefühl, Liv Treue zu schulden.\n- **d)** Du wägst den Rat ab, statt ihn pauschal abzulehnen, und nennst ein Zeichen, das man wirklich beobachten kann.\n\nEine kleine Ergänzung zu c): Zur Entschuldigung könnte eine ausdrückliche Einladung an Fenja gehören, wieder mitzuplanen. Schließlich hatte Oskar sie ausgeschlossen.\n\nAls Nächstes käme die Prüfungsaufgabe zum Abschluss der Einheit: **„Jettes erste Rede im Jugendforum“**. Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfen und gibst einmal vollständig ab. Bewertet wird erst danach.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f213c670-1b6f-5cf6-a11a-e7cc6c3a67dc",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2fdfce49-5516-5356-9fb8-8de4d63aa1ef"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Jettes erste Rede im Jugendforum\n\nBearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vor der Abgabe gibt es keine Hinweise und keine Rückmeldung. Erreichbar sind höchstens **12 Punkte**.\n\n---\n\n### Material zum erfundenen Fall\n\nJette (14) möchte im Jugendforum, wo Jugendliche der Stadt Vorschläge machen, einen späteren Bus nach der Chorprobe fordern. Aus Angst, den Faden zu verlieren, hat sie bisher geschwiegen. Im kleinen Kreis erklärt sie ihren Vorschlag frei. Beim Ablesen verliert sie leicht die Zeile. Im Forum sind Notizen erlaubt. Nach der Rede gibt es Rückfragen.\n\nSeit Monaten folgt Jette der Influencerin Mira, die Tipps zum Reden vor Publikum gibt. Persönlich hatten die beiden bisher keinen Kontakt.\n\n**Beitrag vom Montag**\nMira zeigt, wie sie bei ihrer ersten Rede mitten im Satz verstummte. Dann sieht man sie heute frei vor einem vollen Saal sprechen. „Ich übe den ersten Satz, bis er sitzt. Meine Zettel lasse ich inzwischen zu Hause.“\n\nJette meldet sich erstmals für eine Rede an und übt den Einstieg.\n\n**Beitrag vom Dienstag**\n„Werbung“. Mira sitzt im Schlafanzug auf dem Bett und blickt in die Kamera. „Ist morgen auch dein großer Tag? Komm, wir üben zusammen!“\n\nEine App kann in einem Redetext Zeichen für kurze Sprechpausen einblenden. Mira sagt: „Mit den Zeichen lese ich häufiger ohne Stocken als ohne sie.“ Sie stockt beim Vorlesen eines Absatzes ohne Zeichen. Dann liest sie denselben Absatz mit Zeichen flüssig vor. Der Anbieter bezahlt Mira für den Beitrag.\n\nIhr Team beschreibt die Aufnahmen. Mira hat mehrere Texte jeweils zuerst ohne Zeichen und gleich danach mit Zeichen vorgelesen. Das Team veröffentlicht alle Aufnahmen mit Zeichen. In den meisten liest Mira flüssig, in einigen stockt sie. Von den Aufnahmen ohne Zeichen zeigt das Team nur die eine aus der Werbung.\n\n**Beitrag vom Mittwoch**\n„Schick mir deinen ersten Satz über das Formular. Im nächsten Video bespreche ich eine Einsendung.“\n\nSofort nach dem Absenden erhält Jette die Nachricht: „Liebe Jette, ich bin an deiner Seite! Deine Mira.“ Das Formular fügt den Vornamen automatisch in einen festen Text ein.\n\nIm nächsten Video bespricht Mira einen anderen Satz. Jette sagt: „Dann findet sie meinen wohl peinlich.“ Sie verpasst die einzige gemeinsame Redeprobe mit dem Chor. Später schreibt sie einem Chormitglied: „Ich schaue dauernd nach, ob Mira mir noch etwas schreibt. Wie soll ich mit diesem Satz vor alle treten, wenn sie mir nicht einmal sagt, dass er in Ordnung ist?“\n\n**Zwei Einschätzungen nach der versäumten Probe**\n\nDer Chorleiter schreibt für die übrigen Mitglieder der Chorleitung:\n„Mira gibt Jette Halt. Wir haben Jette schon oft angeboten, ihre Forderung im Forum vorzutragen. Erst als sie Miras ersten Auftritt sah, meldete sie sich an. Wenn Jette im Saal wieder der Mut fehlt, kann sie sich daran erinnern, wie weit Mira es nach diesem Anfang gebracht hat. Ich würde ihr weiter Miras Beiträge ans Herz legen.“\n\nEine Medienpädagogin schreibt für das Jugendforum:\n„Mira bietet Jette keinen Halt. Für die Einladung zum gemeinsamen Üben bezahlt ein Unternehmen. Den persönlichen Gruß verschickt ein Formular. Und als Jette bei der Probe fehlt, erfährt Mira nicht einmal davon. Hier lässt sich mit dem Eindruck, jemand sei für einen da, Geld verdienen. Für Jettes Vorbereitung würde ich auf Menschen aus ihrem Umfeld setzen.“\n\n---\n\n### Aufgaben\n\n**A.** Erkläre an zwei Einzelheiten des Montagsbeitrags, warum gerade Mira für Jette zum Vorbild werden kann. Beurteile dann den Vorschlag „Wenn Jette den ersten Satz gründlich übt, kann sie wie Mira die Zettel zu Hause lassen.“ Prüfe dazu den Nutzen des geübten Einstiegs und wäge für Jette einen Vorteil des Verzichts auf Notizen gegen einen Nachteil ab. Nenne außerdem eine Handlung, an der Jettes Orientierung an Mira erkennbar ist.\n\n**B.** Untersuche am Dienstagsbeitrag, wie Mira den Eindruck von Nähe und Glaubwürdigkeit erzeugen kann. Erkläre für beides die Wirkung je eines Mittels und zeige, wem das Vertrauen wirtschaftlich nützen kann. Prüfe Miras Aussage über die Pausenzeichen. Erkläre zwei verschiedene Probleme der bisherigen Aufnahmen als Beleg. Entwirf für Mira einen Vergleich samt Auswertung, der beide Probleme behebt. Nenne dabei etwas, das beim Lesen mit und ohne Zeichen gleich sein muss. Zeige mit kurzen Modelldaten, wie die Aufnahmen zur Beschreibung passen können, obwohl Miras Aussage falsch ist.\n\n**C.** Arbeite für beide Stimmen heraus, wie sie zu ihrem Urteil kommen und was sie dabei jeweils stillschweigend von einem Vorbild erwarten. Prüfe beide Einschätzungen anhand der Begriffe Vorbild und parasoziale Bindung. Verbinde dazu mindestens drei Einzelheiten aus dem Fall, die in verschiedene Richtungen weisen. Gehe von der versäumten Probe aus. Erkläre, wie Jettes Deutung der Auswahl ihr Weiterüben beeinträchtigt haben könnte und woran du das festmachst. Nenne außerdem eine andere mögliche Erklärung als Jettes eigene dafür, dass Mira einen fremden Satz ausgewählt hat.\n\n**D.** Morgen, am Tag vor dem Jugendforum, veröffentlicht Mira Tipps zum Umgang mit Rückfragen. Dabei bespricht sie eine weitere Einsendung. Nils aus dem Chor hat nach der Veröffentlichung Zeit für ein kurzes Telefonat mit Jette.\n\nEntwirf und verteidige einen Plan bis zum Auftritt, in dem Jette selbst entscheidet und Nils etwas beiträgt. Wähle und begründe einen Maßstab für deinen Plan. Wäge anhand von mindestens drei Angaben aus dem Fall ab, die für unterschiedliche Entscheidungen sprechen. Zeige für beide Verläufe, wie Jette den Plan auch ohne Zuspruch von Mira umsetzen kann. Im einen Fall schlägt Mira eine Änderung an Jettes Satz vor, im anderen lobt sie den Satz einer anderen Person. Beantworte den stärksten Einwand gegen deinen Plan. Nenne zum Schluss ein beobachtbares Zeichen dafür, dass Jette ihren Plan vor dem Auftritt ändern sollte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Montagsbeitrag**\n\n- **Erste Einzelheit:** Mira zeigt, wie sie mitten im Satz verstummte. Genau davor hat Jette Angst, deshalb kann sie sich in Mira wiedererkennen.\n- **Zweite Einzelheit:** Heute spricht Mira frei vor vollem Saal. Das zeigt ein Ziel, das Jette sich wünscht, und dass man sich vom Anfang aus verbessern kann.\n- **Handlung:** Jette meldet sich erstmals für eine Rede an und übt den Einstieg.\n- **Vorschlag:** Der geübte erste Satz hilft beim Start, wenn die Angst wohl am größten ist. Er sichert aber weder den Rest der Rede noch die Rückfragen. Ohne Zettel kann Jette keine Zeile verlieren und sieht ihr Publikum an. Dafür fehlt ihr eine Stütze, wenn sie den Faden verliert, und davor hat sie ja Angst. Deshalb würde ich nicht ganz verzichten, sondern eine Karte mit wenigen großen Stichwörtern nehmen. Mira hat außerdem nur \"inzwischen\" keine Zettel mehr, also erst nach mehr Erfahrung.\n\n**B. Dienstagsbeitrag**\n\n- **Nähe:** Schlafanzug auf dem Bett, Blick in die Kamera und \"Komm, wir üben zusammen\". Das private Bild und das \"wir\" wirken, als säße eine Freundin am Abend vorher bei einem.\n- **Glaubwürdigkeit:** Sie führt den Vorher-nachher-Unterschied selbst vor. Man scheint die Wirkung mit eigenen Ohren zu prüfen.\n- **Nutzen:** Der Anbieter kann App-Nutzer oder Käufer gewinnen, Mira wird bezahlt.\n- **Problem 1, Reihenfolge:** Sie liest immer zuerst ohne und gleich danach mit Zeichen. Beim zweiten Mal kennt sie den Text, das flüssige Lesen kann also vom Üben kommen.\n- **Problem 2, Auswahl:** Mit Zeichen werden alle Aufnahmen gezeigt, ohne Zeichen nur eine mit Stocken. Wie oft sie ohne Zeichen flüssig las, weiß man nicht.\n- **Fairer Vergleich:** 20 neue Texte mit gleicher Länge und Schwierigkeit. Das Los entscheidet, welche 10 sie mit und welche 10 ohne Zeichen liest. Jeden Text liest sie nur einmal, und beide Arten kommen gemischt dran. Gleich bleiben außerdem Vorbereitungszeit (keine), Schriftgröße und Gerät. Vorher wird festgelegt, was als Stocken zählt. Alle 20 Aufnahmen werden veröffentlicht, und man vergleicht den Anteil flüssiger Aufnahmen in beiden Gruppen.\n- **Modelldaten (10 Texte, erfunden, in der bisherigen Reihenfolge):**\n\n| Texte | ohne Zeichen | mit Zeichen |\n|---|---|---|\n| Text 1 (Werbung) | stockt | flüssig |\n| Text 2 | stockt | stockt |\n| Texte 3 und 4 | flüssig | stockt |\n| Texte 5 bis 10 | flüssig | flüssig |\n\nOhne Zeichen sind 2 + 6 = 8 von 10 flüssig, mit Zeichen 1 + 6 = 7 von 10. Miras Aussage wäre also falsch. Trotzdem liest sie in den meisten Aufnahmen mit Zeichen flüssig, und die gezeigte Aufnahme ohne Zeichen (Text 1) stockt.\n\n**C. Die beiden Einschätzungen**\n\n- **Chorleiter:** Er schließt von der Wirkung auf den Halt: Erst nach Miras Auftritt meldete Jette sich an. Stillschweigend erwartet er, dass ein Vorbild schon dadurch hilft, dass es etwas vormacht und man sich daran erinnert.\n- **Medienpädagogin:** Sie schließt aus der Art des Kontakts (Bezahlung, Formular, Mira bemerkt das Fehlen nicht). Stillschweigend erwartet sie, dass jemand, der Halt gibt, einen kennen und auf einen reagieren muss.\n- **Prüfung:** Ein Vorbild ist jemand, an dem man sich orientiert. Es muss einen dafür nicht kennen. Eine parasoziale Bindung ist einseitig gefühlte Nähe. Für den Chorleiter spricht, dass Jette sich anmeldet und den Einstieg übt. Für die Pädagogin spricht, dass der Gruß automatisch kommt und Jette dauernd nach Nachrichten schaut. Die Werbung zeigt ein Geldinteresse, beweist aber nicht, dass alle Tipps schlecht sind. Beide urteilen also zu pauschal: Mira kann als Vorbild Mut machen, aber keine persönliche Unterstützung leisten. Der Chorleiter übersieht, dass Miras Erfolg Jette auch unter Druck setzen kann. Die Pädagogin übersieht die Anmeldung.\n- **Versäumte Probe:** Jette deutet die Auswahl als \"Dann findet sie meinen wohl peinlich\". Danach fragt sie, wie sie \"mit diesem Satz\" vor alle treten soll, wenn Mira ihn nicht für in Ordnung erklärt. Sie macht Miras Zustimmung also zur Bedingung und könnte sich deshalb geschämt haben, den Satz vor dem Chor zu proben. Sicher ist das nicht, weil sie den Grund für ihr Fehlen nicht direkt nennt.\n- **Andere Erklärung:** Im Video hat nur ein Satz Platz, und Mira hat einen genommen, an dem sich ein häufiges Problem gut zeigen lässt. Vielleicht hat sie Jettes Satz auch gar nicht gelesen.\n\n**D. Plan bis zum Auftritt**\n\n**Maßstab:** Jette soll ihre Forderung verständlich vortragen und auf Rückfragen antworten können, egal was Mira sagt. Das passt, weil es ihr um den späteren Bus geht und nicht um Miras Lob.\n\n**Abwägung:**\n- Sie erklärt im kleinen Kreis frei. Das spricht für freies Sprechen.\n- Sie hat Angst, den Faden zu verlieren, und Notizen sind erlaubt. Das spricht für eine Stütze.\n- Beim Ablesen verliert sie die Zeile. Das spricht gegen einen ausgeschriebenen Text.\n\n**Plan:**\n1. Heute schreibt Jette eine Karte mit drei großen Stichwörtern (Problem nach der Chorprobe, Forderung, Begründung) und übt den ersten Satz. Sie entscheidet selbst, ob der Satz so bleibt.\n2. Morgen schaut sie Miras Video einmal an und wählt höchstens einen Tipp aus.\n3. Danach telefoniert sie kurz mit Nils. Er hört den ersten Satz und stellt zwei Rückfragen, zum Beispiel \"Warum reicht der jetzige Bus nicht?\". Was sie ändert, entscheidet Jette.\n4. Danach schaut sie nicht mehr nach Nachrichten. Im Forum nimmt sie die Karte mit, und bei einer Rückfrage darf sie kurz nachdenken.\n\n**Fall 1, Mira schlägt eine Änderung an Jettes Satz vor:** Jette spricht beide Fassungen Nils vor und nimmt die, die sie leichter sagen kann und die er versteht. Passt keine Änderung, bleibt ihr Satz. Miras Vorschlag ist ein Tipp und kein Urteil über sie.\n\n**Fall 2, Mira lobt den Satz einer anderen Person:** Jette behält ihren Satz und prüft ihn mit Nils: Versteht er sofort, was sie fordert? Das Lob für jemand anderen sagt nichts über ihren Satz.\n\n**Stärkster Einwand:** \"Dann sollte sie Miras Video gar nicht ansehen, weil es sie wieder verunsichern kann.\" Das Risiko gibt es. Aber die Tipps zu Rückfragen können nützen, und Mira hat sie auch zum Anmelden gebracht. Deshalb schaut sie es nur einmal, und das Gespräch mit Nils kommt danach, sodass sie damit nicht allein bleibt.\n\n**Zeichen zum Ändern:** Wenn Jette beim Probedurchlauf trotz Karte zweimal den Faden verliert oder nach dem Video wieder ständig nach Nachrichten schaut, ändert sie den Plan. Im ersten Fall vereinfacht sie die Karte und schreibt den Übergangssatz dazu. Im zweiten lässt sie Miras Beiträge bis nach dem Auftritt weg.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Jettes erste Rede im Jugendforum“ sehe ich damit als erreicht an, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Vorbild und Notizen | 3/3 | Zwei Einzelheiten auf Jettes Angst bezogen, Nutzen und Grenze des geübten Einstiegs, Vorteil gegen Nachteil abgewogen, Handlung genannt |\n| **B** Werbung und Vergleich | 3/3 | Nähe, Glaubwürdigkeit und Nutzen erklärt, beide Probleme erkannt und im neuen Vergleich behoben. Deine Modelldaten passen zu allen Aufnahmen und widerlegen Miras Aussage (7 von 10 mit gegenüber 8 von 10 ohne Zeichen). |\n| **C** Zwei Einschätzungen | 3/3 | Unausgesprochene Erwartungen herausgearbeitet, Anstoß und persönliche Unterstützung getrennt, vorsichtig zur versäumten Probe geschlossen, Alternative genannt |\n| **D** Plan | 3/3 | Jette entscheidet, Nils trägt konkret bei, beide Verläufe funktionieren ohne Miras Zuspruch, Einwand beantwortet, Zeichen beobachtbar |\n\n**Zwei Feinschliffe ohne Punktabzug**\n- **C:** Du könntest noch ausdrücklich sagen, dass das ständige Nachschauen Jette Zeit und Aufmerksamkeit zum Üben nehmen kann.\n- **D:** Dein Änderungszeichen bezieht sich auf einen „Probedurchlauf“, der im Plan selbst nicht als Schritt vorkommt. Nimm ihn dort ausdrücklich auf.\n\n**Zum Vergleich mit der Musterlösung:** Sie lässt in A auch den vollständigen Verzicht auf Notizen gelten, wenn er gut begründet ist. In D zeigt sie einen Weg, bei dem Nils das Video ansieht und Jette Miras Reaktion erst nach dem Auftritt erfährt. Das schützt sie stärker vor dem Warten. Dein Weg nutzt dafür die Tipps zu Rückfragen selbst. Beides ist vertretbar.\n\nDamit ist im aktuellen Lernbereich nichts mehr offen. **Möchtest du einen nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fdfce49-5516-5356-9fb8-8de4d63aa1ef",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 30.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Ich habe noch Zeit und möchte gern weiterlernen. Fragen zur Prüfung habe ich keine, den Probedurchlauf hätte ich in meinem Plan als eigenen Schritt nennen müssen.\n\nWelchen Lernbereich empfiehlst du als nächsten? Den nehme ich.",
+   "coach": [
+    "Dein neuer Lernbereich ist eingestellt. Ich öffne jetzt noch das erste Lernziel darin.",
+    "Ich habe dir **Halbjahr Q1** ausgewählt, weil es zum Kern der Oberstufe gehört. Los geht es mit dem Bundesverfassungsgericht.\n\nDein aktives Lernziel: Die Aufgaben des Bundesverfassungsgerichts erklären\n\nDie Leitfragen sind: Wer kann das Gericht auf welchem Weg anrufen, und welche Grenzen setzen seine Entscheidungen Parlament und Regierung?\n\n**Ein erfundener Fall:** Eine Bundesbehörde lässt Neles private Briefe öffnen. Ein neues Bundesgesetz erlaubt das. Nele hält die Regel für einen Verstoß gegen das Briefgeheimnis.\n\n> **Artikel 10 Absatz 1 Grundgesetz:** „Das Briefgeheimnis sowie das Post- und Fernmeldegeheimnis sind unverletzlich.“\n\n**Deine erste Idee:** Wie könnte dieser Streit vor das Bundesverfassungsgericht kommen? Muss Nele vorher etwas tun, und könnte auch jemand anderes als sie das Gesetz prüfen lassen?\n\nDu musst die Fachbegriffe noch nicht kennen. Wenn du lieber zuerst die drei Wege erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:politics-economics-q1",
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:e2a09699-464f-5613-95ec-6b78d03a1fbf"
+      ],
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "76537032-d842-5de1-88df-ab2128ada39f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "cf2f3ed1-e24a-59f8-9692-c3ea03105eaa",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.4,
+    "learner": 3.1
+   }
+  }
+ ]
+}

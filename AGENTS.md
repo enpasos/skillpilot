@@ -160,10 +160,12 @@ curriculum asks for them. 29 goals on politics and society have their place in t
 `courseFloors` holds the M8. After a change of a title, question, order or prerequisite the readings of the whole course and the free
 run are renewed before the merge.
 
-**The course of Politics and Economics is built.** The [working plan](docs/dev/m9-politik-und-wirtschaft.md) leads the
-work. The course in `scripts/config/canonical-course-politik-und-wirtschaft.json` has 281 blocks with 538 goals. 145 of
-them are whole blocks of Economics, the other 136 teach politics and society. They have lessons, exercises, closing tasks
-and pictures and still need the second reading and the walk in the chat.
+**Politics and Economics has M8 and M9 in all three courses (1 January 2027).** Its
+[working plan](docs/dev/m9-politik-und-wirtschaft.md) names every step. The course in
+`scripts/config/canonical-course-politik-und-wirtschaft.json` has 281 blocks with 538 goals. 145 of them are whole blocks
+of Economics, the other 136 teach politics and society. Every block has two independent readings and a walk in the chat
+with and without AutoPilot. The reading of the whole course also found errors in 31 blocks shared with Economics. They
+were corrected, read and walked again, and so Economics keeps its M9. `courseFloors` holds the M8 here too.
 [The list of goals](docs/dev/m9-politik-und-wirtschaft-lernziele-2026-12-29.md) names the 198 goals that rest, the new
 ones and the block that teaches each of the 29 goals from Economics. Those 29 rest as soon as the views of Economics take
 over these blocks. The way of a Land follows only its political subject. The curriculum of a subject of its own for
@@ -338,9 +340,21 @@ criteria stand in the
   store nothing. Answers in the history of the browser belong to one learner
   and one stored course, so they never fill the setup of another ID. When the
   server cannot open the ID of this tab, the page says so and asks for it
-  again before any question, and it creates no second one. As long as the
-  server keeps one setup per ID, the page asks before somebody leaves the
-  Gymnasium and names what gets lost (`testSessionSetupCompletionUi.ts`,
+  again before any question, and it creates no second one. A change of the
+  curriculum takes nothing away: the server keeps the setup and the focus of
+  every curriculum, the last screen shows the others as „Deine anderen Kurse“,
+  and one click brings one back as it was. What is under way ends with the
+  change, such as the active goal or an exam. The page never writes its own
+  copy of a course back: another device may have changed the course meanwhile,
+  so only what the learner has just answered goes on top of the course that
+  the server holds now. The last answer always counts, and correcting it costs
+  nothing else: a question that is opened again takes the later answers along
+  on the server, so the page remembers them until the setup is finished. The
+  answer itself waits in the tab until the server has taken it, so neither a
+  reload nor a failed call loses it. An answer that has waited changes only what
+  is still as the page has left it: whatever the learner has settled with another
+  device meanwhile stays (`KeptCurriculaIntegrationTest.java`,
+  `courseWish.test.ts`, `testSessionSetupCompletionUi.ts`,
   `testSessionSetupSafetyUi.ts`; Product Owner, 1 January 2027).
 - **The story on the start page.** The start page tells by itself, in five
   scenes, what SkillPilot is: the map, the path to a goal, paper, the coach,
@@ -359,7 +373,7 @@ criteria stand in the
   after the click and below 500 KB per language. It follows a test conversation
   with the real coach and says so, and that its voices are generated. Text,
   voices and pictures follow one timeline (`filmScript.ts`): after a change of
-  the words record the line anew and run `scripts/makeCoachFilmSound.ts`. The
+  the words record the line anew and run `app/scripts/makeCoachFilmSound.ts`. The
   voices sound lively, no silence lasts 1.8 seconds, and without sound the
   film goes on with its words (`testCoachFilm.ts`; Product Owner,
   28 December 2026).
@@ -707,8 +721,13 @@ Claude or about the curricula that happen to exist already. They are examples
   browser as well. There, opening a page of one language stores that language.
 - **Quickstart.** The English page leads to the first problem in Linear
   Algebra, the German one to the first problem at the Gymnasium. Their text,
-  pictures and videos therefore differ on purpose. How the English edition is
-  made stands in `docs/quickstart/video-production.md`.
+  pictures and films therefore differ on purpose. Since 1 January 2027 both
+  stand in the design of the home page, and the browser draws the film from
+  photos of the current pages. Whoever changes the home page or the setup takes
+  these photos anew. The narrator of the learning scene speaks this film too,
+  and the film says that the voice is generated. A changed sentence is recorded
+  anew, and somebody listens before it is published
+  (`docs/quickstart/video-production.md`).
 - **Honest pictures.** A picture of a learning session says where it comes
   from: a recorded session, its coach, a simulated learner, our own layout,
   waiting time cut. A drawn map shows real goals with all prerequisites the

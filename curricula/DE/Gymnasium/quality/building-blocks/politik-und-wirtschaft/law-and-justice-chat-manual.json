@@ -1,0 +1,1077 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "29cd87cb-31a5-545d-8df1-e8a23fa8921d",
+ "label": "law-and-justice",
+ "title": "Recht und Gerechtigkeit",
+ "taskId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+ "contentSha256": "sha256:4cecd6746e33332818d775dd42a7675dd24ca26dfe3b43f9c5282909b19d9a23",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36f4ace4f30f498b83a0322b1c6f12c689f5d0d693d1ba962904e48d851ca436"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "making-work-and-nature-predictable",
+   "childhood-and-adolescence-then-and-now",
+   "forms-of-protest",
+   "protecting-young-people-in-the-media",
+   "exploring-local-politics",
+   "who-young-people-follow",
+   "youth-cultures",
+   "neighbours-across-a-border",
+   "what-home-means",
+   "health-and-the-role-of-the-state",
+   "law-and-justice",
+   "images-of-war",
+   "arms-supplies-and-private-military-companies",
+   "the-rules-of-war",
+   "promoting-democracy",
+   "reforming-the-united-nations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-frei/manual/walk-manual-transcript-194.json",
+   "finalSha256": "sha256:3c2c023962606c53cbdc04d45a483b4cc001e89d8dcc3d69fde195d7d16d3540",
+   "sha256": "sha256:f775f1f21dd3a759280cbc57165f7c65b148d31e1d3161ecbb409b4af028a3c8",
+   "bytes": 893191,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 94,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 115,
+   "firstGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 114
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+     "completed": true,
+     "turn": 117,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+     "completed": true,
+     "turn": 122,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 119,
+   "conversation": 21,
+   "stoppedAtGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 120,
+   "newLearningSession": true,
+   "resumedAtGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9f5039b0d85daa1eea8046f73b69b81811a1efa60492b5e57c7ab5189ff0edc1",
+    "rubricRevision": "sha256:e26c8cf58db737027c7479b2c2a671ec212489ffe652c10d383f888c94be915c",
+    "fingerprint": "sha256:43b04de236c4e904ba19c8f4cfcee5d6491aa3ba63369d015404fa92d6defed6",
+    "passedAt": "2027-01-01T12:47:05.647807Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 124,
+   "taskCoverage": 1,
+   "handedInTurn": 125,
+   "evaluatedInTurn": 125,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 125,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 125,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9f5039b0d85daa1eea8046f73b69b81811a1efa60492b5e57c7ab5189ff0edc1",
+    "rubricRevision": "sha256:e26c8cf58db737027c7479b2c2a671ec212489ffe652c10d383f888c94be915c",
+    "fingerprint": "sha256:43b04de236c4e904ba19c8f4cfcee5d6491aa3ba63369d015404fa92d6defed6",
+    "passedAt": "2027-01-01T12:47:05.647807Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+   "toTitle": "Kriegsberichterstattung beurteilen",
+   "to": {
+    "block": "images-of-war",
+    "unitId": "ad1ee049-0661-521c-a45d-d133adae4025"
+   },
+   "turn": 126,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 114,
+   "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 118,
+   "goalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 124,
+   "goalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 126,
+   "goalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:43:53.666Z",
+   "endedAt": "2027-01-01T12:44:50.275Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T12:44:51.144Z",
+   "endedAt": "2027-01-01T12:47:28.369Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8229996a-217e-55fca-12fd-28122583ba1a": "Recht als Grenze und Schutz der Freiheit erklären",
+  "25b2b3a6-5e19-5af7-b850-a680b11e0bd5": "Recht und Gerechtigkeit unterscheiden",
+  "25c49689-0d5c-5f59-92e3-d0277dd10c13": "Eine Wohnung, ein Beruf und die Hilfe nach dem Hochwasser",
+  "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1": "Kriegsberichterstattung beurteilen",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat",
+  "3ac699e1-8d54-5ead-b820-47dd848737d2": "Eine außenpolitische Debatte auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.8514,
+  "learnerUsd": 0.1386,
+  "totalUsd": 0.99
+ },
+ "startedAt": "2027-01-01T12:43:53.666Z",
+ "finishedAt": "2027-01-01T12:47:28.369Z",
+ "transcript": [
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Recht als Grenze und Schutz der Freiheit erklären\n\n**Der Fall:** Mara möchte in einem See vom Strand zur Insel schwimmen. Jonas möchte mit seinem Motorboot auf dem kürzesten Weg zum Hafen fahren, und der führt quer durch die Badebucht. Vom Boot aus erkennt er Köpfe zwischen den Wellen oft erst spät. Deshalb traut sich Mara kaum ins Wasser, sobald Boote durch die Bucht fahren.\n\nIm Modellland gilt dieses erfundene Gesetz:\n\n> „Motorboote dürfen die mit gelben Bojen abgegrenzte Badebucht nicht befahren.“\n\nMaras Schwimmweg liegt vollständig in der Bucht, und Jonas erreicht den Hafen auch außen herum.\n\n**Deine erste Idee:** Jemand sagt: „Jedes Verbot bedeutet weniger Freiheit.“ Was würdest du mit Blick auf Jonas und Mara antworten?\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25b2b3a6-5e19-5af7-b850-a680b11e0bd5"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Recht als Grenze und Schutz der Freiheit erklären\n\n**Zuerst zur Auswahl:** 1 Lernkarte dieser Einheit ist fällig. Wenn du sie zuerst machen möchtest, schreib „Karte“.\n\n**Oder wir starten direkt mit dem Lernziel.** Dazu ein Fall:\n\nMara möchte in einem See vom Strand zu einer Insel schwimmen. Jonas möchte mit seinem Motorboot auf dem kürzesten Weg zum Hafen, und der führt quer durch die Badebucht. Weil dort Boote fahren, traut sich Mara kaum ins Wasser.\n\nNun gilt eine erfundene Regel: *„Motorboote dürfen die mit gelben Bojen abgegrenzte Badebucht nicht befahren.“* Der Hafen bleibt auch außen herum erreichbar.\n\n**Was meinst du: Nimmt diese Regel Freiheit weg, schafft sie Freiheit, oder beides? Und für wen?**\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25b2b3a6-5e19-5af7-b850-a680b11e0bd5"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beides, würde ich sagen: Jonas verliert die Freiheit, quer durch die Bucht zu fahren, muss also einen Umweg nehmen, kommt aber trotzdem zum Hafen. Mara gewinnt Freiheit, weil sie sich erst durch das Verbot sicher genug fühlt, überhaupt zur Insel zu schwimmen.",
+   "coach": [
+    "Ja, genau: Es ist beides, und du hast die Seiten richtig zugeordnet. Das Entscheidende dazwischen ist: Weil keine Boote mehr Maras Weg kreuzen, sinkt die Gefahr. Erst dadurch kann sie ihre Freiheit zu schwimmen auch tatsächlich nutzen.\n\nJetzt probier das an einem neuen Fall aus.\n\n### Eine Debatte für alle zum Mithören?\n\nIn einem Modellland veranstaltet die Stadt öffentliche Jugenddebatten. Wer im Saal sitzt, darf zuhören. Für Übertragungen ins Internet gilt ein erfundenes Gesetz, vereinfacht:\n\n> „Wer eine Jugenddebatte live ins Internet überträgt, darf die Stimme einer Person nur mit deren vorheriger Zustimmung übertragen.“\n\nLevin möchte die ganze Debatte über den Bau einer Skateanlage ins Internet übertragen. So könnten auch Jugendliche zuhören, die abends keine Busverbindung haben. Die Technik erlaubt es ihm, den Ton für einzelne Beiträge abzuschalten.\n\nDaria möchte im Saal erklären, warum sie einen anderen Standort für die Anlage vorschlägt. Sie fürchtet, dass Fremde ihre Stimme im Internet aufnehmen und einzelne Sätze aus dem Zusammenhang reißen. Falls ihre Stimme übertragen wird, will sie schweigen. Sie lehnt die Übertragung ihrer Stimme ausdrücklich ab.\n\n**a)** Bestimme anhand der Regel, was Levin bei Darias Beitrag tun muss und was er weiterhin tun darf.\n\n**b)** Erkläre in drei Schritten, wie die Begrenzung von Levins Freiheit Darias Freiheit schützt.\n\n**c)** Ein Zuhörer sagt: „Daria hat doch in beiden Fällen das Recht zu reden. Die Regel ändert für sie nichts.“ Prüfe seine Aussage am Fall.\n\n**d)** Wechsle den Blickwinkel. Warum können die Jugendlichen zu Hause Darias Stimme in der Liveübertragung nicht hören, wenn Levin die Regel einhält? Schlage einen Weg vor, ihnen Darias Argument zugänglich zu machen, ohne die Regel zu verletzen. Beachte dabei auch Darias Sorge.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bei Darias Beitrag muss Levin den Ton abschalten, weil sie nicht zugestimmt hat, sondern sogar ausdrücklich ablehnt. Er darf weiterhin die Debatte live übertragen, auch alle Beiträge von Leuten, die vorher zugestimmt haben. Das Bild darf er nach dem Wortlaut wohl auch bei Daria zeigen, denn die Regel spricht nur von der Stimme.\n\n**b)**\n1. Das Gesetz begrenzt Levin: Er darf Darias Stimme nicht ohne ihre Zustimmung übertragen.\n2. Dadurch sinkt die Gefahr, dass Fremde ihre Stimme aus dem Internet aufnehmen und Sätze aus dem Zusammenhang reißen.\n3. Deshalb traut sie sich, im Saal zu reden, und kann ihre Redefreiheit auch tatsächlich nutzen.\n\n**c)** Das stimmt nur halb. Das Recht zu reden hat sie in beiden Fällen, aber ohne die Regel würde sie schweigen, wenn ihre Stimme übertragen wird. Mit der Regel kann sie ihren Standortvorschlag vortragen. Für sie ändert sich also, ob sie das Recht wirklich nutzt, so wie bei Mara mit dem Schwimmen. Ganz ausgeschlossen ist die Gefahr aber nicht, weil z. B. jemand im Saal heimlich mitschneiden könnte.\n\n**d)** Die Jugendlichen hören sie nicht, weil Levin den Ton bei ihrem Beitrag abschalten muss. Ihre Freiheit, alles live mitzuhören, wird also auch ein Stück begrenzt. Mein Vorschlag: Levin oder jemand anderes fasst Darias Argument schriftlich oder in eigenen Worten in der Übertragung zusammen, aber nur, wenn Daria damit einverstanden ist und den Text vorher prüfen kann. So wird ihre Stimme nicht übertragen. Man könnte das auch ohne ihren Namen machen. Ein Rest ihrer Sorge bleibt, weil man auch geschriebene Sätze aus dem Zusammenhang reißen kann. Deshalb sollte das Argument vollständig mit Begründung dastehen.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Recht als Grenze und Schutz der Freiheit erklären“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du liest die Regel genau: Der Ton muss bei Daria aus, die Übertragung darf weiterlaufen. Dass der Wortlaut nur die Stimme erfasst und nicht das Bild, ist eine saubere Unterscheidung.\n- **b)** Deine Kette ist vollständig: Levin wird begrenzt, dadurch sinkt die Gefahr, und deshalb kann Daria reden.\n- **c)** Du trennst klar zwischen dem Recht zu reden und der Möglichkeit, es zu nutzen. Auch die Grenze des Schutzes durch heimliche Mitschnitte hast du gesehen.\n- **d)** Dein Vorschlag achtet Darias Entscheidung und ihre Sorge. Du benennst auch ehrlich, was auf beiden Seiten offen bleibt.\n\nAls Nächstes: **1 Lernkarte dieser Einheit ist fällig.** Danach würde „Recht und Gerechtigkeit unterscheiden“ folgen.\n\n**Möchtest du mit der Karte weitermachen, direkt zum neuen Thema gehen oder noch bei Fragen zum jetzigen bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8229996a-217e-55fca-12fd-28122583ba1a",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "25b2b3a6-5e19-5af7-b850-a680b11e0bd5"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Recht und Gerechtigkeit unterscheiden\n\nBisher ging es darum, wie eine Regel Freiheit begrenzt und schützt. Jetzt fragen wir: Kann eine Regel richtig angewandt werden und trotzdem ungerecht wirken?\n\n**Der Fall (erfunden):** Ein Bundesgesetz sagt, vereinfacht:\n\n> „Auszubildende erhalten einen Fahrtkostenzuschuss, wenn zwischen Wohnung und Ausbildungsbetrieb in gerader Linie mindestens 25 Kilometer liegen.“\n\nDie Auszubildende Jule wohnt 22 Kilometer Luftlinie von ihrem Betrieb entfernt. Wegen eines Sees muss sie aber mindestens 46 Kilometer fahren. Eine Ausnahme gibt es nicht, und die Behörde lehnt ihren Antrag ab. Ein anderer Auszubildender wohnt genau 25 Kilometer entfernt, fährt auf gerader Straße und bekommt den Zuschuss.\n\n**Dein erster Gedanke:**\n1. Hat die Behörde falsch entschieden?\n2. Ist das Ergebnis gerecht? Nenne den Maßstab, nach dem du urteilst, also worauf es deiner Meinung nach ankommen sollte.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Recht und Gerechtigkeit unterscheiden**\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** In dieser Einheit ist 1 Lernkarte fällig.\n2. **Direkt zum Lernziel:** Wir starten mit diesem erfundenen Fall:\n\n> Ein Gesetz gibt Auszubildenden nur dann einen Fahrtkostenzuschuss, wenn zwischen Wohnung und Betrieb mindestens 25 Kilometer Luftlinie liegen. Ausnahmen gibt es nicht. Bei Jule sind es 22 Kilometer Luftlinie, wegen eines Sees muss sie aber 46 Kilometer fahren. Die Behörde lehnt ihren Antrag ab.\n\nWenn du 2 wählst, schreib mir gern gleich deine erste Einschätzung: **Hat die Behörde falsch entschieden, und ist das Ergebnis gerecht?** Du kannst auch zuerst eine Erklärung von mir bekommen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "2, direkt zum Fall: Ich glaube, die Behörde hat rechtlich richtig entschieden, weil das Gesetz klar auf 25 km Luftlinie abstellt und keine Ausnahmen kennt. Gerecht finde ich das Ergebnis aber nicht, weil Jule wegen des Sees tatsächlich 46 km fahren muss und damit mehr Kosten hat als manche, die den Zuschuss bekommen.",
+   "coach": [
+    "Das passt. Du trennst sauber zwischen **rechtmäßig** (das Gesetz wurde richtig angewandt, Fachbegriff *Legalität*) und **gerecht**. Dein Maßstab ist die tatsächliche Belastung: Wer höhere Fahrtkosten hat, sollte nicht schlechter gestellt sein als jemand mit geringeren.\n\nOffen ist noch, was aus so einem Einwand rechtlich und politisch folgen kann. Das prüfst du an einem neuen Fall.\n\n### Wem gehört das Lehrbuch?\n\nFür einen erfundenen Fall gilt ein neues Bundesgesetz, vereinfacht:\n\n> „Wer eine Berufsausbildung macht, erhält die nachgewiesenen Kosten für vorgeschriebene Lehrbücher erstattet. Ausgeschlossen sind Kosten für die Ausleihe.“\n\nErstattung bedeutet, dass die Behörde die bereits bezahlten Kosten zurückzahlt. Das Gesetz soll verhindern, dass Auszubildende wegen der Kosten auf vorgeschriebene Bücher verzichten müssen.\n\nNils kauft das vorgeschriebene Fachbuch für 86 Euro. Seine Mitschülerin Aylin leiht dasselbe Buch für das ganze Ausbildungsjahr für 32 Euro aus. Beide haben die Kosten nachgewiesen. Die Behörde erstattet Nils den Kaufpreis und lehnt Aylins Antrag ab. Alle Geldbeträge sind Modelldaten.\n\nDas Ministerium verteidigt den Ausschluss: Bei einem Kauf müsse die Behörde nur einmal die Rechnung prüfen. Bei einer Ausleihe könne jedes Jahr eine neue Rechnung für dasselbe Buch eingehen.\n\n**Diese Vorschriften brauchst du:**\n- **Artikel 17 Grundgesetz:** „Jedermann hat das Recht, sich einzeln oder in Gemeinschaft mit anderen schriftlich mit Bitten oder Beschwerden an die zuständigen Stellen und an die Volksvertretung zu wenden.“ Eine solche Bitte heißt Petition.\n- **Artikel 100 Absatz 1 Grundgesetz (sinngemäß):** Hängt die Entscheidung eines Gerichts davon ab, ob ein Gesetz gültig ist, und ist das Gericht davon überzeugt, dass es gegen das Grundgesetz verstößt, muss es das Verfahren aussetzen und die Frage hier dem Bundesverfassungsgericht vorlegen.\n\n**Deine Aufgaben:**\n\n**a)** Prüfe beide Entscheidungen anhand des Wortlauts. Erkläre, warum Aylin die Regel am Ziel des Gesetzes gemessen ungerecht finden kann.\n\n**b)** Wäge Aylins Einwand gegen den Grund des Ministeriums ab. Berücksichtige, dass das Buch nur für ein Ausbildungsjahr vorgeschrieben ist. Ändere diese Angabe und erkläre, warum die Änderung das Argument des Ministeriums stärkt.\n\n**c)** Aylin klagt. Das Gericht stellt fest, dass sie bei Gültigkeit des Ausschlusses verliert und ohne ihn gewinnt. Es findet den Ausschluss ungeschickt, ist aber von einem Verstoß gegen das Grundgesetz nicht überzeugt. Aylin wendet ein, dass sie dasselbe Buch wie Nils braucht und dafür weniger ausgegeben hat. Spricht ihr Einwand unter diesen Umständen für eine Petition, eine gerichtliche Vorlage oder beides? Begründe mit beiden Vorschriften. Erkläre auch, wann beide Wege in Betracht kämen.\n\nAntworte in deinen eigenen Worten, Stichpunkte mit Begründung reichen. Wenn etwas unklar ist, frag nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 4
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wortlaut**\n- **Nils:** Er macht eine Ausbildung, das Buch ist vorgeschrieben, die Kosten sind nachgewiesen und er hat gekauft, nicht geliehen. Die Erstattung von 86 € ist richtig.\n- **Aylin:** Die ersten Voraussetzungen erfüllt sie auch, aber Ausleihkosten sind ausdrücklich ausgeschlossen. Die Ablehnung ist also nach dem Gesetz richtig.\n- **Ungerecht:** Niemand soll wegen der Kosten auf Pflichtbücher verzichten müssen. Aylin hat auch Kosten für genau so ein Buch und bekommt nichts. Dabei wäre ihre Lösung für den Staat sogar 54 € billiger gewesen (86 − 32 = 54). Wer wenig Geld hat und nicht 86 € vorstrecken kann, leiht vielleicht eher und wird dann benachteiligt.\n\n**b) Abwägung**\n- Das Ministerium hat einen nachvollziehbaren Grund: weniger Prüfaufwand.\n- Hier ist das Buch aber nur ein Jahr vorgeschrieben. Aylin reicht also genau eine Rechnung ein, genauso wie Nils. Der Mehraufwand entsteht gar nicht, deshalb finde ich Aylins Einwand stärker.\n- **Geändert:** Das Buch ist drei Jahre lang vorgeschrieben. Dann wären es bei der Ausleihe drei Rechnungen und drei Prüfungen statt einer beim Kauf, das stärkt das Argument des Ministeriums. Außerdem wäre Leihen dann teurer (3 · 32 = 96 € statt 86 €).\n\n**c) Petition oder Vorlage?**\n- **Petition: ja.** Nach Art. 17 GG darf sich jeder mit Bitten an die Volksvertretung wenden. Aylin kann den Bundestag bitten, auch Leihkosten zu erstatten. Dafür reicht, dass sie die Regel ungerecht findet, ein Verfassungsverstoß ist nicht nötig. Einen Anspruch darauf, dass das Gesetz geändert wird, hat sie dadurch aber nicht.\n- **Vorlage: nein.** Nach Art. 100 Abs. 1 GG muss es für die Entscheidung auf die Gültigkeit ankommen (das ist hier so) *und* das Gericht muss von der Verfassungswidrigkeit überzeugt sein (das ist es nicht). „Ungeschickt“ reicht nicht. Das Gericht muss das Gesetz anwenden und die Klage abweisen.\n- **Beides:** Wenn das Gericht überzeugt wäre, dass der Ausschluss gegen das Grundgesetz verstößt, z. B. gegen den Gleichheitssatz in Art. 3, müsste es das Verfahren aussetzen und vorlegen. Aylin könnte trotzdem zusätzlich eine Petition einreichen, um eine Gesetzesänderung anzustoßen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **„Recht und Gerechtigkeit unterscheiden“ beherrschst du aus meiner Sicht, und das ist gespeichert.**\n\n- **a)** Du hast beide Entscheidungen sauber am Wortlaut geprüft und den Einwand am Zweck des Gesetzes festgemacht.\n- **b)** Du hast erkannt, dass der Mehraufwand bei einem Ausbildungsjahr gar nicht entsteht, und gezeigt, wie sich das bei drei Jahren ändert.\n- **c)** Du hast die beiden Wege richtig getrennt: Für die Petition genügt, dass Aylin die Regel ungerecht findet. Für die Vorlage muss das Gericht von der Verfassungswidrigkeit überzeugt sein.\n\nIn dieser Einheit ist 1 Lernkarte fällig. Die würde ich dir zuerst anbieten. Danach käme die Abschlussaufgabe **„Eine Wohnung, ein Beruf und die Hilfe nach dem Hochwasser“**.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zum Fall?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25b2b3a6-5e19-5af7-b850-a680b11e0bd5",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "25c49689-0d5c-5f59-92e3-d0277dd10c13"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Lernkarten-Übung gestartet. Beantworte und bewerte die Karte direkt im Kartenfenster und schreib mir danach wieder **„weiter“**. Dann geht es mit der Abschlussaufgabe **„Eine Wohnung, ein Beruf und die Hilfe nach dem Hochwasser“** weiter.\n\nFalls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "politics-economics-extensions-q1",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 73,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine Wohnung, ein Beruf und die Hilfe nach dem Hochwasser**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenstände.\n\n---\n\n### Material zum Wohnen\nNach § 574 Absatz 1 und 2 des Bürgerlichen Gesetzbuchs (BGB) gilt vereinfacht: Ein Mieter kann einer Kündigung widersprechen und die Fortsetzung des Mietverhältnisses verlangen, wenn der Auszug auch nach Abwägung der berechtigten Interessen des Vermieters eine unzumutbare Härte wäre. Eine Härte liegt auch vor, wenn angemessener Ersatzwohnraum zu zumutbaren Bedingungen fehlt. Der Widerspruch ist ausgeschlossen, wenn der Vermieter fristlos kündigen darf.\n\nIna hat Paul wirksam zum 30. Juni gekündigt. Sie braucht die Wohnung für ihren Sohn, der weit zur Arbeit fährt. Fristlos darf sie nicht kündigen. Paul widerspricht rechtzeitig. Trotz gründlicher Suche findet er erst zum 1. Oktober eine angemessene Wohnung zu zumutbaren Bedingungen. Der neue Mietvertrag ist unterschrieben. Das Gericht lässt ihn bis Ende September bleiben. Der Fall ist erfunden.\n\n### Material zur Ehe\nVom 1. Juli 1958 bis einschließlich 30. Juni 1977 galt in der Bundesrepublik nach § 1356 Absatz 1 BGB, vereinfacht: Die Ehefrau leitete den Haushalt in eigener Verantwortung. Sie durfte bezahlt arbeiten, soweit dies mit ihren Pflichten in Ehe und Familie vereinbar war.\n\nSeit dem 1. Juli 1977 gilt nach § 1356 BGB, vereinfacht: Beide Eheleute entscheiden gemeinsam, wie sie den Haushalt führen. Beide dürfen bezahlt arbeiten. Bei der Wahl und Ausübung ihrer Arbeit müssen sie aufeinander und auf die Familie die gebotene Rücksicht nehmen.\n\nIn einem erfundenen Fall führt 1976 die Frau den Haushalt und arbeitet an einigen Vormittagen gegen Bezahlung. Das ist mit ihren damaligen Pflichten vereinbar. 1978 vereinbart das Paar dieselbe Aufteilung. Beide nehmen die gebotene Rücksicht.\n\n### Material zur Hochwasserhilfe\nFür einen erfundenen Fall gilt ein neues Bundesgesetz, vereinfacht:\n\n> „Wer für den eigenen Betrieb Werkzeuge ersetzt, die das Hochwasser zerstört hat, erhält die Kosten nur gegen Vorlage der ursprünglichen Rechnung auf Papier erstattet. Kopien sind ausgeschlossen. Jede Rechnung darf nur einmal erstattet werden.“\n\nDie Hilfe soll Betriebe rasch wieder arbeitsfähig machen. Schneiderin Vera kauft und bezahlt neue Werkzeuge. Bei einer weiteren Überschwemmung verliert sie die Papierrechnung. Der Händler bestätigt die Echtheit der Kopie, die Bank die Zahlung. Alle übrigen Voraussetzungen sind erfüllt. Vera beantragt am Montag die Erstattung. Die Behörde lehnt ab. Ohne das Geld kann Vera erst in einigen Wochen wieder Stoff kaufen. Für einen großen Auftrag braucht sie ihn spätestens am Donnerstag.\n\nJeder Betrieb kann zwischen zwei Zahlstellen wählen. Beide behalten die Originale ein. Jede erfasst sofort alle Anträge und Auszahlungen. Betrieb, Händler und Rechnungsnummer bezeichnen zusammen eine Rechnung eindeutig. Die Stellen können ihre Listen nur freitagabends austauschen.\n\nEine Richterin schreibt in einer Fachzeitschrift: „Wer ein Original vorlegt, muss niemanden mit einer persönlichen Geschichte überzeugen. Bei offenen Ausnahmen hat einen Vorteil, wer seine Lage geschickt schildert. Gerade wer sich schlecht ausdrücken kann, braucht eine feste Grenze. Die Behörde hat bei Vera dieselbe Vorschrift angewandt wie bei allen anderen. Damit hat sie gerecht entschieden.“\n\nEin Vertreter der Handwerksbetriebe schreibt in einem Rundbrief: „Ein Betrieb braucht Werkzeug und Material, um wieder Aufträge anzunehmen. Wenn der Händler den Kauf und die Bank die Zahlung bestätigen, stehen die Kosten fest. An welchem Stück Papier die Rechnung einmal hing, trägt zum Wiederaufbau nichts bei. Vera sollte das Geld sofort erhalten.“\n\nFür Veras Fall gilt nach dem Grundgesetz (GG), vereinfacht:\n- **Artikel 17 GG.** Jede Person kann den Bundestag schriftlich bitten, ein Bundesgesetz zu ändern.\n- **Artikel 100 Absatz 1 GG.** Hängt der Ausgang eines Prozesses von der Gültigkeit eines Bundesgesetzes ab und ist das Gericht von einem Verstoß gegen das Grundgesetz überzeugt, muss es das Verfahren aussetzen und die Frage dem Bundesverfassungsgericht vorlegen.\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche die Fortsetzung des Mietvertrags mit einem Auszug Ende Juni. Wie begrenzt § 574 BGB Inas Freiheit und schützt gerade dadurch Pauls Freiheit? Erkläre, was der neue Mietvertrag für die Abwägung beider Interessen bedeutet und was bei einem Wegfall der Ersatzwohnung neu abzuwägen wäre. Nenne die gesetzliche Grenze des Widerspruchsrechts.\n\n**B.** „Die Arbeitsteilung ist gleich geblieben. Also hat das Paar keine neue Freiheit gewonnen.“ Prüfe den Schluss am Maßstab gleicher Rechte. Zeige den Unterschied an einer anderen Aufteilung für dasselbe Paar. Erkläre, welche Grenze das heutige Recht beiden setzt. Nenne den Tag, an dem die frühere Regel abgelöst wurde.\n\n**C.** Welchen Weg stützt der Einwand des Vertreters für sich genommen? Begründe mit dem Bundesgesetz und Artikel 17 GG. Prüfe dazu am Hochwasserfall den Maßstab und die stillschweigende Annahme jeder Stimme. Schließe dann rückwärts: Ein Gericht legt die Originalpflicht in Veras Prozess später pflichtgemäß vor. Welche beiden Feststellungen folgen daraus nach Artikel 100 Absatz 1 GG? Was geschieht mit Veras Prozess, und kann sie zugleich eine Änderung verfolgen?\n\n**D.** Entwirf eine neue Nachweisregel. Für jede Rechnung darf weiterhin nur einmal Geld ausgezahlt werden. Du darfst die Aufgaben der Zahlstellen neu verteilen. Verteidige deinen Entwurf nach einem begründeten Gerechtigkeitsmaßstab. Verbinde dazu mindestens drei Angaben aus dem Material, die in verschiedene Richtungen weisen. Zeige, wie deine Regel bei Vera wirkt, wenn sie schon bei ihrem Antrag am Montag gegolten hätte. Prüfe die Regel auch an einem selbst erdachten Doppelantrag. Nenne einen Nachteil, den du in Kauf nimmst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25c49689-0d5c-5f59-92e3-d0277dd10c13"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abschlussaufgabe: Wohnung, Beruf, Hochwasserhilfe**\n\n**A. Wohnen**\n- **Auszug Ende Juni:** Ina könnte die Wohnung ab Juli für ihren Sohn nutzen. Paul hätte aber von Juli bis Ende September, also drei Monate, keine angemessene Wohnung.\n- **Fortsetzung bis Ende September:** Paul hat durchgehend eine Wohnung. Ina muss drei Monate warten, und ihr Sohn fährt so lange weiter weit zur Arbeit.\n- **Freiheit:** Ina darf kündigen und über ihr Eigentum verfügen, aber nicht ohne Rücksicht auf eine unzumutbare Härte. Gerade diese Grenze sichert Paul, dass er wirklich wählen und sein Leben planen kann und nicht unter Druck irgendeine Unterkunft nehmen muss.\n- **Neuer Mietvertrag:** Pauls Härte ist zeitlich klar begrenzt, und Inas Interesse wird nur aufgeschoben, nicht vereitelt. Deshalb passt die Fortsetzung genau bis Ende September. Danach hat Paul keinen Grund mehr zu bleiben.\n- **Wegfall der Ersatzwohnung:** Dann wäre neu abzuwägen, ob der Auszug wieder eine Härte ist: Hat Paul erneut gründlich gesucht, wie lange dauert es voraussichtlich, und wie dringend braucht der Sohn die Wohnung? Je länger Ina warten müsste, desto schwerer wiegt ihr Interesse. Eine automatische Verlängerung gibt es nicht.\n- **Gesetzliche Grenze:** Dürfte Ina fristlos kündigen, wäre der Widerspruch ausgeschlossen.\n\n**B. Ehe**\nDer Schluss ist falsch. Freiheit zeigt sich nicht nur darin, was man tatsächlich tut, sondern auch darin, was man wählen darf und wer darüber entscheidet.\n- **1976:** Die Frau leitete den Haushalt, und bezahlt arbeiten durfte sie nur, soweit das mit ihren Pflichten vereinbar war. Die Rollenverteilung war im Gesetz vorgegeben und nicht für beide gleich.\n- **1978:** Dieselbe Aufteilung beruht jetzt auf einer gemeinsamen Entscheidung gleichberechtigter Eheleute, und sie könnten sie auch anders treffen.\n- **Andere Aufteilung:** Die Frau arbeitet Vollzeit, der Mann arbeitet vormittags und führt den Haushalt. Nach neuem Recht können beide das so vereinbaren, wenn sie Rücksicht nehmen. Vorher blieb die Haushaltsleitung ihre Aufgabe, und ihre Vollzeitstelle wäre nur zulässig gewesen, soweit sie damit vereinbar war.\n- **Grenze heute:** Beide müssen bei Wahl und Ausübung ihrer Arbeit die gebotene Rücksicht aufeinander und auf die Familie nehmen.\n- **Ablösung:** am 1. Juli 1977.\n\n**C. Hochwasser: Wege**\n- **Einwand des Vertreters:** Für sich genommen stützt er eine **Petition**. Das Gesetz schließt Kopien ausdrücklich aus, also darf die Behörde nicht zahlen, auch wenn die Kosten feststehen. Dass die Regel zum Wiederaufbau nichts beiträgt, ist ein Grund, sie zu ändern (Art. 17 GG). Einen Verfassungsverstoß, von dem ein Gericht überzeugt sein müsste, begründet er damit noch nicht. \"Sofort\" bekommt Vera das Geld durch eine Petition auch nicht.\n- **Richterin:** Ihr Maßstab ist die gleiche Anwendung einer festen Regel und der Schutz derer, die sich schlecht ausdrücken können. Stillschweigend nimmt sie an, dass gleiche Anwendung schon gerecht ist und dass alle ihr Original gleich gut vorlegen können. Bei einem Hochwasser stimmt das nicht unbedingt. Außerdem muss eine Ausnahme nicht offen sein: Händler- und Bankbestätigung sind auch feste Kriterien.\n- **Vertreter:** Sein Maßstab ist der Bedarf und der Zweck, Betriebe rasch arbeitsfähig zu machen. Stillschweigend nimmt er an, dass mit dem Nachweis der Kosten alles geklärt ist. Er übersieht, dass dieselbe Rechnung bei beiden Zahlstellen eingereicht werden könnte, die ihre Listen nur freitags austauschen.\n- **Rückschluss aus der Vorlage:** (1) Der Ausgang von Veras Prozess hängt davon ab, ob die Originalpflicht gültig ist. (2) Das Gericht ist davon überzeugt, dass sie gegen das GG verstößt.\n- **Folge:** Der Prozess wird ausgesetzt, bis das Bundesverfassungsgericht entschieden hat. Damit steht noch nicht fest, dass die Regel verfassungswidrig ist oder Vera Geld bekommt.\n- **Änderung:** Sie kann gleichzeitig eine Petition an den Bundestag richten. Einen Anspruch auf die Änderung hat sie nicht.\n\n**D. Neue Regel**\n1. Als Nachweis gilt die Originalrechnung **oder** eine vom Händler als echt bestätigte Kopie zusammen mit der Zahlungsbestätigung der Bank.\n2. Jeder Betrieb wird von Beginn an fest **einer** Zahlstelle zugeteilt (z. B. nach gerader oder ungerader Betriebsnummer). Nur diese darf an ihn zahlen.\n3. Vor der Zahlung prüft sie in ihrer Liste Betrieb, Händler und Rechnungsnummer und trägt den Antrag sofort ein.\n4. Sind die Nachweise vollständig, wird innerhalb von zwei Tagen gezahlt.\n\n**Maßstab:** Bedarfsgerechtigkeit mit gleichen, festen Regeln: Wer denselben Kauf verlässlich nachweist, bekommt dasselbe Geld, und zwar so rechtzeitig, dass er wieder arbeiten kann.\n- Vera braucht den Stoff bis Donnerstag. Das spricht für Schnelligkeit.\n- Die Listen werden nur freitags ausgetauscht. Das spricht für Vorsicht, deshalb nur eine zuständige Stelle je Betrieb. So braucht man den Austausch für die Prüfung nicht.\n- Die Richterin will eine feste Grenze. Deshalb zählen nur bestimmte Belege und keine persönliche Geschichte.\n- Händler und Bank können Echtheit und Zahlung bestätigen. Deshalb ist das Papieroriginal nicht unverzichtbar.\n\n**Vera:** Sie reicht am Montag Kopie, Händler- und Bankbestätigung bei ihrer Stelle ein. Die Rechnung steht noch nicht in der Liste, also bekommt sie das Geld spätestens am Mittwoch und kann rechtzeitig Stoff kaufen (vorausgesetzt, die Überweisung ist dann auch angekommen).\n\n**Doppelantrag (erfunden):** Tischler Ben reicht am Montag das Original ein und wird bezahlt. Am Dienstag versucht er es mit einer bestätigten Kopie noch einmal. Bei seiner Stelle steht die Rechnung schon in der Liste, also wird abgelehnt. Die andere Stelle ist nicht zuständig und zahlt gar nicht.\n\n**Nachteil:** Die Betriebe können ihre Zahlstelle nicht mehr wählen, auch wenn die andere näher oder gerade schneller ist. Außerdem hilft die Regel nicht, wenn der Händler selbst nichts mehr bestätigen kann und das Original weg ist. Das nehme ich in Kauf, um Doppelzahlungen zu verhindern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht beherrschst du die Abschlussaufgabe, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Wohnen** | 3 / 3 | Du hast beide Seiten verglichen und gezeigt, dass der neue Vertrag Pauls Härte und Inas Wartezeit begrenzt. Beim Wegfall der Wohnung hältst du das Ergebnis zu Recht offen. Die Grenze der fristlosen Kündigung ist genannt. |\n| **B. Ehe** | 3 / 3 | Du trennst die gelebte Aufteilung von der Freiheit, darüber zu entscheiden, und belegst das mit einer anderen Aufteilung. Rücksichtspflicht und Datum stimmen. |\n| **C. Wege** | 3 / 3 | Petition und Vorlage sind sauber getrennt, beide stillschweigenden Annahmen sind benannt, und der Rückschluss ist vollständig. |\n| **D. Neue Regel** | 3 / 3 | Deine Regel ist anwendbar, begründet und an Vera und am Doppelantrag geprüft. Auch den Nachteil nennst du. |\n\n**Vergleich mit der Musterlösung**\n\nDein Entwurf in D liegt nah an ihrem ersten Vorschlag mit einer festen Zahlstelle je Betrieb. Sie regelt zusätzlich den **Übergang**: Vor dem Start der Regel übernimmt jede Stelle bei einem Listentausch die früheren Auszahlungen der anderen. Sonst könnte ein Betrieb, dessen Original früher bei der einen Stelle erstattet wurde, mit einer Kopie bei der nun zuständigen anderen Stelle noch einmal Geld bekommen. Dein „von Beginn an“ deckt das nur ab, wenn vorher noch nichts ausgezahlt wurde.\n\nDie Musterlösung zeigt auch eine Alternative: Die Wahl der Zahlstelle bleibt frei, dafür wird erst nach dem Freitagsabgleich gezahlt. Das schützt die Wahlfreiheit, aber Vera würde ihre Frist am Donnerstag verpassen.\n\nAls Nächstes käme **„Kriegsberichterstattung beurteilen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+      "expectedStateVersion": 75,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25c49689-0d5c-5f59-92e3-d0277dd10c13",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 34.5
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kriegsberichterstattung beurteilen**\n\nLos geht's mit einem erfundenen Fall:\n\n> Im Krieg hat die Armee Züge bereitgestellt, um Menschen aus einer Stadt zu bringen. Eine Fotografin reist mit einer Armeeeinheit, fährt in deren Fahrzeugen mit und übernachtet bei den Soldaten. Sie sieht, wie Menschen in den letzten bereitgestellten Zug steigen, und fotografiert gleich nach der Abfahrt den leeren Bahnsteig. Danach fährt die Einheit weiter. Die Wohnviertel kann die Fotografin nicht besuchen.\n>\n> Eine Zeitung druckt das Foto mit der Überschrift: **„Alle haben die Stadt verlassen.“**\n\nWenn eine Reporterin so mit einer Einheit unterwegs ist, heißt das **eingebettete Berichterstattung**. Sie kommt dadurch an Orte, die sie allein kaum erreichen würde. Wer ihr den Zugang gibt, bestimmt aber auch mit, was sie zu sehen bekommt.\n\n**Deine erste Einschätzung:** Wie gut stützen das Foto und die Beobachtungen der Fotografin die Überschrift? Was daran ist belegt, was nicht, und was haben die Bedingungen der Aufnahme damit zu tun?\n\nWenn du lieber erst eine Erklärung möchtest, wie man so ein Bild prüft, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3ac699e1-8d54-5ead-b820-47dd848737d2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.8
+   }
+  }
+ ]
+}

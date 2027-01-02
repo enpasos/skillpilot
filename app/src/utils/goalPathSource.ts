@@ -16,11 +16,14 @@ export function goalPathRoute(pathname: string): { name: string; language: Langu
   return match && { name: match[2], language: match[1] === 'path' ? 'en' : 'de' }
 }
 
-/** A short address of a goal's path; the page replaces it by the full one. */
-export const goalPathAddress = (goalId: string, language: Language) => `${PREFIXES[language]}${goalId.slice(0, 8)}`
+/** The third group has five characters in some goals of Politics and Economics. Some card decks have a name instead of a UUID. */
+const GOAL_UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4,5}-){3}[0-9a-f]{12}$/u
+
+/** A short address of a goal's path; the page replaces it by the full one. An ID that is no UUID has no short form. */
+export const goalPathAddress = (goalId: string, language: Language) => `${PREFIXES[language]}${GOAL_UUID.test(goalId) ? goalId.slice(0, 8) : goalId}`
 
 /** An address and a goal ID name the same path by the same eight characters. */
-const pathKey = (name: string, language: Language) => `${language} ${/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/u.test(name) ? name.slice(0, 8) : name.slice(-8)}`
+const pathKey = (name: string, language: Language) => `${language} ${GOAL_UUID.test(name) ? name.slice(0, 8) : name.slice(-8)}`
 
 const loaded = new Map<string, Promise<GoalPathData | null>>()
 

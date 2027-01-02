@@ -61,11 +61,11 @@ Course coverage is still being established. M8 remains open.
 
 | Subject | Lower secondary | Basic course | Advanced course |
 | --- | --- | --- | --- |
-| Biologie | M9 | M8 | M8 |
-| Chemie | M9 | M8 | M8 |
+| Biologie | M9 | M9 | M9 |
+| Chemie | M9 | M9 | M9 |
 | Mathematik | M9 | M9 | M9 |
 | Physik | M9 | M9 | M9 |
-| Politik und Wirtschaft | M7 | M7 | M7 |
+| Politik und Wirtschaft | M9 | M9 | M9 |
 | Wirtschaftswissenschaften | M9 | M9 | M9 |
 
 ## Mapping Pipeline

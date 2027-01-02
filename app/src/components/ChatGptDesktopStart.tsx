@@ -4,9 +4,10 @@ import type { OpenAiMcpStartResponse } from '../coachVariants/openAiMcp/request'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useTranslation } from '../hooks/useTranslation'
 import { buildChatGptDesktopLocalChatUrl, CHATGPT_DESKTOP_SETUP_GUIDE_PATH } from '../utils/chatGptDesktopBeta'
+import { chatGptDirectoryUrl } from '../coachVariants/openAiMcp/directory'
 
 interface Props {
-  webHandoff?: boolean
+  mode?: 'desktop' | 'review' | 'mobile-test' | 'directory'
   onPrepare: () => Promise<OpenAiMcpStartResponse | null>
 }
 
@@ -17,18 +18,19 @@ interface Handoff {
 }
 
 /**
- * Desktop beta start through the OpenAI adapter, independent of Claude. One
- * click creates the learning session and opens the local chat in ChatGPT
- * Desktop with the start message already in its draft.
+ * Only the desktop beta opens a local draft. For all other starts,
+ * the learner explicitly copies the session message into their chosen chat.
  */
-export function ChatGptDesktopStart({ onPrepare, webHandoff = false }: Props) {
+export function ChatGptDesktopStart({ onPrepare, mode = 'desktop' }: Props) {
   const { language } = useLanguage()
   const english = language === 'en'
-  const copy = useTranslation().startPage.login.chatGptDesktop
+  const { chatGptDesktop: copy, chatGptMobileTest: mobile, chatGptDirectory: directory } = useTranslation().startPage.login
   const [handoff, setHandoff] = useState<Handoff | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [copyFailed, setCopyFailed] = useState(false)
+  const manualMessage = useRef<HTMLDetailsElement>(null)
   const inFlight = useRef(false)
   const promptField = useRef<HTMLTextAreaElement>(null)
   const chatLink = useRef<HTMLAnchorElement>(null)
@@ -40,13 +42,14 @@ export function ChatGptDesktopStart({ onPrepare, webHandoff = false }: Props) {
     setBusy(true)
     setHandoff(null)
     setCopied(false)
+    setCopyFailed(false)
     setFailed(false)
     try {
       const session = await onPrepare()
       setHandoff(session && {
         learningSessionId: session.learningSessionId,
         prompt: session.prompt,
-        chatUrl: webHandoff ? '' : buildChatGptDesktopLocalChatUrl(session.prompt),
+        chatUrl: mode === 'desktop' ? buildChatGptDesktopLocalChatUrl(session.prompt) : '',
       })
     } catch {
       // Never put a session capability or backend response in logs or error copy.
@@ -68,10 +71,15 @@ export function ChatGptDesktopStart({ onPrepare, webHandoff = false }: Props) {
   async function copyPrompt() {
     if (!handoff) return
     setCopied(false)
+    setCopyFailed(false)
     try {
       await navigator.clipboard.writeText(handoff.prompt)
       setCopied(true)
     } catch {
+      if (manualMessage.current) {
+        manualMessage.current.open = true
+        setCopyFailed(true)
+      }
       promptField.current?.focus()
       promptField.current?.select()
     }
@@ -89,7 +97,49 @@ export function ChatGptDesktopStart({ onPrepare, webHandoff = false }: Props) {
     </button>
   </>
 
-  if (webHandoff) return (
+  if (mode === 'mobile-test' || mode === 'directory') return (
+    <section data-testid={mode === 'directory' ? 'chatgpt-directory-start' : 'chatgpt-mobile-test'}
+      aria-label={mode === 'directory' ? directory.title : mobile.title}
+      className="space-y-2 rounded-xl border border-sky-300 bg-sky-50/70 px-3 pb-3 pt-1 text-sm text-text-primary dark:border-sky-700 dark:bg-sky-950/20">
+      {!handoff ? <>
+        <div>
+          <a href={chatGptDirectoryUrl ?? 'https://chatgpt.com/plugins'} target="_blank" rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+            {chatGptDirectoryUrl ? directory.connect : mobile.plugins}
+            <ExternalLink size={16} aria-hidden="true" />
+          </a>
+          <p className="text-[13px] leading-snug">{chatGptDirectoryUrl ? directory.setup : mobile.check}</p>
+        </div>
+        <button type="button" onClick={() => void start()} disabled={busy}
+          className="min-h-12 w-full rounded-full bg-sky-700 px-4 py-2 font-semibold text-white disabled:opacity-50">
+          {busy ? mobile.preparing : directory.start}
+        </button>
+        {failed && <p role="alert">{copy.failed}</p>}
+      </> : <>
+        <button type="button" onClick={() => void copyPrompt()} aria-live="polite"
+          className={`min-h-12 w-full rounded-full px-4 py-2 font-semibold ${copied || copyFailed
+            ? 'border border-sky-500' : 'bg-sky-700 text-white'}`}>
+          {copied ? mobile.copied : mobile.copy}
+        </button>
+        <details ref={manualMessage}>
+          <summary className="cursor-pointer py-2">{mobile.manual}</summary>
+          {copyFailed && <p role="alert">{mobile.copyFailed}</p>}
+          <textarea ref={promptField} aria-label={mobile.manual} value={handoff.prompt} readOnly rows={5}
+            autoComplete="off" spellCheck={false} onClick={event => event.currentTarget.select()}
+            className="mt-1 w-full rounded border border-border-color bg-white p-2 text-base dark:bg-slate-950" />
+        </details>
+        <p>{mobile.send}</p>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+          className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-4 py-2 font-semibold ${copied || copyFailed
+            ? 'bg-sky-700 text-white' : 'border border-sky-500'}`}>
+          {mobile.openChat} <ExternalLink size={16} aria-hidden="true" />
+        </a>
+        <p>{mobile.speak}</p>
+      </>}
+    </section>
+  )
+
+  if (mode === 'review') return (
     <section className="space-y-4">
       <button type="button" onClick={() => void start()} disabled={busy}
         className="rounded-full bg-sky-700 px-5 py-3 font-semibold text-white disabled:opacity-50">

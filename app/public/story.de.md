@@ -1,81 +1,93 @@
-# Von „Jetzt lernen“ zur ersten Aufgabe
+# In fünf Minuten zur ersten Aufgabe
 
-Du startest auf der SkillPilot-Webseite und lernst im Chat deines Coaches. Hier siehst du den Weg zur ersten Matheaufgabe mit Claude. Dafür brauchst du ein Claude-Pro-Konto und musst mindestens 18 Jahre alt sein.
+Du startest auf der SkillPilot-Webseite und lernst im Chat deines Coaches. Hier siehst du den Weg mit Claude. Dafür brauchst du ein Claude-Pro-Konto und musst mindestens 18 Jahre alt sein. Du nutzt lieber ChatGPT Desktop? [Das ist dann anders](#mit-chatgpt-desktop-lernen-beta).
 
-[Video zum Lernstart ansehen](https://skillpilot.com/quickstart/de#video)
+[![Vier Karten zeigen die vier Schritte bis zur ersten Aufgabe. Ein Papierflieger fliegt sie ab.](quickstart-film.de.webp) ▶ Film ansehen · 70 Sek.](https://skillpilot.com/quickstart/de#video)
 
 ## 1. Auf der Startseite beginnen
 
-Öffne [skillpilot.com](https://skillpilot.com/) und wähle **Jetzt lernen**. Lies und bestätige die Nutzungsbedingungen.
+Öffne [skillpilot.com](https://skillpilot.com/) und klicke auf **Jetzt lernen**. Beim ersten Mal bestätigst du die Nutzungsbedingungen.
 
-![Auf der Startseite führt die Schaltfläche „Jetzt lernen“ zum Lernstart.](quickstart-home.de.webp)
+![Die Startseite von SkillPilot. Ein Ring markiert die Schaltfläche „Jetzt lernen“.](quickstart-home.de.webp)
 
-Hast du schon eine SkillPilot-ID? Gib sie ganz oben unter **Schon eine SkillPilot-ID?** ein und wähle **Weiterlernen**. Dein Kurs ist schon gespeichert, also geht es gleich mit Schritt 3 weiter.
+> **Schon eine SkillPilot-ID?** Gib sie auf der nächsten Seite ganz oben ein und wähle **Weiterlernen**. Ist dein Kurs schon eingerichtet, geht es gleich mit Schritt 3 weiter.
 
-## 2. Kurs wählen und die SkillPilot-ID aufbewahren
+## 2. Kurs wählen
 
-Wähle, was du lernen möchtest. Am Gymnasium kannst du mehrere Fächer auf einmal wählen. Für unser Beispiel wählst du **Mathematik** und **Weiter**.
-
-![Die Kurswahl mit den Fächern des Gymnasiums. Mathematik ist ausgewählt.](quickstart-curriculum.de.webp)
+Wähle, was du lernen möchtest. Am Gymnasium kannst du mehrere Fächer auf einmal wählen. Im Beispiel nehmen wir **Mathematik** und klicken auf **Weiter**.
 
 Danach kommen drei kurze Fragen. Im Beispiel sind die Antworten **Bis Klasse 10 → Hessen → Abitur nach 13 Jahren**.
 
-Jetzt bekommst du deine **SkillPilot-ID**. Nur mit ihr kannst du später genau hier weiterlernen. Kopiere sie oder sichere sie über **Geschützt speichern** als Datei mit Passwort.
+![Die Kurswahl mit den Fächern des Gymnasiums. Mathematik ist ausgewählt und mit einem Ring markiert.](quickstart-curriculum.de.webp)
 
-![Die neue SkillPilot-ID mit den Schaltflächen „Kopieren“ und „Geschützt speichern“ und der Wahl zwischen „Sicher“ und „Bequem“.](quickstart-start.de.webp)
+> **Erst einmal umsehen?** Die [Lernkarte des Kurses](https://skillpilot.com/explorer?l=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&course=seki&map=1) kannst du ohne Anmeldung erkunden.
 
-**Sicher** merkt sich die ID nur im offenen Tab. **Bequem** merkt sie sich für den nächsten Besuch. Wähle **Bequem** nur auf deinem eigenen Gerät, denn wer diesen Browser nutzt, kann deinen Lernstand öffnen.
+Jetzt bekommst du deine **SkillPilot-ID**. Sie ist dein Schlüssel: Nur mit ihr kannst du später genau hier weiterlernen. Sichere sie deshalb jetzt: Mit **Geschützt speichern** lädst du sie als Datei mit Passwort herunter. Oder du kopierst sie und legst sie gleich an einem sicheren Ort ab, zum Beispiel in deinem Passwortmanager.
 
-Mit **Weiter zum Lerncoach** bist du bereit für den Coach.
+Mit **Weiter zum Lerncoach** geht es zum nächsten Schritt.
 
-## 3. Den Coach einmalig in Claude installieren
+![Die neue SkillPilot-ID, im Bild verdeckt. Ein Ring markiert die Schaltfläche „Geschützt speichern“.](quickstart-start.de.webp)
 
-Unter **Los geht’s** wählst du **Claude-Lerncoach** und dann **Plugin einrichten**. Die Anleitung öffnet sich in einem neuen Tab. Lass den Tab mit deinem Lernstart offen. Ist dein Coach schon eingerichtet und verbunden, gehe direkt zu Schritt 4.
+> **Sicher oder bequem?** **Sicher** merkt sich die ID nur im offenen Tab, **Bequem** auch für den nächsten Besuch. Wähle **Bequem** nur auf deinem eigenen Gerät, denn wer diesen Browser nutzt, kann deinen Lernstand öffnen.
 
-![Die Anbieterauswahl im Lernstart mit Claude, ChatGPT Desktop und Gemini.](quickstart-provider.de.webp)
+## 3. Coach einrichten
 
-Du installierst die **Beta-Version** über den SkillPilot-Marketplace. Ändert sich das Plugin, holt Claude die neue Version darüber automatisch. Die Produktivversion im öffentlichen Verzeichnis von Claude ist noch in Vorbereitung.
+Das machst du nur einmal. Wähle den **Claude-Lerncoach** und dann **Plugin einrichten**. Die Anleitung öffnet sich in einem neuen Tab. Lass den Tab mit deinem Lernstart offen.
+
+Ist dein Coach schon eingerichtet und verbunden? Dann gehe direkt zu Schritt 4.
+
+![Die Wahl des Lerncoachs mit Claude, ChatGPT Desktop und Gemini. Ein Ring markiert die Schaltfläche „Plugin einrichten“.](quickstart-provider.de.webp)
+
+In Claude sind es vier Handgriffe:
 
 1. **Marketplace öffnen.** Melde dich im Browser bei Claude an und öffne **Einstellungen → Plugins**. Die Schaltfläche **Plugins in Claude öffnen** auf der SkillPilot-Installationsseite bringt dich direkt dorthin. Über **Hinzufügen** oben rechts wählst du **Marketplace hinzufügen → Aus einem Repository hinzufügen**.
 2. **Adresse einfügen.** Kopiere diese Adresse in das Repository-Feld, lass **Automatisch synchronisieren** eingeschaltet und wähle **Synchronisieren**.
 
     `https://github.com/enpasos/skillpilot-claude-marketplace`
 
-    *Claude-Webansicht vom 13. September 2026. Im Feld „URL“ ist auch die Kurzform der Adresse möglich.*
-
     ![Claude Web zeigt das Repository-Feld, die automatische Synchronisierung und die Schaltfläche „Synchronisieren“.](quickstart-claude-marketplace.de.webp)
 
-3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen.
+    *Claude-Webansicht vom 13. September 2026. Im Feld „URL“ ist auch die Kurzform der Adresse möglich.*
+
+3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe auf der Seite **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen.
 4. **Verbinden.** Öffne im installierten Plugin **Konnektoren → skillpilot**. Falls nötig, wähle **Verbinden**, melde dich an und bestätige die Freigabe. Sobald dort **Verbunden** steht, kannst du mit dem Lernen starten.
 
-![Unter „Konnektoren“ zeigt Claude beim Eintrag „skillpilot“ den Status „Verbunden“.](quickstart-claude-connector.de.webp)
+    ![Unter „Konnektoren“ zeigt Claude beim Eintrag „skillpilot“ den Status „Verbunden“.](quickstart-claude-connector.de.webp)
 
-*Claude-Webansicht vom 13. September 2026.*
+    *Claude-Webansicht vom 13. September 2026.*
 
-Fehlt der Marketplace oder bietet er eine ältere Version an? Lade auf der SkillPilot-Installationsseite die aktuelle `.plugin`-Datei herunter. Wähle in Claude unter **Plugins → Hinzufügen → Plugin hochladen** die Datei und verbinde anschließend wie oben den Konnektor. [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin)
+> **Das ist die Beta-Version.** Ändert sich das Plugin, holt Claude die neue Version über den Marketplace automatisch. Die Produktivversion im öffentlichen Verzeichnis von Claude ist noch in Vorbereitung.
 
-## 4. Die erste Aufgabe im Chat lösen
+> **Der Marketplace fehlt oder ist veraltet?** Klappe auf der [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin) den Abschnitt **Alternative: Plugin-Datei herunterladen und hochladen** auf und lade die aktuelle `.plugin`-Datei herunter. Wähle sie in Claude unter **Plugins → Hinzufügen → Plugin hochladen** und verbinde anschließend wie oben den Konnektor.
 
-Wechsle zurück zum SkillPilot-Lernstart und wähle **Lernen mit Claude starten**. Im neuen Claude-Chat steht die Startnachricht schon im Eingabefeld. Claude kann darauf hinweisen, dass die Nachricht von außen kommt. Prüfe den Text und sende ihn mit dem Pfeil unten rechts ab. Halte die Startnachricht privat.
+## 4. Erste Aufgabe lösen
+
+Wechsle zurück zum SkillPilot-Lernstart und wähle **Lernen mit Claude starten**. Im neuen Claude-Chat steht die Startnachricht schon im Eingabefeld.
+
+Claude kann darauf hinweisen, dass die Nachricht von außen kommt. Prüfe den Text und sende ihn mit dem Pfeil unten rechts ab. Halte die Startnachricht privat.
 
 ![In Claude ist die SkillPilot-Startnachricht bereits eingetragen. Rechts im Eingabefeld steht die Senden-Schaltfläche bereit.](quickstart-claude-start-message.de.webp)
 
 *Claude-Webansicht vom 13. September 2026. Die Sitzungskennung ist im Bild verdeckt.*
 
-Der Coach kennt dein Curriculum. Nach der Orientierung wählst du ohne Autopilot unter den Lernzielen, für die du bereit bist. Mit Autopilot schlägt SkillPilot dir eines davon vor. Im Beispiel entscheidest du dich für den **Zahlenstrahl**.
+Der Coach kennt deinen Kurs. Nach einer kurzen Einführung stellt er dir die erste Aufgabe. Im Beispiel packst du **4 747 Marken** in Kisten, Schachteln und Tüten und lernst dabei das Dezimalsystem kennen.
 
-![Beispielchat nach der Orientierung. Du wählst den Zahlenstrahl. Der Coach fragt, wo 407 und 470 auf der Skala von 400 bis 500 liegen.](quickstart-chat.de.webp)
+Antworte mit deinen eigenen Worten. Wenn du festhängst, frage etwa **„Warum packe ich immer zehn zusammen?“** Ein Fehler ist kein Problem: Der Coach erklärt ihn dir, und du versuchst es noch einmal. Sobald du es kannst, speichert der Coach dein Lernziel, und es geht mit dem nächsten weiter. Auch Lernkarten und Prüfungen machst du im Chat.
 
-Jetzt bist du dran. Beschreibe, wo du **407 und 470** auf einem Zahlenstrahl mit Zehnerschritten eintragen würdest. Wenn du festhängst, frage etwa **„Wie finde ich eine Zahl zwischen zwei Strichen?“** Du kannst danach eine weitere Aufgabe ausprobieren. Bietet der Coach Lernkarten oder eine Prüfung an, kannst du auch damit im Chat beginnen.
+![Auszug aus einer Testsitzung. Der Coach fragt, wie viele Kisten, Schachteln, Tüten und einzelne Marken sich aus 4 747 Marken packen lassen. Die Antwort stimmt, und nach einer weiteren Aufgabe ist das Lernziel gespeichert.](quickstart-chat.de.webp)
 
-Du kannst jederzeit eine Pause machen. Ist die Lernsession beim nächsten Besuch abgelaufen, starte mit derselben ID eine neue. Dein gespeicherter Lernstand bleibt erhalten. Wenn du deinen Fortschritt auf der Lernkarte sehen möchtest, wähle **Cockpit öffnen**.
+> **Wer wählt das nächste Lernziel?** Mit Autopilot wählt SkillPilot es für dich. Ohne Autopilot wählst du im Chat selbst unter den Lernzielen, für die du bereit bist.
 
-## Mit ChatGPT Desktop am Betatest teilnehmen
+> **Zeit für eine Pause?** Jederzeit. Ist die Lernsession beim nächsten Besuch abgelaufen, starte mit derselben ID eine neue. Dein Lernstand bleibt gespeichert. Auf der Karte siehst du ihn über **Cockpit öffnen → Lernkarte**.
 
-Öffne in der Windows-App **Plugins → Hinzufügen → Marketplace hinzufügen**. Die Plugin-Ansicht ist auch in **Work** erreichbar. Kopiere die GitHub-Adresse aus der Installationsanleitung in **Quelle** und lasse **Git-Ref** und **Sparse-Pfade** leer. Sobald der Marketplace **SkillPilot Coach** in Version **1.2.0** oder neuer anbietet, installiere oder aktualisiere den Coach und prüfe die installierte Version. Folge der Anmeldung, wenn ChatGPT eine Verbindung anfordert. [Installationsanleitung](https://skillpilot.com/plugins#chatgpt-desktop)
+## Mit ChatGPT Desktop lernen (Beta)
 
-Wenn der Anmeldeknopf fehlt, verwende die [Anmeldung über Windows PowerShell](../deploy/openai-personal-marketplace-release.de.md#windows-oauth-fallback).
+Die Schritte 1 und 2 bleiben gleich. Den Coach richtest du in der ChatGPT-App für Windows ein. Dein Konto muss dort unter **Plugins** einen Git-Marketplace hinzufügen können.
 
-Wähle im SkillPilot-Lernstart **ChatGPT Desktop** und **Lernen mit ChatGPT starten**. SkillPilot öffnet in der Desktop-App einen neuen Chat, in dem der Chip **SkillPilot Coach** und deine Startnachricht bereits eingetragen sind. Der Chat muss beim Absenden auf **Codex** stehen (**Modus wechseln → Codex**). Wähle ein lokales Projekt und **Dieser Computer** und sende die Nachricht im Chat. Halte sie privat. Öffnet sich kein Chat, findest du die Startnachricht in SkillPilot unter **Der Chat öffnet sich nicht?**. Für das Lernen brauchst du kein Terminal. Lernen in Work wird separat erprobt.
+1. **Marketplace hinzufügen.** Öffne in der Windows-App **Plugins → Hinzufügen → Marketplace hinzufügen**. Die Plugin-Ansicht ist auch in **Work** erreichbar. Kopiere die GitHub-Adresse aus der [Installationsanleitung](https://skillpilot.com/plugins#chatgpt-desktop) in **Quelle** und lass **Git-Ref** und **Sparse-Pfade** leer.
+2. **Coach installieren.** Sobald der Marketplace **SkillPilot Coach** in Version **1.2.2** oder neuer anbietet, installiere oder aktualisiere den Coach, prüfe die installierte Version und aktiviere ihn. Folge der Anmeldung, wenn ChatGPT eine Verbindung anfordert. Wenn der Anmeldeknopf fehlt, verwende die [Anmeldung über Windows PowerShell](../deploy/openai-personal-marketplace-release.de.md#windows-oauth-fallback).
+3. **Lernen starten.** Wähle im SkillPilot-Lernstart **ChatGPT Desktop** und **Lernen mit ChatGPT starten**. In der Desktop-App öffnet sich ein neuer Chat, in dem der Chip **SkillPilot Coach** und deine Startnachricht schon eingetragen sind. Der Chat muss beim Absenden auf **Codex** stehen (**Modus wechseln → Codex**). Wähle ein lokales Projekt und **Dieser Computer** und sende die Nachricht ab. Halte sie privat.
+
+Öffnet sich kein Chat, findest du die Startnachricht in SkillPilot unter **Der Chat öffnet sich nicht?**. Für das Lernen brauchst du kein Terminal. Lernen in Work wird separat erprobt.
 
 Gemini steht für eigens eingerichtete Testkonten bereit. [Zugangsvoraussetzungen je Anbieter](https://skillpilot.com/faq/coach-setup)

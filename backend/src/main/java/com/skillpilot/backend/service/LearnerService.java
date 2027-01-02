@@ -94,6 +94,7 @@ import com.skillpilot.backend.service.srs.UnitCheckStart;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.FrontierGoal.StudyGuidance;
 import com.skillpilot.backend.api.GoalSourceLink;
+import com.skillpilot.backend.api.KeptCurriculumResponse;
 import com.skillpilot.backend.api.LearnerGoals;
 import com.skillpilot.backend.api.LearnerPlanningScopeResponse;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
@@ -8146,26 +8147,8 @@ public class LearnerService {
             throw new ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST,
                     "Invalid curriculum ID: " + effectiveCurriculumId);
         }
-        boolean curriculumChanged = !Objects.equals(learner.getSelectedCurriculum(), effectiveCurriculumId);
-        learner.setSelectedCurriculum(effectiveCurriculumId);
-        if (curriculumChanged) {
-            saveCompletionWorkflow(learner, null);
-            // Level 2 and Level 3a belong to the selected root. Level 4 mastery
-            // remains global and is deliberately not touched here.
-            learner.setPersonalCurriculum(null);
-            plannedGoalRepository.deleteByLearner_SkillpilotId(learner.getSkillpilotId());
-            learner.setActiveGoalId(null);
-            if (hasCompletedPersonalCurriculum(learner)) {
-                GoalProjection projection = getGoalProjection(
-                        effectiveCurriculumId,
-                        learner.getPersonalCurriculum());
-                String defaultFocusId = resolveDefaultProjectedFocusId(
-                        effectiveCurriculumId,
-                        projection);
-                if (defaultFocusId != null) {
-                    plannedGoalRepository.save(new PlannedGoal(learner, defaultFocusId));
-                }
-            }
+        if (!Objects.equals(learner.getSelectedCurriculum(), effectiveCurriculumId)) {
+            changeCurriculum(learner, effectiveCurriculumId);
         }
         learner.setLearningState(LearningState.FRONTIER);
         advanceCoachStateRevision(learner);
@@ -8173,6 +8156,43 @@ public class LearnerService {
                 this,
                 learner.getSkillpilotId(),
                 "CURRICULUM_UPDATE"));
+    }
+
+    /**
+     * Level 2 and Level 3a belong to the selected root. So the ones of the present root are kept, and the ones kept for
+     * the new root come back, checked as those of a backup. What was under way in the present root ends. Level 4
+     * mastery remains global and is deliberately not touched here.
+     */
+    private void changeCurriculum(Learner learner, String curriculumId) {
+        migrateCanonicalGymnasiumPreFlowPersonalizationIfNeeded(learner);
+        var kept = KeptCurricula.read(learner, objectMapper);
+        KeptCurricula.keepSelected(kept, learner, getStoredPlannedGoals(learner.getSkillpilotId()));
+        KeptCurricula.Setup setup = Objects.requireNonNullElse(kept.remove(curriculumId), KeptCurricula.NONE);
+        KeptCurricula.store(learner, kept, objectMapper);
+
+        saveCompletionWorkflow(learner, null);
+        learner.setPendingUnitEntry(null);
+        learner.setActiveGoalId(null);
+        learner.setSelectedCurriculum(curriculumId);
+        learner.setPersonalCurriculum(setup.personalCurriculum());
+        restorePlannedGoals(learner, setup.plannedGoals());
+    }
+
+    /** The curricula that the learner can go back to, the last one first. One that has left the catalog cannot be chosen again. */
+    @Transactional(readOnly = true)
+    public List<KeptCurriculumResponse> getKeptCurricula(String skillpilotId) {
+        Learner learner = getLearner(skillpilotId);
+        List<KeptCurriculumResponse> kept = new ArrayList<>();
+        KeptCurricula.read(learner, objectMapper).forEach((curriculumId, setup) -> {
+            SkillLandscape root = landscapeService.getById(curriculumId);
+            if (root == null || landscapeService.isCompatibilityOnlyLandscape(curriculumId)
+                    || curriculumId.equals(learner.getSelectedCurriculum())) return;
+            Learner there = new Learner();
+            there.setSelectedCurriculum(curriculumId);
+            there.setPersonalCurriculum(setup.personalCurriculum());
+            kept.addFirst(new KeptCurriculumResponse(curriculumId, root.getTitle(), root.getTitleEn(), buildPersonalizationPlan(there)));
+        });
+        return kept;
     }
 
     @Transactional
@@ -18555,6 +18575,12 @@ public class LearnerService {
 
         // Restore Learner properties
         if (data.learner() != null) {
+            // What was set up here stays kept. Of a curriculum that both know, the setup of the backup counts.
+            var kept = KeptCurricula.read(existing, objectMapper);
+            KeptCurricula.keepSelected(kept, existing, getStoredPlannedGoals(skillpilotId));
+            KeptCurricula.read(data.learner(), objectMapper).forEach(kept::putLast);
+            kept.remove(data.learner().getSelectedCurriculum());
+            KeptCurricula.store(existing, kept, objectMapper);
             existing.setSelectedCurriculum(data.learner().getSelectedCurriculum());
             existing.setPersonalCurriculum(data.learner().getPersonalCurriculum());
             existing.setShowGoalVisualizationsInChat(
@@ -18594,7 +18620,7 @@ public class LearnerService {
         existing.setCompletionWorkflow(null);
         // A restored direct focus can depend on the imported plan's historical selection.
         restoreImportedPersonalLearningPlans(existing, data.learningPlans());
-        restoreImportedPlannedGoals(existing, data.plannedGoals());
+        restorePlannedGoals(existing, data.plannedGoals());
     }
 
     private void restoreImportedPersonalLearningPlans(
@@ -18853,7 +18879,7 @@ public class LearnerService {
      * or unresolved-scope goals are discarded by the shared revalidation
      * semantics.</p>
      */
-    private void restoreImportedPlannedGoals(
+    private void restorePlannedGoals(
             Learner learner,
             List<String> importedPlannedGoalIds) {
         if (importedPlannedGoalIds != null) {

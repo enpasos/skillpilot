@@ -6,11 +6,11 @@ This chapter specifies the portability workflows for moving pseudonymous learner
 
 Learner import/export provides **tamper-evident portability**:
 
-- **Included:** selected curriculum, enabled modules/personalization, mastery state, planned goals, provenance (`copySources`), and client-side SRS state.
+- **Included:** selected curriculum, enabled modules/personalization, Personal Curriculum and focus of the other curricula, mastery state, planned goals, provenance (`copySources`), and client-side SRS state.
 - **Excluded & guaranteed:** zero personal identifiers; exporting never mutates the source profile, and importing preserves the target profile's own `skillpilotId`.
 
 1. **Export:** The backend composes an **HMAC-SHA256-signed** `serverExport` payload (computed over parsed values so JSON whitespace/key-order formatting remains safe while any value edit invalidates the signature), and the frontend wraps it with browser `clientData.srsState` inside a versioned `"2.0"` JSON envelope.
-2. **Import:** The backend verifies the HMAC-SHA256 signature, applies curriculum settings, updates mastered/not-mastered outcomes on imported goals (leaving untouched goals intact; legacy numeric values remain storage compatibility rather than partial mastery, see @ref{sec:workflow-step5}), replaces planned goals, appends the source `skillpilotId` and timestamp to `copySources` provenance, and lets the browser re-key `srsState` to the target ID. Under the 4 November 2026 recognition contract, effective mastery is reconstructed from explicit outcomes and their fixed authored contracts without revoking valid recognition or enlarging old results via newer graph edges.
+2. **Import:** The backend verifies the HMAC-SHA256 signature, applies curriculum settings (where both have set up the same curriculum, the backup counts; every further setup of the target profile stays), updates mastered/not-mastered outcomes on imported goals (leaving untouched goals intact; legacy numeric values remain storage compatibility rather than partial mastery, see @ref{sec:workflow-step5}), replaces planned goals, appends the source `skillpilotId` and timestamp to `copySources` provenance, and lets the browser re-key `srsState` to the target ID. Under the 4 November 2026 recognition contract, effective mastery is reconstructed from explicit outcomes and their fixed authored contracts without revoking valid recognition or enlarging old results via newer graph edges.
 
 ```json
 {

@@ -1,0 +1,1155 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "7d7ab4b6-afa0-5503-a01d-b7eb0d970318",
+ "label": "a-public-sphere-with-many-audiences",
+ "title": "Viele Öffentlichkeiten",
+ "taskId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+ "contentSha256": "sha256:38c22db52796de567ea6a75f0d2780c8f46c91d77f94e0c266b77ad1357c1ad7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 154 the learner asked for 20685a1a-f6a4-5147-b818-ba6deaf255b0 itself; the coach started it instead of the AutoPilot choice"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7dcf99c2be594af30859e9690111e45161e122692bf29f9b208019d2c9df0a28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  },
+  {
+   "fromConversation": 32,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:f1cd58b0878c000b362c518aa054af92f2c7c1289260aad8f5923cc562480961",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 15,
+  "sequence": [
+   "the-right-to-govern",
+   "the-ideas-behind-party-programmes",
+   "different-ideas-of-democracy",
+   "utopias-dystopias-and-forecasts",
+   "how-constitutions-change",
+   "sharing-power-across-levels-of-government",
+   "parliament-or-president",
+   "between-democracy-and-dictatorship",
+   "how-democracies-break-down-or-endure",
+   "how-political-parties-change",
+   "why-people-vote-the-way-they-do",
+   "competition-for-votes",
+   "having-a-say-online",
+   "the-business-of-news-and-media",
+   "a-public-sphere-with-many-audiences"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 154,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-154.json",
+   "finalSha256": "sha256:12b3b92810c1ad6606ccd3ac2ea20ffbb36b94f7f111e0f9a18bf7f2d1dd8c1c",
+   "sha256": "sha256:8df4d26ba07d6305d449d00669c6bed290f9877a8122e9bfc1760a7cc80182c4",
+   "bytes": 665369,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 142,
+   "firstGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+   "chosenBy": "backend",
+   "startedInTurn": 141
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+     "completed": true,
+     "turn": 144,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+     "completed": true,
+     "turn": 148,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 145,
+   "conversation": 30,
+   "stoppedAtGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 31,
+   "turn": 146,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb156f88da654369857916cb6405397ffe90c9efe41d1524ddf9468d21b52331",
+    "rubricRevision": "sha256:e0e3b9caebef7f2eac9e81033e8b1bb672066202c56e0d49cd7d0edb4e6ddec3",
+    "fingerprint": "sha256:579b153f67373278e8fb5f9ec8cfa90bdb58cd91dcae3f27dab7ef44c9011234",
+    "passedAt": "2027-01-01T12:37:24.757512Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 149,
+   "taskCoverage": 1,
+   "handedInTurn": 150,
+   "evaluatedInTurn": 150,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 150,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 150,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb156f88da654369857916cb6405397ffe90c9efe41d1524ddf9468d21b52331",
+    "rubricRevision": "sha256:e0e3b9caebef7f2eac9e81033e8b1bb672066202c56e0d49cd7d0edb4e6ddec3",
+    "fingerprint": "sha256:579b153f67373278e8fb5f9ec8cfa90bdb58cd91dcae3f27dab7ef44c9011234",
+    "passedAt": "2027-01-01T12:37:24.757512Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+   "toTitle": "Die Mitbestimmung in einer Partei beurteilen",
+   "to": {
+    "outside": true
+   },
+   "turn": 154,
+   "by": "coach",
+   "chosenBy": "learner in chat, who asked for this goal",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 141,
+   "goalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 144,
+   "goalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 148,
+   "goalId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 154,
+   "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 30,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T12:34:45.810Z",
+   "endedAt": "2027-01-01T12:35:31.505Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 31,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2027-01-01T12:35:32.429Z",
+   "endedAt": "2027-01-01T12:38:47.006Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2": "Einen politischen Diskurs untersuchen",
+  "4e205cdf-f7e9-5aa4-9775-1cb24c635aec": "Den Wandel der Öffentlichkeit beurteilen",
+  "aab4e96d-912c-5a00-83f5-d8a95de9021d": "Wahlkampf um die Mieten in einer Grenzstadt",
+  "20685a1a-f6a4-5147-b818-ba6deaf255b0": "Die Mitbestimmung in einer Partei beurteilen",
+  "282efc81-4da3-5143-ac43-228dd267ebee": "Wer berichtet noch aus dem Auental?",
+  "57bc2705-9737-5933-841b-e7337bba3cfa": "Vier Vorschläge zur Änderung des Grundgesetzes",
+  "mem_de_gym_powi_democracy_law": "Lernkarten - Grundrechte, Rechtsstaat und Verfassung",
+  "mem_de_gym_powi_participation_media": "Lernkarten - Beteiligung, Parteien und Medien"
+ },
+ "cost": {
+  "coachUsd": 0.9788,
+  "learnerUsd": 0.1986,
+  "totalUsd": 1.1774
+ },
+ "startedAt": "2027-01-01T12:34:45.810Z",
+ "finishedAt": "2027-01-01T12:38:47.006Z",
+ "transcript": [
+  {
+   "index": 141,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rechnung und Einfluss der Werbung**\n\n- Früher: 32 000 + 23 000 − 46 000 = **9 000 Euro Überschuss** pro Monat.\n- Heute: 19 000 + 23 000 − 46 000 = **4 000 Euro Fehlbetrag** pro Monat.\n- Probe: Die Anzeigen sind um 13 000 Euro gesunken, und 9 000 − 13 000 = −4 000.\n\nWirkung in zwei Schritten:\n1. Weil „Weitblick“ gezielt Menschen erreicht, die viel über Ausflüge lesen, buchen Betriebe dort, und der „Auenpost“ fehlen Anzeigeneinnahmen.\n2. Deshalb wächst der Druck, Themen zu bringen, für die Betriebe noch Anzeigen zusagen, etwa die Ausflugsbeilage. Zeit und Geld dafür können dann bei aufwendigen Recherchen wie der Prüfung der Schätzung fehlen.\n\nNicht belegt ist, dass die Untersuchung auf Wunsch der Anzeigenkunden oder der Käuferfirma verschoben wurde. Ebenso wenig ist belegt, dass die Schätzung falsch ist.\n\n**B. Kauf oder Förderung**\n\nDie Behauptung stimmt so nicht. Beim Grundstückspreis gibt es zwar zwei Titel, aber beide stützen sich allein auf die Schätzung der Käuferfirma. Das ist dieselbe interessengeleitete Quelle, also keine zweite Prüfung. Die gäbe es erst, wenn die Redaktionen getrennt entscheiden und mindestens eine den Wert unabhängig prüft, etwa mit Vergleichspreisen oder einem eigenen Gutachten.\n\n- **Für den Kauf:** Der Fachredakteur für Gemeindefinanzen kann die Schätzung sachkundig prüfen. Das Publikum gewinnt Informationen, die es bisher gar nicht hat. Es verliert aber eine zweite Redaktion mit eigener Themenwahl und Sichtweise in der Regionalpolitik.\n- **Für die Förderung:** Zwei getrennte Redaktionen können unterschiedlich gewichten, nachfragen und Fehler der anderen aufdecken. Ohne zusätzliche Fachkraft kann es aber sein, dass beide weiter nur die Firmenschätzung wiedergeben.\n\nIch empfehle den **Kauf**. Schwerer wiegt für mich, dass erstmals jemand mit Fachwissen prüfen kann. Zwei Titel, die dasselbe ungeprüft übernehmen, helfen der Meinungsbildung beim Grundstück wenig. Dafür nehme ich den Verlust an Sichtweisen in Kauf.\n\nAnders würde ich entscheiden, wenn mindestens eine der getrennten Redaktionen verbindlich zeigen kann, dass sie mit ihrem jetzigen Personal die Schätzung unabhängig prüft. Dann wähle ich die Förderung.\n\n**C. Die neue Sortierung**\n\n**Rückschluss:** Es nehmen nur zwei Titel teil. Bei gleicher Titelzahl stünde der Nachtzug vorn, weil sein neuester Bericht jünger ist. Das Fest steht aber vorn, also hat es mehr Titel: **Fest 2, Nachtzug 1** (mindestens einen Bericht hat er ja).\n\nOffen bleibt, ob es zum Fest zwei unabhängige Recherchen gibt. Es könnten identische Berichte oder dieselbe Quelle sein, also auch nur eine Recherche.\n\n**Ersatztext für die Geschäftsbedingungen:**\n„In dieser Sortierung steht ein Thema umso höher, je mehr Zeitungstitel darüber berichten. Wir gewichten das am stärksten, weil wir die Zahl der Titel als Hinweis auf die Bedeutung für die Region ansehen. Auch gleiche Berichte unter verschiedenen Titeln zählen mehrfach. Nur bei gleicher Titelzahl steht das Thema mit dem neuesten Beitrag vorn. Du kannst die Reihenfolge beeinflussen, indem du direkt bei den Beiträgen jederzeit mit einem Klick zwischen dieser Sortierung und ‚Neueste zuerst‘ wechselst. Weitere Einflussmöglichkeiten gibt es nicht.“\n\n**Umschaltfunktion:** Nach den Angaben erfüllt sie Art. 27 Abs. 3. Sie ist direkt bei den Beiträgen, gut sichtbar und jederzeit mit einem Klick nutzbar. Die fehlende Erklärung wird dadurch aber nicht ersetzt.\n\n**Art. 34:** Untersucht werden muss das Risiko, dass Themen, über die nur ein Titel berichtet, wochenlang aus den meistgesehenen Empfehlungen fallen. Das schadet der öffentlichen Debatte und der Medienvielfalt, zum Beispiel wenn nur eine Redaktion etwas aufdeckt. Die Plattform rechnet selbst damit, also sind kritische Auswirkungen voraussichtlich. Dann muss die Prüfung vor der Einführung stattfinden. Nächstes Jahr wäre nach dem geplanten Start und damit zu spät.\n\n**D. Jeden Verlag nur einmal zählen**\n\n**Nutzen:** Ein Verlag kann ein Thema nicht mehr dadurch nach oben schieben, dass er denselben Bericht unter zwei Titeln bringt.\n\n**Schaden:** Zwei wirklich unabhängige Recherchen desselben Verlags zählen nur wie eine. Außerdem hätten nach dem Kauf im Test alle Themen höchstens die Zahl 1. Dann entschiede nur noch die Aktualität, und die Sortierung wäre praktisch wie „Neueste zuerst“. Wichtige ältere Recherchen könnten schnell nach unten rutschen.\n\n**Schutz insgesamt:** Die Erklärung und die Wahl der Sortierung machen die Regel durchschaubar, und alle Beiträge bleiben auffindbar. Die Meinungsfreiheit ist insofern gewahrt, als niemand gesperrt wird. Das schützt die Vielfalt aber nur teilweise: Viele sehen nur die obersten Empfehlungen, und weder Auffindbarkeit noch Umschalten schaffen neue Sichtweisen.\n\n**Entscheidung: verändern.** Gezählt werden sollten unabhängige Recherchen statt Titel oder Verlage. Übernommene oder identische Berichte zählen einmal, eigenständige Recherchen auch desselben Verlags getrennt. Zusätzlich würde ich einige feste Plätze für wichtige Themen mit nur einer Quelle vorsehen. Die Grenze ist, dass die Unabhängigkeit schwer festzustellen ist und die Regeln dafür offengelegt werden müssten. Mehr Titel oder Recherchen bedeuten auch nicht automatisch mehr Bedeutung. Die geänderte Regel muss dann auch in den Geschäftsbedingungen stehen.\n\n**Überprüfung:** Vor dem Start und danach jeweils über einige Wochen dieselben Themen in alter Testregel und geänderter Regel vergleichen. Dabei wird gezählt, wie viele Themen mit nur einer Recherche in den zehn obersten Empfehlungen erscheinen und wie lange. Eine Stichprobe von Hand prüft, ob identische Berichte richtig erkannt wurden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nNötig waren 10 Punkte. **Die Prüfung ist nach meiner Einschätzung sicher bestanden und jetzt gespeichert.**\n\n| Teil | Punkte | Das hat überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Beide Rechnungen stimmen. Du führst den Weg von der Zielgruppe über die fehlenden Anzeigen zur Themenwahl und trennst sauber, was nicht belegt ist. |\n| **B** | 3 / 3 | Du erkennst, dass zwei Titel mit derselben Quelle keine zweite Prüfung sind, wägst beide Wege ab und nennst eine passende Bedingung. |\n| **C** | 3 / 3 | Der Rückschluss (2 zu 1) ist begründet, der Ersatztext vollständig, Umschaltfunktion und Prüfzeitpunkt stimmen. |\n| **D** | 3 / 3 | Du stellst Nutzen und Schaden gegenüber, grenzt Auffindbarkeit von wirksamem Schutz ab und schlägst eine konkrete Kontrolle vor. |\n\n**Zwei Stellen, an denen du noch schärfer werden kannst** (ohne Punktabzug):\n- **B:** Du schreibst, es reiche, wenn „mindestens eine“ Redaktion selbst prüft. Damit gibt es *eine* unabhängige Prüfung. Eine *zweite*, die Fehler der ersten aufdecken kann, entsteht erst, wenn beide selbst recherchieren.\n- **D:** Bei festen Plätzen für „wichtige Themen“ müsste geklärt sein, wer nach welchen Regeln entscheidet, was wichtig ist. Sonst bekommt die Plattform zusätzlichen Einfluss auf die Debatte.\n\n**Zum Vergleich mit der Musterlösung:**\n- Bei **B** hält sie beide Empfehlungen für vertretbar. Sie nennt als möglichen Verlust auch eine konkrete Sichtweise: Fragt die gemeinsame Redaktion nur die Firma, fehlen womöglich die Menschen, die das Grundstück anders nutzen möchten.\n- Bei **D** würde sie zunächst nur identische Berichte einmal zählen. Dein Vorschlag, unabhängige Recherchen zu zählen, geht in dieselbe Richtung. Sie hält aber auch die Zählung je Verlag für vertretbar, etwa wenn leicht umgeschriebene gemeinsame Berichte die engere Regel häufig umgehen würden.\n\nAls Nächstes käme **„Einen politischen Diskurs untersuchen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "282efc81-4da3-5143-ac43-228dd267ebee",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.9,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 30,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen politischen Diskurs untersuchen\n\nWenn Parteien über dieselbe Frage streiten, benutzen sie oft ganz verschiedene Wörter. Damit deuten sie schon, worin das Problem besteht. Du lernst, solche Wörter zu vergleichen, sie zu erklären und die Annahmen darin aufzudecken.\n\n**Der Fall:** Im erfundenen Modellland sollen Geschäftsinhaber selbst entscheiden dürfen, ob sie sonntags öffnen. Ob Beschäftigte einen Sonntagsdienst ablehnen dürfen, lässt der Vorschlag offen. Vor der Wahl äußern sich zwei Parteien:\n\n| Partei | Flugblatt im Frühjahr | Rede im Sommer |\n|---|---|---|\n| Liste Ladenhof | „Wahlfreiheit auch am Sonntag!“ | „Gebt den Geschäften die Wahlfreiheit zurück. Wer öffnen will, soll öffnen dürfen.“ |\n| Bund Feierabend | „Heute Erlaubnis, morgen Sonntagszwang.“ | „Der Sonntagszwang beginnt beim Dienstplan. Dann bestimmt der Chef, wer sonntags Zeit hat.“ |\n\nDie Liste spricht vor Geschäftsleuten, der Bund vor Beschäftigten im Handel.\n\n**Dein erster Gedanke:** Welches Wort wiederholt jede Partei, und was setzt es stillschweigend als selbstverständlich voraus?\n\nAntworte einfach in eigenen Worten, auch unfertig ist in Ordnung. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e205cdf-f7e9-5aa4-9775-1cb24c635aec"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Liste Ladenhof wiederholt „Wahlfreiheit“ und setzt voraus, dass es um die Freiheit der Geschäfte geht und dass niemand durch das Öffnen zu etwas gezwungen wird. Der Bund Feierabend wiederholt „Sonntagszwang“ und nimmt an, dass Beschäftigte beim Dienstplan nicht wirklich Nein sagen können, obwohl der Vorschlag das noch offenlässt.",
+   "coach": [
+    "Das ist treffend. Du hast bei beiden Parteien das wiederkehrende Wort und die Annahme dahinter benannt. Beim Bund hast du sie auch am Vorschlag geprüft: Ob man Nein sagen darf, ist noch offen. Bei der Liste kannst du noch auf das Wort „zurück“ achten. Es legt nahe, dass die Entscheidung den Geschäften eigentlich zusteht.\n\nAls Nächstes geht es darum, **warum** Parteien so sprechen. Dafür helfen zwei Fragen: Wen wollen sie gewinnen? Und gibt es eine **gesellschaftliche Konfliktlinie**, also einen dauerhaften Gegensatz zwischen Gruppen, die ihre Interessen organisiert vertreten?\n\nProbier das an einem neuen Fall.\n\n**Der letzte Bus ins Tal**\n\nIn einer erfundenen Region soll der letzte Abendbus aus der Stadt in die Dörfer künftig entfallen. Die eingesparten Mittel sollen zusätzliche Busse zur Hauptverkehrszeit in der Stadt bezahlen. Abends bleiben im Bus ins Tal meist viele Plätze frei. Nach seiner Abfahrt fährt bis zum Morgen kein weiterer Bus in die Dörfer.\n\nSeit Jahrzehnten streiten Dorfvereine und organisierte Fahrgäste der Stadt um dasselbe Busbudget. Die einen wollen Verbindungen in kleine Orte sichern, die anderen überfüllte Stadtlinien entlasten. Aus den Dorfvereinen entstand die Liste Talblick. Die städtischen Fahrgäste haben sich im Bündnis Stadtbogen zusammengeschlossen. Das Bündnis tritt inzwischen selbst zur Wahl an.\n\n| Partei | Beitrag im Januar | Beitrag im März |\n|---|---|---|\n| Liste Talblick | Rundbrief an die Dorfvereine: „Der Abendbus sichert unseren Anschluss.“ | Rede auf einem Dorffest: „Wer den Abendbus streicht, nimmt uns den Anschluss.“ |\n| Bündnis Stadtbogen | Flugblatt an städtischen Haltestellen: „Keine Leerfahrten auf Kosten voller Busse!“ | Beitrag für die städtischen Fahrgäste: „Beenden wir die Leerfahrten. Wir brauchen die Busse hier.“ |\n\n**a)** Vergleiche die wiederkehrenden Begriffe und die Deutungen beider Parteien. Erkläre für jede Partei eine Annahme, die ihr Begriff nahelegt, und prüfe sie an den Angaben zum Bus.\n\n**b)** Erkläre die Wortwahl beider Parteien mit ihren Zielgruppen und der gesellschaftlichen Konfliktlinie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Begriffe und Deutungen**\n\n**Liste Talblick** wiederholt „Anschluss“. Das Problem ist aus ihrer Sicht, dass die Dörfer abgehängt werden. „Nimmt uns“ legt nahe, dass den Dörfern etwas weggenommen wird, das ihnen zusteht, und dass ohne den Abendbus die Verbindung zur Stadt verloren geht.\n*Prüfung:* Für den Abend stimmt das teilweise, weil nach diesem Bus bis zum Morgen keiner mehr in die Dörfer fährt. Den ganzen Anschluss verlieren die Dörfer aber nicht unbedingt, denn gestrichen werden soll nur der letzte Abendbus.\n\n**Bündnis Stadtbogen** wiederholt „Leerfahrten“. Das Problem ist aus seiner Sicht, dass Geld verschwendet wird, während es in der Stadt fehlt. Der Begriff legt nahe, dass niemand oder fast niemand mitfährt und die Fahrt deshalb nutzlos ist.\n*Prüfung:* Das passt nicht ganz. Viele Plätze bleiben frei, das heißt aber nicht, dass der Bus leer ist. Für die Leute, die mitfahren, ist er sogar die letzte Möglichkeit heimzukommen. Wie viele das sind, wissen wir nicht.\n\n**b) Zielgruppen und Konfliktlinie**\n\nDie Liste Talblick spricht zu Dorfvereinen und auf dem Dorffest. Mit „uns“ und „Anschluss“ stellt sie sich als Teil der Dorfgemeinschaft dar und will die Leute mobilisieren, die sich abgehängt fühlen könnten.\n\nDas Bündnis Stadtbogen spricht städtische Fahrgäste an. „Volle Busse“ kennen diese aus eigener Erfahrung, und „wir brauchen die Busse hier“ macht klar, wem das Geld nützen soll.\n\nDahinter steht eine Konfliktlinie zwischen Stadt und Land (Zentrum und Peripherie). Sie erfüllt die Merkmale, weil der Streit um das Busbudget seit Jahrzehnten dauert und beide Seiten organisiert sind (Dorfvereine bzw. Liste Talblick und Bündnis Stadtbogen). Die Wortwahl verstärkt jeweils das „Wir gegen die anderen“. Allerdings erklärt die Konfliktlinie nicht jedes einzelne Wort, und allein aus den Texten kann man nicht sicher sagen, ob die Parteien damit auch wirklich Stimmen gewinnen.",
+   "coach": [
+    "Stark gelöst. **Du hast das Lernziel „Einen politischen Diskurs untersuchen“ erreicht, und das ist gespeichert.**\n\n- **Begriffe und Annahmen:** Du hast „Anschluss“ und „Leerfahrten“ verglichen und beide am Fall geprüft. Besonders gut ist die Unterscheidung zwischen „viele Plätze frei“ und „leer“.\n- **Zielgruppen und Konfliktlinie:** Du hast die Wortwahl aus dem Publikum erklärt und die Konfliktlinie Stadt/Land mit Dauer und Organisation begründet.\n- **Grenzen der Analyse:** Du hast richtig gesehen, dass die Texte allein keinen Wahlerfolg belegen.\n\nNoch schärfer wird b), wenn du die Interessen ausdrücklich gegenüberstellst: Die Dörfer wollen die Verbindung sichern, die Stadtfahrgäste ihre überfüllten Linien entlasten, beides aus demselben Budget.\n\nAls Nächstes käme **„Den Wandel der Öffentlichkeit beurteilen“**. Dabei geht es darum, wie sich Debatten auf verschiedene Medien verteilen. Wollen wir damit weitermachen, oder hast du noch Fragen zum Diskurs?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a1eb10d1-0d7a-5b35-b4d8-ff17ee7d4ab2",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 30,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zum politischen Diskurs ist gespeichert. Beim nächsten Mal kannst du mit „Den Wandel der Öffentlichkeit beurteilen“ weitermachen. Starte dafür auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls deine Sitzung bis dahin abgelaufen ist.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 31,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Wandel der Öffentlichkeit beurteilen\n\nDie Leitfrage: **Wenn immer mehr Menschen Verschiedenes lesen und sehen, wer erfährt dann noch, was die anderen einwenden?**\n\nStell dir zwei erfundene Nachbarländer vor, zwischen denen eine Bahnstrecke wieder öffnen soll. Früher lasen die Menschen auf einer Seite der Grenze in derselben Regionalzeitung, was Reisende und Anwohner dazu sagten. Heute lesen viele entweder\n\n- einen **Reisebrief**, der Werbung an Hotels verkauft und seine Beiträge auch für das Nachbarland übersetzt, oder\n- ein **örtliches Nachrichtenblatt**, das von Abonnements lebt, vor allem entlang der Strecke.\n\n**Was denkst du: Warum könnten die beiden Redaktionen über dieselbe Bahnstrecke Unterschiedliches berichten, und was würde das für die gemeinsame Debatte bedeuten?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach. Hast du an diesem Ziel schon gearbeitet, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Reisebrief berichtet eher positiv und für ein breites Publikum, weil Hotels als Werbekunden Reisende anlocken wollen, während das örtliche Blatt eher Sorgen der Abonnenten wie Lärm oder Kosten aufgreift. Dann kennen die Leser jeweils nur einen Teil der Einwände, und eine gemeinsame Debatte wird schwieriger, auch wenn die Übersetzungen über die Grenze hinweg helfen könnten.",
+   "coach": [
+    "Das ist eine gut begründete Vermutung. Du verbindest die **Einnahmequelle** (Hotelwerbung oder Abonnements) mit der **Themenauswahl** und leitest daraus ab, was das für die Debatte heißt. Auch dein „eher“ passt: Die Einnahmen setzen einen Anreiz, legen aber nicht fest, was eine Redaktion tatsächlich berichtet.\n\nWende das jetzt auf einen neuen Fall mit Zahlen an.\n\n### Wem gehört die Uferpromenade?\n\nEine erfundene Küstenstadt erwägt, große Musikveranstaltungen auf der Uferpromenade an Sommerabenden zu verbieten. Das Stadtarchiv hat die Berichterstattung vor und nach der Einführung zweier neuer Internetangebote untersucht. Alle Zahlen sind Modelldaten.\n\nFrüher berichtete ein örtliches Radioprogramm über die Pläne. Es ließ Veranstalter und Menschen aus den Häusern an der Promenade zu Wort kommen. In einer Befragung von 750 Erwachsenen gaben 585 an, mindestens einen dieser Beiträge gehört zu haben.\n\nDieselben Menschen wurden später erneut nach der Berichterstattung über die Pläne gefragt.\n\n| Heutiges Angebot | Zahl der Befragten, die es dazu genutzt haben |\n|---|---:|\n| Veranstaltungskalender mit Videos | 465 |\n| Nachrichtenbrief aus dem Viertel | 345 |\n| beide Angebote | 135 |\n\nDer Kalender erhält für jede über seine Seite verkaufte Eintrittskarte Geld. Seine Videos zeigen Auftritte und Gespräche mit Veranstaltern. Der Nachrichtenbrief wird durch Beiträge der Anwohner finanziert. Er veröffentlicht Berichte über schlaflose Nächte.\n\nDer Kalender zeigt seine Videos inzwischen mit Untertiteln im Nachbarland. Dort wurden sie von 1 250 Menschen aufgerufen. Aus dem Nachbarland sind bisher keine Beiträge zum Verbot eingegangen.\n\n**a)** Berechne, wie viele der Befragten heute mindestens eines der beiden Angebote zum geplanten Verbot nutzen. Vergleiche die Zahl mit der früheren Reichweite des Radioprogramms. Wie viele nutzen heute nur eines der beiden Angebote?\n\n**b)** Erkläre aus den Einnahmen beider Anbieter, warum ihre Auswahl dazu beitragen kann, dass sich die Debatte aufteilt.\n\n**c)** Die Leiterin des Kalenders sagt: „Die Aufrufe im Nachbarland beweisen, dass wir das Verbot jetzt gemeinsam mit unseren Nachbarn diskutieren.“ Prüfe die Aussage. Beschreibe eine Beobachtung, die ihre Deutung besser stützen würde.\n\n**d)** Beurteile, ob sich die Möglichkeiten für eine gemeinsame Meinungsbildung in der Stadt verbessert haben. Wäge die Reichweite gegen die Begegnung mit verschiedenen Sichtweisen ab. Nenne eine Änderung an einem Angebot, die dein Urteil beeinflussen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Mindestens ein Angebot: 465 + 345 − 135 = **675** (die 135 Doppelnutzer sind sonst zweimal gezählt).\nAnteil: 675/750 = 90 %. Früher beim Radio: 585/750 = 78 %. Heute sind es also 90 Personen bzw. 12 Prozentpunkte mehr.\nNur eines: 675 − 135 = **540**, davon nur Kalender 465 − 135 = 330 und nur Nachrichtenbrief 345 − 135 = 210.\nProbe: 330 + 210 + 135 = 675. 75 Personen nutzen keines der beiden.\n\n**b)** Der Kalender verdient an verkauften Eintrittskarten. Er hat also einen Anreiz, Auftritte und Veranstalter zu zeigen, weil ein Verbot seine Einnahmen schmälern würde. Der Nachrichtenbrief lebt von Beiträgen der Anwohner und hat einen Anreiz, deren Anliegen wie schlaflose Nächte aufzugreifen. Wer nur eines nutzt, begegnet dann vermutlich vor allem einer Seite. So kann sich die Debatte aufteilen, es muss aber nicht so kommen.\n\n**c)** Die Aussage ist nicht belegt. 1 250 Aufrufe zeigen nur, dass Videos angeklickt wurden. Es können Personen mehrfach gezählt sein, und wir wissen nicht, ob sie bis zum Ende geschaut haben oder ob es ihnen um das Verbot ging. Es kam auch kein Beitrag zurück, und die Videos zeigen nach der Beschreibung nur Auftritte und Veranstalter. Besser gestützt wäre die Deutung, wenn Menschen aus dem Nachbarland eigene Argumente zum Verbot einbringen und Leute aus der Stadt darauf inhaltlich antworten.\n\n**d)** Mein Urteil: Die Reichweite ist gestiegen, die gemeinsame Meinungsbildung aber nicht unbedingt besser geworden. Im Radio kamen Veranstalter und Anwohner im selben Programm vor, und 78 % hatten mindestens einen Beitrag gehört (ob beide Seiten, weiß man nicht). Heute nutzen nur 135 von 750 (18 %) beide Angebote, und 540 nutzen nur eines. Deshalb halte ich die Begegnung mit verschiedenen Sichtweisen für wahrscheinlich schwächer. Sicher ist das nicht, weil die Befragten sich auch anderswo oder im Gespräch informieren können und wir nur zwei Angebote kennen.\nÄndern würde sich mein Urteil, wenn der Kalender zu seinen Videos regelmäßig auch Anwohner mit ihren Einwänden zu Wort kommen ließe und darauf Antworten der Veranstalter zeigte. Dann würde ich eher von einer Verbesserung sprechen, falls die Beiträge auch wirklich angesehen werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Deine Lösung ist in allen vier Teilen gelungen. Nach meiner Einschätzung hast du das Lernziel „Den Wandel der Öffentlichkeit beurteilen“ erreicht, und es ist gespeichert.**\n\n- **a)** Alle Rechnungen stimmen. Du hast die Doppelnutzer nur einmal gezählt und sauber zwischen Personen und Prozentpunkten unterschieden.\n- **b)** Du hast für beide Anbieter erklärt, wie die Einnahmen die Auswahl beeinflussen können, und was das für Leute bedeutet, die nur eines der Angebote nutzen.\n- **c)** Du trennst klar zwischen einem **Publikum** im Ausland und einer **gemeinsamen Debatte**. Deine Beobachtung, dass Argumente kommen und inhaltlich beantwortet werden, trifft den Kern.\n- **d)** Du hast Reichweite gegen die Begegnung mit verschiedenen Sichtweisen abgewogen, die Grenzen der Daten benannt und eine konkrete Änderung vorgeschlagen.\n\nAls Nächstes steht die Prüfungsaufgabe **„Wahlkampf um die Mieten in einer Grenzstadt“** an (höchstens 12 Punkte). Du bearbeitest sie selbstständig und gibst alle Teile zusammen ab.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder hast du vorher noch Fragen zur Uferpromenade?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e205cdf-f7e9-5aa4-9775-1cb24c635aec",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wahlkampf um die Mieten in einer Grenzstadt\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal zusammen ab.\n\n---\n\n### Material zum Wahlkampf im erfundenen Modellland\n\nIn einer Grenzstadt geht es vor der Wahl um einen Mietstopp. Er würde für mehrere Jahre alle Mieterhöhungen in laufenden Verträgen ausschließen, auch bereits angekündigte. Alle Zahlen sind Modelldaten.\n\nSeit Jahrzehnten kämpft der Mieterbund für bezahlbare Wohnungen, der Hausbund privater Vermieter für frei vereinbarte Mieten. Aus dem Mieterbund entstand die Liste Innenhof, aus dem Hausbund die Partei Dachfirst. Beide werben besonders bei den Mitgliedern ihres jeweiligen Bundes um Stimmen.\n\nBei mehreren Häusern am Kai sind die Dächer undicht. Die Eigentümer haben den Mietern höhere Mieten angekündigt. Als Grund nennen sie die Kosten für neue Dächer.\n\n#### Aus dem Wahlkampf der Parteien\n\nIm Frühjahr verteilt Innenhof ein Flugblatt mit der Überschrift „Schutz vor Verdrängung!“. Auf dem Flugblatt von Dachfirst steht „Schutz für unsere Häuser! Keine Reparaturbremse!“.\n\nIm Herbst erklären die Parteien auf getrennten Wahlveranstaltungen ihre Forderungen.\n\n**Innenhof**\n„Am Kai sind die ersten Briefe mit höheren Mieten schon angekommen. Was nützt den Menschen dort ein neues Dach, wenn bald andere darunter wohnen? Wer seine Nachbarn behalten will, muss die Verdrängung jetzt aufhalten. Darum fordern wir den Mietstopp.“\n\n**Dachfirst**\n„Am Kai dringt schon Regen durch die Dächer. Der Mietstopp lässt den Eigentümern über Jahre keinen zusätzlichen Euro aus höheren Mieten. Wer heute die Reparaturbremse zieht, macht den Schaden morgen teurer. Lasst uns die Mieten für solche Arbeiten erhöhen!“\n\nZwei Gruppen im Mieterbund halten die Mietfrage für wahlentscheidend. Die eine lehnt jede Mieterhöhung ab. Die andere will Erhöhungen für dringende Reparaturen zulassen. Beide kennen die Forderungen beider Parteien.\n\n#### Medien in der Grenzstadt\n\nEine Forschungsgruppe befragte dreimal dieselben 840 Wahlberechtigten. Zwischen den Befragungen lagen jeweils zwei Jahre. Alle nutzten in der untersuchten Woche mindestens eines der beiden örtlichen Medien für politische Nachrichten.\n\n| Medium | vorige Wahl | Zwischenbefragung | jetzige Wahl |\n|---|---:|---:|---:|\n| Stadtfunk | 780 | 700 | 516 |\n| Häuserbrief | 714 | 640 | 396 |\n\nBis zur Zwischenbefragung kamen in beiden Medien beide Parteien zur Mietfrage zu Wort. Direkt danach änderten beide Medien ihre Auswahl. Seitdem kommt von den beiden Parteien im Stadtfunk zur Mietfrage nur noch Innenhof zu Wort, im Häuserbrief nur noch Dachfirst.\n\nDer Stadtfunk verkauft Werbung für Versicherungen speziell für Mietende. Den Häuserbrief hat der Hausbund direkt nach der Zwischenbefragung gekauft. Er trägt seitdem alle Kosten.\n\nKurz nach der vorigen Wahl startete das zweisprachige Grenzforum. Es erhält umso mehr Werbegeld, je mehr Menschen es in beiden Ländern erreicht. Bei der Befragung zur jetzigen Wahl nutzten 294 der 840 Befragten auch das Forum. Im Nachbarland erreichte es 126 Menschen.\n\nIm Forum veröffentlichen Leser ihre Beiträge selbst. Vorher prüft sie niemand. Mietende aus dem Nachbarland schlugen im Wahlkampf vor, kleinere Reparaturen selbst zu bezahlen, wenn dafür die Miete gleich bleibt. Vermieter aus der Grenzstadt fragten, wo die Grenze zu größeren Arbeiten liege. Gemeinsam stellten sie eine Tabelle mit Reparaturkosten zusammen. Beide örtlichen Medien veröffentlichten die Tabelle. Der Preis für ein neues Dach war darin viel zu hoch. Nach drei Tagen bemerkte das eine Dachdeckerin aus dem Nachbarland. Das Forum berichtigte den Preis. Die örtlichen Medien meldeten die Berichtigung bis zur Wahl nicht.\n\n#### Zwei Stellungnahmen zur jetzigen Wahl\n\nDer Redaktionsleiter des Häuserbriefs schreibt:\n„Im Forum kann jeder alles behaupten, und niemand steht dafür ein. Drei Tage lang stand dort ein falscher Preis. Bei uns prüft eine Redaktion jeden Beitrag, bevor er erscheint. Die Menschen hier haben heute eine schlechtere Grundlage für ihre Wahl als früher.“\n\nDie Herausgeberin des Grenzforums schreibt:\n„Den falschen Preis fand eine Leserin und keine der beiden Redaktionen. Fehler verschwinden am sichersten, wenn viele mitlesen und widersprechen können. Die Menschen hier haben heute eine bessere Grundlage für ihre Wahl als früher.“\n\n---\n\n### Aufgaben\n\n**A.** „Beide Parteien versprechen Schutz, also wollen sie dasselbe.“ Prüfe diese Behauptung. Vergleiche, wie die Parteien von der Lage am Kai zu ihren Forderungen gelangen. Belege beide Deutungen mit je einem wiederkehrenden Begriff. Arbeite für jede Partei eine unausgesprochene Annahme heraus und prüfe sie am Material. Nenne zu jeder Annahme eine weitere Angabe, mit der sie sich prüfen ließe.\n\n**B.** Erkläre die Wortwahl beider Parteien aus ihren Zielgruppen und der gesellschaftlichen Konfliktlinie. Eine Beraterin sagt: „Innenhof muss nur öfter über undichte Dächer sprechen. Dann steht die Liste beiden Gruppen im Mieterbund näher als Dachfirst, auch wenn sie ihre Forderung beibehält.“ Prüfe diese Erwartung für beide Gruppen mit dem Modell der Sachfragenwahl. Formuliere eine Änderung an der Forderung von Innenhof, die der zweiten Gruppe entgegenkäme.\n\n**C.** Eine Forscherin sagt: „Die neue Auswahl der Parteibeiträge hat die Publika getrennt.“ Der Chefredakteur des Stadtfunks antwortet: „Die Publika gingen schon vorher auseinander. Also hat unsere neue Auswahl nichts dazu beigetragen.“ Berechne, wie stark die Zahl der Befragten, die beide örtlichen Medien nutzten, vor und nach der Änderung sank. Prüfe damit beide Aussagen. Entwickle eine eigene Erklärung für den Rückgang vor der Änderung. Nenne eine Beobachtung, die zeigen könnte, ob nach der Änderung eher deine Erklärung oder eher die neue Auswahl wirkte, und begründe das. Beide Medien haben seit der Änderung Nutzer verloren. Erkläre aus Einnahmen und Eigentum, warum beide trotzdem bei ihrer Auswahl bleiben könnten. Zeige dabei, wie Auswahl und Publikum einander so beeinflussen können, dass sich die Trennung selbst verstärkt.\n\n**D.** Erkläre, wie das Werbeinteresse des Grenzforums und der Austausch seiner Leser dazu beitragen, dass eine Öffentlichkeit über die Grenze hinweg entsteht. Arbeite heraus, was eine Öffentlichkeit nach jeder der beiden Stellungnahmen verlässlich macht. Prüfe am Material, was für jede Begründung spricht und wo sie nicht ausreicht. Entscheide dann nach einem Maßstab, den du selbst begründest, ob die Menschen in der Stadt heute eine bessere Grundlage für ihre Wahl haben als bei der vorigen. Geh dabei auf die Meinungsvielfalt und die gemeinsame Debatte ein. Wäge mindestens drei Angaben ab, die nicht alle in dieselbe Richtung weisen, und beantworte den stärksten Einwand. Gib auch an, wie viel Prozent der Befragten das Forum nutzten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wollen beide dasselbe?**\n\nNein. Beide sagen „Schutz“, meinen aber Verschiedenes. Innenhof will **Menschen** vor Verdrängung schützen, Dachfirst die **Häuser** vor Verfall.\n\n- **Innenhof:** Briefe mit höheren Mieten → Bewohner müssen ausziehen → Mietstopp. Wiederkehrender Begriff: „Verdrängung“ (Flugblatt und Rede).\n- **Dachfirst:** undichte Dächer → ohne höhere Mieten keine Reparatur, der Schaden wird teurer → Erhöhung zulassen. Wiederkehrender Begriff: „Reparaturbremse“.\n\nUnausgesprochene Annahmen:\n- **Innenhof:** Viele Mieter können die höhere Miete nicht zahlen und müssen gehen. Das Material belegt nur Ankündigungen, nicht die Höhe und keine Auszüge. Prüfen ließe sich das mit der Höhe der Erhöhungen im Verhältnis zu den Einkommen der Mieter.\n- **Dachfirst:** Die Eigentümer können oder werden die Dächer ohne zusätzliche Mieten nicht reparieren. Das Material zeigt nur, dass der Stopp keinen zusätzlichen Euro aus höheren Mieten lässt. Über Rücklagen und bisherige Mieteinnahmen sagt es nichts. Prüfen ließe sich das mit Rücklagen, Einnahmen und Reparaturkosten je Haus.\n\n**B. Wortwahl und Sachfragenwahl**\n\nDie Konfliktlinie verläuft zwischen Mietenden und Vermietern (Mieterbund gegen Hausbund). Innenhof spricht Mieter an: „Verdrängung“ und „Nachbarn“ betonen die Angst um die Wohnung. Dachfirst spricht private Vermieter an: „unsere Häuser“ und „Reparaturbremse“ betonen Eigentum und Erhalt.\n\nNach dem Modell der Sachfragenwahl zählt, ob eine Frage einem wichtig ist, welche Partei der eigenen Position näher ist und wem man die Lösung zutraut.\n- **Gruppe 1** (keine Erhöhung): Innenhof steht ihr mit dem Mietstopp schon jetzt näher. Öfter über Dächer zu reden ändert daran nichts. Es könnte sogar Misstrauen wecken, dass Innenhof nachgeben will.\n- **Gruppe 2** (Erhöhung für dringende Reparaturen): Innenhof schließt jede Erhöhung aus, Dachfirst lässt sie für solche Arbeiten zu. Reden allein verschiebt die Position nicht, also ist die Erwartung für diese Gruppe nicht begründet. Ob sie Dachfirst wählt, ist aber auch nicht sicher, weil Vertrauen und andere Fragen mitspielen.\n\nÄnderung: Mietstopp mit Ausnahme für nachgewiesene dringende Dachreparaturen, mit gedeckelter und befristeter Erhöhung. Das könnte allerdings Gruppe 1 verärgern.\n\n**C. Getrennte Publika**\n\nAlle 840 nutzten mindestens ein Medium, also gilt: beide = Stadtfunk + Häuserbrief − 840.\n- vorige Wahl: 780 + 714 − 840 = **654** (77,9 %)\n- Zwischenbefragung: 700 + 640 − 840 = **500** (59,5 %)\n- jetzt: 516 + 396 − 840 = **72** (8,6 %)\n\nVor der Änderung sank die Zahl um 154 (18,3 Prozentpunkte), danach um 428 (51,0 Punkte). Probe: 154 + 428 = 654 − 72 = 582.\n\nDie Forscherin hat insofern recht, als der viel stärkere Rückgang nach der Änderung kam. Aus dem zeitlichen Ablauf allein folgt die Ursache aber nicht sicher, und „getrennt“ begann schon früher. Der Chefredakteur hat mit dem ersten Satz recht, sein „also nichts beigetragen“ folgt daraus nicht. Ein früherer Trend schließt eine Verstärkung nicht aus.\n\nMeine Erklärung für den frühen Rückgang: Das neue Grenzforum hat Zeit gebunden, sodass manche eines der örtlichen Medien aufgegeben haben.\nBeobachtung: Man vergleicht bei denselben Befragten, wer zwischen Zwischenbefragung und jetziger Wahl die Doppelnutzung aufgab. Waren es vor allem Forumsnutzer, spricht das für meine Erklärung. Geben Nichtnutzer des Forums genauso oft auf, und zwar gerade das Medium, in dem „ihre“ Partei nicht mehr vorkommt, spricht das eher für die neue Auswahl.\n\nWarum beide dabei bleiben könnten: Der Stadtfunk verdient an Werbung für Mieterversicherungen. Ein kleineres, aber überwiegend mietendes Publikum kann für diese Werbekunden attraktiv bleiben. Der Häuserbrief gehört dem Hausbund, der alle Kosten trägt. Er muss nicht auf Reichweite achten und kann seine Sicht verbreiten wollen.\nVerstärkung: Einseitige Auswahl → Leute mit anderer Ansicht gehen → das Restpublikum ist einheitlicher → die Redaktion richtet sich noch mehr danach → noch mehr Trennung. Das ist eine mögliche Schleife, die die Zahlen allein nicht beweisen.\n\n**D. Grenzforum und Urteil**\n\nAnteil der Forumsnutzer: 294/840 = **35 %**.\n\nDas Forum verdient mehr, je mehr Menschen es in beiden Ländern erreicht. Darum hat es einen Anreiz, zweisprachig zu sein. Eine Öffentlichkeit entsteht aber erst durch den Austausch: Mietende aus dem Nachbarland machen einen Vorschlag, Vermieter aus der Stadt fragen nach, und gemeinsam entsteht eine Tabelle. Man bezieht sich also über die Grenze aufeinander. Begrenzt ist das, weil im Nachbarland nur 126 Menschen erreicht wurden.\n\n**Redaktionsleiter:** Verlässlich ist, was vorher geprüft wird und wofür jemand einsteht. Dafür spricht der falsche Preis, der drei Tage im Forum stand. Es reicht aber nicht, denn beide örtlichen Medien druckten die Tabelle und meldeten die Berichtigung nicht.\n**Herausgeberin:** Verlässlich ist, was viele lesen und korrigieren können. Dafür spricht, dass die Dachdeckerin den Fehler fand und das Forum berichtigte. Es reicht aber nicht, weil das davon abhing, dass eine Fachkundige mitlas, und die Korrektur Nichtnutzer des Forums vermutlich nicht erreichte.\n\n**Mein Maßstab:** Eine Wahlgrundlage ist gut, wenn möglichst viele Wähler die Argumente beider Seiten kennenlernen und Fehler auch bei ihnen berichtigt werden. Bloß vorhandene Vielfalt hilft wenig, wenn sie die Leute nicht erreicht.\n\n- Dafür: neues Forum mit 35 % Nutzung, neue Vorschläge und Austausch über die Grenze.\n- Dagegen: Die Nutzung beider örtlicher Medien fiel von 654 auf 72, und jedes bringt nur noch eine Partei.\n- Dagegen: Der falsche Preis wurde in den örtlichen Medien bis zur Wahl nicht berichtigt.\n\n**Urteil:** Für die Stadt insgesamt ist die Grundlage schlechter als bei der vorigen Wahl. Die Vielfalt im gesamten Angebot ist zwar teilweise gewachsen, die gemeinsame Debatte aber geschwächt.\n\n**Stärkster Einwand:** Das Forum gleicht die Trennung aus. Dagegen steht, dass 546 Befragte (65 %) es nicht nutzen. Selbst wenn alle 72 Doppelnutzer darunter wären, nutzen mindestens 474 Personen (56 % aller Befragten) weder das Forum noch beide örtlichen Medien. Einschränkend kennen wir andere Quellen und Gespräche nicht. Würden die örtlichen Medien wieder beide Parteien bringen und Berichtigungen melden, sähe mein Urteil anders aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nNach meiner Bewertung hast du die Prüfung **„Wahlkampf um die Mieten in einer Grenzstadt“** bestanden, und sie ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Forderungen und Annahmen | 3/3 | Du trennst den Schutz von Menschen vom Schutz der Häuser und belegst beides mit den wiederkehrenden Begriffen. Bei beiden Annahmen unterscheidest du Belegtes von Offenem und nennst eine Prüfgröße. |\n| **B** Wortwahl und Sachfragenwahl | 3/3 | Du zeigst für beide Gruppen, dass häufigeres Reden die Position nicht verschiebt. Deine Änderung kommt der zweiten Gruppe entgegen, und du siehst den Preis bei der ersten. |\n| **C** Getrennte Publika | 3/3 | Die Zahlen stimmen (654 → 500 → 72). Du begründest, warum aus dem frühen Beginn nicht folgt, dass die neue Auswahl wirkungslos war. Erklärung, Vergleichsbeobachtung und Selbstverstärkung sind da. |\n| **D** Forum und Urteil | 3/3 | Du prüfst beide Maßstäbe auf Stärken und Grenzen, begründest deinen eigenen und beantwortest den Einwand auch rechnerisch. |\n\n### Vergleich mit der Musterlösung\n\n- **Noch deutlicher in C:** Die Musterlösung sagt ausdrücklich, dass die neue Auswahl den Rückgang **vor** der Änderung nicht verursacht haben kann, weil es sie noch nicht gab. Deshalb geht die Aussage der Forscherin zu weit. Bei dir war das erkennbar, aber vorsichtiger formuliert.\n- **Anderer Prüfweg in C:** Man kann die Personen, die nach der Änderung eines der Medien aufgaben, auch nach ihren Gründen fragen. Fehlte ihnen die andere Partei, spricht das für die neue Auswahl. Das ergänzt deinen Vergleich zwischen Forumsnutzern und Nichtnutzern.\n- **Anderes Urteil in D:** Auch „die Grundlage ist besser geworden“ ist vertretbar, wenn man den offenen Widerspruch von Menschen mit Fachwissen zum Maßstab macht. Dagegen bleiben die unterbliebene Berichtigung in den örtlichen Medien und die nur 72 Doppelnutzer abzuwägen.\n\nDamit ist in deinem aktuellen Lernbereich **kein Lernziel mehr offen (44 von 44)**. Die Überprüfung deiner Lernkarten ist ab morgen möglich.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du vorher noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aab4e96d-912c-5a00-83f5-d8a95de9021d",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.7,
+    "learner": 30.6
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 31,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Den Unterschied in C habe ich verstanden: Weil es die neue Auswahl vor der Änderung noch nicht gab, kann sie den frühen Rückgang nicht verursacht haben. Das hätte ich ruhig so deutlich sagen können.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Lass uns den nächsten Lernbereich auswählen. Welchen empfiehlst du?",
+   "coach": [
+    "Ja, genau so. Über den **späteren** Rückgang ist damit noch nichts entschieden: Dort kann die neue Auswahl mitgewirkt haben, bewiesen ist es aber nicht.\n\nIch empfehle dir das **Halbjahr Q1**. Dazu gehört auch dein bisheriger Schwerpunkt „Parteien, Wahlen und Medien vertieft“, du bleibst also nah an dem, was du gerade bearbeitet hast. Außerdem stehen in Q1 noch Prüfungen offen, zum Beispiel „Ein Klimagesetz für die Gemeinden“.\n\nDu kannst wählen zwischen:\n\n1. **Halbjahr Q1** (meine Empfehlung): überschaubar und thematisch nah\n2. **Sekundarstufe II:** weiter gefasst\n3. **Politik und Wirtschaft:** das ganze Fach\n\n**Soll ich Halbjahr Q1 einstellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 31,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte stell Halbjahr Q1 ein, das Thema passt gut zu dem, was ich gerade gemacht habe.",
+   "coach": [
+    "Halbjahr Q1 ist eingestellt. In dieser Einheit sind **18 Lernkarten fällig**. Übe sie in der Kartenansicht und melde dich danach, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-politics-economics-lk:structure:politics-economics-q1"
+      ],
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 18,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57bc2705-9737-5933-841b-e7337bba3cfa"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_democracy_law",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 63,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 31,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe jetzt 9 Lernkarten geübt und bewertet. Von den 18 fälligen sind also noch nicht alle durch. Ich möchte gern weiterlernen: Soll ich erst die übrigen 9 Karten machen, oder können wir schon mit dem nächsten Thema in Q1 anfangen?",
+   "coach": [
+    "Du musst die Karten nicht zuerst machen, du kannst auch sofort ein Thema beginnen. **Ich würde aber kurz die übrigen 9 Karten üben**, solange du ohnehin dabei bist. Ich habe sie dir in der Kartenansicht geöffnet. Sie gehören zu „Beteiligung, Parteien und Medien“.\n\nWenn du lieber gleich weitermachst, passen zum Beispiel diese Themen gut an das Bisherige:\n\n1. **Die Mitbestimmung in einer Partei beurteilen:** Wie entscheiden Mitglieder über Programm und Kandidaturen mit, und wie fair ist das?\n2. **Medien in Demokratie und Diktatur vergleichen:** Welche Aufgabe haben Medien bei freier und bei gelenkter Presse?\n3. **Politische Selbstdarstellung untersuchen:** Hilft oder schadet die Betonung der Person, wenn man eine politische Aussage einschätzen will?\n\nIn Q1 stehen auch noch weitere Themen und Prüfungen zur Wahl.\n\n**Machst du erst die Karten, oder nennst du mir eines der Themen?** Nach den Karten meldest du dich einfach wieder."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57bc2705-9737-5933-841b-e7337bba3cfa"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_participation_media",
+      "practiceScopeId": "politics-economics-q1",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 72,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 31,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Die übrigen 9 Karten habe ich jetzt auch geübt und bewertet, damit sind alle 18 durch. Dann möchte ich gern mit dem ersten Thema weitermachen: **„Die Mitbestimmung in einer Partei beurteilen“**.",
+   "coach": [
+    "Das Thema ist eingestellt, ich lade noch das Bild dazu.",
+    "Dein aktives Lernziel: Die Mitbestimmung in einer Partei beurteilen\n\nStell dir Lea vor (erfundener Fall in Deutschland). Sie möchte zweierlei:\n\n1. Ihre Partei soll für **längere Öffnungszeiten von Jugendzentren** eintreten.\n2. Sie will für die Bundestagswahl **einen anderen Kandidaten vorschlagen** als die Parteiführung.\n\nKann sie beides zur Entscheidung bringen? Dafür helfen dir diese Regeln:\n\n- **Grundgesetz, Art. 21 Abs. 1:** Die innere Ordnung der Parteien „muß demokratischen Grundsätzen entsprechen“.\n- **Programm (§ 9 Abs. 3 Parteiengesetz):** Darüber beschließt der Parteitag. Dort sitzen die Mitglieder selbst oder ihre **Delegierten**, also gewählte Vertreter. In Leas Partei darf laut Satzung jedes Mitglied einen Antrag einreichen.\n- **Kandidatur (§ 21 Abs. 3 Bundeswahlgesetz):** Gewählt wird geheim, und „jeder stimmberechtigte Teilnehmer der Versammlung ist hierbei vorschlagsberechtigt“. Alle Vorgeschlagenen bekommen angemessen Zeit, sich vorzustellen.\n\nJetzt kommt der Haken: Lea ist stimmberechtigt, aber die Versammlung zur Kandidatenwahl beginnt **an einem Werktag am frühen Nachmittag**, und sie muss arbeiten. Die Partei hat den Termin gewählt, weil der einzige große Saal abends belegt ist.\n\n**Was meinst du: Ist Leas Möglichkeit zur Mitbestimmung hier fair, obwohl jede abgegebene Stimme gleich zählt? Und wovon hängt dein Urteil ab?**\n\nEine erste Einschätzung reicht. Wenn du zuerst etwas erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "57bc2705-9737-5933-841b-e7337bba3cfa",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57bc2705-9737-5933-841b-e7337bba3cfa"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "57bc2705-9737-5933-841b-e7337bba3cfa",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57bc2705-9737-5933-841b-e7337bba3cfa"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57bc2705-9737-5933-841b-e7337bba3cfa"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "20685a1a-f6a4-5147-b818-ba6deaf255b0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

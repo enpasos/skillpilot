@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "c91bd743-5a54-55ae-a0eb-b531b53ab18f",
+ "label": "roles-and-expectations",
+ "title": "Rollen und Erwartungen",
+ "taskId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+ "contentSha256": "sha256:4918d401d2f122ab5c4fc35dcf30724036fabac9e06ca657aa9e7dc527b3d7ee",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d00c69a7c9339734b2cbcbaa268a34e24b5a19774def3c0c64ebb2dc3f38c930"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "who-we-learn-from",
+   "family-life",
+   "belonging-and-making-your-own-choices",
+   "roles-and-expectations",
+   "recognising-prejudice",
+   "resolving-disputes-peacefully",
+   "having-a-say-at-school",
+   "what-a-municipality-decides",
+   "voting-in-local-elections",
+   "taking-action-on-a-local-issue",
+   "how-events-become-news",
+   "checking-a-news-report",
+   "what-appears-in-a-feed",
+   "talking-online",
+   "what-a-survey-can-tell-us",
+   "researching-a-political-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 160,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-8/autopilot/walk-autopilot-transcript-160.json",
+   "finalSha256": "sha256:43f1d079ae5d1b0d3aa6967611a60cdc2d6037d50e8f1d8c13189f228df995eb",
+   "sha256": "sha256:5713605b8ad73dc52cf7f70afa5b748893f479b3ba30a728761e7677df9ebadb",
+   "bytes": 612062,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+   "chosenBy": "backend",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+     "completed": true,
+     "turn": 34,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 7,
+   "stoppedAtGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:85e64d9aeac47f3aaabc301c3f69275eb287c0bb4d1f9a2c3f17f43b5d08b6b1",
+    "rubricRevision": "sha256:ed445bb4fd669413397c35f2d70feaee28c533c3a7e381d33a575a986da9deb3",
+    "fingerprint": "sha256:78d628da3646d9af7f698c155bd6fa0e00d9ef5c4c90856d7d9f2731326abac2",
+    "passedAt": "2027-01-01T11:24:47.707701Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 1,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:85e64d9aeac47f3aaabc301c3f69275eb287c0bb4d1f9a2c3f17f43b5d08b6b1",
+    "rubricRevision": "sha256:ed445bb4fd669413397c35f2d70feaee28c533c3a7e381d33a575a986da9deb3",
+    "fingerprint": "sha256:78d628da3646d9af7f698c155bd6fa0e00d9ef5c4c90856d7d9f2731326abac2",
+    "passedAt": "2027-01-01T11:24:47.707701Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+   "toTitle": "Vorurteil und Diskriminierung unterscheiden",
+   "to": {
+    "block": "recognising-prejudice",
+    "unitId": "8a477f66-2587-588f-b7a5-88d9770c1aa4"
+   },
+   "turn": 41,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:22:30.270Z",
+   "endedAt": "2027-01-01T11:23:14.594Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:23:15.736Z",
+   "endedAt": "2027-01-01T11:24:54.552Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6b96d30e-8289-5429-b785-fdeb56834f77": "Einen Rollenkonflikt untersuchen",
+  "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c": "Den Wandel von Rollenbildern erklären",
+  "302ef6f8-22e6-584c-88c5-e220bdca13a2": "Ein Abend in der Tischlerei am Mühlenweg",
+  "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad": "Vorurteil und Diskriminierung unterscheiden",
+  "0770509a-b9cb-5104-8600-c7e33efbca07": "Auf der Rückfahrt vom Handballspiel",
+  "mem_de_gym_powi_market_social_policy": "Lernkarten - Gesellschaft und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.5596,
+  "learnerUsd": 0.1049,
+  "totalUsd": 0.6645
+ },
+ "startedAt": "2027-01-01T11:22:30.270Z",
+ "finishedAt": "2027-01-01T11:24:54.552Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ungeschriebene Regel**\n\n„Wenn du hinten dazugehören willst, lach mit, wenn wir Sprüche über jemanden machen, auch wenn er das nicht will.“\n\n- **Mitlachen (1. Fahrt):** Luis bekommt Schulterklopfen und hört „Du passt zu uns!“.\n- **Nicht mitlachen (2. Fahrt):** Er wird „Spaßbremse“ genannt und bekommt keinen Platz mehr.\n- **Reichweite:** Die Belege sagen nur etwas über die Gruppe hinten aus, nicht über die ganze Mannschaft. Die übrigen Mitspieler haben sich nicht geäußert, ihr Schweigen heißt weder Zustimmung noch Ablehnung.\n\n**B. Finns fester Platz**\n\nDie Behauptung stimmt so nicht. Durch den festen Platz kann Finn seinen Sitz nicht mehr verlieren, diese Drohung wirkt also nicht mehr. Die Gruppe kann ihn aber trotzdem anerkennen oder ablehnen, denn ein Sitzplatz ist noch nicht dasselbe wie Dazugehören.\n\n- **Zustimmung:** Luis bekam Schulterklopfen und „Du passt zu uns!“. Finn hat das gesehen und lacht vielleicht mit, weil er das auch hören will.\n- **Ablehnung:** Luis wurde „Spaßbremse“ genannt. Finn lacht vielleicht mit, damit ihm das nicht passiert, auch wenn er seinen Platz behält.\n- **Anderer Grund:** Er findet das Wort „Ballkünstler“ selbst witzig. (Das macht es für Jaro nicht besser.)\n\n**C. Luis' Selbstbild**\n\n- **Vorher:** „Mit mir kann man Spaß haben. Ich merke aber auch, wann es reicht.“\n- **Bei Ronja:** „Vielleicht bin ich wirklich zu empfindlich. Mit mir kann man wohl keinen Spaß mehr haben.“\n\nAus zwei sicheren, positiven Aussagen sind Zweifel geworden. Dass er merkt, wann es reicht, sieht er jetzt vielleicht als Empfindlichkeit. Dazu beigetragen haben kann die Erwartung, mitzulachen: Dafür wurde er gelobt, fürs Aufhören „Spaßbremse“ genannt und weggedrängt. So kann er ihren Maßstab für „Spaß haben“ übernommen haben.\n\n**Ronjas Antwort:** Sie bewertet sein Aufhören als gut und bietet Unterstützung und einen Platz an. Das könnte seine Zweifel verringern. Ob es das tut, weiß man aber nicht, weil nicht berichtet wird, wie Luis reagiert.\n\n**Frage an Luis:** „Wenn du an das denkst, was Ronja gesagt hat: Hältst du dich immer noch für zu empfindlich, oder siehst du das jetzt anders, und warum?“\n\n**D. Luis' Spielraum**\n\nDie Behauptung „völlig frei“ stimmt nicht. Nicht mehr mitzulachen ist noch kein offener Widerspruch, den hat er noch nie gewagt.\n\n**Was sich gegenüber dem Schweigen ändern könnte:** Wenn er schweigt, bleibt unklar, was er denkt. Sagt er „Hört auf“, zeigt er seine Haltung offen und steht Jaro bei. Vielleicht hören dann manche auf oder Finn überlegt es sich. Es kann aber auch noch mehr Spott gegen Luis geben.\n\n- **Einschränkend:** Schon das Nicht-Mitlachen brachte ihm „Spaßbremse“ und den Verlust des Platzes hinten, wo er besonders gern sitzt. Bei offenem Widerspruch muss er noch mehr befürchten. Dazu kommen seine Selbstzweifel.\n- **Erleichternd:** Ronja will mit ihm zusammen etwas sagen, und neben ihr ist immer Platz. Er wäre also weder allein noch ohne Sitz.\n\n**Urteil:** Er hat einen mittleren Spielraum. Er kann widersprechen, denn er hat schon einmal aufgehört mitzulachen und hat mit Ronja Rückhalt. Für mich wiegt Ronjas Angebot etwas schwerer, weil es die Folge „allein dastehen“ abfängt. Es ersetzt aber nicht die Anerkennung der Gruppe hinten, die ihm wichtig ist. Deshalb kostet ihn die Entscheidung trotzdem etwas.\n\n**Änderungen im Bus:**\n- **Größer:** Wenn noch mehrere der übrigen Mitspieler sagen, dass die Sprüche aufhören sollen, wird sein Spielraum größer.\n- **Kleiner:** Wenn Ronja nicht mehr mitfährt und nur noch hinten ein Platz frei ist, wird sein Spielraum kleiner.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Auf der Rückfahrt vom Handballspiel“ ist damit gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Regel** | 3 / 3 | Du hast die Regel als Aufforderung formuliert, mit Mitlachen und Nicht-Mitlachen belegt und auf die Gruppe hinten begrenzt. |\n| **B. Finns Platz** | 3 / 3 | Du trennst sicheren Sitzplatz und sichere Anerkennung, erklärst beide Reaktionen und nennst einen unabhängigen Grund für sein Lachen. |\n| **C. Selbstbild** | 3 / 3 | Du zeigst den Wandel an Luis' Worten, erklärst den Einfluss der Gruppe, lässt Ronjas Wirkung offen und stellst eine passende offene Frage. |\n| **D. Spielraum** | 3 / 3 | Du erklärst, was Widerspruch ändern könnte, wägst beide Gründe ab, begründest dein Urteil und gibst zwei Änderungen mit Richtung an. |\n\n**Im Vergleich mit der Musterlösung**\n- **Finn:** Dort steht noch eine weitere Möglichkeit. Die Ablehnung von Luis könnte Finn auch unfair finden, sodass er *nicht* mitlacht, um zu Luis zu halten. Eine Reaktion der Gruppe wirkt also nicht unbedingt in ihre Richtung.\n- **Spielraum:** Die Musterlösung hält es für möglich, beide Gründe gleich schwer zu gewichten. Dein Urteil, dass Ronjas Angebot etwas schwerer wiegt, ist genauso gut begründet.\n\nAls Nächstes käme das Thema **„Einen Rollenkonflikt untersuchen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+      "expectedStateVersion": 17,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0770509a-b9cb-5104-8600-c7e33efbca07",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Rollenkonflikt untersuchen\n\nStell dir vor, beim Schulfest soll Mira in derselben halben Stunde an drei Orten sein:\n\n- **Kuchenstand:** Sie hat ihrem Vater versprochen, mit ihm zu verkaufen.\n- **Turnier:** Ihre Mannschaft erwartet, dass sie als Spielführerin das Aufwärmen leitet.\n- **Lesung:** Ihre beste Freundin Jule liest zum ersten Mal vor Publikum und möchte Mira in der ersten Reihe haben.\n\nAn Miras Lage siehst du, worum es geht: In jeder Beziehung hat sie eine **soziale Rolle** (Tochter, Spielführerin, Freundin), und an jede Rolle haben andere **Erwartungen**. Widersprechen sich diese, spricht man von einem **Rollenkonflikt**.\n\n**Was denkst du:** Wie könnte Mira damit umgehen, und warum wäre das fair gegenüber den anderen?\n\nEine erste Idee reicht. Wenn du lieber erst eine ausführlichere Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, Mira sollte früh mit allen dreien reden und schauen, was sich verschieben oder abgeben lässt, zum Beispiel könnte jemand anderes das Aufwärmen leiten und sie geht zur Lesung, weil Jule die nur dieses eine erste Mal hat. Fair ist das, weil alle rechtzeitig Bescheid wissen und sich darauf einstellen können, und dem Vater könnte sie anbieten, vorher oder nachher länger am Stand zu helfen.",
+   "coach": [
+    "Das ist ein guter Vorschlag. Du suchst früh das Gespräch, trennst, was andere übernehmen können, von dem, was nur Mira geben kann, und bietest deinem „Verlierer“, dem Vater, einen Ausgleich an.\n\nEins würde ich ergänzen: Bescheid geben allein reicht noch nicht. Der Vater hat Miras Versprechen, und jemand muss das Aufwärmen auch wirklich übernehmen. Fair wird der Plan erst, wenn die Betroffenen einverstanden sind oder Ersatz gefunden ist.\n\nDie Rollen und Erwartungen hatte ich dir eben vorgegeben. Im nächsten Fall arbeitest du sie selbst heraus.\n\n**Wer bekommt die Jonglierbälle?**\n\nIn der großen Pause gibt Tarek die Spielgeräte der Schule aus. Die Schülersprecherin hat mit ihm vereinbart, dass er die Gruppen in der Reihenfolge ihrer Anmeldung bedient. So kommt auch zum Zug, wer niemanden an der Ausgabe kennt.\n\nHeute hat sich die Zirkusgruppe zuerst für die einzige Kiste mit Jonglierbällen angemeldet. Sie braucht alle Bälle für ein neues Spiel. Danach hat sich die Theatergruppe angemeldet. Tarek spielt selbst in dieser Gruppe mit. Die anderen erwarten von ihm, dass er ihnen die Kiste für die letzte Probe vor dem Auftritt gibt. Beide Gruppen brauchen sie für die ganze Pause.\n\nDie Zirkusgruppe könnte ihr Spiel auch morgen ausprobieren. Dann hat sie allerdings weniger Zeit, es vor ihrem eigenen Auftritt zu üben. Nur wenn beide Gruppen zustimmen, dürfen sie ihre Plätze tauschen.\n\n**a)** Nenne Tareks zwei Rollen. Gib jeweils an, wer was von ihm erwartet und warum.\n\n**b)** Erkläre, warum Tarek in einen Rollenkonflikt gerät, obwohl er selbst die ganze Pause an der Ausgabe bleiben kann.\n\n**c)** Beide Anmeldungen bleiben bestehen. Trotzdem gibt Tarek die Kiste direkt an die Theatergruppe aus. Tarek hat die Vereinbarung mit der Schülersprecherin eingehalten. Erschließe, was vorher geschehen sein muss.\n\n**d)** Die Zirkusgruppe überlegt noch, ob sie tauschen soll. Nenne aus ihrer Sicht einen Grund dafür und einen dagegen. Begründe eine Entscheidung und nenne eine Bedingung, unter der sie anders ausfallen könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Tareks zwei Rollen**\n- **Ausgabe der Spielgeräte:** Die Schülersprecherin erwartet, dass er die Gruppen in der Reihenfolge der Anmeldung bedient, weil er das mit ihr vereinbart hat. So kommt auch dran, wer niemanden an der Ausgabe kennt. Auch die Zirkusgruppe kann das erwarten, weil sie zuerst da war.\n- **Mitglied der Theatergruppe:** Die anderen aus der Gruppe erwarten, dass er ihnen die Kiste gibt, weil er zu ihnen gehört und vor dem Auftritt die letzte Probe ist.\n\n**b) Warum es ein Rollenkonflikt ist**\nEs geht nicht darum, dass er an zwei Orten sein müsste. Die beiden Erwartungen widersprechen sich: Es gibt nur eine Kiste, und beide Gruppen brauchen sie die ganze Pause. Als Ausgeber müsste er sie der Zirkusgruppe geben, als Theatermitglied soll er sie seiner eigenen Gruppe geben. Er kann nicht beides erfüllen.\n\n**c) Was vorher passiert sein muss**\nDie Zirkusgruppe hat sich zuerst angemeldet und ihre Anmeldung besteht noch, also wäre sie eigentlich dran. Tarek darf die Kiste nur dann an die Theatergruppe geben und trotzdem die Vereinbarung einhalten, wenn die Plätze getauscht wurden. Dafür müssen vorher **beide** Gruppen zugestimmt haben, also auch die Zirkusgruppe. Dass nur Tarek oder die Theatergruppe das will, reicht nicht.\n\n**d) Sicht der Zirkusgruppe**\n- **Dafür:** Die Theatergruppe hat heute ihre letzte Probe vor dem Auftritt, während die Zirkusgruppe ihr Spiel auch morgen ausprobieren kann.\n- **Dagegen:** Sie hat dann weniger Zeit zum Üben vor ihrem eigenen Auftritt, und sie war zuerst angemeldet.\n\n**Entscheidung:** Ich würde tauschen, weil die Theatergruppe die Probe nicht nachholen kann, die Zirkusgruppe aber noch einen Ersatztermin hat. Anders würde ich entscheiden, wenn der Auftritt der Zirkusgruppe so bald wäre, dass ihr ohne die heutige Pause keine ausreichende Übungszeit mehr bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst, du hast alle vier Teile selbstständig und richtig bearbeitet. **„Einen Rollenkonflikt untersuchen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Rollen und Konflikt:** Du hast klar getrennt, wer was warum erwartet, und erkannt, dass der Konflikt an der einen Kiste liegt, nicht an verschiedenen Orten.\n- **Tausch:** Richtig erschlossen, dass vorher beide Gruppen zugestimmt haben müssen. Damit hast du auch den Punkt mit dem Einverständnis umgesetzt, den ich bei Mira ergänzt hatte.\n- **Entscheidung:** Du hast beide Seiten abgewogen und eine sinnvolle Bedingung genannt, unter der du anders entscheiden würdest.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach geht es mit „Den Wandel von Rollenbildern erklären“ weiter.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum Rollenkonflikt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b96d30e-8289-5429-b785-fdeb56834f77",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. „Einen Rollenkonflikt untersuchen“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir danach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_powi_market_social_policy",
+      "practiceScopeId": "c91bd743-5a54-55ae-a0eb-b531b53ab18f",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 19,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Wandel von Rollenbildern erklären\n\nEs geht um die Frage: **Wer soll nach der Arbeit kochen?** Eine Zeitung in Bonn bittet Ehepaare um Rat für ein Paar, das bald heiratet. Die beiden Antworten sind erfunden.\n\n> **Brief von 1965:** „Der Mann sollte genug für beide verdienen. Seine Frau sollte den Haushalt führen. Wenn sie daneben Zeit hat, kann sie auch Geld verdienen.“\n\n> **Brief von 2026:** „Beide sollten überlegen, wie viel sie im Beruf arbeiten wollen. Wer früher nach Hause kommt, könnte kochen. Bei uns ist das meist mein Mann.“\n\nEin **Rollenbild** ist eine Vorstellung davon, wie sich Menschen in einer bestimmten Rolle verhalten sollen.\n\n**Deine erste Aufgabe:**\n1. Vergleiche, was die beiden Briefe von Frauen und Männern beim **Geldverdienen** und bei der **Hausarbeit** erwarten.\n2. Was könnte zu diesem Wandel beigetragen haben? Eine erste Vermutung reicht.\n\nWenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Vergleich:**\n- **Geldverdienen:** 1965 soll vor allem der Mann verdienen, und zwar genug für beide. Die Frau „kann“ nur dazuverdienen, wenn sie Zeit hat. 2026 sollen beide überlegen, wie viel sie arbeiten wollen, ohne feste Vorgabe nach Geschlecht.\n- **Hausarbeit:** 1965 ist klar die Frau zuständig. 2026 hängt es davon ab, wer früher zu Hause ist, und im Beispiel kocht meist der Mann.\n\n2. **Vermutung:** Ich denke, Frauen haben heute oft bessere Schul- und Berufsabschlüsse und verdienen deshalb häufiger selbst Geld. Außerdem haben sich die Gesetze zur Gleichberechtigung geändert, und die Frauenbewegung hat die alten Vorstellungen kritisiert.",
+   "coach": [
+    "Dein Vergleich stimmt: Du stellst für beide Zeiten dieselben Aufgaben gegenüber, und das „kann“ im Brief von 1965 zeigt gut, dass das Geldverdienen der Frau dort nur nebenbei vorkommt. Auch Bildung und Frauenbewegung sind plausible Gründe.\n\nJetzt schauen wir genauer auf **Gesetze und Gewohnheiten**. Dazu bekommst du zwei Informationen.\n\n**A: § 1356 des Bürgerlichen Gesetzbuchs (gekürzt)**\n- **Fassung von 1965:** „Die Frau führt den Haushalt in eigener Verantwortung. Sie ist berechtigt, erwerbstätig zu sein, soweit dies mit ihren Pflichten in Ehe und Familie vereinbar ist.“\n- **Seit 1. Juli 1977:** „Die Ehegatten regeln die Haushaltsführung im gegenseitigen Einvernehmen. […] Beide Ehegatten sind berechtigt, erwerbstätig zu sein.“\n\n**B: Ein erfundenes Beispiel**\nIn Familie Yilmaz kocht seit Jahren meistens der Vater, weil er früher von der Arbeit kommt. Die Kinder kennen es nicht anders und helfen ihm dabei.\n\n**Deine Aufgabe:**\n1. Erkläre mit A, wie die Gesetzesänderung dazu beitragen konnte, dass sich die Erwartungen an Frauen **und** Männer ändern.\n2. Erkläre mit B, wie eine Gewohnheit Erwartungen verändern kann.\n3. Jemand behauptet: „Seit 1977 schreibt das Gesetz vor, dass Männer die Hälfte der Hausarbeit machen.“ Stimmt das? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie die Gesetzesänderung die Erwartungen ändern konnte**\n- **Frauen:** 1965 sollte die Frau den Haushalt führen und durfte nur arbeiten, soweit das mit ihren Pflichten in der Familie vereinbar war. Seit 1977 dürfen beide erwerbstätig sein, und diese Einschränkung nur für die Frau steht nicht mehr da. Dadurch konnte es normaler werden, dass eine Frau einen Beruf hat und sich dafür nicht rechtfertigen muss.\n- **Männer:** Früher kamen sie beim Haushalt im Paragrafen gar nicht vor. Seit 1977 regeln beide die Haushaltsführung gemeinsam. Der Mann kann also nicht mehr einfach davon ausgehen, dass das nur Sache der Frau ist, sondern muss mit ihr darüber reden.\n\n**2. Wie eine Gewohnheit Erwartungen verändern kann**\nBei Familie Yilmaz kocht meistens der Vater, weil er früher zu Hause ist. Die Kinder erleben das jeden Tag und finden es normal. Weil sie mithelfen, lernen sie es auch selbst. Später erwarten sie vielleicht eher, dass auch Männer kochen. Eine einzelne Familie verändert aber noch nicht die ganze Gesellschaft. Das passiert erst, wenn viele es so machen und andere es sehen.\n\n**3. Stimmt die Behauptung?**\nNein. Im Gesetz steht, dass die Ehegatten den Haushalt „im gegenseitigen Einvernehmen“ regeln, also so, wie sich beide einigen. Von einer Hälfte steht dort nichts. Ein Paar darf auch vereinbaren, dass die Frau oder der Mann fast alles macht. Das Gesetz gibt beiden das Mitentscheiden, aber keine feste Aufteilung vor. Deshalb kann es im Alltag trotzdem ungleich bleiben.",
+   "coach": [
+    "Stark erklärt! **„Den Wandel von Rollenbildern erklären“ hast du damit gemeistert, und es ist gespeichert.**\n\n- **Vergleich:** Du hast beim Geldverdienen und bei der Hausarbeit für beide Zeiten gegenübergestellt, was erwartet wurde.\n- **Gesetz:** Du hast für Frauen *und* Männer erklärt, was sich geändert hat: Die Einschränkung nur für die Frau fiel weg, und der Haushalt wurde eine gemeinsame Entscheidung.\n- **Gewohnheit:** Du hast gezeigt, wie Kinder durch Erleben und Mitmachen etwas als normal lernen. Gut war auch deine Einschränkung, dass eine einzelne Familie noch nicht die Gesellschaft verändert.\n- **Grenze des Gesetzes:** Richtig, es verlangt Einvernehmen und keine Hälfte.\n\nAls Nächstes kommt die Prüfung **„Ein Abend in der Tischlerei am Mühlenweg“** mit 12 Punkten. Du bearbeitest sie allein, ohne Hinweise, und gibst alles auf einmal ab.\n\nIst es okay, wenn wir damit weitermachen, oder hast du erst noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7b6510d-25a0-589d-bfe0-24c3bfd6fc6c",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Abend in der Tischlerei am Mühlenweg\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile (A bis D) allein und schick mir deine Lösung vollständig auf einmal.\n\n---\n\nDie Tischlerei am Mühlenweg in Bonn ist erfunden. Heute Abend stellt Nele, die dort den Beruf der Tischlerin lernt, Gästen einen Schrank vor.\n\n**Vor dem Abend**\n- Als Auszubildende soll Nele auf Wunsch ihrer Meisterin alle, die am Schrank gearbeitet haben, einzeln mit Namen vorstellen. Jede Person soll Anerkennung bekommen.\n- Ihr Freund Ben ist ebenfalls Auszubildender und hat die Türen gebaut. Er möchte vor Publikum ungenannt bleiben. Nach seinem letzten Auftritt haben andere lange über einen Versprecher gesprochen. Nele hat ihm als Freundin zugesagt, seinen Namen wegzulassen.\n- Nele ist auch Sprecherin der Auszubildenden. Die Gruppe bittet sie, genau zu erklären, welche Teile die Auszubildenden selbst gebaut haben. Gäste halten ihre Arbeit oft für die der Meisterin.\n\nBis zum Beginn können alle noch miteinander sprechen.\n\n**Zwei erfundene Stellenanzeigen der Tischlerei**\n\n> **1966:** „Wir bilden junge Männer für den Möbelbau aus. Junge Frauen suchen wir für die Beratung unserer Kundschaft.“\n\n> **2026:** „Ausbildung im Möbelbau oder in der Kundenberatung für Menschen aller Geschlechter. Bei der Probeaufgabe zählt im Möbelbau genaues Messen, in der Beratung gutes Zuhören.“\n\n**Weitere Informationen**\n\nFür die beiden Ausbildungen gilt nach §§ 7, 8 und 11 des Allgemeinen Gleichbehandlungsgesetzes (AGG), vereinfacht gesagt: Die Anzeige darf niemanden wegen des Geschlechts benachteiligen.\n\nBei jährlichen Werkstatttagen erleben Lehrkräfte inzwischen regelmäßig Frauen beim Möbelbau und Männer in der Beratung. Heute empfehlen sie Mädchen wie Jungen beide Ausbildungen.\n\n---\n\n**A.** Ordne Neles drei Rollen jeweils zu, wer was von ihr erwartet und aus welchem Grund. Erkläre, welche zwei Erwartungen sich widersprechen und warum die dritte mit jeder der beiden vereinbar ist. Gib außerdem an, wem Nele bereits etwas versprochen hat.\n\n**B.** Ein Gast meint: „Alle wollen doch, dass die Arbeit der Auszubildenden gewürdigt wird. Nele kann einfach tun, was die Meisterin sagt.“ Prüfe diesen Rat. Entwickle einen konkreten Plan für das Gespräch vor dem Abend und für Neles Vorstellung des Schranks. Wäge einen Grund für deinen Plan gegen einen Einwand ab. Beziehe dich dabei auf einen Wert, etwa Fairness oder Verlässlichkeit. Begründe deine Entscheidung und nenne eine Bedingung, unter der du den Plan ändern würdest.\n\n**C.** Vergleiche die beiden Anzeigen. Für welche Aufgaben spricht die Tischlerei jeweils Frauen an, für welche Männer? Belege den Wandel mit je einer Formulierung aus beiden Anzeigen. Erkläre, ob sich daraus ablesen lässt, wer die Ausbildungsplätze tatsächlich bekam. Nenne außerdem die Fähigkeit, auf die es 2026 bei der Probeaufgabe in der Beratung ankommt.\n\n**D.** Nimm an, die Lehrkräfte haben allein aus der Anzeige von 2026 geschlossen, dass Mädchen und Jungen sich für beide Ausbildungen bewerben können. Was mussten sie dafür der Anzeige entnehmen? Erkläre, wie die gesetzliche Regel für Stellenanzeigen über diese Anzeige zur Empfehlung der Lehrkräfte beigetragen haben könnte. Erkläre auch, wie die Erlebnisse bei den Werkstatttagen die Empfehlung beeinflusst haben könnten. Prüfe damit die Behauptung: „Die neue Anzeige beweist, dass allein das Gesetz die Vorstellungen der Lehrkräfte verändert hat.“ Nenne außerdem eine Frage, die man den Lehrkräften stellen könnte, um mehr über ihre Gründe zu erfahren."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Neles drei Rollen**\n\n| Rolle | Wer erwartet was? | Grund |\n|---|---|---|\n| Auszubildende | Die Meisterin will, dass Nele alle, die am Schrank gearbeitet haben, einzeln mit Namen vorstellt. | Jede Person soll Anerkennung bekommen. |\n| Freundin | Ben will, dass sein Name nicht genannt wird. | Nach seinem letzten Auftritt wurde lange über einen Versprecher geredet. |\n| Sprecherin | Die Azubis wollen, dass sie genau erklärt, welche Teile sie selbst gebaut haben. | Gäste halten ihre Arbeit oft für die der Meisterin. |\n\n- **Widerspruch:** Die Erwartungen der Meisterin und von Ben widersprechen sich. Ben hat die Türen gebaut, also müsste Nele ihn nennen und gleichzeitig nicht nennen.\n- **Die dritte Erwartung:** Sie passt zur Meisterin, weil Nele Namen nennen und dazu die Teile erklären kann. Sie passt auch zu Ben, weil sie sagen kann, dass die Türen von den Azubis stammen, ohne seinen Namen zu nennen.\n- **Versprechen:** Nele hat nur Ben schon etwas zugesagt.\n\n**B. Rat und Plan**\n\nDer Rat ist zu einfach. Dass alle die Arbeit gewürdigt sehen wollen, heißt nicht, dass alle namentlich genannt werden wollen. Wenn Nele nur der Meisterin folgt, bricht sie ihr Versprechen und Ben wird bloßgestellt.\n\n**Gespräch vorher:**\n1. Nele sagt Ben, dass die Meisterin alle nennen möchte. Sie fragt, ob er bei seinem Wunsch bleibt und ob sie den Grund weitersagen darf.\n2. Dann spricht sie mit der Meisterin: Eine Person möchte nicht genannt werden. Den Grund erzählt sie nur, wenn Ben einverstanden ist. Sie schlägt vor, dass die Meisterin ihm persönlich dankt.\n3. Sie sagt der Gruppe, dass sie die Arbeit der Azubis genau erklärt, aber nicht jedes Teil mit einem Namen verbindet. So fällt Ben nicht als Einziger auf.\n\n**Vorstellung:** „Am Schrank haben gearbeitet: … (alle, die einverstanden sind). Die Türen und die anderen Teile, die von Auszubildenden stammen, zeige ich Ihnen jetzt. Diese Arbeit ist nicht von der Meisterin.“ Dabei zeigt sie auf jedes Teil.\n\n**Abwägung (Verlässlichkeit):** Für den Plan spricht, dass Ben sich auf Neles Zusage verlassen können muss. Dagegen spricht, dass es nicht ganz fair ist, wenn alle anderen Anerkennung mit Namen bekommen und er nicht, und dass die Meisterin etwas anderes wollte. Ich entscheide mich trotzdem für den Plan, weil Ben selbst auf die Nennung verzichtet. Seine Arbeit wird weiter gewürdigt, und die Bloßstellung wäre für ihn schlimmer.\n\n**Bedingung für eine Änderung:** Wenn Ben von sich aus sagt, dass er doch genannt werden möchte, zum Beispiel weil er nicht selbst reden muss, nenne ich ihn mit den Türen.\n\n**C. Die Anzeigen**\n\n- **1966:** Männer werden für den Möbelbau angesprochen („junge Männer für den Möbelbau“), Frauen für die Beratung („Junge Frauen suchen wir für die Beratung“).\n- **2026:** Beide Aufgaben stehen allen offen: „Ausbildung im Möbelbau oder in der Kundenberatung für Menschen aller Geschlechter.“\n- **Wer die Plätze bekam:** Das lässt sich daraus nicht ablesen. Eine Anzeige zeigt nur, wen der Betrieb ansprechen wollte, nicht, wer sich beworben hat oder genommen wurde.\n- **Fähigkeit in der Beratung 2026:** gutes Zuhören.\n\n**D. Die Empfehlung der Lehrkräfte**\n\n- **Aus der Anzeige:** Sie mussten entnehmen, dass „Menschen aller Geschlechter“ für beide Ausbildungen gilt, also für den Möbelbau *oder* die Beratung.\n- **Gesetz:** Die Anzeige darf niemanden wegen des Geschlechts benachteiligen. Deshalb könnte die Tischlerei sie offen formuliert haben. Die Lehrkräfte lesen, dass beides allen offensteht, und empfehlen es eher Mädchen wie Jungen.\n- **Werkstatttage:** Dort erleben sie regelmäßig Frauen im Möbelbau und Männer in der Beratung. Das kann alte Vorstellungen verändern, weil sie sehen, dass es funktioniert und normal ist.\n- **Behauptung:** Sie ist nicht bewiesen. Die Anzeige zeigt nur, was 2026 dort steht, aber nicht, warum die Lehrkräfte so denken. Dass man sich bewerben *darf*, ist auch noch nicht dasselbe wie eine Empfehlung. Die Werkstatttage oder andere Erfahrungen können ebenfalls gewirkt haben. Das Gesetz kann ein Grund sein, aber nicht nachweisbar der einzige.\n- **Frage an die Lehrkräfte:** „Was hat Sie dazu gebracht, beide Ausbildungen Mädchen und Jungen zu empfehlen, und haben Sie früher anders geraten?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Rollen und Erwartungen | 3/3 | Du hast alle drei Erwartungen mit Grund zugeordnet, den Widerspruch an den Türen erklärt, die Vereinbarkeit mit beiden gezeigt und das Versprechen an Ben genannt. |\n| **B** Rat und Plan | 3/3 | Du hast den Rat geprüft, einen umsetzbaren Plan entwickelt, Verlässlichkeit gegen Fairness abgewogen und eine klare Bedingung genannt. |\n| **C** Stellenanzeigen | 3/3 | Du hast den Wandel mit beiden Anzeigen belegt, Ansprache und tatsächliche Besetzung getrennt und das gute Zuhören genannt. |\n| **D** Empfehlung der Lehrkräfte | 3/3 | Du hast beide Wege erklärt, über das Gesetz und über die Werkstatttage, begründet, warum die Behauptung nicht bewiesen ist, und eine passende Frage gestellt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Dort wird die Meisterin ausdrücklich um eine Ausnahme gebeten, und der Plan gilt, wenn sie zustimmt. Dein Plan wäre noch stärker, wenn er auch sagt, was Nele tut, falls die Meisterin ablehnt. Als andere Möglichkeit nennt die Lösung, die ganze Gruppe gemeinsam zu würdigen. Dann fällt niemand durch einen fehlenden Namen auf.\n- **D:** Die Lösung ergänzt, dass die Lehrkräfte durch die Werkstatttage stärker darauf achten könnten, was jemand gut kann, statt auf das Geschlecht.\n\nAls Nächstes wäre **„Vorurteil und Diskriminierung unterscheiden“** dran. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "302ef6f8-22e6-584c-88c5-e220bdca13a2",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d44ccc5d-24db-5193-92ca-9dfe5cbc64ad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 18.5
+   }
+  }
+ ]
+}

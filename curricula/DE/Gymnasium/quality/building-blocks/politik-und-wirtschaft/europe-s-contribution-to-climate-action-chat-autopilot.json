@@ -1,0 +1,762 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+ "unitId": "0bade441-4e0b-5719-9dbb-fe3f8d4fab70",
+ "label": "europe-s-contribution-to-climate-action",
+ "title": "Europas Beitrag zum Klimaschutz",
+ "taskId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+ "contentSha256": "sha256:d06d7b7ea16cf902f1eebaccdb8726ba42c3160b6652f6647067ec4a97f5ff86",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendBuild": "c20f471a164b1fea74fb317ce109a2bebbfe63b1",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3299ff0a21f1e620702ce0bf3b585a05f296d9f47b27b7f5b986d690375cfc01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:7c0e021f4b74204ef4bbfb27406751f2b1305dd96bbbd5f87b212e73f39aea7a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b81bee6caddef62b02af4afedf32054ce464f692d2d2d4c44e5f3a4ff608268f",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:9d42c835e9e1bd1e1be7a9f7f7d07d80323648c2cc0f95ce5d17b3e43d96d871",
+    "app/scripts/printBuildingBlocks.ts": "sha256:88ee05ddef600dc5ef117b451f6eef465741c11c9ff3d546d39b3e23a155d0e0",
+    "scripts/claude_course_walk.mjs": "sha256:35f27cb6983ef1a2114a21006499da23ef2a1552e1c940d1f72b23ff4fb62db6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "peace-is-more-than-a-ceasefire",
+   "a-war-and-its-causes",
+   "two-views-of-world-politics",
+   "threats-to-security",
+   "what-international-law-can-achieve",
+   "the-united-nations-in-a-conflict",
+   "the-roles-of-nato-and-the-eu",
+   "germany-s-options-in-a-conflict",
+   "europe-s-contribution-to-climate-action",
+   "who-has-a-say-in-world-politics",
+   "democracy-across-borders"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/politik-und-wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:01880af8cc06ff1a67006f61c1e285b74b84a1b5cd77b0adeff61affb49d928d",
+   "sha256": "sha256:f207329b8042e3cc91a9638eab4848ad47b2d7c904d8f61c8dd2c017741dd484",
+   "bytes": 472666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "b76a024a-55a6-5c77-85cd-b37ef10e5197"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 88,
+   "firstGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+   "chosenBy": "backend",
+   "startedInTurn": 87
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+     "completed": true,
+     "turn": 90,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+     "completed": true,
+     "turn": 94,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 91,
+   "conversation": 17,
+   "stoppedAtGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 92,
+   "newLearningSession": true,
+   "resumedAtGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:adfaa950c048b47282472af0f13084faf30e5663a824574fedb482072670ed73",
+    "rubricRevision": "sha256:8cad13e6267aaf1919a8d6580db8a1a2f599bdd3bbc8fae87d3c73d184206ff3",
+    "fingerprint": "sha256:257c0655b27494a72f381ee67a437db20727808c00ac4c757e7d7b6c488fd538",
+    "passedAt": "2027-01-01T11:41:46.231150Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 95,
+   "taskCoverage": 1,
+   "handedInTurn": 96,
+   "evaluatedInTurn": 96,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 96,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 96,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:adfaa950c048b47282472af0f13084faf30e5663a824574fedb482072670ed73",
+    "rubricRevision": "sha256:8cad13e6267aaf1919a8d6580db8a1a2f599bdd3bbc8fae87d3c73d184206ff3",
+    "fingerprint": "sha256:257c0655b27494a72f381ee67a437db20727808c00ac4c757e7d7b6c488fd538",
+    "passedAt": "2027-01-01T11:41:46.231150Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+   "toTitle": "Akteure der Weltpolitik vergleichen",
+   "to": {
+    "block": "who-has-a-say-in-world-politics",
+    "unitId": "48ec98f9-3c56-5a1e-a18a-c8cfd116ed6c"
+   },
+   "turn": 96,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 87,
+   "goalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 94,
+   "goalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 96,
+   "goalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2027-01-01T11:39:29.937Z",
+   "endedAt": "2027-01-01T11:40:17.721Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2027-01-01T11:40:18.673Z",
+   "endedAt": "2027-01-01T11:41:53.245Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2422c74b-cb02-5e96-bda5-286993b0580f": "Ursachen der weltweiten Umweltbelastung vergleichen",
+  "309b0f14-11d7-503a-b863-cc750d88bffd": "Den Beitrag der EU zum Klimaschutz beurteilen",
+  "c9f00b77-fcc0-5303-ac92-74e1394b038f": "Sauberer Strom an Land und weniger Abgase auf See",
+  "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd": "Akteure der Weltpolitik vergleichen",
+  "28b42814-3005-5352-a491-3c663d9b16d0": "Der Streit um das Kraftwerk von Navir"
+ },
+ "cost": {
+  "coachUsd": 0.5591,
+  "learnerUsd": 0.1324,
+  "totalUsd": 0.6915
+ },
+ "startedAt": "2027-01-01T11:39:29.937Z",
+ "finishedAt": "2027-01-01T11:41:53.245Z",
+ "transcript": [
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Streit, Auslöser, Ziel und Interesse**\n\n- **Streit:** Es geht wohl um die Verteilung der Einnahmen aus dem Wasserkraftwerk. Die Miliz fordert einen Anteil für die Gemeinden am Stausee.\n- **Auslöser:** Die Angriffe hörten mit den Zahlungen auf und begannen nach deren Ende wieder. Das spricht dafür, dass das Ende der Zahlungen die jüngsten Angriffe ausgelöst hat. Bewiesen ist das durch die zeitliche Abfolge aber nicht.\n- **Andere Erklärung für die Pause:** Der Miliz könnten gerade Drohnen oder Motoren gefehlt haben, oder sie hat die Zeit zur Vorbereitung genutzt.\n- **Deutsches Ziel:** Frieden und Schutz der Zivilbevölkerung, hier vor allem, dass die Krankenhäuser Strom haben.\n- **Deutsches Interesse:** Deutsche Betriebe brauchen das Bauteil aus der Fabrik, die ohne Strom nicht liefern kann.\n- **Abkommen:** Deutschland darf vermitteln, muss die Gemeinden aber anhören, *bevor* es eigene Vorschläge macht. Sie müssen den Vorschlägen nach dem Wortlaut nicht zustimmen, haben also kein Veto.\n\n**B. Rechtliche Deckung**\n\n*Juni:*\n- **Art. 42 UN-Charta:** Der Sicherheitsrat hat eine Friedensbedrohung festgestellt, Mittel ohne Waffengewalt für unzureichend erklärt und die bewaffnete Abwehr angreifender Drohnen über dem Kraftwerk bis Ende Juni erlaubt. Orten und Heranführen der Abwehrkräfte gehören unmittelbar zu dieser Abwehr. Das ist gedeckt.\n- **Art. 87a Abs. 2 GG:** Es geht nicht um die Verteidigung Deutschlands, also braucht es eine ausdrückliche Zulassung im Grundgesetz.\n- **Art. 24 Abs. 2 GG:** Nach der Auslegung des Bundesverfassungsgerichts erlaubt er Einsätze im Rahmen und nach den Regeln der UN. Das ist hier der Fall.\n- **Ergebnis:** Die Mitwirkung im Juni ist nach diesen Normen gedeckt, solange sie sich auf die Abwehr über dem Kraftwerk beschränkt. Dazu kommt noch die Zustimmung des Bundestages (siehe C).\n\n*Juli:*\n- Die Zustimmung des Bundestages **reicht nicht**. Das UN-Mandat endet Ende Juni.\n- Damit fehlt die völkerrechtliche Erlaubnis zur Gewalt. Der Einsatz läge auch nicht mehr im Rahmen des Systems, sodass Art. 24 Abs. 2 GG ihn nicht trägt.\n- Nötig ist ein neues oder verlängertes Mandat, das der **UN-Sicherheitsrat** erteilen kann.\n\n**C. Die Behauptung des Abgeordneten**\n\nDie Behauptung ist falsch.\n- Nach § 2 Abs. 1 kommt es nicht darauf an, ob die eigenen Soldaten selbst schießen. Es reicht, dass sie in eine bewaffnete Unternehmung einbezogen sind oder das zu erwarten ist.\n- Die Besatzung ortet während der Angriffe die Drohnen und führt die Abwehrkräfte unmittelbar zu ihnen. Sie ist also Teil der Kampfhandlung, auch wenn sie unbewaffnet ist. Bei den wiederholten Angriffen ist das klar zu erwarten.\n- **Verfahren:** Nach § 1 Abs. 2 ist die Zustimmung nötig. Die Regierung muss den Antrag rechtzeitig vor Beginn übersenden (§ 3 Abs. 1), und der Bundestag muss vor dem Einsatz zustimmen. Da er rechtzeitig beraten kann, gibt es keinen Grund für ein nachträgliches Zustimmen wegen Gefahr im Verzug.\n- **Verkürzen:** Nein. Der Bundestag kann nur zustimmen oder ablehnen, Änderungen sind nicht zulässig (§ 3 Abs. 3). Er könnte ablehnen, und die Regierung könnte dann einen neuen, kürzeren Antrag stellen.\n\n**D. Erfolgsaussichten, Vergleich, Empfehlung**\n\n*Erfolgsaussichten:* Sie sind nur begrenzt. Einzelne Drohnen wurden in den Übungen zuverlässig abgewehrt, bei mehreren gleichzeitig kamen aber einige durch. Gerade so greift die Miliz häufig an. Die Truppe kann Schäden also wahrscheinlich verringern, aber Stromausfälle nicht sicher verhindern.\n\n*Vergleich für die kommenden Wochen:*\n- **Vermittlung:** Sie setzt am Streit um das Geld an, und beide Seiten sind zu Gesprächen bereit. Eine Einigung oder Übergangszahlung könnte die Angriffe stoppen. Sie braucht aber Zeit, die Gemeinden müssen angehört werden, und ein Erfolg ist nicht sicher.\n- **Lieferverbot:** Es könnte auf Dauer den Nachschub an Drohnen und damit die Angriffe verringern, weil die Motoren bisher nur aus der EU kommen. Wegen der Vorräte für mehrere Monate hilft es in den nächsten Wochen aber kaum. Außerdem muss der Rat es erst beschließen, und die Miliz könnte andere Quellen suchen.\n- **Flugzeug:** Es wirkt schnell und begrenzt die Folgen, weil mehr Drohnen gefunden und abgewehrt werden können. Den Streit löst es nicht, und das Mandat endet Ende Juni.\n\n*Empfehlung:* Schwerpunkt **Vermittlung**.\n- **Dafür spricht:** Beide Seiten wollen reden, und die frühere Pause während der Zahlungen deutet darauf hin, dass sich über Geld etwas erreichen lässt.\n- **Dagegen spricht:** Krankenhäuser brauchen sofort Schutz, Gespräche stoppen aber keine Drohne, die heute fliegt. Das Flugzeug könnte schneller helfen.\n- **Ausschlaggebend** ist für mich ein dauerhafter Frieden, weil nur er die Menschen auch über den Juni hinaus schützt. Die Abwehr ist zeitlich begrenzt und bei mehreren Drohnen lückenhaft. Sie wäre als Ergänzung mit Zustimmung des Bundestages trotzdem sinnvoll.\n- **Anders entscheiden würde ich**, wenn die Miliz die Gespräche abbricht. Dann würde ich den Schwerpunkt auf den Beitrag mit dem Flugzeug legen, um die Krankenhäuser zu schützen, und zusätzlich für das Lieferverbot werben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Der Streit um das Kraftwerk von Navir“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Streit und deutsche Rolle | 3 / 3 | Du trennst Vermutung von Beweis, gibst eine andere Erklärung für die Pause, unterscheidest Ziel und Interesse und liest das Abkommen als Anhörungspflicht ohne Veto. |\n| **B** Rechtliche Deckung | 3 / 3 | Art. 42, Art. 87a und Art. 24 greifen sauber ineinander. Für Juli erkennst du, dass die Zustimmung des Bundestages kein ausgelaufenes Mandat ersetzt. |\n| **C** Zustimmungspflicht | 3 / 3 | Du begründest die Einbeziehung mit der Rolle der Besatzung statt mit eigenen Schüssen und erklärst Verfahren und Änderungsverbot richtig. |\n| **D** Abwägung | 3 / 3 | Du nutzt beide Übungsergebnisse, vergleichst alle drei Mittel für die nächsten Wochen, entscheidest nach einem benannten Wert und nennst, wann du anders entscheiden würdest. |\n\n**Zum Vergleich mit der Musterlösung:** Sie lässt auch andere Schwerpunkte gelten. Ein Gedanke darin kommt bei dir nicht vor: Das Lieferverbot könnte trotz der Vorräte schon jetzt wirken, weil die Aussicht auf ausbleibende Motoren die Miliz zu einer Angriffspause bewegen könnte. Das ist keine Lücke in deiner Antwort, aber ein nützliches Argument für ähnliche Aufgaben.\n\nAls Nächstes käme **„Ursachen der weltweiten Umweltbelastung vergleichen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+      "expectedStateVersion": 46,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28b42814-3005-5352-a491-3c663d9b16d0",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 22.7
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ursachen der weltweiten Umweltbelastung vergleichen\n\nIm Modellland Aru verbrauchen die Kraftwerke heute weniger Brennstoff für dieselbe Menge Strom. Trotzdem stößt das Land mehr CO₂ aus als vor zehn Jahren. Auch im Nachbarland Belan ist der Ausstoß gestiegen. **Hat das denselben Grund?**\n\n| Land und Zeitpunkt | Bevölkerung in Millionen | Reales BIP je Kopf in Tausend Euro | Tonnen CO₂ je Tausend Euro BIP |\n|---|---|---|---|\n| Aru früher | 8 | 3 | 1 |\n| Aru heute | 12 | 3 | 0,8 |\n| Belan früher | 8 | 9 | 0,5 |\n| Belan heute | 8 | 12 | 0,4 |\n\nDie Daten sind Modelldaten und erfassen das CO₂ aus der Verbrennung von Brennstoffen zur Energiegewinnung. Die drei Spalten stehen für drei Einflüsse:\n\n- **Bevölkerung:** Wie viele Menschen leben im Land?\n- **BIP je Kopf:** Wie groß ist der materielle Wohlstand pro Person?\n- **CO₂ je Tausend Euro BIP:** Wie viel Ausstoß ist mit derselben Wirtschaftsleistung verbunden? Das hängt unter anderem von der Technik ab.\n\nMultiplizierst du die drei Werte einer Zeile, erhältst du den Gesamtausstoß in Millionen Tonnen CO₂.\n\n**Was meinst du: Warum steigt der Ausstoß in Aru, und warum in Belan?** Eine erste Vermutung mit einer kurzen Rechnung genügt. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Land. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es sind verschiedene Gründe: In Aru liegt es am Bevölkerungswachstum (8 auf 12 Mio., BIP je Kopf bleibt gleich), in Belan am höheren Wohlstand pro Person (9 auf 12), und die bessere Technik gleicht das jeweils nicht aus.\n\nRechnung: Aru 8 · 3 · 1 = 24 und 12 · 3 · 0,8 = 28,8 Mio. t (+4,8). Belan 8 · 9 · 0,5 = 36 und 8 · 12 · 0,4 = 38,4 Mio. t (+2,4).",
+   "coach": [
+    "**Richtig, beides stimmt, die Erklärung und die Rechnung.** In Aru treibt das Bevölkerungswachstum den Ausstoß, in Belan der gestiegene Wohlstand pro Person. In beiden Ländern sinkt zwar das CO₂ je Tausend Euro BIP, aber nicht stark genug, um den Anstieg auszugleichen. Du hast dabei gut getrennt, was sich ändert und was gleich bleibt.\n\nZum Lernziel fehlt noch, **warum starkes Bevölkerungswachstum Entwicklung und Umweltschutz zugleich erschweren kann**. Das probierst du an einem neuen Fall aus, diesmal geht es um neu gewonnene Rohstoffe wie Sand, Kies und Metalle.\n\n| Modellland Ila | Bevölkerung in Millionen | Reales BIP je Kopf in Tausend Euro | Tonnen neuer Rohstoffe je Tausend Euro BIP |\n|---|---|---|---|\n| früher (vor zwölf Jahren) | 16 | 5 | 0,6 |\n| heute | 20 | 6 | unbekannt |\n\nIla verbraucht heute insgesamt **genauso viele** neue Rohstoffe wie früher. Die Bauwirtschaft setzt inzwischen große Mengen alter Bauteile wieder ein.\n\nIn Ila fehlen Wohnungen. Um alte Bauteile sicher wiederzuverwenden, müssen Betriebe sie prüfen und aufarbeiten, und dafür brauchen sie teure Maschinen. Der Staat kann mit seinem Geld **entweder** den Kauf dieser Maschinen bezuschussen **oder** sofort zusätzliche Wohnungen aus neuen Baustoffen errichten.\n\n1. Wie hoch wäre Ilas heutiger Gesamtverbrauch, wenn je Tausend Euro BIP noch so viel verbraucht würde wie früher?\n2. Erkläre, warum das Bevölkerungswachstum die Entscheidung über das Geld erschwert. Nenne für **jede** der beiden Verwendungen einen Vorteil und eine mögliche Folge für das jeweils andere Ziel, also für Entwicklung oder Umweltschutz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verbrauch mit dem alten Wert**\n20 Mio. · 5 bzw. heute 6 Tausend Euro · 0,6 t: 20 · 6 · 0,6 = **72 Mio. t**.\nZum Vergleich: Früher waren es 16 · 5 · 0,6 = 48 Mio. t, und so viel ist es auch heute. Also liegt der heutige Wert bei 48 : (20 · 6) = 0,4 t je Tausend Euro. Durch den geringeren Verbrauch je Euro werden 24 Mio. t eingespart, und das gleicht Bevölkerungs- und Wohlstandswachstum gerade aus.\n\n**2. Warum das Bevölkerungswachstum die Entscheidung erschwert**\nDie Bevölkerung wächst von 16 auf 20 Mio., also um ein Viertel. Dadurch brauchen mehr Menschen jetzt eine Wohnung, und bei gleichem Verbrauch je Euro würde auch der Rohstoffverbrauch steigen. Beides ist also gleichzeitig dringend, aber das Geld kann nur einmal ausgegeben werden.\n\n- **Maschinen bezuschussen:** Der Vorteil ist, dass mehr alte Bauteile wiederverwendet werden und man weniger neuen Sand, Kies und Metall braucht. Die Folge für die Entwicklung: Die Wohnungen entstehen erst später, sodass Familien länger beengt oder teuer wohnen, was z. B. Gesundheit und Bildung schaden kann.\n- **Sofort neu bauen:** Der Vorteil ist, dass schnell mehr Menschen eine Wohnung haben. Die Folge für die Umwelt: Es werden mehr neue Rohstoffe abgebaut, was Landschaften und Gewässer belastet. Der Gesamtverbrauch würde dann vermutlich über die 48 Mio. t steigen.",
+   "coach": [
+    "**Sehr gut gelöst.**\n\n- **Rechnung:** 72 Mio. t stimmt. Du hast außerdem selbst den heutigen Wert von 0,4 t je Tausend Euro erschlossen und die 24 Mio. t Differenz bestimmt.\n- **Dilemma:** Du hast klar gezeigt, dass mehr Menschen jetzt Wohnungen brauchen, das Geld aber nur einmal ausgegeben werden kann. Für beide Wege hast du den Vorteil und die Folge für das andere Ziel genannt.\n\nEin Tipp für die Klausur: Die 24 Mio. t sind zunächst nur ein **rechnerischer** Minderverbrauch. Die Zahlen allein zeigen nicht, wie viel davon auf die Wiederverwendung alter Bauteile zurückgeht. Auch andere Bauweisen oder ein Wandel der Wirtschaft könnten dazu beitragen.\n\nAus meiner Sicht beherrschst du das Lernziel **„Ursachen der weltweiten Umweltbelastung vergleichen“**, und es ist gespeichert.\n\nAls Nächstes käme **„Den Beitrag der EU zum Klimaschutz beurteilen“**. Ist es okay, damit weiterzumachen, oder möchtest du erst noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2422c74b-cb02-5e96-bda5-286993b0580f",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein heutiges Lernziel zur weltweiten Umweltbelastung ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Mach’s gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Beitrag der EU zum Klimaschutz beurteilen\n\nStell dir eine erfundene Klimakonferenz zum Thema Strom vor. Weltweit sollen im Zieljahr **46 Millionen Tonnen CO₂** weniger ausgestoßen werden als ohne neue Maßnahmen. Nun soll die EU sagen, was sie beiträgt.\n\nZwei Mitgliedstaaten sind sich nicht einig:\n\n- **Westtal:** Viele Arbeitsplätze hängen am Kohlebergbau.\n- **Seeburg:** Viele Betriebe bauen Windräder.\n\nDie EU kann drei Dinge einbringen: **eigene Regeln**, **Zuschüsse** an ärmere Staaten und eine **gemeinsame Position** aller Mitglieder.\n\n**Dein erster Gedanke:** Warum könnten sich Westtal und Seeburg schwer einigen, selbst wenn beide das Klimaziel unterstützen? Und was meinst du: Kann die EU allein genug erreichen?\n\nDu musst noch nichts sicher wissen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Gedanke: Westtal hätte wegen des Kohlebergbaus vermutlich höhere Kosten und Angst um Arbeitsplätze, während Seeburg mit seinen Windradfirmen eher profitiert, deshalb streiten sie wohl darüber, wie schnell es gehen soll und wer wie viel zahlt. Allein kann die EU meiner Meinung nach nicht genug erreichen, weil sie nur einen Teil des weltweiten CO₂ ausstößt und andere Staaten mitmachen müssen.",
+   "coach": [
+    "Das trifft den Kern. Beide können dasselbe Ziel wollen und trotzdem über **Tempo und Kostenverteilung** streiten, weil sich Kosten und Chancen unterschiedlich verteilen. Hilfen, etwa für Umschulungen, könnten eine Einigung erleichtern.\n\nAuch beim zweiten Punkt hast du recht: Allein reicht es nicht. „Nicht allein genug“ heißt aber nicht „machtlos“. Mit Geld und einem gemeinsamen Angebot kann die EU auch außerhalb ihrer Grenzen etwas bewegen. Wie weit das reicht, beurteilst du jetzt an einem neuen Fall.\n\n### Geld für die Kühlung von Lebensmitteln\n\nBei einer erfundenen Klimakonferenz verhandeln Staaten über Kühlhäuser für Lebensmittel. Alte Kühlanlagen brauchen viel Strom. Aus den Anlagen können Kühlmittel entweichen. Diese Stoffe dienen zum Kühlen und können das Klima erwärmen. Viele ärmere Staaten können neue Anlagen kaum bezahlen.\n\nDas verhandelte Ziel sind jährlich **16 Milliarden Euro an öffentlichen Zuschüssen** für neue Kühlanlagen in diesen Ländern. Öffentlich heißt hier, dass das Geld von Staaten oder der EU stammt. Alle Zahlen sind Modelldaten.\n\n- An öffentlichen Zuschüssen bieten die EU jährlich 3 Milliarden Euro und andere Staaten zusammen 11 Milliarden Euro an.\n- Die EU verspricht privaten Banken, einen Teil ihrer Verluste zu übernehmen, falls Betriebe ihre Kredite nicht zurückzahlen. Wegen dieser Garantie bieten die Banken jährlich weitere 4 Milliarden Euro als Kredite an. Die Betriebe müssen sie zurückzahlen.\n- Innerhalb der EU sollen neue Kühlanlagen künftig nur noch besonders klimaverträgliche Kühlmittel verwenden. Im Mitgliedstaat **Lindau** stellen viele Betriebe solche Anlagen schon her. Im Mitgliedstaat **Rotfeld** brauchen die Hersteller mehrere Jahre, um ihre Produktion umzustellen. Ein sofortiger Wechsel könnte dort viele Arbeitsplätze gefährden.\n\nAm Ende steht im Entwurf der Konferenz: „Alle beteiligten Staaten sollen besonders klimaverträgliche Kühlmittel zum selben Termin einführen. Für die Umstellung erhalten die Hersteller mehrere Jahre Zeit.“ Die EU hatte diese Forderung gemeinsam vertreten. Auch andere Staaten hatten sie schon vor der Konferenz erhoben.\n\n**a)** Erkläre, wie die geplante eigene EU-Regel dem Klima helfen kann und weshalb die beiden Regierungen unterschiedliche Termine bevorzugen könnten.\n\n**b)** Eine Delegierte sagt: „Mit den Krediten haben wir das Finanzierungsziel sogar übertroffen.“ Prüfe ihre Rechnung am Wortlaut des Ziels. Erkläre, wozu die Garantie trotzdem beitragen kann.\n\n**c)** Schließe vom Entwurf auf die Verhandlung zurück. Welches Interesse jeder der beiden Regierungen könnte die gemeinsame Forderung berücksichtigen? Prüfe, ob der Entwurf beweist, dass die EU die übrigen Staaten überzeugt hat.\n\n**d)** Beurteile, wie weit die EU zur Finanzierung und zum eigentlichen Klimaschutz beiträgt. Wäge einen Grund für eine günstige Einschätzung gegen einen Einwand ab. Nenne eine zusätzliche Angabe, mit der du die tatsächliche Klimawirkung besser einschätzen könntest.\n\nStichpunkte oder kurze Sätze reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Regel hilft dem Klima, weil neue Anlagen in der EU dann nur noch Kühlmittel nutzen, die das Klima weniger erwärmen. Wenn etwas entweicht, ist der Schaden also kleiner. Das wirkt aber nur bei neuen Anlagen, alte laufen erst mal weiter.\nLindau will vermutlich einen frühen Termin, weil seine Betriebe solche Anlagen schon bauen und dann mehr verkaufen können. Rotfeld will einen späteren, weil die Hersteller Jahre zum Umstellen brauchen und sonst Arbeitsplätze gefährdet sind.\n\n**b)** Rechnung der Delegierten: 3 + 11 + 4 = 18 Mrd. €, also scheinbar 2 Mrd. über dem Ziel. Das Ziel verlangt aber **öffentliche Zuschüsse**. Das sind nur 3 + 11 = 14 Mrd. €, also **fehlen 2 Mrd. € pro Jahr**. Die 4 Mrd. sind private Kredite und müssen zurückgezahlt werden.\nDie Garantie kann trotzdem helfen: Die Banken haben weniger Risiko und geben deshalb Kredite, mit denen zusätzliche Anlagen gekauft werden können.\n\n**c)** Der gemeinsame Termin kann im Interesse von Lindau sein, weil dann überall klimaverträgliche Anlagen gebraucht werden und der Absatzmarkt größer wird. Die mehrjährige Frist berücksichtigt Rotfeld, weil die Hersteller Zeit zum Umstellen haben. Dass alle zum selben Termin wechseln, hilft Rotfeld auch gegen Konkurrenz, die sonst länger die alten Mittel nutzen dürfte.\nDer Entwurf beweist nicht, dass die EU die anderen überzeugt hat, denn andere Staaten haben das schon vorher gefordert. Er zeigt nur, dass ihre Position mit dem Ergebnis übereinstimmt. Außerdem ist es erst ein Entwurf.\n\n**d)** Finanzierung: Die EU gibt 3 von 16 Mrd. €, das sind 3 : 16 ≈ 19 % des Ziels (von den zugesagten 14 Mrd. etwa 21 %). Dazu kommt die Garantie.\nKlimaschutz: Dafür spricht, dass die EU eine eigene verbindlichere Regel plant und ärmeren Staaten beim Bezahlen hilft. Dagegen spricht, dass noch 2 Mrd. € fehlen und bisher nur Angebote, Pläne und ein Entwurf da sind. Wegen der langen Frist kommt die Wirkung auch erst später.\nMein Urteil: Die EU leistet einen spürbaren, aber begrenzten Beitrag. Ob er wirklich viel fürs Klima bringt, kann man noch nicht sagen.\nZusätzliche Angabe: Wie viele Tonnen CO₂-Äquivalente werden durch die neuen Anlagen (Strom und Kühlmittel zusammen) pro Jahr eingespart, verglichen damit, was ohne die Maßnahmen passiert wäre?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Den Beitrag der EU zum Klimaschutz beurteilen“ sitzt und ist als gemeistert gespeichert.**\n\n- **a)** Du hast Klimawirkung und Interessen klar verbunden und richtig eingeschränkt, dass die Regel nur neue Anlagen erfasst.\n- **b)** Genau: Die öffentlichen Zuschüsse betragen 14 Milliarden Euro, es fehlen also 2 Milliarden. Kredite zählen für dieses Ziel nicht mit.\n- **c)** Besonders gut ist der Gedanke, dass ein gemeinsamer Termin Rotfeld auch vor Konkurrenz mit den alten Kühlmitteln schützt. Dein Schluss zum Einfluss der EU ist richtig vorsichtig.\n- **d)** Du hast abgewogen, ein begründetes Urteil gefällt und eine passende fehlende Angabe genannt.\n\n**Ein Tipp zum Verfeinern:** Bei der Garantie kannst du fragen, ob die Banken einen Teil der Kredite auch ohne sie vergeben hätten. Nur was *durch* die Garantie hinzukommt, ist ihr Beitrag.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Sauberer Strom an Land und weniger Abgase auf See“** (12 Punkte). Du bearbeitest sie ohne Hilfen und gibst alles auf einmal ab.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "309b0f14-11d7-503a-b863-cc750d88bffd",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sauberer Strom an Land und weniger Abgase auf See\n\nDies ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **auf einmal** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n### Material zur Klimakonferenz\n\nAlle Angaben stammen aus einer erfundenen Verhandlung und sind Modelldaten.\n\nDrei Länder außerhalb der EU berichten über ihren jährlichen energiebedingten CO₂-Ausstoß an Land. Die Werte zeigen die Entwicklung über fünfzehn Jahre, jeweils von früher zu heute. Die Veränderungen der letzten Spalte beruhen im Modell auf besserer Technik.\n\n| Land | Bevölkerung in Millionen | Reales BIP je Kopf in Tausend Euro | Tonnen CO₂ je Tausend Euro BIP |\n|---|---|---|---|\n| Ranu | 12 → 18 | 4 → 4 | 1 → 0,75 |\n| Selo | 12 → 12 | 8 → 10 | 0,5 → 0,5 |\n| Tavin | 12 → 12 | 15 → 15 | 0,5 → 0,4 |\n\nFrüher hatten drei Viertel der Bevölkerung Ranus Strom, heute sind es 12 Millionen Menschen. Das verfügbare Geld reicht entweder für Dieselstrom für weitere 1,5 Millionen Menschen oder für Solarstrom für weitere 0,9 Millionen. Nur Diesel erhöht im Modell den Ausstoß.\n\n### Verhandlung über Frachtschiffe\n\nWeltweit sollen Frachtschiffe im Zieljahr gegenüber einer Entwicklung ohne neue Maßnahmen **30 Millionen Tonnen CO₂** einsparen. Verhandelt wird über eine Abgabe auf herkömmlichen Schiffstreibstoff. Sie verteuert jede verbrauchte Tonne.\n\nZwei erfundene EU-Mitgliedstaaten streiten. **Hafenau** fordert eine hohe Abgabe. Seine Werften können sofort sparsame Schiffsantriebe liefern. **Küstenfeld** fordert eine niedrige Abgabe. Dort beschäftigen Betriebe, die herkömmlichen Schiffstreibstoff herstellen, viele Menschen.\n\nFür das Zieljahr gelten folgende Schätzungen in Millionen Tonnen CO₂:\n\n- Eine eigene EU-Regel verlangt in EU-Häfen Strom vom Land statt laufender Schiffsmotoren. Das spart beim Liegen im Hafen 7.\n- EU-Zuschüsse ermöglichen anderen Ländern den Umbau von Schiffsantrieben. Das spart auf See 5.\n- Mit der hohen weltweiten Abgabe beträgt die gesamte Einsparung auf See 23. Darin sind die geförderten Umbauten enthalten.\n\nMehrere weitere Staaten wollen der hohen Abgabe nur zustimmen, wenn die EU sie gemeinsam unterstützt und die Zuschüsse zusagt. Andere Staaten haben sich noch nicht entschieden.\n\n---\n\n### Aufgaben\n\n**A.** Berechne für jedes der drei Länder den früheren und den heutigen Jahresausstoß an Land. Vergleiche die Ursachen der Veränderungen. Zeige für Ranu zusätzlich mit einer Rechnung, wie sich das Bevölkerungswachstum ohne bessere Technik ausgewirkt hätte. Bestimme zum Schluss, wie sich der gemeinsame Jahresausstoß der drei Länder verändert hat.\n\n**B.** Die Regierung Ranus meldet: „Wir versorgen mehr Menschen mit Strom als früher. Trotzdem ist der Anteil der Menschen mit Strom gesunken.“ Prüfe die Meldung. Ermittle rückwärts, wie viele Menschen heute zusätzlich Strom bekommen müssten, um den früheren Anteil wieder zu erreichen. Warum muss Ranu allein wegen der Bevölkerungsentwicklung mehr Menschen mit Strom versorgen, um seinen früheren Anteil zu halten, Selo aber nicht? Erkläre mit diesem Vergleich und den beiden Möglichkeiten der Stromversorgung, weshalb das Bevölkerungswachstum in Ranu Entwicklung und Umweltschutz zugleich erschwert.\n\n**C.** Erkläre für Hafenau und Küstenfeld jeweils in einer Wirkungskette, wie die hohe Abgabe die Nachfrage nach den Erzeugnissen ihrer Betriebe und damit die Beschäftigung verändern könnte. Begründe daraus, warum eine gemeinsame Position der EU schwierig ist, selbst wenn beide Regierungen das weltweite Klimaziel unterstützen. Nenne eine konkrete Hilfe, die Küstenfeld die Zustimmung zur hohen Abgabe erleichtern könnte.\n\n**D.** Eine Verhandlungsleiterin sagt: „Kommt die hohe Abgabe zustande, erreicht die EU mit ihren eigenen Maßnahmen das Weltziel sogar mehr als vollständig.“ Prüfe die Aussage rechnerisch. Beurteile dann, wie groß der Beitrag der EU zum Weltziel ist. Wäge dazu zwei Gründe gegeneinander ab, einen für einen erheblichen Beitrag und einen für dessen Begrenzung. Beziehe die eigene Regel, die Zuschüsse und die gemeinsame Position ein. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine noch offene Bedingung für das Erreichen des Ziels."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Jahresausstoß an Land**\n\nRechnung: Bevölkerung × BIP je Kopf × CO₂ je Tausend Euro (Ergebnis in Mio. t)\n\n| Land | früher | heute | Veränderung | Ursache |\n|---|---|---|---|---|\n| Ranu | 12 · 4 · 1 = 48 | 18 · 4 · 0,75 = 54 | +6 | mehr Menschen, teils durch bessere Technik ausgeglichen |\n| Selo | 12 · 8 · 0,5 = 48 | 12 · 10 · 0,5 = 60 | +12 | höheres BIP je Kopf |\n| Tavin | 12 · 15 · 0,5 = 90 | 12 · 15 · 0,4 = 72 | −18 | bessere Technik |\n\nRanu ohne bessere Technik: 18 · 4 · 1 = 72. Das Bevölkerungswachstum allein hätte also +24 gebracht, die Technik spart 72 − 54 = 18, übrig bleiben +6.\n\nZusammen: früher 48 + 48 + 90 = 186, heute 54 + 60 + 72 = 186. Der gemeinsame Ausstoß ist **unverändert**.\n\n**B. Strom in Ranu**\n\nFrüher: ¾ von 12 Mio. = 9 Mio. (75 %). Heute: 12 von 18 Mio. = 66,7 %. Die Meldung stimmt also: 3 Mio. mehr Menschen haben Strom, aber der Anteil ist gesunken.\n\nFür 75 % bräuchte man 0,75 · 18 = 13,5 Mio., also **1,5 Mio. zusätzlich**.\n\nRanu ist von 12 auf 18 Mio. gewachsen. Um den Anteil zu halten, müssen daher 13,5 statt 9 Mio. versorgt werden, also 4,5 Mio. mehr. Selo hat weiter 12 Mio. Einwohner, dort reicht dieselbe Zahl Versorgter für denselben Anteil.\n\nMit Diesel erreicht Ranu 13,5 Mio. (75 %), stößt aber mehr CO₂ aus. Mit Solar sind es nur 12,9 Mio. (ca. 71,7 %), ohne zusätzlichen Ausstoß, aber 0,6 Mio. fehlen zum früheren Anteil. Weil das Geld begrenzt ist und immer mehr Menschen Strom brauchen, geht mehr Entwicklung hier auf Kosten der Umwelt und umgekehrt.\n\n**C. Hafenau und Küstenfeld**\n\n- Hafenau: hohe Abgabe → Treibstoff wird teurer → Reedereien wollen Verbrauch sparen → mehr Nachfrage nach sparsamen Antrieben → mehr Aufträge für die Werften → Arbeitsplätze werden gesichert oder entstehen.\n- Küstenfeld: hohe Abgabe → Treibstoff wird teurer → Reedereien verbrauchen weniger oder steigen um → weniger Nachfrage nach herkömmlichem Treibstoff → weniger Produktion → Arbeitsplätze sind gefährdet.\n\nBeide können das Klimaziel wollen, aber Nutzen und Kosten sind ungleich verteilt. Deshalb streiten sie über die Höhe der Abgabe, und eine gemeinsame Position wird schwierig.\n\nHilfe für Küstenfeld: EU-Geld für die Umschulung der Beschäftigten und für die Umstellung der Betriebe auf klimaverträglichere Treibstoffe.\n\n**D. Beitrag der EU**\n\nDie 5 aus den geförderten Umbauten stecken schon in den 23. Richtig ist also: 7 + 23 = **30**. Das Ziel wird genau erreicht, nicht mehr als vollständig. 7 + 5 + 23 = 35 wäre doppelt gezählt. Außerdem ist die Abgabe weltweit und keine eigene Maßnahme der EU. Eigene Regel und Zuschüsse bringen nur 7 + 5 = 12, das sind 12 : 30 = **40 %**. Die Aussage ist falsch.\n\nFür einen erheblichen Beitrag: Die EU bewirkt mit Regel und Zuschüssen 40 % des Ziels. Mit ihrer gemeinsamen Position und den zugesagten Zuschüssen kann sie außerdem mehrere Staaten für die hohe Abgabe gewinnen.\n\nFür die Begrenzung: Die übrigen 18 (60 %) hängen an der Abgabe, die die EU nicht allein beschließen kann. Auch ihre gemeinsame Position ist wegen des Streits noch nicht sicher.\n\nUrteil: Der Beitrag ist erheblich, aber allein nicht ausreichend. Für das Erreichen des Ziels wiegt die Begrenzung schwerer, weil der größere Teil von der Zustimmung anderer abhängt. Die 18 darf man aber auch nicht ganz ohne die EU sehen, weil ihre Unterstützung für manche Staaten Bedingung ist.\n\nOffene Bedingung: Genug der noch unentschiedenen Staaten müssen der hohen Abgabe zustimmen, damit sie weltweit zustande kommt. Die Zahlen sind außerdem nur Schätzungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung ist die Prüfung damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Ausstoß | 3 / 3 | Alle Werte stimmen. Du hast die drei Ursachen getrennt, mit 72 Mio. t den Technikeffekt gezeigt und die gleichbleibende Summe von 186 Mio. t genannt. |\n| **B** Strom | 3 / 3 | Anzahl und Anteil sind sauber unterschieden, der Vergleich mit Selo passt, und Diesel und Solar hast du an beiden Zielen gemessen. |\n| **C** Abgabe | 3 / 3 | Zwei vollständige Wirkungsketten, der Verteilungskonflikt und eine konkrete Hilfe. |\n| **D** EU-Beitrag | 3 / 3 | Du hast die Doppelzählung aufgedeckt, abgewogen und eine offene Bedingung genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **D:** Die Musterlösung gewichtet als Beispiel den Einfluss der EU stärker, du die Begrenzung. Beides zählt, wenn es begründet ist.\n- **C:** Ein zusätzlicher Gedanke: Neue Stellen in Hafenau helfen den Beschäftigten in Küstenfeld nur, wenn sie diese auch übernehmen können. Das spricht etwa für Umschulungen zur Wartung sparsamer Antriebe.\n- **A:** Tavin senkt seinen Ausstoß am stärksten, hat aber trotzdem weiterhin den höchsten der drei Länder.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema **„Akteure der Weltpolitik vergleichen“**.\n\nIst es okay, so weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9f00b77-fcc0-5303-ac92-74e1394b038f",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e83b188-0e9e-5cfb8-6f45-8f9e854f29fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 18.2
+   }
+  }
+ ]
+}
