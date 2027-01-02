@@ -4710,6 +4710,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/e1-06-gewinnschwelle-break-even.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "2fc060cb-6a40-5f27-bba1-7d283ef3ec50",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Alle sparen zugleich — mehr Wohlstand? Der Wirtschaftskreislauf",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/kreislauf-sparen",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-01-wirtschaftskreislauf-sparen.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-01-wirtschaftskreislauf-sparen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Everyone Saves at Once — More Prosperity? The Circular Flow",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/kreislauf-sparen/en",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-01-wirtschaftskreislauf-sparen.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-01-wirtschaftskreislauf-sparen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "b80ac264-d97a-57c2-833f-120fac428096",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Alle Umsätze addieren? Wertschöpfung, nominales und reales BIP",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/bruttoinlandsprodukt",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-02-bruttoinlandsprodukt.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-02-bruttoinlandsprodukt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Add Every Firm's Sales? Value Added, Nominal and Real GDP",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/bruttoinlandsprodukt/en",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-02-bruttoinlandsprodukt.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-02-bruttoinlandsprodukt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kosten für Unbeteiligte? Externe Effekte und Internalisierung",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/externe-effekte",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-03-externe-effekte.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-03-externe-effekte.de.thumb.webp"
+      },
+      "en": {
+        "title": "Costs Paid by Bystanders? Externalities and Internalisation",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/externe-effekte/en",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-03-externe-effekte.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-03-externe-effekte.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Alle wollen das Funkfeuer — keiner zahlt? Öffentliche Güter",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/oeffentliche-gueter",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-04-oeffentliche-gueter.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-04-oeffentliche-gueter.de.thumb.webp"
+      },
+      "en": {
+        "title": "Everyone Wants the Beacon — Nobody Pays? Public Goods",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/oeffentliche-gueter/en",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-04-oeffentliche-gueter.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-04-oeffentliche-gueter.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "a2fa1186-df35-5954-a9a9-e311a55e218f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Top-Zustand, aber keiner glaubt's? Informationsasymmetrie",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/asymmetrische-info",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-05-informationsasymmetrie.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-05-informationsasymmetrie.de.thumb.webp"
+      },
+      "en": {
+        "title": "Top Condition, Yet Nobody Believes It? Asymmetric Information",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/asymmetrische-info/en",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-05-informationsasymmetrie.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-05-informationsasymmetrie.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Auflage, Steuer oder Zertifikate? Umweltpolitik im Vergleich",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/umweltinstrumente",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-06-umweltpolitische-instrumente.de.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-06-umweltpolitische-instrumente.de.thumb.webp"
+      },
+      "en": {
+        "title": "Mandate, Tax, or Permits? Comparing Environmental Policy",
+        "path": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/umweltinstrumente/en",
+        "pdfPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-06-umweltpolitische-instrumente.en.oer.pdf",
+        "thumbPath": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/e2-06-umweltpolitische-instrumente.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -5310,6 +5418,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb",
       "en": "/comics/wirtschaft/e1-entscheidungen-maerkte-betrieb/en"
+    },
+    "coursePaths": {
+      "de": "/comics/wirtschaft",
+      "en": "/comics/wirtschaft/en"
+    }
+  },
+  {
+    "unitId": "economics-e2",
+    "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt",
+      "en": "/comics/wirtschaft/e2-kreislauf-marktversagen-umwelt/en"
     },
     "coursePaths": {
       "de": "/comics/wirtschaft",
