@@ -83,6 +83,12 @@ npm run test:quickstart
   nächsten Mal mit in den Ordner.
 - `app/public/media/quickstart-film/provenance.json` nennt Modell, Stimme, den Tag der
   letzten Aufnahme und die Stelle jedes Satzes in der Tonspur.
+- **Erneuere danach den Eintrag des Films** unter `filmVoices` in
+  `docs/legal/ai-transparency-inventory.json`: Größe und Prüfsumme der Tonspur, Tag der
+  Aufnahme und Tag der Prüfung. Bei einer anderen Stimme ändern sich auch Modell, Stimme
+  und vielleicht die Begründung. Unsere Regel verlangt den Eintrag vor der
+  Veröffentlichung, und ohne ihn schlägt `npm run check:ai-transparency-inventory` in der
+  CI fehl.
 
 ### Aufnahme und Vorschaubilder der README
 

@@ -126,12 +126,24 @@ function mediaPathsBelow(relativeDir, extensions) {
     return []
   }
 
-  return fs.readdirSync(absoluteDir, { withFileTypes: true })
-    .filter((entry) => (
-      entry.isFile() && extensions.has(path.extname(entry.name).toLowerCase())
-    ))
-    .map((entry) => `${relativeDir}/${entry.name}`)
+  return fs.readdirSync(absoluteDir, { recursive: true })
+    .filter((name) => extensions.has(path.extname(name).toLowerCase()))
+    .map((name) => `${relativeDir}/${name}`)
     .sort((left, right) => left.localeCompare(right, 'en'))
+}
+
+function expectAudio(audio) {
+  const filePath = expectFile(audio.path)
+  if (filePath === null) return
+  expectEqual(`${audio.path}.bytes`, fs.statSync(filePath).size, audio.bytes)
+  expectEqual(`${audio.path}.sha256`, sha256(filePath), audio.sha256)
+
+  for (const copyPath of audio.identicalRuntimeCopies ?? []) {
+    const copy = expectFile(copyPath)
+    if (copy !== null && sha256(copy) !== audio.sha256) {
+      failures.push(`${copyPath}: does not match ${audio.path}`)
+    }
+  }
 }
 
 function hasC2paStructure(filePath) {
@@ -312,19 +324,7 @@ if (whitepaperSourceFiles.length > 0) {
   }
 }
 
-for (const audio of inventory.artifactClasses.podcastAudio.files) {
-  const filePath = expectFile(audio.path)
-  if (filePath === null) continue
-  expectEqual(`${audio.path}.bytes`, fs.statSync(filePath).size, audio.bytes)
-  expectEqual(`${audio.path}.sha256`, sha256(filePath), audio.sha256)
-
-  for (const copyPath of audio.identicalRuntimeCopies ?? []) {
-    const copy = expectFile(copyPath)
-    if (copy !== null && sha256(copy) !== audio.sha256) {
-      failures.push(`${copyPath}: does not match ${audio.path}`)
-    }
-  }
-}
+inventory.artifactClasses.podcastAudio.files.forEach(expectAudio)
 
 const inventoriedFrontendAudio = inventory.artifactClasses.podcastAudio.files
   .map((audio) => audio.path)
@@ -345,6 +345,34 @@ expectEqual(
   'podcastAudio.backendRuntimeFiles',
   mediaPathsBelow('backend/src/main/resources/static/audio', audioExtensions),
   inventoriedBackendAudio,
+)
+
+// Every sound file below app/public/media belongs to a film with an entry. The entry agrees with the record beside the
+// file and carries its review. testAiTransparencyUi.tsx compares the notice with the one that the film shows.
+const films = inventory.artifactClasses.filmVoices.films
+for (const { id, files, provenance, contextualReview } of films) {
+  files.forEach(expectAudio)
+  const recordPath = expectFile(provenance.recordFile)
+  if (recordPath !== null) {
+    const { recorded, narration } = JSON.parse(fs.readFileSync(recordPath, 'utf8'))
+    expectEqual(`filmVoices.${id}.recordedOn`, recorded, provenance.recordedOn)
+    expectEqual(`filmVoices.${id}.model`, narration.model, provenance.model)
+    expectEqual(`filmVoices.${id}.voices`, narration.voices, provenance.voices)
+  }
+  for (const field of ['reviewerRole', 'decision', 'disclosureDe', 'disclosureEn']) {
+    if (!contextualReview[field]) failures.push(`filmVoices.${id}.${field}: missing`)
+  }
+  if (!(contextualReview.reviewedOn >= provenance.recordedOn)) {
+    failures.push(`filmVoices.${id}.reviewedOn: the take of ${provenance.recordedOn} has no later review`)
+  }
+}
+const inventoriedFilmAudio = films.flatMap(({ files }) => files)
+expectEqual(
+  'filmVoices.files',
+  mediaPathsBelow('app/public/media', audioExtensions),
+  inventoriedFilmAudio
+    .map((audio) => audio.path)
+    .sort((left, right) => left.localeCompare(right, 'en')),
 )
 
 // This mode emits a reviewable patch, never writes it or runs during a build.
@@ -408,5 +436,5 @@ console.log(
       )),
   ]).size} other bound runtime images, `
   + `${total(Object.values(cardRecordRows))} localized card records with ${uniqueCardIds.size} card IDs, `
-  + `${inventory.artifactClasses.podcastAudio.files.length} bound audio files.`,
+  + `${inventory.artifactClasses.podcastAudio.files.length + inventoriedFilmAudio.length} bound audio files.`,
 )
