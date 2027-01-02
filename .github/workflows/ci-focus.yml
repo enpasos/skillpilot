@@ -179,7 +179,7 @@ jobs:
           version="$(tr -d '[:space:]' < .corretto-version)"
           jdk="$RUNNER_TEMP/skillpilot-corretto"
           mkdir -p "$jdk"
-          curl -fsSL --retry 2 "https://corretto.aws/downloads/resources/$version/amazon-corretto-$version-linux-x64.tar.gz" -o "$RUNNER_TEMP/corretto.tar.gz"
+          curl -fsSL --retry 5 --retry-all-errors --connect-timeout 20 "https://corretto.aws/downloads/resources/$version/amazon-corretto-$version-linux-x64.tar.gz" -o "$RUNNER_TEMP/corretto.tar.gz"
           tar -xzf "$RUNNER_TEMP/corretto.tar.gz" --strip-components=1 -C "$jdk"
           echo "JAVA_HOME=$jdk" >> "$GITHUB_ENV"
           echo "$jdk/bin" >> "$GITHUB_PATH"
