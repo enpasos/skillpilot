@@ -99,6 +99,8 @@ export const en = {
                 check: "Find SkillPilot Coach, connect it and return here to start.",
                 plugins: "Open plugins in ChatGPT",
                 preparing: "Preparing message …",
+                expired: "Your start message has expired. Start a new learning session here.",
+                restart: "Start a new learning session",
                 send: "Select @SkillPilot Coach in the new chat. Paste the private start message after the mention, replacing any suggested question, then send it.",
                 openChat: "Open ChatGPT",
                 copy: "Copy start message",
