@@ -4,6 +4,7 @@ import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.ai.FocusTopicOffer;
 import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.service.StoredUnitIds;
@@ -1696,7 +1697,14 @@ public class ClaudeV1McpContractAdapter {
                     .map(contextProjector::formatNavigationGoal)
                     .toList();
             response.put("navigationOptions", navigationOptions);
-            String instruction = navigationAvailabilityInstruction(language, !navigationOptions.isEmpty());
+            List<Map<String, Object>> topics = FocusTopicOffer.outline(
+                    coachToolFacade.getFocusTopics(ctx.skillpilotId()), ctx.communicationLocale());
+            if (!topics.isEmpty()) {
+                response.put("focusTopics", topics);
+            }
+            String instruction = topics.isEmpty()
+                    ? navigationAvailabilityInstruction(language, !navigationOptions.isEmpty())
+                    : FocusTopicOffer.instruction(language);
             if (instruction != null) {
                 response.put("instruction", instruction);
             }
@@ -2151,7 +2159,8 @@ public class ClaudeV1McpContractAdapter {
                     boolean freshPublishedOption = projectedOptions.stream()
                             .filter(Objects::nonNull)
                             .map(FrontierGoal::selectionGoalIds)
-                            .anyMatch(goalIds::equals);
+                            .anyMatch(goalIds::equals)
+                            || FocusTopicOffer.publishes(coachToolFacade.getFocusTopics(ctx.skillpilotId()), goalIds);
                     if (!freshPublishedOption) {
                         throw new ToolConflictException(
                                 "The selected focus is no longer an exact freshly published option.");

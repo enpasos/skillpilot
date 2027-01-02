@@ -240,8 +240,10 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         List<String> siblings = children.stream().filter(id -> !id.equals(child)).toList();
         pass(childTargets.subList(0, childTargets.size() - 1));
         assertThat(optionIds()).as("one target of %s is open", child).contains(child).containsAll(siblings);
+        assertThat(topicIds()).contains(child).containsAll(siblings);
         pass(List.of(childTargets.getLast()));
         assertThat(optionIds()).as("every target of %s is passed", child).doesNotContain(child).containsAll(siblings);
+        assertThat(topicIds()).doesNotContain(child).containsAll(siblings);
     }
 
     /**
@@ -320,6 +322,46 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         List<String> bound = before.stream().filter(id -> id.contains(":structure:physics-e")).toList();
         assertThat(bound).hasSizeGreaterThan(5);
         assertThat(phase).containsSubsequence(bound);
+    }
+
+    /**
+     * A learner who names a topic finds it wherever the focus is (2 January 2027): the same read also publishes the units
+     * further below as {@code focusTopics}, the nested outline of the course with no unit twice, and the focus write accepts
+     * one of them directly. An atomic goal is never a topic.
+     */
+    @Test
+    void aNamedTopicIsPublishedFromAnyFocusAndAcceptedByTheFocusWrite() throws Exception {
+        createLearner(MATHEMATICS, "DE-BE", "SekII", "GK", false);
+        String q1 = section(BERLIN, "math-layout-sekii-q1");
+        String topic = section(BERLIN, "analysis-basics-sekii-q1");
+        for (String focus : List.of(section(BERLIN, "math-layout-sekii-q2"), q1)) {
+            learnerService.setPlannedGoals(learnerId, Set.of(focus));
+            newChat();
+            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+            List<List<String>> topics = new ArrayList<>();
+            List<JsonNode> pending = new ArrayList<>();
+            navigation.path("focusTopics").forEach(pending::add);
+            assertThat(pending).isNotEmpty().allSatisfy(root -> assertThat(root.has("goalIds")).isFalse());
+            while (!pending.isEmpty()) {
+                JsonNode entry = pending.removeFirst();
+                assertThat(entry.path("title").asText()).isNotBlank();
+                if (entry.has("goalIds")) {
+                    topics.add(StreamSupport.stream(entry.path("goalIds").spliterator(), false).map(JsonNode::asText).toList());
+                }
+                entry.path("topics").forEach(pending::add);
+            }
+            int length = navigation.path("focusTopics").toString().length();
+            System.out.println("FocusTopics: " + topics.size() + " topics, " + length + " characters");
+            assertThat(length).as("the outline stays short enough for one answer").isLessThan(40_000);
+            assertThat(topics).doesNotHaveDuplicates().contains(List.of(topic));
+            assertThat(navigation.path("instruction").asText()).contains("focusTopics");
+            assertThat(offered(navigation).contains(List.of(topic))).isEqualTo(focus.equals(q1));
+            if (focus.equals(q1)) continue;
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(topic)));
+            assertThat(focusIds()).containsExactly(topic);
+        }
+        Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
+        assertThat(topicIds()).isNotEmpty().allSatisfy(id -> assertThat(isAtom(visible.get(id))).isFalse());
     }
 
     /** The read publishes the child units and changes nothing: no revision, focus, goal, entry or result is written. */
@@ -653,6 +695,17 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
 
     private List<String> optionIds() {
         return learnerService.getScopeNavigationOptions(learnerId).stream().map(FrontierGoal::id).toList();
+    }
+
+    private List<String> topicIds() {
+        List<String> ids = new ArrayList<>();
+        List<LearnerService.FocusTopic> pending = new ArrayList<>(learnerService.getFocusTopics(learnerId));
+        while (!pending.isEmpty()) {
+            LearnerService.FocusTopic topic = pending.removeFirst();
+            ids.add(topic.goal().id());
+            pending.addAll(topic.topics());
+        }
+        return ids;
     }
 
     private static List<List<String>> offered(JsonNode navigation) {

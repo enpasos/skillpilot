@@ -4118,6 +4118,18 @@ Interpretation rules:
   reached from the root one level per step, and from every unit the root and
   the nearest broader unit are offered. The focus write is unchanged and
   accepts every offered child.
+- **A named topic is found in the outline (2 January 2027, decided by Claude
+  and reported to the Product Owner with its pull request).** A learner who
+  says "I have a test on electric fields" means a unit below that one level,
+  and the coach could not offer it. For Claude and Gemini the read of the
+  navigation options therefore also returns `focusTopics`
+  (`LearnerService.getFocusTopics`, `FocusTopicOffer`): the nested outline of
+  the whole course with the units the step by step navigation reaches,
+  whatever the focus is, by the same test and without atomic goals. The focus
+  write accepts a unit of it. The learner's words stay in the chat: the
+  server publishes, the coach compares. No tool, schema or skill changed. The
+  ChatGPT lane has only a flat option list, which would be too long, and
+  still lacks the outline.
 - `requires` alone never writes prerequisite mastery. Under the 4 November
   2026 correction, independent application in valid local assessment contracts
   derives globally effective mastery of ordinary prerequisites. Required-work

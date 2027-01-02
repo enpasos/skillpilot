@@ -601,6 +601,13 @@ public class CoachToolFacade {
         return learnerService.getScopeNavigationOptions(skillpilotId);
     }
 
+    /** The outline of the whole course, in which a named topic is found; each unit below a root is a focus choice. */
+    public List<LearnerService.FocusTopic> getFocusTopics(String skillpilotId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        requireOrdinaryNavigation(skillpilotId);
+        return learnerService.getFocusTopics(skillpilotId);
+    }
+
     public UnifiedLearnerStateResponse setScope(String skillpilotId, ScopeRequest request) {
         learnerService.assertWritableLearningSession(skillpilotId);
         requireOrdinaryNavigation(skillpilotId);
