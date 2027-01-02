@@ -20,7 +20,8 @@ interface CandidateConfig {
   landscapePath: string
   baseViewPath: string
   profileViewPaths: string[]
-  publishedModelPath: string
+  /** The review model of the same goals, written by `npm run build:goal-book-model`. */
+  reviewModelPath: string
   outputPath: string
   viewId: string
   title: string
@@ -43,7 +44,7 @@ const CANDIDATES: CandidateConfig[] = [{
     'curricula/DE/Gymnasium/composition-views/mathematik/de-de-gk.view.json',
     'curricula/DE/Gymnasium/composition-views/mathematik/de-de-lk.view.json',
   ],
-  publishedModelPath: 'app/public/lernzielbuch/de-gym-mathematik-bundesweit.book-model.json',
+  reviewModelPath: 'tmp/goal-books/de-gym-mathematik-bundesweit.book-model.json',
   outputPath: 'app/scripts/config/goal-books/navigation/de-gym-math-national-atlas.view.json',
   viewId: 'de-gym-math-goal-book-atlas-v1',
   title: 'Kanonische Gliederung Mathematik – Gymnasium bundesweit',
@@ -61,7 +62,7 @@ const CANDIDATES: CandidateConfig[] = [{
     'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-gk.view.json',
     'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-lk.view.json',
   ],
-  publishedModelPath: 'app/public/lernzielbuch/de-gym-physik-bundesweit.book-model.json',
+  reviewModelPath: 'tmp/goal-books/de-gym-physik-bundesweit.book-model.json',
   outputPath: 'app/scripts/config/goal-books/navigation/de-gym-physics-national-atlas.view.json',
   viewId: 'de-gym-physics-goal-book-atlas-v1',
   title: 'Kanonische Gliederung Physik – Gymnasium bundesweit',
@@ -215,8 +216,8 @@ const prepareCandidate = async (config: CandidateConfig) => {
     ],
   })
   const goalById = new Map(goalUniverse.goals.map((goal) => [goal.id, goal] as const))
-  const publishedModel = await readJson<GoalBookModel>(config.publishedModelPath)
-  const atlasGoalIds = new Set(publishedModel.pages.map(({ goalId }) => goalId))
+  const reviewModel = await readJson<GoalBookModel>(config.reviewModelPath)
+  const atlasGoalIds = new Set(reviewModel.pages.map(({ goalId }) => goalId))
   if (config.subjectSlug === 'physics') assertFinalPhysicsAtlasPublishedTargets(atlasGoalIds)
 
   const baseView = normalizeCompositionView(await readJson(config.baseViewPath))
@@ -254,7 +255,7 @@ const prepareCandidate = async (config: CandidateConfig) => {
     else if (node.kind === 'goalEntry') backboneGoalIds.add(node.goalId)
   }
   explicitRoots.forEach(collectExplicitGoals)
-  const profileAdditions = publishedModel.pages.filter(({ goalId }) => (
+  const profileAdditions = reviewModel.pages.filter(({ goalId }) => (
     profileTargetIds.has(goalId) && !backboneGoalIds.has(goalId)
   ))
   if (profileAdditions.length > 0) {
@@ -267,7 +268,7 @@ const prepareCandidate = async (config: CandidateConfig) => {
   }
 
   const coveredIds = new Set([...backboneGoalIds, ...profileAdditions.map(({ goalId }) => goalId)])
-  const supplementPages = publishedModel.pages.filter(({ goalId }) => !coveredIds.has(goalId))
+  const supplementPages = reviewModel.pages.filter(({ goalId }) => !coveredIds.has(goalId))
   explicitRoots[0].children.push({
     kind: 'structure',
     id: 'goal-book-bundesland-supplements',

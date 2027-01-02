@@ -1,10 +1,12 @@
 package com.skillpilot.backend.controller;
 
 import jakarta.servlet.http.HttpServletResponse;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.CacheControl;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -56,6 +58,15 @@ public class SpaController {
                 .contentType(MediaType.parseMediaType("application/zip"))
                 .cacheControl(CacheControl.noCache())
                 .body(archive);
+    }
+
+    // A learning goal book was one PDF for a whole subject. Links to these files are out in the
+    // world, so they lead to the book, which offers a PDF for each of its parts.
+    @GetMapping("/lernzielbuch/{book:[a-z0-9-]+}.pdf")
+    public ResponseEntity<Void> formerGoalBookFile(@PathVariable String book) {
+        return ResponseEntity.status(HttpStatus.MOVED_PERMANENTLY)
+                .location(URI.create("/lernzielbuch?book=" + book))
+                .build();
     }
 
     // Generic SPA forwarding for all non-API, non-asset paths.

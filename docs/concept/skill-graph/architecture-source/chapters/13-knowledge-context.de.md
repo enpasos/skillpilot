@@ -92,7 +92,7 @@ Die Ableitung ist deterministisch. Ob ein Text im Kontext bleibt, ist ein Review
 | Lernkarten | Die Verständnisziele der einzelnen Karte und deren Wissenskontexte begrenzen Frage und Antwort. |
 | Übungsaufgaben und Prüfungen | Der Kontext des Prüfungsziels begrenzt Aufgabe, Lösung und Raster. |
 | Lerneinheiten | Der Wissenskontext begrenzt die fachlichen Mittel einer Aufgabe. Die geltenden R1–R5 bestimmen gesondert die Anerkennung eigener Ziele. Der Vorschlag für die Fachrunde würde zusätzlich das Gesamturteil über die Einheit und deren Planungsfreigaben prüfen. |
-| Lernzielbuch | Der Kontext des Ziels begrenzt dessen Seite. |
+| Lernzielbuch | Ein Baustein nennt, was man vorher braucht: die direkten Voraussetzungen seiner Ziele aus anderen Bausteinen. |
 | Coach | Der Kernkontext beschreibt die fachlich vorgesehenen Voraussetzungen. Für die persönliche Empfehlung zählt der individuelle Nachweisstand einschließlich gültiger Anerkennung nach R1–R5. Eine gesonderte Planungsfreigabe durch bestandene Einheitenfassungen gehört zum Vorschlag für die Fachrunde. |
 {cols="30%,70%"}
 

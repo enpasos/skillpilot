@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { chromium, type Browser } from 'playwright'
 
+import { GOAL_BOOK_EDITION } from '../src/utils/goalBookPublicationRegistry'
 import { startViteTestServer } from './viteTestServer'
 
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
@@ -16,7 +17,7 @@ const goalId = 'cf474eab-1379-4877-907e-58b0892ce734'
 const binding = {
   bookId: 'de-gym-mathematik-bundesweit',
   goalId,
-  edition: 'curricular-atomic-v1',
+  edition: GOAL_BOOK_EDITION,
   goalFingerprint: `sha256:${'a'.repeat(64)}`,
   pageFingerprint: `sha256:${'b'.repeat(64)}`,
   bookDigest: `sha256:${'c'.repeat(64)}`,

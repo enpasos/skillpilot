@@ -1,11 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Blocks, BookOpenCheck, BookOpenText, FileDown, Gauge, Image as ImageIcon, Layers3, ListChecks, Network, Split, TrendingUp, Wrench } from 'lucide-react'
+import { ArrowRight, Blocks, BookOpenCheck, BookOpenText, Gauge, Image as ImageIcon, Layers3, ListChecks, Network, Split, TrendingUp, Wrench } from 'lucide-react'
 import { BackLink } from '../components/BackLink'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useLanguage } from '../contexts/LanguageContext'
-import { WORKBENCH_REVIEW_LINK_DEFINITIONS } from './workbenchReviewLinks'
 
 interface WorkbenchTool {
   title: string
@@ -13,7 +12,6 @@ interface WorkbenchTool {
   description: string
   scope: string
   group: 'authoring' | 'review' | 'maintenance'
-  download?: boolean
   /** A page the local dev server serves itself, outside the routes of the application. */
   serverPage?: boolean
   icon: React.ComponentType<{ size?: number; className?: string }>
@@ -37,7 +35,6 @@ const WORKBENCH_COPY = {
       scope: 'Zuständig für',
       route: 'Route',
       open: 'Öffnen',
-      download: 'PDF herunterladen',
       toolCount: 'Einträge',
     },
   },
@@ -58,7 +55,6 @@ const WORKBENCH_COPY = {
       scope: 'Responsible for',
       route: 'Route',
       open: 'Open',
-      download: 'Download PDF',
       toolCount: 'Entries',
     },
   },
@@ -82,11 +78,14 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
       group: 'authoring',
       icon: Layers3,
     },
-    ...WORKBENCH_REVIEW_LINK_DEFINITIONS.de.map((tool) => ({
-      ...tool,
-      group: 'review' as const,
-      icon: tool.download ? FileDown : BookOpenCheck,
-    })),
+    {
+      title: 'Lernzielbücher',
+      path: '/lernzielbuch',
+      description: 'Zeigt jedes Fach als Buch mit Bausteinen, Lernzielen, Bildern, Aufgaben und PDF-Ausgaben.',
+      scope: 'fachliche und didaktische Prüfung eines ganzen Kurses',
+      group: 'review',
+      icon: BookOpenCheck,
+    },
     {
       title: 'Graph Editor (requires)',
       path: '/graph-editor',
@@ -162,11 +161,14 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
       group: 'authoring',
       icon: Layers3,
     },
-    ...WORKBENCH_REVIEW_LINK_DEFINITIONS.en.map((tool) => ({
-      ...tool,
-      group: 'review' as const,
-      icon: tool.download ? FileDown : BookOpenCheck,
-    })),
+    {
+      title: 'Learning goal books',
+      path: '/lernzielbuch',
+      description: 'Shows every subject as a book with building blocks, learning goals, pictures, tasks and PDF editions.',
+      scope: 'subject and didactic review of a whole course',
+      group: 'review',
+      icon: BookOpenCheck,
+    },
     {
       title: 'Graph Editor (requires)',
       path: '/graph-editor',
@@ -265,19 +267,12 @@ export const WorkbenchView: React.FC = () => {
         </dl>
 
         <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-700 transition-colors group-hover:text-sky-500 dark:text-sky-300">
-          <span>{tool.download ? copy.labels.download : copy.labels.open}</span>
+          <span>{copy.labels.open}</span>
           <ArrowRight size={16} />
         </div>
       </>
     )
     const className = 'group rounded-2xl border border-border-color bg-white/70 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/50 hover:shadow-lg dark:bg-slate-900/70'
-    if (tool.download) {
-      return (
-        <a key={tool.path} href={tool.path} download className={className}>
-          {content}
-        </a>
-      )
-    }
     if (tool.serverPage) {
       return (
         <a key={tool.path} href={tool.path} className={className}>

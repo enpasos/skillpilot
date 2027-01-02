@@ -1,0 +1,266 @@
+/*
+ * The learning goal books on the paper of the start page. Colours and signs of a subject are those of its courses
+ * (courseBox/courseBox.css), buttons those of the way into learning (learningStart.css).
+ */
+.book, .book-shelf { --page-line: color-mix(in srgb, var(--look, var(--lum-meta)) 24%, var(--lum-line)); }
+
+/* The shelf. */
+.book-shelf { display: grid; gap: 30px; }
+.book-shelf > header > p:last-child { max-width: 680px; margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--text-secondary); }
+.book-shelf h2 { margin-bottom: 14px; font-size: 18px; font-weight: 650; color: var(--text-primary); }
+.book-shelf ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 20px; }
+.book-shelf li > p { margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--text-secondary); }
+/* A book stands upright and shows its spine on the left and its pages on the right. */
+.ls .lum-course.book-cover { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px; height: auto; min-height: 0; container-type: inline-size; aspect-ratio: 3 / 4; padding: 16px 14px 18px 24px; border-radius: 4px 10px 10px 4px; cursor: pointer;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--look) 62%, #000) 0 2px, color-mix(in srgb, var(--look) 86%, #000) 2px 10px, color-mix(in srgb, var(--look) 50%, var(--lum-surface)) 10px 12px, transparent 12px), linear-gradient(160deg, var(--lum-surface) 22%, color-mix(in srgb, var(--look) 26%, var(--lum-surface)));
+  box-shadow: 2px 1px 0 var(--lum-surface), 3px 2px 0 var(--page-line), 5px 3px 0 var(--lum-surface), 6px 4px 0 var(--page-line), 0 10px 20px color-mix(in srgb, var(--look) 15%, transparent); }
+.ls .lum-course.book-cover:is(:hover, :focus-visible) { transform: translateY(-6px) rotate(-.6deg); }
+.book-cover > .lum-course-art { inset: 0 0 auto 12px; width: auto; height: 62%; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.book-cover > .lum-course-sign { position: absolute; top: 14px; left: 24px; width: 44px; height: 44px; border-radius: 14px; }
+.book-cover > strong { margin-right: -8px; font-size: min(18px, 9.4cqw); font-weight: 700; line-height: 1.16; text-wrap: balance; }
+.book-cover > small { min-height: 19px; font-size: 13px; color: var(--text-secondary); }
+
+/* The open book. */
+.book { display: grid; gap: 18px; }
+.book-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; }
+.book-head > div > p { min-height: 23px; margin-top: 2px; font-size: 15px; color: var(--text-secondary); }
+.book-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.book-search, .book-land { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border: 1px solid #d9cdb4; border-radius: 22px; background: var(--lum-surface); font-size: 15px; color: var(--text-secondary); }
+.dark :is(.book-search, .book-land) { border-color: #55636f; }
+:is(.book-search, .book-land):focus-within { border-color: #b45309; outline: 3px solid rgb(245 158 11 / 25%); }
+.book-search > input { width: 190px; min-height: 42px; background: none; font-size: 16px; color: var(--text-primary); outline: none; }
+.book-search > input::placeholder { color: #78746a; }
+.dark .book-search > input::placeholder { color: #a8b3c0; }
+.book-search > input::-webkit-search-cancel-button { display: none; }
+.book-search > button { display: grid; place-items: center; width: 30px; height: 34px; margin-right: -8px; }
+.book-land > span { font-size: 13.5px; }
+.book-land > select { max-width: 190px; min-height: 42px; background: transparent; font-weight: 600; color: var(--text-primary); outline: none; cursor: pointer; }
+.dark .book-land option { background: #282c33; }
+
+/* The thumb index on the edge of the page: the part that is open lies on top. */
+.book-open { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.book-register { position: sticky; top: 14px; display: flex; flex-direction: column; gap: 4px; order: 2; width: 78px; padding: 22px 0; }
+.book-register > a { display: grid; place-items: center; width: 68px; height: 38px; margin-left: -1px; border: 1px solid var(--page-line); border-left: 0; border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--look) 13%, var(--lum-surface));
+  font-size: 14.5px; font-weight: 650; color: color-mix(in srgb, var(--look) 76%, var(--text-primary)); transition: width 160ms ease, background 160ms ease; }
+.book-register > a:hover { width: 78px; background: color-mix(in srgb, var(--look) 24%, var(--lum-surface)); }
+.book-register > [aria-current] { width: 78px; border-color: var(--look); background: var(--look); color: var(--on-look); }
+.book-page { position: relative; min-width: 0; min-height: 560px; padding: clamp(18px, 3.4vw, 46px); border: 1px solid var(--page-line); border-radius: 5px 12px 12px 5px; animation: book-turn .34s cubic-bezier(.2, .8, .3, 1);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--look) 15%, var(--lum-surface)), var(--lum-surface) 30px); box-shadow: 0 2px 8px var(--lum-shadow); }
+@keyframes book-turn { from { opacity: 0; transform: translateX(12px); } }
+
+/* A grade or a half-year. */
+.book-part-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 22px; }
+.book-part-head p { margin-top: 3px; font-size: 15px; color: var(--text-secondary); }
+.book-part-head .ls-pill { text-align: left; }
+.book-part-head .ls-pill small { display: block; font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.book-folder + .book-folder { margin-top: 36px; }
+.book-folder > header { margin-bottom: 14px; padding-top: 14px; border-top: 3px solid color-mix(in srgb, var(--look) 55%, transparent); }
+.book-folder > header > p:first-child { font-size: 13px; color: var(--lum-meta); }
+.book-folder h3 > small { font-size: 14px; font-weight: 400; color: var(--lum-meta); }
+.book-folder h3 { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+.book-question { font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; font-size: 25px; font-weight: 700; line-height: 1.16; text-wrap: balance; color: color-mix(in srgb, var(--look) 86%, var(--text-primary)); }
+/* The way back leads to the box of the block, which then stands in the middle of the window. */
+.book-blocks > li { scroll-margin-top: 30vh; }
+.book-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr)); gap: 16px; }
+.book-block { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--page-line); border-radius: 13px; background: var(--lum-surface); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.book-block:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: var(--look); box-shadow: 0 10px 24px color-mix(in srgb, var(--look) 20%, transparent); }
+.book-block:focus-visible { outline: 2px solid var(--look); outline-offset: 3px; }
+.book-block > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-bottom: 1px solid var(--page-line); background: #fff; }
+.book-block-copy { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; padding: 12px 14px 15px; hyphens: auto; }
+.book-block-copy > strong { font-size: 15.5px; font-weight: 650; line-height: 1.32; color: var(--text-primary); }
+.book-block-copy > strong > small { font-size: inherit; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--look); }
+.book-block-copy > span:not(.book-marks) { font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+.book-marks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.book-marks > b { padding: 2px 10px; border: 1px solid var(--lum-line); border-radius: 12px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.book-marks > [data-level] { border-color: color-mix(in srgb, var(--look) 42%, transparent); color: color-mix(in srgb, var(--look) 80%, var(--text-primary)); }
+.book-marks > [data-level="lk"] { border-color: transparent; background: var(--look); color: var(--on-look); }
+.book-blocks > [data-absent] > .book-block { border-style: dashed; }
+/* An opening without a picture is one line before the boxes. */
+.book-blocks > [data-line] { grid-column: 1 / -1; }
+.book-blocks > [data-line] > .book-block { background: color-mix(in srgb, var(--look) 7%, var(--lum-surface)); }
+.book-blocks > [data-line] .book-block-copy { flex-flow: row wrap; align-items: baseline; gap: 2px 14px; }
+.book-blocks > [data-absent] img { opacity: .35; filter: grayscale(1); }
+
+/* A building block. */
+.book-sheet { display: grid; gap: 26px; }
+.book-way { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 14px; color: var(--lum-meta); }
+.book-way > a { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; font-weight: 600; color: color-mix(in srgb, var(--look) 80%, var(--text-primary)); }
+.book-way > span::before { content: '›'; margin-right: 8px; }
+.book-opening { display: grid; gap: 10px; }
+.book-opening > h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 750; line-height: 1.18; text-wrap: balance; color: var(--text-primary); }
+.book-opening > h2 > small { font-size: inherit; font-variant-numeric: tabular-nums; color: var(--look); }
+.book-opening > .book-question { font-size: clamp(27px, 3.2vw, 36px); line-height: 1.1; }
+.book-idea { display: flex; gap: 13px; max-width: 860px; margin-top: 6px; padding: 15px 18px; border-radius: 13px; background: color-mix(in srgb, #f5b301 13%, var(--lum-surface)); font-size: 16.5px; line-height: 1.58; color: var(--text-primary); }
+.book-idea > svg { flex-shrink: 0; margin-top: 1px; color: #c98a00; }
+.dark .book-idea > svg { color: #fbbf24; }
+.book-idea b { display: block; font-size: 13px; font-weight: 650; color: #8a5a00; }
+.dark .book-idea b { color: #fbbf24; }
+.book-sheet h3 { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+.book-places > ul { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+.book-places li { display: flex; flex-direction: column; max-width: 340px; padding: 8px 14px 9px; border: 1px solid var(--page-line); border-radius: 12px; background: var(--lum-surface); }
+.book-places li > a { font-size: 14.5px; font-weight: 600; line-height: 1.35; color: color-mix(in srgb, var(--look) 78%, var(--text-primary)); }
+.book-places li > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.book-places li > small { margin-top: 2px; font-size: 12.5px; color: var(--lum-meta); }
+@media screen { .book-places li[data-rest] { display: none; } }
+.book-places button { min-height: 32px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.book-goals, .book-tasks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 14px; }
+.book-goal { display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 1fr); align-items: start; gap: 18px 24px; padding: 16px; border: 1px solid var(--page-line); border-radius: 15px; background: var(--lum-surface); scroll-margin-top: 14px; }
+.book-goal:target, .book-task:target { border-color: var(--look); box-shadow: 0 0 0 2px color-mix(in srgb, var(--look) 34%, transparent); }
+/* The picture stays beside a text that explains its goal at length. */
+.book-goal > .book-picture { position: sticky; top: 14px; }
+.book-goal:is([data-large], [data-plain]) { grid-template-columns: minmax(0, 1fr); }
+.book-goal[data-large] > .book-picture { position: static; }
+.book-goal[data-large] .book-text { max-width: 760px; }
+.book-goal[data-plain] .book-text { columns: 2 340px; column-gap: 34px; }
+.book-picture { display: block; overflow: hidden; border-radius: 9px; background: #fff; cursor: zoom-in; }
+.book-goal[data-large] > .book-picture { cursor: zoom-out; }
+.book-picture > img { display: block; width: 100%; height: auto; }
+.book-picture:focus-visible { outline: 2px solid var(--look); outline-offset: 3px; }
+.book-goal > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; min-width: 0; }
+.book-goal h4 { font-size: 18.5px; font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+.book .book-text { font-size: 15.5px; line-height: 1.62; }
+.book .book-text > :first-child > :first-child, .book .book-text > :first-child { margin-top: 0; }
+.book-text table { overflow-wrap: break-word; hyphens: auto; }
+/* A formula that is a little wider than its column is set smaller (formulaWidths.ts). What is still wider scrolls by itself. */
+@media screen {
+  .book-text { container-type: inline-size; }
+  .book-text :is(.katex-display, table) { overflow: auto hidden; scrollbar-width: thin; }
+  .book-text .katex-display { padding-block: 5px; font-size: clamp(.72em, 99cqw / var(--letters, 1), 1em); }
+  .book-text table { display: block; width: max-content; max-width: 100%; padding-right: 2px; }
+}
+.book-comic { display: flex; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+.book-comic > svg { flex-shrink: 0; margin-top: 2px; color: var(--look); }
+.book-comic a, .book-passage > a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--page-line); text-underline-offset: 3px; color: color-mix(in srgb, var(--look) 78%, var(--text-primary)); }
+.book-goal footer { display: grid; gap: 3px; margin-top: 4px; font-size: 13.5px; color: var(--text-secondary); }
+.book-here > b, .book-curriculum p > b { display: block; font-size: 13px; font-weight: 650; color: var(--text-primary); }
+.book-passage { display: block; line-height: 1.45; }
+.book-curriculum > summary { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; list-style: none; cursor: pointer; }
+.book-curriculum > summary::-webkit-details-marker { display: none; }
+.book-curriculum > summary > svg, .book-task button > svg { transition: transform 160ms ease; }
+.book-curriculum[open] > summary > svg, .book-task [aria-expanded="true"] > svg { transform: rotate(180deg); }
+.book-curriculum > div { display: grid; gap: 9px; padding: 4px 0 8px; overflow-wrap: anywhere; }
+.book-curriculum code { font-size: 12.5px; }
+.book-feedback > button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.book-feedback > button:hover, .book-curriculum > summary:hover { color: var(--text-primary); }
+.book-feedback > span { display: block; font-size: 13px; color: #b42318; }
+.dark .book-feedback > span { color: #ff9d8a; }
+.book-goal[data-absent] { border-style: dashed; }
+.book-goal[data-absent] > :is(.book-picture, div) { opacity: .62; }
+.book-task { padding: 18px 20px 10px; border: 1px solid var(--page-line); border-radius: 15px; background: color-mix(in srgb, var(--look) 5%, var(--lum-surface)); scroll-margin-top: 14px; }
+.book-task h4 { font-size: 18.5px; font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+.book-task > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 18px; margin-bottom: 10px; }
+.book-task > header > p { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.book-task-text { position: relative; max-height: 190px; overflow: hidden; }
+.book-task-text:not([data-open]) { -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.book-task-text[data-open] { max-height: none; }
+.book-task-text .book-text { max-width: 800px; }
+.book-task > footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; font-size: 13.5px; color: var(--text-secondary); }
+.book-task > footer > button { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14.5px; font-weight: 650; color: color-mix(in srgb, var(--look) 80%, var(--text-primary)); }
+.book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.book-turns { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid var(--page-line); }
+.book-turn { display: flex; align-items: center; gap: 11px; max-width: 420px; min-height: 56px; padding: 9px 16px; border: 1px solid var(--page-line); border-radius: 13px; background: var(--lum-surface); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.book-turn[data-way="next"] { margin-left: auto; text-align: right; }
+.book-turn:hover { border-color: var(--look); }
+.book-turn small { display: block; font-size: 12.5px; font-weight: 400; color: var(--lum-meta); }
+.book-turn > svg { flex-shrink: 0; color: var(--look); }
+
+/* The search. */
+.book-results { display: grid; gap: 10px; }
+.book-results a { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--page-line); border-radius: 13px; background: var(--lum-surface); }
+.book-results a:hover { border-color: var(--look); }
+.book-results small { font-size: 12.5px; color: var(--lum-meta); }
+.book-results strong { font-size: 16px; font-weight: 650; line-height: 1.35; }
+.book-results a > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.book-results + p { margin-top: 16px; font-size: 14px; color: var(--text-secondary); }
+
+.book-about { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.book-about > summary { min-height: 36px; font-weight: 600; cursor: pointer; }
+.book-about > div { display: grid; gap: 8px; max-width: 760px; }
+.book-about a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .book-head { grid-template-columns: auto minmax(0, 1fr); }
+  .book-tools { grid-column: 1 / -1; }
+  .book-search { flex: 1 1 200px; }
+  .book-search > input { flex: 1; width: 100%; min-width: 0; }
+  .book-open { grid-template-columns: minmax(0, 1fr); }
+  .book-register { position: static; order: 0; flex-flow: row wrap; gap: 4px; width: auto; padding: 0 8px; }
+  .book-register > :is(a, a:hover, [aria-current]) { width: auto; min-width: 42px; height: 42px; margin: 0; padding: 0 10px; border: 1px solid var(--page-line); border-bottom: 0; border-radius: 10px 10px 0 0; }
+}
+@media screen and (max-width: 720px) {
+  /* On a phone a building block begins at the top. The way to the other grades leads through its own grade. */
+  .book[data-open] :is(.book-tools, .book-register) { display: none; }
+  .book-goal:nth-child(n) { grid-template-columns: minmax(0, 1fr); }
+  /* A narrow page breaks long words, and a text with a formula that is wider than the page scrolls by itself. */
+  .book :is(h2, h4, .book-question, .book-places a) { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+  .book .book-text { overflow: auto hidden; }
+  .book-goal > .book-picture { position: static; }
+  .book-blocks { grid-template-columns: minmax(0, 1fr); }
+  .book-block { flex-direction: row; }
+  .book-block > img { flex-shrink: 0; align-self: flex-start; width: 38%; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .book-page { animation: none; } }
+
+/*
+ * Paper: a single page that a reader prints, and the book of a whole grade (BookPaper.tsx). Nothing that only works on a
+ * screen is printed, every task stands in full, and the ID of a goal leads back to its page.
+ */
+.book-on-paper { display: none; }
+@media print {
+  .learning-start-page > :not(.ls), .ls-top, .book-tools, .book-register, .book-about, .book-way, .book-head > div > p, .book-sheet footer, .book-part-head > a, .book-actions, .book-turns, .book-places[data-places="after"], .book-places [data-more] { display: none !important; }
+  .learning-start-page { display: block !important; padding: 0 !important; background: none !important; }
+  .book, .book-open, .book-sheet { display: block; }
+  .book-head { margin-bottom: 5mm; }
+  .book-blocks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm; }
+  .book-blocks > li, .book-shelf li, .book-results > li { break-inside: avoid; }
+  .book-part-head, .book-folder > header { break-inside: avoid; break-after: avoid; }
+  .book-page { min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; animation: none; }
+  .book-sheet > * + * { margin-top: 4.5mm; }
+  .book-sheet h3 { break-after: avoid; font-size: 12pt; }
+  .book-sheet h4 { break-after: avoid; font-size: 11pt; }
+  .book-opening { gap: 1.5mm; break-inside: avoid; }
+  .book-opening > h2 { font-size: 17pt; }
+  .book-opening > .book-question { font-size: 19pt; }
+  .book-idea { gap: 3mm; max-width: none; margin-top: 1mm; padding: 2.5mm 4mm; font-size: 10pt; line-height: 1.45; break-inside: avoid; }
+  .book-idea b { font-size: 8.5pt; }
+  /* What a learner brings along is a line to read here, not a row of buttons. */
+  .book-places > ul { display: block; margin-top: 1mm; font-size: 9.5pt; line-height: 1.5; }
+  .book-places li { display: inline; padding: 0; border: 0; background: none; }
+  .book-places li:not([data-more]):not(:last-of-type)::after { content: ' · '; }
+  .book-places li > a { font-size: inherit; }
+  .book-places li > small { margin: 0; font-size: 8pt; }
+  .book-places li > small::before { content: ' ('; } .book-places li > small::after { content: ')'; }
+  .book-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm 6mm; margin-top: 2.5mm; }
+  .book-goal { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2mm; padding: 0; border: 0; border-radius: 0; break-inside: avoid; }
+  /* A goal without a neighbour uses the whole width. */
+  .book-goal:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6mm; }
+  .book-goal[data-plain]:last-of-type:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr); }
+  .book-goal[data-plain]:last-of-type:nth-of-type(odd) .book-text { columns: 2; column-gap: 6mm; }
+  .book-goal > div { gap: 1mm; }
+  /* A goal that is explained at length flows through two columns, and a wide formula reaches over both. */
+  .book-goals[data-long] { display: block; }
+  .book-goals[data-long] > .book-goal { display: block; columns: 2; column-gap: 6mm; break-inside: auto; }
+  .book-goals[data-long] > .book-goal + .book-goal { margin-top: 5mm; padding-top: 4mm; border-top: .3mm solid var(--page-line); }
+  .book-goals[data-long] > .book-goal > .book-picture { margin-bottom: 2mm; break-inside: avoid; }
+  /* `align-content` would close the text off, and nothing in it could reach over both columns. */
+  .book-goals[data-long] > .book-goal > div { display: block; align-content: normal; }
+  .book-goals[data-long] .katex-display[data-wide] { column-span: all; }
+  .book-picture { border: .3mm solid var(--page-line); border-radius: 2mm; }
+  .book .book-text { font-size: 9.5pt; line-height: 1.45; }
+  .book-text :is(p, ul, ol, blockquote, .katex-display) { margin: 1.8mm 0; }
+  .book-text table { margin: 2mm 0; font-size: 9pt; }
+  .book-text :is(th, td) { padding: .8mm 3mm .8mm 0; line-height: 1.35; }
+  .book-comic { font-size: 8.5pt; }
+  .book-comic small { display: block; font-size: 7pt; overflow-wrap: anywhere; }
+  .book-on-paper { display: block; break-before: avoid; font-size: 7pt; line-height: 1.45; color: var(--lum-meta); }
+  .book-tasks { display: block; margin-top: 2.5mm; }
+  .book-task { padding: 3.5mm 5mm; border-radius: 3mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .book-task + .book-task { margin-top: 5mm; }
+  .book-task > header { margin-bottom: 1.5mm; }
+  .book-task > header > p { font-size: 9pt; }
+  .book-task-text, .book-task-text:not([data-open]) { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .book-task-text .book-text { max-width: none; }
+  .book-text :is(table, pre, img, .katex-display) { break-inside: avoid; }
+  .book-text { orphans: 3; widows: 3; }
+  .book-text .text-heading { break-after: avoid; }
+}

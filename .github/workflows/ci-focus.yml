@@ -30,8 +30,8 @@ jobs:
             /curricula/DE/Gymnasium/visualizations/physik/
             !/app/public/assets/goal-visualizations/*/
             /app/public/assets/goal-visualizations/physik/
-            ${{ (matrix.lane == 'books' || matrix.lane == 'contracts') && '/curricula/DE/Gymnasium/visualizations/mathematik/' || '' }}
-            ${{ (matrix.lane == 'books' || matrix.lane == 'contracts') && '/app/public/assets/goal-visualizations/mathematik/' || '' }}
+            ${{ matrix.lane == 'contracts' && '/curricula/DE/Gymnasium/visualizations/mathematik/' || '' }}
+            ${{ matrix.lane == 'contracts' && '/app/public/assets/goal-visualizations/mathematik/' || '' }}
       - name: Restore active applicability evidence from the reviewed registry
         if: matrix.lane != 'learner'
         shell: python
@@ -156,10 +156,10 @@ jobs:
           npm run test:learner-map-unit-view
           npm run test:claude-v1-start
           npm run test:goal-book-ui
-      - name: Check the published focus editions
+      - name: Read every course as a learning-goal book
         if: matrix.lane == 'books'
         working-directory: app
-        run: npx --no-install tsx scripts/checkFocusGoalBooks.ts
+        run: npm run test:goal-books
       - if: matrix.lane == 'learner'
         uses: actions/setup-java@v5
         with:

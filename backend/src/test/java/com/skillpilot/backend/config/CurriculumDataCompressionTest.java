@@ -94,6 +94,7 @@ class CurriculumDataCompressionTest {
             "/api/ui/learners/learner/landscapes/mathematics/closure?lang=de",
             "/api/ui/composition-views/match?landscapeId=mathematics",
             "/data/reasons.json",
+            "/lernzielbuch/seiten/physics/9.de.json",
             "/lectures/planck/de"
     })
     void curriculumDataTravelsCompressedAndArrivesUnchanged(String path) throws Exception {
@@ -154,6 +155,7 @@ class CurriculumDataCompressionTest {
             "/internal/connectors/claude/v1/mcp",
             "/internal/openai/v1/mcp",
             "/api/ui/learners/learner",
+            "/lernzielbuch/pdf/physics-9.de.pdf",
             "/test.html"
     })
     void coachAnswersLearningRecordsAndPagesStayAsTheyAre(String path) throws Exception {
@@ -247,6 +249,16 @@ class CurriculumDataCompressionTest {
         @GetMapping({"/internal/connectors/claude/v1/mcp", "/internal/openai/v1/mcp", "/api/ui/learners/learner"})
         ResponseEntity<byte[]> privateAnswer() {
             return answer(MediaType.APPLICATION_JSON);
+        }
+
+        @GetMapping("/lernzielbuch/seiten/physics/9.de.json")
+        ResponseEntity<byte[]> partOfABook() {
+            return answer(MediaType.APPLICATION_JSON);
+        }
+
+        @GetMapping("/lernzielbuch/pdf/physics-9.de.pdf")
+        ResponseEntity<byte[]> printedBook() {
+            return answer(MediaType.APPLICATION_PDF);
         }
 
         @GetMapping({"/test.html", "/lectures/planck/de"})

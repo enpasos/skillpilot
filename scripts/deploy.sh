@@ -68,7 +68,7 @@ require_goal_book_pdf_tools() {
   local missing_commands=()
   local command_name
 
-  for command_name in pdfinfo pdftohtml fc-list fc-match; do
+  for command_name in pdfinfo pdftotext pdffonts fc-list fc-match; do
     if ! command -v "${command_name}" >/dev/null 2>&1; then
       missing_commands+=("${command_name}")
     fi

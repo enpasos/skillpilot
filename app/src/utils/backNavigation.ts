@@ -27,6 +27,7 @@ export const BACK_DESTINATIONS = {
   stats: { path: '/stats', label: { de: 'Statistik', en: 'Statistics' } },
   workbench: { path: '/workbench', label: { de: 'Workbench', en: 'Workbench' } },
   goalBook: { path: '/lernzielbuch', label: { de: 'Lernzielbuch', en: 'Learning goal book' } },
+  allBooks: { path: '/lernzielbuch', label: { de: 'Alle Bücher', en: 'All books' } },
   allClasses: { path: '/trainer', label: { de: 'Alle Kurse', en: 'All courses' } },
   cockpit: { path: '/learner', label: { de: 'Cockpit', en: 'Cockpit' } },
   course: { path: '/trainer', label: { de: 'Kurs', en: 'Course' } },
@@ -80,7 +81,12 @@ export const BACK_LINK_PAGES: readonly BackLinkPage[] = [
   ...publicVideoRoutes.map((route): BackLinkPage => ({ route: `${route}/:lang?`, parent: 'home' })),
   { route: '/weg/:name', parent: 'home', note: 'The whole path to a goal, opened by a sent link. A learner signed in to this browser goes back to the Cockpit.' },
   { route: '/path/:name', parent: 'home', note: 'The same page in English.' },
-  { route: '/lernzielbuch', parent: 'home', origins: ['cockpit', 'trainerCoursePlan'] },
+  {
+    route: '/lernzielbuch',
+    parent: 'home',
+    origins: ['cockpit', 'trainerCoursePlan'],
+    note: 'The shelf leads home; an open book of a school subject leads to "Alle Bücher".',
+  },
   {
     route: '/lernziel-feedback',
     parent: 'goalBook',

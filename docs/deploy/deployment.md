@@ -20,7 +20,7 @@ restart. New commits continue directly as before. Explicitly setting
 `SKILLPILOT_SKIP_GIT_UPDATE=1` still uses the already selected working tree
 without this prompt.
 
-The production host must provide Poppler (`pdfinfo`, `pdftohtml`) and
+The production host must provide Poppler (`pdfinfo`, `pdftotext`, `pdffonts`) and
 Fontconfig (`fc-list`, `fc-match`) and Liberation Sans/Mono in all four
 regular/bold/italic/bold-italic faces for the learning-goal-book build and its
 fail-closed publication checks. On Rocky Linux, RHEL, or Fedora:
@@ -35,8 +35,9 @@ copying assets. A missing production dependency therefore cannot leave a new
 
 Learning-goal-book PDFs and their public indexes are generated, not committed.
 The deployment uses `npm ci`, installs the lockfile-matched Playwright Chromium,
-checks that it can launch, and generates/verifies all five registered books before Vite.
-The five subjects are Mathematics, Physics, Chemistry, Biology and Economics; `app/src/utils/goalBookPublicationRegistry.ts` is authoritative. Own learning-goal-book content is CC-BY-4.0 under the [license allocation](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md).
+checks that it can launch, and builds and checks every registered book before Vite. Pictures and PDFs
+of the last deployment stay in `app/public/lernzielbuch/` and are made again only when something behind them changed.
+The registry `app/src/utils/goalBookPublicationRegistry.ts` names the books. Own learning-goal-book content is CC-BY-4.0 under the [license allocation](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md).
 Browser OS libraries must already be available; there is no silent fallback to
 a system browser. See [the book build and history-migration runbook](goal-book-build-and-history-cleanup.md),
 especially before using an old production checkout after the one-time Git
@@ -161,7 +162,7 @@ echo "Pruefe Restart-Voraussetzungen..."
 # before doing expensive build work.
 
 echo "Pruefe Lernzielbuch-PDF-Werkzeuge..."
-# pdfinfo and pdftohtml are required before the checkout can be updated.
+# pdfinfo, pdftotext and pdffonts are required before the checkout can be updated.
 
 echo "Pruefe Voraussetzungen fuer das Datenbank-Backup..."
 # pg_dump, the protected credential file and a readable database are required
@@ -315,7 +316,7 @@ npm run smoke:goal-source-rationales:deployment -- --base-url="${SMOKE_BASE_URL}
 2.  **Restart and build-tool preflight**: the script fails before stashing,
     copying assets, or building if the current environment cannot reach the
     `systemd` service, lacks a command-specific passwordless restart grant, or
-    lacks `pdfinfo`/`pdftohtml`. It never opens a general `sudo` password
+    lacks `pdfinfo`, `pdftotext` or `pdffonts`. It never opens a general `sudo` password
     prompt.
 3.  **`git fetch` + `git stash` + fast-forward**: the script connects to GitHub
     once (`git fetch`), so an SSH key with a passphrase asks for it once. It

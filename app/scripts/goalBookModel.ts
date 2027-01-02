@@ -36,7 +36,7 @@ import {
 } from '../src/utils/goalBookChapterProjection'
 import { aiApprovalStatus } from '../src/utils/goalVisualizationQaStatus'
 import { resourceLinkInLanguage } from '../src/utils/resourceLinkLanguage'
-import { goalBookLanguageOfLocale, goalBookReferenceEdition, type GoalBookLanguage } from '../src/utils/goalBookPublicationRegistry'
+import type { GoalBookLanguage } from '../src/utils/goalBookPublicationRegistry'
 import { COMICS } from '../src/generated/comicIndex'
 import {
   goalBookLinkMarksSolution,
@@ -52,6 +52,7 @@ import {
   validateGoalBookEvidenceReviewRecordSemantics,
 } from './goalBookEvidenceReviewLoader'
 import type { DirectedQuantityArrowDecision } from './lib/directedQuantityArrows'
+import { unitCourses } from './lib/unitCourses'
 
 export const GOAL_BOOK_MODEL_SCHEMA_VERSION = '1.1.0' as const
 export const GOAL_BOOK_CONFIG_SCHEMA_VERSION = 1 as const
@@ -2980,6 +2981,16 @@ export const writeGoalBookModel = async (
 
 export const GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION = '1.2.0' as const
 export const GOAL_BOOK_UNIT_CHAPTERS_EDITION = 'unit-chapters-v1' as const
+
+/** A goal of the book's own landscape opens in that book, a goal of another one in the edition of its landscape. */
+const goalBookReferenceEdition = (landscapeId: string, linkingBook: { landscapeId: string; edition: string }): string =>
+  landscapeId === linkingBook.landscapeId ? linkingBook.edition : unitCourses.some(course => course.landscapeId === landscapeId) ? GOAL_BOOK_UNIT_CHAPTERS_EDITION : GOAL_BOOK_EDITION
+
+/** The language of a locale such as de-DE, and none for any other language. */
+const goalBookLanguageOfLocale = (locale: string): GoalBookLanguage | null => {
+  const primary = /^([a-z]{2,3})(?:[-_][a-z0-9]{1,8})*$/iu.exec(locale.trim())?.[1].toLowerCase()
+  return primary === 'de' || primary === 'en' ? primary : null
+}
 /** The locale of a book whose language differs from its landscape's locale. */
 const GOAL_BOOK_LANGUAGE_LOCALES: Record<GoalBookLanguage, string> = { de: 'de-DE', en: 'en-US' }
 export const GOAL_BOOK_INLINE_SEMANTIC_KIND_SOURCE = 'inline-goal-semantic-kind-v1' as const

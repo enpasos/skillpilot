@@ -61,7 +61,7 @@ public class GoalFeedbackPublicationRegistry implements InitializingBean {
             Pattern.compile("/assets/goal-visualizations/[A-Za-z0-9/_.-]+");
     private static final Pattern SHA256_HEX = Pattern.compile("[0-9a-f]{64}");
     private static final int MAX_VISUALIZATION_BYTES = 8 * 1024 * 1024;
-    /** The browser's goal-book reader accepts the same length (goalBookRuntime.ts); course goal texts exceed 8,000. */
+    /** The learning goal books are written with the same limit (goalBookPublicationRegistry.ts); course texts exceed 8,000. */
     static final int MAX_DESCRIPTION_LENGTH = 20_000;
 
     private final URI publicBaseUri;

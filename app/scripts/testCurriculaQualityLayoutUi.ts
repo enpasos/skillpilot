@@ -82,6 +82,9 @@ const curriculaPayload = {
       totalTopicGoals: 1,
       issuesCount: 90123,
       pullRequestsCount: 80456,
+    }, {
+      // A subject that has neither a course nor a book.
+      id: 'informatics-champion', curriculumId: CANONICAL_GYMNASIUM_ROOT_ID, githubId: 'informatics', topicTitle: 'Informatik', masteredCount: 0, totalTopicGoals: 1,
     }],
   }, {
     curriculumId: LINEAR_ALGEBRA, title: 'Lineare Algebra', titleEn: 'Linear Algebra',
@@ -333,7 +336,8 @@ try {
       ['Chemie', 'de-gym-chemie-bundesweit'],
       ['Biologie', 'de-gym-biologie-bundesweit'],
       ['Wirtschaftswissenschaften', 'de-gym-wirtschaftswissenschaften-bundesweit'],
-      ['Politik und Wirtschaft', null],
+      ['Politik und Wirtschaft', 'de-gym-politik-und-wirtschaft-bundesweit'],
+      ['Informatik', null],
       ['Lineare Algebra', 'us-linear-algebra-mit-1806-aligned-de'],
     ] as const
     const names = (await cards.locator('strong').allInnerTexts()).map((name) => name.replaceAll('\u00ad', ''))
@@ -351,7 +355,7 @@ try {
         return [[box.left + box.width / 2, box.top + 30], ...(spot ? [[spot.left + spot.width / 2, spot.top + spot.height / 2]] : [])]
           .map(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.getAttribute('href'))
       })
-      const comics = comicCoursePathForLandscape(landscapes[subject] ?? LINEAR_ALGEBRA, 'de')
+      const comics = comicCoursePathForLandscape(subject === 'Lineare Algebra' ? LINEAR_ALGEBRA : landscapes[subject] ?? '', 'de')
       assert(JSON.stringify(met) === JSON.stringify([href, ...(comics ? [comics] : [])]), `the whole card of ${subject} leads to its goals, and its comics keep their own link: ${met.join(', ')}`)
     }
     const geometry = await cards.evaluateAll((elements) => elements.map((element) => {

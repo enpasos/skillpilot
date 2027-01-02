@@ -39,6 +39,7 @@ class GoalFeedbackPublishedCatalogTest {
                 "lernzielbuch/de-gym-chemie-bundesweit.book-model.json",
                 "lernzielbuch/de-gym-biologie-bundesweit.book-model.json",
                 "lernzielbuch/de-gym-wirtschaftswissenschaften-bundesweit.book-model.json",
+                "lernzielbuch/de-gym-politik-und-wirtschaft-bundesweit.book-model.json",
                 "lernzielbuch/us-linear-algebra-mit-1806-aligned.book-model.json",
                 "lernzielbuch/us-linear-algebra-mit-1806-aligned-de.book-model.json",
                 "lernzielbuch/planck-radiation-law-de.book-model.json",

@@ -34,9 +34,14 @@ import {
   fingerprintGoalForEvidence,
 } from './goalEvidenceProfileModel'
 import { deriveBavariaOptionalOnlyGoalIds } from './mathBavariaOptionalCourseProjection'
-import { parseGoalBookPublicationIndex } from './checkGoalBookPublication'
 
-// Edition unit-chapters-v1 (model 1.2) needs no published book; it runs first.
+// A review model never takes the place of a published file, which scripts/goalBooks/build.ts writes.
+const configFolder = fileURLToPath(new URL('./config/goal-books/', import.meta.url))
+for (const name of (await readdir(configFolder)).filter(entry => entry.endsWith('.json'))) {
+  const { outputPath } = JSON.parse(await readFile(`${configFolder}${name}`, 'utf8')) as { outputPath?: string }
+  assert.ok(!outputPath || outputPath.startsWith('tmp/goal-books/'), `${name} writes its review model to ${outputPath}`)
+}
+// Edition unit-chapters-v1 (model 1.2) runs first.
 await testGoalBookUnitChaptersModel()
 const prerequisiteReductionContext = await loadVerifiedPrerequisiteReductionContext()
 // The batch gives all editions one verified context. Both course books must still
@@ -1305,26 +1310,6 @@ const nationalAtlasConfigPath = fileURLToPath(new URL(
   import.meta.url,
 ))
 const nationalAtlas = (await loadGoalBookBuildInputs(nationalAtlasConfigPath, undefined, prerequisiteReductionContext)).model
-const publishedNationalAtlasText = await readFile(fileURLToPath(new URL(
-  '../public/lernzielbuch/de-gym-mathematik-bundesweit.book-model.json',
-  import.meta.url,
-)), 'utf8')
-const publicationIndex = parseGoalBookPublicationIndex(await readFile(fileURLToPath(new URL(
-  '../public/lernzielbuch/index.json',
-  import.meta.url,
-)), 'utf8'))
-const publishedNationalAtlas = parseAndValidateGoalBookModel(publishedNationalAtlasText)
-const publicationEntry = publicationIndex.books.find(({ bookId }) => (
-  bookId === 'de-gym-mathematik-bundesweit'
-))
-assert.ok(publicationEntry)
-assert.equal(publishedNationalAtlas.book.id, publicationEntry.bookId)
-assert.equal(publishedNationalAtlas.digest, publicationEntry.model.modelDigest)
-assert.equal(
-  `sha256:${createHash('sha256').update(publishedNationalAtlasText).digest('hex')}`,
-  publicationEntry.model.sha256,
-  'the available mathematics publication must remain bound to its index',
-)
 assert.equal(nationalAtlas.book.id, 'de-gym-mathematik-bundesweit')
 assert.equal(nationalAtlas.book.viewId, 'de-gym-math-national-atlas')
 assert.equal(nationalAtlas.book.scope.schoolForm, 'Gymnasium')
