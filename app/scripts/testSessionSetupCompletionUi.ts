@@ -146,7 +146,7 @@ try {
   await installApi(emptyTrainerPage)
   await emptyTrainerPage.goto(`${baseUrl}?fixture=trainer-app-entry`)
   await emptyTrainerPage.getByTestId('public-landing-action-course-planning').click()
-  await emptyTrainerPage.getByRole('heading', { name: 'Kursorganisation', exact: true }).waitFor()
+  await emptyTrainerPage.getByRole('heading', { name: 'Deine Kurse', exact: true }).waitFor()
     .catch(async (error: unknown) => {
       throw new Error(
         `${error instanceof Error ? error.message : String(error)}\n`
@@ -179,7 +179,7 @@ try {
   directTrainerPage.setDefaultTimeout(60_000)
   await installApi(directTrainerPage)
   await directTrainerPage.goto(`${baseUrl}?fixture=trainer-direct-entry`)
-  await directTrainerPage.getByRole('heading', { name: 'Kursorganisation', exact: true }).waitFor()
+  await directTrainerPage.getByRole('heading', { name: 'Deine Kurse', exact: true }).waitFor()
   assert(
     new URL(directTrainerPage.url()).pathname === '/trainer'
       && !new URL(directTrainerPage.url()).searchParams.has('l')
@@ -201,7 +201,7 @@ try {
     await route.fulfill({ status: 503, body: 'overview unavailable' })
   })
   await unavailableOverviewPage.goto(`${baseUrl}?fixture=trainer-direct-entry`)
-  await unavailableOverviewPage.getByRole('heading', { name: 'Kursorganisation', exact: true }).waitFor()
+  await unavailableOverviewPage.getByRole('heading', { name: 'Deine Kurse', exact: true }).waitFor()
   assert(
     await unavailableOverviewPage.getByText('Fehler beim Laden der Skill-Landschaften', { exact: false }).count() === 0,
     'an unavailable curriculum overview does not block the local course organization',
@@ -228,17 +228,15 @@ try {
   unavailableCoursePage.setDefaultTimeout(60_000)
   await installApi(unavailableCoursePage)
   await unavailableCoursePage.goto(`${baseUrl}?fixture=trainer-direct-entry`)
-  await unavailableCoursePage.getByText('Nicht ladbarer Kurs', { exact: true }).click()
-  await unavailableCoursePage.getByRole('heading', {
-    name: 'Kurs-Curriculum nicht verfügbar',
-    exact: true,
-  }).waitFor()
-  await unavailableCoursePage.getByText(
-    'Deine lokal gespeicherten Kursdaten bleiben erhalten.',
-    { exact: false },
-  ).waitFor()
-  await unavailableCoursePage.getByRole('button', { name: 'Alle Klassen', exact: true }).click()
-  await unavailableCoursePage.getByRole('heading', { name: 'Kursorganisation', exact: true }).waitFor()
+  // The learners need no curriculum. Only the goals and the planning do.
+  await unavailableCoursePage.getByRole('button', { name: 'Kurs Nicht ladbarer Kurs öffnen', exact: true }).click()
+  await unavailableCoursePage.getByText('Noch lernt hier niemand mit.', { exact: true }).waitFor()
+  for (const tab of ['Lernziele', 'Planung']) {
+    await unavailableCoursePage.getByRole('button', { name: tab, exact: true }).click()
+    await unavailableCoursePage.getByRole('alert').getByText('Die Lernziele dieses Kurses konnten nicht geladen werden. Dein Kurs bleibt gespeichert.', { exact: true }).waitFor()
+  }
+  await unavailableCoursePage.getByRole('button', { name: 'Alle Kurse', exact: true }).click()
+  await unavailableCoursePage.getByRole('heading', { name: 'Deine Kurse', exact: true }).waitFor()
   await unavailableCourseContext.close()
 
   const blockedStorageContext = await browser.newContext({ locale: 'de-DE' })

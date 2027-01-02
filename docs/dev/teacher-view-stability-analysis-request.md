@@ -76,7 +76,7 @@ Primary files to inspect:
 - [TrainerView.tsx](https://github.com/enpasos/skillpilot/blob/main/app/src/views/TrainerView.tsx)
 - [useAppCore.ts](https://github.com/enpasos/skillpilot/blob/main/app/src/hooks/useAppCore.ts)
 - [App.tsx](https://github.com/enpasos/skillpilot/blob/main/app/src/App.tsx)
-- [ClassSetup.tsx](https://github.com/enpasos/skillpilot/blob/main/app/src/components/ClassSetup.tsx)
+- [ClassSetup.tsx](https://github.com/enpasos/skillpilot/blob/0a7f913d889b5d0ec69ccc838422c7692d794dd1/app/src/components/ClassSetup.tsx)
 - [trainerLandscapeContext.ts](https://github.com/enpasos/skillpilot/blob/main/app/src/utils/trainerLandscapeContext.ts)
 - [CompetenceTree.tsx](https://github.com/enpasos/skillpilot/blob/main/app/src/components/CompetenceTree.tsx)
 - [useLandscapes.ts](https://github.com/enpasos/skillpilot/blob/main/app/src/hooks/useLandscapes.ts)

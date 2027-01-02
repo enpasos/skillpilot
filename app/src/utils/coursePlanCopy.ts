@@ -1,412 +1,289 @@
 import type { LabelLanguage } from './filterLabels'
 
-export interface CoursePlanCopy {
-  workspaceLabel: string
-  goalsTab: string
-  planTab: string
-  title: string
-  subtitle: string
-  localPreviewTitle: string
-  localPreviewBody: string
-  localPreviewBadge: string
-  teacherLeadsTitle: string
-  teacherLeadsBody: string
-  addFirstBlock: string
-  addBlock: string
-  emptyTitle: string
-  emptyBody: string
-  emptySteps: readonly [string, string, string]
-  schoolYearLabel: string
-  schoolYearPlaceholder: string
-  savePlanLabel: string
-  revisionLabel: (revision: number) => string
-  undoLastChange: string
-  undoUnavailable: string
-  savedLocally: string
-  applyChangesHint: string
-  milestoneScopeWithoutSchedule: string
-  unsavedLocally: string
-  saveFailed: string
-  formTitleNew: string
-  formTitleEdit: string
-  kindLabel: string
-  kindLearning: string
-  kindBuffer: string
-  kindMilestone: string
-  kindFocus: string
-  kindDate: string
-  focusLabel: string
-  focusEmpty: string
-  chooseFocus: string
-  closeFocusSelection: string
-  setFocus: string
-  focusDefaultTitle: string
-  focusGoalCount: (goals: number, tasks: number) => string
-  milestonePlanningHint: string
-  goalLabel: string
-  goalPlaceholder: string
-  chooseTopic: string
-  changeTopic: string
-  closeTopicSelection: string
-  customTitleLabel: string
-  customTitlePlaceholder: string
-  startDateLabel: string
-  endDateLabel: string
-  dueDateLabel: string
-  saveBlock: string
-  cancel: string
-  edit: string
-  remove: string
-  removeConfirm: string
-  invalidDateRange: string
-  missingGoal: string
-  missingTitle: string
-  noPlannableGoals: string
-  planningScopeOnSave: string
-  planningScopeLoadError: string
-  planChangedDuringSave: string
-  retryPlanningScope: string
-  learningGoalCount: (count: number) => string
-  openLearningGoalCount: (open: number, total: number) => string
-  storedPlanLoading: string
-  storedPlanTitle: string
-  storedPlanBody: string
-  storedPlanOutdated: string
-  storedPlanReadOnly: string
-  storedPlanEdit: string
-  storedPlanHasUnitAssignment: string
-  storedPlanNewPlanHint: string
-  storedPlanImportFailed: string
-  storedPlanLoadFailed: string
-  storedPlanRemove: string
-  storedPlanRemoveQuestion: string
-  storedPlanRemoveBody: string
-  storedPlanRemoveUnitAssignment: string
-  storedPlanRemoveConfirm: string
-  storedPlanRemoved: string
-  storedPlanRemoveConflict: string
-  storedPlanRemoveFailed: string
-  duplicatedGoalCount: (count: number) => string
-  timelineTitle: string
-  timelineHint: string
-  noBlocks: string
-  periodLabel: string
-  expectedLabel: string
-  weeklyQuotaLabel: string
-  bufferDaysLabel: string
-  nextMilestoneLabel: string
-  noMilestone: string
-  today: string
-  future: string
-  complete: string
-  expectedValue: (expected: number, total: number) => string
-  goalsDetails: string
-  planStatusUnavailable: string
-  calculationUnavailableTitle: string
-  calculationUnavailableBody: string
-  notCalculable: string
-  blockNotCalculable: string
-  planningBasis: string
-  planningBasisHint: string
-  studentPrivacyHint: string
-  exportPlan: string
-  exportHint: string
-  exportSuccess: string
-  publishPlan: string
-  publishPlanLoading: string
-  publishPlanSaving: string
-  publishConfirmTitle: string
-  publishIndependentCopyBody: string
-  publishNewBody: string
-  publishReplaceBody: (revision: number) => string
-  publishConfirmNew: string
-  publishConfirmReplace: string
-  publishUnavailable: string
-  publishDisabledUnsaved: string
-  publishDisabledNotCalculable: string
-  publishDisabledNoLearningGoals: string
-  publishNoOpenGoals: string
-  publishConflict: string
-  publishFailed: string
-  publishSuccess: (revision: number) => string
-  publishGoalCount: (count: number) => string
-  importNotIncluded: string
+const count = (number: number, one: string, many: string) => `${number} ${number === 1 ? one : many}`
+/** Goals in a week of five weekdays. 0 stands for clearly fewer than one. */
+const goalsAWeek = (workdays: number, goals: number) => {
+  const rate = goals / Math.max(1, workdays / 5)
+  return rate < 0.75 ? 0 : Math.max(1, Math.round(rate))
 }
 
-const de: CoursePlanCopy = {
-  workspaceLabel: 'Arbeitsbereich',
-  goalsTab: 'Lernziele',
-  planTab: 'Planung',
-  title: 'Plan & Lage',
-  subtitle: 'Jahrgangsstoff terminieren, Puffer schützen und den heutigen Stand nachvollziehbar machen.',
-  localPreviewTitle: 'Lokale Vorschau',
-  localPreviewBody: 'Der Kursplan liegt nur in diesem Browser. Der Lernfortschritt wird aus den gespeicherten Lernzielergebnissen geladen.',
-  localPreviewBadge: 'nur auf diesem Gerät',
-  teacherLeadsTitle: 'Die Lehrkraft führt',
-  teacherLeadsBody: 'Du planst Ziele und Termine. SkillPilot zeigt dazu die gespeicherten Lernzielergebnisse; über Planänderungen entscheidest du.',
-  addFirstBlock: 'Ersten Abschnitt planen',
+/** The words of a course plan. `learner` is the name of somebody with an own SkillPilot ID, who can be given the plan. */
+const DE = (learner: string) => ({
   addBlock: 'Abschnitt hinzufügen',
-  emptyTitle: 'Dein erster Planabschnitt',
-  emptyBody: 'Beginne mit einem überschaubaren Abschnitt, oder setze mit „Lernfokus setzen“ einen Fokus auf frei gewählte Lernziele. Weitere Lernphasen, Puffer und Termine kannst du danach ergänzen.',
-  emptySteps: [
-    'Thema im Curriculum auswählen und Von-bis-Zeitraum festlegen',
-    'Abschnitt speichern; weitere Themen, Puffer oder Termine ergänzen',
-    'Plan prüfen; bei verknüpften Schülern die gemeinsame Vorschau öffnen',
-  ],
-  schoolYearLabel: 'Schuljahr / Planbezeichnung',
-  schoolYearPlaceholder: 'z. B. 2026/27 · Physik LK',
-  savePlanLabel: 'Bezeichnung speichern',
-  revisionLabel: (revision) => `Entwurf · Revision ${revision}`,
+  setFocus: 'Lernfokus einplanen',
+  emptyTitle: 'Was kommt wann dran?',
+  emptyBody: 'Wähle das erste Thema, es wird dein erster Abschnitt. Puffer und Termine kommen dazu, wann du willst.',
+  emptyRows: ['Dein erstes Thema', 'Puffer', 'Klausur'] as readonly string[],
+  planning: 'Planung',
+  backToPlan: 'Zurück zur Planung',
+  sections: 'Abschnitte des Plans',
+  today: 'heute',
+  openBlock: 'Bearbeiten',
+  paused: 'pausiert',
+  undo: 'Rückgängig',
   undoLastChange: 'Letzte Planänderung rückgängig machen',
-  undoUnavailable: 'Noch keine Planänderung zum Rückgängigmachen',
-  savedLocally: 'Entwurf auf diesem Gerät gespeichert',
-  applyChangesHint: 'Für den Schüler gilt er erst nach „Änderungen übernehmen“ oder „Für Schüler aktivieren“.',
-  milestoneScopeWithoutSchedule: 'Lernfokus gesetzt · kein Tages- oder Wochenziel',
-  unsavedLocally: 'Nicht gespeicherte Änderungen',
+  moreActions: 'Weitere Aktionen',
+  saved: 'Auf diesem Gerät gespeichert',
+  unsaved: 'Nicht gespeicherte Änderungen',
+  ownPlan: 'Der Plan ist deine Übersicht und liegt nur in diesem Browser. Lernende sehen ihn nicht.',
   saveFailed: 'Der Kursplan konnte in diesem Browser nicht gespeichert werden.',
-  formTitleNew: 'Neuen Planabschnitt anlegen',
-  formTitleEdit: 'Planabschnitt bearbeiten',
-  kindLabel: 'Art des Abschnitts',
-  kindLearning: 'Lernabschnitt',
-  kindBuffer: 'Puffer',
-  kindMilestone: 'Lernfokus / Termin',
-  kindFocus: 'Lernfokus',
-  kindDate: 'Termin',
-  focusLabel: 'Lernfokus',
-  focusEmpty: 'Noch keine Lernziele ausgewählt. Ohne Auswahl ist dies ein reiner Termin.',
-  chooseFocus: 'Lernziele auswählen',
-  closeFocusSelection: 'Auswahl schließen',
-  setFocus: 'Lernfokus setzen',
+  planUnavailable: 'Die Planung lässt sich nicht lesen',
+  planUnavailableText: 'Die in diesem Browser gespeicherten Pläne sind beschädigt oder nicht zugänglich. Kurse und Lernstände sind davon nicht betroffen.',
+  leftOver: 'Noch nicht eingeplant',
+  leftOverText: 'Ein Klick bereitet das Thema als nächsten Abschnitt vor.',
+  planTopic: (title: string, goals: number) => `${title} einplanen, ${count(goals, 'Lernziel', 'Lernziele')}`,
+  openGoalsIn: (goals: number) => count(goals, 'Ziel', 'Ziele'),
+  planName: 'Name des Plans',
+  planNamePlaceholder: 'zum Beispiel 2026/27 Physik LK',
+  planNameSave: 'Name speichern',
+
+  formTitleNew: 'Neuer Abschnitt',
+  formTitleEdit: 'Abschnitt ändern',
+  kindLabel: 'Was ist es?',
+  kinds: {
+    learning: { title: 'Lernabschnitt', text: 'Themen mit Anfang und Ende' },
+    focus: { title: 'Lernfokus', text: 'Lernziele bis zu einem Tag' },
+    buffer: { title: 'Puffer', text: 'Zeit ohne neue Themen' },
+    date: { title: 'Termin', text: 'nur ein Tag, etwa eine Klausur' },
+  },
   focusDefaultTitle: 'Lernfokus',
-  focusGoalCount: (goals, tasks) => `${goals} Lernziel${goals === 1 ? '' : 'e'}${tasks > 0 ? ` · ${tasks} Aufgabe${tasks === 1 ? '' : 'n'}` : ''}`,
-  milestonePlanningHint: 'Der Schüler arbeitet an den ausgewählten Lernzielen; Voraussetzungen innerhalb der Auswahl kommen zuerst. Der Fokus gilt, bis du ihn pausierst oder entfernst; der Termin zeigt, bis wann er gedacht ist. Tages- oder Wochenziele entstehen nur durch Lernabschnitte.',
-  goalLabel: 'Thema',
-  goalPlaceholder: 'Noch kein Thema ausgewählt',
-  chooseTopic: 'Thema auswählen',
-  changeTopic: 'Thema ändern',
-  closeTopicSelection: 'Themenauswahl schließen',
-  customTitleLabel: 'Bezeichnung',
-  customTitlePlaceholder: 'z. B. Reserve oder Wiederholung',
-  startDateLabel: 'Von',
-  endDateLabel: 'Bis einschließlich',
-  dueDateLabel: 'Termin',
-  saveBlock: 'Abschnitt speichern',
+  focusHint: learner
+    ? `${learner} arbeitet an den ausgewählten Lernzielen. Voraussetzungen innerhalb der Auswahl kommen zuerst. Der Fokus gilt, bis du ihn pausierst oder entfernst; der Termin zeigt, bis wann er gedacht ist. Tages- oder Wochenziele entstehen nur durch Lernabschnitte.`
+    : 'Hier planst du den Fokus nur. Bei den Lernenden setzt du ihn unter „Lernziele“.',
+  choose: 'Auswählen',
+  change: 'Auswahl ändern',
+  closeSelection: 'Auswahl schließen',
+  customTitle: 'Bezeichnung',
+  optional: 'optional',
+  customTitlePlaceholder: 'sonst der Titel des Themas',
+  bufferPlaceholder: 'zum Beispiel Ferien oder Wiederholung',
+  datePlaceholder: 'zum Beispiel Klausur',
+  startDate: 'Von',
+  endDate: 'Bis einschließlich',
+  dueDate: 'Termin',
+  /** What the dates mean for the goals, spread over the weekdays. */
+  pace: (workdays: number, goals: number) => goals
+    ? `${count(goals, 'Lernziel', 'Lernziele')} in ${count(workdays, 'Werktag', 'Werktagen')}${goals === 1 ? '' : goalsAWeek(workdays, goals) ? `, also etwa ${goalsAWeek(workdays, goals)} pro Woche` : ', also weniger als eines pro Woche'}. Ferien und Feiertage sind nicht abgezogen.`
+    : count(workdays, 'Werktag', 'Werktage'),
+  active: 'Abschnitt ist aktiv',
+  inactiveHint: 'Pausiert: Er bleibt stehen, zählt nicht mit und steuert kein Lernen.',
+  saveBlock: 'Speichern',
   cancel: 'Abbrechen',
-  edit: 'Bearbeiten',
   remove: 'Entfernen',
   removeConfirm: 'Wirklich entfernen',
+  missingDay: 'Bitte wähle einen Tag aus.',
+  missingDates: 'Bitte wähle Beginn und Ende aus.',
   invalidDateRange: 'Das Enddatum darf nicht vor dem Startdatum liegen.',
   missingGoal: 'Bitte wähle ein Thema aus.',
+  missingFocus: 'Bitte wähle mindestens ein Lernziel aus.',
   missingTitle: 'Bitte gib eine verständliche Bezeichnung ein.',
   noPlannableGoals: 'Diese Auswahl enthält keine offenen Lernziele.',
   planningScopeOnSave: 'Offene Lernziele werden ermittelt …',
-  planningScopeLoadError: 'Die offenen Lernziele konnten nicht ermittelt werden. Der Abschnitt wurde nicht gespeichert.',
+  planningScopeLoadError: 'Die offenen Lernziele konnten gerade nicht ermittelt werden.',
+  blockNotSaved: 'Die offenen Lernziele konnten gerade nicht ermittelt werden. Der Abschnitt ist noch nicht gespeichert.',
+  planEarlier: (goal: string) => `„${goal}“ baut auf diesem Thema auf. Lege diesen Abschnitt davor.`,
+  planLater: (goal: string) => `„${goal}“ braucht Lernziele, die erst danach geplant sind. Lege diesen Abschnitt später.`,
   planChangedDuringSave: 'Der Plan wurde während des Ladens geändert. Bitte speichere den Abschnitt erneut.',
-  retryPlanningScope: 'Erneut laden',
-  learningGoalCount: (count) => `${count} Lernziel${count === 1 ? '' : 'e'}`,
-  openLearningGoalCount: (open, total) => `${open} von ${total} Zielen bei Planerstellung offen`,
-  storedPlanLoading: 'Plan des Schülers wird geladen …',
-  storedPlanTitle: 'Aktueller Plan des Schülers',
-  storedPlanBody: 'Dieser Plan gilt beim Schüler. Zum Ändern wird er als Entwurf auf dieses Gerät geholt; für den Schüler ändert sich erst etwas, wenn du die Änderungen übernimmst.',
-  storedPlanOutdated: 'Dieser Plan ist beim Schüler gespeichert, passt aber nicht mehr zum aktuellen Curriculum.',
-  storedPlanReadOnly: 'Dieser Plan gilt beim Schüler.',
+  retry: 'Erneut laden',
+  discardTitle: 'Ungespeicherte Eingaben verwerfen?',
+  discardText: 'Der zuletzt gespeicherte Planungsstand bleibt erhalten.',
+  discardConfirm: 'Verwerfen und fortfahren',
+
+  goals: (goals: number) => count(goals, 'Lernziel', 'Lernziele'),
+  andMore: (title: string, more: number) => `${title} und ${count(more, 'weiteres Thema', 'weitere Themen')}`,
+  focusSize: (goals: number, tasks: number) => [goals || !tasks ? count(goals, 'Lernziel', 'Lernziele') : '', tasks ? count(tasks, 'Aufgabe', 'Aufgaben') : ''].filter(Boolean).join(' · '),
+  topicGone: 'Ein Thema, das dieser Kurs nicht hat',
+  openGoals: (open: number, total: number) => `${open} von ${total} Lernzielen offen, als der Plan angelegt wurde`,
+  workdays: (days: number) => count(days, 'Werktag', 'Werktage'),
+  plannedBefore: (goals: number) => `${count(goals, 'Lernziel', 'Lernziele')} bereits in einem früheren Abschnitt eingeplant`,
+  prerequisiteSchedule: 'Voraussetzungen und Zeiträume passen noch nicht zusammen. Prüfe den markierten Abschnitt. Über den Lernstand sagt das nichts.',
+  tooEarly: (goal: string) => `„${goal}“ braucht Lernziele, die erst danach geplant sind.`,
+  noWorkday: 'In diesem Zeitraum liegt kein Werktag.',
+  invalidTitle: 'Der Plan kann nicht ausgewertet werden',
+  invalidText: 'Mindestens ein Abschnitt nennt ein Thema, das dieser Kurs nicht hat. Ändere oder entferne den markierten Abschnitt.',
+  notCalculable: 'Nicht auswertbar',
+  notInCourse: 'Dieses Thema hat der Kurs nicht.',
+
+  storedPlanLoading: `Der Plan für ${learner} wird geladen …`,
+  storedPlanTitle: `Der Plan, der für ${learner} gilt`,
+  storedPlanBody: `Zum Ändern wird er als Entwurf auf dieses Gerät geholt. Für ${learner} ändert sich erst etwas, wenn du die Änderungen übernimmst.`,
+  storedPlanOutdated: `Dieser Plan ist für ${learner} gespeichert, passt aber nicht mehr zum aktuellen Curriculum.`,
   storedPlanEdit: 'Diesen Plan bearbeiten',
   storedPlanHasUnitAssignment: 'Der Plan enthält eine Lerneinheit mit Prüfungsteilen und kann hier nicht bearbeitet werden. Ein neuer Plan, den du hier anlegst und übernimmst, ersetzt ihn.',
-  storedPlanNewPlanHint: 'Mindestens ein Abschnitt nennt ein Thema, das es im aktuellen Curriculum nicht mehr gibt. Lege den Plan mit „Abschnitt hinzufügen“ neu an; er ersetzt diesen Plan, sobald du ihn übernimmst. Oder entferne den Plan beim Schüler.',
-  storedPlanImportFailed: 'Der Plan des Schülers konnte nicht zum Bearbeiten geholt werden. Bitte versuche es erneut.',
-  storedPlanLoadFailed: 'Ob der Schüler in diesem Fach schon einen Plan hat, konnte nicht geprüft werden.',
-  storedPlanRemove: 'Beim Schüler entfernen',
-  storedPlanRemoveQuestion: 'Plan beim Schüler entfernen?',
-  storedPlanRemoveBody: 'Der Plan dieses Fachs wird beim Schüler gelöscht. Lernergebnisse und die Pläne anderer Fächer bleiben unverändert. Das lässt sich nicht rückgängig machen.',
+  storedPlanNewPlanHint: `Mindestens ein Abschnitt nennt ein Thema, das es im aktuellen Curriculum nicht mehr gibt. Lege den Plan mit „Abschnitt hinzufügen“ neu an; er ersetzt diesen Plan, sobald du ihn übernimmst. Oder entferne den Plan bei ${learner}.`,
+  storedPlanImportFailed: `Der Plan für ${learner} konnte nicht zum Bearbeiten geholt werden. Bitte versuche es erneut.`,
+  storedPlanLoadFailed: `Ob ${learner} in diesem Fach schon einen Plan hat, konnte nicht geprüft werden.`,
+  storedPlanRemove: `Bei ${learner} entfernen`,
+  storedPlanRemoveQuestion: `Plan bei ${learner} entfernen?`,
+  storedPlanRemoveBody: 'Der Plan dieses Fachs wird gelöscht. Lernergebnisse und die Pläne anderer Fächer bleiben unverändert. Das lässt sich nicht rückgängig machen.',
   storedPlanRemoveUnitAssignment: 'Die Lerneinheit mit Prüfungsteilen in diesem Plan wird mit entfernt; bestandene Prüfungsteile bleiben als Lernergebnisse erhalten.',
   storedPlanRemoveConfirm: 'Ja, Plan entfernen',
-  storedPlanRemoved: 'Der Plan wurde beim Schüler entfernt.',
-  storedPlanRemoveConflict: 'Der Plan des Schülers wurde inzwischen geändert und deshalb nicht entfernt. Er wurde neu geladen.',
+  storedPlanRemoved: `Der Plan wurde bei ${learner} entfernt.`,
+  storedPlanRemoveConflict: `Der Plan für ${learner} wurde inzwischen geändert und deshalb nicht entfernt. Er wurde neu geladen.`,
   storedPlanRemoveFailed: 'Der Plan konnte nicht entfernt werden. Es wurde nichts geändert. Bitte versuche es erneut.',
-  duplicatedGoalCount: (count) => `${count} Lernziel${count === 1 ? '' : 'e'} bereits in einem früheren Abschnitt eingeplant`,
-  timelineTitle: 'Textueller Kursplan',
-  timelineHint: 'Chronologisch sortiert. Ein Lernziel zählt beim ersten eingeplanten Auftreten zum Soll.',
-  noBlocks: 'Noch keine Abschnitte geplant.',
-  periodLabel: 'Zeitraum',
-  expectedLabel: 'Lernziele bis heute geplant',
-  weeklyQuotaLabel: 'Wochenkontingent',
-  bufferDaysLabel: 'Puffer',
-  nextMilestoneLabel: 'Nächster Termin',
-  noMilestone: 'Kein Termin geplant',
-  today: 'heute',
-  future: 'noch nicht fällig',
-  complete: 'vollständig fällig',
-  expectedValue: (expected, total) => `${expected} von ${total} fällig`,
-  goalsDetails: 'Enthaltene Lernziele',
-  planStatusUnavailable: 'Noch nicht bewertbar',
-  calculationUnavailableTitle: 'Plan kann nicht ausgewertet werden',
-  calculationUnavailableBody: 'Mindestens ein Abschnitt nennt ein Thema, das es im aktuellen Curriculum des Kurses nicht mehr gibt. Bearbeite oder entferne den betroffenen Abschnitt.',
-  notCalculable: 'Nicht auswertbar',
-  blockNotCalculable: 'Dieser Abschnitt kann mit dem aktuellen Curriculum nicht ausgewertet werden.',
-  planningBasis: 'Planungsgrundlage',
-  planningBasisHint: 'Die Vorschau verteilt Lernziele gleichmäßig auf Werktage (Mo–Fr). Ferien, Feiertage, Ausfälle und echte Unterrichtsstunden sind in diesem Pilot noch nicht eingerechnet.',
-  studentPrivacyHint: 'Keine Rangliste und kein Export der lernstandsbezogenen Planungsgrundlage. Eigene Freitexte können personenbezogene Angaben enthalten.',
+
   exportPlan: 'Plan exportieren',
-  exportHint: 'Der Export entfernt Klassen-ID und lernstandsbezogene Planungsgrundlage. Eigene Freitexte werden unverändert übernommen – bitte keine personenbezogenen Angaben eintragen.',
-  exportSuccess: 'Kursplan exportiert – Freitexte bitte vor Weitergabe prüfen.',
-  publishPlan: 'Im Cockpit bereitstellen',
-  publishPlanLoading: 'Cockpit-Stand wird geprüft …',
-  publishPlanSaving: 'Wird im Cockpit bereitgestellt …',
-  publishConfirmTitle: 'Plan als unabhängige Kopie bereitstellen?',
-  publishIndependentCopyBody: 'Der lokale Lehrerplan bleibt unverändert. SkillPilot kopiert nur Bezeichnung, Zeitblöcke und die darin enthaltenen kanonischen Lernziele in den Fachplan des Lernenden. Der gespeicherte Lernstand bleibt unverändert. Klassenbezug und lokale Altdokumentation werden nicht übertragen. Spätere Planänderungen werden nicht automatisch synchronisiert.',
-  publishNewBody: 'Für dieses Fach besteht im Cockpit noch kein Plan.',
-  publishReplaceBody: (revision) => `Im Cockpit besteht bereits ein Fachplan (Revision ${revision}). Beim Bestätigen wird er durch eine neue Revision ersetzt.`,
-  publishConfirmNew: 'Unabhängige Kopie bereitstellen',
-  publishConfirmReplace: 'Fachplan ersetzen',
-  publishUnavailable: 'Der Plan kann nicht bereitgestellt werden, weil ein Abschnitt keine Lernziele des aktuellen Curriculums enthält.',
+  exportHint: 'Die Datei enthält Abschnitte und Termine, aber weder den Kurs noch einen Lernstand. Was du selbst geschrieben hast, steht unverändert darin.',
+  exportSuccess: 'Kursplan exportiert. Prüfe eigene Texte, bevor du ihn weitergibst.',
+  publishPlanOnly: 'Nur dieses Fach aktualisieren',
+  publishPlanLoading: 'Der aktuelle Plan wird geprüft …',
+  publishPlanSaving: 'Wird gespeichert …',
+  publishConfirmTitle: `Plan für dieses Fach bei ${learner} speichern?`,
+  publishCopyBody: `${learner} bekommt eine Kopie: den Namen des Plans, die Abschnitte und ihre Lernziele. Der Kurs und deine Liste werden nicht übertragen, und Lernergebnisse ändern sich nicht. Änderst du den Plan später hier, gilt das erst, wenn du ihn wieder speicherst.`,
+  publishNewBody: `${learner} hat in diesem Fach noch keinen Plan.`,
+  publishReplaceBody: `${learner} hat in diesem Fach schon einen Plan. Er wird ersetzt.`,
+  publishConfirmNew: `Bei ${learner} speichern`,
+  publishConfirmReplace: `Bei ${learner} ersetzen`,
+  publishUnavailable: 'Der Plan lässt sich nicht speichern, weil ein Abschnitt keine Lernziele des aktuellen Curriculums enthält.',
   publishDisabledUnsaved: 'Speichere oder verwirf zuerst die noch offenen Änderungen.',
-  publishDisabledNotCalculable: 'Der Plan muss vollständig auswertbar sein, bevor er bereitgestellt werden kann.',
+  publishDisabledNotCalculable: 'Zuerst muss sich jeder Abschnitt auswerten lassen.',
   publishDisabledNoLearningGoals: 'Setze einen Lernfokus oder ergänze einen Lernabschnitt mit offenen Lernzielen.',
   publishNoOpenGoals: 'Der Plan enthält für dieses Fach keine offenen Lernziele mehr.',
-  publishConflict: 'Der Fachplan im Cockpit wurde inzwischen geändert. Nichts wurde überschrieben. Bitte prüfe den aktuellen Stand erneut.',
-  publishFailed: 'Der Plan konnte nicht im Cockpit bereitgestellt werden.',
-  publishSuccess: (revision) => `Als unabhängige Kopie im Cockpit bereitgestellt · Revision ${revision}`,
-  publishGoalCount: (count) => `${count} Lernziel${count === 1 ? '' : 'e'} ${count === 1 ? 'wird' : 'werden'} geprüft. Gespeichert werden daraus nur aktuell offene sowie bereits in diesem persönlichen Fachplan erfasste Ziele.`,
-  importNotIncluded: 'Ein Import folgt nach dem sicheren Server- und Berechtigungskonzept.',
-}
+  publishConflict: 'Der Plan wurde inzwischen geändert. Nichts wurde überschrieben. Bitte prüfe den aktuellen Stand erneut.',
+  publishFailed: `Der Plan konnte bei ${learner} nicht gespeichert werden.`,
+  publishSuccess: `Der Plan für dieses Fach ist bei ${learner} gespeichert.`,
+  publishGoalCount: (goals: number) => `${count(goals, 'Lernziel', 'Lernziele')}. Gespeichert werden davon die, die noch offen sind oder schon im bisherigen Plan stehen.`,
+  publishFocusOnly: 'Lernfokus gesetzt · kein Tages- oder Wochenziel',
+  publishBlocks: (blocks: number) => count(blocks, 'Abschnitt', 'Abschnitte'),
+})
 
-const en: CoursePlanCopy = {
-  workspaceLabel: 'Workspace',
-  goalsTab: 'Learning goals',
-  planTab: 'Planning',
-  title: 'Plan & status',
-  subtitle: 'Schedule the curriculum, protect buffer time, and make today’s status understandable.',
-  localPreviewTitle: 'Local preview',
-  localPreviewBody: 'The course plan is stored only in this browser. Learning progress is loaded from stored learning-goal results.',
-  localPreviewBadge: 'this device only',
-  teacherLeadsTitle: 'The teacher leads',
-  teacherLeadsBody: 'You plan goals and dates. SkillPilot shows the stored learning-goal results; you decide on plan changes.',
-  addFirstBlock: 'Plan the first section',
+const EN: typeof DE = (learner) => ({
   addBlock: 'Add section',
-  emptyTitle: 'Your first plan section',
-  emptyBody: 'Start with one manageable section, or use “Set a learning focus” to focus on freely chosen learning goals. Add learning phases, buffers, and dates afterwards.',
-  emptySteps: [
-    'Choose a topic in the curriculum and set its date range',
-    'Save the section; add topics, buffer time or milestones',
-    'Review the plan; open the joint preview for linked learners',
-  ],
-  schoolYearLabel: 'School year / plan label',
-  schoolYearPlaceholder: 'e.g. 2026/27 · Advanced physics',
-  savePlanLabel: 'Save label',
-  revisionLabel: (revision) => `Draft · revision ${revision}`,
+  setFocus: 'Plan a learning focus',
+  emptyTitle: 'What comes when?',
+  emptyBody: 'Choose the first topic, it becomes your first section. Buffers and dates can join whenever you like.',
+  emptyRows: ['Your first topic', 'Buffer', 'Exam'],
+  planning: 'Planning',
+  backToPlan: 'Back to the planning',
+  sections: 'Sections of the plan',
+  today: 'today',
+  openBlock: 'Edit',
+  paused: 'paused',
+  undo: 'Undo',
   undoLastChange: 'Undo the last plan change',
-  undoUnavailable: 'No plan change to undo yet',
-  savedLocally: 'Draft saved on this device',
-  applyChangesHint: 'It applies to the learner only after “Apply changes” or “Activate for learner”.',
-  milestoneScopeWithoutSchedule: 'Learning focus set · no daily or weekly target',
-  unsavedLocally: 'Unsaved changes',
+  moreActions: 'More actions',
+  saved: 'Saved on this device',
+  unsaved: 'Unsaved changes',
+  ownPlan: 'The plan is your overview and stays in this browser. Learners do not see it.',
   saveFailed: 'The course plan could not be saved in this browser.',
-  formTitleNew: 'Add a plan section',
-  formTitleEdit: 'Edit plan section',
-  kindLabel: 'Section type',
-  kindLearning: 'Learning section',
-  kindBuffer: 'Buffer',
-  kindMilestone: 'Learning focus / date',
-  kindFocus: 'Learning focus',
-  kindDate: 'Date',
-  focusLabel: 'Learning focus',
-  focusEmpty: 'No learning goals selected yet. Without a selection this is a date only.',
-  chooseFocus: 'Select learning goals',
-  closeFocusSelection: 'Close selection',
-  setFocus: 'Set a learning focus',
+  planUnavailable: 'The plan cannot be read',
+  planUnavailableText: 'The plans saved in this browser are damaged or not accessible. Courses and learning states are not affected.',
+  leftOver: 'Not planned yet',
+  leftOverText: 'One click prepares the topic as the next section.',
+  planTopic: (title, goals) => `Plan ${title}, ${count(goals, 'learning goal', 'learning goals')}`,
+  openGoalsIn: (goals) => count(goals, 'goal', 'goals'),
+  planName: 'Name of the plan',
+  planNamePlaceholder: 'for example 2026/27 Advanced physics',
+  planNameSave: 'Save name',
+
+  formTitleNew: 'New section',
+  formTitleEdit: 'Change section',
+  kindLabel: 'What is it?',
+  kinds: {
+    learning: { title: 'Learning section', text: 'topics with a start and an end' },
+    focus: { title: 'Learning focus', text: 'learning goals up to a day' },
+    buffer: { title: 'Buffer', text: 'time without new topics' },
+    date: { title: 'Date', text: 'a single day, such as an exam' },
+  },
   focusDefaultTitle: 'Learning focus',
-  focusGoalCount: (goals, tasks) => `${goals} learning goal${goals === 1 ? '' : 's'}${tasks > 0 ? ` · ${tasks} task${tasks === 1 ? '' : 's'}` : ''}`,
-  milestonePlanningHint: 'The learner works on the selected learning goals; prerequisites within the selection come first. The focus applies until you pause or remove it; the date shows by when it is meant. Daily or weekly targets come only from learning sections.',
-  goalLabel: 'Topic',
-  goalPlaceholder: 'No topic selected yet',
-  chooseTopic: 'Select topic',
-  changeTopic: 'Change topic',
-  closeTopicSelection: 'Close topic selection',
-  customTitleLabel: 'Label',
-  customTitlePlaceholder: 'e.g. Reserve or revision',
-  startDateLabel: 'From',
-  endDateLabel: 'Through',
-  dueDateLabel: 'Date',
-  saveBlock: 'Save section',
+  focusHint: learner
+    ? `${learner} works on the chosen learning goals. Prerequisites within the selection come first. The focus applies until you pause or remove it; the date shows by when it is meant. Daily or weekly targets come only from learning sections.`
+    : 'Here you only plan the focus. You set it for the learners under “Learning goals”.',
+  choose: 'Choose',
+  change: 'Change selection',
+  closeSelection: 'Close selection',
+  customTitle: 'Label',
+  optional: 'optional',
+  customTitlePlaceholder: 'otherwise the topic title',
+  bufferPlaceholder: 'for example holidays or revision',
+  datePlaceholder: 'for example an exam',
+  startDate: 'From',
+  endDate: 'Through',
+  dueDate: 'Date',
+  pace: (workdays, goals) => goals
+    ? `${count(goals, 'learning goal', 'learning goals')} in ${count(workdays, 'weekday', 'weekdays')}${goals === 1 ? '' : goalsAWeek(workdays, goals) ? `, about ${goalsAWeek(workdays, goals)} a week` : ', less than one a week'}. Holidays are not deducted.`
+    : count(workdays, 'weekday', 'weekdays'),
+  active: 'Section is active',
+  inactiveHint: 'Paused: it stays here, does not count and guides no learning.',
+  saveBlock: 'Save',
   cancel: 'Cancel',
-  edit: 'Edit',
   remove: 'Remove',
   removeConfirm: 'Really remove',
+  missingDay: 'Please select a day.',
+  missingDates: 'Please select a start and an end.',
   invalidDateRange: 'The end date cannot be before the start date.',
   missingGoal: 'Please select a topic.',
+  missingFocus: 'Please select at least one learning goal.',
   missingTitle: 'Please enter a clear label.',
   noPlannableGoals: 'This selection contains no open learning goals.',
   planningScopeOnSave: 'Determining the open learning goals …',
-  planningScopeLoadError: 'The open learning goals could not be determined. The section was not saved.',
+  planningScopeLoadError: 'The open learning goals could not be determined right now.',
+  blockNotSaved: 'The open learning goals could not be determined right now. The section is not saved yet.',
+  planEarlier: (goal) => `“${goal}” builds on this topic. Put this section before it.`,
+  planLater: (goal) => `“${goal}” needs learning goals that are only planned afterwards. Put this section later.`,
   planChangedDuringSave: 'The plan changed while the goals were loading. Please save the section again.',
-  retryPlanningScope: 'Try again',
-  learningGoalCount: (count) => `${count} learning goal${count === 1 ? '' : 's'}`,
-  openLearningGoalCount: (open, total) => `${open} of ${total} goals open when the plan was created`,
-  storedPlanLoading: 'Loading the learner’s plan …',
-  storedPlanTitle: 'The learner’s current plan',
-  storedPlanBody: 'This plan applies to the learner. To change it, it is fetched to this device as a draft; nothing changes for the learner until you apply the changes.',
-  storedPlanOutdated: 'This plan is stored for the learner but no longer fits the current curriculum.',
-  storedPlanReadOnly: 'This plan applies to the learner.',
+  retry: 'Try again',
+  discardTitle: 'Discard unsaved input?',
+  discardText: 'The last saved planning state is kept.',
+  discardConfirm: 'Discard and continue',
+
+  goals: (goals) => count(goals, 'learning goal', 'learning goals'),
+  andMore: (title, more) => `${title} and ${count(more, 'more topic', 'more topics')}`,
+  focusSize: (goals, tasks) => [goals || !tasks ? count(goals, 'learning goal', 'learning goals') : '', tasks ? count(tasks, 'task', 'tasks') : ''].filter(Boolean).join(' · '),
+  topicGone: 'A topic that this course does not have',
+  openGoals: (open, total) => `${open} of ${total} learning goals open when the plan was created`,
+  workdays: (days) => count(days, 'weekday', 'weekdays'),
+  plannedBefore: (goals) => `${count(goals, 'learning goal', 'learning goals')} already scheduled in an earlier section`,
+  prerequisiteSchedule: 'Prerequisites and periods do not fit together yet. Check the marked section. This says nothing about what has been learned.',
+  tooEarly: (goal) => `“${goal}” needs learning goals that are only planned afterwards.`,
+  noWorkday: 'There is no weekday in this period.',
+  invalidTitle: 'The plan cannot be evaluated',
+  invalidText: 'At least one section names a topic that this course does not have. Change or remove the marked section.',
+  notCalculable: 'Cannot be evaluated',
+  notInCourse: 'This course does not have this topic.',
+
+  storedPlanLoading: `Loading the plan for ${learner} …`,
+  storedPlanTitle: `The plan that applies to ${learner}`,
+  storedPlanBody: `To change it, it is fetched to this device as a draft. Nothing changes for ${learner} until you apply the changes.`,
+  storedPlanOutdated: `This plan is stored for ${learner} but no longer fits the current curriculum.`,
   storedPlanEdit: 'Edit this plan',
   storedPlanHasUnitAssignment: 'The plan contains a learning unit with exam parts and cannot be edited here. A new plan that you set up and apply here replaces it.',
-  storedPlanNewPlanHint: 'At least one section names a topic the current curriculum no longer holds. Set the plan up anew with “Add section”; it replaces this plan once you apply it. Or remove the plan from the learner.',
-  storedPlanImportFailed: 'The learner’s plan could not be fetched for editing. Try again.',
-  storedPlanLoadFailed: 'It could not be checked whether the learner already has a plan in this subject.',
-  storedPlanRemove: 'Remove from the learner',
-  storedPlanRemoveQuestion: 'Remove the plan from the learner?',
-  storedPlanRemoveBody: 'The plan of this subject is deleted for the learner. Learning results and the plans of other subjects stay unchanged. This cannot be undone.',
+  storedPlanNewPlanHint: `At least one section names a topic the current curriculum no longer holds. Set the plan up anew with “Add section”; it replaces this plan once you apply it. Or remove the plan from ${learner}.`,
+  storedPlanImportFailed: `The plan for ${learner} could not be fetched for editing. Try again.`,
+  storedPlanLoadFailed: `It could not be checked whether ${learner} already has a plan in this subject.`,
+  storedPlanRemove: `Remove from ${learner}`,
+  storedPlanRemoveQuestion: `Remove the plan from ${learner}?`,
+  storedPlanRemoveBody: 'The plan of this subject is deleted. Learning results and the plans of other subjects stay unchanged. This cannot be undone.',
   storedPlanRemoveUnitAssignment: 'The learning unit with exam parts in this plan is removed with it; passed exam parts stay as learning results.',
   storedPlanRemoveConfirm: 'Yes, remove the plan',
-  storedPlanRemoved: 'The plan was removed from the learner.',
-  storedPlanRemoveConflict: 'The learner’s plan was changed in the meantime and therefore not removed. It was loaded again.',
+  storedPlanRemoved: `The plan was removed from ${learner}.`,
+  storedPlanRemoveConflict: `The plan for ${learner} was changed in the meantime and therefore not removed. It was loaded again.`,
   storedPlanRemoveFailed: 'The plan could not be removed. Nothing was changed. Try again.',
-  duplicatedGoalCount: (count) => `${count} goal${count === 1 ? '' : 's'} already scheduled in an earlier section`,
-  timelineTitle: 'Text course plan',
-  timelineHint: 'Sorted chronologically. A goal counts toward the target when it first appears in the plan.',
-  noBlocks: 'No sections planned yet.',
-  periodLabel: 'Period',
-  expectedLabel: 'Learning goals planned through today',
-  weeklyQuotaLabel: 'Weekly quota',
-  bufferDaysLabel: 'Buffer',
-  nextMilestoneLabel: 'Next milestone',
-  noMilestone: 'No milestone planned',
-  today: 'today',
-  future: 'not due yet',
-  complete: 'fully due',
-  expectedValue: (expected, total) => `${expected} of ${total} due`,
-  goalsDetails: 'Included learning goals',
-  planStatusUnavailable: 'Not assessable yet',
-  calculationUnavailableTitle: 'The plan cannot be evaluated',
-  calculationUnavailableBody: 'At least one section names a topic the course’s current curriculum no longer holds. Edit or remove the affected section.',
-  notCalculable: 'Cannot be evaluated',
-  blockNotCalculable: 'This section cannot be evaluated with the current curriculum.',
-  planningBasis: 'Planning basis',
-  planningBasisHint: 'This preview spreads goals evenly across weekdays (Mon–Fri). Holidays, cancellations, and actual lesson periods are not included in this pilot yet.',
-  studentPrivacyHint: 'No ranking and no export of the learner-derived planning basis. Your free text may contain personal data.',
+
   exportPlan: 'Export plan',
-  exportHint: 'The export removes the class ID and learner-derived planning basis. Your free text is kept unchanged—do not enter personal data.',
-  exportSuccess: 'Course plan exported—check free text before sharing.',
-  publishPlan: 'Make available in cockpit',
-  publishPlanLoading: 'Checking the cockpit plan …',
-  publishPlanSaving: 'Making available in the cockpit …',
-  publishConfirmTitle: 'Make this plan available as an independent copy?',
-  publishIndependentCopyBody: 'The local teacher plan remains unchanged. SkillPilot copies only the label, time blocks, and their canonical learning goals into the learner’s subject plan. Stored learning results remain unchanged. Class references and legacy local documentation are not transferred. Later plan changes are not synchronized automatically.',
-  publishNewBody: 'There is no cockpit plan for this subject yet.',
-  publishReplaceBody: (revision) => `A subject plan already exists in the cockpit (revision ${revision}). Confirming replaces it with a new revision.`,
-  publishConfirmNew: 'Make independent copy available',
-  publishConfirmReplace: 'Replace subject plan',
-  publishUnavailable: 'The plan cannot be made available because a section contains no learning goals of the current curriculum.',
+  exportHint: 'The file holds sections and dates, but neither the course nor any learning results. What you wrote yourself is in it unchanged.',
+  exportSuccess: 'Course plan exported. Check your own texts before you pass it on.',
+  publishPlanOnly: 'Update this subject only',
+  publishPlanLoading: 'Checking the current plan …',
+  publishPlanSaving: 'Saving …',
+  publishConfirmTitle: `Save the plan of this subject for ${learner}?`,
+  publishCopyBody: `${learner} gets a copy: the name of the plan, the sections and their learning goals. The course and your list are not transferred, and learning results do not change. If you change the plan here later, that only applies once you save it again.`,
+  publishNewBody: `${learner} has no plan in this subject yet.`,
+  publishReplaceBody: `${learner} already has a plan in this subject. It is replaced.`,
+  publishConfirmNew: `Save for ${learner}`,
+  publishConfirmReplace: `Replace for ${learner}`,
+  publishUnavailable: 'The plan cannot be saved because a section contains no learning goals of the current curriculum.',
   publishDisabledUnsaved: 'Save or discard the pending changes first.',
-  publishDisabledNotCalculable: 'The plan must be fully evaluable before it can be made available.',
+  publishDisabledNotCalculable: 'First every section must be evaluable.',
   publishDisabledNoLearningGoals: 'Set a learning focus or add a learning section with open learning goals.',
   publishNoOpenGoals: 'The plan contains no remaining open learning goals for this subject.',
-  publishConflict: 'The cockpit subject plan has changed in the meantime. Nothing was overwritten. Please check the current version again.',
-  publishFailed: 'The plan could not be made available in the cockpit.',
-  publishSuccess: (revision) => `Independent copy made available in the cockpit · revision ${revision}`,
-  publishGoalCount: (count) => `${count} learning goal${count === 1 ? '' : 's'} will be checked. Only goals that are currently open or already captured in this personal subject plan will be stored.`,
-  importNotIncluded: 'Import follows after the secure server and authorization design.',
-}
+  publishConflict: 'The plan has changed in the meantime. Nothing was overwritten. Please check the current state again.',
+  publishFailed: `The plan could not be saved for ${learner}.`,
+  publishSuccess: `The plan of this subject is saved for ${learner}.`,
+  publishGoalCount: (goals) => `${count(goals, 'learning goal', 'learning goals')}. Those that are still open or already stand in the present plan are saved.`,
+  publishFocusOnly: 'Learning focus set · no daily or weekly target',
+  publishBlocks: (blocks) => count(blocks, 'section', 'sections'),
+})
 
-export const getCoursePlanCopy = (language: LabelLanguage): CoursePlanCopy => (
-  language === 'de' ? de : en
-)
+export type CoursePlanCopy = ReturnType<typeof DE>
+export const getCoursePlanCopy = (language: LabelLanguage, learner = ''): CoursePlanCopy => (language === 'de' ? DE : EN)(learner)

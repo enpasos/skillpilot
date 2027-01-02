@@ -22,6 +22,7 @@ export const LEGACY_TEACHER_PENDING_STORAGE_KEY = 'skillpilot_teacher_pending_su
 export interface ExistingLearnerProfile {
   skillpilotId: string
   selectedCurriculum?: string
+  /** Empty when the selected curriculum has left nothing to choose, see `readLinkedLearner`. */
   personalCurriculum: string
 }
 
@@ -174,16 +175,10 @@ const normalizeProfile = (value: unknown, expectedId: string): ExistingLearnerPr
     ? sanitizeSkillpilotId(value.skillpilotId)
     : ''
   if (!skillpilotId || skillpilotId !== expectedId) throw new Error('invalid-learner-profile')
-  if (typeof value.personalCurriculum !== 'string' || !value.personalCurriculum.trim()) {
-    throw new Error('missing-personal-curriculum')
-  }
-  return {
-    skillpilotId,
-    selectedCurriculum: typeof value.selectedCurriculum === 'string'
-      ? value.selectedCurriculum.trim()
-      : undefined,
-    personalCurriculum: value.personalCurriculum,
-  }
+  const selectedCurriculum = typeof value.selectedCurriculum === 'string' ? value.selectedCurriculum.trim() : ''
+  const personalCurriculum = typeof value.personalCurriculum === 'string' ? value.personalCurriculum.trim() : ''
+  if (!selectedCurriculum && !personalCurriculum) throw new Error('missing-personal-curriculum')
+  return { skillpilotId, ...(selectedCurriculum ? { selectedCurriculum } : {}), personalCurriculum }
 }
 
 export const fetchExistingLearnerProfile = async (

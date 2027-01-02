@@ -168,6 +168,7 @@ class MemoryStorage implements Storage {
       students: [{ id: 'third-id', name: 'Third learner' }],
     },
   ]))
+  local.setItem('skillpilot_trainer_setups', JSON.stringify([[learnerId, [{ wish: { curriculumId: 'deleted' } }]], ['other-id', [{ wish: { curriculumId: 'keep' } }]]]))
   session.setItem('skillpilot_ui_session_id', 'ui-session')
   session.setItem('skillpilot_openai_mcp_eligibility_confirmed', learnerId)
   session.setItem('unrelated-session-setting', 'keep')
@@ -209,6 +210,12 @@ class MemoryStorage implements Storage {
     ]),
     'cleanup filters only the deleted learner from locally stored trainer classes',
   )
+  assert(
+    local.getItem('skillpilot_trainer_setups') === JSON.stringify([['other-id', [{ wish: { curriculumId: 'keep' } }]]]),
+    'cleanup filters only the deleted learner from the setups that a teacher has left open',
+  )
+  clearDeletedLearnerBrowserState(local, session, 'other-id')
+  assert(local.getItem('skillpilot_trainer_setups') === null, 'nothing is left when the last learner with an open setup is deleted')
 }
 
 {

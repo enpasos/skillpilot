@@ -816,6 +816,27 @@ export function saveTeacherCoursePlan(
   }
 }
 
+/**
+ * Puts a plan under the address of a changed course. A plan that lies there already takes the old address, so whoever changes the course
+ * back finds everything again. What was open for a learner before belongs to the old course and is read anew.
+ *
+ * @returns false when this browser could not save it. Then the plan stays where it was.
+ */
+export function moveTeacherCoursePlan(from: string, to: string, storage?: StorageWriter): boolean {
+  const target = storage ?? (typeof globalThis !== 'undefined' && 'localStorage' in globalThis ? globalThis.localStorage : null)
+  const { store, quality: read } = loadTeacherCoursePlanStore(target ?? undefined), { [from]: moved, [to]: there, ...others } = store.plansByClassId
+  if (from === to || !moved?.blocks.length) return true
+  // Writing would throw away a plan of another course that cannot be read at the moment.
+  if (!target || read.status === 'invalid') return false
+  const plansByClassId = { ...others, [to]: { ...moved, classId: to, planningBaseline: undefined }, ...(there ? { [from]: { ...there, classId: from } } : {}) }
+  try {
+    target.setItem(TEACHER_COURSE_PLAN_STORAGE_KEY, JSON.stringify({ schemaVersion: TEACHER_COURSE_PLAN_SCHEMA_VERSION, plansByClassId }))
+    return true
+  } catch {
+    return false
+  }
+}
+
 export function createTeacherCoursePlan(input: {
   classId: string
   createdOn: CoursePlanDate

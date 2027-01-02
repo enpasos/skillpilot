@@ -22,10 +22,14 @@ import { startCockpitRequests } from './utils/cockpitStartRequests'
 import { getSkillPilotOverviewCopy } from './utils/skillPilotOverviewCopy'
 import { getPublicVideo, localizedVideoPaths, publicVideoRoutes } from './config/publicVideos'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from './utils/curriculumDisplay'
+import { hasAcceptedCurrentTerms } from './utils/legalTermsAcceptance'
 import {
   isRootRoute,
+  isTrainerRoute,
+  roleAt,
   shouldRenderSessionSetup,
   shouldRunApplicationCore,
+  type AppRole as Role,
 } from './utils/rootRoutePolicy'
 import {
   getLearnerPathToken,
@@ -33,8 +37,6 @@ import {
   getStoredLandscapeIdForRole,
   normalizeLearnerLandscapeId,
 } from './utils/learnerProfile'
-
-type Role = 'learner' | 'trainer' | 'explorer'
 import { GOAL_PATHS_AVAILABLE, goalPathRoute } from './utils/goalPathSource'
 import { hasPublicLearningMap, publicMapCurriculum } from './utils/publicLearningMap'
 
@@ -254,6 +256,21 @@ const App: React.FC = () => {
   // Use window.location as fallback for initial load after OAuth redirect (SPA cache issue)
   const actualPath = window.location.pathname
   const normalizedPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '')
+  const areaRole = roleAt(normalizedPath, role, {
+    termsAccepted: () => hasAcceptedCurrentTerms(localStorage),
+    hasLearner: () => !!readActiveSkillpilotId(localStorage, sessionStorage),
+  })
+  if (areaRole !== role) {
+    setRole(areaRole)
+    setHasSession(areaRole !== null)
+    if (areaRole === 'learner') {
+      // The teacher area puts the ID aside. It stays in the browser with the curriculum that belongs to it.
+      setSkillpilotId(readActiveSkillpilotId(localStorage, sessionStorage))
+      setPendingLandscapeId(normalizeLearnerLandscapeId(
+        new URLSearchParams(location.search).get('l') ?? getStoredLandscapeIdForRole('learner'),
+      ) || null)
+    }
+  }
   const normalizedActualPath = actualPath === '/' ? '/' : actualPath.replace(/\/+$/, '')
   const learnerPathToken = useMemo(
     () => getLearnerPathToken(location.pathname),
@@ -286,9 +303,9 @@ const App: React.FC = () => {
     isQuickstartRoute ||
     isStartRoute ||
     isGoalPathRoute
-  const isSetupOnlyRoleRoute =
-    normalizedPath === '/trainer' ||
-    normalizedPath.startsWith('/trainer/')
+  const isTeacherArea = isTrainerRoute(normalizedPath)
+  /** Somebody opens the teacher area for the first time. The address waits until the terms are accepted. */
+  const asksForTerms = isTeacherArea && !hasActiveSession
   const isExplorerRoute =
     normalizedPath === '/explorer' ||
     normalizedPath.startsWith('/explorer/')
@@ -308,15 +325,19 @@ const App: React.FC = () => {
   const isGuestCockpit = isExplorerRoute && hasPublicLearningMap(location.search)
 
   const core = useAppCore({
-    role: isGuestCockpit ? 'explorer' : role || 'explorer',
+    role: isGuestCockpit ? 'explorer' : isTeacherArea ? 'trainer' : role || 'explorer',
     setLearnerMeta,
     skillpilotId: isGuestCockpit ? '' : sanitizedSkillpilotId,
     guestCurriculum: isGuestCockpit ? publicMapCurriculum(location.search) : null,
-    enabled: shouldRunApplicationCore(normalizedPath),
+    enabled: shouldRunApplicationCore(normalizedPath) && !asksForTerms,
   })
   const { currentLandscapeEntry, landscapeEntries } = core
   const selectedLandscapeId = core.selectedLandscapeId
-  const canRenderAnonymousExplorer = isExplorerRoute && !!selectedLandscapeId
+  // The core reads the curriculum of a new address one step later. Until then it is on its way, not missing.
+  const isReadingAddress = isExplorerRoute && !selectedLandscapeId && !!new URLSearchParams(location.search).get('l')
+  const canRenderAnonymousExplorer = isExplorerRoute && (!!selectedLandscapeId || isReadingAddress)
+  // The teacher's own pages load by themselves. The open map shows a teacher what it shows every visitor.
+  const isCoursePage = role === 'trainer' && !isGuestCockpit
   const renderSessionSetup = shouldRenderSessionSetup({
     pathname: normalizedPath,
     hasActiveSession,
@@ -675,7 +696,8 @@ const App: React.FC = () => {
           : 'index, follow'
     const imageUrl = `${window.location.origin}/images/social-preview.png`
 
-    document.title = title
+    // The pages of the teacher area name themselves.
+    if (!isTrainerRoute(path) || !hasActiveSession) document.title = title
     document.documentElement.lang = metadataLanguage
     upsertMetaTag('name', 'description', finalDescription)
     upsertMetaTag('name', 'robots', robots)
@@ -743,11 +765,12 @@ const App: React.FC = () => {
 
     const desiredPath =
       role === 'learner' ? '/learner' : role === 'trainer' ? '/trainer' : '/explorer'
-    if (!window.location.pathname.startsWith(desiredPath) && window.location.pathname !== '/') {
+    // While a newer address is still on its way into this render, the two paths differ and nothing needs correcting.
+    if (!location.pathname.startsWith(desiredPath) && !window.location.pathname.startsWith(desiredPath) && window.location.pathname !== '/') {
       const targetPath = routeGoalToken ? `${desiredPath}/${routeGoalToken}` : desiredPath
       navigate(targetPath + location.search, { replace: true })
     }
-  }, [role, hasActiveSession, navigate, isPublicRoute, isGuestCockpit, location.search, routeGoalToken])
+  }, [role, hasActiveSession, navigate, isPublicRoute, isGuestCockpit, location.pathname, location.search, routeGoalToken])
 
   // Direct check for /curricula using window.location to handle OAuth redirect cache issues
   // This ensures CurriculaView is rendered even if React Router state is out of sync
@@ -835,6 +858,8 @@ const App: React.FC = () => {
         // The retired global trainer context is not required for the local
         // course organization.
       }
+      // Whoever accepts the terms at an address of the teacher area stays there, with the curriculum that it names.
+      if (isTeacherArea) return
       setPendingLandscapeId(effectiveLandscapeId || null)
       core.setSelectedLandscapeId(effectiveLandscapeId)
     } else if (effectiveLandscapeId) {
@@ -877,7 +902,11 @@ const App: React.FC = () => {
     return sessionSetupElement
   }
 
-  if (core.runtimeCatalogState.mode === 'unavailable' && role !== 'trainer') {
+  if (asksForTerms) {
+    return sessionSetupElement
+  }
+
+  if (core.runtimeCatalogState.mode === 'unavailable' && !isCoursePage) {
     return (
       <StatusScreen testId="runtime-catalog-error">
         Fehler beim Laden der Skill-Landschaften: {core.runtimeCatalogState.error.message}
@@ -885,12 +914,18 @@ const App: React.FC = () => {
     )
   }
 
-  if (!hasActiveSession && isSetupOnlyRoleRoute) {
-    return <Navigate to="/" replace />
-  }
-
   if (renderSessionSetup) {
     return sessionSetupElement
+  }
+
+  if (isReadingAddress || (core.loadingLandscapes && !isCoursePage)) {
+    return (
+      <StatusScreen loading>
+        {role === 'learner' && !isGuestCockpit
+          ? (language === 'en' ? 'Loading your cockpit …' : 'Dein Cockpit wird geladen …')
+          : (language === 'en' ? 'Loading learning goals …' : 'Lernziele werden geladen …')}
+      </StatusScreen>
+    )
   }
 
   if (hasActiveSession && !core.selectedLandscapeId && !core.loadingLandscapes && !pendingLandscapeId && isExplorerRoute) {
@@ -900,27 +935,11 @@ const App: React.FC = () => {
   // Learners and explorers still need a landscape before entering their
   // workspace. Trainer course organization is the exception: each course owns
   // its curriculum, so the class overview intentionally starts without one.
-  if (!core.selectedLandscapeId && !core.loadingLandscapes && !pendingLandscapeId) {
-    if (isSetupOnlyRoleRoute) {
-      if (role !== 'trainer') {
-        return <Navigate to="/" replace />
-      }
-    } else {
-      return sessionSetupElement
-    }
+  if (!core.selectedLandscapeId && !core.loadingLandscapes && !pendingLandscapeId && !isTeacherArea) {
+    return sessionSetupElement
   }
 
-  if (core.loadingLandscapes && role !== 'trainer') {
-    return (
-      <StatusScreen loading>
-        {role === 'learner'
-          ? (language === 'en' ? 'Loading your cockpit …' : 'Dein Cockpit wird geladen …')
-          : (language === 'en' ? 'Loading learning goals …' : 'Lernziele werden geladen …')}
-      </StatusScreen>
-    )
-  }
-
-  if (core.landscapeError && role !== 'trainer') {
+  if (core.landscapeError && !isCoursePage) {
     return (
       <StatusScreen>
         Fehler beim Laden der Skill-Landschaften: {core.landscapeError.message}
@@ -929,7 +948,7 @@ const App: React.FC = () => {
   }
 
   // Nur Fehler anzeigen, wenn wirklich keine Landscapes geladen wurden.
-  if (core.landscapeEntries.length === 0 && !core.loadingLandscapes && role !== 'trainer') {
+  if (core.landscapeEntries.length === 0 && !core.loadingLandscapes && !isCoursePage) {
     return (
       <StatusScreen>
         Keine Skill-Landschaften verfügbar.
@@ -937,7 +956,7 @@ const App: React.FC = () => {
     )
   }
 
-  if (!core.currentGoal && role !== 'trainer') {
+  if (!core.currentGoal && !isCoursePage) {
     return (
       <StatusScreen>
         Für diese Landschaft wurden keine Lernziele gefunden.
@@ -993,7 +1012,6 @@ const App: React.FC = () => {
               onSelectLearner={setTrainerLearnerId}
               goalShortKeyMap={core.goalShortKeyMap}
               onNotify={handleNotify}
-              onLogout={handleLogout}
             />
           }
         />

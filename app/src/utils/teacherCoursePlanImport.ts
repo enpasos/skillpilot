@@ -3,7 +3,7 @@ import type {
   TeacherCoursePlan,
   TeacherCoursePlanBlock,
 } from '../coursePlanTypes'
-import type { UiGoal } from '../goalTypes'
+import { sourceTitle, type UiGoal } from '../goalTypes'
 import type { LearnerLearningPlanBlock, LearnerLearningPlanDetail } from '../learnerLearningPlanTypes'
 import {
   createTeacherCoursePlan,
@@ -82,7 +82,7 @@ const draftBlock = (
   // A title equal to the curriculum title was filled in when the plan was applied; the draft leaves
   // it out so that it follows the curriculum, as a section planned on this device does.
   const title = block.title?.trim()
-  const authoredTitle = title && title !== goals.get(goalId)?.title?.trim() ? title : ''
+  const topic = goals.get(goalId), authoredTitle = title && ![topic?.title, sourceTitle(topic)].some((filled) => filled?.trim() === title) ? title : ''
   return {
     id: block.id,
     kind: 'learning',

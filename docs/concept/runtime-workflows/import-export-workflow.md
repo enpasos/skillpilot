@@ -14,7 +14,7 @@
 <a id="sec-import-export-workflow"></a>
 ## 4. Import/Export Workflow
 
-This chapter specifies the portability workflows for moving pseudonymous learner state between SkillPilot accounts or instances and for encrypting browser-local teacher class files at rest.
+This chapter specifies the portability workflows for moving pseudonymous learner state between SkillPilot accounts or instances and for encrypting the course files of teachers at rest.
 
 <a id="sec-import-export-learner"></a>
 ### 4.1. Learner-state export, signature verification, and import
@@ -42,13 +42,13 @@ Learner import/export provides **tamper-evident portability**:
 ```
 
 <a id="sec-import-export-teacher-files"></a>
-### 4.2. Teacher-held local class files
+### 4.2. Teacher-held local course files
 
-Local trainer classes use a **separate browser-encrypted portability lane** because they map student names/aliases to permanent SkillPilot IDs; they are never learner-state exports and are never signed or seen by the backend:
+The courses of a teacher use a **separate browser-encrypted portability lane** because they map learner names/aliases to permanent SkillPilot IDs; they are never learner-state exports and are never signed or seen by the backend. The file holds the course, the names, and the IDs, but not the course plan:
 
 1. The teacher enters and confirms a passphrase of at least **15 characters** (with consistent Unicode normalization prior to key derivation).
 2. One validated local `ClassSession` is serialized inside a versioned `skillpilot-trainer-class` payload.
 3. **PBKDF2-SHA-256** (`600,000` iterations, fresh 16-byte salt) derives an **AES-256-GCM** key (fresh 12-byte IV, 128-bit authentication tag, fixed class-file AAD).
-4. Only the encrypted envelope downloads as `skillpilot-class-YYYY-MM-DD.skillpilot` (deliberately omitting the class name from the filename).
+4. Only the encrypted envelope downloads as `skillpilot-class-YYYY-MM-DD.skillpilot` (deliberately omitting the course name from the filename).
 
-Algorithm, iteration count, version, purpose, Base64 fields, ciphertext, and decrypted payload are strictly validated before entering browser storage: recognized encrypted envelopes never fall back to plaintext parsing, and wrong passphrases vs. tampered ciphertexts emit the identical non-technical error message. Legacy plaintext `skillpilot-class-*.json` files remain importable with an explicit prompt to re-export in encrypted form. Because decrypted existing-learner class files restore permanent SkillPilot IDs with full learner access (see [Existing-Learner Teacher View](existing-learner-teacher-view.md)), exported class files must be handled as bearer-secret containers; file encryption protects downloads at rest without encrypting unlocked browser local storage.
+Algorithm, iteration count, version, purpose, Base64 fields, ciphertext, and decrypted payload are strictly validated before entering browser storage: recognized encrypted envelopes never fall back to plaintext parsing, and wrong passphrases vs. tampered ciphertexts emit the identical non-technical error message. Legacy plaintext `skillpilot-class-*.json` files remain importable with an explicit prompt to re-export in encrypted form. Because decrypted course files restore permanent SkillPilot IDs with full learner access (see [Existing-Learner Teacher View](existing-learner-teacher-view.md)), exported course files must be handled as bearer-secret containers; file encryption protects downloads at rest without encrypting unlocked browser local storage.

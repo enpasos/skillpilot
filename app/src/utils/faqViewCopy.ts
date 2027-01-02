@@ -278,8 +278,8 @@ const germanCopy: FaqViewCopy = {
           answer: [
             'Mach das Thema zu deinem Lernfokus. Dann kommen deine Lernziele von dort, auch wenn du die Themen davor noch nicht gelernt hast.',
             [
+              { lead: 'Im Chat', text: 'Nenn dein Thema: „Ich schreibe bald eine Klausur über elektrische Felder.“ In Claude zeigt dir der Coach, was dazu in deinem Kurs steht, und du wählst. In ChatGPT frag: „Ich möchte meinen Lernfokus ändern. Was kann ich wählen?“ und nach jeder Auswahl weiter: „Was kann ich darin wählen?“' },
               { lead: 'Im Cockpit', text: `Öffne es unter „${D.learn}“. Klapp die „${D.outline}“ mit den kleinen Pfeilen auf, bis du dein Thema siehst, und wähle den Kreis am Ende seiner Zeile. Am Handy holst du die Gliederung hervor, indem du vom linken Rand nach rechts wischst.` },
-              { lead: 'Im Chat', text: 'Schreib: „Ich möchte meinen Lernfokus ändern. Was kann ich wählen?“ Frag nach jeder Auswahl weiter: „Was kann ich darin wählen?“ Taucht dein Thema dort nicht auf, such es im Cockpit.' },
             ],
             `Nach der Arbeit setzt du den Lernfokus wieder auf das ganze Fach. Lernst du nach einem Plan, schalte „${D.byPlan}“ so lange aus. Was genau drankommt, sagt dir deine Lehrkraft.`,
           ],
@@ -397,7 +397,7 @@ const germanCopy: FaqViewCopy = {
                 { lead: D.teaching.comicsAction, text: 'zum Ausdrucken, mit einer Seite Hinweise für Lehrkräfte.' },
                 { lead: D.teaching.goalBookAction, text: 'als PDF, mit den Lernzielen eines Fachs.' },
               ),
-              { lead: D.teaching.planningAction, text: 'mit Lernplänen für deine Klassen. Klassen und Entwürfe bleiben auf deinem Gerät. Gibst du einen Plan an Lernende weiter, bekommen sie eine eigene Kopie.' },
+              { lead: D.teaching.planningAction, text: 'mit fertigen SkillPilot-IDs für deine Lernenden und einem Plan für jeden Kurs. Kurse, Namen und Pläne bleiben in deinem Browser. Begleitest du jemanden, der schon eine SkillPilot-ID hat, kannst du den Plan auch weitergeben: als eigene Kopie für diese Person.' },
             ],
             ...publicly('Comics und Bücher öffnest du ohne Anmeldung.'),
             'Zum Lernen mit dem Coach brauchen alle ein eigenes Konto beim KI-Anbieter und unter 18 die Zustimmung ihrer Eltern. Kläre das vorher mit deiner Schule.',
@@ -643,8 +643,8 @@ const englishCopy: FaqViewCopy = {
           answer: [
             'Make the topic your learning focus. Your learning goals then come from there, even if you have not learned the topics before it yet.',
             [
+              { lead: 'In the chat', text: 'Name your topic: “I have a test on electric fields soon.” In Claude, the coach shows you what your course has on it, and you choose. In ChatGPT, ask: “I want to change my learning focus. What can I choose?” and after each choice: “What can I choose within it?”' },
               { lead: 'In the Cockpit', text: `Open it under “${E.learn}”. Expand the “${E.outline}” with the small arrows until you see your topic, and choose the circle at the end of its row. On a phone, swipe right from the left edge to bring up the outline.` },
-              { lead: 'In the chat', text: 'Write: “I want to change my learning focus. What can I choose?” After each choice, ask again: “What can I choose within it?” If your topic does not come up there, look for it in the Cockpit.' },
             ],
             `After the test, set the learning focus back to the whole subject. If you learn by a plan, turn off “${E.byPlan}” until then. Your teacher tells you what exactly the test covers.`,
           ],
@@ -762,7 +762,7 @@ const englishCopy: FaqViewCopy = {
                 { lead: E.teaching.comicsAction, text: 'to print, with a page of notes for teachers.' },
                 { lead: E.teaching.goalBookAction, text: 'as PDF, with the learning goals of a subject.' },
               ),
-              { lead: E.teaching.planningAction, text: 'with learning plans for your classes. Classes and drafts stay on your device. When you pass a plan on to learners, they get a copy of their own.' },
+              { lead: E.teaching.planningAction, text: 'with SkillPilot IDs that are ready for your learners and a plan for every course. Courses, names and plans stay in your browser. If you support somebody who already has a SkillPilot ID, you can also pass the plan on: as a copy of their own.' },
             ],
             ...publicly('Comics and books open without an account.'),
             'To learn with the coach, everybody needs an account of their own with the AI provider and, under 18, their parents’ permission. Check this with your school first.',

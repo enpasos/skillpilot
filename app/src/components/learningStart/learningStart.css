@@ -51,11 +51,11 @@
 
 /* Buttons. */
 .ls-next { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 11px 26px; border-radius: 24px; background: #f59e0b; color: #111827; font-size: 15.5px; font-weight: 650; transition: background 160ms ease; }
-.ls-next:hover:not(:disabled) { background: #e08c06; }
-.ls-next:disabled { background: #e3ddd0; color: #6f6a5e; cursor: not-allowed; }
-.dark .ls-next:disabled { background: #39444b; color: #a8b3c0; }
+.ls-next:hover:not(:disabled, [aria-disabled="true"]) { background: #e08c06; }
+.ls-next:is(:disabled, [aria-disabled="true"]) { background: #e3ddd0; color: #6f6a5e; cursor: not-allowed; }
+.dark .ls-next:is(:disabled, [aria-disabled="true"]) { background: #39444b; color: #a8b3c0; }
 .ls-next > svg { flex-shrink: 0; transition: transform 180ms ease; }
-.ls-next:hover:not(:disabled) > svg:last-child { transform: translateX(3px); }
+.ls-next:hover:not(:disabled, [aria-disabled="true"]) > svg:last-child { transform: translateX(3px); }
 .ls-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 17px; border: 1px solid #e3ddd0; border-radius: 22px; background: var(--lum-surface); font-size: 14px; font-weight: 600; color: var(--lum-ink); transition: border-color 160ms ease; }
 .ls-pill:hover:not(:disabled) { border-color: #f59e0b; }
 .ls-pill:disabled { opacity: .55; cursor: not-allowed; }

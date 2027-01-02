@@ -356,6 +356,46 @@ criteria stand in the
   device meanwhile stays (`KeptCurriculaIntegrationTest.java`,
   `courseWish.test.ts`, `testSessionSetupCompletionUi.ts`,
   `testSessionSetupSafetyUi.ts`; Product Owner, 1 January 2027).
+- **The teacher area.** `/trainer` has the look of the start page, speaks of
+  courses ("Kurs") and of the learners by their names, and says "du" to the
+  teacher. Its address opens it, for a first visitor after the terms and also
+  in a browser that remembers a learner. In the same way a link to the Cockpit
+  opens the Cockpit, and the way back goes through both. A course is created
+  with one question per screen, like "Jetzt lernen", and only courses that
+  exist are offered. The Land decides about G8 and G9 unless it has both.
+  Whoever is entered gets a SkillPilot ID that is already set up for this
+  course, and one page for handing out the IDs can be copied and printed. A
+  change of the course reaches these IDs too and leaves alone what a learner
+  has settled, the learning focus included. What an ID still has to get stays
+  in the browser until the server has taken it, so neither a reload nor a
+  failed call loses it. Two open browser tabs show the same courses and plans,
+  and none writes over the other. Whoever has no progress to show is told why:
+  not set up yet, still with a choice, in another course, or the server does
+  not answer. That is never a zero. A course has three tabs: the learners with
+  their progress, the planning and the learning goals. **Planning and goals
+  hold exactly the goals that the server gives the learners of the course**,
+  also those that its subject shares with another one (`goalsOfCourse` in
+  `app/src/utils/trainerTree.ts` follows `LearnerService.projectGoals`, and a
+  change of one needs the other). One goal or one whole section becomes the
+  learning focus of one learner or of all. It replaces the earlier one, and
+  one click brings back the whole course. A plan section is prepared from what
+  is not planned yet, follows the last section and proposes its length by the
+  pace of the plan. What does not fit stands at the section that it concerns.
+  When the course changes, its plan goes along, and a topic that the new
+  course does not have is named. Tasks stand where the learner finds them, so
+  the server takes every choice. Sections have their English names where the
+  Cockpit has them, while a stored plan keeps those of the curriculum. An
+  existing course keeps its curriculum, every other answer can be changed, and
+  a step back in the browser leads to the course that stood there. Before an
+  open section or typed names are lost, the page asks. The browser of the
+  teacher stays the only place that knows courses and names, and an entry
+  there that cannot be read stays and hides no other course. For a learner
+  with an own ID nothing is written except the plan that the teacher confirms.
+  The subjects of the Gymnasium are loaded only when the planning or the goals
+  are opened (`trainerCourse.test.ts`, `trainerTree.test.ts`,
+  `testTrainerLearnersUi.ts`, `testTrainerLinkedLearnerUi.ts`,
+  `testTrainerNavigationUi.ts`, `testTrainerCoursePlanUi.ts`; Product Owner,
+  2 January 2027).
 - **The questions.** `/faq` answers what somebody asks who meets SkillPilot, in
   this order: what it is, how to begin, Claude and ChatGPT, learning with the
   coach, the own data, teaching. It speaks to learners, parents and teachers in
@@ -1599,12 +1639,16 @@ repository's learning-material bindings by default) and on the merged pairs of
 the unit validator. The place of a moved task is runtime-only data
 (`MOVED_TASK_RANK` in `app/src/goalTypes.ts`, a symbol that JSON and authored
 `extendedData` cannot carry); the Cockpit's sorter keeps it, and an entry that
-requires a moved task still comes after it. The trainer, the goal books,
-exports, packages and `validate:composition-views` read the authored view as
-before. Known and not changed: the trainer's whole-section selection reads the
-authored view, and the Cockpit does not know a learner's extension choice (the
-catalog check refuses every real view with extensions until the Cockpit reads
-learner-filtered views). Shared fixture:
+requires a moved task still comes after it. The teacher area places the tasks
+of a course by the same rule, in its planning and in its goal tree
+(`app/src/utils/trainerTree.ts`, 2 January 2027). Before, it showed them where
+the authored view puts them, and the backend refused a plan that named such a
+section as a whole. A section the rule leaves empty stands in none of its
+trees, and an older plan that names one keeps the tasks the section held. The
+goal books, exports, packages and `validate:composition-views` read the
+authored view as before. Known and not changed: the Cockpit does not know a
+learner's extension choice (the catalog check refuses every real view with
+extensions until the Cockpit reads learner-filtered views). Shared fixture:
 `contracts/composition-view/v1.4/examples/task-units`. On the 289 views of
 Mathematics, Physics, Chemistry, Biology and Economics 23,406 tasks: 5,846
 stay (215 of them in a unit with goals, examining nothing), 2,483 close the
@@ -4134,6 +4178,18 @@ Interpretation rules:
   reached from the root one level per step, and from every unit the root and
   the nearest broader unit are offered. The focus write is unchanged and
   accepts every offered child.
+- **A named topic is found in the outline (2 January 2027, decided by Claude
+  and reported to the Product Owner with its pull request).** A learner who
+  says "I have a test on electric fields" means a unit below that one level,
+  and the coach could not offer it. For Claude and Gemini the read of the
+  navigation options therefore also returns `focusTopics`
+  (`LearnerService.getFocusTopics`, `FocusTopicOffer`): the nested outline of
+  the whole course with the units the step by step navigation reaches,
+  whatever the focus is, by the same test and without atomic goals. The focus
+  write accepts a unit of it. The learner's words stay in the chat: the
+  server publishes, the coach compares. No tool, schema or skill changed. The
+  ChatGPT lane has only a flat option list, which would be too long, and
+  still lacks the outline.
 - `requires` alone never writes prerequisite mastery. Under the 4 November
   2026 correction, independent application in valid local assessment contracts
   derives globally effective mastery of ordinary prerequisites. Required-work
@@ -4730,8 +4786,8 @@ Removing always works (Product Owner, 2 December 2026): a plan that no longer
 fits the curriculum is removed like any other, and a unit assignment the plan
 holds goes with it, while passed parts stay as learning results; the editor
 names the assignment in its confirmation. In the plan editor the plan the learner has is shown whenever the draft of the
-device holds no section, also after the last section was removed, and "Beim
-Schüler entfernen" removes it after one confirmation.
+device holds no section, also after the last section was removed, and "Bei
+… entfernen" removes it after one confirmation.
 
 **Section selection of a subject plan, 26 November 2026 (issue #216).** A
 learning plan belongs to one subject. A section of that subject's view can

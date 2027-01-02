@@ -14,7 +14,7 @@
 <a id="sec-import-export-workflow"></a>
 ## 4. Import- und Export-Workflow
 
-Dieses Kapitel spezifiziert die Portabilitätsabläufe für den Umzug pseudonymer Lernstände zwischen SkillPilot-Konten bzw. -Instanzen sowie für die clientseitige Verschlüsselung lokaler Lehrkraft-Klassendateien.
+Dieses Kapitel spezifiziert die Portabilitätsabläufe für den Umzug pseudonymer Lernstände zwischen SkillPilot-Konten bzw. -Instanzen sowie für die clientseitige Verschlüsselung der Kursdateien von Lehrkräften.
 
 <a id="sec-import-export-learner"></a>
 ### 4.1. Export, Signaturprüfung und Import des Lernstands
@@ -42,13 +42,13 @@ Der Lernstands-Import/Export gewährleistet **manipulationsgeschützte Datenport
 ```
 
 <a id="sec-import-export-teacher-files"></a>
-### 4.2. Lokale Klassendateien von Lehrkräften
+### 4.2. Lokale Kursdateien von Lehrkräften
 
-Lokale Trainer-Klassen bilden einen **getrennten, vollständig im Browser verschlüsselten Pfad**, da sie Klarnamen/Aliase auf permanente SkillPilot-IDs abbilden; sie sind keine Lernstandsexporte und werden vom Backend weder gesehen noch signiert:
+Die Kurse einer Lehrkraft bilden einen **getrennten, vollständig im Browser verschlüsselten Pfad**, da sie Klarnamen/Aliase auf permanente SkillPilot-IDs abbilden; sie sind keine Lernstandsexporte und werden vom Backend weder gesehen noch signiert. Die Datei enthält den Kurs, die Namen und die IDs, aber nicht den Kursplan:
 
 1. Die Lehrkraft vergibt und bestätigt eine Passphrase von mindestens **15 Zeichen** (mit konsistenter Unicode-Normalisierung vor der Schlüsselableitung).
 2. Eine validierte lokale `ClassSession` wird als versioniertes `skillpilot-trainer-class`-Payload serialisiert.
 3. **PBKDF2-SHA-256** (`600.000` Iterationen, frischer 16-Byte-Salt) leitet einen **AES-256-GCM**-Schlüssel ab (frischer 12-Byte-IV, 128-Bit-Tag, feste Klassendatei-AAD).
-4. Ausschließlich der verschlüsselte Umschlag wird unter dem neutralen Dateinamen `skillpilot-class-YYYY-MM-DD.skillpilot` heruntergeladen (ohne Klassennamen im Dateinamen).
+4. Ausschließlich der verschlüsselte Umschlag wird unter dem neutralen Dateinamen `skillpilot-class-YYYY-MM-DD.skillpilot` heruntergeladen (ohne den Namen des Kurses).
 
-Algorithmus, Iterationszahl, Version, Zweck, Base64-Felder, Ciphertext und entschlüsseltes Payload werden vor der Übernahme strikt geprüft: Erkannte verschlüsselte Umschläge fallen niemals auf Klartext-Parsing zurück, und falsche Passphrasen sowie manipulierte Daten erzeugen dieselbe nicht-technische Fehlermeldung. Ältere Klartextdateien (`skillpilot-class-*.json`) bleiben mit explizitem Hinweis auf erneuten verschlüsselten Export importierbar. Da entschlüsselte Klassendateien permanente SkillPilot-IDs mit vollem Lernendenzugriff wiederherstellen (siehe [Lehrkraftansicht per SkillPilot-ID](existing-learner-teacher-view.de.md)), sind sie wie Bearer-Secret-Container zu schützen; die Dateiverschlüsselung schützt Downloads *at rest*, nicht ein entsperrtes lokales Browserprofil.
+Algorithmus, Iterationszahl, Version, Zweck, Base64-Felder, Ciphertext und entschlüsseltes Payload werden vor der Übernahme strikt geprüft: Erkannte verschlüsselte Umschläge fallen niemals auf Klartext-Parsing zurück, und falsche Passphrasen sowie manipulierte Daten erzeugen dieselbe nicht-technische Fehlermeldung. Ältere Klartextdateien (`skillpilot-class-*.json`) bleiben mit explizitem Hinweis auf erneuten verschlüsselten Export importierbar. Da entschlüsselte Kursdateien permanente SkillPilot-IDs mit vollem Lernendenzugriff wiederherstellen (siehe [Lehrkraftansicht per SkillPilot-ID](existing-learner-teacher-view.de.md)), sind sie wie Bearer-Secret-Container zu schützen; die Dateiverschlüsselung schützt Downloads *at rest*, nicht ein entsperrtes lokales Browserprofil.

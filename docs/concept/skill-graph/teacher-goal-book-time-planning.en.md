@@ -15,12 +15,12 @@
 ## 5. Learning-Goal Book and Local Time Planning for Teachers
 
 !!! info "Status and Scope Boundary"
-    The first stage, approved on 5 September 2026, has been implemented locally. Teachers open it under **Teachers → Class → Planning → Edit Plan**. The class stays in the teacher’s browser. [Curriculum Time Axis and Pacing](../didactic/curriculum-time-axis-and-pacing.en.md) explains how schedules relate to stored learner outcomes.
+    The first stage, approved on 5 September 2026, has been implemented locally. Teachers open it under **Teachers → Course → Planning**. The course and its names stay in the teacher’s browser. [Curriculum Time Axis and Pacing](../didactic/curriculum-time-axis-and-pacing.en.md) explains how schedules relate to stored learner outcomes.
 
 <a id="sec-goal-book-planning-goal"></a>
 ### 5.1. Product goal
 
-A teacher is planning two weeks on kinematics. In the course’s learning-goal book, the teacher selects goals such as interpreting motion graphs and calculating acceleration. After assigning dates, the teacher can see which goals remain unscheduled and distinguish a missing prerequisite from one scheduled too late.
+A teacher is planning two weeks on kinematics. From the topics and learning goals of the course, the teacher selects what comes next, such as interpreting motion graphs and calculating acceleration. After assigning dates, the teacher can see which topics remain unscheduled. A prerequisite scheduled too late is named at the section it concerns.
 
 Stage 1 connects existing course planning with the learning-goal book without introducing a second schedule model or centralized class storage. Existing plan sections, local revisions, date checks, and explicit handoff into learner-owned schedules are reused. The learning focus ([6](../runtime-workflows/exam-preparation-planning.en.md#sec-exam-preparation-planning)) adds a freely chosen set of learning goals as a plan on its own, and individually toggleable plan sections.
 
@@ -29,27 +29,27 @@ A section called “Kinematics” records which goals are scheduled and when. A 
 <a id="sec-goal-book-planning-stage1"></a>
 ### 5.2. Stage 1 capabilities
 
-1. **Course-projected goal selection:** Within the active course context, the teacher selects learning goals using their descriptions and book layout. The authoritative course projection bounds selectable goals; a publicly visible book goal is not automatically part of a specific course, and subject, state, stage, track, and course profile are never re-guessed.
-2. **Explicit draft adoption:** Selected goals populate the local section draft while start date, end date, and optional custom title remain teacher choices. Saving updates only the browser-local plan; only confirmed Cockpit activation updates the learner's personal schedule.
-3. **Accessible timeline:** A compact timeline visualizes learning sections, buffers, and milestones alongside full text/date form inputs so neither mouse interaction nor drag-and-drop is required.
-4. **Visible planning basis and prerequisite hints:** Scheduled and unscheduled goals within the planning basis are highlighted together with concrete prerequisite hints distinguishing out-of-plan goals from out-of-order dates, without claiming individual learner mastery.
-5. **Non-destructive source navigation:** Teachers can jump from any scheduled goal to its book entry and primary curriculum sources without losing unsaved draft edits.
+1. **Course-projected goal selection:** In the planning, the teacher selects topics from the topic tree of the course. Under “Learning goals”, the teacher reads the description of a goal or topic and schedules it from there. The authoritative course projection bounds selectable goals: it holds exactly the goals that the server gives the learners of this course. A publicly visible book goal is not automatically part of a specific course, and subject, state, stage, track, and course profile are never re-guessed.
+2. **Explicit draft adoption:** The selection prepares the next section. It follows the last section and proposes its length by the pace of the plan so far, while start date, end date, and optional custom title remain teacher choices. Saving updates only the browser-local plan; only confirmed Cockpit activation updates the learner's personal schedule. When the teacher later changes the level, the state, or G8 and G9 of the course, the local plan goes along. A topic that the new course does not have stays and is named at its section.
+3. **Accessible timeline:** The plan is a list in which every row also shows its period as a bar: learning sections, buffers, dates, and the learning focus. Every row opens for editing with text and date inputs, so neither mouse interaction nor drag-and-drop is required.
+4. **Visible planning basis and prerequisite hints:** The topics that are not scheduled yet stand below the plan. A hint stands at the section it concerns, for example when the prerequisite of a goal is only scheduled afterwards. The page of a goal under “Learning goals” shows its prerequisites and when it is scheduled. None of this claims individual learner mastery.
+5. **Non-destructive source navigation:** Teachers can jump from any goal to its book entry and primary curriculum sources and back to the same place without losing unsaved draft edits.
 
 <a id="sec-goal-book-planning-boundaries"></a>
 ### 5.3. Security and semantic boundaries
 
-- **Browser-local privacy boundary:** Class names, memberships, and legacy local notes remain exclusively in browser storage; public goal-book fetches never transmit class or learner identifiers.
+- **Browser-local privacy boundary:** Course names, memberships, and legacy local notes remain exclusively in browser storage; public goal-book fetches never transmit course or learner identifiers.
 - **No silent schedule rewrites:** Book or curriculum updates never silently rewrite plans or dates; incompatible goals surface as explicit conflicts (see [7](../runtime-workflows/course-plan-update-continuity.en.md#sec-course-plan-update-continuity)).
 - **Single source of outcomes:** Stored learner goal results remain the sole source of achieved goals. Former manual teaching coverage and completeness attestations are retired as a progress workflow (legacy local entries remain intact without generating mastery).
 - **Read-only progress and immutable baseline:** Per-learner subject progress is read-only from the backend's personal target scope and stored results (counting completed orientation goals in scope without claiming subject mastery, and reporting missing/stale reads as unavailable rather than zero). Plan set $G$ stays fixed once captured, and learner plan status follows [4](../didactic/unified-learning-plan-status.en.md#sec-unified-plan-status).
-- Goal counts alone tell us little about the teaching time required. When the plan cannot be evaluated, the number of goals still to schedule is also unknown.
+- Goal counts alone tell us little about the teaching time required. The planning does not deduct holidays; they can be entered as a buffer. When the plan cannot be evaluated, the number of goals still to schedule is also unknown.
 - The first stage adds no AI or calendar services and publishes nothing externally. Any future AI suggestions would need to let teachers inspect and adjust assumptions about time, prior knowledge, practice and buffers.
 
-UI implementation resides in `CoursePlanLearningBook.tsx` and `CoursePlanTimeline.tsx` wired into `CoursePlanPilotView.tsx`; `testTrainerCoursePlanUi.ts` covers selection bounds, privacy, draft protection, keyboard focus, timeline proportions, and narrow viewports.
+UI implementation resides in `CoursePlanTimeline.tsx`, `CoursePlanBlockForm.tsx`, and `CoursePlanOpenTopics.tsx` wired into `CoursePlanPilotView.tsx`; the page of a goal is `trainer/CourseGoals.tsx`. In both trees a task stands at the topic it examines, as in the learner's own tree (`trainerTree.ts`). `testTrainerCoursePlanUi.ts` covers selection bounds, privacy, draft protection, keyboard focus, timeline proportions, and narrow viewports.
 
 <a id="sec-goal-book-planning-acceptance"></a>
 ### 5.4. Acceptance criteria
 
-- A realistic Mathematics or Physics unit can be created inside an existing course, populated from the learning-goal book, dated, saved, and reopened; goals outside the course projection cannot be added.
+- A realistic Mathematics or Physics unit can be created inside an existing course, populated from its learning goals, dated, saved, and reopened; goals outside the course projection cannot be added.
 - Switching views, cancelling, and navigating back never lose saved plans or unconfirmed edits without warning; timeline, date inputs, and goal pickers work via keyboard and on narrow screens.
 - Stored goal completions match across goal tree, Cockpit, and planning for identical learner/subject/scope; progress reads stay strictly read-only, and model/UI regressions, TypeScript, and build checks pass.

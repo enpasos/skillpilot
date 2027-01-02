@@ -1,0 +1,212 @@
+/*
+ * The trainer area on the paper of the start page. Boxes, buttons and questions are those of the learning start
+ * (learningStart.css); here stand only the pages of a course. Every page takes the colour of its subject.
+ */
+.tr-title { font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; font-size: clamp(34px, 4.4vw, 46px); font-weight: 700; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; color: var(--text-primary); }
+.tr:is([data-view="setup"]) { gap: 20px; }
+/* A course without a picture keeps its colour neutral. */
+.tr[data-look="neutral"], .tr [data-look="neutral"] { --look: var(--lum-meta); }
+.tr .lum-course:not([data-look]), .tr-person:not([data-look], [data-look] *) { --look: var(--lum-meta); }
+
+/* All courses. */
+.tr-overview { display: grid; gap: 22px; }
+.tr-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.tr-courses .lum-course { min-height: 148px; align-items: flex-start; }
+.tr-new { min-height: 148px; }
+.tr-people { display: flex; align-items: center; margin-top: 12px; padding-left: 7px; font-size: 13px; color: var(--lum-meta); }
+.tr-people > i, .tr-person summary > i { display: grid; flex-shrink: 0; place-items: center; width: 30px; height: 30px; margin-left: -7px; border: 2px solid var(--lum-surface); border-radius: 50%; background: color-mix(in srgb, var(--look) 20%, var(--lum-surface)); font-size: 11px; font-style: normal; font-weight: 650; letter-spacing: -.02em; color: color-mix(in srgb, var(--look) 80%, var(--lum-ink)); }
+.tr-people > span { margin-left: 8px; }
+.tr-people > span:first-child { margin-left: -7px; }
+.tr-first { display: grid; justify-items: start; gap: 26px; padding: 28px; }
+.tr-first > ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px 26px; width: 100%; counter-reset: way; }
+.tr-first > ol > li { position: relative; display: grid; gap: 3px; padding-left: 50px; counter-increment: way; }
+.tr-first > ol > li::before { content: counter(way); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid #f5b301; border-radius: 50%; font-weight: 700; color: var(--look); }
+.tr-first strong { font-size: 16.5px; font-weight: 650; }
+.tr-first span { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.tr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-top: 18px; border-top: 1px solid var(--ls-line); }
+.tr-foot > p { flex: 1 1 320px; max-width: 620px; }
+
+/* The questions of a course. */
+.tr-linked { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 560px; padding: 13px 17px; font-size: 13.5px; line-height: 1.5; text-align: left; color: var(--text-secondary); cursor: pointer; transition: border-color 160ms ease; }
+.tr-linked:hover { border-color: #f59e0b; }
+.tr-linked:focus-visible { outline: 2px solid #b45309; outline-offset: 3px; }
+.tr-linked > span { flex: 1; }
+.tr-linked strong { display: block; font-size: 15px; font-weight: 650; color: var(--text-primary); }
+.tr-linked > svg { flex-shrink: 0; color: #b45309; }
+.dark .tr-linked > svg { color: #fbbf24; }
+.tr-who { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); align-items: start; gap: 16px 26px; }
+.tr-form { display: grid; gap: 8px; padding: 20px; }
+.ls-question > .tr-form { max-width: 620px; }
+.tr-form label { font-size: 14px; font-weight: 650; color: var(--text-primary); }
+.tr-form * + label { margin-top: 10px; }
+.tr :is(.tr-form, .tr-rename) :is(input, textarea) { width: 100%; min-height: 46px; padding: 9px 14px; border: 1px solid #d9cdb4; border-radius: 12px; background: #fff; font-size: 16px; line-height: 1.5; color: var(--text-primary); }
+.tr :is(.tr-form, .tr-rename) textarea { resize: vertical; }
+.tr :is(.tr-form, .tr-rename) :is(input, textarea)::placeholder { color: #8b8678; }
+.tr :is(.tr-form, .tr-rename) :is(input, textarea):focus { border-color: #b45309; outline: 3px solid rgb(245 158 11 / 25%); }
+.tr :is(.tr-form, .tr-rename) :is(input, textarea):disabled { opacity: .7; }
+.dark .tr :is(.tr-form, .tr-rename) :is(input, textarea) { border-color: #55636f; background: #1a2328; }
+.dark .tr :is(.tr-form, .tr-rename) :is(input, textarea)::placeholder { color: #93a0ac; }
+.tr-form-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+
+/* The cards with the SkillPilot IDs. */
+.tr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.tr-keys { display: grid; gap: 18px; }
+.tr-keys > header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.tr-keys > header > div:first-child { flex: 1 1 340px; }
+.tr-keys > header p { max-width: 620px; margin-top: 7px; font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+.tr-state > p { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; min-height: 42px; font-size: 14.5px; font-weight: 600; color: var(--text-secondary); }
+.tr-state > [data-good] { color: #1a7f45; }
+.tr-state > [data-bad] { color: #b42318; }
+.dark .tr-state > [data-good] { color: #6fd98a; }
+.dark .tr-state > [data-bad] { color: #ff9d8a; }
+.tr-keys > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.tr-key { display: grid; align-content: start; gap: 13px; padding: 16px 18px; border: 1.5px dashed #e0a93c; }
+.tr-key > p { display: flex; align-items: center; gap: 12px; }
+.tr-key .lum-course-sign { width: 40px; height: 40px; border-radius: 13px; }
+.tr-key > p > span:last-child { min-width: 0; }
+.tr-key strong { display: block; font-size: 18px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.tr-key small { font-size: 13px; color: var(--lum-meta); }
+.tr-key code { display: block; margin-bottom: 9px; font-size: 13.5px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; color: var(--text-primary); }
+.tr-key .ls-pill { min-height: 38px; padding: 6px 14px; font-size: 13px; }
+.tr-key > div > div { display: flex; gap: 8px; }
+.tr-key > small { padding-top: 11px; border-top: 1px solid var(--ls-line); font-size: 12.5px; line-height: 1.5; }
+.tr-key > ol { display: grid; gap: 4px; padding-left: 19px; list-style: decimal; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+
+/* The head of a course. */
+.tr-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; }
+.tr-head > div > p:not(.ls-links) { margin-top: 3px; font-size: 15px; color: var(--text-secondary); }
+.tr-head .ls-links { margin-top: 3px; gap: 2px 18px; }
+.tr-head .ls-links button { font-size: 13px; }
+.tr-materials { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+.tr-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--ls-line); }
+.tr-tabs > button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-bottom: -1px; padding: 8px 20px; border-bottom: 3px solid transparent; font-size: 15.5px; font-weight: 600; color: var(--text-secondary); transition: color 160ms ease, border-color 160ms ease; }
+.tr-tabs > button:not([aria-current]):hover { color: var(--text-primary); border-bottom-color: color-mix(in srgb, var(--look) 40%, transparent); }
+.tr-tabs > [aria-current] { border-bottom-color: var(--look); color: var(--text-primary); }
+.tr-tabs > [aria-current] > svg { color: var(--look); }
+.tr-tabs > button:focus-visible { outline: 2px solid #b45309; outline-offset: -3px; border-radius: 8px; }
+
+/* The learners and how far they are. */
+.tr-learners { display: grid; gap: 14px; }
+.tr-people-list { display: grid; gap: 9px; }
+.tr-person { overflow: hidden; }
+.tr-person > details > summary, .tr-person > button { display: grid; grid-template-columns: auto minmax(0, 220px) minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 9px 16px; text-align: left; list-style: none; cursor: pointer; transition: background 160ms ease; }
+.tr-person > button { grid-template-columns: minmax(0, 260px) minmax(0, 1fr) auto; }
+.tr-person > details > summary::-webkit-details-marker { display: none; }
+.tr-person > :is(details > summary, button):hover { background: color-mix(in srgb, var(--look) 5%, var(--lum-surface)); }
+.tr-person summary > i { width: 38px; height: 38px; margin: 0; border: 0; font-size: 13.5px; }
+.tr-person strong { font-size: 16px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.tr-person :is(summary, button) > svg { flex-shrink: 0; color: var(--lum-meta); transition: transform 160ms ease; }
+.tr-person > details[open] > summary > svg { transform: rotate(180deg); }
+.tr-person > button:hover > svg { transform: translateX(3px); }
+.tr-person :is(summary, button):focus-visible { outline: 2px solid #b45309; outline-offset: -3px; border-radius: 15px; }
+.tr-progress { display: flex; align-items: center; gap: 14px; min-width: 0; font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.tr-progress > span:last-child { flex-shrink: 0; min-width: 158px; text-align: right; }
+.tr-progress[data-open] { gap: 8px; }
+.tr-bar { flex: 1; height: 10px; overflow: hidden; border-radius: 5px; background: color-mix(in srgb, var(--look) 15%, var(--lum-surface)); }
+.tr-bar > i { display: block; height: 100%; min-width: 3px; border-radius: 5px; background: var(--look); transition: width .6s cubic-bezier(.2, .8, .3, 1); }
+.tr-bar[aria-valuenow="0"] > i { min-width: 0; }
+.tr-person-more { display: grid; gap: 12px; padding: 4px 16px 16px 68px; }
+.tr-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.tr-id > code { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; color: var(--text-primary); }
+.tr-id .ls-pill { min-height: 36px; padding: 5px 14px; font-size: 13px; }
+.tr-rename { display: flex; flex-wrap: wrap; gap: 9px; }
+.tr .tr-rename > input { flex: 1 1 200px; width: auto; max-width: 320px; }
+.tr-scope { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 26px; }
+.tr-scope > .ls-note { flex: 1 1 380px; max-width: 720px; }
+.tr-nobody { display: grid; gap: 5px; padding: 24px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+.tr-nobody > strong { font-size: 17px; font-weight: 650; color: var(--text-primary); }
+.tr-problem { display: grid; justify-items: start; gap: 14px; padding: 22px; font-size: 15px; line-height: 1.55; }
+
+/* The learning goals. */
+.tr-goals { display: grid; gap: 16px; }
+.tr-whose { display: flex; flex-wrap: wrap; gap: 8px; }
+.tr-whose > button { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 40px; padding: 7px 15px; border: 1px solid color-mix(in srgb, var(--look) 30%, var(--lum-line)); border-radius: 20px; background: var(--lum-surface); font-size: 14px; font-weight: 600; white-space: nowrap; transition: border-color 160ms ease; }
+.tr-whose > button:hover { border-color: var(--look); }
+.tr-whose > [data-look] > :first-child { color: var(--look); }
+.tr-whose > [aria-pressed="true"] { border-color: var(--look); background: color-mix(in srgb, var(--look) 14%, var(--lum-surface)); box-shadow: inset 0 0 0 1px var(--look); }
+:is(.tr-whose, .tr-goal-list) button:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
+.tr-ring { display: grid; flex-shrink: 0; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--look) var(--share), color-mix(in srgb, var(--look) 19%, var(--lum-surface)) 0); color: var(--on-look); }
+.tr-ring:not([data-full]) { -webkit-mask-image: radial-gradient(closest-side, transparent 56%, #000 60%); mask-image: radial-gradient(closest-side, transparent 56%, #000 60%); }
+.tr-ring[data-full] { background: #059669; color: #fff; }
+.tr-ring[data-unknown] { border: 2px dashed var(--lum-meta); background: none; -webkit-mask-image: none; mask-image: none; }
+.tr-goals-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px 22px; }
+.tr-tree { padding: 6px 12px; }
+.tr-tree > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 6px; font-size: 15px; font-weight: 650; list-style: none; cursor: pointer; }
+.tr-tree > summary::-webkit-details-marker { display: none; }
+.tr-tree > summary > svg { transition: transform 160ms ease; }
+.tr-tree[open] > summary > svg { transform: rotate(180deg); }
+.tr-tree .bg-mastery-medium { background: var(--look); }
+/* The whole title is there, on a second line if need be, and the arrow is large enough for a finger. */
+.tr-tree [data-goal-id] .truncate { overflow: visible; line-height: 1.35; white-space: normal; overflow-wrap: break-word; hyphens: auto; }
+.tr-tree [data-goal-id] > button { flex-shrink: 0; width: 30px; height: 32px; margin: -6px -7px; border-radius: 9px; }
+.tr-tree [data-goal-id] > button:hover { background: color-mix(in srgb, var(--look) 14%, transparent); color: var(--text-primary); }
+/* Nobody knows how far the learner is, so there is no bar that looks like nothing learned. */
+.tr-tree[data-unknown] [data-goal-id] > .h-1\.5 { display: none; }
+.tr-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; color: var(--text-secondary); }
+.tr .tr-missing > button { min-height: 32px; font-size: 13.5px; font-weight: 600; text-decoration: underline; text-decoration-color: #ecc98a; text-underline-offset: 3px; color: #b45309; }
+.dark .tr .tr-missing > button { color: #fbbf24; text-decoration-color: #7a5f2c; }
+.tr-goal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; scroll-margin-top: 12px; }
+/* The card of the Cockpit, in the colours of the cards beside it. */
+.tr-goal-card > :first-child { border-color: var(--lum-line); border-radius: 16px; background: var(--lum-surface); box-shadow: none; }
+.tr-goal-state, .tr-goal-do { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 22px; margin-top: 12px; }
+.tr-goal-do { gap: 9px; }
+:is(.tr-goal-state, .tr-goal-do):empty { display: none; }
+.tr-goal-state > p { display: flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 600; }
+.tr-goal-state > p > svg { flex-shrink: 0; }
+.tr-focus > svg { color: #0284c7; }
+.dark .tr-focus > svg { color: #38bdf8; }
+.tr-goal-list > h3 { margin-bottom: 8px; font-size: 14px; font-weight: 650; color: var(--text-secondary); }
+.tr-goal-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 8px; }
+.tr-goal-list .ls-more { max-width: none; }
+.tr-goal-list button { display: flex; align-items: center; gap: 10px; width: 100%; height: 100%; min-height: 46px; padding: 8px 13px; border: 1px solid var(--lum-line); border-radius: 13px; background: var(--lum-surface); font-size: 14px; font-weight: 550; line-height: 1.35; text-align: left; transition: border-color 160ms ease; }
+.tr-goal-list button:hover { border-color: var(--look); }
+@media (min-width: 960px) {
+  .tr-goals-grid { grid-template-columns: minmax(0, 390px) minmax(0, 1fr); }
+  .tr-tree { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 859px) {
+  .tr-who { grid-template-columns: minmax(0, 1fr); }
+  .tr-head { grid-template-columns: auto minmax(0, 1fr); }
+  .tr-materials { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 599px) {
+  .tr-tree { padding: 6px 8px; }
+  .tr-tree [data-goal-id] > .w-12 { width: 26px; }
+  .tr-courses .lum-course, .tr-new { min-height: 128px; }
+  .tr-new { min-height: 56px; }
+  .tr-first { padding: 20px 18px; }
+  .tr-form { padding: 16px; }
+  .tr-form-end > .ls-next { width: 100%; }
+  .tr-head { align-items: start; }
+  .tr-head > .lum-course-sign { width: 48px; height: 48px; border-radius: 15px; }
+  .tr-materials { gap: 7px; }
+  .tr-materials > .ls-pill { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+  .tr-tabs { gap: 0; }
+  .tr-tabs > button { flex: 1; gap: 6px; padding: 8px 4px; font-size: 14.5px; }
+  .tr-person > details > summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; padding: 10px 13px; }
+  .tr-person > button { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 11px 14px; }
+  .tr-person :is(summary, button) > .tr-progress { grid-row: 2; grid-column: 2 / -1; }
+  .tr-person > button > .tr-progress { grid-column: 1 / -1; }
+  .tr-progress > span:last-child { min-width: 0; }
+  .tr-person-more { padding: 2px 14px 15px; }
+  .tr-whose { flex-wrap: nowrap; margin: 0 -16px; padding: 2px 16px 6px; overflow-x: auto; }
+  .tr-goal-do > .ls-pill { flex: 1 1 auto; justify-content: center; }
+}
+
+/* On paper there are only the cards, each to be cut out. */
+@media print {
+  .tr-page { padding: 0 !important; background: #fff !important; }
+  .tr-page[data-page="keys"] > :not(main), .tr-page[data-page="keys"] :is(.ls-top, .ls-path, .tr-keys > header, .tr-state, .ls-pill) { display: none; }
+  .tr-keys > ul { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .tr-key { gap: 7px; padding: 10px 14px; break-inside: avoid; color: #111827; background: #fff; }
+  .tr-key code { margin: 0; }
+  .tr-key > ol { gap: 1px; font-size: 11.5px; }
+  .tr-key > small { padding-top: 7px; font-size: 11px; line-height: 1.4; }
+  .tr-key[data-stays] { display: none; }
+  /* A browser leaves out backgrounds unless it is told to print them. Without one the white sign is lost. */
+  .tr-key .lum-course-sign { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-bar > i { transition: none; } }
+@media (max-width: 359px) {
+  .tr-tabs > button > svg { display: none; }
+}

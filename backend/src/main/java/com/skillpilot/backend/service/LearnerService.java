@@ -12035,6 +12035,39 @@ public class LearnerService {
         return new ArrayList<>(options.values());
     }
 
+    /** A unit of the learner's course as a learning focus, with the units inside it. */
+    public record FocusTopic(FrontierGoal goal, List<FocusTopic> topics) {
+    }
+
+    /**
+     * The outline of the whole course, in which a learner's named topic can be found (2 January 2027): under each root
+     * every unit that the step by step navigation reaches, in the order of the tree and by the same test
+     * ({@link #addChildFocusOptions}), whatever the current focus is. {@link #getScopeNavigationOptions} keeps its one
+     * level per step; a coach that hears "electric fields" finds the unit here, without the learner's words reaching the
+     * backend.
+     */
+    @Transactional(readOnly = true)
+    public List<FocusTopic> getFocusTopics(String skillpilotId) {
+        Learner learner = getLearner(skillpilotId);
+        String curriculumId = learner.getSelectedCurriculum();
+        if (curriculumId == null || curriculumId.isBlank()) return List.of();
+        GoalProjection projection = getGoalProjection(learner);
+        Map<String, Double> effectiveMastery = computeEffectiveMastery(projection.visibleGoals(), getMastery(skillpilotId));
+        List<FrontierGoal> roots = getInitialScopeOptions(curriculumId, projection).stream()
+                .filter(root -> root != null && root.id() != null && !root.id().isBlank()).toList();
+        Set<String> visited = roots.stream().map(FrontierGoal::id).collect(Collectors.toCollection(HashSet::new));
+        return roots.stream().map(root -> focusTopic(root, projection, effectiveMastery, visited)).toList();
+    }
+
+    private FocusTopic focusTopic(FrontierGoal unit, GoalProjection projection, Map<String, Double> effectiveMastery,
+            Set<String> visited) {
+        Map<String, FrontierGoal> children = new LinkedHashMap<>();
+        addChildFocusOptions(unit.id(), projectedAtomicTargetIds(List.of(unit.id()), projection), projection,
+                effectiveMastery, visited, children);
+        return new FocusTopic(unit, children.values().stream()
+                .map(child -> focusTopic(child, projection, effectiveMastery, visited)).toList());
+    }
+
     /**
      * The direct child units of a focus in the learner's tree (3 December 2026), in the tree's order: for a section its
      * child sections and the catalog groups placed in it, for a subject's root the top level of its view, for a cluster

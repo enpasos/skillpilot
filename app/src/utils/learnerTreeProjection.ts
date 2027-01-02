@@ -1,4 +1,4 @@
-import type { NavigationSource, UiGoal } from '../goalTypes'
+import { sourceTitle, type NavigationSource, type UiGoal } from '../goalTypes'
 import { supportsCompositionLearningPlacements } from './authoring/compositionViewAuthoring'
 
 const SYNTHETIC_PROGRAM_UNIT_TAG = 'synthetic:program-unit'
@@ -130,10 +130,7 @@ const dedupePreservingOrder = (ids: string[]) => {
   })
 }
 
-const mainTitle = (goal: UiGoal) => {
-  const title = goal.extendedData?.compositionMainTitle
-  return normalizeComparableText(typeof title === 'string' ? title : goal.title)
-}
+const mainTitle = (goal: UiGoal) => normalizeComparableText(sourceTitle(goal))
 
 export function collapseLearnerSubjectRoots(
   allGoals: Map<string, UiGoal>,

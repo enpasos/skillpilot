@@ -28,8 +28,12 @@ import { atomicGoalKind } from './taskUnitPlacement'
 
 export type CourseProfile = 'GK' | 'LK'
 
-/** The canonical Gymnasium Mathematics catalog, whose Bavarian view switches the course filter off. */
-const CANONICAL_MATHEMATICS_ID = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
+/**
+ * The framework of the canonical Gymnasium subjects, and the Mathematics catalog, whose Bavarian view switches the course
+ * filter off. The package-consumer edition carries no repository curriculum, so the rule applies to no subject there.
+ */
+const GYMNASIUM = import.meta.env?.MODE === 'package-consumer' ? undefined : { framework: 'canonical-gymnasium', mathematicsId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced' }
+export const isGymnasiumSubject = ({ frameworkId }: { frameworkId?: string }): boolean => GYMNASIUM !== undefined && frameworkId?.startsWith(GYMNASIUM.framework) === true
 
 type CourseGoal = Pick<UiGoal, 'id' | 'tags' | 'extendedData'> & Partial<Pick<UiGoal, 'contains' | 'requires' | 'applicability'
   | 'personalCurriculumProjection' | 'nodeKind' | 'examData' | 'semanticKind' | 'release'>>
@@ -55,8 +59,8 @@ export function singleCourse(filterIds?: string | string[]): CourseProfile | und
  */
 export function courseOfTaskRule(landscape: { landscapeId?: string; frameworkId?: string }, courseFilterIds?: string | string[],
   jurisdiction?: string): CourseProfile | undefined {
-  if (!landscape.frameworkId?.startsWith('canonical-gymnasium')) return undefined
-  if (landscape.landscapeId === CANONICAL_MATHEMATICS_ID && jurisdiction?.trim().toUpperCase() === 'DE-BY') return undefined
+  if (!isGymnasiumSubject(landscape)) return undefined
+  if (landscape.landscapeId === GYMNASIUM?.mathematicsId && jurisdiction?.trim().toUpperCase() === 'DE-BY') return undefined
   return singleCourse(courseFilterIds)
 }
 
