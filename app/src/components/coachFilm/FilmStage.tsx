@@ -61,7 +61,7 @@ export function FilmStage({ film, sound, before, after, invitation, onStart, onw
   const start = <><GraduationCap size={18} aria-hidden="true" />{copy.start}</>
   return <div className="film-body" data-testid="coach-film" data-scene={scene} data-playing={playing}>
     <canvas ref={canvas} className="film-stage" aria-hidden="true" onClick={toggle} />
-    <div className="film-top">{before}<p className="film-title"><strong>{copy.title}</strong><span>{copy.origin}</span></p>{after}</div>
+    <div className="film-top">{before}<p className="film-title"><strong>{copy.title}</strong><span id="film-origin">{copy.origin}</span></p>{after}</div>
     <div className="film-words" aria-live="polite">
       {spoken && !ended && <p key={line} className={pictured?.has(line) ? 'sr-only' : 'film-line'} data-who={spoken.who}>
         {spoken.who !== 'narrator' && <span className="film-face"><span className="sr-only">{spoken.who === 'mia' ? 'Mia: ' : `${copy.coach}: `}</span><span aria-hidden="true">{spoken.who === 'mia' ? 'M' : <Send size={20} />}</span></span>}

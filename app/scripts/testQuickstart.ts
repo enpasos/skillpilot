@@ -132,6 +132,7 @@ try {
       assert(asked.includes('shots/de/home.webp') && !asked.some(name => name.startsWith('shots/en/')), 'the German film shows German pages')
       assert(asked.includes('quickstart-film/de.m4a') && !asked.includes('quickstart-film/en.m4a'), 'the German film speaks German')
       assert.equal(await page.getByText(QUICKSTART_COPY.de.origin).isVisible(), true, 'the film says where its pictures and its chat come from and that its voice is generated')
+      assert.equal(await page.getByTestId('coach-film-dialog').evaluate(dialog => document.getElementById(dialog.getAttribute('aria-describedby') ?? '')?.textContent), QUICKSTART_COPY.de.origin, 'a screen reader says it when the film opens')
       await page.keyboard.press('ArrowRight')
       await film(page).getByText(lines.course.text).waitFor()
       await page.getByTestId('coach-film-close').click()
