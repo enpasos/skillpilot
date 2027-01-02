@@ -120,7 +120,7 @@ jobs:
           corretto_version="$(tr -d '[:space:]' < .corretto-version)"
           install_dir="${RUNNER_TEMP}/amazon-corretto-${corretto_version}"
           archive="${RUNNER_TEMP}/amazon-corretto-${corretto_version}-linux-x64.tar.gz"
-          curl -fsSL "https://corretto.aws/downloads/resources/${corretto_version}/amazon-corretto-${corretto_version}-linux-x64.tar.gz" -o "${archive}"
+          curl -fsSL --retry 5 --retry-all-errors --connect-timeout 20 "https://corretto.aws/downloads/resources/${corretto_version}/amazon-corretto-${corretto_version}-linux-x64.tar.gz" -o "${archive}"
           mkdir -p "${install_dir}"
           tar -xzf "${archive}" --strip-components=1 -C "${install_dir}"
           echo "JAVA_HOME=${install_dir}" >> "${GITHUB_ENV}"

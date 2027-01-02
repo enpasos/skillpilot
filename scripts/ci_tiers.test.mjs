@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Cover the full and focused routes, their shared contracts and the original shadow gates.
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
@@ -114,6 +114,22 @@ test('evidence and Java consumer changes reach a blocking Java lane in active an
       }
     }
   } finally { rmSync(output, { recursive: true, force: true }) }
+})
+
+test('every download of the pinned Java build retries after a broken connection', () => {
+  const files = [
+    ...readdirSync(new URL('../.github/workflows/', import.meta.url)).map(name => `.github/workflows/${name}`),
+    'run_ci.sh',
+    'scripts/run_curriculum_fwu_owl_package_conformance.sh',
+  ]
+  // A command may go on in the next line after a backslash.
+  const downloads = files.flatMap(file => read(file).replace(/\\\n\s*/gu, '').split('\n')
+    .filter(line => line.includes('https://corretto.aws/')).map(line => ({ file, line })))
+  assert.ok(downloads.length > 0)
+  for (const { file, line } of downloads) {
+    // Without --retry-all-errors curl gives up at once when the TLS handshake fails (exit code 35).
+    assert.match(line, /curl -fsSL --retry [1-9]\d* --retry-all-errors --connect-timeout \d+ /u, file)
+  }
 })
 
 test('marking a draft ready starts the complete check for that head', () => {

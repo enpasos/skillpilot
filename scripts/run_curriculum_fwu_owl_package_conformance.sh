@@ -46,7 +46,7 @@ ensure_pinned_java() {
     archive="${ROOT_DIR}/tmp/ci-tools/amazon-corretto-${required_corretto_version}-linux-x64.tar.gz"
     mkdir -p -- "${install_dir}"
     if [[ ! -x "${install_dir}/bin/java" ]]; then
-      curl -fsSL \
+      curl -fsSL --retry 5 --retry-all-errors --connect-timeout 20 \
         "https://corretto.aws/downloads/resources/${required_corretto_version}/amazon-corretto-${required_corretto_version}-linux-x64.tar.gz" \
         -o "${archive}"
       tar -xzf "${archive}" --strip-components=1 -C "${install_dir}"
