@@ -1,0 +1,15 @@
+Verdict: confirmed
+Edition: sha256:79f799368dbd4c909ed8ab95cf914113e7b0c23d97dc9196fc81359e0f4d2cbc
+Closing task: Birkenland wants to save more (a75082da-2718-5669-b712-02f2155431df)
+Read with its idea comics: e2-01-wirtschaftskreislauf-sparen
+The texts of the block are unchanged since the former reading (when-everyone-spends-less-acceptance-2026-12-28.md); the comics are new or changed.
+
+Idea comics: For Fjordland every box balances in both languages: households $54+16+10=80$, government $16+2=18$, rest of the world $9+1=10$, banks $2+1+7=10$, firms $54+18+10+7+7=96=80+9+7$, and $10+16+9=35=7+18+10$. For Talheim I get saving $10$, loans of $3$ to government and $3$ to the rest of the world, investment $4$, $10+18+11=39=4+21+14$ and sales revenue $62+4+21+14=101=90+11$, as in the stated answer. The drawing has no axes; all eleven arrows in the German and the English diagram run from payer to recipient and carry the amount that matches the summary card and the sheet texts. The only difference found between board and sheet text is that both boards leave out that only households pay taxes and only firms import.
+
+Acceptance: A: saving is $200-138-40=22$ and investment is $22+4+4=30$, so investment exceeds household saving by $8$ because government and rest of the world each deposit $4$. B: investment rises by $12+5-3=14$ to $44$, which agrees with the banks' flows $34+1+9=44$. C: saving is $180-115-36=29$, only $7$ above the starting year instead of $12$; income after tax falls by $16$ and the further spending cut is only $11$. D: the survey ($74$ firms citing low expected sales against $9$ citing no loan) does not support the adviser's cause, and a further unfilled spending cut lowers sales and gives little reason to invest. No comic hands over a performance: its figures belong to other model countries, it shows no surplus of government or rest of the world, no required investment change, no comparison of planned with actual saving and no survey judgement. Omitting any one of the four indispensable performances leaves at most $9$ of $12$ points, below the pass mark of $10$, while showing only the four cores gives $4\cdot 2.5=10$ points and passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic e2-01-wirtschaftskreislauf-sparen, panel 4 board, German and English picture: The sheet text of the question states that only households pay taxes and only firms import, but neither board does. Computing saving as $90-62-18=10$ relies on the first condition, and the prior circular flow goal also had firms paying taxes.
+- Comic, German picture: subtitle, summary card and panel 4 board: The picture says „Fünf-Pol-Modell“ and „Firmen“, while the lesson and the diagram say „Kasten“ and „Unternehmen“. „Pol“ is explained only in the sheet summary, not in the picture.
+- Comic, English picture: panel 2 bubble and panel 4 bubble: The bubbles use “national income” and “uncompensated drop in consumption”, while the lesson says “income” and “Nobody fills the gap”.

@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:b4a1ca6ce41e4ee5a61f4892222dbf0d73daa40efa0a299c8f66661f156bfe55
+Closing task: Tipping on a screen (9c9558f4-da84-58f7-b2b6-b2dc046d7994)
+Read with its idea comics: e1-02-entscheidungsfehler-konsum
+The texts of the block are unchanged since the former reading (when-choices-depart-from-the-model-acceptance-2026-12-28.md); the comics are new or changed.
+
+Idea comics: In both languages the comic's numbers agree: $58$ euros is $8$ euros above the $50$-euro limit and $13$ euros above the $45$-euro rival offer, and the crossed-out reference price of $120$ euros is $62$ euros above it. The framing pair is equivalent because $100-92=8$, and the answer to the transfer question on B is correct because $100-85=15$. The pictures contain no axes or plotted points; the only drawn arrow, from the crossed-out $120$ euros to $58$ euros, matches its labels. The screen items, board texts and speech bubbles do not contradict the sheet texts on any amount or percentage, and the count of federal states adds up to $3+8+5=16$.
+
+Acceptance: A: the first euro brings $1.50$ euros and the second only $0.60$ euros at a cost of $1$ euro each, so Jonna gives $1$ euro with either preset and has a net benefit of $0.50$ euros, against $0.10$ euros for a $2$-euro tip. B: the group averages are $165/300=0.55$ and $240/300=0.80$ euros, a difference of $0.25$ euros, while the rise of $0.45$ euros from April to December mixes the preset with other possible causes. C: '$6$ out of $10$ customers leave a tip' is the framing version and a comparison amount such as $2$ euros is the anchoring version. D: Mr Talib's payment goes against his goal, Ms Wilke's is not clearly a mistake, and the spread in a large group is easier to predict than one choice, since in Group One $180$ of $300$ chose $1$ euro but $90$ chose $0$ euros. The comic hands over no performance: it shows the methods for framing, anchoring and defaults in shopping cases already covered by the lesson, but no tip wording, comparison or judgement from the task. A learner who omits one indispensable performance and earns everything else reaches $9$ of $12$ points, below the pass mark of $10$, and a learner who shows only the four cores reaches $4\cdot2.5=10$ points and passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic e1-02, German picture, panel 1, laptop screen: The screen shows only a ticked box 'Geräteschutz (+5 €/Monat)', while the English screen adds 'pre-selected'. In the German panel 1 the learner cannot see that the shop set the tick.
+- Comic e1-02, panel 3, box 1, both languages: The picture says '45 € bei der Konkurrenz' and '€45 rival offer' without saying that the offer is equally good, although the sheet text does. A lower price alone does not show that $58$ euros is the worse deal.
+- Comic e1-02, panel 4, question 1, both boards and the sheet text: Items A, B and C are followed by the effects in exactly the matching order (anchoring, framing, status quo bias), so the match can be guessed from position.
+- Comic e1-02, English picture, panel 4, robot's speech bubble: 'How do you verify true framing in B?' is unclear. What has to be checked is whether the two wordings carry the same information, as the German 'Gegenprobe' and the sheet text intend.
+- Comic e1-02, English picture, panel 3, icon of box 1: The budget limit of $50$ euros is drawn as a price tag identical to the one for the $45$-euro offer, so it can be read as a second shop price.

@@ -1,0 +1,16 @@
+Verdict: confirmed
+Edition: sha256:c733b3f3c6d27d0517d362436b3aecb82ae3d8cf3c59d4a7a9f157ee96638be4
+Closing task: Leather, honey and the neighbours (7eb4344c-63f8-5398-9237-4240835e296e)
+Read with its idea comics: e2-03-externe-effekte
+The texts of the block are unchanged since the former reading (costs-borne-by-others-acceptance-2026-12-28.md); the comics are new or changed.
+
+Idea comics: In both graphs the four points $(450|11)$, $(450|17)$, $(600|14)$ and $(600|20)$ sit on their ticks, the y ticks are evenly spaced (about $50$ px per $3$ euros in the German enlargement, $45$ px in the English one), supply and cost to all affected are parallel and $6$ euros apart, and demand crosses both at the labelled points. The data give a demand slope of $-0.02$ and a supply slope of $+0.02$ euros per roll, so $17 = 11 + 6$ at $450$ rolls and $14 = 14$ at $600$ rolls hold, and the shaded triangle is the region between $450$ and $600$ rolls (area $0.5 \cdot 150 \cdot 6 = 450$ euros). The fruit tree task gives a market quantity of $140$ trees ($34 = 34$), an optimum of $200$ trees ($28 + 12 = 40$) and a subsidy of $12$ euros, and the stated falling willingness to pay and rising cost make both quantities unique. The sheet texts and picture labels in German and English agree with these values, and I found no wrong number, label, line or arrow.
+
+Acceptance: A: effects $1$ and $2$ are external costs, $4$ is an external benefit, $3$ and $5$ are no externality, and the external cost is $7 + 5 = 12$ euros per hide. B: Yara keeps $3$ colonies and $5$ are best together; a uniform payment above $30$ and at most $50$ euros per colony leads her to $5$. C: the levy is $52 - 46 = 6$ euros, $360$ hides are still too many ($46 + 12 = 58 > 52$) and the optimum is $320$ hides ($42 + 12 = 54$). D: the fixed amount leaves the quantity at $400$ hides, while a payment of $12$ euros per hide leads to $320$. The comic hands over none of these performances: its orchard case mirrors the bee case but leaves the classification and the colony table to be worked out, its $6$ euro levy equals the whole harm whereas in part C it is only half, and it names per-unit payments without explaining why a fixed amount fails. Omitting any one indispensable performance and earning everything else gives $9$ of $12$ points, below the pass mark of $10$, while showing only the four cores gives $4 \cdot 2.5 = 10$ points and passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, English: panel 4 picture (both speech and board questions), openQuestion, openQuestionAnswer, panel 4 text: Panel 4 says "grant", while the lesson, the green roof exercise and panel 3 of the same comic say "subsidy".
+- Comic, German: panel 4 board and Pilot's bubble: The board asks for the "Wohlfahrtsoptimum" and the bubble for a "Zuschuss"; lesson and exercise say "Menge mit der größten Gesamtwohlfahrt" and "Förderung".
+- Comic, sheet text coreIdea (both languages): Panel 2 asks how to bring the $6$ euros into the price, but the text never says that with the levy the price rises only from $14$ to $17$ euros; a learner may expect $20$ euros.
+- Comic, panel 3 text (both languages): The term "Wohlfahrtsverlust" / "welfare loss" appears in neither the lesson nor the prior goal on total welfare.

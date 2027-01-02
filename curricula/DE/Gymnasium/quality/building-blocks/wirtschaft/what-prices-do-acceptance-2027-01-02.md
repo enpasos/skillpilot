@@ -1,0 +1,15 @@
+Verdict: confirmed
+Edition: sha256:4607169b15dbfb34a2bb7cb0d93728a34b79a00e123ed7af5bc606aad117e65e
+Closing task: Old bicycles, new prices: a market in Modelltown (d5457e56-cdfd-583c-848a-ce9606d34e80)
+Read with its idea comics: e1-03-marktgleichgewicht-wohlfahrt
+The texts of the block are unchanged since the former reading (what-prices-do-acceptance-2026-12-28.md); the comics are new or changed.
+
+Idea comics: For the apple juice market I get $\frac{1}{2}\cdot400\cdot(16-8)=1\,600$ euros, $\frac{1}{2}\cdot400\cdot(8-4)=800$ euros and $2\,400$ euros in total; for the potato market $600$, $400$ and $1\,000$ euros, with curve heights of $12$ and $7$ euros at $100$ sacks and a loss of $\frac{1}{2}\cdot100\cdot5=250$ euros. In both language versions the drawn lines start at $16$ and $4$ euros on the price axis, cross at $(400\,|\,8)$ and stay straight beyond that point. The marks $4$, $8$, $16$ and $0$, $200$, $400$ are evenly scaled within reading accuracy, and the dashed guide lines, surplus areas and leader dots sit where their labels say. The start values and equilibrium values on the boards, in the English table and in the sheet texts agree with these results. I found no wrong number, label or economic statement.
+
+Acceptance: My results are $60$ bikes at $120$ euros with surpluses of $3\,600$ and $1\,800$ euros and welfare of $5\,400$ euros; at $80$ bikes the curve heights are $80$ and $140$ euros, at $40$ bikes $160$ and $100$ euros, and each loss is $600$ euros per month. In C, a price of $140$ euros lies below the autumn price of $150$ euros, so the autumn supply curve would give fewer than $45$ bikes, not $50$; in D, a subsidy of $20$ euros per bike restores $45$ bikes, leaving $55-45=10$ buyers without one at $130$ euros. The comic hands over no performance: it repeats the general argument and triangle rule of lesson 2 on other data and says nothing about the average-versus-sum error, the supply comparison or the office. Its prices $16$, $4$ and $8$ euros are proportional to $240$, $60$ and $120$ euros, as the lesson's $12$, $3$ and $6$ euros already are, but the quantity of $60$ bikes still has to be derived from the two slope rules. A learner who omits one indispensable performance and earns everything else reaches $9$ of $12$ points, below the pass mark of $10$. A learner who shows only the four cores reaches $4\cdot2.5=10$ points and passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic e1-03, German picture (market sign, blackboard) and German sheet texts: The comic says 'keine Folgen für Dritte', while the lesson and exercise of goal 2 speak of 'Unbeteiligte'; the German core idea and open question already use 'Unbeteiligte'.
+- Comic e1-03, German picture, speech bubble in panel 1: 'obwohl ... Zusatzkosten ab 4 Euro anfallen' does not say that $4$ euros is the additional cost of the first crates; the English bubble says this clearly.
+- Comic e1-03, English picture and English sheet texts: 'maximized', 'maximizing' and 'Behavioral' are American spellings, while the English lessons use British spelling such as 'decentralised'.

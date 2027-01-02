@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:1c1ccd50baeec5dd68188a1987efdac606ec202a766d466fc1e8ac5476e43e1a
+Closing task: Two cement plants, a lot of carbon dioxide and fine dust (642812a1-9b7b-5cf6-97bc-532feac029c7)
+Read with its idea comics: e2-06-umweltpolitische-instrumente
+The texts of the block are unchanged since the former reading (prices-and-rules-in-environmental-policy-path-2026-12-28.md); the comics are new or changed.
+
+Idea comics: Main example in both languages: the uniform requirement costs $200\cdot35+200\cdot95=7\,000+19\,000=26\,000$ euros, and permits, a tax of $60$ euros and a subsidy of $60$ euros each give $400\cdot35=14\,000$ euros, a saving of $12\,000$ euros with permits, where ValleyMilk sells $200$ permits and total emissions are $200+600=800$ tonnes. Transfer check: $13\,000$ against $8\,000$ euros, a saving of $5\,000$ euros and $100$ permits sold; with costs of $70$ and $120$ euros a $65$-euro tax leaves $600$ tonnes, while $400$ permits still cap emissions at $400$ tonnes. In the bar chart of the English panel 1, the bar labelled 800 t is about $67$ px high and the bar labelled 1,200 t about $102$ px (ratio $0.66$, expected $0.67$). The figures in the boards, tables, speech bubbles and sheet texts of both languages agree with these results, and I found no wrong label or misdirected speech-bubble tail.
+
+Path: The prior goals on external effects and marginal decisions prepare the comparison of a cost per tonne with a price or tax rate. The comic stands at goal 1 and repeats the methods of that lesson with new firms and figures; its statements on target certainty, cost and acceptance match the lesson table, although the English comic says 'mandate' where the lesson table and closing task say 'requirement'. Lesson and exercise 1 prepare tasks A, B and D, including ties at a tax rate and the difference between legitimacy and acceptance, the latter in the lesson text only. Lesson and exercise 2 prepare task C (Article 28, exhaustive concurrent legislation, directive, agreement). Measures in separate steps and the backward inference of a tax range are transfers of these methods, not untaught methods.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic e2-06, English picture and sheet texts: The comic says 'mandate' and 'Uniform Mandate', while the lesson table, exercise context and closing task of the English version call a firm-level emission limit a 'requirement'.
+- Comic e2-06, German panel 1 and sheet texts: The comic and the lesson beside it both use 'Modellland' for different cases: in the lesson $1\,200$ tonnes is the target (cut of $800$), in the comic $1\,200$ tonnes is today's output and the target is $800$ (cut of $400$).
+- Comic e2-06, comparison table in panel 3, both languages: The same cost of $14\,000$ euros is tagged 'minimal' for permits, 'niedrig' for the tax and not at all for the subsidy (English: '€12,000 Saved', 'Low-cost', none), which can suggest a cost difference that does not exist.
+- Comic e2-06, permit calculation in panel 3, both languages: The picture says that $200$ permits are sold but gives no price range and does not say that the payment is not an abatement cost; the price range appears only in the sheet text.
+- Comic e2-06, stumbling block in the sheet texts: The stumbling block asks whether equal cuts are the simplest and fairest solution, but neither the picture nor the core idea addresses fairness, and panel 2 asks only about simplicity.
